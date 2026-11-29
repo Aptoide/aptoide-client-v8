@@ -8,15 +8,21 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeUnitsUseCase
 import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import cm.aptoide.pt.test.gherkin.coScenario
-import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityGateway
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityTokenProvider
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PlayIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import okhttp3.MediaType.Companion.toMediaType
@@ -39,6 +45,7 @@ internal class ExchangeByEmailViewModelTest {
 
   private class FakeExchangeRepository : ExchangeRepository {
     val calls = mutableListOf<Call>()
+    val integrities = mutableListOf<PaEIntegrityToken?>()
     val results = ArrayDeque<Result<Unit>>()
     var pending: CompletableDeferred<Result<Unit>>? = null
 
@@ -49,6 +56,7 @@ internal class ExchangeByEmailViewModelTest {
       integrity: PaEIntegrityToken?,
     ): Result<Unit> {
       calls += Call(email, redeemType, requestId)
+      integrities += integrity
       return pending?.await() ?: results.removeFirstOrNull() ?: Result.success(Unit)
     }
 
@@ -320,6 +328,8 @@ internal class ExchangeByEmailViewModelTest {
         pendingRedeems = pendingRedeems,
         savedStateHandle = SavedStateHandle(),
         deviceReport = PaEDeviceReport.None,
+        walletAddress = { WALLET },
+        integrityTokens = PaEIntegrityTokens.None,
       )
 
       m When "the redeem succeeds"
@@ -459,17 +469,132 @@ internal class ExchangeByEmailViewModelTest {
     assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
   }
 
+  // ------------------------------------------------------------------- integrity (AND-961)
+
+  /** Google, faked: a new token per request, or none while [answers] is false. */
+  private class FakeTokens : PaEIntegrityTokens {
+    val asked = mutableListOf<String>()
+    var answers = true
+
+    override suspend fun tokenFor(requestHash: String): PaEIntegrityToken? {
+      asked += requestHash
+      return if (answers) PaEIntegrityToken("token-${asked.size}", APP) else null
+    }
+  }
+
+  private val tokens = FakeTokens()
+
+  @Test
+  fun `Every redeem carries a token for its own request id`() = coScenario {
+    m Given "a signed-in user"
+    val viewModel = viewModel(integrityTokens = tokens)
+
+    m When "the user redeems twice"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+    viewModel.resetState()
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "each redeem asked Google with its own redeem hash and carried that token"
+    assertEquals(
+      listOf(redeemRequestHash(WALLET, "id-1"), redeemRequestHash(WALLET, "id-2")),
+      tokens.asked
+    )
+    assertEquals(
+      listOf(PaEIntegrityToken("token-1", APP), PaEIntegrityToken("token-2", APP)),
+      repository.integrities
+    )
+  }
+
+  @Test
+  fun `A retry asks Google for a new token for the same request id`() = coScenario {
+    m Given "a redeem whose answer was lost on the network"
+    val viewModel = viewModel(integrityTokens = tokens)
+    repository.results += Result.failure(IOException("offline"))
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m When "the user retries"
+    viewModel.retry()
+
+    m Then "the retry carries a new token, bound to the same request id"
+    assertEquals(List(2) { redeemRequestHash(WALLET, "id-1") }, tokens.asked)
+    assertEquals(
+      listOf(PaEIntegrityToken("token-1", APP), PaEIntegrityToken("token-2", APP)),
+      repository.integrities
+    )
+  }
+
+  @Test
+  fun `Without a token the redeem goes out without one and succeeds`() = coScenario {
+    m Given "Google giving no token"
+    tokens.answers = false
+    val viewModel = viewModel(integrityTokens = tokens)
+
+    m When "the user redeems"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the redeem went through without a token"
+    assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `Signed out the redeem asks Google nothing`() = coScenario {
+    m Given "no wallet signed in"
+    val viewModel = viewModel(integrityTokens = tokens, walletAddress = null)
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "Google was not asked and the redeem went without a token"
+    assertEquals(emptyList<String>(), tokens.asked)
+    assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+  }
+
+  @Test
+  fun `A token request that hangs delays the redeem by 10 seconds at most`() =
+    coScenario { scope ->
+      m Given "Google never answering"
+      val hanging = object : IntegrityGateway {
+        override suspend fun prepare(cloudProjectNumber: Long) =
+          IntegrityTokenProvider { CompletableDeferred<String>().await() }
+      }
+      val viewModel = viewModel(
+        integrityTokens = PlayIntegrityTokens(
+          cloudProjectNumber = 1L,
+          isPlayServicesAvailable = { true },
+          gateway = hanging,
+          appPackage = APP,
+        )
+      )
+
+      m When "the user redeems, and 10 seconds pass"
+      viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+      scope.advanceTimeBy(9_999)
+      val justBefore = repository.calls.size to viewModel.uiState.value
+      scope.advanceTimeBy(1)
+      scope.runCurrent()
+
+      m Then "nothing was sent before 10 seconds; at 10 the redeem went, without a token"
+      assertEquals(0 to ExchangeEmailUiState.Loading, justBefore)
+      assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+      assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+    }
+
   private fun viewModel(
     savedStateHandle: SavedStateHandle = SavedStateHandle(),
     deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+    integrityTokens: PaEIntegrityTokens = PaEIntegrityTokens.None,
+    walletAddress: String? = WALLET,
   ) =
     ExchangeByEmailViewModel(
       exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
       exceptionHandler = exceptionHandler,
-      walletUnitsRefresher = WalletUnitsRefresher(),
+      refreshWalletUnits = {},
       pendingRedeems = pendingRedeems,
       savedStateHandle = savedStateHandle,
       deviceReport = deviceReport,
+      walletAddress = { walletAddress },
+      integrityTokens = integrityTokens,
     )
 
   private fun httpError(status: Int, code: String, retryAt: String? = null) = HttpException(
@@ -483,5 +608,7 @@ internal class ExchangeByEmailViewModelTest {
 
   private companion object {
     const val EMAIL = "user@example.com"
+    const val WALLET = "0xAbCdEf0123456789abcdef0123456789ABCDEF01"
+    const val APP = "cm.aptoide.pt.dev"
   }
 }
