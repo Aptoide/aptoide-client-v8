@@ -2,12 +2,15 @@ package com.aptoide.android.aptoidegames.device_info.checks
 
 /**
  * What a check looks for. Only the emulator and root groups hide Play & Earn: together they are
- * the "compromised device" of before AND-956. The runtime group is only reported.
+ * the "compromised device" of before AND-956. The runtime group is only reported, and so is
+ * what the RootBeer library finds (AND-960): it raises false alarms on some brands, so the
+ * backend gets it as evidence and the phone hides nothing for it.
  */
 enum class DeviceCheckGroup(val hidesPlayAndEarn: Boolean) {
   EMULATOR(hidesPlayAndEarn = true),
   ROOT(hidesPlayAndEarn = true),
   RUNTIME(hidesPlayAndEarn = false),
+  ROOT_LIBRARY(hidesPlayAndEarn = false),
 }
 
 /** One device check. Implementations hold no state and are fed by small, fakeable sources. */
