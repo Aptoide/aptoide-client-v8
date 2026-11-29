@@ -15,6 +15,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.noSessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
@@ -91,6 +92,7 @@ internal class PaESessionManagerPlayTimeTest {
     paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
     paESessionRefusals = PaESessionRefusals(),
     deviceReport = PaEDeviceReport.None,
+    sessionIntegrity = noSessionIntegrity(),
   )
 
   /** A session due for a heartbeat at the next sync. */
