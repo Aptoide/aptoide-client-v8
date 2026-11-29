@@ -423,7 +423,53 @@ pending install is dropped, never reported or clicked again. A pending install i
 days, a refused one after 10 minutes, all of them on sign-in or sign-out, and the oldest beyond
 200; it is never reported while the game is not on the phone.
 
-### 3.10 Utilities
+### 3.10 Device report — `POST /api/v1/risk/signals` (AND-960)
+
+Auth **required** (Bearer wallet JWT, with the phone headers of AND-949 like the other P&E calls:
+the backend keeps one report per account **and phone**). The app tells the backend what its device
+checks found, so the backend decides instead of the phone. A new route: it must be registered in
+Cloudflare API Shield before an app can reach it.
+
+```json
+{
+  "checks": { "emulator_build": "clear", "xposed": "fired", "rootbeer_native": "failed" },
+  "app_signature": "<64 hex characters>"
+}
+```
+
+- `checks`: every check that ran, by name, as `fired`, `clear` or `failed` (it could not run). A
+  check switched off in the `pae_device_checks` remote config list (section 8) does not run and is
+  left out. Names are lower-case letters, digits and `_`, at most 40 characters, at most 64 checks;
+  a name the backend does not know is stored and decides nothing. **A name is never renamed.**
+- `app_signature` (optional): the SHA-256 of the certificate the app itself is signed with.
+
+Android's names: `emulator_build`, `emulator_props`, `emulator_files`, `unknown_board` (emulator);
+`root_files`, `su_binary`, `root_apps`, `dangerous_props`, `rw_system_paths`, `test_keys` (root);
+`xposed`, `hook_libraries`, `debugger`, `test_harness`, `app_debuggable` (runtime); and what the
+RootBeer library finds: `rootbeer_test_keys`, `rootbeer_root_apps`, `rootbeer_dangerous_apps`,
+`rootbeer_cloaking_apps`, `rootbeer_su_binary`, `rootbeer_magisk_binary`,
+`rootbeer_busybox_binary`, `rootbeer_dangerous_props`, `rootbeer_rw_paths`, `rootbeer_su_exists`,
+`rootbeer_native`. The `rootbeer_*` checks are only reported: they never hide P&E on the phone,
+because the library raises false alarms on some brands.
+
+| Answer | Meaning | What the app does |
+|---|---|---|
+| 200 `{"received": true}` | Stored. It never says what the backend made of it | Nothing |
+| 401, 403, 5xx, offline | Not stored | Goes on; the report goes again before the next action |
+| 422 | Not a report (a bug of ours) | Goes on; reported to Crashlytics |
+
+**When.** Before each of the four things the backend judges with it: a session start (3.5), an
+install click (3.9), a redeem (3.7) and the sign-in bonus (3.6). The backend reads the latest
+report as the session starts, so the action **waits for the report, for 3 seconds at most**, and
+then goes on whatever became of it; a slower report still arrives in the background. The same
+report is not sent again within 5 minutes (the backend calls a report missing at 10); a report
+that changed, or one that failed, goes at once.
+
+**The verdict.** Never in this answer. A phone the backend does not accept (an emulator, a hooking
+tool) is refused at the session start or at the sign-in bonus with `DEVICE_NOT_SUPPORTED`, which
+the app already shows as "not available on this device".
+
+### 3.11 Utilities
 
 - `GET /api/utils/countrycode` — GeoIP lookup of the caller's IP (city/country object). Not used by
   Android today.
