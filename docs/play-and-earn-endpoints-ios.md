@@ -231,8 +231,11 @@ Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
   can use any stable per-install id (see 9).
 
 **Play Integrity token (AND-961).** Google's signed word that this is our app on a genuine phone;
-the backend has Google decode it and keeps the verdict for 24 hours. Android only (iOS has no
-Play Integrity).
+the backend has Google decode it and keeps the verdict for 24 hours. The two fields are
+**optional**. Android only: iOS has no Play Integrity and leaves both out. An app must never block
+a user for lack of a token. The same two optional fields are added to the session start, the
+sign-in bonus (3.6) and the redeem (3.7) bodies: the Cloudflare API Shield schemas of those three
+routes must allow them before this ships.
 
 ```json
 {
@@ -252,14 +255,21 @@ Play Integrity).
   same and compares.
 - **When.** Signed-in users only, on the account's first session start of the day (calendar day in
   UTC, per wallet). Once a start that carried a token is accepted, the account's other sessions
-  that day carry none. A start that carried a token but failed does not count: the next start asks
-  Google for a new one. A start for which Google gave no token goes without; the next starts do
-  not ask Google again for 5 minutes (the tracking loop starts sessions again and again).
+  that day carry none. A start that carried a token but failed or was refused does not count.
+  Google is asked at most once every 5 minutes per account on this path, whatever came of it (no
+  token, or a token whose start failed): the tracking loop starts sessions again and again, and
+  Google's daily quota is shared by all users. The starts in between go without a token. The
+  record of the day is forgotten on sign-in and sign-out.
 - **10 seconds at most.** The app waits for Google 10 seconds at most (at the same time as the
   device report of 3.10, so the two waits do not add up). On a timeout, any error, no Google Play
-  services, signed out, or a build without a Google Cloud project number (Gradle property
-  `PLAY_INTEGRITY_CLOUD_PROJECT`, empty by default), the start goes without a token: it is never
-  blocked or failed by this.
+  services, signed out, or a build without a Google Cloud project number, the start goes without a
+  token: it is never blocked or failed by this. After a failed or timed-out call to Google, none of
+  the three calls asks Google again for 60 seconds.
+- **The account must not change meanwhile.** The wallet is read again once Google answers; if the
+  account changed, the token (bound to the old wallet) is not sent.
+- **Build setting.** The Google Cloud project number is the Gradle property or environment
+  variable `PLAY_INTEGRITY_CLOUD_PROJECT`, set in the release job. Empty (the default) means no
+  token is ever asked for or sent.
 - **A token is used once**: Google answers a token only once, so a retry asks for a new one.
 - **Never the same token twice** (all three calls: session start, sign-in bonus 3.6, redeem 3.7).
   When a request that carried a token fails for any reason (network error, timeout, `5xx`, a
@@ -333,10 +343,11 @@ Auth **required**. Query: `guest_id` **required**.
 Body: `{ "event_type": "FIRST_SIGN_IN", "package_name": null }` (`package_name` optional; Android
 omits it). `FIRST_SIGN_IN` is the only event type today.
 
-**Play Integrity token (AND-961).** The sign-in bonus claim (`FIRST_SIGN_IN`) also carries
-`integrity_token` and `integrity_package`, as the session start does (3.5): both together or
-neither, left out of the body without a token. Any other event type carries neither. The bonus is
-where most of the money goes, and a new account can claim it before any session.
+**Play Integrity token (AND-961).** The sign-in bonus claim (`FIRST_SIGN_IN`) also carries the
+optional `integrity_token` and `integrity_package`, as the session start does (3.5): both together
+or neither, left out of the body without a token. Any other event type carries neither. iOS has no
+Play Integrity and leaves both out; a claim is never blocked for lack of a token. The reason: a new
+account can claim the bonus before any session, so the session's token would come too late.
 
 - `requestHash` = lower-case hex SHA-256 of the UTF-8 string
   `pae-bonus:<wallet address, lower case, with 0x>`.
@@ -382,13 +393,15 @@ Auth **required**. Body:
   (`redeem_units_amount` from 3.1).
 - `request_id` (AND-952): the redeem's own id. The backend answers a repeated id once, so a retry
   after a lost answer sends the same id and never redeems twice.
-- `integrity_token` and `integrity_package` (AND-961): a Play Integrity token and the app's own
-  application id, as for the session start (3.5): both together or neither. Asked for before
-  **every** redeem, bound to it by the `requestHash` = lower-case hex SHA-256 of the UTF-8 string
-  `pae-redeem:<wallet address, lower case, with 0x>:<request_id>`. The screen shows its loading
-  state meanwhile, 10 seconds at most; without a token (timeout, error, no Google Play services, no
-  Cloud project number) the redeem goes all the same. **A token is used once**: a retry of the
-  same redeem asks Google for a new token, bound to the same `request_id`.
+- `integrity_token` and `integrity_package` (AND-961), optional: a Play Integrity token and the
+  app's own application id, as for the session start (3.5): both together or neither. iOS has no
+  Play Integrity and leaves both out; a redeem is never blocked for lack of a token. Asked for
+  before **every** redeem, bound to it by the `requestHash` = lower-case hex SHA-256 of the UTF-8
+  string `pae-redeem:<wallet address, lower case, with 0x>:<request_id>`. The screen shows its
+  loading state meanwhile, 10 seconds at most; without a token (timeout, error, no Google Play
+  services, no Cloud project number, the account changed meanwhile) the redeem goes all the same.
+  **A token is used once**: a retry of the same redeem asks Google for a new token, bound to the
+  same `request_id`.
 
 Response: `200 {"transaction_id": "…"}`. Failures carry the use-case status code and a `detail`
 which can be a string **or** an object `{"message": "...", "status": "..."}` — Android registers a
