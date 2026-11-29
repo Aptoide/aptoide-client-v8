@@ -130,7 +130,7 @@ class ExchangeByEmailViewModel internal constructor(
     viewModelScope.launch {
       runCatchingAndRecord(exceptionHandler) { deviceReport.sendBeforeAction() }
     }
-    exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId).fold(
+    exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId, integrity = null).fold(
       onSuccess = {
         // The redeem went through: nothing after it may keep the screen from saying so.
         runCatchingAndRecord(exceptionHandler) { pendingRedeems.clear(requestId) }

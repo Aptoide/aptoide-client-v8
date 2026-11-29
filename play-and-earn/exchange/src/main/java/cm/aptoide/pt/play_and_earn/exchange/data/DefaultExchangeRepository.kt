@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.exchange.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.play_and_earn.exchange.data.model.ExchangeRateJson
 import cm.aptoide.pt.play_and_earn.exchange.data.model.ExchangeUnitsRequestJson
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
@@ -27,11 +28,18 @@ internal class DefaultExchangeRepository @Inject constructor(
     email: String,
     redeemType: RedeemType,
     requestId: String,
+    integrity: PaEIntegrityToken?,
   ): Result<Unit> =
     withContext(dispatcher) {
       try {
         val response = exchangeApi.exchangeUnitsV2(
-          ExchangeUnitsRequestJson(email = email, redeemType = redeemType, requestId = requestId)
+          ExchangeUnitsRequestJson(
+            email = email,
+            redeemType = redeemType,
+            requestId = requestId,
+            integrityToken = integrity?.token,
+            integrityPackage = integrity?.packageName,
+          )
         )
 
         if (response.isSuccess()) {

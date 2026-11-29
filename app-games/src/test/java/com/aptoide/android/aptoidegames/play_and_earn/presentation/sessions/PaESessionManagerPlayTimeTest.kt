@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissions
@@ -35,7 +36,10 @@ internal class PaESessionManagerPlayTimeTest {
     val heartbeats = mutableListOf<Pair<Int, Int>>() // sequence to seconds
     var failNext = false
 
-    override suspend fun startSession(packageName: String): Result<SessionStartInfo> =
+    override suspend fun startSession(
+      packageName: String,
+      integrity: PaEIntegrityToken?,
+    ): Result<SessionStartInfo> =
       Result.failure(UnsupportedOperationException())
 
     override suspend fun heartbeatSession(

@@ -6,5 +6,8 @@ import com.google.gson.annotations.SerializedName
 @Keep
 internal data class SessionStartRequestData(
   @SerializedName("package") val packageName: String,
-  @SerializedName("device_id") val deviceId: String
+  @SerializedName("device_id") val deviceId: String,
+  // AND-961: both or neither, left out of the JSON (Gson skips nulls) when there is no token.
+  @SerializedName("integrity_token") val integrityToken: String?,
+  @SerializedName("integrity_package") val integrityPackage: String?,
 )

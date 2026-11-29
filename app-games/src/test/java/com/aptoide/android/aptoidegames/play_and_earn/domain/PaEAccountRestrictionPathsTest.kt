@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.SavedStateHandle
 import cm.aptoide.pt.appcoins.domain.WalletInfo
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
@@ -51,7 +52,12 @@ import retrofit2.Response
 internal class PaEAccountRestrictionPathsTest {
 
   private class RefusingExchangeRepository : ExchangeRepository {
-    override suspend fun exchangeUnits(email: String, redeemType: RedeemType, requestId: String) =
+    override suspend fun exchangeUnits(
+      email: String,
+      redeemType: RedeemType,
+      requestId: String,
+      integrity: PaEIntegrityToken?,
+    ) =
       Result.failure<Unit>(restricted())
 
     override suspend fun getExchangeRate() = Result.failure<ExchangeRate>(restricted())

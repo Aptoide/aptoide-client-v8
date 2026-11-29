@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
@@ -50,7 +51,10 @@ internal class PaESessionManagerRefusalTest {
     var starts = 0
     val heartbeats = mutableListOf<Triple<String, Int, Int>>() // package, sequence, seconds
 
-    override suspend fun startSession(packageName: String): Result<SessionStartInfo> {
+    override suspend fun startSession(
+      packageName: String,
+      integrity: PaEIntegrityToken?,
+    ): Result<SessionStartInfo> {
       starts++
       return startFailure?.let { Result.failure(it) }
         ?: Result.success(SessionStartInfo(sessionId = "session-$starts", ttl = 180))

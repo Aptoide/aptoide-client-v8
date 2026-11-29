@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
@@ -33,7 +34,10 @@ internal class DefaultPaESessionsRepository @Inject constructor(
   private val exceptionHandler: ExceptionHandler
 ) : PaESessionsRepository {
 
-  override suspend fun startSession(packageName: String) = withContext(dispatcher) {
+  override suspend fun startSession(
+    packageName: String,
+    integrity: PaEIntegrityToken?,
+  ) = withContext(dispatcher) {
     try {
       val deviceId =
         deviceIdProvider.getDeviceId() ?: throw IllegalStateException("Missing device ID")
@@ -41,7 +45,9 @@ internal class DefaultPaESessionsRepository @Inject constructor(
       val response = sessionsApi.startSession(
         SessionStartRequestData(
           packageName = packageName,
-          deviceId = deviceId
+          deviceId = deviceId,
+          integrityToken = integrity?.token,
+          integrityPackage = integrity?.packageName,
         )
       ).toDomainModel()
 

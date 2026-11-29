@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow
 
 import androidx.lifecycle.SavedStateHandle
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
@@ -45,6 +46,7 @@ internal class ExchangeByEmailViewModelTest {
       email: String,
       redeemType: RedeemType,
       requestId: String,
+      integrity: PaEIntegrityToken?,
     ): Result<Unit> {
       calls += Call(email, redeemType, requestId)
       return pending?.await() ?: results.removeFirstOrNull() ?: Result.success(Unit)

@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
@@ -14,6 +15,7 @@ import cm.aptoide.pt.play_and_earn.sessions.data.model.SessionStartInfoJson
 import cm.aptoide.pt.play_and_earn.sessions.data.model.SessionStartRequestData
 import cm.aptoide.pt.play_and_earn.sessions.data.model.SessionStatus
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -38,9 +40,15 @@ internal class DefaultPaESessionsRepositoryTest {
     var startError: Throwable? = null
     var heartbeatStatus: SessionStatus? = SessionStatus.OK
     var endError: Throwable? = null
+    val starts = mutableListOf<SessionStartRequestData>()
 
-    override suspend fun startSession(sessionStartData: SessionStartRequestData) =
-      startError?.let { throw it } ?: SessionStartInfoJson("session", stolen = null, ttl = 180)
+    override suspend fun startSession(
+      sessionStartData: SessionStartRequestData
+    ): SessionStartInfoJson {
+      starts += sessionStartData
+      return startError?.let { throw it }
+        ?: SessionStartInfoJson("session", stolen = null, ttl = 180)
+    }
 
     override suspend fun heartbeatSession(sessionHeartbeatData: SessionHeartbeatData) =
       SessionInfoJson(heartbeatStatus, appliedSeconds = 10, ttl = 180, events = null)
@@ -82,7 +90,7 @@ internal class DefaultPaESessionsRepositoryTest {
       api.startError = httpError(if (code == "UPDATE_REQUIRED") 426 else 403, code)
 
       m When "a session is started"
-      val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game")
+      val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
 
       m Then "it fails with that refusal, and nothing goes to Crashlytics"
       val error = result.exceptionOrNull()
@@ -106,7 +114,7 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game")
+    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
 
     m Then "it fails with the HTTP error, which goes to Crashlytics as today"
     assertSame(error, result.exceptionOrNull())
@@ -120,7 +128,7 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game")
+    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
 
     m Then "it fails with that error, which goes to Crashlytics as today"
     assertSame(error, result.exceptionOrNull())
@@ -192,7 +200,7 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game")
+    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
 
     m Then "it is the HTTP error, reported to Crashlytics"
     assertSame(error, result.exceptionOrNull())
@@ -225,11 +233,62 @@ internal class DefaultPaESessionsRepositoryTest {
 
       m When "a session is started and a heartbeat is sent"
       val repository = repository(StandardTestDispatcher(scope.testScheduler))
-      repository.startSession("game")
+      repository.startSession("game", integrity = null)
       repository.heartbeatSession("session", "game", sequence = 0, seconds = 10)
 
       m Then "both account refusals are told (AND-951)"
       assertEquals(List(2) { PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED) }, heard)
+    }
+
+  // ------------------------------------------------------------------- integrity (AND-961)
+
+  @Test
+  fun `A session start carries its integrity token and the app's package`() =
+    coScenario { scope ->
+      m Given "a Play Integrity token for the session start"
+      val integrity = PaEIntegrityToken(token = "token-1", packageName = "cm.aptoide.pt.dev")
+
+      m When "a session is started with it"
+      repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity)
+
+      m Then "the request carries the token and the package, with the game and the device"
+      assertEquals(
+        listOf(SessionStartRequestData("game", "device", "token-1", "cm.aptoide.pt.dev")),
+        api.starts
+      )
+    }
+
+  @Test
+  fun `A session start without a token carries neither field`() = coScenario { scope ->
+    m Given "no Play Integrity token for the session start"
+    val integrity: PaEIntegrityToken? = null
+
+    m When "a session is started"
+    repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity)
+
+    m Then "the request has no token and no package"
+    assertEquals(listOf(SessionStartRequestData("game", "device", null, null)), api.starts)
+  }
+
+  @Test
+  fun `The token and the package are written as integrity_token and integrity_package`() =
+    coScenario {
+      m Given "a session start body with a token, and one without"
+      val withToken = SessionStartRequestData("game", "device", "token-1", "cm.aptoide.pt")
+      val withoutToken = SessionStartRequestData("game", "device", null, null)
+
+      m When "both are written as JSON"
+      val json = listOf(withToken, withoutToken).map(Gson()::toJson)
+
+      m Then "the first has both fields, the second neither"
+      assertEquals(
+        listOf(
+          """{"package":"game","device_id":"device","integrity_token":"token-1",""" +
+            """"integrity_package":"cm.aptoide.pt"}""",
+          """{"package":"game","device_id":"device"}""",
+        ),
+        json
+      )
     }
 
   private fun httpError(status: Int, code: String) = HttpException(

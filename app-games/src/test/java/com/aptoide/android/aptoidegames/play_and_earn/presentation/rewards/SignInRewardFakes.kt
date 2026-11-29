@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissionType
@@ -70,7 +71,12 @@ internal class FakeSignInMissionsRepository : PaEMissionsRepository {
 
 /** No rate: the reward shows the default amount. */
 internal class NoRateExchangeRepository : ExchangeRepository {
-  override suspend fun exchangeUnits(email: String, redeemType: RedeemType, requestId: String) =
+  override suspend fun exchangeUnits(
+    email: String,
+    redeemType: RedeemType,
+    requestId: String,
+    integrity: PaEIntegrityToken?,
+  ) =
     Result.failure<Unit>(UnsupportedOperationException())
 
   override suspend fun getExchangeRate() =

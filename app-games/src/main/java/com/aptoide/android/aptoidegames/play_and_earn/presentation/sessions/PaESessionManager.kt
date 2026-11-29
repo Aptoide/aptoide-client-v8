@@ -80,7 +80,7 @@ class PaESessionManager @Inject constructor(
 
     // AND-960: the backend judges the phone as the session starts, with its latest report.
     deviceReport.sendBeforeAction()
-    val session = paESessionsRepository.startSession(packageName).getOrElse { error ->
+    val session = paESessionsRepository.startSession(packageName, integrity = null).getOrElse { error ->
       // Only a play-blocking refusal ends anything; a limit is a failure like any other.
       val refusal = error.toPaERefusal()?.takeIf { it.code.blocksPlay }
         ?: return PaESessionStartResult.Failed
