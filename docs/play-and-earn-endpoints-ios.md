@@ -217,7 +217,9 @@ Redis with a 180 s TTL, renewed by every accepted heartbeat.
 
 #### `POST /api/v1/sessions/start`
 
-Body: `{ "package": "com.x.y", "device_id": "<stable device id>" }`. Query: `guest_id` optional.
+Body: `{ "package": "com.x.y", "device_id": "<stable device id>" }`, plus `integrity_token` and
+`integrity_package` on the account's first session of the day (see below). Query: `guest_id`
+optional.
 
 Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
 
@@ -227,6 +229,38 @@ Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
 - Errors: no live campaign for the package → domain error (treat non-2xx as "no session").
 - Android `device_id` = Firebase Messaging token. The backend only compares it for equality, so iOS
   can use any stable per-install id (see 9).
+
+**Play Integrity token (AND-961).** Google's signed word that this is our app on a genuine phone;
+the backend has Google decode it and keeps the verdict for 24 hours. Android only (iOS has no
+Play Integrity).
+
+```json
+{
+  "package": "com.x.y",
+  "device_id": "…",
+  "integrity_token": "<Google's token>",
+  "integrity_package": "cm.aptoide.pt"
+}
+```
+
+- `integrity_token`: a Standard API token. `integrity_package`: the application id of the app that
+  asked Google for it, as installed (`cm.aptoide.pt.dev` on a Vanilla dev build): Google needs it
+  to decode the token and it cannot be read from the token. **Both together or neither**: without
+  a token both are left out of the body.
+- The token is bound to this request by its `requestHash`, the lower-case hex SHA-256 of the UTF-8
+  string `pae-session:<wallet address, lower case, with 0x>:<package>`. The backend computes the
+  same and compares.
+- **When.** Signed-in users only, on the account's first session start of the day (calendar day in
+  UTC, per wallet). Once a start that carried a token is accepted, the account's other sessions
+  that day carry none. A start that carried a token but failed does not count: the next start asks
+  Google for a new one. A start for which Google gave no token goes without; the next starts do
+  not ask Google again for 5 minutes (the tracking loop starts sessions again and again).
+- **10 seconds at most.** The app waits for Google 10 seconds at most (at the same time as the
+  device report of 3.10, so the two waits do not add up). On a timeout, any error, no Google Play
+  services, signed out, or a build without a Google Cloud project number (Gradle property
+  `PLAY_INTEGRITY_CLOUD_PROJECT`, empty by default), the start goes without a token: it is never
+  blocked or failed by this.
+- **A token is used once**: Google answers a token only once, so a retry asks for a new one.
 
 #### `POST /api/v1/sessions/heartbeat`
 
@@ -316,9 +350,29 @@ used to display the reward value ("$1.23"); `credits_amount = rate × 100`.
 
 #### `POST /api/exchange/v2` — redeem units
 
-Auth **required**. Body: `{ "email": "user@example.com", "redeem_type": "ROBLOX_ROBUX" }`.
-`redeem_type` ∈ `ROBLOX_ROBUX` | `FREE_FIRE_DIAMOND`. The amount is fixed server-side
-(`redeem_units_amount` from 3.1).
+Auth **required**. Body:
+
+```json
+{
+  "email": "user@example.com",
+  "redeem_type": "ROBLOX_ROBUX",
+  "request_id": "<uuid>",
+  "integrity_token": "<Google's token>",
+  "integrity_package": "cm.aptoide.pt"
+}
+```
+
+- `redeem_type` ∈ `ROBLOX_ROBUX` | `FREE_FIRE_DIAMOND`. The amount is fixed server-side
+  (`redeem_units_amount` from 3.1).
+- `request_id` (AND-952): the redeem's own id. The backend answers a repeated id once, so a retry
+  after a lost answer sends the same id and never redeems twice.
+- `integrity_token` and `integrity_package` (AND-961): a Play Integrity token and the app's own
+  application id, as for the session start (3.5): both together or neither. Asked for before
+  **every** redeem, bound to it by the `requestHash` = lower-case hex SHA-256 of the UTF-8 string
+  `pae-redeem:<wallet address, lower case, with 0x>:<request_id>`. The screen shows its loading
+  state meanwhile, 10 seconds at most; without a token (timeout, error, no Google Play services, no
+  Cloud project number) the redeem goes all the same. **A token is used once**: a retry of the
+  same redeem asks Google for a new token, bound to the same `request_id`.
 
 Response: `200 {"transaction_id": "…"}`. Failures carry the use-case status code and a `detail`
 which can be a string **or** an object `{"message": "...", "status": "..."}` — Android registers a
