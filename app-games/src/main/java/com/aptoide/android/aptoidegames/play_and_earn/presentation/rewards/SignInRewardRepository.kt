@@ -64,7 +64,7 @@ class SignInRewardRepository internal constructor(
   private val walletUnitsRefresher: WalletUnitsRefresher,
   private val bonusRefusal: PaESignInBonusRefusal,
   private val scope: CoroutineScope,
-  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  private val deviceReport: PaEDeviceReport,
 ) {
 
   @Inject

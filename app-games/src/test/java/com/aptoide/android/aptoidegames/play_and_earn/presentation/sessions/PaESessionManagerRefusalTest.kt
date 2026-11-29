@@ -103,6 +103,7 @@ internal class PaESessionManagerRefusalTest {
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
     paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
     paESessionRefusals = refusals,
+    deviceReport = PaEDeviceReport.None,
   )
 
   // ------------------------------------------------------------------------- session start
@@ -499,11 +500,6 @@ internal class PaESessionManagerRefusalTest {
     heartbeatIntervalSeconds = 15,
   ).also { it.lastSyncTime = 0L }
 
-  private companion object {
-    const val GAME = "com.game"
-    const val OTHER_GAME = "com.other.game"
-  }
-
   // ------------------------------------------------------------------------- device report
 
   private fun managerReporting(deviceReport: PaEDeviceReport) = PaESessionManager(
@@ -543,5 +539,10 @@ internal class PaESessionManagerRefusalTest {
 
     m Then "only the first try sent a report"
     assertEquals(1, reports)
+  }
+
+  private companion object {
+    const val GAME = "com.game"
+    const val OTHER_GAME = "com.other.game"
   }
 }

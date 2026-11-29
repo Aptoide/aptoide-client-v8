@@ -29,7 +29,7 @@ class PaESessionManager @Inject constructor(
   private val paEPreferencesRepository: PaEPreferencesRepository,
   private val paEAnalytics: PaEAnalytics,
   private val paESessionRefusals: PaESessionRefusals,
-  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  private val deviceReport: PaEDeviceReport,
 ) {
 
   val activeSessions = mutableListOf<PaESession>()

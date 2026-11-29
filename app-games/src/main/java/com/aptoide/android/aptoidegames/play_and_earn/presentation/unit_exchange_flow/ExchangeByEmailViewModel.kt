@@ -65,7 +65,7 @@ class ExchangeByEmailViewModel internal constructor(
   private val refreshWalletUnits: () -> Unit,
   private val pendingRedeems: PaEPendingRedeems,
   private val savedStateHandle: SavedStateHandle,
-  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  private val deviceReport: PaEDeviceReport,
 ) : ViewModel() {
 
   @Inject
@@ -125,8 +125,11 @@ class ExchangeByEmailViewModel internal constructor(
       return
     }
 
-    // AND-960: the phone's report is with the backend before the redeem is.
-    deviceReport.sendBeforeAction()
+    // AND-960: the phone's report goes with a redeem, for the record. The backend does not
+    // judge a redeem by it, so the redeem does not wait for it.
+    viewModelScope.launch {
+      runCatchingAndRecord(exceptionHandler) { deviceReport.sendBeforeAction() }
+    }
     exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId).fold(
       onSuccess = {
         // The redeem went through: nothing after it may keep the screen from saying so.

@@ -654,6 +654,7 @@ internal class PaEInstallTrackerTest {
         },
         mmpClick = { _, _ -> mmpClicks += "sent" },
         scope = scope,
+        deviceReport = PaEDeviceReport.None,
       )
 
       m When "an install start is told by a Play & Earn view and the background work runs"

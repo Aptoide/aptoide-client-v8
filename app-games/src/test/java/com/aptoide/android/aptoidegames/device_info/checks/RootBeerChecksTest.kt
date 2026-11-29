@@ -74,12 +74,30 @@ internal class RootBeerChecksTest {
     )
 
     m When "the checks run"
-    val report = checker.runChecks()
+    val report = checker.runChecks(withRootLibrary = true)
 
     m Then "both are reported as fired, and Play & Earn is not hidden for them"
     assertEquals(listOf("rootbeer_busybox_binary", "rootbeer_magisk_binary"), report.firedNames)
     assertFalse(report.hidesPlayAndEarn)
     assertFalse(report.firedIn(DeviceCheckGroup.ROOT))
+  }
+
+  @Test
+  fun `RootBeer only runs when the backend report asks for it`() = coScenario {
+    m Given "a phone where every RootBeer check would fire"
+    var probed = 0
+    val checker = DeviceSecurityChecker(
+      checks = listOf(RootBeerCheck("rootbeer_su_binary") { probed++; true }),
+      featureFlags = NoFlags,
+      dispatcher = Dispatchers.Unconfined,
+    )
+
+    m When "the checks run as they do at the app start and for the analytics"
+    val report = checker.runChecks()
+
+    m Then "RootBeer did not run and is not in that report"
+    assertEquals(0, probed)
+    assertEquals(emptyList<DeviceCheckResult>(), report.results)
   }
 
   @Test
@@ -92,7 +110,7 @@ internal class RootBeerChecksTest {
     )
 
     m When "the checks run"
-    val report = checker.runChecks()
+    val report = checker.runChecks(withRootLibrary = true)
 
     m Then "that one is failed and the others are clear"
     assertEquals(

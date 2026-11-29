@@ -450,20 +450,26 @@ RootBeer library finds: `rootbeer_test_keys`, `rootbeer_root_apps`, `rootbeer_da
 `rootbeer_cloaking_apps`, `rootbeer_su_binary`, `rootbeer_magisk_binary`,
 `rootbeer_busybox_binary`, `rootbeer_dangerous_props`, `rootbeer_rw_paths`, `rootbeer_su_exists`,
 `rootbeer_native`. The `rootbeer_*` checks are only reported: they never hide P&E on the phone,
-because the library raises false alarms on some brands.
+because the library raises false alarms on some brands. **If `pae_device_checks` is already set
+to a list of names, the `rootbeer_*` names must be added to it, or they do not run.**
 
 | Answer | Meaning | What the app does |
 |---|---|---|
 | 200 `{"received": true}` | Stored. It never says what the backend made of it | Nothing |
-| 401, 403, 5xx, offline | Not stored | Goes on; the report goes again before the next action |
+| 401, 403, 5xx, offline | Not stored | Goes on; the report is tried again before the next action that comes 30 seconds later or more |
 | 422 | Not a report (a bug of ours) | Goes on; reported to Crashlytics |
 
-**When.** Before each of the four things the backend judges with it: a session start (3.5), an
-install click (3.9), a redeem (3.7) and the sign-in bonus (3.6). The backend reads the latest
-report as the session starts, so the action **waits for the report, for 3 seconds at most**, and
-then goes on whatever became of it; a slower report still arrives in the background. The same
+**When.** Only for a signed-in user, and per account (the backend keeps a report per account and
+phone, so a second account on the phone sends its own at once). Before a session start (3.5), the
+sign-in bonus (3.6) and an install click (3.9): the backend judges the first two with the latest
+report, so the action **waits for the report, for 3 seconds at most**, and then goes on whatever
+became of it; a slower report still arrives in the background. A redeem (3.7) sends it too, for
+the record only: the backend does not judge a redeem by it, so the redeem does not wait. The same
 report is not sent again within 5 minutes (the backend calls a report missing at 10); a report
-that changed, or one that failed, goes at once.
+that changed goes at once.
+
+**RootBeer only runs for this report.** The app start, the P&E visibility check and the analytics
+event `pae_device_risk` run and see the app's own 15 checks, as before.
 
 **The verdict.** Never in this answer. A phone the backend does not accept (an emulator, a hooking
 tool) is refused at the session start or at the sign-in bonus with `DEVICE_NOT_SUPPORTED`, which

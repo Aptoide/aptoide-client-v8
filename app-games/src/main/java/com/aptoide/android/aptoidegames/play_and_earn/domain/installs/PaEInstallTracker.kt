@@ -64,7 +64,7 @@ class PaEInstallTracker internal constructor(
   private val installedGames: PaEInstalledGames,
   private val mmpClick: suspend (packageName: String, clickId: String) -> Unit,
   private val scope: CoroutineScope,
-  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  private val deviceReport: PaEDeviceReport,
 ) {
 
   @Inject

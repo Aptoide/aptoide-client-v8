@@ -58,3 +58,6 @@
 -dontwarn com.amazon.** 
 -dontwarn com.applovin.**
 -dontwarn com.iab.omid.library.applovin.**
+
+# RootBeer (AND-960) ships no rules of its own; its native library finds this class by name.
+-keep class com.scottyab.rootbeer.RootBeerNative { *; }

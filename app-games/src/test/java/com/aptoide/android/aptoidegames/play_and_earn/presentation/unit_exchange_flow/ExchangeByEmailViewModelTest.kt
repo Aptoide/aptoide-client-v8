@@ -317,6 +317,7 @@ internal class ExchangeByEmailViewModelTest {
         refreshWalletUnits = { throw failure },
         pendingRedeems = pendingRedeems,
         savedStateHandle = SavedStateHandle(),
+        deviceReport = PaEDeviceReport.None,
       )
 
       m When "the redeem succeeds"
@@ -417,17 +418,42 @@ internal class ExchangeByEmailViewModelTest {
   }
 
   @Test
-  fun `The device report goes before the redeem`() = coScenario {
+  fun `The device report goes with the redeem`() = coScenario {
     m Given "a user about to redeem"
-    val redeemsAtReport = mutableListOf<Int>()
-    val viewModel = viewModel(deviceReport = { redeemsAtReport += repository.calls.size })
+    var reports = 0
+    val viewModel = viewModel(deviceReport = { reports++ })
 
     m When "the redeem is sent"
     viewModel.exchange(EMAIL, PaERewardType.ROBUX)
 
-    m Then "the report was asked for once, before it, and the redeem went through"
-    assertEquals(listOf(0), redeemsAtReport)
+    m Then "the report was asked for once, and the redeem went through"
+    assertEquals(1, reports)
     assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `A redeem does not wait for a device report that hangs`() = coScenario {
+    m Given "a device report that never comes back"
+    val viewModel = viewModel(deviceReport = { CompletableDeferred<Unit>().await() })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the redeem went through all the same"
+    assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `A redeem goes on when the device report throws`() = coScenario {
+    m Given "a device report that breaks its promise never to throw"
+    val viewModel = viewModel(deviceReport = { throw IllegalStateException("boom") })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the redeem went through all the same"
     assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
   }
 

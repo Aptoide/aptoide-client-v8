@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.device_info
 
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheck
+import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckGroup
 import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckOutcome
 import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckReport
 import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckResult
@@ -41,10 +42,21 @@ class DeviceSecurityChecker(
   @Volatile
   private var loggedUnknownNames: Set<String>? = null
 
-  /** Runs the checks off the main thread and reports every one that ran. Never throws. */
-  suspend fun runChecks(): DeviceCheckReport = withContext(dispatcher) {
-    val enabled = enabledChecks()
-    mutex.withLock {
+  /**
+   * Runs the checks off the main thread and reports every one that ran. Never throws.
+   * @param withRootLibrary also what the RootBeer library finds (AND-960). Only the report to
+   * the backend asks for it: the app start, the Play & Earn visibility and the analytics run
+   * and see the app's own checks, as before.
+   */
+  suspend fun runChecks(withRootLibrary: Boolean = false): DeviceCheckReport =
+    withContext(dispatcher) {
+      val enabled = enabledChecks()
+        .filter { withRootLibrary || it.group != DeviceCheckGroup.ROOT_LIBRARY }
+      runEnabled(enabled)
+    }
+
+  private suspend fun runEnabled(enabled: List<DeviceCheck>): DeviceCheckReport {
+    return mutex.withLock {
       DeviceCheckReport(
         enabled.map { check ->
           DeviceCheckResult(

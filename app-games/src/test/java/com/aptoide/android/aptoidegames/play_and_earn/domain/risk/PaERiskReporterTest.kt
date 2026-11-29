@@ -24,10 +24,12 @@ internal class PaERiskReporterTest {
     val sent = mutableListOf<Pair<Map<String, String>, String?>>()
     var result: Result<Unit> = Result.success(Unit)
     var gate: CompletableDeferred<Unit>? = null
+    var thrown: Exception? = null
 
     override suspend fun send(checks: Map<String, String>, appSignature: String?): Result<Unit> {
       sent += checks to appSignature
       gate?.await()
+      thrown?.let { throw it }
       return result
     }
   }
@@ -40,10 +42,12 @@ internal class PaERiskReporterTest {
   )
   private var signature: () -> String? = { "ab".repeat(32) }
   private var now = 1_000_000L
+  private var wallet: String? = "0xWalletA"
 
   private fun reporter(scope: TestScope) = PaERiskReporter(
     runChecks = { DeviceCheckReport(results) },
     repository = repository,
+    walletAddress = { wallet },
     appSignature = { signature() },
     nowMillis = { now },
     scope = scope.backgroundScope,
@@ -137,19 +141,108 @@ internal class PaERiskReporterTest {
   }
 
   @Test
-  fun `A report that failed goes again at the next action`() = coScenario { scope ->
+  fun `A report that failed is not tried again for half a minute`() = coScenario { scope ->
     m Given "a report that did not reach the backend"
     val reporter = reporter(scope)
     repository.result = Result.failure(IOException("offline"))
     reporter.sendBeforeAction()
 
-    m When "the next action comes a second later"
+    m When "the next action comes just under half a minute later"
     repository.result = Result.success(Unit)
-    now += 1_000
+    now += PaERiskReporter.RETRY_AFTER_MILLIS - 1
+    val startedAt = scope.currentTime
+    reporter.sendBeforeAction()
+
+    m Then "nothing was sent again and the action did not wait"
+    assertEquals(1, repository.sent.size)
+    assertEquals(0L, scope.currentTime - startedAt)
+  }
+
+  @Test
+  fun `A report that failed goes again after half a minute`() = coScenario { scope ->
+    m Given "a report that did not reach the backend"
+    val reporter = reporter(scope)
+    repository.result = Result.failure(IOException("offline"))
+    reporter.sendBeforeAction()
+
+    m When "the next action comes half a minute later"
+    repository.result = Result.success(Unit)
+    now += PaERiskReporter.RETRY_AFTER_MILLIS
     reporter.sendBeforeAction()
 
     m Then "it was sent again"
     assertEquals(2, repository.sent.size)
+  }
+
+  @Test
+  fun `A repository that throws does not reach the action`() = coScenario { scope ->
+    m Given "a repository that throws instead of failing"
+    repository.thrown = IllegalStateException("boom")
+
+    m When "the report is sent before an action"
+    reporter(scope).sendBeforeAction()
+
+    m Then "it was tried once and nothing was thrown"
+    assertEquals(1, repository.sent.size)
+  }
+
+  @Test
+  fun `Signed out, nothing is sent`() = coScenario { scope ->
+    m Given "nobody is signed in"
+    wallet = null
+
+    m When "the report is asked for"
+    reporter(scope).sendBeforeAction()
+
+    m Then "the backend is not called"
+    assertEquals(0, repository.sent.size)
+  }
+
+  @Test
+  fun `Another account on the same phone sends its own report at once`() = coScenario { scope ->
+    m Given "a report the backend received for one account"
+    val reporter = reporter(scope)
+    reporter.sendBeforeAction()
+
+    m When "another account signs in and acts a second later"
+    wallet = "0xWalletB"
+    now += 1_000
+    reporter.sendBeforeAction()
+
+    m Then "the same report went again, for the new account"
+    assertEquals(2, repository.sent.size)
+  }
+
+  @Test
+  fun `Another account does not join a report still on its way`() = coScenario { scope ->
+    m Given "one account's report on its way"
+    repository.gate = CompletableDeferred()
+    val reporter = reporter(scope)
+    reporter.sendBeforeAction()
+
+    m When "another account signs in and acts"
+    wallet = "0xWalletB"
+    reporter.sendBeforeAction()
+
+    m Then "a second request was made for it"
+    assertEquals(2, repository.sent.size)
+  }
+
+  @Test
+  fun `A report stuck for half a minute is not waited for again`() = coScenario { scope ->
+    m Given "a report that has been on its way for half a minute"
+    repository.gate = CompletableDeferred()
+    val reporter = reporter(scope)
+    reporter.sendBeforeAction()
+    now += PaERiskReporter.STUCK_AFTER_MILLIS
+
+    m When "the next action comes"
+    val startedAt = scope.currentTime
+    reporter.sendBeforeAction()
+
+    m Then "it did not wait, and no second request was made"
+    assertEquals(0L, scope.currentTime - startedAt)
+    assertEquals(1, repository.sent.size)
   }
 
   @Test
@@ -206,6 +299,7 @@ internal class PaERiskReporterTest {
     val reporter = PaERiskReporter(
       runChecks = { throw IllegalStateException("boom") },
       repository = repository,
+      walletAddress = { wallet },
       appSignature = { null },
       nowMillis = { now },
       scope = scope.backgroundScope,
