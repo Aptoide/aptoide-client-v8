@@ -90,7 +90,8 @@ internal class DefaultPaESessionsRepositoryTest {
       api.startError = httpError(if (code == "UPDATE_REQUIRED") 426 else 403, code)
 
       m When "a session is started"
-      val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
+      val result = repository(StandardTestDispatcher(scope.testScheduler))
+        .startSession("game", integrity = null)
 
       m Then "it fails with that refusal, and nothing goes to Crashlytics"
       val error = result.exceptionOrNull()
@@ -114,7 +115,8 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
+    val result = repository(StandardTestDispatcher(scope.testScheduler))
+      .startSession("game", integrity = null)
 
     m Then "it fails with the HTTP error, which goes to Crashlytics as today"
     assertSame(error, result.exceptionOrNull())
@@ -128,7 +130,8 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
+    val result = repository(StandardTestDispatcher(scope.testScheduler))
+      .startSession("game", integrity = null)
 
     m Then "it fails with that error, which goes to Crashlytics as today"
     assertSame(error, result.exceptionOrNull())
@@ -200,7 +203,8 @@ internal class DefaultPaESessionsRepositoryTest {
     api.startError = error
 
     m When "a session is started"
-    val result = repository(StandardTestDispatcher(scope.testScheduler)).startSession("game", integrity = null)
+    val result = repository(StandardTestDispatcher(scope.testScheduler))
+      .startSession("game", integrity = null)
 
     m Then "it is the HTTP error, reported to Crashlytics"
     assertSame(error, result.exceptionOrNull())
