@@ -14,6 +14,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickSender
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickTemplate
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickUrlSource
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -93,6 +94,7 @@ internal class PaEInstallTrackerTest {
       mmpFailure?.let { throw it }
       mmpClicks += "$packageName $clickId"
     },
+    deviceReport: PaEDeviceReport = PaEDeviceReport.None,
   ) = PaEInstallTracker(
     repository = repository,
     pendingInstalls = pendingInstalls,
@@ -105,7 +107,36 @@ internal class PaEInstallTrackerTest {
     installedGames = installedGames,
     mmpClick = mmpClick,
     scope = scope,
+    deviceReport = deviceReport,
   )
+
+  @Test
+  fun `The device report goes before the click`() = coScenario {
+    m Given "a signed-in user and a game that is not installed"
+    val callsAtReport = mutableListOf<List<String>>()
+    val tracker = tracker(deviceReport = { callsAtReport += repository.calls.toList() })
+
+    m When "the install starts"
+    tracker.start("com.game", fromPaEView = true)
+
+    m Then "the report was asked for once, before any call, and the click followed"
+    assertEquals(listOf(emptyList<String>()), callsAtReport)
+    assertEquals(listOf("click com.game click-1"), repository.calls)
+  }
+
+  @Test
+  fun `An install that sends no click sends no device report`() = coScenario {
+    m Given "a game that is already on the phone"
+    var reports = 0
+    installedGames.installed["com.game"] = evidence
+    val tracker = tracker(deviceReport = { reports++ })
+
+    m When "its install is told"
+    tracker.start("com.game", fromPaEView = true)
+
+    m Then "no report was asked for"
+    assertEquals(0, reports)
+  }
 
   @Test
   fun `The MMP link and the backend click carry the same id`() = coScenario {

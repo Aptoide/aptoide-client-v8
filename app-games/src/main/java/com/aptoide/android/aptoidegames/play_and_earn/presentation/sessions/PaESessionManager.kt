@@ -7,6 +7,7 @@ import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.SessionExpiredException
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.CompletedMissionEvent
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEMissionConfirmations
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
@@ -28,6 +29,7 @@ class PaESessionManager @Inject constructor(
   private val paEPreferencesRepository: PaEPreferencesRepository,
   private val paEAnalytics: PaEAnalytics,
   private val paESessionRefusals: PaESessionRefusals,
+  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
 ) {
 
   val activeSessions = mutableListOf<PaESession>()
@@ -76,6 +78,8 @@ class PaESessionManager @Inject constructor(
     }
     refusalOf(packageName)?.let { return PaESessionStartResult.Refused(it) }
 
+    // AND-960: the backend judges the phone as the session starts, with its latest report.
+    deviceReport.sendBeforeAction()
     val session = paESessionsRepository.startSession(packageName).getOrElse { error ->
       // Only a play-blocking refusal ends anything; a limit is a failure like any other.
       val refusal = error.toPaERefusal()?.takeIf { it.code.blocksPlay }

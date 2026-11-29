@@ -11,6 +11,7 @@ import cm.aptoide.pt.play_and_earn.events.domain.EventType
 import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +64,7 @@ class SignInRewardRepository internal constructor(
   private val walletUnitsRefresher: WalletUnitsRefresher,
   private val bonusRefusal: PaESignInBonusRefusal,
   private val scope: CoroutineScope,
+  private val deviceReport: PaEDeviceReport = PaEDeviceReport.None,
 ) {
 
   @Inject
@@ -72,6 +74,7 @@ class SignInRewardRepository internal constructor(
     getExchangeRateUseCase: GetExchangeRateUseCase,
     walletUnitsRefresher: WalletUnitsRefresher,
     bonusRefusal: PaESignInBonusRefusal,
+    deviceReport: PaEDeviceReport,
   ) : this(
     eventsRepository = eventsRepository,
     paeMissionsRepository = paeMissionsRepository,
@@ -79,6 +82,7 @@ class SignInRewardRepository internal constructor(
     walletUnitsRefresher = walletUnitsRefresher,
     bonusRefusal = bonusRefusal,
     scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    deviceReport = deviceReport,
   )
 
   private val _rewardState = MutableStateFlow<RewardState>(RewardState.Loading)
@@ -190,6 +194,8 @@ class SignInRewardRepository internal constructor(
       _rewardState.value = RewardState.Refused
       return
     }
+    // AND-960: the backend judges the phone as the bonus is claimed, with its latest report.
+    deviceReport.sendBeforeAction()
     // Register the sign in reward claim as a Play & Earn event.
     eventsRepository.submitEvent(
       eventType = EventType.FIRST_SIGN_IN,

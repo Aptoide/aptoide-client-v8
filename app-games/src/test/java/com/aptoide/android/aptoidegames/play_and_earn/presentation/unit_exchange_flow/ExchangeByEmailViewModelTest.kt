@@ -10,6 +10,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -415,13 +416,32 @@ internal class ExchangeByEmailViewModelTest {
     assertEquals(listOf<Throwable>(failure), exceptionHandler.recorded)
   }
 
-  private fun viewModel(savedStateHandle: SavedStateHandle = SavedStateHandle()) =
+  @Test
+  fun `The device report goes before the redeem`() = coScenario {
+    m Given "a user about to redeem"
+    val redeemsAtReport = mutableListOf<Int>()
+    val viewModel = viewModel(deviceReport = { redeemsAtReport += repository.calls.size })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the report was asked for once, before it, and the redeem went through"
+    assertEquals(listOf(0), redeemsAtReport)
+    assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  private fun viewModel(
+    savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  ) =
     ExchangeByEmailViewModel(
       exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
       exceptionHandler = exceptionHandler,
       walletUnitsRefresher = WalletUnitsRefresher(),
       pendingRedeems = pendingRedeems,
       savedStateHandle = savedStateHandle,
+      deviceReport = deviceReport,
     )
 
   private fun httpError(status: Int, code: String, retryAt: String? = null) = HttpException(
