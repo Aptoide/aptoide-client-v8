@@ -6,6 +6,8 @@ import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,9 +17,11 @@ import javax.inject.Singleton
  * the day (UTC), until one that carried a token is accepted, as the backend keeps that verdict
  * for 24 hours. The sessions after it that day go without one.
  *
- * A start that got no token from Google goes without; the next ones do not ask Google again for
- * [RETRY_AFTER_MILLIS], as the tracking loop starts sessions again and again and Google's answer
- * would not change from one poll to the next.
+ * Google is asked at most once per [RETRY_AFTER_MILLIS] per account, whatever came of it: no
+ * token, or a token whose start failed or was refused. The tracking loop starts sessions again
+ * and again (a refused one every minute), and Google's daily quota is for all users together;
+ * the starts in between go without a token. A token is never sent twice: a later start asks
+ * Google for a new one.
  */
 @Singleton
 class PaESessionIntegrity internal constructor(
@@ -40,8 +44,8 @@ class PaESessionIntegrity internal constructor(
     elapsedMillis = SystemClock::elapsedRealtime,
   )
 
-  @Volatile
-  private var lastMiss: Miss? = null
+  /** When Google was last asked for each account (wallet in lower case). */
+  private val lastRequestMillis = ConcurrentHashMap<String, Long>()
 
   /**
    * The token for [packageName]'s session start, or null when it needs none or none could be
@@ -52,6 +56,9 @@ class PaESessionIntegrity internal constructor(
   } catch (e: CancellationException) {
     throw e
   } catch (e: Exception) {
+    Timber.w(e, "Play & Earn session integrity failed")
+    null
+  } catch (e: LinkageError) {
     Timber.w(e, "Play & Earn session integrity failed")
     null
   }
@@ -73,19 +80,15 @@ class PaESessionIntegrity internal constructor(
     val wallet = walletAddress()?.takeUnless { it.isBlank() } ?: return null
     val day = days.today()
     if (days.hasToken(wallet, day)) return null
-    if (lastMiss?.isRecentFor(wallet) == true) return null
+    val account = wallet.lowercase(Locale.ROOT)
+    val now = elapsedMillis()
+    val askedAt = lastRequestMillis[account]
+    if (askedAt != null && now - askedAt in 0 until RETRY_AFTER_MILLIS) return null
 
-    val token = tokens.tokenFor(sessionRequestHash(wallet, packageName))
-    lastMiss = if (token == null) Miss(wallet, elapsedMillis()) else null
+    lastRequestMillis[account] = now
+    val token = tokens.tokenBoundTo(wallet, sessionRequestHash(wallet, packageName), walletAddress)
     return token?.let { SessionToken(it, wallet, day) }
   }
-
-  private fun Miss.isRecentFor(wallet: String): Boolean =
-    this.wallet.equals(wallet, ignoreCase = true) &&
-      elapsedMillis() - atMillis in 0 until RETRY_AFTER_MILLIS
-
-  /** The last start that got no token from Google: whose, and when. */
-  private class Miss(val wallet: String, val atMillis: Long)
 
   /** A token for one session start, and the account and day it counts for. */
   class SessionToken internal constructor(

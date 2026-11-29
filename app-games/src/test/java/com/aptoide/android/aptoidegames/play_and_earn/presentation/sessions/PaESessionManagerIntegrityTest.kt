@@ -1,6 +1,9 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissions
@@ -25,6 +28,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PlayTimeMissionChecker
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.FlakyPreferencesDataStore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -43,6 +47,7 @@ internal class PaESessionManagerIntegrityTest {
 
   private class FakeSessionsRepository : PaESessionsRepository {
     var startFailure: Throwable? = null
+    var sessionId: String? = null
     val starts = mutableListOf<Pair<String, PaEIntegrityToken?>>() // game, integrity
 
     override suspend fun startSession(
@@ -51,7 +56,9 @@ internal class PaESessionManagerIntegrityTest {
     ): Result<SessionStartInfo> {
       starts += packageName to integrity
       return startFailure?.let { Result.failure(it) }
-        ?: Result.success(SessionStartInfo(sessionId = "session-${starts.size}", ttl = 180))
+        ?: Result.success(
+          SessionStartInfo(sessionId = sessionId ?: "session-${starts.size}", ttl = 180)
+        )
     }
 
     override suspend fun heartbeatSession(
@@ -79,7 +86,6 @@ internal class PaESessionManagerIntegrityTest {
     override suspend fun markMissionAsCompleted(packageName: String, missionTitle: String) = Unit
   }
 
-
   private val sessions = FakeSessionsRepository()
   private val missions = FakeMissionsRepository()
   private val tokens = FakeIntegrityTokens()
@@ -88,7 +94,8 @@ internal class PaESessionManagerIntegrityTest {
   // Noon, UTC.
   private var wallClock = TimeUnit.DAYS.toMillis(20_000) + TimeUnit.HOURS.toMillis(12)
   private var elapsed = 1_000_000L
-  private val days = PaEIntegrityDays(InMemoryPreferencesDataStore(), nowMillis = { wallClock })
+  private val daysStore = FlakyPreferencesDataStore()
+  private val days = PaEIntegrityDays(daysStore, nowMillis = { wallClock })
 
   private fun manager(
     integrityTokens: PaEIntegrityTokens = tokens,
@@ -124,19 +131,21 @@ internal class PaESessionManagerIntegrityTest {
   }
 
   @Test
-  fun `The next session the same day carries none and asks Google nothing`() = coScenario {
-    m Given "today's first session started with a token"
-    val manager = manager()
-    manager.createSession(GAME)
+  fun `After an accepted start with a token the next one that day does not ask Google`() =
+    coScenario {
+      m Given "today's first session started with a token"
+      val manager = manager()
+      manager.createSession(GAME)
 
-    m When "another game's session starts later the same day"
-    wallClock += TimeUnit.HOURS.toMillis(11)
-    manager.createSession(OTHER_GAME)
+      m When "another game's session starts later the same day, long after the back-off"
+      wallClock += TimeUnit.HOURS.toMillis(11)
+      elapsed += TimeUnit.HOURS.toMillis(11)
+      manager.createSession(OTHER_GAME)
 
-    m Then "Google was asked once, and the second start carried no token"
-    assertEquals(1, tokens.asked.size)
-    assertEquals(OTHER_GAME to null, sessions.starts.last())
-  }
+      m Then "Google was asked once, and the second start carried no token"
+      assertEquals(1, tokens.asked.size)
+      assertEquals(OTHER_GAME to null, sessions.starts.last())
+    }
 
   @Test
   fun `A new day in UTC asks again`() = coScenario {
@@ -145,8 +154,9 @@ internal class PaESessionManagerIntegrityTest {
     val manager = manager()
     manager.createSession(GAME)
 
-    m When "the next session starts just after midnight UTC"
+    m When "the next session starts just after midnight UTC, after the back-off"
     wallClock += 1
+    elapsed += PaESessionIntegrity.RETRY_AFTER_MILLIS
     manager.createSession(OTHER_GAME)
 
     m Then "it carries a new token"
@@ -161,7 +171,7 @@ internal class PaESessionManagerIntegrityTest {
     manager.createSession(GAME)
 
     m When "the user signs in with another wallet and a session starts"
-    wallet = "0x2222222222222222222222222222222222222222"
+    wallet = OTHER_WALLET
     manager.createSession(OTHER_GAME)
 
     m Then "a token was asked for the new account's hash and carried"
@@ -192,23 +202,124 @@ internal class PaESessionManagerIntegrityTest {
   }
 
   @Test
-  fun `A start that carried a token but failed does not count for the day`() = coScenario {
-    m Given "a start with a token that the backend did not accept"
+  fun `A start that carried a token but failed asks Google again only after the back-off`() =
+    coScenario {
+      m Given "a start with a token that the backend did not accept"
+      val manager = manager()
+      sessions.startFailure = IOException("offline")
+      manager.createSession(GAME)
+
+      m When "the polls start it again just before the back-off ends, then at its end"
+      elapsed += PaESessionIntegrity.RETRY_AFTER_MILLIS - 1
+      manager.createSession(GAME)
+      val askedBefore = tokens.asked.size
+      sessions.startFailure = null
+      elapsed += 1
+      manager.createSession(GAME)
+
+      m Then "the start inside the back-off carried none and asked nothing; then a new token"
+      assertEquals(1, askedBefore)
+      assertEquals(
+        listOf(
+          GAME to PaEIntegrityToken("token-1", APP),
+          GAME to null,
+          GAME to PaEIntegrityToken("token-2", APP),
+        ),
+        sessions.starts
+      )
+      assertNotEquals(sessions.starts[0].second, sessions.starts[2].second)
+    }
+
+  @Test
+  fun `The back-off is per account`() = coScenario {
+    m Given "a start for one account that got no token from Google"
+    tokens.answers = false
     val manager = manager()
-    sessions.startFailure = IOException("offline")
     manager.createSession(GAME)
 
-    m When "the next poll starts the session again"
+    m When "another account signs in and a session starts at once"
+    tokens.answers = true
+    wallet = OTHER_WALLET
+    manager.createSession(OTHER_GAME)
+
+    m Then "Google was asked for the other account at once, and its start carried the token"
+    assertEquals(sessionRequestHash(OTHER_WALLET, OTHER_GAME), tokens.asked.last())
+    assertEquals(OTHER_GAME to PaEIntegrityToken("token-2", APP), sessions.starts.last())
+  }
+
+  @Test
+  fun `A refused start that carried a token does not count for the day`() = coScenario {
+    m Given "a start with a token refused for the game's region"
+    val manager = manager()
+    sessions.startFailure =
+      PaERefusalException(PaERefusal(PaERefusalCode.REGION_NOT_SUPPORTED))
+    manager.createSession(GAME)
+
+    m When "another game starts after the back-off"
     sessions.startFailure = null
+    elapsed += PaESessionIntegrity.RETRY_AFTER_MILLIS
+    manager.createSession(OTHER_GAME)
+
+    m Then "it asks for a new token and carries it"
+    assertEquals(OTHER_GAME to PaEIntegrityToken("token-2", APP), sessions.starts.last())
+  }
+
+  @Test
+  fun `A start answered without a session id does not count for the day`() = coScenario {
+    m Given "a start with a token answered with a blank session id"
+    val manager = manager()
+    sessions.sessionId = ""
     manager.createSession(GAME)
 
-    m Then "that start asks for a new token and carries it, never the first one again"
-    assertEquals(2, tokens.asked.size)
-    assertEquals(
-      listOf(GAME to PaEIntegrityToken("token-1", APP), GAME to PaEIntegrityToken("token-2", APP)),
-      sessions.starts
-    )
-    assertNotEquals(sessions.starts[0].second, sessions.starts[1].second)
+    m When "the game starts again after the back-off"
+    sessions.sessionId = null
+    elapsed += PaESessionIntegrity.RETRY_AFTER_MILLIS
+    manager.createSession(GAME)
+
+    m Then "it asks for a new token and carries it"
+    assertEquals(GAME to PaEIntegrityToken("token-2", APP), sessions.starts.last())
+  }
+
+  @Test
+  fun `A token for an account that signed out meanwhile is not sent`() = coScenario {
+    m Given "Google answering while the user switches to another account"
+    tokens.beforeAnswer = { wallet = OTHER_WALLET }
+    val manager = manager()
+
+    m When "a session starts"
+    val result = manager.createSession(GAME)
+
+    m Then "it started without the token, which belongs to the first account"
+    assertEquals(PaESessionStartResult.Started, result)
+    assertEquals(listOf(GAME to null), sessions.starts)
+  }
+
+  @Test
+  fun `A token source that throws does not stop the start`() = coScenario {
+    m Given "a token source that breaks its promise never to throw"
+    tokens.failure = IllegalStateException("boom")
+    val manager = manager()
+
+    m When "a session starts"
+    val result = manager.createSession(GAME)
+
+    m Then "it started without a token"
+    assertEquals(PaESessionStartResult.Started, result)
+    assertEquals(listOf(GAME to null), sessions.starts)
+  }
+
+  @Test
+  fun `A day that cannot be stored does not fail the start`() = coScenario {
+    m Given "a store that cannot be written"
+    daysStore.failWrites = true
+    val manager = manager()
+
+    m When "a session starts with a token"
+    val result = manager.createSession(GAME)
+
+    m Then "it started with the token"
+    assertEquals(PaESessionStartResult.Started, result)
+    assertEquals(listOf(GAME to PaEIntegrityToken("token-1", APP)), sessions.starts)
   }
 
   @Test
@@ -249,6 +360,7 @@ internal class PaESessionManagerIntegrityTest {
     const val OTHER_GAME = "com.example.other"
     const val THIRD_GAME = "com.example.third"
     const val WALLET = "0xAbCdEf0123456789abcdef0123456789ABCDEF01"
+    const val OTHER_WALLET = "0x2222222222222222222222222222222222222222"
     const val APP = "cm.aptoide.pt.dev"
   }
 }
