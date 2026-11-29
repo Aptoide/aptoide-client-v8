@@ -29,6 +29,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import retrofit2.HttpException
@@ -515,8 +516,9 @@ internal class ExchangeByEmailViewModelTest {
     m When "the user retries"
     viewModel.retry()
 
-    m Then "the retry carries a new token, bound to the same request id"
+    m Then "the retry carries a new token, never the first one again, bound to the same id"
     assertEquals(List(2) { redeemRequestHash(WALLET, "id-1") }, tokens.asked)
+    assertNotEquals(repository.integrities[0], repository.integrities[1])
     assertEquals(
       listOf(PaEIntegrityToken("token-1", APP), PaEIntegrityToken("token-2", APP)),
       repository.integrities

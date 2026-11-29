@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.currentTime
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -213,9 +214,13 @@ internal class PaESessionManagerIntegrityTest {
     sessions.startFailure = null
     manager.createSession(GAME)
 
-    m Then "that start asks for a new token and carries it"
+    m Then "that start asks for a new token and carries it, never the first one again"
     assertEquals(2, tokens.asked.size)
-    assertEquals(GAME to PaEIntegrityToken("token-2", APP), sessions.starts.last())
+    assertEquals(
+      listOf(GAME to PaEIntegrityToken("token-1", APP), GAME to PaEIntegrityToken("token-2", APP)),
+      sessions.starts
+    )
+    assertNotEquals(sessions.starts[0].second, sessions.starts[1].second)
   }
 
   @Test

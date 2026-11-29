@@ -16,6 +16,7 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CompletableDeferred
@@ -34,9 +35,14 @@ internal class FakeEventsRepository : EventsRepository {
   val results = ArrayDeque<Result<Unit>>()
   var gate: CompletableDeferred<Unit>? = null
   var sent = 0
+  val integrities = mutableListOf<PaEIntegrityToken?>()
 
-  override suspend fun submitEvent(eventType: EventType): Result<Unit> {
+  override suspend fun submitEvent(
+    eventType: EventType,
+    integrity: PaEIntegrityToken?,
+  ): Result<Unit> {
     sent++
+    integrities += integrity
     gate?.await()
     return results.removeFirstOrNull() ?: Result.success(Unit)
   }
@@ -116,6 +122,8 @@ internal fun TestScope.signInRewardRepository(
   events: EventsRepository,
   bonusRefusal: PaESignInBonusRefusal,
   deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  integrityTokens: PaEIntegrityTokens = PaEIntegrityTokens.None,
+  walletAddress: String? = "0xAbCdEf0123456789abcdef0123456789ABCDEF01",
 ) = SignInRewardRepository(
   eventsRepository = events,
   paeMissionsRepository = FakeSignInMissionsRepository(),
@@ -126,4 +134,6 @@ internal fun TestScope.signInRewardRepository(
     backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
   ),
   deviceReport = deviceReport,
+  walletAddress = { walletAddress },
+  integrityTokens = integrityTokens,
 )

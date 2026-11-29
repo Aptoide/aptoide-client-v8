@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
@@ -9,14 +10,18 @@ import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventsRepository
 import cm.aptoide.pt.play_and_earn.events.domain.EventType
 import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
+import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.bonusRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -65,6 +70,8 @@ class SignInRewardRepository internal constructor(
   private val bonusRefusal: PaESignInBonusRefusal,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
+  private val walletAddress: suspend () -> String?,
+  private val integrityTokens: PaEIntegrityTokens,
 ) {
 
   @Inject
@@ -75,6 +82,8 @@ class SignInRewardRepository internal constructor(
     walletUnitsRefresher: WalletUnitsRefresher,
     bonusRefusal: PaESignInBonusRefusal,
     deviceReport: PaEDeviceReport,
+    walletCoreDataSource: WalletCoreDataSource,
+    integrityTokens: PaEIntegrityTokens,
   ) : this(
     eventsRepository = eventsRepository,
     paeMissionsRepository = paeMissionsRepository,
@@ -83,6 +92,8 @@ class SignInRewardRepository internal constructor(
     bonusRefusal = bonusRefusal,
     scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
     deviceReport = deviceReport,
+    walletAddress = walletCoreDataSource::getCurrentWalletAddress,
+    integrityTokens = integrityTokens,
   )
 
   private val _rewardState = MutableStateFlow<RewardState>(RewardState.Loading)
@@ -194,11 +205,18 @@ class SignInRewardRepository internal constructor(
       _rewardState.value = RewardState.Refused
       return
     }
-    // AND-960: the backend judges the phone as the bonus is claimed, with its latest report.
-    deviceReport.sendBeforeAction()
+    // The backend judges the phone as the bonus is claimed, with its latest report (AND-960)
+    // and a new Play Integrity token (AND-961): every claim asks Google again, as a token is
+    // used once. Both at once: the claim waits for the slower of the two, not for their sum.
+    // Neither blocks this (main) thread: both suspend.
+    val integrity = coroutineScope {
+      launch { deviceReport.sendBeforeAction() }
+      bonusIntegrityToken()
+    }
     // Register the sign in reward claim as a Play & Earn event.
     eventsRepository.submitEvent(
       eventType = EventType.FIRST_SIGN_IN,
+      integrity = integrity,
     ).onSuccess {
       // Claiming grants units on the backend — refresh the toolbar balance.
       walletUnitsRefresher.invalidate()
@@ -248,6 +266,13 @@ class SignInRewardRepository internal constructor(
     softly("forget the sign-in bonus refusal", Unit) { bonusRefusal.clear() }
     return false
   }
+
+  /** Google's token for this account's bonus claim; null when signed out or none came. */
+  private suspend fun bonusIntegrityToken(): PaEIntegrityToken? =
+    softly("get a Play Integrity token for the sign-in bonus", null) {
+      walletAddress()?.takeUnless { it.isBlank() }
+        ?.let { integrityTokens.tokenFor(bonusRequestHash(it)) }
+    }
 
   // A store that cannot be read refuses nothing: the bonus is offered and asked for as before.
   private suspend fun isRefused(): Boolean =

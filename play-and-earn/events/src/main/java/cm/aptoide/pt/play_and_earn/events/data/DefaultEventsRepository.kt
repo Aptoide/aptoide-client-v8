@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.events.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
 import cm.aptoide.pt.aptoide_network.play_and_earn.reportUnlessPaERefusal
 import cm.aptoide.pt.exception_handler.ExceptionHandler
@@ -24,10 +25,19 @@ internal class DefaultEventsRepository @Inject constructor(
   private val gson = Gson()
 
   override suspend fun submitEvent(
-    eventType: EventType
+    eventType: EventType,
+    integrity: PaEIntegrityToken?,
   ): Result<Unit> = withContext(dispatcher) {
     try {
-      eventsApi.submitEvent(SubmitEventRequestJson(eventType = eventType))
+      // AND-961: the sign-in bonus is the only event a token goes with.
+      val carried = integrity?.takeIf { eventType == EventType.FIRST_SIGN_IN }
+      eventsApi.submitEvent(
+        SubmitEventRequestJson(
+          eventType = eventType,
+          integrityToken = carried?.token,
+          integrityPackage = carried?.packageName,
+        )
+      )
       Result.success(Unit)
     } catch (e: HttpException) {
       if (e.code() == HttpURLConnection.HTTP_CONFLICT) {
