@@ -39,6 +39,7 @@ palette = "1.0.0"
 credentials = "1.5.0"
 googleId = "1.2.0"
 playServicesAuth = "21.5.1"
+playIntegrity = "1.6.0"
 constraintLayoutCompose = "1.1.1"
 lifecycleService = "2.10.0"
 media3 = "1.10.1"
@@ -124,6 +125,7 @@ credentials = { module = "androidx.credentials:credentials", version.ref = "cred
 credentials-playServices = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 googleId = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleId" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
+play-integrity = { module = "com.google.android.play:integrity", version.ref = "playIntegrity" }
 constraintLayout-compose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintLayoutCompose" }
 lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "lifecycleService" }
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
