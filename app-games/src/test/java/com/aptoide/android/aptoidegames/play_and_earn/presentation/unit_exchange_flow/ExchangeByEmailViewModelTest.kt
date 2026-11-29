@@ -10,10 +10,9 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityGateway
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityTokenProvider
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.FakeIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PlayIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.hangingIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
@@ -22,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -472,18 +472,8 @@ internal class ExchangeByEmailViewModelTest {
 
   // ------------------------------------------------------------------- integrity (AND-961)
 
-  /** Google, faked: a new token per request, or none while [answers] is false. */
-  private class FakeTokens : PaEIntegrityTokens {
-    val asked = mutableListOf<String>()
-    var answers = true
 
-    override suspend fun tokenFor(requestHash: String): PaEIntegrityToken? {
-      asked += requestHash
-      return if (answers) PaEIntegrityToken("token-${asked.size}", APP) else null
-    }
-  }
-
-  private val tokens = FakeTokens()
+  private val tokens = FakeIntegrityTokens()
 
   @Test
   fun `Every redeem carries a token for its own request id`() = coScenario {
@@ -556,17 +546,8 @@ internal class ExchangeByEmailViewModelTest {
   fun `A token request that hangs delays the redeem by 10 seconds at most`() =
     coScenario { scope ->
       m Given "Google never answering"
-      val hanging = object : IntegrityGateway {
-        override suspend fun prepare(cloudProjectNumber: Long) =
-          IntegrityTokenProvider { CompletableDeferred<String>().await() }
-      }
       val viewModel = viewModel(
-        integrityTokens = PlayIntegrityTokens(
-          cloudProjectNumber = 1L,
-          isPlayServicesAvailable = { true },
-          gateway = hanging,
-          appPackage = APP,
-        )
+        integrityTokens = hangingIntegrityTokens { scope.currentTime }
       )
 
       m When "the user redeems, and 10 seconds pass"

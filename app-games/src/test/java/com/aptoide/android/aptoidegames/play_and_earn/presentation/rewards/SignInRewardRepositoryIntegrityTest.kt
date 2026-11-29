@@ -3,15 +3,14 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityGateway
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityTokenProvider
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.FakeIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PlayIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.bonusRequestHash
-import kotlinx.coroutines.CompletableDeferred
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.hangingIntegrityTokens
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -23,19 +22,9 @@ import java.io.IOException
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class SignInRewardRepositoryIntegrityTest {
 
-  /** Google, faked: a new token per request, or none while [answers] is false. */
-  private class FakeTokens : PaEIntegrityTokens {
-    val asked = mutableListOf<String>()
-    var answers = true
-
-    override suspend fun tokenFor(requestHash: String): PaEIntegrityToken? {
-      asked += requestHash
-      return if (answers) PaEIntegrityToken("token-${asked.size}", APP) else null
-    }
-  }
 
   private val events = FakeEventsRepository()
-  private val tokens = FakeTokens()
+  private val tokens = FakeIntegrityTokens()
   private val bonusRefusal = PaESignInBonusRefusal(
     dataStore = FlakyPreferencesDataStore(),
     nowMillis = { 1_000_000L },
@@ -93,20 +82,11 @@ internal class SignInRewardRepositoryIntegrityTest {
   fun `A token request that hangs delays the claim by 10 seconds at most`() =
     coScenario { scope ->
       m Given "Google never answering, and a device report that takes 3 seconds"
-      val hanging = object : IntegrityGateway {
-        override suspend fun prepare(cloudProjectNumber: Long) =
-          IntegrityTokenProvider { CompletableDeferred<String>().await() }
-      }
       val repository = scope.signInRewardRepository(
         events = events,
         bonusRefusal = bonusRefusal,
         deviceReport = { delay(3_000) },
-        integrityTokens = PlayIntegrityTokens(
-          cloudProjectNumber = 1L,
-          isPlayServicesAvailable = { true },
-          gateway = hanging,
-          appPackage = APP,
-        ),
+        integrityTokens = hangingIntegrityTokens { scope.currentTime },
       )
 
       m When "the user claims the bonus, and 10 seconds pass"

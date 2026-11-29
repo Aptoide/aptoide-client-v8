@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.domain.integrity
 
 import android.content.Context
+import android.os.SystemClock
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.google.android.gms.common.ConnectionResult
@@ -58,7 +59,9 @@ internal class IntegrityProviderInvalidException(cause: Throwable? = null) :
 /**
  * Asks Google Play for tokens with the Standard API. The provider is prepared on the first
  * request and kept for the process; one that expired is prepared again once, and the request
- * retried once. Everything stops at [TIMEOUT_MILLIS]: the user's action does not wait longer.
+ * retried once. Everything stops at [TIMEOUT_MILLIS], the wait for a provider being prepared
+ * by another caller included: the user's action does not wait longer. After a failure nothing is
+ * asked of Google for [COOL_DOWN_MILLIS]; a token clears that.
  *
  * Nothing is asked of Google while the build has no Cloud project number (0) or the phone has
  * no Google Play services.
@@ -69,6 +72,7 @@ class PlayIntegrityTokens internal constructor(
   private val isPlayServicesAvailable: suspend () -> Boolean,
   private val gateway: IntegrityGateway,
   private val appPackage: String,
+  private val elapsedMillis: () -> Long,
 ) : PaEIntegrityTokens {
 
   @Inject
@@ -83,32 +87,53 @@ class PlayIntegrityTokens internal constructor(
     gateway = PlayIntegrityGateway(context),
     // The id the app is installed with, as Google sees it: what the backend decodes with.
     appPackage = context.packageName,
+    // Not the wall clock: the user can change that one.
+    elapsedMillis = SystemClock::elapsedRealtime,
   )
 
   private val mutex = Mutex()
   private var provider: IntegrityTokenProvider? = null
 
+  @Volatile
+  private var failedAtMillis: Long? = null
+
   override suspend fun tokenFor(requestHash: String): PaEIntegrityToken? {
     if (cloudProjectNumber <= 0L) return null
-    var answered = false
+    if (isCoolingDown()) return null
+    var failed = true
     val token = withTimeoutOrNull(TIMEOUT_MILLIS) {
       try {
-        if (isPlayServicesAvailable()) {
+        // The wait for the provider being prepared counts too: it is inside the limit.
+        val token = if (isPlayServicesAvailable()) {
           PaEIntegrityToken(token = requestToken(requestHash), packageName = appPackage)
         } else {
           null
         }
+        failed = false
+        token
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
         // Not the token, not the hash: only what went wrong.
         Timber.w(e, "Play Integrity token unavailable")
         null
-      }.also { answered = true }
+      } catch (e: LinkageError) {
+        // A phone whose Play classes are missing or not the ones this app was built with.
+        Timber.w(e, "Play Integrity token unavailable")
+        null
+      }
     }
-    if (!answered) Timber.w("Play Integrity token not ready in time")
+    if (failed) {
+      if (token == null) Timber.w("Play Integrity token unavailable or not ready in time")
+      failedAtMillis = elapsedMillis()
+    } else if (token != null) {
+      failedAtMillis = null
+    }
     return token
   }
+
+  private fun isCoolingDown(): Boolean =
+    failedAtMillis?.let { elapsedMillis() - it in 0 until COOL_DOWN_MILLIS } == true
 
   private suspend fun requestToken(requestHash: String): String {
     val current = providerOrNew(stale = null)
@@ -131,5 +156,12 @@ class PlayIntegrityTokens internal constructor(
 
   internal companion object {
     const val TIMEOUT_MILLIS = 10_000L
+
+    /**
+     * After a failed or timed-out prepare or request, how long Google is not called again (every
+     * caller gets no token at once): Google allows about 5 prepares a minute, and a prepare that
+     * timed out goes on in the background.
+     */
+    const val COOL_DOWN_MILLIS = 60_000L
   }
 }

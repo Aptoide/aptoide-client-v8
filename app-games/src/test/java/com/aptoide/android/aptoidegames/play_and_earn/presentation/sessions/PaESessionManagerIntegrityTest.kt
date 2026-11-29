@@ -14,11 +14,10 @@ import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityGateway
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.IntegrityTokenProvider
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.FakeIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaESessionIntegrity
-import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PlayIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.hangingIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.sessionRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
@@ -26,7 +25,6 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PlayTimeMissionChecker
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -81,20 +79,10 @@ internal class PaESessionManagerIntegrityTest {
     override suspend fun markMissionAsCompleted(packageName: String, missionTitle: String) = Unit
   }
 
-  /** Google, faked: a token per request, or none while [answers] is false. */
-  private class FakeTokens : PaEIntegrityTokens {
-    val asked = mutableListOf<String>()
-    var answers = true
-
-    override suspend fun tokenFor(requestHash: String): PaEIntegrityToken? {
-      asked += requestHash
-      return if (answers) PaEIntegrityToken("token-${asked.size}", APP) else null
-    }
-  }
 
   private val sessions = FakeSessionsRepository()
   private val missions = FakeMissionsRepository()
-  private val tokens = FakeTokens()
+  private val tokens = FakeIntegrityTokens()
   private var wallet: String? = WALLET
 
   // Noon, UTC.
@@ -227,17 +215,8 @@ internal class PaESessionManagerIntegrityTest {
   fun `A token request that hangs delays the start by 10 seconds at most`() =
     coScenario { scope ->
       m Given "Google never answering, and a device report that takes 3 seconds"
-      val hanging = object : IntegrityGateway {
-        override suspend fun prepare(cloudProjectNumber: Long) =
-          IntegrityTokenProvider { CompletableDeferred<String>().await() }
-      }
       val manager = manager(
-        integrityTokens = PlayIntegrityTokens(
-          cloudProjectNumber = 1L,
-          isPlayServicesAvailable = { true },
-          gateway = hanging,
-          appPackage = APP,
-        ),
+        integrityTokens = hangingIntegrityTokens { scope.currentTime },
         deviceReport = { delay(3_000) },
       )
       val startedAt = scope.currentTime

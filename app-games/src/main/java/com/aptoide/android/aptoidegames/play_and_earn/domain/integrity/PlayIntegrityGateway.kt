@@ -9,8 +9,9 @@ import com.google.android.play.core.integrity.model.StandardIntegrityErrorCode
 import kotlinx.coroutines.tasks.await
 
 /**
- * Google's Standard Integrity API as it is: no rules here, they are in [PlayIntegrityTokens].
- * Google's tasks run off the main thread; awaiting them does not block.
+ * Google's Standard Integrity API as it is, untested: the rules are in [PlayIntegrityTokens], and
+ * which error code means an expired provider is [isProviderInvalid]. Google's tasks run off the
+ * main thread; awaiting them does not block.
  */
 internal class PlayIntegrityGateway(private val context: Context) : IntegrityGateway {
 
@@ -30,11 +31,13 @@ internal class PlayIntegrityGateway(private val context: Context) : IntegrityGat
             .build()
         ).await().token()
       } catch (e: StandardIntegrityException) {
-        if (e.errorCode == StandardIntegrityErrorCode.INTEGRITY_TOKEN_PROVIDER_INVALID) {
-          throw IntegrityProviderInvalidException(e)
-        }
+        if (isProviderInvalid(e.errorCode)) throw IntegrityProviderInvalidException(e)
         throw e
       }
     }
   }
 }
+
+/** Whether Google's [errorCode] means the provider expired and a new one must be prepared. */
+internal fun isProviderInvalid(errorCode: Int): Boolean =
+  errorCode == StandardIntegrityErrorCode.INTEGRITY_TOKEN_PROVIDER_INVALID
