@@ -13,4 +13,11 @@ internal data class ExchangeUnitsRequestJson(
   // AND-961: both or neither, left out of the JSON (Gson skips nulls) when there is no token.
   @SerializedName("integrity_token") val integrityToken: String?,
   @SerializedName("integrity_package") val integrityPackage: String?,
-)
+) {
+
+  // Never the token (AND-961), nor the user's e-mail.
+  override fun toString(): String = "ExchangeUnitsRequestJson(email=<redacted>, " +
+    "redeemType=$redeemType, requestId=$requestId, " +
+    "integrityToken=${if (integrityToken == null) "null" else "<redacted>"}, " +
+    "integrityPackage=$integrityPackage)"
+}

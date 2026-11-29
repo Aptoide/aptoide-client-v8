@@ -24,6 +24,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -294,6 +295,20 @@ internal class DefaultPaESessionsRepositoryTest {
         json
       )
     }
+
+  @Test
+  fun `A session start body never prints its token or the device id`() = coScenario {
+    m Given "a session start body with a token"
+    val body = SessionStartRequestData("game", "fcm-device-id", "token-secret", "cm.aptoide.pt")
+
+    m When "it is printed, as a log line would"
+    val printed = body.toString()
+
+    m Then "neither the token nor the device id is in it; the game and package are"
+    assertFalse("token-secret" in printed, printed)
+    assertFalse("fcm-device-id" in printed, printed)
+    assertTrue("game" in printed && "cm.aptoide.pt" in printed, printed)
+  }
 
   private fun httpError(status: Int, code: String) = HttpException(
     Response.error<Any>(

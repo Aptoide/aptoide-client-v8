@@ -10,6 +10,7 @@ import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -122,6 +123,26 @@ internal class DefaultExchangeRepositoryTest {
         json
       )
     }
+
+  @Test
+  fun `A redeem body never prints its token or the e-mail`() = coScenario {
+    m Given "a redeem body with a token"
+    val body = ExchangeUnitsRequestJson(
+      "user@example.com",
+      RedeemType.ROBLOX_ROBUX,
+      "id-1",
+      integrityToken = "token-secret",
+      integrityPackage = "cm.aptoide.pt",
+    )
+
+    m When "it is printed, as a log line would"
+    val printed = body.toString()
+
+    m Then "neither the token nor the e-mail is in it; the type, id and package are"
+    assertFalse("token-secret" in printed, printed)
+    assertFalse("user@example.com" in printed, printed)
+    assertTrue("ROBLOX_ROBUX" in printed && "id-1" in printed && "cm.aptoide.pt" in printed)
+  }
 
   @Test
   fun `A cancelled redeem stays cancelled`() = coScenario {

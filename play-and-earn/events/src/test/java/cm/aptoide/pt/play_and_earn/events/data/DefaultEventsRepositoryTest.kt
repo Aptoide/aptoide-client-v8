@@ -20,6 +20,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -287,6 +288,19 @@ internal class DefaultEventsRepositoryTest {
         json
       )
     }
+
+  @Test
+  fun `An event body never prints its token`() = coScenario {
+    m Given "a sign-in bonus body with a token"
+    val body = SubmitEventRequestJson(EventType.FIRST_SIGN_IN, "token-secret", "cm.aptoide.pt")
+
+    m When "it is printed, as a log line would"
+    val printed = body.toString()
+
+    m Then "the token is not in it; the event type and package are"
+    assertFalse("token-secret" in printed, printed)
+    assertTrue("FIRST_SIGN_IN" in printed && "cm.aptoide.pt" in printed, printed)
+  }
 
   private fun repository(scope: TestScope) = DefaultEventsRepository(
     eventsApi = api,
