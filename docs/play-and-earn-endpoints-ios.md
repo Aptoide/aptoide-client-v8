@@ -261,6 +261,11 @@ Play Integrity).
   `PLAY_INTEGRITY_CLOUD_PROJECT`, empty by default), the start goes without a token: it is never
   blocked or failed by this.
 - **A token is used once**: Google answers a token only once, so a retry asks for a new one.
+- **Never the same token twice** (all three calls: session start, sign-in bonus 3.6, redeem 3.7).
+  When a request that carried a token fails for any reason (network error, timeout, `5xx`, a
+  refusal) and the app sends it again, the new request carries a new token from Google, or none.
+  The app never keeps a token to send it again; the only repeat is OkHttp's own resend of the same
+  HTTP attempt after a dropped connection, which the app does not control.
 
 #### `POST /api/v1/sessions/heartbeat`
 
@@ -327,6 +332,17 @@ Auth **required**. Query: `guest_id` **required**.
 
 Body: `{ "event_type": "FIRST_SIGN_IN", "package_name": null }` (`package_name` optional; Android
 omits it). `FIRST_SIGN_IN` is the only event type today.
+
+**Play Integrity token (AND-961).** The sign-in bonus claim (`FIRST_SIGN_IN`) also carries
+`integrity_token` and `integrity_package`, as the session start does (3.5): both together or
+neither, left out of the body without a token. Any other event type carries neither. The bonus is
+where most of the money goes, and a new account can claim it before any session.
+
+- `requestHash` = lower-case hex SHA-256 of the UTF-8 string
+  `pae-bonus:<wallet address, lower case, with 0x>`.
+- Asked for before **every** claim attempt: a claim tried again after a failure asks Google for a
+  new token. The app waits for Google 10 seconds at most, at the same time as the device report of
+  3.10; without a token the claim goes all the same.
 
 Responses:
 
