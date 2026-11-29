@@ -103,13 +103,46 @@ internal class SignInRewardRepositoryIntegrityTest {
     }
 
   @Test
+  fun `A token for an account that signed out meanwhile is not sent`() = coScenario { scope ->
+    m Given "Google answering while the user switches to another account"
+    var wallet = WALLET
+    tokens.beforeAnswer = { wallet = "0x2222222222222222222222222222222222222222" }
+    val repository = scope.signInRewardRepository(
+      events = events,
+      bonusRefusal = bonusRefusal,
+      integrityTokens = tokens,
+      walletAddress = { wallet },
+    )
+
+    m When "the user claims the bonus"
+    repository.claimReward(repository.unclaimed.reward)
+
+    m Then "the claim went without the token, which belongs to the first account"
+    assertEquals(listOf<PaEIntegrityToken?>(null), events.integrities)
+  }
+
+  @Test
+  fun `A token source that throws does not stop the claim`() = coScenario { scope ->
+    m Given "a token source that breaks its promise never to throw"
+    tokens.failure = IllegalStateException("boom")
+    val repository = scope.signInRewardRepository(events, bonusRefusal, integrityTokens = tokens)
+
+    m When "the user claims the bonus"
+    repository.claimReward(repository.unclaimed.reward)
+
+    m Then "the claim went without a token and the bonus is claimed"
+    assertEquals(listOf<PaEIntegrityToken?>(null), events.integrities)
+    assertEquals(RewardState.Claimed, repository.rewardState.value)
+  }
+
+  @Test
   fun `Signed out nothing is asked of Google`() = coScenario { scope ->
     m Given "no wallet signed in"
     val repository = scope.signInRewardRepository(
       events = events,
       bonusRefusal = bonusRefusal,
       integrityTokens = tokens,
-      walletAddress = null,
+      walletAddress = { null },
     )
 
     m When "a claim is made"

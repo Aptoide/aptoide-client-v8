@@ -123,7 +123,7 @@ internal fun TestScope.signInRewardRepository(
   bonusRefusal: PaESignInBonusRefusal,
   deviceReport: PaEDeviceReport = PaEDeviceReport.None,
   integrityTokens: PaEIntegrityTokens = PaEIntegrityTokens.None,
-  walletAddress: String? = "0xAbCdEf0123456789abcdef0123456789ABCDEF01",
+  walletAddress: suspend () -> String? = { "0xAbCdEf0123456789abcdef0123456789ABCDEF01" },
 ) = SignInRewardRepository(
   eventsRepository = events,
   paeMissionsRepository = FakeSignInMissionsRepository(),
@@ -134,6 +134,6 @@ internal fun TestScope.signInRewardRepository(
     backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
   ),
   deviceReport = deviceReport,
-  walletAddress = { walletAddress },
+  walletAddress = walletAddress,
   integrityTokens = integrityTokens,
 )

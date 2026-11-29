@@ -15,6 +15,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.tokenForAccount
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.toRedeemType
@@ -167,10 +168,7 @@ class ExchangeByEmailViewModel internal constructor(
    * most; without a token the redeem goes all the same.
    */
   private suspend fun integrityTokenFor(requestId: String): PaEIntegrityToken? =
-    runCatchingAndRecord(exceptionHandler) {
-      walletAddress()?.takeUnless { it.isBlank() }
-        ?.let { integrityTokens.tokenFor(redeemRequestHash(it, requestId)) }
-    }.getOrNull()
+    integrityTokens.tokenForAccount(walletAddress) { redeemRequestHash(it, requestId) }
 
   private companion object {
     const val KEY_EMAIL = "exchange_email"

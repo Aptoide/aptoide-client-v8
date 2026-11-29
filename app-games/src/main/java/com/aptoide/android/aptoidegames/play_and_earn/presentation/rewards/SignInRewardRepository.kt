@@ -15,6 +15,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.bonusRequestHash
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.tokenForAccount
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -267,12 +268,12 @@ class SignInRewardRepository internal constructor(
     return false
   }
 
-  /** Google's token for this account's bonus claim; null when signed out or none came. */
+  /**
+   * Google's token for this account's bonus claim; null when signed out, when none came or when
+   * the account changed meanwhile.
+   */
   private suspend fun bonusIntegrityToken(): PaEIntegrityToken? =
-    softly("get a Play Integrity token for the sign-in bonus", null) {
-      walletAddress()?.takeUnless { it.isBlank() }
-        ?.let { integrityTokens.tokenFor(bonusRequestHash(it)) }
-    }
+    integrityTokens.tokenForAccount(walletAddress) { bonusRequestHash(it) }
 
   // A store that cannot be read refuses nothing: the bonus is offered and asked for as before.
   private suspend fun isRefused(): Boolean =

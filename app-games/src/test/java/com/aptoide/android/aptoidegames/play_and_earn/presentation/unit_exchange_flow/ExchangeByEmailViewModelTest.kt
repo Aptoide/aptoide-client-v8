@@ -8,6 +8,8 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeUnitsUseCase
 import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import cm.aptoide.pt.test.gherkin.coScenario
+import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
+import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.FakeIntegrityTokens
@@ -89,8 +91,17 @@ internal class ExchangeByEmailViewModelTest {
 
   @Test
   fun `Retry after a network error reuses the request id`() = coScenario {
-    m Given "a redeem whose answer was lost on the network"
-    val viewModel = viewModel()
+    m Given "a redeem whose answer was lost on the network, on the screen as Hilt builds it"
+    val viewModel = ExchangeByEmailViewModel(
+      exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
+      exceptionHandler = exceptionHandler,
+      walletUnitsRefresher = WalletUnitsRefresher(),
+      pendingRedeems = pendingRedeems,
+      savedStateHandle = SavedStateHandle(),
+      deviceReport = PaEDeviceReport.None,
+      walletCoreDataSource = WalletCoreDataSource(InMemoryPreferencesDataStore()),
+      integrityTokens = PaEIntegrityTokens.None,
+    )
     repository.results += Result.failure(IOException("offline"))
     viewModel.exchange(EMAIL, PaERewardType.ROBUX)
 
@@ -474,6 +485,7 @@ internal class ExchangeByEmailViewModelTest {
 
 
   private val tokens = FakeIntegrityTokens()
+  private var wallet: String? = WALLET
 
   @Test
   fun `Every redeem carries a token for its own request id`() = coScenario {
@@ -532,7 +544,8 @@ internal class ExchangeByEmailViewModelTest {
   @Test
   fun `Signed out the redeem asks Google nothing`() = coScenario {
     m Given "no wallet signed in"
-    val viewModel = viewModel(integrityTokens = tokens, walletAddress = null)
+    wallet = null
+    val viewModel = viewModel(integrityTokens = tokens)
 
     m When "the redeem is sent"
     viewModel.exchange(EMAIL, PaERewardType.ROBUX)
@@ -540,6 +553,33 @@ internal class ExchangeByEmailViewModelTest {
     m Then "Google was not asked and the redeem went without a token"
     assertEquals(emptyList<String>(), tokens.asked)
     assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+  }
+
+  @Test
+  fun `A token for an account that signed out meanwhile is not sent`() = coScenario {
+    m Given "Google answering while the user switches to another account"
+    tokens.beforeAnswer = { wallet = "0x2222222222222222222222222222222222222222" }
+    val viewModel = viewModel(integrityTokens = tokens)
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "it went without the token, which belongs to the first account"
+    assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+  }
+
+  @Test
+  fun `A token source that throws does not stop the redeem`() = coScenario {
+    m Given "a token source that breaks its promise never to throw"
+    tokens.failure = IllegalStateException("boom")
+    val viewModel = viewModel(integrityTokens = tokens)
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "it went without a token and succeeded"
+    assertEquals(listOf<PaEIntegrityToken?>(null), repository.integrities)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
   }
 
   @Test
@@ -567,7 +607,6 @@ internal class ExchangeByEmailViewModelTest {
     savedStateHandle: SavedStateHandle = SavedStateHandle(),
     deviceReport: PaEDeviceReport = PaEDeviceReport.None,
     integrityTokens: PaEIntegrityTokens = PaEIntegrityTokens.None,
-    walletAddress: String? = WALLET,
   ) =
     ExchangeByEmailViewModel(
       exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
@@ -576,7 +615,7 @@ internal class ExchangeByEmailViewModelTest {
       pendingRedeems = pendingRedeems,
       savedStateHandle = savedStateHandle,
       deviceReport = deviceReport,
-      walletAddress = { walletAddress },
+      walletAddress = { wallet },
       integrityTokens = integrityTokens,
     )
 
