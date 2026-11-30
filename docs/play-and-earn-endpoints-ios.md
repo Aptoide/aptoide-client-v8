@@ -437,16 +437,19 @@ shows "Account restricted — Your account has been restricted due to anti-fraud
 support in Settings." and no button of its own. In Settings, "send feedback" opens the appeal form
 for a restricted account (the support e-mail form, with the subject "Account restricted" and the
 wallet address added after the device details) instead of the usual feedback form. The home
-sign-in bonus card is hidden. Until the first answer arrives the screens show their normal content, except
-the apkfy reward offers, which wait for it (they claim the bonus on their own after a sign-in).
+sign-in bonus card is hidden. Until the first answer arrives the screens show their normal
+content, except the apkfy reward offers, which wait for it (they claim the bonus on their own
+after a sign-in).
 
 ### 3.9 Installs — `POST /api/v1/installs/*` (AND-954)
 
 Auth **required** (Bearer wallet JWT, like the other P&E calls). Signed-in users only, and only
 while P&E is available to the user (the same check that shows P&E at all: region, device, remote
-flag, section 8) **and the user has not switched "Play & Earn tracking" off in Settings**; while
-either holds, nothing is sent and pending installs wait. Only the user's own switch counts here,
-not the remote switch of usage tracking, which is off by default. The backend counts
+flag, section 8) **and the user has not switched "Play & Earn tracking" off in Settings**. While
+P&E is not available, or the switch is off, neither call is sent and pending installs wait. Only
+the user's own switch counts here, not the remote switch of usage tracking, which is off by
+default. The MMP click (section 6) is not one of these calls: with the switch off it still goes
+from a P&E install view, with an id of its own, or MMP missions could never pay that user. The backend counts
 the day's installs with them (20 a day per account or phone) and tells a first install from
 another account installing the same game on the same phone. Both are new routes: they must be
 registered in Cloudflare API Shield before an app can reach them.

@@ -33,6 +33,7 @@ import kotlinx.coroutines.sync.withLock
 import retrofit2.HttpException
 import timber.log.Timber
 import java.time.Instant
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -146,16 +147,26 @@ class PaEInstallTracker internal constructor(
       }
   }
 
+  private fun newUntrackedClickId(): String = UUID.randomUUID().toString()
+
   /** The installs whose report failed since the app started. Only touched under [reportMutex]. */
   private val failedReports = mutableSetOf<String>()
 
   internal suspend fun start(packageName: String, fromPaEView: Boolean) {
     val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return
-    if (!isPaEAvailable() || !isTrackingAllowed()) return
+    if (!isPaEAvailable()) return
     // An update, a migration or a retry of an installed game: not a new install.
     if (installedGames.isInstalled(packageName)) return
     // The install views only show Play & Earn games.
     if (!fromPaEView && !isPaEGame(packageName)) return
+    if (!isTrackingAllowed()) {
+      // The user switched Play & Earn tracking off (AND-954): our backend is told nothing of
+      // their installs. The MMP's click still goes, with an id of its own: without it a game
+      // whose missions the MMP confirms could never pay this user, and those missions do not
+      // need tracking.
+      if (fromPaEView) contained("MMP click") { mmpClick(packageName, newUntrackedClickId()) }
+      return
+    }
 
     val (install, sendClick) = startMutex.withLock {
       val install = pendingInstalls.startOrReuse(packageName, owner)

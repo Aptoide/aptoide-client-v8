@@ -27,6 +27,7 @@ import kotlinx.coroutines.test.runCurrent
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
@@ -124,11 +125,28 @@ internal class PaEInstallTrackerTest {
     tracker.start("com.game", fromPaEView = true)
     tracker.start("com.game", fromPaEView = false)
 
-    m Then "no click of either kind went out, and nothing waits to be reported"
+    m Then "our backend heard nothing, and nothing waits to be reported"
     assertEquals(emptyList<String>(), repository.calls)
-    assertEquals(emptyList<String>(), mmpClicks)
     assertEquals(emptyList<PaEPendingInstall>(), pendingInstalls.all())
   }
+
+  @Test
+  fun `With tracking switched off the MMP click still goes from a Play & Earn view`() =
+    coScenario {
+      m Given "a signed-in user who switched Play & Earn tracking off in Settings"
+      trackingAllowed = false
+      val tracker = tracker()
+
+      m When "an install starts from a Play & Earn view, and another from anywhere else"
+      tracker.start("com.game", fromPaEView = true)
+      tracker.start("com.game", fromPaEView = false)
+
+      m Then "one MMP click went for the view's install, with an id of its own"
+      assertEquals(1, mmpClicks.size)
+      assertTrue(mmpClicks.single().startsWith("com.game "))
+      assertTrue(mmpClicks.single().substringAfter(" ").isNotBlank())
+      assertEquals(emptyList<String>(), repository.calls)
+    }
 
   @Test
   fun `With tracking switched off a finished install is not reported`() = coScenario {

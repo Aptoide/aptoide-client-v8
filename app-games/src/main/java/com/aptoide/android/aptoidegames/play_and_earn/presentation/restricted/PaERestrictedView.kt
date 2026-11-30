@@ -34,7 +34,7 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 /**
  * Shown instead of a Play & Earn screen to an account the backend restricted for fraud
- * (AND-951), with a way to reach support.
+ * (AND-951). It has no button: its text sends the user to Settings.
  *
  * It paints its own background, the theme's screen colour ([Palette.Black]), and writes on it in
  * the theme's text colours ([Palette.White], [Palette.AccentText]): it replaces screens drawn on
@@ -44,7 +44,7 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
  *
  * @param fullBleed it replaces a screen drawn behind the system bars: its content keeps clear of
  * them, its background does not.
- * @param scrollable it scrolls on its own (a full screen, so large fonts never clip the button);
+ * @param scrollable it scrolls on its own (a full screen, so large fonts never clip the text);
  * false inside a parent that already scrolls.
  * @param navigateBack draws the app's back arrow above it, when non-null.
  */
