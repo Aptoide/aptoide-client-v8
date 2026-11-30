@@ -19,7 +19,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,8 +26,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.R
-import com.aptoide.android.aptoidegames.SupportActivity
-import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -82,7 +79,6 @@ fun PaERestrictedView(
 
 @Composable
 private fun RestrictedContent(modifier: Modifier = Modifier) {
-  val context = LocalContext.current
   Column(
     modifier = modifier
       .fillMaxWidth()
@@ -110,14 +106,8 @@ private fun RestrictedContent(modifier: Modifier = Modifier) {
       color = Palette.White,
       textAlign = TextAlign.Center,
     )
-    Spacer(modifier = Modifier.height(32.dp))
-    PrimaryButton(
-      // The support e-mail form, written to the brand's support address, with what support
-      // needs to find the account.
-      onClick = { SupportActivity.openForRestrictedAccount(context) },
-      modifier = Modifier.fillMaxWidth(),
-      title = stringResource(R.string.contact_support_title),
-    )
+    // No button (decided 2026-11-30): the text sends the user to Settings, whose "send
+    // feedback" entry opens the appeal form for a restricted account (see settingsSupportType).
   }
 }
 
