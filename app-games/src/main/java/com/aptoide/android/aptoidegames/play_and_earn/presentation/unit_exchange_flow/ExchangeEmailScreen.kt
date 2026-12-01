@@ -43,6 +43,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.drawables.icons.getError
+import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
@@ -199,7 +200,10 @@ private fun ExchangeErrorView(
       contentColor = contentColor,
     )
 
-    ExchangeErrorKind.Limit -> GenericErrorView(
+    // The anti-fraud answers below have no illustration: the error one is a bug, and these are
+    // the rules working, not the app failing.
+    ExchangeErrorKind.Limit -> ErrorView(
+      imageVector = null,
       onRetryClick = onRetryClick,
       modifier = modifier,
       contentColor = contentColor,
@@ -208,7 +212,8 @@ private fun ExchangeErrorView(
     )
 
     // Shares the limit's title: "Something went wrong" over "Too many attempts" read wrong.
-    ExchangeErrorKind.TooManyAttempts -> GenericErrorView(
+    ExchangeErrorKind.TooManyAttempts -> ErrorView(
+      imageVector = null,
       onRetryClick = onRetryClick,
       modifier = modifier,
       contentColor = contentColor,
@@ -245,7 +250,8 @@ private fun FixedTextErrorView(
   onRetryClick: (() -> Unit)?,
   contentColor: Color,
   modifier: Modifier = Modifier,
-) = GenericErrorView(
+) = ErrorView(
+  imageVector = null,
   onRetryClick = onRetryClick,
   modifier = modifier,
   contentColor = contentColor,

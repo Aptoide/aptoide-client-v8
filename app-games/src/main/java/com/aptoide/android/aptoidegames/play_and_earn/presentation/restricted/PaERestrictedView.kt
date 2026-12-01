@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,7 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.R
-import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -86,12 +83,7 @@ private fun RestrictedContent(modifier: Modifier = Modifier) {
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    Image(
-      imageVector = getGenericError(Palette.Primary, Palette.GreyLight, Palette.White),
-      contentDescription = null,
-      modifier = Modifier.size(144.dp),
-    )
-    Spacer(modifier = Modifier.height(32.dp))
+    // No illustration: the error one is a bug, and this is a decision, not the app failing.
     Text(
       text = stringResource(R.string.play_and_earn_exchange_error_restricted_title),
       modifier = Modifier.semantics { heading() },
