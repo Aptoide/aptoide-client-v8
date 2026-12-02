@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.events.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
@@ -9,6 +10,7 @@ import cm.aptoide.pt.play_and_earn.events.data.model.SubmitEventRequestJson
 import cm.aptoide.pt.play_and_earn.events.data.model.SubmitEventResponseJson
 import cm.aptoide.pt.play_and_earn.events.domain.EventType
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -18,6 +20,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -37,9 +40,12 @@ internal class DefaultEventsRepositoryTest {
 
   private class FakeEventsApi : EventsApi {
     var error: Throwable? = null
+    val requests = mutableListOf<SubmitEventRequestJson>()
 
-    override suspend fun submitEvent(request: SubmitEventRequestJson) =
-      error?.let { throw it } ?: SubmitEventResponseJson("ok")
+    override suspend fun submitEvent(request: SubmitEventRequestJson): SubmitEventResponseJson {
+      requests += request
+      return error?.let { throw it } ?: SubmitEventResponseJson("ok")
+    }
   }
 
   private class RecordingExceptionHandler : ExceptionHandler {
@@ -69,7 +75,7 @@ internal class DefaultEventsRepositoryTest {
       )
 
       m When "the event is submitted"
-      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
       m Then "it fails with that refusal, and nothing goes to Crashlytics"
       val error = result.exceptionOrNull()
@@ -84,7 +90,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = httpError(409, """{"detail":"Event already submitted"}""")
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it fails as already submitted, as today, and nothing goes to Crashlytics"
     val error = result.exceptionOrNull()
@@ -100,7 +106,7 @@ internal class DefaultEventsRepositoryTest {
       api.error = httpError(403, """{"detail":"Not available"}""")
 
       m When "the event is submitted"
-      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
       m Then "it is a retryable event error with that detail, and nothing is reported"
       val error = result.exceptionOrNull()
@@ -118,7 +124,7 @@ internal class DefaultEventsRepositoryTest {
       api.error = httpError
 
       m When "the event is submitted"
-      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
       m Then "it is a retryable event error with that detail; the HTTP error is reported"
       val error = result.exceptionOrNull()
@@ -135,7 +141,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = httpError
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it is a plain event error; the HTTP error is reported"
     assertEquals(EventException::class.java, result.exceptionOrNull()?.javaClass)
@@ -149,7 +155,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = httpError
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it is a plain event error; the HTTP error is reported"
     assertEquals(EventException::class.java, result.exceptionOrNull()?.javaClass)
@@ -163,7 +169,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = httpError
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it is a retryable event error; the HTTP error is reported"
     val error = result.exceptionOrNull()
@@ -179,7 +185,7 @@ internal class DefaultEventsRepositoryTest {
       api.error = networkError
 
       m When "the event is submitted"
-      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+      val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
       m Then "it fails with that error, and nothing is reported"
       assertSame(networkError, result.exceptionOrNull())
@@ -193,7 +199,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = unexpected
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it fails with that error, reported to Crashlytics"
     assertSame(unexpected, result.exceptionOrNull())
@@ -206,7 +212,9 @@ internal class DefaultEventsRepositoryTest {
     api.error = CancellationException("left the screen")
 
     m When "the event is submitted"
-    val thrown = runCatching { repository(scope).submitEvent(EventType.FIRST_SIGN_IN) }
+    val thrown = runCatching {
+      repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
+    }
 
     m Then "the cancellation propagates, and nothing is reported"
     assertTrue(thrown.exceptionOrNull() is CancellationException, thrown.toString())
@@ -219,7 +227,7 @@ internal class DefaultEventsRepositoryTest {
     api.error = null
 
     m When "the event is submitted"
-    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "it succeeds and nothing is reported"
     assertTrue(result.isSuccess)
@@ -236,10 +244,62 @@ internal class DefaultEventsRepositoryTest {
     api.error = httpError(403, """{"detail":{"code":"ACCOUNT_RESTRICTED"}}""")
 
     m When "the sign-in bonus event is submitted"
-    repository(scope).submitEvent(EventType.FIRST_SIGN_IN)
+    repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
     m Then "the account refusal is told (AND-951)"
     assertEquals(listOf(PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED)), heard)
+  }
+
+  // ------------------------------------------------------------------- integrity (AND-961)
+
+  @Test
+  fun `The sign-in bonus carries its integrity token and the app's package`() =
+    coScenario { scope ->
+      m Given "a Play Integrity token for the bonus claim"
+      val integrity = PaEIntegrityToken(token = "token-1", packageName = "cm.aptoide.pt.dev")
+
+      m When "the sign-in bonus event is submitted with it"
+      repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity)
+
+      m Then "the request carries the token and the package"
+      assertEquals(
+        listOf(SubmitEventRequestJson(EventType.FIRST_SIGN_IN, "token-1", "cm.aptoide.pt.dev")),
+        api.requests
+      )
+    }
+
+  @Test
+  fun `The token and the package are written as integrity_token and integrity_package`() =
+    coScenario {
+      m Given "an event body with a token, and one without"
+      val withToken = SubmitEventRequestJson(EventType.FIRST_SIGN_IN, "token-1", "cm.aptoide.pt")
+      val withoutToken = SubmitEventRequestJson(EventType.FIRST_SIGN_IN, null, null)
+
+      m When "both are written as JSON"
+      val json = listOf(withToken, withoutToken).map(Gson()::toJson)
+
+      m Then "the first has both fields, the second neither"
+      assertEquals(
+        listOf(
+          """{"event_type":"FIRST_SIGN_IN","integrity_token":"token-1",""" +
+            """"integrity_package":"cm.aptoide.pt"}""",
+          """{"event_type":"FIRST_SIGN_IN"}""",
+        ),
+        json
+      )
+    }
+
+  @Test
+  fun `An event body never prints its token`() = coScenario {
+    m Given "a sign-in bonus body with a token"
+    val body = SubmitEventRequestJson(EventType.FIRST_SIGN_IN, "token-secret", "cm.aptoide.pt")
+
+    m When "it is printed, as a log line would"
+    val printed = body.toString()
+
+    m Then "the token is not in it; the event type and package are"
+    assertFalse("token-secret" in printed, printed)
+    assertTrue("FIRST_SIGN_IN" in printed && "cm.aptoide.pt" in printed, printed)
   }
 
   private fun repository(scope: TestScope) = DefaultEventsRepository(

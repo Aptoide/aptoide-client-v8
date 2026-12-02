@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.exchange.domain
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import javax.inject.Inject
 
@@ -11,7 +12,8 @@ class ExchangeUnitsUseCase @Inject constructor(
     email: String,
     redeemType: RedeemType,
     requestId: String,
+    integrity: PaEIntegrityToken?,
   ): Result<Unit> {
-    return exchangeRepository.exchangeUnits(email, redeemType, requestId)
+    return exchangeRepository.exchangeUnits(email, redeemType, requestId, integrity)
   }
 }

@@ -3,14 +3,19 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.reportUnlessPaERefusal
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeUnitsUseCase
+import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.tokenForAccount
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.toRedeemType
@@ -66,6 +71,8 @@ class ExchangeByEmailViewModel internal constructor(
   private val pendingRedeems: PaEPendingRedeems,
   private val savedStateHandle: SavedStateHandle,
   private val deviceReport: PaEDeviceReport,
+  private val walletAddress: suspend () -> String?,
+  private val integrityTokens: PaEIntegrityTokens,
 ) : ViewModel() {
 
   @Inject
@@ -76,6 +83,8 @@ class ExchangeByEmailViewModel internal constructor(
     pendingRedeems: PaEPendingRedeems,
     savedStateHandle: SavedStateHandle,
     deviceReport: PaEDeviceReport,
+    walletCoreDataSource: WalletCoreDataSource,
+    integrityTokens: PaEIntegrityTokens,
   ) : this(
     exchangeUnitsUseCase = exchangeUnitsUseCase,
     exceptionHandler = exceptionHandler,
@@ -83,6 +92,8 @@ class ExchangeByEmailViewModel internal constructor(
     pendingRedeems = pendingRedeems,
     savedStateHandle = savedStateHandle,
     deviceReport = deviceReport,
+    walletAddress = walletCoreDataSource::getCurrentWalletAddress,
+    integrityTokens = integrityTokens,
   )
 
   private val _uiState = MutableStateFlow<ExchangeEmailUiState>(ExchangeEmailUiState.Idle)
@@ -130,7 +141,8 @@ class ExchangeByEmailViewModel internal constructor(
     viewModelScope.launch {
       runCatchingAndRecord(exceptionHandler) { deviceReport.sendBeforeAction() }
     }
-    exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId).fold(
+    val integrity = integrityTokenFor(requestId)
+    exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId, integrity).fold(
       onSuccess = {
         // The redeem went through: nothing after it may keep the screen from saying so.
         runCatchingAndRecord(exceptionHandler) { pendingRedeems.clear(requestId) }
@@ -149,6 +161,14 @@ class ExchangeByEmailViewModel internal constructor(
       }
     )
   }
+
+  /**
+   * AND-961: a new Play Integrity token for every redeem, a retry included (Google answers a
+   * token once), bound to its request id. The screen is loading meanwhile, for 10 seconds at
+   * most; without a token the redeem goes all the same.
+   */
+  private suspend fun integrityTokenFor(requestId: String): PaEIntegrityToken? =
+    integrityTokens.tokenForAccount(walletAddress) { redeemRequestHash(it, requestId) }
 
   private companion object {
     const val KEY_EMAIL = "exchange_email"

@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissions
@@ -14,6 +15,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.noSessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
@@ -35,7 +37,10 @@ internal class PaESessionManagerPlayTimeTest {
     val heartbeats = mutableListOf<Pair<Int, Int>>() // sequence to seconds
     var failNext = false
 
-    override suspend fun startSession(packageName: String): Result<SessionStartInfo> =
+    override suspend fun startSession(
+      packageName: String,
+      integrity: PaEIntegrityToken?,
+    ): Result<SessionStartInfo> =
       Result.failure(UnsupportedOperationException())
 
     override suspend fun heartbeatSession(
@@ -87,6 +92,7 @@ internal class PaESessionManagerPlayTimeTest {
     paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
     paESessionRefusals = PaESessionRefusals(),
     deviceReport = PaEDeviceReport.None,
+    sessionIntegrity = noSessionIntegrity(),
   )
 
   /** A session due for a heartbeat at the next sync. */

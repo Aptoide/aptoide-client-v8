@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.SavedStateHandle
 import cm.aptoide.pt.appcoins.domain.WalletInfo
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
@@ -17,6 +18,7 @@ import cm.aptoide.pt.wallet.wallet_info.data.WalletInfoRepository
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.ExchangeByEmailViewModel
@@ -52,7 +54,12 @@ internal class PaEUnitsViewModelsRefusalTest {
   }
 
   private class FailingExchangeRepository(var failure: Throwable) : ExchangeRepository {
-    override suspend fun exchangeUnits(email: String, redeemType: RedeemType, requestId: String) =
+    override suspend fun exchangeUnits(
+      email: String,
+      redeemType: RedeemType,
+      requestId: String,
+      integrity: PaEIntegrityToken?,
+    ) =
       Result.failure<Unit>(failure)
 
     override suspend fun getExchangeRate() = Result.failure<ExchangeRate>(failure)
@@ -145,6 +152,8 @@ internal class PaEUnitsViewModelsRefusalTest {
       pendingRedeems = PaEPendingRedeems(InMemoryPreferencesDataStore()),
       savedStateHandle = SavedStateHandle(),
       deviceReport = PaEDeviceReport.None,
+      walletCoreDataSource = WalletCoreDataSource(walletDataStore),
+      integrityTokens = PaEIntegrityTokens.None,
     )
     viewModel.exchange("user@example.com", PaERewardType.ROBUX)
     return viewModel.uiState.value

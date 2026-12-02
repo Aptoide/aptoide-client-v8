@@ -12,6 +12,7 @@ import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.data.UserAccountPreferencesRepository
@@ -46,6 +47,7 @@ class GoogleSignInViewModel @Inject constructor(
   private val pendingInstalls: PaEPendingInstalls,
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
+  private val integrityDays: PaEIntegrityDays,
 ) : ViewModel() {
   private var googleIdTokenCredential: GoogleIdTokenCredential? = null
 
@@ -121,6 +123,8 @@ class GoogleSignInViewModel @Inject constructor(
           forgetPendingRedeem()
           // AND-954: so do the clicks of its pending installs.
           forgetPendingInstalls()
+          // AND-961: and its day's integrity token: the new account asks for its own.
+          integrityDays.clear()
           // AND-953: so does a refused sign-in bonus; the new account is offered it again.
           signInRewardRepository.forgetRefusal()
           googleIdTokenCredential?.let {
@@ -164,6 +168,8 @@ class GoogleSignInViewModel @Inject constructor(
       forgetPendingRedeem()
       // AND-954: and the clicks of its pending installs.
       forgetPendingInstalls()
+      // AND-961: and its day's integrity token.
+      integrityDays.clear()
       // AND-953: and its refused sign-in bonus.
       signInRewardRepository.forgetRefusal()
       runCatchingAndRecord(exceptionHandler) {

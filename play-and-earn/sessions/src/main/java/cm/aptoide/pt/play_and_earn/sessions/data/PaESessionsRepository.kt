@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionEndInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionStartInfo
@@ -11,7 +12,13 @@ import cm.aptoide.pt.play_and_earn.sessions.domain.SessionStartInfo
  */
 interface PaESessionsRepository {
 
-  suspend fun startSession(packageName: String): Result<SessionStartInfo>
+  /**
+   * @param integrity the Play Integrity token for this start (AND-961), or null to send none.
+   */
+  suspend fun startSession(
+    packageName: String,
+    integrity: PaEIntegrityToken?,
+  ): Result<SessionStartInfo>
 
   suspend fun heartbeatSession(
     sessionId: String,

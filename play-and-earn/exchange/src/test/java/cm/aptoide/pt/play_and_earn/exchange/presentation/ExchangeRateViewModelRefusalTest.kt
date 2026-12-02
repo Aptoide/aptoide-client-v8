@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.exchange.presentation
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
@@ -30,7 +31,12 @@ internal class ExchangeRateViewModelRefusalTest {
   private class FakeExchangeRepository : ExchangeRepository {
     var failure: Throwable = IOException("offline")
 
-    override suspend fun exchangeUnits(email: String, redeemType: RedeemType, requestId: String) =
+    override suspend fun exchangeUnits(
+      email: String,
+      redeemType: RedeemType,
+      requestId: String,
+      integrity: PaEIntegrityToken?,
+    ) =
       Result.failure<Unit>(failure)
 
     override suspend fun getExchangeRate() = Result.failure<ExchangeRate>(failure)

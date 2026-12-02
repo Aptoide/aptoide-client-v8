@@ -7,6 +7,7 @@ import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.SessionExpiredException
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaESessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.CompletedMissionEvent
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEMissionConfirmations
@@ -16,8 +17,10 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.waitsForTheUser
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -30,6 +33,7 @@ class PaESessionManager @Inject constructor(
   private val paEAnalytics: PaEAnalytics,
   private val paESessionRefusals: PaESessionRefusals,
   private val deviceReport: PaEDeviceReport,
+  private val sessionIntegrity: PaESessionIntegrity,
 ) {
 
   val activeSessions = mutableListOf<PaESession>()
@@ -78,9 +82,15 @@ class PaESessionManager @Inject constructor(
     }
     refusalOf(packageName)?.let { return PaESessionStartResult.Refused(it) }
 
-    // AND-960: the backend judges the phone as the session starts, with its latest report.
-    deviceReport.sendBeforeAction()
-    val session = paESessionsRepository.startSession(packageName).getOrElse { error ->
+    // The backend judges the phone as the session starts, with its latest report (AND-960) and,
+    // on the account's first session of the day, a Play Integrity token (AND-961). Both at once:
+    // the start waits for the slower of the two, not for their sum.
+    val sessionToken = coroutineScope {
+      launch { deviceReport.sendBeforeAction() }
+      sessionIntegrity.tokenForSession(packageName)
+    }
+    val integrity = sessionToken?.integrity
+    val session = paESessionsRepository.startSession(packageName, integrity).getOrElse { error ->
       // Only a play-blocking refusal ends anything; a limit is a failure like any other.
       val refusal = error.toPaERefusal()?.takeIf { it.code.blocksPlay }
         ?: return PaESessionStartResult.Failed
@@ -94,6 +104,8 @@ class PaESessionManager @Inject constructor(
     if (session.sessionId.isBlank()) {
       return PaESessionStartResult.Failed
     }
+    // Accepted with a token: the backend keeps its verdict, today's other sessions need none.
+    sessionToken?.let { sessionIntegrity.onSessionStarted(it) }
 
     val sessionMissions = paeMissionsRepository.getCampaignMissions(packageName)
       .getOrElse { return PaESessionStartResult.Failed }

@@ -15,6 +15,7 @@ import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import cm.aptoide.pt.wallet.authorization.domain.UserWalletData
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
@@ -95,6 +96,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     nowMillis = { 0L },
   )
   private val bonusEvents = FakeEventsRepository()
+  private val integrityDays = PaEIntegrityDays(InMemoryPreferencesDataStore(), nowMillis = { 0L })
   private val restrictedRefusals = MutableSharedFlow<PaERefusal>(extraBufferCapacity = 1)
 
   @BeforeEach
@@ -159,6 +161,35 @@ internal class GoogleSignInViewModelRefusalsTest {
 
     m Then "the last account's click is not reported for the new one (AND-954)"
     assertEquals(emptyList<PaEPendingInstall>(), pendingInstalls.all())
+  }
+
+  @Test
+  fun `Signing out forgets the day's integrity token`() = coScenario { scope ->
+    m Given "an account whose session carried an accepted token today"
+    integrityDays.record("0xWallet", integrityDays.today())
+    val viewModel = scope.viewModel()
+
+    m When "the user signs out"
+    viewModel.signOut()
+
+    m Then "the day is forgotten (AND-961)"
+    assertFalse(integrityDays.hasToken("0xWallet", integrityDays.today()))
+  }
+
+  @Test
+  fun `Signing in forgets the day's integrity token`() = coScenario { scope ->
+    m Given "a day's token recorded, and another account about to sign in"
+    integrityDays.record("0xWallet", integrityDays.today())
+    authorization = Result.success(UserWalletData("0xother", "token", EMAIL))
+    val viewModel = scope.viewModel()
+
+    m When "the other account signs in"
+    viewModel.handleAuthorizationResult(
+      AuthorizationResult("code", null, null, emptyList(), null, null)
+    )
+
+    m Then "the day is forgotten (AND-961)"
+    assertFalse(integrityDays.hasToken("0xWallet", integrityDays.today()))
   }
 
   @Test
@@ -256,6 +287,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     pendingInstalls = pendingInstalls,
     signInRewardRepository = rewards,
     accountRestriction = restriction,
+    integrityDays = integrityDays,
   )
 
   private companion object {
