@@ -39,6 +39,7 @@ import com.aptoide.android.aptoidegames.drawables.backgrounds.getExchangeSuccess
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.iconRes
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.rememberPreferredPaEReward
@@ -55,7 +56,19 @@ import java.math.RoundingMode
 
 const val redeemRewardRoute = "redeemReward"
 
-private val REDEEM_AMOUNT: BigDecimal = BigDecimal("5.00")
+/** What one redeem is worth. Level Up's card shows the same amount (AND-963). */
+internal val REDEEM_AMOUNT: BigDecimal = BigDecimal("5.00")
+
+/** The amount as the redeem flow writes it, e.g. "$5.00". */
+internal fun formattedRedeemAmount(amount: BigDecimal): String =
+  "$${amount.setScale(2, RoundingMode.HALF_UP).toPlainString()}"
+
+/**
+ * How many units are still missing to redeem; zero when there are enough. This screen and Level
+ * Up's card, which opens it, must agree, so both count with this.
+ */
+internal fun unitsToRedeem(availableUnits: Long, targetUnits: Long): Long =
+  (targetUnits - availableUnits).coerceAtLeast(0L)
 
 fun redeemRewardScreen(
   navigateToPickReward: (String) -> Unit,
@@ -63,30 +76,34 @@ fun redeemRewardScreen(
   route = redeemRewardRoute,
   screenAnalyticsName = "RedeemReward",
 ) { _, navigate, navigateBack ->
-  val rewardType = rememberPreferredPaEReward()
-  val uiState = rememberUnitsBalanceUiState()
-  val rewardsDestination = rememberRewardsDestination()
-  val paeAnalytics = rememberPaEAnalytics()
+  // AND-951: a restricted account sees the restricted screen instead, with the back arrow this
+  // screen draws for itself.
+  PaERestrictedGate(navigateBack = navigateBack) {
+    val rewardType = rememberPreferredPaEReward()
+    val uiState = rememberUnitsBalanceUiState()
+    val rewardsDestination = rememberRewardsDestination()
+    val paeAnalytics = rememberPaEAnalytics()
 
-  LaunchedEffect(Unit) {
-    paeAnalytics.sendPaEBalanceScreenShown()
+    LaunchedEffect(Unit) {
+      paeAnalytics.sendPaEBalanceScreenShown()
+    }
+
+    RedeemRewardScreen(
+      rewardType = rewardType,
+      uiState = uiState,
+      targetUnits = rememberUnitsExchangeThreshold(),
+      redeemAmount = REDEEM_AMOUNT,
+      navigateBack = navigateBack,
+      onRedeem = {
+        paeAnalytics.sendPaERedeemClick()
+        navigateToPickReward(it)
+      },
+      onEarnMore = {
+        paeAnalytics.sendPaERedeemEarnMoreClick()
+        navigate(rewardsDestination)
+      },
+    )
   }
-
-  RedeemRewardScreen(
-    rewardType = rewardType,
-    uiState = uiState,
-    targetUnits = rememberUnitsExchangeThreshold(),
-    redeemAmount = REDEEM_AMOUNT,
-    navigateBack = navigateBack,
-    onRedeem = {
-      paeAnalytics.sendPaERedeemClick()
-      navigateToPickReward(it)
-    },
-    onEarnMore = {
-      paeAnalytics.sendPaERedeemEarnMoreClick()
-      navigate(rewardsDestination)
-    },
-  )
 }
 
 @Composable
@@ -111,7 +128,12 @@ fun RedeemRewardScreen(
       when (uiState) {
         UnitsBalanceUiState.Loading -> LoadingContent()
 
-        is UnitsBalanceUiState.Error -> GenericErrorView(onRetryClick = uiState.retry)
+        // Palette.White reads on this flow's own background; the error view's default does
+        // not in Vanilla (same as the email screen).
+        is UnitsBalanceUiState.Error -> GenericErrorView(
+          onRetryClick = uiState.retry,
+          contentColor = Palette.White,
+        )
 
         is UnitsBalanceUiState.Idle -> RedeemRewardContent(
           rewardType = rewardType,
@@ -147,8 +169,8 @@ private fun RedeemRewardContent(
   onEarnMore: () -> Unit,
 ) {
   val hasEnough = availableUnits >= targetUnits
-  val unitsToGo = (targetUnits - availableUnits).coerceAtLeast(0L)
-  val formattedRedeem = "$${redeemAmount.setScale(2, RoundingMode.HALF_UP).toPlainString()}"
+  val unitsToGo = unitsToRedeem(availableUnits, targetUnits)
+  val formattedRedeem = formattedRedeemAmount(redeemAmount)
 
   Column(modifier = Modifier.fillMaxSize()) {
     Spacer(modifier = Modifier.height(24.dp))

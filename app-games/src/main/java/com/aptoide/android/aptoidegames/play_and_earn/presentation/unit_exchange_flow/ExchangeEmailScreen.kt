@@ -21,11 +21,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -40,14 +43,18 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.drawables.icons.getError
+import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardHeroArt
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
+import java.time.Instant
+import java.time.ZoneId
 
 private const val exchangeEmailBase = "exchangeEmail"
 private const val rewardTypeArg = "rewardType"
@@ -67,47 +74,51 @@ fun exchangeEmailScreen(
     navArgument(amountArg) { type = NavType.StringType },
   ),
 ) { args, _, navigateBack ->
-  val rewardType = args?.getString(rewardTypeArg)
-    ?.let { runCatching { PaERewardType.valueOf(it) }.getOrNull() }
-    ?: PaERewardType.ROBUX
-  val formattedAmount = args?.getString(amountArg)?.let { android.net.Uri.decode(it) }.orEmpty()
+  // AND-951: a restricted account sees the restricted screen instead, with the back arrow this
+  // screen draws for itself.
+  PaERestrictedGate(navigateBack = navigateBack) {
+    val rewardType = args?.getString(rewardTypeArg)
+      ?.let { runCatching { PaERewardType.valueOf(it) }.getOrNull() }
+      ?: PaERewardType.ROBUX
+    val formattedAmount = args?.getString(amountArg)?.let { android.net.Uri.decode(it) }.orEmpty()
 
-  val userInfo = rememberUserInfo()
+    val userInfo = rememberUserInfo()
 
-  val viewModel = hiltViewModel<ExchangeByEmailViewModel>()
-  val uiState by viewModel.uiState.collectAsState()
-  val paeAnalytics = rememberPaEAnalytics()
+    val viewModel = hiltViewModel<ExchangeByEmailViewModel>()
+    val uiState by viewModel.uiState.collectAsState()
+    val paeAnalytics = rememberPaEAnalytics()
 
-  var submittedEmail by rememberSaveable { mutableStateOf("") }
+    var submittedEmail by rememberSaveable { mutableStateOf("") }
 
-  LaunchedEffect(uiState) {
-    when (uiState) {
-      ExchangeEmailUiState.Success -> {
-        paeAnalytics.sendPaEExchangeResult(success = true, rewardType = rewardType)
-        navigateToSuccess(rewardType, formattedAmount, submittedEmail)
-        viewModel.resetState()
+    LaunchedEffect(uiState) {
+      when (uiState) {
+        ExchangeEmailUiState.Success -> {
+          paeAnalytics.sendPaEExchangeResult(success = true, rewardType = rewardType)
+          navigateToSuccess(rewardType, formattedAmount, submittedEmail)
+          viewModel.resetState()
+        }
+
+        is ExchangeEmailUiState.Error ->
+          paeAnalytics.sendPaEExchangeResult(success = false, rewardType = rewardType)
+
+        else -> Unit
       }
-
-      ExchangeEmailUiState.Error ->
-        paeAnalytics.sendPaEExchangeResult(success = false, rewardType = rewardType)
-
-      else -> Unit
     }
-  }
 
-  ExchangeEmailScreen(
-    uiState = uiState,
-    rewardType = rewardType,
-    formattedAmount = formattedAmount,
-    prefilledEmail = userInfo?.email.orEmpty(),
-    navigateBack = navigateBack,
-    onSubmit = { email ->
-      paeAnalytics.sendPaEExchangeGetCodeClick(rewardType)
-      submittedEmail = email
-      viewModel.exchange(email, rewardType)
-    },
-    onRetry = viewModel::retry,
-  )
+    ExchangeEmailScreen(
+      uiState = uiState,
+      rewardType = rewardType,
+      formattedAmount = formattedAmount,
+      prefilledEmail = userInfo?.email.orEmpty(),
+      navigateBack = navigateBack,
+      onSubmit = { email ->
+        paeAnalytics.sendPaEExchangeGetCodeClick(rewardType)
+        submittedEmail = email
+        viewModel.exchange(email, rewardType)
+      },
+      onRetry = viewModel::retry,
+    )
+  }
 }
 
 @Composable
@@ -130,8 +141,10 @@ fun ExchangeEmailScreen(
       )
 
       when (uiState) {
-        ExchangeEmailUiState.Error -> GenericErrorView(
-          onRetryClick = onRetry,
+        is ExchangeEmailUiState.Error -> ExchangeErrorView(
+          kind = uiState.kind,
+          retryAt = uiState.retryAt,
+          onRetry = onRetry,
           modifier = Modifier.weight(1f),
         )
 
@@ -156,6 +169,95 @@ fun ExchangeEmailScreen(
     }
   }
 }
+
+/**
+ * A redeem error (AND-952). Only the generic and the VPN ones offer Retry; the others are final
+ * answers, and the top bar's back arrow leaves the screen.
+ */
+@Composable
+private fun ExchangeErrorView(
+  kind: ExchangeErrorKind,
+  retryAt: Instant?,
+  onRetry: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val onRetryClick = onRetry.takeIf { kind.canRetry }
+  val locale = LocalConfiguration.current.locales[0]
+  val limitBody = remember(kind, retryAt, locale) {
+    exchangeLimitBody(kind, retryAt, Instant.now(), ZoneId.systemDefault(), locale)
+  }
+  val limitText = limitBody?.let { body ->
+    body.retryAt?.let { stringResource(body.text, it) } ?: stringResource(body.text)
+  }
+  // The flow's own background is Palette.Black under a gradient, in both brands and themes, so
+  // the text on it is Palette.White like the rest of this screen (the error view's default
+  // colour is for the app's usual background and is unreadable here in Vanilla).
+  val contentColor = Palette.White
+  when (kind) {
+    ExchangeErrorKind.Generic -> GenericErrorView(
+      onRetryClick = onRetryClick,
+      modifier = modifier,
+      contentColor = contentColor,
+    )
+
+    // The anti-fraud answers below have no illustration: the error one is a bug, and these are
+    // the rules working, not the app failing.
+    ExchangeErrorKind.Limit -> ErrorView(
+      imageVector = null,
+      onRetryClick = onRetryClick,
+      modifier = modifier,
+      contentColor = contentColor,
+      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
+      subtitle = limitText,
+    )
+
+    // Shares the limit's title: "Something went wrong" over "Too many attempts" read wrong.
+    ExchangeErrorKind.TooManyAttempts -> ErrorView(
+      imageVector = null,
+      onRetryClick = onRetryClick,
+      modifier = modifier,
+      contentColor = contentColor,
+      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
+      subtitle = limitText,
+    )
+
+    ExchangeErrorKind.BeingChecked -> FixedTextErrorView(
+      text = ExchangeErrorText.BeingChecked,
+      onRetryClick = onRetryClick,
+      contentColor = contentColor,
+      modifier = modifier,
+    )
+
+    ExchangeErrorKind.Restricted -> FixedTextErrorView(
+      text = ExchangeErrorText.Restricted,
+      onRetryClick = onRetryClick,
+      contentColor = contentColor,
+      modifier = modifier,
+    )
+
+    ExchangeErrorKind.Vpn -> FixedTextErrorView(
+      text = ExchangeErrorText.Vpn,
+      onRetryClick = onRetryClick,
+      contentColor = contentColor,
+      modifier = modifier,
+    )
+  }
+}
+
+@Composable
+private fun FixedTextErrorView(
+  text: ExchangeErrorText,
+  onRetryClick: (() -> Unit)?,
+  contentColor: Color,
+  modifier: Modifier = Modifier,
+) = ErrorView(
+  imageVector = null,
+  onRetryClick = onRetryClick,
+  modifier = modifier,
+  contentColor = contentColor,
+  title = stringResource(text.title),
+  subtitle = stringResource(text.body),
+)
 
 @Composable
 private fun ExchangeEmailForm(
@@ -274,9 +376,11 @@ private fun ExchangeEmailForm(
       title = stringResource(R.string.play_and_earn_exchange_get_my_code_button),
       enabled = email.isNotBlank(),
       onClick = {
-        if (email.isValidEmail()) {
+        // A space typed or pasted around the address is not part of it.
+        val trimmedEmail = email.trim()
+        if (trimmedEmail.isValidEmail()) {
           showError = false
-          onSubmit(email)
+          onSubmit(trimmedEmail)
         } else {
           showError = true
         }
@@ -353,6 +457,37 @@ private fun ExchangeEmailDiamondsPreview() {
     rewardType = PaERewardType.DIAMONDS,
     formattedAmount = "$5.00",
     prefilledEmail = "user@example.com",
+    navigateBack = {},
+    onSubmit = {},
+    onRetry = {},
+  )
+}
+
+@PreviewDark
+@Composable
+private fun ExchangeEmailLimitPreview() {
+  ExchangeEmailScreen(
+    uiState = ExchangeEmailUiState.Error(
+      kind = ExchangeErrorKind.Limit,
+      retryAt = Instant.now().plusSeconds(20 * 60 * 60),
+    ),
+    rewardType = PaERewardType.ROBUX,
+    formattedAmount = "$5.00",
+    prefilledEmail = "",
+    navigateBack = {},
+    onSubmit = {},
+    onRetry = {},
+  )
+}
+
+@PreviewDark
+@Composable
+private fun ExchangeEmailBeingCheckedPreview() {
+  ExchangeEmailScreen(
+    uiState = ExchangeEmailUiState.Error(ExchangeErrorKind.BeingChecked),
+    rewardType = PaERewardType.DIAMONDS,
+    formattedAmount = "$5.00",
+    prefilledEmail = "",
     navigateBack = {},
     onSubmit = {},
     onRetry = {},

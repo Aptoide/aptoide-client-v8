@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnRewardSignInRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
 
@@ -34,20 +35,24 @@ fun SignInRewardCard(
 
   // After the user returns from the reward sign-in flow signed in, claim automatically so the
   // success dialog shows (mirrors the apkfy reward flow).
-  LaunchedEffect(userInfo) {
-    val unclaimed = rewardState as? RewardState.Unclaimed
-    if (awaitingSignIn && userInfo != null && unclaimed != null) {
+  // Keyed on the reward state too: a sign-in re-offers a refused bonus (AND-953), so it may
+  // still be loading when the user is back. awaitingSignIn is reset first: one claim only.
+  LaunchedEffect(userInfo, rewardState) {
+    val reward = rewardToAutoClaim(awaitingSignIn, signedIn = userInfo != null, rewardState)
+    if (reward != null) {
       awaitingSignIn = false
-      viewModel.claim(unclaimed.reward.copy(paERewardType = rewardType))
+      viewModel.claim(reward.copy(paERewardType = rewardType))
       paeAnalytics.sendPaERewardClaimed(
         source = PaEAnalytics.SOURCE_GAMES_FEED,
         rewardType = rewardType,
-        units = unclaimed.reward.units,
+        units = reward.units,
       )
     }
   }
 
-  val unclaimed = rewardState as? RewardState.Unclaimed ?: return
+  // AND-951: a restricted account is not offered the bonus.
+  val restriction = rememberPaERestrictedGateState()
+  val unclaimed = signInBonusOffer(rewardState, restriction) ?: return
 
   LaunchedEffect(rewardType) {
     viewModel.onRewardCardShown(rewardType) {

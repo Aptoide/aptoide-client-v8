@@ -217,7 +217,9 @@ Redis with a 180 s TTL, renewed by every accepted heartbeat.
 
 #### `POST /api/v1/sessions/start`
 
-Body: `{ "package": "com.x.y", "device_id": "<stable device id>" }`. Query: `guest_id` optional.
+Body: `{ "package": "com.x.y", "device_id": "<stable device id>" }`, plus `integrity_token` and
+`integrity_package` on the account's first session of the day (see below). Query: `guest_id`
+optional.
 
 Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
 
@@ -227,6 +229,53 @@ Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
 - Errors: no live campaign for the package → domain error (treat non-2xx as "no session").
 - Android `device_id` = Firebase Messaging token. The backend only compares it for equality, so iOS
   can use any stable per-install id (see 9).
+
+**Play Integrity token (AND-961).** Google's signed word that this is our app on a genuine phone;
+the backend has Google decode it and keeps the verdict for 24 hours. The two fields are
+**optional**. Android only: iOS has no Play Integrity and leaves both out. An app must never block
+a user for lack of a token. The same two optional fields are added to the session start, the
+sign-in bonus (3.6) and the redeem (3.7) bodies: the Cloudflare API Shield schemas of those three
+routes must allow them before this ships.
+
+```json
+{
+  "package": "com.x.y",
+  "device_id": "…",
+  "integrity_token": "<Google's token>",
+  "integrity_package": "cm.aptoide.pt"
+}
+```
+
+- `integrity_token`: a Standard API token. `integrity_package`: the application id of the app that
+  asked Google for it, as installed (`cm.aptoide.pt.dev` on a Vanilla dev build): Google needs it
+  to decode the token and it cannot be read from the token. **Both together or neither**: without
+  a token both are left out of the body.
+- The token is bound to this request by its `requestHash`, the lower-case hex SHA-256 of the UTF-8
+  string `pae-session:<wallet address, lower case, with 0x>:<package>`. The backend computes the
+  same and compares.
+- **When.** Signed-in users only, on the account's first session start of the day (calendar day in
+  UTC, per wallet). Once a start that carried a token is accepted, the account's other sessions
+  that day carry none. A start that carried a token but failed or was refused does not count.
+  Google is asked at most once every 5 minutes per account on this path, whatever came of it (no
+  token, or a token whose start failed): the tracking loop starts sessions again and again, and
+  Google's daily quota is shared by all users. The starts in between go without a token. The
+  record of the day is forgotten on sign-in and sign-out.
+- **10 seconds at most.** The app waits for Google 10 seconds at most (at the same time as the
+  device report of 3.10, so the two waits do not add up). On a timeout, any error, no Google Play
+  services, signed out, or a build without a Google Cloud project number, the start goes without a
+  token: it is never blocked or failed by this. After a failed or timed-out call to Google, none of
+  the three calls asks Google again for 60 seconds.
+- **The account must not change meanwhile.** The wallet is read again once Google answers; if the
+  account changed, the token (bound to the old wallet) is not sent.
+- **Build setting.** The Google Cloud project number is the Gradle property or environment
+  variable `PLAY_INTEGRITY_CLOUD_PROJECT`, set in the release job. Empty (the default) means no
+  token is ever asked for or sent.
+- **A token is used once**: Google answers a token only once, so a retry asks for a new one.
+- **Never the same token twice** (all three calls: session start, sign-in bonus 3.6, redeem 3.7).
+  When a request that carried a token fails for any reason (network error, timeout, `5xx`, a
+  refusal) and the app sends it again, the new request carries a new token from Google, or none.
+  The app never keeps a token to send it again; the only repeat is OkHttp's own resend of the same
+  HTTP attempt after a dropped connection, which the app does not control.
 
 #### `POST /api/v1/sessions/heartbeat`
 
@@ -294,6 +343,18 @@ Auth **required**. Query: `guest_id` **required**.
 Body: `{ "event_type": "FIRST_SIGN_IN", "package_name": null }` (`package_name` optional; Android
 omits it). `FIRST_SIGN_IN` is the only event type today.
 
+**Play Integrity token (AND-961).** The sign-in bonus claim (`FIRST_SIGN_IN`) also carries the
+optional `integrity_token` and `integrity_package`, as the session start does (3.5): both together
+or neither, left out of the body without a token. Any other event type carries neither. iOS has no
+Play Integrity and leaves both out; a claim is never blocked for lack of a token. The reason: a new
+account can claim the bonus before any session, so the session's token would come too late.
+
+- `requestHash` = lower-case hex SHA-256 of the UTF-8 string
+  `pae-bonus:<wallet address, lower case, with 0x>`.
+- Asked for before **every** claim attempt: a claim tried again after a failure asks Google for a
+  new token. The app waits for Google 10 seconds at most, at the same time as the device report of
+  3.10; without a token the claim goes all the same.
+
 Responses:
 
 - `200 {"message": "Event submitted."}` — reward granted.
@@ -316,9 +377,31 @@ used to display the reward value ("$1.23"); `credits_amount = rate × 100`.
 
 #### `POST /api/exchange/v2` — redeem units
 
-Auth **required**. Body: `{ "email": "user@example.com", "redeem_type": "ROBLOX_ROBUX" }`.
-`redeem_type` ∈ `ROBLOX_ROBUX` | `FREE_FIRE_DIAMOND`. The amount is fixed server-side
-(`redeem_units_amount` from 3.1).
+Auth **required**. Body:
+
+```json
+{
+  "email": "user@example.com",
+  "redeem_type": "ROBLOX_ROBUX",
+  "request_id": "<uuid>",
+  "integrity_token": "<Google's token>",
+  "integrity_package": "cm.aptoide.pt"
+}
+```
+
+- `redeem_type` ∈ `ROBLOX_ROBUX` | `FREE_FIRE_DIAMOND`. The amount is fixed server-side
+  (`redeem_units_amount` from 3.1).
+- `request_id` (AND-952): the redeem's own id. The backend answers a repeated id once, so a retry
+  after a lost answer sends the same id and never redeems twice.
+- `integrity_token` and `integrity_package` (AND-961), optional: a Play Integrity token and the
+  app's own application id, as for the session start (3.5): both together or neither. iOS has no
+  Play Integrity and leaves both out; a redeem is never blocked for lack of a token. Asked for
+  before **every** redeem, bound to it by the `requestHash` = lower-case hex SHA-256 of the UTF-8
+  string `pae-redeem:<wallet address, lower case, with 0x>:<request_id>`. The screen shows its
+  loading state meanwhile, 10 seconds at most; without a token (timeout, error, no Google Play
+  services, no Cloud project number, the account changed meanwhile) the redeem goes all the same.
+  **A token is used once**: a retry of the same redeem asks Google for a new token, bound to the
+  same `request_id`.
 
 Response: `200 {"transaction_id": "…"}`. Failures carry the use-case status code and a `detail`
 which can be a string **or** an object `{"message": "...", "status": "..."}` — Android registers a
@@ -329,7 +412,159 @@ custom deserializer for both shapes. Treat any non-2xx or missing `transaction_i
 
 Returns `410`. Do not implement.
 
-### 3.8 Utilities
+### 3.8 `GET /api/v1/account/status` — is the account restricted? (AND-951)
+
+Auth **required** (Bearer wallet JWT, like the other P&E calls). Signed-in users only: never called
+for a guest.
+
+Response: `{ "restricted": true }` or `{ "restricted": false }`. `true` means the backend banned the
+account for fraud; every other P&E call of that account is refused with `ACCOUNT_RESTRICTED` anyway.
+
+It is a convenience, not a control: on any failure (network, `5xx`, `401`, a body without a boolean
+`restricted`) Android knows nothing more than before: it keeps what it last knew (restricted or not),
+treats a first failure as not restricted, may try again after 10 s, and reports nothing.
+
+**The restricted screen.** Android asks this when a P&E screen opens, at most once a minute (an
+answer of `false` lifts a restriction, so an account support has un-banned gets back in without
+reinstalling); while the restricted screen is shown it also asks when the app comes back to the
+front and once a minute. It counts the account as restricted as soon as any P&E call is refused
+with `ACCOUNT_RESTRICTED` (session start, heartbeat, redeem, sign-in bonus, balance, exchange rate),
+and then asks this at once: the answer about the current account wins, and a failure leaves the
+refusal standing. The answer is kept in memory only and forgotten on sign-in and sign-out. While a
+signed-in account is restricted, every P&E screen (the Rewards screen and home tab, the info
+screens, the permissions screen, the redeem flow, a game's Rewards tab, the apkfy reward screens)
+shows "Account restricted — Your account has been restricted due to anti-fraud mechanisms. Contact
+support in Settings." and no button of its own. In Settings, "send feedback" opens the appeal form
+for a restricted account (the support e-mail form, with the subject "Account restricted" and the
+wallet address added after the device details) instead of the usual feedback form. The home
+sign-in bonus card is hidden. Until the first answer arrives the screens show their normal
+content, except the apkfy reward offers, which wait for it (they claim the bonus on their own
+after a sign-in).
+
+### 3.9 Installs — `POST /api/v1/installs/*` (AND-954)
+
+Auth **required** (Bearer wallet JWT, like the other P&E calls). Signed-in users only, and only
+while P&E is available to the user (the same check that shows P&E at all: region, device, remote
+flag, section 8) **and the user has not switched "Play & Earn tracking" off in Settings**. While
+P&E is not available, or the switch is off, neither call is sent and pending installs wait. Only
+the user's own switch counts here, not the remote switch of usage tracking, which is off by
+default. The MMP click (section 6) is not one of these calls: with the switch off it still goes
+from a P&E install view, with an id of its own, or MMP missions could never pay that user. The backend counts
+the day's installs with them (20 a day per account or phone) and tells a first install from
+another account installing the same game on the same phone. Both are new routes: they must be
+registered in Cloudflare API Shield before an app can reach them.
+
+**Phone headers.** The backend reads the phone headers (`X-PaE-Device-Key`…) on these calls like on
+the other P&E calls. On Android they are added to every P&E call by AND-949, which is a separate
+change: these two calls need no code of their own for them. Without the headers the backend counts
+the limit per account only and can never find a prior install, so the two must ship together.
+
+**Rule: the click before the report.** A report whose click is not on record is not stored, only
+flagged. The click is sent when the install starts; when it never reached the backend (offline,
+`5xx`), the app sends the same click again before the report (a repeated `click_id` changes
+nothing).
+
+#### `POST /api/v1/installs/click`
+
+The install of a P&E game started. Body: `{ "package": "com.x.y", "click_id": "<uuid>" }`.
+
+- `click_id`: the app's own id for this install (letters, digits and `. _ : -`, at most 128): the
+  **same value** the MMP click link carries (section 6). Sent for every P&E install, whether the
+  campaign has an MMP link or not, never for an update of a game already on the phone.
+- It never blocks or delays the download, whatever the answer.
+
+| Answer | What Android does |
+|---|---|
+| `200 {"eligible": true}` | Nothing |
+| `200 {"eligible": false}` | Nothing: the game's missions already come back `not_eligible` (3.3) |
+| `429` `INSTALL_LIMIT` with `retry_at` | One long snackbar: "You've reached today's Play & Earn install limit. Your game will still download. The limit resets on {retry_at as a local date and time}." (without the last sentence when `retry_at` is missing or past). The install goes on; it is never reported, and the same game started again within 10 minutes is not clicked again |
+| `403` `ACCOUNT_RESTRICTED` | The restricted screen (3.8); never reported |
+| `422` | A bug: never sent again, never reported |
+| `503` / network | Sent again before the report |
+
+#### `POST /api/v1/installs/report`
+
+The install finished. Body:
+
+```json
+{
+  "package": "com.x.y",
+  "click_id": "<the click's id>",
+  "installer": "com.aptoide.android.aptoidegames",
+  "signature": "<64 hex characters>"
+}
+```
+
+- `installer` (optional): the package the phone names as the game's installer.
+- `signature` (optional): SHA-256 of the game's current signing certificate, 64 lower-case hex
+  characters. Either is left out when it cannot be read.
+- Answers: `200`, `403` (restricted), `422`, `503`. A `403` or `422` is not sent again; anything
+  else is tried again at the next app start.
+
+**How Android sends them.** The click goes out when an install of a P&E game starts, from any
+screen: the install manager queuing it or Google Play taking it (inline installs). From the P&E
+install views the MMP click goes out at the same time with the same id. The install's package,
+click id, start time and owner (the wallet that started it) are kept on disk, one per game: the
+same game started again by the same account keeps its click id. The report goes out as soon as the
+game is installed (whatever screen is open), or at the next app start for an install that finished
+while the app was not running, and only for the account that started it: another account's
+pending install is dropped, never reported or clicked again. A pending install is dropped after 7
+days, a refused one after 10 minutes, all of them on sign-in or sign-out, and the oldest beyond
+200; it is never reported while the game is not on the phone.
+
+### 3.10 Device report — `POST /api/v1/risk/signals` (AND-960)
+
+Auth **required** (Bearer wallet JWT, with the phone headers of AND-949 like the other P&E calls:
+the backend keeps one report per account **and phone**). The app tells the backend what its device
+checks found, so the backend decides instead of the phone. A new route: it must be registered in
+Cloudflare API Shield before an app can reach it.
+
+```json
+{
+  "checks": { "emulator_build": "clear", "xposed": "fired", "rootbeer_native": "failed" },
+  "app_signature": "<64 hex characters>"
+}
+```
+
+- `checks`: every check that ran, by name, as `fired`, `clear` or `failed` (it could not run). A
+  check switched off in the `pae_device_checks` remote config list (section 8) does not run and is
+  left out. Names are lower-case letters, digits and `_`, at most 40 characters, at most 64 checks;
+  a name the backend does not know is stored and decides nothing. **A name is never renamed.**
+- `app_signature` (optional): the SHA-256 of the certificate the app itself is signed with.
+
+Android's names: `emulator_build`, `emulator_props`, `emulator_files`, `unknown_board` (emulator);
+`root_files`, `su_binary`, `root_apps`, `dangerous_props`, `rw_system_paths`, `test_keys` (root);
+`xposed`, `hook_libraries`, `debugger`, `test_harness`, `app_debuggable` (runtime); and what the
+RootBeer library finds: `rootbeer_test_keys`, `rootbeer_root_apps`, `rootbeer_dangerous_apps`,
+`rootbeer_cloaking_apps`, `rootbeer_su_binary`, `rootbeer_magisk_binary`,
+`rootbeer_busybox_binary`, `rootbeer_dangerous_props`, `rootbeer_rw_paths`, `rootbeer_su_exists`,
+`rootbeer_native`. The `rootbeer_*` checks are only reported: they never hide P&E on the phone,
+because the library raises false alarms on some brands. **If `pae_device_checks` is already set
+to a list of names, the `rootbeer_*` names must be added to it, or they do not run.**
+
+| Answer | Meaning | What the app does |
+|---|---|---|
+| 200 `{"received": true}` | Stored. It never says what the backend made of it | Nothing |
+| 401, 403, 5xx, offline | Not stored | Goes on; the report is tried again before the next action that comes 30 seconds later or more |
+| 422 | Not a report (a bug of ours) | Goes on; reported to Crashlytics |
+
+**When.** Only for a signed-in user, and per account (the backend keeps a report per account and
+phone, so a second account on the phone sends its own at once). Before a session start (3.5), the
+sign-in bonus (3.6) and an install click (3.9): the backend judges the first two with the latest
+report, so the action **waits for the report, for 3 seconds at most**, and then goes on whatever
+became of it; a slower report still arrives in the background. A redeem (3.7) sends it too, for
+the record only: the backend does not judge a redeem by it, so the redeem does not wait. The same
+report is not sent again within 5 minutes (the backend calls a report missing at 10); a report
+that changed goes at once.
+
+**RootBeer only runs for this report.** The app start, the P&E visibility check and the analytics
+event `pae_device_risk` run and see the app's own 15 checks, as before.
+
+**The verdict.** Never in this answer. A phone the backend does not accept (an emulator, a hooking
+tool) is refused at the session start or at the sign-in bonus with `DEVICE_NOT_SUPPORTED`, which
+the app already shows as "not available on this device".
+
+### 3.11 Utilities
 
 - `GET /api/utils/countrycode` — GeoIP lookup of the caller's IP (city/country object). Not used by
   Android today.
@@ -446,7 +681,7 @@ Android (`PaEMmpClickUrlBuilder`, AND-877) fills the template like this:
 
 | Placeholder in template | Value |
 |---|---|
-| `{transaction_id}` | a fresh UUID (our click id) |
+| `{transaction_id}` | the install's click id, a UUID: the same one `POST /api/v1/installs/click` carries (3.9) |
 | `{google_aid}` | Google Advertising ID; the whole query param is dropped when missing/zeros |
 | `{affiliate_id}` | channel, `aptoide_games` |
 | `{offer_id}`, `{offer_ref_id}` | `campaign_id` |
@@ -471,7 +706,8 @@ heartbeat response.
    sign-in reward: `GET /api/missions?mission_type=EVENT` → show the FIRST_SIGN_IN offer → on claim
    `POST /api/events {"event_type":"FIRST_SIGN_IN"}` → refresh balance (5.4).
 4. **Game page / Rewards tab**: `GET /api/campaigns/{package}/missions`.
-5. **Install**: fire the MMP click (section 6).
+5. **Install**: `POST /api/v1/installs/click` (3.9) and, with the same click id, the MMP click
+   (section 6). When the game is installed: `POST /api/v1/installs/report`, its click first.
 6. **Play** (tap Play, game goes to foreground):
    - `POST /api/v1/sessions/start` → `session_id`, `ttl`.
    - `GET /api/campaigns/{package}/missions` (fresh) → missions for this session.
@@ -486,6 +722,8 @@ heartbeat response.
      for PLAY_TIME missions.
 7. **Balance & redeem**: `GET /wallet/{address}/info` → `units_balance`; `GET /api/exchange/rate/US`
    for display; `POST /api/exchange/v2` when `units_balance >= redeem_units_amount`.
+8. **Any P&E screen, signed in**: `GET /api/v1/account/status` (at most once a minute, 3.8) → the
+   restricted screen instead of the screen while `restricted` is `true`.
 
 ---
 
@@ -497,8 +735,9 @@ heartbeat response.
 | `pae_countries` | JSON array of ISO-3166 alpha-2 | locally detected country must be in it; default `US CA FI FR DE IT NL NO PT ES SE GB` |
 | `pae_usage_tracking_enabled` | bool | time-based missions + usage permissions. **Off**; irrelevant for iOS |
 | `pae_status_heartbeat_max_hours` | int 1–24 | backstop for the post-Play status heartbeat loop (default 10) |
+| `pae_device_checks` | JSON array of device check names, e.g. `["su_binary","root_apps"]` | which device checks run; a check left out does not run. Default (flag absent or unparseable): all checks. Unknown names are ignored, and a list with **no** known name (including `[]`) is treated as invalid: all checks run, so the flag can silence single checks but never all of them |
 
-P&E is also hidden on rooted/compromised devices.
+P&E is also hidden on compromised devices: when one of the emulator checks (`emulator_build`, `emulator_props`, `emulator_files`, `unknown_board`) or root checks (`root_files`, `su_binary`, `root_apps`, `dangerous_props`, `rw_system_paths`, `test_keys`) fires, on release builds. The runtime checks (`xposed`, `hook_libraries`, `debugger`, `test_harness`, `app_debuggable`) never hide P&E; they are only reported. The names of the checks that fired go to Firebase once per process as `pae_device_risk` (`checks`: sorted, comma-separated names, continued in `checks_2`, … past 100 characters; `count`: how many fired).
 
 ---
 

@@ -30,6 +30,7 @@ import com.aptoide.android.aptoidegames.app_open_ads.AppOpenAdInitializer
 import com.aptoide.android.aptoidegames.attribution.domain.AttributionManager
 import com.aptoide.android.aptoidegames.device_info.DeviceSecurityChecker
 import com.aptoide.android.aptoidegames.device_info.analytics.DeviceInfoAnalytics
+import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckGroup
 import com.aptoide.android.aptoidegames.feature_companion_apps_notification.CompanionAppsManager
 import com.aptoide.android.aptoidegames.feature_editors_choice_recommendation.EditorsChoiceRecommendationManager
 import com.aptoide.android.aptoidegames.feature_rtb.InstalledPackagesSyncManager
@@ -39,9 +40,11 @@ import com.aptoide.android.aptoidegames.installer.analytics.ScheduledDownloadsLi
 import com.aptoide.android.aptoidegames.installer.notifications.InstallerNotificationsManager
 import com.aptoide.android.aptoidegames.launch.AppLaunchPreferencesManager
 import com.aptoide.android.aptoidegames.network.AptoideGetHeaders
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallTracker
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.crashlytics
+import dagger.Lazy
 import dagger.hilt.EntryPoint
 import dagger.hilt.EntryPoints
 import dagger.hilt.InstallIn
@@ -49,6 +52,8 @@ import dagger.hilt.android.HiltAndroidApp
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
@@ -136,6 +141,10 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   @Inject
   lateinit var attributionManager: AttributionManager
 
+  // Lazy: built on the IO thread below, not on the main thread in onCreate.
+  @Inject
+  lateinit var paeInstallTracker: Lazy<PaEInstallTracker>
+
   override fun onCreate() {
     FirebaseApp.initializeApp(this)
     super.onCreate()
@@ -158,7 +167,20 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     initCompanionGamesCachePreloader()
     initTrendingAppsRecommendationManager()
     initInstalledPackagesSyncManager()
-    sendDeviceSecurityAnalytics()
+    initPaEInstallReports()
+  }
+
+  // AND-954: reports the Play & Earn installs that finished while the app was not running, then
+  // each one as it finishes, whatever screen is open.
+  private fun initPaEInstallReports() {
+    if (applicationContext.isObbMoverProcess()) return
+    CoroutineScope(Dispatchers.IO).launch {
+      paeInstallTracker.get().initialize(
+        packagesInstalled = installManager.appsChanges
+          .filter { it.packageInfo != null }
+          .map { it.packageName }
+      )
+    }
   }
 
   private fun initAttribution() {
@@ -175,11 +197,12 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     }
   }
 
-  private fun sendDeviceSecurityAnalytics() {
-    if (deviceSecurityChecker.isEmulator()) {
+  private suspend fun sendDeviceSecurityAnalytics() {
+    val report = deviceSecurityChecker.runChecks()
+    if (report.firedIn(DeviceCheckGroup.EMULATOR)) {
       deviceInfoAnalytics.sendDeviceEmulator()
     }
-    if (deviceSecurityChecker.isRooted()) {
+    if (report.firedIn(DeviceCheckGroup.ROOT)) {
       deviceInfoAnalytics.sendDeviceRooted()
     }
   }
@@ -210,6 +233,10 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
       }.onFailure { throwable ->
         Timber.e(throwable, "Failed to initialize feature flags.")
       }
+      // Here rather than in onCreate so the device checks read the loaded flags when they could
+      // be fetched; otherwise they fall back to the cached or default list of checks.
+      runCatching { sendDeviceSecurityAnalytics() }
+        .onFailure { throwable -> Timber.e(throwable, "Failed to send device security events.") }
     }
   }
 

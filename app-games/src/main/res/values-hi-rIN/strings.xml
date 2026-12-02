@@ -143,7 +143,7 @@
   <string name="bonus_banner_title" comment="up_to_s_bonus">Up to %s%% Bonus</string>
   <string name="settings_auto_update_button">Auto-update games</string>
   <string name="powered_by_title" comment="powered_by">Powered by</string>
-  <string name="contact_support_title" comment="contact_support">Contact Support</string>
+  <string name="contact_support_title" comment="contact_support">सपोर्ट से संपर्क करें</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Please give us all the details:\n\u2022 When did the problem start\n\u2022 On which game are you making a purchase\n\nOnce you tap on Send, your mail app will open. Feel free to attach a screenshot or video about the issue!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Do you want to install this game?</string>
   <string name="apkfy_whats_aptoide_games_title">What\'s Aptoide Games?</string>
@@ -369,6 +369,12 @@
   <string name="play_and_earn_rewards_paused_body">We\'re waiting for the game to confirm your install. Keep playing: your rewards start as soon as it does.</string>
   <string name="play_and_earn_not_eligible_title">Your device isn\'t eligible</string>
   <string name="play_and_earn_not_eligible_body">The game\'s tracking tool didn\'t confirm this install, so this campaign\'s rewards aren\'t available on this device.</string>
+  <string name="play_and_earn_refused_title">रिवॉर्ड उपलब्ध नहीं हैं</string>
+  <string name="play_and_earn_refused_region_body">Play &amp; Earn आपके क्षेत्र में उपलब्ध नहीं है।</string>
+  <string name="play_and_earn_refused_device_body">Play &amp; Earn इस डिवाइस पर उपलब्ध नहीं है।</string>
+  <string name="play_and_earn_refused_update_body">रिवॉर्ड कमाते रहने के लिए ऐप अपडेट करें।</string>
+  <string name="play_and_earn_refused_vpn_body">Play &amp; Earn इस्तेमाल करने के लिए अपना VPN बंद करें।</string>
+  <string name="play_and_earn_refused_bonus_device_limit_body">इस फ़ोन को वेलकम बोनस पहले ही मिल चुका है।</string>
   <string name="play_and_earn_rewards_blocked_learn_more_button">Learn more</string>
   <string name="play_and_earn_rewards_paused_info_title">Why are my rewards paused?</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
@@ -394,9 +400,6 @@
   <string name="play_and_earn_your_units_title">Your Units</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
   <string name="play_and_earn_aptoide_balance_title">Aptoide Balance</string>
-  <string name="play_and_earn_exchange_now_button">Exchange Now</string>
-  <string name="play_and_earn_collect_more_units_body">Collect %1$d more units to earn %2$s in Aptoide Balance.</string>
-  <string name="play_and_earn_exchange_units_body">Exchange %1$d units for %2$s in your Aptoide Balance.</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Earn rewards by playing new games!</string>
   <string name="play_and_earn_earning_now_title">Earn Now</string>
   <string name="play_and_earn_missions_title">Missions</string>
@@ -406,9 +409,6 @@
   <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
   <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
-  <string name="play_and_earn_tap_gem_exchange_body">Tap the gem to exchange your units for balance</string>
-  <string name="play_and_earn_awesome_button">Awesome</string>
-  <string name="play_and_earn_earned_balance_body">You just earned $1 in Aptoide Balance to use on your games</string>
   <string name="play_and_earn_play_button">Play</string>
   <string name="play_and_earn_install_button">स्थापित करें</string>
   <string name="play_and_earn_notification_recording_title">Tracking playtime for rewards</string>
@@ -472,6 +472,17 @@
   <string name="play_and_earn_exchange_earn_more_button">और कमाएं</string>
   <string name="play_and_earn_exchange_email_address_label">ईमेल पता</string>
   <string name="play_and_earn_exchange_email_error">मान्य ईमेल पता दर्ज करें</string>
+  <string name="play_and_earn_exchange_error_limit_title">रिडीम लिमिट पूरी हो गई</string>
+  <string name="play_and_earn_exchange_error_limit_body">आप अगली बार कल ही रिडीम कर सकते हैं।</string>
+  <string name="play_and_earn_exchange_error_too_many_attempts_body">बहुत ज़्यादा कोशिशें। बाद में फिर से कोशिश करें।</string>
+  <string name="play_and_earn_exchange_error_being_checked_title">हम आपके रिडीम की जाँच कर रहे हैं</string>
+  <string name="play_and_earn_exchange_error_being_checked_body">फिर से कोशिश न करें। अगर आपका रिवॉर्ड नहीं आता, तो सेटिंग्स में सपोर्ट से संपर्क करें।</string>
+  <string name="play_and_earn_exchange_error_restricted_title">अकाउंट प्रतिबंधित</string>
+  <string name="play_and_earn_exchange_error_restricted_body">धोखाधड़ी-रोधी तंत्र के कारण आपका अकाउंट प्रतिबंधित कर दिया गया है। सेटिंग्स में सपोर्ट से संपर्क करें।</string>
+  <string name="play_and_earn_exchange_error_limit_body_until">आप %1$s से फिर से रिडीम कर सकते हैं।</string>
+  <string name="play_and_earn_exchange_error_too_many_attempts_body_until">बहुत ज़्यादा कोशिशें। %1$s के बाद फिर से कोशिश करें।</string>
+  <string name="play_and_earn_install_limit_body">आप आज की Play &amp; Earn इंस्टॉल लिमिट तक पहुँच गए हैं। आपका गेम फिर भी डाउनलोड होगा।</string>
+  <string name="play_and_earn_install_limit_body_until">आप आज की Play &amp; Earn इंस्टॉल लिमिट तक पहुँच गए हैं। आपका गेम फिर भी डाउनलोड होगा। लिमिट %1$s को रीसेट होगी।</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 आपका ईमेल हमारे पास सुरक्षित है. हम इसका उपयोग केवल आपको यह रिवॉर्ड भेजने के लिए करेंगे.</string>
   <string name="play_and_earn_exchange_get_my_code_button">मेरा कोड पाएं</string>
   <string name="play_and_earn_exchange_not_enough_balance">पर्याप्त बैलेंस नहीं</string>

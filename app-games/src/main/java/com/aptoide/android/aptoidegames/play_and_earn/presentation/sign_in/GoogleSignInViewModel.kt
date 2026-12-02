@@ -12,8 +12,14 @@ import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.data.UserAccountPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInRewardRepository
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.common.Scopes
@@ -35,7 +41,13 @@ class GoogleSignInViewModel @Inject constructor(
   private val credentialManager: CredentialManager,
   private val userAuthRepository: WalletAuthRepository,
   private val userAccountPreferencesRepository: UserAccountPreferencesRepository,
-  private val exceptionHandler: ExceptionHandler
+  private val exceptionHandler: ExceptionHandler,
+  private val paESessionRefusals: PaESessionRefusals,
+  private val pendingRedeems: PaEPendingRedeems,
+  private val pendingInstalls: PaEPendingInstalls,
+  private val signInRewardRepository: SignInRewardRepository,
+  private val accountRestriction: PaEAccountRestriction,
+  private val integrityDays: PaEIntegrityDays,
 ) : ViewModel() {
   private var googleIdTokenCredential: GoogleIdTokenCredential? = null
 
@@ -105,6 +117,16 @@ class GoogleSignInViewModel @Inject constructor(
       authResult.serverAuthCode?.let {
         val result = userAuthRepository.authorizeGoogleUser(it)
         if (result.isSuccess) {
+          // AND-950: another account may have signed in; the last one's refusals don't hold.
+          paESessionRefusals.clear()
+          // AND-952: a pending redeem belongs to the last account's wallet.
+          forgetPendingRedeem()
+          // AND-954: so do the clicks of its pending installs.
+          forgetPendingInstalls()
+          // AND-961: and its day's integrity token: the new account asks for its own.
+          integrityDays.clear()
+          // AND-953: so does a refused sign-in bonus; the new account is offered it again.
+          signInRewardRepository.forgetRefusal()
           googleIdTokenCredential?.let {
             userAccountPreferencesRepository.setUserInfo(
               UserInfo(
@@ -114,6 +136,9 @@ class GoogleSignInViewModel @Inject constructor(
               )
             )
           }
+          // AND-951: and the restriction, once the new wallet is in place: the next screen asks
+          // about the new account, not the last one.
+          accountRestriction.forget()
 
           viewModelState.emit(GoogleSignInUiState.Success)
         } else {
@@ -136,7 +161,17 @@ class GoogleSignInViewModel @Inject constructor(
   }
 
   fun signOut() {
+    // AND-950: refusals belong to the account signing out.
+    paESessionRefusals.clear()
     viewModelScope.launch {
+      // AND-952: so does its pending redeem.
+      forgetPendingRedeem()
+      // AND-954: and the clicks of its pending installs.
+      forgetPendingInstalls()
+      // AND-961: and its day's integrity token.
+      integrityDays.clear()
+      // AND-953: and its refused sign-in bonus.
+      signInRewardRepository.forgetRefusal()
       runCatchingAndRecord(exceptionHandler) {
         val clearRequest = ClearCredentialStateRequest()
         credentialManager.clearCredentialState(clearRequest)
@@ -145,7 +180,18 @@ class GoogleSignInViewModel @Inject constructor(
       }.onFailure { e ->
         Timber.e("Couldn't clear user credentials: ${e.localizedMessage}")
       }
+      // AND-951: so does its restriction; forgotten only once the wallet is cleared, so a screen
+      // asking meanwhile cannot get the last account's answer counted for nobody.
+      accountRestriction.forget()
     }
+  }
+
+  private suspend fun forgetPendingRedeem() {
+    runCatchingAndRecord(exceptionHandler) { pendingRedeems.clearAll() }
+  }
+
+  private suspend fun forgetPendingInstalls() {
+    runCatchingAndRecord(exceptionHandler) { pendingInstalls.clearAll() }
   }
 
   private fun generateSecureRandomNonce(byteLength: Int = 32): String {

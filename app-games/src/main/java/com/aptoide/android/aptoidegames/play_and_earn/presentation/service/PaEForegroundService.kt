@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.PowerManager
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
@@ -23,7 +24,13 @@ import com.aptoide.android.aptoidegames.MainActivity
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEPlayTimeMeter
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEStatusHeartbeatPolicy
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.foregroundQueryStart
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.needsSessionRecreation
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.nextInFrontSince
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.soleVisiblePackage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.PaEMissionCompletedAnnouncer
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.PaEMissionCompletedNotificationBuilder
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.missionCompletedRoute
@@ -31,8 +38,10 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.overlays.PaEO
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.hasOverlayPermission
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.hasUsageStatsPermissionStatus
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions.PaESessionManager
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions.nextSessionFailures
 import com.aptoide.android.aptoidegames.putNotificationRoute
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -76,7 +85,11 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
     get() = savedStateRegistryController.savedStateRegistry
 
   private val pollingIntervalMillis = 10_000L
-  private val pollingIntervalSec = pollingIntervalMillis.toInt() / 1_000
+
+  // AND-955: play time is the real time between polls with the game alone on an unlocked screen.
+  // Only exists while usage monitoring polls; the status mode has nothing to measure.
+  @Volatile
+  private var playTimeMeter: PaEPlayTimeMeter? = null
   private var pollingJob: Job? = null
   private var completedMissionsJob: Job? = null
   private var idleTimeoutJob: Job? = null
@@ -86,6 +99,11 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
 
   private var lastForegroundPackage: String? = null
 
+  // AND-964: when lastForegroundPackage came to the front (wall clock, as the usage query), so
+  // the query keeps seeing a game held in front without a session; null once the foreground is
+  // lost.
+  private var inFrontSinceMillis: Long? = null
+
   var availablePaEPackages: Set<String>? = null
 
   // Status mode (AND-879): heartbeats for one game after Play, without usage tracking.
@@ -94,6 +112,10 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
   @Volatile
   private var statusPolicy: PaEStatusHeartbeatPolicy? = null
   private var screenReceiver: BroadcastReceiver? = null
+
+  // AND-950: stopped because of a refusal, which the Rewards tab must keep showing.
+  @Volatile
+  private var stoppedByRefusal = false
 
   override fun onCreate() {
     super.onCreate()
@@ -195,6 +217,20 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
     startForeground(FOREGROUND_SERVICE_ID, notification)
   }
 
+  // AND-964: whether the tracking notification shows the VPN text instead of the usual one.
+  @Volatile
+  private var notificationWaitsForTheUser = false
+
+  /** Shows the VPN text while the PaE game in front waits for it to go off, the usual otherwise. */
+  private fun updateTrackingNotification() {
+    val gameInFront = lastForegroundPackage?.takeIf { availablePaEPackages?.contains(it) == true }
+    val waiting = gameInFront?.let { paESessionManager.isWaitingForTheUser(it) } == true
+    if (waiting == notificationWaitsForTheUser) return
+    notificationWaitsForTheUser = waiting
+    (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
+      .notify(FOREGROUND_SERVICE_ID, buildNotification(trackingNotificationText(waiting)))
+  }
+
   /**
    * Announces every mission the server confirms: the overlay over the game when the app may draw
    * over other apps, the notification otherwise (see [PaEMissionCompletedAnnouncer]). The status
@@ -286,7 +322,19 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
           // a bad connection shouldn't end the run, but a persistent failure should.
           val alive =
             ensureSession(packageName) && paESessionManager.heartbeatStatus(packageName)
-          sessionFailures = if (alive) 0 else sessionFailures + 1
+          // AND-950: refused, for this game or every game: asking again would get the same answer.
+          if (paESessionManager.shouldStopStatusMode(packageName)) {
+            stoppedByRefusal = true
+            stopStatusMode("refused: ${paESessionManager.refusalOf(packageName)?.code}")
+            return@launch
+          }
+          // AND-964: refused for a VPN, which the user may turn off any moment: no session,
+          // but not a lost one either; the backend is asked again once a minute meanwhile.
+          sessionFailures = nextSessionFailures(
+            alive = alive,
+            waitingForTheUser = paESessionManager.isWaitingForTheUser(packageName),
+            failures = sessionFailures,
+          )
           if (sessionFailures >= STATUS_MAX_SESSION_FAILURES) {
             stopStatusMode("session lost")
             return@launch
@@ -311,7 +359,7 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
 
   private suspend fun ensureSession(packageName: String): Boolean =
     paESessionManager.activeSessions.any { it.packageName == packageName } ||
-      paESessionManager.createSession(packageName)
+      paESessionManager.createSession(packageName) == PaESessionStartResult.Started
 
   private suspend fun stopStatusMode(reason: String) {
     Timber.d("PaEForegroundService: status heartbeat for $statusPackage stops ($reason)")
@@ -325,7 +373,11 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
     val receiver = object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-          Intent.ACTION_SCREEN_OFF -> statusPolicy?.onScreenOff(System.currentTimeMillis())
+          Intent.ACTION_SCREEN_OFF -> {
+            statusPolicy?.onScreenOff(System.currentTimeMillis())
+            playTimeMeter?.onScreenOff()
+          }
+
           Intent.ACTION_SCREEN_ON -> statusPolicy?.onScreenOn()
         }
       }
@@ -369,23 +421,69 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
   private fun startUsageMonitoring() {
     if (applicationContext.hasUsageStatsPermissionStatus() && applicationContext.hasOverlayPermission()) {
       collectCompletedMissions()
+      // A screen-off between two polls must void that interval.
+      registerScreenReceiver()
 
       pollingJob?.cancel()
+      val meter = playTimeMeter?.also { it.reset() } ?: PaEPlayTimeMeter(
+        clock = { SystemClock.elapsedRealtime() },
+        screen = AndroidPaEScreenState(applicationContext),
+        maxCreditPerPollMillis = pollingIntervalMillis + POLL_MARGIN_MILLIS,
+      ).also { playTimeMeter = it }
       pollingJob = lifecycleScope.launch(Dispatchers.IO) {
         while (isActive) {
-          syncService()
-          delay(pollingIntervalMillis)
+          // Fixed rate, so polls stay about one interval apart.
+          val pollStartedAt = SystemClock.elapsedRealtime()
+          try {
+            syncService(meter)
+            updateTrackingNotification()
+            // AND-950: refused for every game (account, device, update): nothing can be
+            // tracked, so no retry, no new session, and no "recording" notification left up.
+            // A VPN refusal (AND-964) does not stop it: the polls go on, asking again once a
+            // minute, so play is recorded again soon after the user turns the VPN off.
+            if (paESessionManager.shouldStopService()) {
+              Timber.d("PaEForegroundService: refused for every game, stopping tracking")
+              stoppedByRefusal = true
+              paESessionManager.dropSessionsKeepingRefusals()
+              stopSelf()
+              return@launch
+            }
+          } catch (e: CancellationException) {
+            throw e
+          } catch (e: Exception) {
+            // A failed poll must not end tracking, nor crash the app.
+            Timber.e(e, "PaEForegroundService: poll failed")
+          }
+          // A slow heartbeat widens the next interval's cap by this poll's work time.
+          meter.onPollWorkDone()
+          val spent = SystemClock.elapsedRealtime() - pollStartedAt
+          delay((pollingIntervalMillis - spent).coerceAtLeast(MIN_POLL_GAP_MILLIS))
         }
       }
     }
   }
 
-  private suspend fun syncService() {
+  private suspend fun syncService(playTimeMeter: PaEPlayTimeMeter) {
     val activeSession = paESessionManager.activeSessions
       .firstOrNull { it.packageName == lastForegroundPackage }
 
-    val packageState =
-      packageUsageManager.getForegroundPackageState(activeSession?.lastAppOpenTime)
+    val packageState = packageUsageManager.getForegroundPackageState(
+      foregroundQueryStart(activeSession?.lastAppOpenTime, inFrontSinceMillis)
+    )
+
+    // Measured on every poll, so an interval counts only when both of its ends saw the game
+    // played. A game sharing the screen (split-screen) is not played.
+    val play = playTimeMeter.measure(packageState.soleVisiblePackage())
+    if (packageState is PackageUsageState.ForegroundPackage && packageState.sharesScreen) {
+      Timber.d("PaEForegroundService: ${packageState.packageName} shares the screen, not counted")
+    }
+
+    if (!play.screenInUse) {
+      // Screen off or locked: nobody is playing, whatever the usage events still say. Handled
+      // like no foreground app: no heartbeat, sessions expire on their own TTL.
+      startIdleTimeoutIfNotRunning()
+      return
+    }
 
     when (packageState) {
       is PackageUsageState.ForegroundPackage -> {
@@ -399,6 +497,13 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
           startIdleTimeoutIfNotRunning()
         }
 
+        inFrontSinceMillis = nextInFrontSince(
+          previousPackage = lastForegroundPackage,
+          foregroundPackage = foregroundPackage,
+          previousSinceMillis = inFrontSinceMillis,
+          nowMillis = System.currentTimeMillis(),
+        )
+
         // New foreground package detected
         if (foregroundPackage != lastForegroundPackage) {
           activeSession?.pause()
@@ -407,7 +512,8 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
           // Game available in PaE. Start session
           if (isPaEGame) {
             // Check if a session already exists and is not finished
-            val sessionCreated = paESessionManager.createSession(foregroundPackage)
+            val sessionCreated =
+              paESessionManager.createSession(foregroundPackage) == PaESessionStartResult.Started
 
             // Always show welcome back overlay, even if session already exists
             if (sessionCreated || paESessionManager.activeSessions.any { it.packageName == foregroundPackage }) {
@@ -420,8 +526,21 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
             }
           }
         } else {
+          // The server may have dropped the session (or creating it failed) while the game
+          // stayed in front: create it again, without the welcome overlay.
+          if (needsSessionRecreation(
+              foregroundPackage,
+              isPaEGame,
+              paESessionManager.activeSessions.map { it.packageName },
+            )
+          ) {
+            paESessionManager.createSession(foregroundPackage)
+          }
           // Same package still in foreground - sync active sessions
-          paESessionManager.syncSessions(lastForegroundPackage, pollingIntervalSec)
+          paESessionManager.syncSessions(
+            lastForegroundPackage,
+            play.playedMillisFor(lastForegroundPackage)
+          )
         }
       }
 
@@ -429,18 +548,24 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
         // No package in foreground (e.g., screen locked, all apps paused)
         // Don't sync sessions as no time should be tracked while paused
         // Sessions will handle their own expiration via TTL
+        // The game left (its pause or stop was read since it came to the front): the query
+        // falls back to its default window, and the service goes idle as before.
+        inFrontSinceMillis = null
         startIdleTimeoutIfNotRunning()
       }
 
       is PackageUsageState.Error -> {
         // Error means we couldn't determine state (no events in window or OEM failure)
-        // Don't sync to avoid incorrectly counting time.
+        // Don't sync to avoid incorrectly counting time. The time in front is kept, as a
+        // session's open time is: no event says the game left.
         startIdleTimeoutIfNotRunning()
       }
     }
   }
 
-  private fun buildNotification(): Notification {
+  private fun buildNotification(
+    text: PaETrackingNotificationText = trackingNotificationText(waitingForTheUser = false),
+  ): Notification {
     setupNotificationChannel(applicationContext)
 
     val settingsIntent = Intent(this, MainActivity::class.java).apply {
@@ -450,8 +575,8 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
 
     val notification =
       NotificationCompat.Builder(applicationContext, PAE_USAGE_NOTIFICATION_CHANNEL_ID)
-        .setContentTitle(getString(R.string.play_and_earn_notification_recording_title))
-        .setContentText(getString(R.string.play_and_earn_notification_recording_body))
+        .setContentTitle(getString(text.title))
+        .setContentText(getString(text.body))
         .setSmallIcon(R.drawable.notification_icon)
         .setContentIntent(
           PendingIntent.getActivity(
@@ -512,7 +637,12 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
     completedMissionsJob?.cancel()
     idleTimeoutJob?.cancel()
     unregisterScreenReceiver()
-    paESessionManager.clearAllSessions()
+    playTimeMeter = null
+    if (stoppedByRefusal) {
+      paESessionManager.dropSessionsKeepingRefusals()
+    } else {
+      paESessionManager.clearAllSessions()
+    }
     isMonitoringStarted = false
   }
 
@@ -525,6 +655,11 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
     private val STATUS_SCREEN_OFF_LIMIT_MILLIS = TimeUnit.MINUTES.toMillis(10)
     private val STATUS_MISSIONS_REFRESH_MILLIS = TimeUnit.MINUTES.toMillis(5)
     private const val STATUS_MAX_SESSION_FAILURES = 3
+
+    // A poll interval is credited at most this much beyond the polling interval (plus the
+    // previous poll's work time): room for scheduling jitter, not for a suspended loop.
+    private const val POLL_MARGIN_MILLIS = 5_000L
+    private const val MIN_POLL_GAP_MILLIS = 1_000L
 
     /** Status mode (AND-879): heartbeats for [packageName] after Play, no usage tracking. */
     fun startStatusHeartbeat(context: Context, packageName: String) {

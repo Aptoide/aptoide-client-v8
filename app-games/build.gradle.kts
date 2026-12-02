@@ -87,6 +87,13 @@ android {
 
     buildConfigFieldFromGradleProperty("ROOM_SCHEMA_VERSION")
     buildConfigFieldFromGradleProperty("ROOM_DATABASE_NAME")
+
+    // AND-961: the Google Cloud project Play Integrity tokens are asked for; 0 asks for none
+    buildConfigField(
+      type = "long",
+      name = "PLAY_INTEGRITY_CLOUD_PROJECT",
+      value = "${playIntegrityCloudProject()}L"
+    )
   }
 
   signingConfigs {
@@ -336,6 +343,17 @@ fun newServicesEnabled(): Boolean =
     else -> throw GradleException("Unknown newServices '$enabled', expected 'true' or 'false'")
   }
 
+// Gradle property, then environment variable; blank or missing is 0 (no Play Integrity tokens).
+// Strict on purpose: a mistyped number must not quietly build without tokens
+fun playIntegrityCloudProject(): Long {
+  val name = "PLAY_INTEGRITY_CLOUD_PROJECT"
+  val value = (project.findProperty(name)?.toString()?.takeIf { it.isNotBlank() }
+    ?: System.getenv(name)).orEmpty().trim()
+  if (value.isEmpty()) return 0L
+  return value.toLongOrNull()?.takeIf { it >= 0 }
+    ?: throw GradleException("Invalid $name '$value', expected a Google Cloud project number")
+}
+
 // The device API environment follows the mode flavor. The dev services hold no Google Play
 // catalog tokens, so -PnewServicesEnv=prod points a dev build at production to exercise
 // inline installs. There is no way to point a prod build at the dev services.
@@ -485,6 +503,12 @@ dependencies {
   //Media3 ExoPlayer
   implementation(libs.media3.exoplayer)
   implementation(libs.media3.ui)
+
+  //Root detection, reported with the Play & Earn device checks
+  implementation(libs.rootbeer)
+
+  //Play Integrity tokens for the Play & Earn session start and redeem
+  implementation(libs.play.integrity)
 }
 
 fun BaseFlavor.buildConfigFieldFromGradleProperty(gradlePropertyName: String) {
