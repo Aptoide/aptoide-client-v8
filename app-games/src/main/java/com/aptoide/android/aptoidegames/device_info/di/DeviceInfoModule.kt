@@ -3,11 +3,19 @@ package com.aptoide.android.aptoidegames.device_info.di
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import cm.aptoide.pt.environment_info.DeviceIdProvider
+import cm.aptoide.pt.environment_info.PaEDeviceIdentity
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.device_info.AGDeviceIdProvider
+import com.aptoide.android.aptoidegames.device_info.AGPaEDeviceIdentity
+import com.aptoide.android.aptoidegames.device_info.ConnectivityPaENetworkState
+import com.aptoide.android.aptoidegames.device_info.DataStoreInstallIdStore
 import com.aptoide.android.aptoidegames.device_info.DeviceSecurityChecker
+import com.aptoide.android.aptoidegames.device_info.PaENetworkState
+import com.aptoide.android.aptoidegames.device_info.SettingsAndroidIdSource
 import com.aptoide.android.aptoidegames.device_info.checks.AndroidDebuggerState
 import com.aptoide.android.aptoidegames.device_info.checks.AndroidDeviceFiles
 import com.aptoide.android.aptoidegames.device_info.checks.AndroidTestHarnessState
@@ -35,6 +43,7 @@ import com.aptoide.android.aptoidegames.device_info.checks.XposedCheck
 import com.aptoide.android.aptoidegames.device_info.checks.currentBuildInfo
 import com.aptoide.android.aptoidegames.device_info.checks.pathDirectories
 import com.aptoide.android.aptoidegames.device_info.checks.rootBeerChecks
+import com.aptoide.android.aptoidegames.play_and_earn.di.PaEPreferencesDataStore
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.Module
 import dagger.Provides
@@ -56,6 +65,24 @@ class DeviceInfoModule {
     return AGDeviceIdProvider(
       firebaseMessaging = firebaseMessaging
     )
+  }
+
+  @Singleton
+  @Provides
+  fun providePaEDeviceIdentity(
+    @ApplicationContext appContext: Context,
+    @PaEPreferencesDataStore dataStore: DataStore<Preferences>,
+  ): PaEDeviceIdentity {
+    return AGPaEDeviceIdentity(
+      androidIdSource = SettingsAndroidIdSource(appContext),
+      installIdStore = DataStoreInstallIdStore(dataStore),
+    )
+  }
+
+  @Singleton
+  @Provides
+  fun providePaENetworkState(@ApplicationContext appContext: Context): PaENetworkState {
+    return ConnectivityPaENetworkState(appContext)
   }
 
   @Singleton
