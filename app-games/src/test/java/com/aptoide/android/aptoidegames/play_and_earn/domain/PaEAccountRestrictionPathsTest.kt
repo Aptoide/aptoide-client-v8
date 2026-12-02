@@ -22,6 +22,7 @@ import cm.aptoide.pt.wallet.wallet_info.data.WalletInfoRepository
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.ExchangeByEmailViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceViewModel
@@ -107,6 +108,7 @@ internal class PaEAccountRestrictionPathsTest {
       walletUnitsRefresher = WalletUnitsRefresher(),
       pendingRedeems = PaEPendingRedeems(InMemoryPreferencesDataStore()),
       savedStateHandle = SavedStateHandle(),
+      deviceReport = PaEDeviceReport.None,
     ).exchange("user@example.com", PaERewardType.ROBUX)
 
     m Then "the account is restricted"

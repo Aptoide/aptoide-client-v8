@@ -10,6 +10,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall.Click
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickSender
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import dagger.Lazy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -63,6 +64,7 @@ class PaEInstallTracker internal constructor(
   private val installedGames: PaEInstalledGames,
   private val mmpClick: suspend (packageName: String, clickId: String) -> Unit,
   private val scope: CoroutineScope,
+  private val deviceReport: PaEDeviceReport,
 ) {
 
   @Inject
@@ -74,6 +76,7 @@ class PaEInstallTracker internal constructor(
     getAvailablePaEPackages: GetAvailablePaEPackagesUseCase,
     installedGames: AndroidPaEInstalledGames,
     mmpClickSender: PaEMmpClickSender,
+    deviceReport: PaEDeviceReport,
   ) : this(
     repository = repository,
     pendingInstalls = pendingInstalls,
@@ -90,6 +93,7 @@ class PaEInstallTracker internal constructor(
         Timber.w(e, "Play & Earn install clicks failed")
       }
     ),
+    deviceReport = deviceReport,
   )
 
   private val _installLimitReached = MutableSharedFlow<PaEInstallLimit>(
@@ -158,6 +162,8 @@ class PaEInstallTracker internal constructor(
       if (sendClick) {
         launch {
           contained("click") {
+            // AND-960: the phone's report is with the backend before the click is.
+            deviceReport.sendBeforeAction()
             // A game installed before the answer came (a very fast install) is reported now.
             val click = sendClick(install, tellLimit = true)
             if (click == Click.RECORDED) reportPending(packageName)

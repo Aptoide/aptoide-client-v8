@@ -16,6 +16,7 @@ material = "1.13.0"
 retrofit = "3.0.0"
 okHttp = "5.3.2"
 timber = "5.0.1"
+rootbeer = "0.1.1"
 lottie = "6.7.1"
 androidx-lifecycle = "2.10.0"
 coil = "2.7.0"
@@ -73,6 +74,7 @@ retrofit-gson-converter = { module = "com.squareup.retrofit2:converter-gson", ve
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okHttp" }
 logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okHttp" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+rootbeer = { module = "com.scottyab:rootbeer-lib", version.ref = "rootbeer" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "androidx-lifecycle" }

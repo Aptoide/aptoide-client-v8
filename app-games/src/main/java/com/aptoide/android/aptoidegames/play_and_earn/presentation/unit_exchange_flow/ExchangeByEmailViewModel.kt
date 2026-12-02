@@ -11,6 +11,7 @@ import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeUnitsUseCase
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.toRedeemType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -64,6 +65,7 @@ class ExchangeByEmailViewModel internal constructor(
   private val refreshWalletUnits: () -> Unit,
   private val pendingRedeems: PaEPendingRedeems,
   private val savedStateHandle: SavedStateHandle,
+  private val deviceReport: PaEDeviceReport,
 ) : ViewModel() {
 
   @Inject
@@ -73,12 +75,14 @@ class ExchangeByEmailViewModel internal constructor(
     walletUnitsRefresher: WalletUnitsRefresher,
     pendingRedeems: PaEPendingRedeems,
     savedStateHandle: SavedStateHandle,
+    deviceReport: PaEDeviceReport,
   ) : this(
     exchangeUnitsUseCase = exchangeUnitsUseCase,
     exceptionHandler = exceptionHandler,
     refreshWalletUnits = walletUnitsRefresher::invalidate,
     pendingRedeems = pendingRedeems,
     savedStateHandle = savedStateHandle,
+    deviceReport = deviceReport,
   )
 
   private val _uiState = MutableStateFlow<ExchangeEmailUiState>(ExchangeEmailUiState.Idle)
@@ -121,6 +125,11 @@ class ExchangeByEmailViewModel internal constructor(
       return
     }
 
+    // AND-960: the phone's report goes with a redeem, for the record. The backend does not
+    // judge a redeem by it, so the redeem does not wait for it.
+    viewModelScope.launch {
+      runCatchingAndRecord(exceptionHandler) { deviceReport.sendBeforeAction() }
+    }
     exchangeUnitsUseCase(email, rewardType.toRedeemType(), requestId).fold(
       onSuccess = {
         // The redeem went through: nothing after it may keep the screen from saying so.

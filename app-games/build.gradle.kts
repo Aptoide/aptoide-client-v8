@@ -489,6 +489,9 @@ dependencies {
   //Media3 ExoPlayer
   implementation(libs.media3.exoplayer)
   implementation(libs.media3.ui)
+
+  //Root detection, reported with the Play & Earn device checks
+  implementation(libs.rootbeer)
 }
 
 fun BaseFlavor.buildConfigFieldFromGradleProperty(gradlePropertyName: String) {

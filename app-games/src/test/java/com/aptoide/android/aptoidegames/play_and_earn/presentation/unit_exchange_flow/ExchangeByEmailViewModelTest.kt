@@ -10,6 +10,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -316,6 +317,7 @@ internal class ExchangeByEmailViewModelTest {
         refreshWalletUnits = { throw failure },
         pendingRedeems = pendingRedeems,
         savedStateHandle = SavedStateHandle(),
+        deviceReport = PaEDeviceReport.None,
       )
 
       m When "the redeem succeeds"
@@ -415,13 +417,57 @@ internal class ExchangeByEmailViewModelTest {
     assertEquals(listOf<Throwable>(failure), exceptionHandler.recorded)
   }
 
-  private fun viewModel(savedStateHandle: SavedStateHandle = SavedStateHandle()) =
+  @Test
+  fun `The device report goes with the redeem`() = coScenario {
+    m Given "a user about to redeem"
+    var reports = 0
+    val viewModel = viewModel(deviceReport = { reports++ })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the report was asked for once, and the redeem went through"
+    assertEquals(1, reports)
+    assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `A redeem does not wait for a device report that hangs`() = coScenario {
+    m Given "a device report that never comes back"
+    val viewModel = viewModel(deviceReport = { CompletableDeferred<Unit>().await() })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the redeem went through all the same"
+    assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `A redeem goes on when the device report throws`() = coScenario {
+    m Given "a device report that breaks its promise never to throw"
+    val viewModel = viewModel(deviceReport = { throw IllegalStateException("boom") })
+
+    m When "the redeem is sent"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the redeem went through all the same"
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+  }
+
+  private fun viewModel(
+    savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  ) =
     ExchangeByEmailViewModel(
       exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
       exceptionHandler = exceptionHandler,
       walletUnitsRefresher = WalletUnitsRefresher(),
       pendingRedeems = pendingRedeems,
       savedStateHandle = savedStateHandle,
+      deviceReport = deviceReport,
     )
 
   private fun httpError(status: Int, code: String, retryAt: String? = null) = HttpException(

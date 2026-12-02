@@ -18,6 +18,7 @@ import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
@@ -102,6 +103,7 @@ internal class PaESessionManagerRefusalTest {
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
     paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
     paESessionRefusals = refusals,
+    deviceReport = PaEDeviceReport.None,
   )
 
   // ------------------------------------------------------------------------- session start
@@ -497,6 +499,47 @@ internal class PaESessionManagerRefusalTest {
     missions = null,
     heartbeatIntervalSeconds = 15,
   ).also { it.lastSyncTime = 0L }
+
+  // ------------------------------------------------------------------------- device report
+
+  private fun managerReporting(deviceReport: PaEDeviceReport) = PaESessionManager(
+    paESessionsRepository = sessions,
+    paeMissionsRepository = missions,
+    paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
+    paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
+    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    paESessionRefusals = refusals,
+    deviceReport = deviceReport,
+  )
+
+  @Test
+  fun `The device report goes before the session start`() = coScenario {
+    m Given "a game with no session"
+    val startsAtReport = mutableListOf<Int>()
+    val manager = managerReporting { startsAtReport += sessions.starts }
+
+    m When "its session is created"
+    manager.createSession(GAME)
+
+    m Then "the report was asked for once, before the start"
+    assertEquals(listOf(0), startsAtReport)
+    assertEquals(1, sessions.starts)
+  }
+
+  @Test
+  fun `A game already refused sends no device report`() = coScenario {
+    m Given "a game the backend refused a moment ago"
+    var reports = 0
+    refuseStart(PaERefusalCode.DEVICE_NOT_SUPPORTED)
+    val manager = managerReporting { reports++ }
+    manager.createSession(GAME)
+
+    m When "the next poll asks for its session again"
+    manager.createSession(GAME)
+
+    m Then "only the first try sent a report"
+    assertEquals(1, reports)
+  }
 
   private companion object {
     const val GAME = "com.game"

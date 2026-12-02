@@ -8,11 +8,14 @@ import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.sessions.data.AccountStatusApi
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaEAccountStatusRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaEInstallsRepository
+import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaERiskSignalsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.InstallsApi
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEInstallsRepository
+import cm.aptoide.pt.play_and_earn.sessions.data.PaERiskSignalsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
+import cm.aptoide.pt.play_and_earn.sessions.data.RiskSignalsApi
 import cm.aptoide.pt.play_and_earn.sessions.data.SessionsApi
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthInterceptor
 import dagger.Module
@@ -34,7 +37,8 @@ internal annotation class PaESessionsRetrofit
 @InstallIn(SingletonComponent::class)
 internal object RepositoryModule {
 
-  // The sessions, the account status (AND-951) and the installs (AND-954) share one
+  // The sessions, the account status (AND-951), the installs (AND-954) and the device report
+  // (AND-960) share one
   // authenticated client: the same rewards host, the same wallet JWT and Play & Earn id.
   @Provides
   @Singleton
@@ -71,6 +75,22 @@ internal object RepositoryModule {
   @Singleton
   fun provideInstallsApi(@PaESessionsRetrofit retrofit: Retrofit): InstallsApi =
     retrofit.create(InstallsApi::class.java)
+
+  @Provides
+  @Singleton
+  fun provideRiskSignalsApi(@PaESessionsRetrofit retrofit: Retrofit): RiskSignalsApi =
+    retrofit.create(RiskSignalsApi::class.java)
+
+  @Provides
+  @Singleton
+  fun providePaERiskSignalsRepository(
+    riskSignalsApi: RiskSignalsApi,
+    exceptionHandler: ExceptionHandler,
+  ): PaERiskSignalsRepository = DefaultPaERiskSignalsRepository(
+    api = riskSignalsApi,
+    dispatcher = Dispatchers.IO,
+    exceptionHandler = exceptionHandler,
+  )
 
   @Provides
   @Singleton

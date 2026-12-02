@@ -45,6 +45,28 @@ internal class SignInRewardRepositoryRefusalTest {
   private val SignInRewardRepository.unclaimed
     get() = rewardState.value as RewardState.Unclaimed
 
+  // ------------------------------------------------------------------------------ device report
+
+  @Test
+  fun `The device report goes before the claim`() = coScenario { scope ->
+    m Given "an offered bonus"
+    val claimsAtReport = mutableListOf<Int>()
+    val repository = scope.signInRewardRepository(
+      events = events,
+      bonusRefusal = bonusRefusal,
+      deviceReport = { claimsAtReport += events.sent },
+    )
+    val reward = repository.unclaimed.reward
+
+    m When "the user claims it"
+    repository.claimReward(reward)
+
+    m Then "the report was asked for once, before the claim, and the bonus is claimed"
+    assertEquals(listOf(0), claimsAtReport)
+    assertEquals(1, events.sent)
+    assertEquals(RewardState.Claimed, repository.rewardState.value)
+  }
+
   // --------------------------------------------------------------------- refusals end the bonus
 
   @ParameterizedTest(name = "{0}")

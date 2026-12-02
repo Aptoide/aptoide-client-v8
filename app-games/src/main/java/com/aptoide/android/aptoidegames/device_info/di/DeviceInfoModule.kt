@@ -21,6 +21,7 @@ import com.aptoide.android.aptoidegames.device_info.checks.EmulatorFilesCheck
 import com.aptoide.android.aptoidegames.device_info.checks.EmulatorPropsCheck
 import com.aptoide.android.aptoidegames.device_info.checks.GetpropSystemProperties
 import com.aptoide.android.aptoidegames.device_info.checks.HookLibrariesCheck
+import com.aptoide.android.aptoidegames.device_info.checks.LibraryRootBeerProbes
 import com.aptoide.android.aptoidegames.device_info.checks.PackageManagerInstalledPackages
 import com.aptoide.android.aptoidegames.device_info.checks.ProcSelfMaps
 import com.aptoide.android.aptoidegames.device_info.checks.RootAppsCheck
@@ -33,6 +34,7 @@ import com.aptoide.android.aptoidegames.device_info.checks.UnknownBoardCheck
 import com.aptoide.android.aptoidegames.device_info.checks.XposedCheck
 import com.aptoide.android.aptoidegames.device_info.checks.currentBuildInfo
 import com.aptoide.android.aptoidegames.device_info.checks.pathDirectories
+import com.aptoide.android.aptoidegames.device_info.checks.rootBeerChecks
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.Module
 import dagger.Provides
@@ -95,6 +97,6 @@ class DeviceInfoModule {
         },
         isDebugBuild = BuildConfig.DEBUG,
       ),
-    )
+    ) + rootBeerChecks(LibraryRootBeerProbes(context))
   }
 }
