@@ -90,12 +90,18 @@ class SupportActivity : AppCompatActivity() {
     const val TYPE_SUPPORT = "support"
     const val TYPE_RESTRICTED = "pae_restricted"
 
-    fun openForFeedBack(context: Context) = open(context, TYPE_FEEDBACK)
-
     fun openForSupport(context: Context) = open(context, TYPE_SUPPORT)
 
-    /** The Play & Earn restricted account's appeal (AND-951). */
-    fun openForRestrictedAccount(context: Context) = open(context, TYPE_RESTRICTED)
+    /**
+     * What Settings' "send feedback" opens. For an account Play & Earn has restricted it is the
+     * appeal form (AND-951): the restricted screen sends the user to Settings, and that form
+     * carries what support needs to find the account. For everyone else, the feedback form.
+     */
+    fun openFromSettings(context: Context, accountRestricted: Boolean) =
+      open(context, settingsSupportType(accountRestricted))
+
+    internal fun settingsSupportType(accountRestricted: Boolean): String =
+      if (accountRestricted) TYPE_RESTRICTED else TYPE_FEEDBACK
 
     private fun open(
       context: Context,

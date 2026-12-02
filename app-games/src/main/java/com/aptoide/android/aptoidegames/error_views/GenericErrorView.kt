@@ -35,12 +35,14 @@ fun errorContentColor(): Color =
   if (BuildConfig.FLAVOR_brand == "vanilla") Palette.Black else Palette.White
 
 /**
+ * @param imageVector the illustration above the text; null draws none and centres the text
+ * (an answer that is not a malfunction, such as Play & Earn's anti-fraud responses).
  * @param onRetryClick null for an error that retrying cannot fix: no Retry button is drawn.
  * @param contentColor the title and subtitle colour; it must read on the caller's background.
  */
 @Composable
 fun ErrorView(
-  imageVector: ImageVector,
+  imageVector: ImageVector?,
   title: String,
   subtitle: String?,
   onRetryClick: (() -> Unit)? = null,
@@ -49,15 +51,20 @@ fun ErrorView(
 ) {
   Box(modifier = modifier) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-      Column(modifier = Modifier.weight(312f)) {
-        Spacer(modifier = Modifier.weight(80f))
-        Image(
-          modifier = Modifier.weight(144f),
-          imageVector = imageVector,
-          contentDescription = null,
-          contentScale = ContentScale.FillHeight
-        )
-        Spacer(modifier = Modifier.weight(88f))
+      if (imageVector != null) {
+        Column(modifier = Modifier.weight(312f)) {
+          Spacer(modifier = Modifier.weight(80f))
+          Image(
+            modifier = Modifier.weight(144f),
+            imageVector = imageVector,
+            contentDescription = null,
+            contentScale = ContentScale.FillHeight
+          )
+          Spacer(modifier = Modifier.weight(88f))
+        }
+      } else {
+        // The same weight as the space under the button, so the text sits in the middle.
+        Spacer(modifier = Modifier.weight(154f))
       }
       val textColor = contentColor
       PaddedRow(sideWeight = 32f) {

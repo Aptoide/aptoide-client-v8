@@ -26,12 +26,14 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import retrofit2.HttpException
 import timber.log.Timber
 import java.time.Instant
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -60,6 +62,7 @@ class PaEInstallTracker internal constructor(
   private val pendingInstalls: PaEPendingInstalls,
   private val walletAddress: suspend () -> String?,
   private val isPaEAvailable: suspend () -> Boolean,
+  private val isTrackingAllowed: suspend () -> Boolean,
   private val isPaEGame: suspend (packageName: String) -> Boolean,
   private val installedGames: PaEInstalledGames,
   private val mmpClick: suspend (packageName: String, clickId: String) -> Unit,
@@ -82,6 +85,10 @@ class PaEInstallTracker internal constructor(
     pendingInstalls = pendingInstalls,
     walletAddress = walletCoreDataSource::getCurrentWalletAddress,
     isPaEAvailable = { playAndEarnManager.get().shouldShowPlayAndEarn() },
+    // The user's own "Play & Earn tracking" switch in Settings, on unless they turned it off.
+    // Not the remote switch of usage tracking: that one is off by default, and would stop the
+    // install calls for everybody.
+    isTrackingAllowed = { playAndEarnManager.get().isUsageTrackingOptedIn().first() },
     // The games of the last campaigns read; none read yet, none known.
     isPaEGame = { getAvailablePaEPackages().getOrNull()?.contains(it) == true },
     installedGames = installedGames,
@@ -140,6 +147,8 @@ class PaEInstallTracker internal constructor(
       }
   }
 
+  private fun newUntrackedClickId(): String = UUID.randomUUID().toString()
+
   /** The installs whose report failed since the app started. Only touched under [reportMutex]. */
   private val failedReports = mutableSetOf<String>()
 
@@ -150,6 +159,14 @@ class PaEInstallTracker internal constructor(
     if (installedGames.isInstalled(packageName)) return
     // The install views only show Play & Earn games.
     if (!fromPaEView && !isPaEGame(packageName)) return
+    if (!isTrackingAllowed()) {
+      // The user switched Play & Earn tracking off (AND-954): our backend is told nothing of
+      // their installs. The MMP's click still goes, with an id of its own: without it a game
+      // whose missions the MMP confirms could never pay this user, and those missions do not
+      // need tracking.
+      if (fromPaEView) contained("MMP click") { mmpClick(packageName, newUntrackedClickId()) }
+      return
+    }
 
     val (install, sendClick) = startMutex.withLock {
       val install = pendingInstalls.startOrReuse(packageName, owner)
@@ -180,7 +197,9 @@ class PaEInstallTracker internal constructor(
    */
   internal suspend fun reportPending(packageName: String? = null) = reportMutex.withLock {
     val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return@withLock
-    if (!isPaEAvailable()) return@withLock
+    // Hidden, or the user switched Play & Earn tracking off: nothing is said of their installs.
+    // What waits is kept, and expires on its own.
+    if (!isPaEAvailable() || !isTrackingAllowed()) return@withLock
     pendingInstalls.all()
       .filter { packageName == null || it.packageName == packageName }
       .forEach { install ->

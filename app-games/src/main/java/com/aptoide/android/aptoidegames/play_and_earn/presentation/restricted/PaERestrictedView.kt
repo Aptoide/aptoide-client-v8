@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +17,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,9 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.R
-import com.aptoide.android.aptoidegames.SupportActivity
-import com.aptoide.android.aptoidegames.design_system.PrimaryButton
-import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -37,7 +31,7 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 /**
  * Shown instead of a Play & Earn screen to an account the backend restricted for fraud
- * (AND-951), with a way to reach support.
+ * (AND-951). It has no button: its text sends the user to Settings.
  *
  * It paints its own background, the theme's screen colour ([Palette.Black]), and writes on it in
  * the theme's text colours ([Palette.White], [Palette.AccentText]): it replaces screens drawn on
@@ -47,7 +41,7 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
  *
  * @param fullBleed it replaces a screen drawn behind the system bars: its content keeps clear of
  * them, its background does not.
- * @param scrollable it scrolls on its own (a full screen, so large fonts never clip the button);
+ * @param scrollable it scrolls on its own (a full screen, so large fonts never clip the text);
  * false inside a parent that already scrolls.
  * @param navigateBack draws the app's back arrow above it, when non-null.
  */
@@ -82,7 +76,6 @@ fun PaERestrictedView(
 
 @Composable
 private fun RestrictedContent(modifier: Modifier = Modifier) {
-  val context = LocalContext.current
   Column(
     modifier = modifier
       .fillMaxWidth()
@@ -90,12 +83,7 @@ private fun RestrictedContent(modifier: Modifier = Modifier) {
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    Image(
-      imageVector = getGenericError(Palette.Primary, Palette.GreyLight, Palette.White),
-      contentDescription = null,
-      modifier = Modifier.size(144.dp),
-    )
-    Spacer(modifier = Modifier.height(32.dp))
+    // No illustration: the error one is a bug, and this is a decision, not the app failing.
     Text(
       text = stringResource(R.string.play_and_earn_exchange_error_restricted_title),
       modifier = Modifier.semantics { heading() },
@@ -110,14 +98,8 @@ private fun RestrictedContent(modifier: Modifier = Modifier) {
       color = Palette.White,
       textAlign = TextAlign.Center,
     )
-    Spacer(modifier = Modifier.height(32.dp))
-    PrimaryButton(
-      // The support e-mail form, written to the brand's support address, with what support
-      // needs to find the account.
-      onClick = { SupportActivity.openForRestrictedAccount(context) },
-      modifier = Modifier.fillMaxWidth(),
-      title = stringResource(R.string.contact_support_title),
-    )
+    // No button (decided 2026-11-30): the text sends the user to Settings, whose "send
+    // feedback" entry opens the appeal form for a restricted account (see settingsSupportType).
   }
 }
 

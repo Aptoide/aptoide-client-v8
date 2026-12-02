@@ -27,6 +27,7 @@ import kotlinx.coroutines.test.runCurrent
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
@@ -84,6 +85,7 @@ internal class PaEInstallTrackerTest {
   private var mmpFailure: Exception? = null
   private var wallet: String? = OWNER
   private var paeAvailable = true
+  private var trackingAllowed = true
   private val paeGames = mutableSetOf("com.game")
   private var paeGameFailure: Exception? = null
   private val evidence = PaEInstallEvidence(installer = "com.aptoide.store", signature = "ab12")
@@ -100,6 +102,7 @@ internal class PaEInstallTrackerTest {
     pendingInstalls = pendingInstalls,
     walletAddress = { wallet },
     isPaEAvailable = { paeAvailable },
+    isTrackingAllowed = { trackingAllowed },
     isPaEGame = { packageName ->
       paeGameFailure?.let { throw it }
       packageName in paeGames
@@ -109,6 +112,74 @@ internal class PaEInstallTrackerTest {
     scope = scope,
     deviceReport = deviceReport,
   )
+
+  // AND-954 (decided 2026-11-30): the user's "Play & Earn tracking" switch stops the calls.
+
+  @Test
+  fun `With tracking switched off an install start sends nothing`() = coScenario {
+    m Given "a signed-in user who switched Play & Earn tracking off in Settings"
+    trackingAllowed = false
+    val tracker = tracker()
+
+    m When "installs start from a Play & Earn view and from anywhere else"
+    tracker.start("com.game", fromPaEView = true)
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "our backend heard nothing, and nothing waits to be reported"
+    assertEquals(emptyList<String>(), repository.calls)
+    assertEquals(emptyList<PaEPendingInstall>(), pendingInstalls.all())
+  }
+
+  @Test
+  fun `With tracking switched off the MMP click still goes from a Play & Earn view`() =
+    coScenario {
+      m Given "a signed-in user who switched Play & Earn tracking off in Settings"
+      trackingAllowed = false
+      val tracker = tracker()
+
+      m When "an install starts from a Play & Earn view, and another from anywhere else"
+      tracker.start("com.game", fromPaEView = true)
+      tracker.start("com.game", fromPaEView = false)
+
+      m Then "one MMP click went for the view's install, with an id of its own"
+      assertEquals(1, mmpClicks.size)
+      assertTrue(mmpClicks.single().startsWith("com.game "))
+      assertTrue(mmpClicks.single().substringAfter(" ").isNotBlank())
+      assertEquals(emptyList<String>(), repository.calls)
+    }
+
+  @Test
+  fun `With tracking switched off a finished install is not reported`() = coScenario {
+    m Given "an install whose click was recorded, finished, and tracking then switched off"
+    val tracker = tracker()
+    tracker.start("com.game", fromPaEView = true)
+    installedGames.installed["com.game"] = evidence
+    trackingAllowed = false
+
+    m When "the reports go"
+    tracker.reportPending()
+
+    m Then "nothing was reported, and the install still waits"
+    assertEquals(emptyList<List<String?>>(), repository.reports)
+    assertEquals(listOf("click-1"), pendingInstalls.all().map { it.clickId })
+  }
+
+  @Test
+  fun `Tracking switched back on, the waiting report goes`() = coScenario {
+    m Given "a finished install that was not reported while tracking was off"
+    val tracker = tracker()
+    tracker.start("com.game", fromPaEView = true)
+    installedGames.installed["com.game"] = evidence
+    trackingAllowed = false
+    tracker.reportPending()
+
+    m When "the user switches tracking back on and the reports go again"
+    trackingAllowed = true
+    tracker().reportPending()
+
+    m Then "the install is reported"
+    assertEquals(listOf("click-1"), repository.reports.map { it[1] })
+  }
 
   @Test
   fun `The device report goes before the click`() = coScenario {
@@ -647,6 +718,7 @@ internal class PaEInstallTrackerTest {
         pendingInstalls = pendingInstalls,
         walletAddress = { wallet },
         isPaEAvailable = { true },
+        isTrackingAllowed = { true },
         isPaEGame = { true },
         installedGames = object : PaEInstalledGames {
           override fun isInstalled(packageName: String): Boolean = error("package manager died")
