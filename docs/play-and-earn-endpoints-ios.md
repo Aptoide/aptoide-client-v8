@@ -233,9 +233,10 @@ Response: `{ "session_id": "uuid", "stolen": false, "ttl": 180 }`
 **Play Integrity token (AND-961).** Google's signed word that this is our app on a genuine phone;
 the backend has Google decode it and keeps the verdict for 24 hours. The two fields are
 **optional**. Android only: iOS has no Play Integrity and leaves both out. An app must never block
-a user for lack of a token. The same two optional fields are added to the session start, the
-sign-in bonus (3.6) and the redeem (3.7) bodies: the Cloudflare API Shield schemas of those three
-routes must allow them before this ships.
+a user for lack of a token. The same two optional fields are accepted on the session start, the
+sign-in bonus (3.6) and the redeem (3.7) bodies (the Cloudflare API Shield schemas of those three
+routes allow them), but Android only sends them on the session start and the redeem: the sign-in
+bonus goes without (AND-969, see 3.6).
 
 ```json
 {
@@ -263,15 +264,15 @@ routes must allow them before this ships.
 - **10 seconds at most.** The app waits for Google 10 seconds at most (at the same time as the
   device report of 3.10, so the two waits do not add up). On a timeout, any error, no Google Play
   services, signed out, or a build without a Google Cloud project number, the start goes without a
-  token: it is never blocked or failed by this. After a failed or timed-out call to Google, none of
-  the three calls asks Google again for 60 seconds.
+  token: it is never blocked or failed by this. After a failed or timed-out call to Google, neither
+  of the two calls (session start, redeem 3.7) asks Google again for 60 seconds.
 - **The account must not change meanwhile.** The wallet is read again once Google answers; if the
   account changed, the token (bound to the old wallet) is not sent.
 - **Build setting.** The Google Cloud project number is the Gradle property or environment
   variable `PLAY_INTEGRITY_CLOUD_PROJECT`, set in the release job. Empty (the default) means no
   token is ever asked for or sent.
 - **A token is used once**: Google answers a token only once, so a retry asks for a new one.
-- **Never the same token twice** (all three calls: session start, sign-in bonus 3.6, redeem 3.7).
+- **Never the same token twice** (both calls: session start, redeem 3.7).
   When a request that carried a token fails for any reason (network error, timeout, `5xx`, a
   refusal) and the app sends it again, the new request carries a new token from Google, or none.
   The app never keeps a token to send it again; the only repeat is OkHttp's own resend of the same
@@ -343,17 +344,11 @@ Auth **required**. Query: `guest_id` **required**.
 Body: `{ "event_type": "FIRST_SIGN_IN", "package_name": null }` (`package_name` optional; Android
 omits it). `FIRST_SIGN_IN` is the only event type today.
 
-**Play Integrity token (AND-961).** The sign-in bonus claim (`FIRST_SIGN_IN`) also carries the
-optional `integrity_token` and `integrity_package`, as the session start does (3.5): both together
-or neither, left out of the body without a token. Any other event type carries neither. iOS has no
-Play Integrity and leaves both out; a claim is never blocked for lack of a token. The reason: a new
-account can claim the bonus before any session, so the session's token would come too late.
-
-- `requestHash` = lower-case hex SHA-256 of the UTF-8 string
-  `pae-bonus:<wallet address, lower case, with 0x>`.
-- Asked for before **every** claim attempt: a claim tried again after a failure asks Google for a
-  new token. The app waits for Google 10 seconds at most, at the same time as the device report of
-  3.10; without a token the claim goes all the same.
+**No Play Integrity token (AND-969).** The backend accepts the optional `integrity_token` and
+`integrity_package` on this route (AND-961), but the sign-in bonus claim (`FIRST_SIGN_IN`) sends
+neither, by product decision: the bonus is most of the activity and would spend the daily quota of
+Play Integrity tokens that all users share. The backend treats a missing token as unknown. iOS
+leaves both out too. The claim still waits for the device report of 3.10.
 
 Responses:
 

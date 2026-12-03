@@ -34,29 +34,13 @@ internal class PaEIntegrityRequestHashTest {
     }
 
   @Test
-  fun `The bonus hash is the SHA-256 of pae-bonus and the wallet`() = scenario {
-    m Given "a wallet in mixed case"
-    val wallet = WALLET
-
-    m When "the sign-in bonus hash is computed"
-    val hash = bonusRequestHash(wallet)
-
-    m Then "it is the lower-case hex SHA-256 of pae-bonus:<wallet lower-cased>"
-    assertEquals("0b8575e7b36a6e6994d915822a4a71135f874ab90522a16f866ba08d389f09f4", hash)
-  }
-
-  @Test
   fun `The wallet's case does not change the hashes`() = scenario {
     m Given "the same wallet in mixed and in lower case"
     val lower = WALLET.lowercase()
 
-    m When "the three hashes are computed for each"
-    val mixed = listOf(
-      sessionRequestHash(WALLET, "g"), redeemRequestHash(WALLET, "r"), bonusRequestHash(WALLET)
-    )
-    val lowered = listOf(
-      sessionRequestHash(lower, "g"), redeemRequestHash(lower, "r"), bonusRequestHash(lower)
-    )
+    m When "the two hashes are computed for each"
+    val mixed = listOf(sessionRequestHash(WALLET, "g"), redeemRequestHash(WALLET, "r"))
+    val lowered = listOf(sessionRequestHash(lower, "g"), redeemRequestHash(lower, "r"))
 
     m Then "they are the same"
     assertEquals(mixed, lowered)
