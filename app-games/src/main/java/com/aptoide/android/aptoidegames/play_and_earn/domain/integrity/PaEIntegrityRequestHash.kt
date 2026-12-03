@@ -17,10 +17,6 @@ fun sessionRequestHash(walletAddress: String, packageName: String): String =
 fun redeemRequestHash(walletAddress: String, requestId: String): String =
   sha256Hex("pae-redeem:${walletAddress.lowercase(Locale.ROOT)}:$requestId")
 
-/** For the sign-in bonus claim: SHA-256 of `pae-bonus:<wallet, lower case>`. */
-fun bonusRequestHash(walletAddress: String): String =
-  sha256Hex("pae-bonus:${walletAddress.lowercase(Locale.ROOT)}")
-
 /** Lower-case hex: 64 characters, well under Google's 500. */
 private fun sha256Hex(text: String): String =
   MessageDigest.getInstance("SHA-256")

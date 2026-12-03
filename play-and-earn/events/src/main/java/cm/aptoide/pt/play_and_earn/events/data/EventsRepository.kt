@@ -7,7 +7,8 @@ interface EventsRepository {
 
   /**
    * @param integrity the Play Integrity token for this event (AND-961), or null to send none.
-   * Only the sign-in bonus ([EventType.FIRST_SIGN_IN]) carries one.
+   * None is sent today: the sign-in bonus ([EventType.FIRST_SIGN_IN]) goes without one by product
+   * decision (AND-969), to save the shared daily quota of tokens.
    */
   suspend fun submitEvent(eventType: EventType, integrity: PaEIntegrityToken?): Result<Unit>
 }
