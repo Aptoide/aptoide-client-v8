@@ -12,12 +12,14 @@ import cm.aptoide.pt.device_api.union.HomeSection
 import cm.aptoide.pt.device_api.union.PromoTarget
 import cm.aptoide.pt.test.gherkin.scenario
 import com.google.gson.Gson
+import com.google.gson.JsonParseException
 import com.google.gson.JsonParser
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -111,6 +113,70 @@ internal class ContractToleranceTest {
   }
 
   @Test
+  fun `A null where a home section should be is an unknown section, not a null`() = scenario {
+    m Given "a home whose list of sections holds a null before a known section"
+    val home = """{"sections":[null,{"type":"top_chart","title":"Top"}]}"""
+
+    m When "it is read"
+    val sections: List<HomeSection?> = gson.read<HomeResponse>(home).sections.orEmpty()
+
+    m Then "the list holds no null, as its type promises to whoever walks it"
+    assertEquals(HomeSection.Unknown(null), sections[0])
+    assertInstanceOf(HomeSection.TopChart::class.java, sections[1])
+  }
+
+  @Test
+  fun `A known section that breaks the contract fails the read`() = scenario {
+    m Given "a home where a known section sends text where its apps should be"
+    val home = """
+      {"sections":[
+        {"type":"app_collection","title":"Picks","apps":[]},
+        {"type":"top_chart","title":"Top","apps":"oops"}
+      ]}
+    """
+
+    m When "it is read"
+    val read = { gson.read<HomeResponse>(home) }
+
+    // Unlike a type that is new to this build, this is the service breaking its contract. It
+    // is reported as a failed read, which deviceApiCall types, and not hidden as a skipped row
+    m Then "the read fails as a parse failure"
+    assertThrows(JsonParseException::class.java) { read() }
+  }
+
+  @Test
+  fun `A field of a later contract deep inside a known section costs nothing`() = scenario {
+    m Given "a featured banner that carries fields this build does not know, at three depths"
+    val home = """
+      {"sections":[{"type":"featured_banner","tagline":"Play","later":{"a":[1,2]},
+        "app":{"package_name":"com.a","category":{"slug":"action","later":true}}}]}
+    """
+
+    m When "it is read"
+    val banner = gson.read<HomeResponse>(home).sections.orEmpty().single()
+
+    m Then "the banner and what this build knows of its app are whole"
+    val section = assertInstanceOf(HomeSection.FeaturedBanner::class.java, banner).section
+    assertEquals("Play", section.tagline)
+    assertEquals("com.a", section.app?.packageName)
+    assertEquals("action", section.app?.category?.slug)
+  }
+
+  @Test
+  fun `A card without a target, or with a null one, has none`() = scenario {
+    m Given "a card with a null target and a card with no target"
+    val cards = """{"cards":[{"headline":"a","target":null},{"headline":"b"}]}"""
+
+    m When "they are read"
+    val read = gson.read<CardsResponse>(cards).cards.orEmpty()
+
+    m Then "neither has a target, and both are otherwise whole"
+    assertNull(read[0].target)
+    assertNull(read[1].target)
+    assertEquals(listOf("a", "b"), read.map { it.headline })
+  }
+
+  @Test
   fun `A promo card with a target this build does not know keeps the rest`() = scenario {
     m Given "cards leading to a collection, which this build does not know, and to an editorial"
     val cards = """
@@ -135,12 +201,19 @@ internal class ContractToleranceTest {
   @Test
   fun `Every section and target type in the contract is known to this build`() = scenario {
     m Given "the types the vendored contract declares for home sections and card targets"
-    val schemas = JsonParser.parseString(File("openapi/device.json").readText())
+    // Unit tests run from the module directory
+    val contract = File("openapi/device.json")
+    check(contract.isFile) { "No contract at ${contract.absolutePath}: run from :device-api" }
+    val schemas = JsonParser.parseString(contract.readText())
       .asJsonObject["components"].asJsonObject["schemas"].asJsonObject
-    fun types(schema: String, property: String, inItems: Boolean) =
-      schemas[schema].asJsonObject["properties"].asJsonObject[property].asJsonObject
-        .let { if (inItems) it["items"].asJsonObject else it }["discriminator"]
-        .asJsonObject["mapping"].asJsonObject.keySet()
+    fun types(schema: String, property: String, inItems: Boolean): Set<String> {
+      val union = schemas[schema].asJsonObject["properties"].asJsonObject[property].asJsonObject
+        .let { if (inItems) it["items"].asJsonObject else it }
+      val mapped = union["discriminator"].asJsonObject["mapping"].asJsonObject.keySet()
+      // A member the contract lists without a type to tell it by could not be checked here
+      assertEquals(union["oneOf"].asJsonArray.size(), mapped.size)
+      return mapped
+    }
 
     val sectionTypes = types("HomeResponse", "sections", inItems = true)
     val targetTypes = types("PromoCardResponse", "target", inItems = false)

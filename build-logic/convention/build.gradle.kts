@@ -25,6 +25,14 @@ dependencies {
   compileOnly(libs.firebase.crashlytics.gradle)
   compileOnly(libs.ksp.plugin)
   compileOnly(libs.compose.gradle.plugin)
+
+  testImplementation(libs.junit.jupiter.api)
+  testRuntimeOnly(libs.junit.jupiter.engine)
+  testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+tasks.test {
+  useJUnitPlatform()
 }
 
 gradlePlugin {

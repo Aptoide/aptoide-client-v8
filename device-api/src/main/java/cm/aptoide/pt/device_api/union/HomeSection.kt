@@ -19,7 +19,9 @@ import java.lang.reflect.Type
  * wrapper throws on one, which is why this type is written by hand; the sections themselves
  * are generated.
  */
-@JsonAdapter(HomeSectionReader::class)
+// Not null-safe, so that the reader is also given a null found in the list of sections: it
+// becomes an [Unknown] and the list holds no null, as its type says
+@JsonAdapter(HomeSectionReader::class, nullSafe = false)
 sealed interface HomeSection {
   data class FeaturedBanner(val section: FeaturedBannerSectionResponse) : HomeSection
   data class AppCollection(val section: AppCollectionSectionResponse) : HomeSection

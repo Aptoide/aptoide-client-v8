@@ -9,13 +9,20 @@ set -euo pipefail
 backend="${1:?path to the backend checkout}"
 ref="${2:-origin/main}"
 here="$(cd "$(dirname "$0")" && pwd)"
+names=(device editorial auth)
 
 git -C "$backend" fetch --quiet origin
-commit="$(git -C "$backend" rev-parse "$ref")"
+commit="$(git -C "$backend" rev-parse --verify --end-of-options "$ref^{commit}")"
 
-for name in device editorial auth; do
-  git -C "$backend" show "$commit:contracts/$name.openapi.json" > "$here/$name.json"
+# Read every spec before replacing any, so that a failure leaves the vendored set as it was
+staging="$(mktemp -d)"
+trap 'rm -rf "$staging"' EXIT
+for name in "${names[@]}"; do
+  git -C "$backend" show "$commit:contracts/$name.openapi.json" > "$staging/$name.json"
 done
 
+for name in "${names[@]}"; do
+  mv "$staging/$name.json" "$here/$name.json"
+done
 printf '%s\n' "$commit" > "$here/SOURCE_COMMIT"
 echo "Specs synced from $commit"

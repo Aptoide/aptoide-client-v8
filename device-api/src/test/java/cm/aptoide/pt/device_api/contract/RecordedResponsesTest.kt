@@ -64,7 +64,29 @@ internal class RecordedResponsesTest {
     assertEquals(SignerConsistency.UNKNOWN, app.trust?.signerConsistency)
     assertEquals(Provenance.MIRRORED, app.trust?.provenance)
     m And "a null the service sent is a null"
-    assertNull(app.ageRating?.code)
+    val screenshot = app.screenshots?.first()
+    assertEquals(
+      "https://pool.img.aptoide.com/252c80120f679d134592add357730044.jpg",
+      screenshot?.url,
+    )
+    assertNull(screenshot?.width)
+    assertNull(screenshot?.height)
+  }
+
+  @Test
+  fun `A rating keeps how its votes are spread`() = scenario {
+    m Given "the recorded detail of Fortnite, which has votes for every number of stars"
+    m When "it is read"
+    val rating = gson.recorded<AppResponse>("app_detail_rated").rating
+
+    m Then "the average and the total are there"
+    assertEquals(3.82, rating?.average)
+    assertEquals(6727L, rating?.count)
+    m And "each number of stars has its count, in the served order"
+    assertEquals(
+      listOf(5 to 3941L, 4 to 426L, 3 to 812L, 2 to 311L, 1 to 1237L),
+      rating?.distribution?.map { it.stars to it.count },
+    )
   }
 
   @Test

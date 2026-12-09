@@ -440,4 +440,54 @@ internal class DeviceApiMappersTest {
     m Then "it is an AppCoins app"
     assertTrue(app.isAppCoins)
   }
+  @Test
+  fun `Votes beyond what the app counts in are capped, and odd counts read as none`() = scenario {
+    m Given "a rating whose buckets count three billion votes, none at all, and a negative"
+    val rating = RatingResponse(
+      average = 4.0,
+      count = 3_000_000_001,
+      distribution = listOf(
+        RatingBucketResponse(stars = 5, count = 3_000_000_000),
+        RatingBucketResponse(stars = 4, count = null),
+        RatingBucketResponse(stars = 3, count = -1),
+      ),
+    )
+
+    m When "it is mapped"
+    val mapped = rating.toRating()
+
+    m Then "the total is whole, as the app counts it in a Long"
+    assertEquals(3_000_000_001L, mapped.totalVotes)
+    m And "each bucket fits an Int: capped at the top, never below zero"
+    assertEquals(
+      listOf(Votes(5, Int.MAX_VALUE), Votes(4, 0), Votes(3, 0)),
+      mapped.votes,
+    )
+  }
+
+  @Test
+  fun `A release with only artifacts of a kind this build does not know has no file`() =
+    scenario {
+      m Given "a detail whose only artifact has no kind, as an unknown one reads"
+      val response = AppResponse(
+        packageName = "com.app",
+        release = ReleaseResponse(
+          versionCode = 3,
+          artifacts = listOf(
+            ArtifactResponse(kind = null, url = "https://dl/pack", sizeBytes = 9, md5 = "m"),
+          ),
+        ),
+      )
+
+      m When "it is mapped"
+      val app = response.toApp("a-store")
+
+      m Then "there is an app, with its version and nothing to install it with"
+      assertEquals(3, app?.versionCode)
+      assertEquals("", app?.file?.path)
+      assertEquals("", app?.md5)
+      assertNull(app?.aab)
+      assertNull(app?.obb)
+    }
+
 }

@@ -3,7 +3,10 @@ package cm.aptoide.pt.device_api.contract
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.api.CardsApi
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
+import cm.aptoide.pt.device_api.generated.api.CollectionsApi
+import cm.aptoide.pt.device_api.generated.api.HomeApi
 import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.test.gherkin.coScenario
@@ -172,6 +175,67 @@ internal class GeneratedRoutesTest {
     assertEquals("/android/v1/search/suggest", url.encodedPath)
     assertEquals(setOf("q", "limit", "variant"), url.queryParameterNames)
     assertEquals(8, suggestions.suggestions?.size)
+  }
+
+  @Test
+  fun `Home, cards and a collection take the variant, the language and a refresh`() = coScenario {
+    m Given "a service that answers the home, the cards and a collection"
+    answer("home")
+    answer("cards")
+    server.enqueue(MockResponse().setBody("""{"slug":"top-searched","items":[]}"""))
+
+    m When "each is requested for a variant and a language, as a pull to refresh does"
+    val home = api<HomeApi>().getHome(variant = "aptoide-games", locale = "pt-PT", refresh = 1)
+    api<CardsApi>().getCards(variant = "aptoide-games", locale = "pt-PT", refresh = 1)
+    api<CollectionsApi>().getCollection(
+      slug = "top-searched",
+      cursor = "c",
+      limit = 25,
+      locale = "pt-PT",
+      variant = "aptoide-games",
+      refresh = 1,
+    )
+
+    m Then "each goes to its route with the variant in the query, never in a header"
+    val requests = List(3) { server.takeRequest() }
+    assertEquals(
+      listOf("/android/v1/home", "/android/v1/cards", "/android/v1/collections/top-searched"),
+      requests.map { it.requestUrl!!.encodedPath },
+    )
+    val shared = mapOf("variant" to "aptoide-games", "locale" to "pt-PT", "refresh" to "1")
+    assertEquals(
+      listOf(shared, shared, shared + mapOf("cursor" to "c", "limit" to "25")),
+      requests.map { request ->
+        val url = request.requestUrl!!
+        url.queryParameterNames.associateWith { url.queryParameter(it) }
+      },
+    )
+    assertEquals(listOf(null, null, null), requests.map { it.getHeader("X-Aptoide-Variant") })
+    m And "the home is read"
+    assertEquals(4, home.sections?.size)
+  }
+
+  @Test
+  fun `A refused cursor reaches callers with its status and reason`() = coScenario {
+    m Given "a service that refuses the cursor it is given"
+    server.enqueue(
+      MockResponse()
+        .setResponseCode(422)
+        .setHeader("Content-Type", "application/problem+json")
+        .setBody(Fixtures.read("problem_422_cursor"))
+    )
+
+    m When "a page is requested with it through the device API call wrapper"
+    val failure = runCatching {
+      deviceApiCall { api<AppsApi>().searchApps(cursor = "garbage") }
+    }.exceptionOrNull()
+
+    m Then "the failure carries the status a pager restarts on, and the reason"
+    val refused = assertThrows(DeviceApiException.Generic::class.java) {
+      throw checkNotNull(failure)
+    }
+    assertEquals(422, refused.statusCode)
+    assertEquals("cursor is not a token issued by this API", refused.message)
   }
 
   @Test

@@ -8,19 +8,19 @@ import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.SetProperty
-import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Writes the copy of a vendored OpenAPI spec that code is generated from. See [OpenApiLens]
  * for what changes and why; the vendored file itself is never edited.
  */
-@CacheableTask
+@DisableCachingByDefault(because = "Rewriting one small file is quicker than a cache round trip")
 abstract class PrepareOpenApiSpecTask : DefaultTask() {
 
   @get:InputFile

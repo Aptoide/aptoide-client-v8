@@ -40,6 +40,10 @@ class OpenApiLensException(message: String) : RuntimeException(message)
  *   and a discriminator reads as plain text.
  * - Each discriminated union is replaced by a reference to a hand-written type.
  * - The stop-gaps fail the build once the spec declares what they patch, so they get removed.
+ *
+ * What it cannot turn into safe code stops the build with the place in the spec: a union
+ * nobody mapped, a list of enum values in a response, a parameter declared where it does not
+ * look.
  */
 object OpenApiLens {
 
@@ -54,6 +58,7 @@ object OpenApiLens {
   fun apply(spec: MutableMap<String, Any?>, config: LensConfig) {
     val paths = spec.child("paths")
     val schemas = spec.child("components").child("schemas")
+    failOnUnreadParameters(paths)
 
     val requestSchemas = reachable(requestBodies(paths), schemas)
     val errorOnlySchemas = stripErrorResponses(paths, schemas)
@@ -71,6 +76,11 @@ object OpenApiLens {
     widenToInt64(schemas, config.int64Properties)
 
     failOnUnion(spec, pointer = "#", parentKey = null)
+    schemas.forEach { (name, schema) ->
+      if (name !in requestSchemas) {
+        failOnEnumList(schema, "#/components/schemas/$name", parentKey = null, schemas)
+      }
+    }
   }
 
   // --- routes ---
@@ -101,6 +111,27 @@ object OpenApiLens {
       }
       operation["operationId"] = name
       operation["tags"] = mutableListOf(path.removePrefix(config.pathPrefix).substringBefore('/'))
+    }
+  }
+
+  /** Parameters are read on each method, inline. Anywhere else they would be missed. */
+  private fun failOnUnreadParameters(paths: Map<String, Any?>) {
+    paths.forEach { (path, item) ->
+      if (item.asObject().containsKey("parameters")) {
+        throw OpenApiLensException(
+          "$path declares parameters for all its methods, which the pre-pass does not read"
+        )
+      }
+    }
+    operations(paths).forEach { (path, method, operation) ->
+      val byReference = (operation["parameters"] as? List<*>).orEmpty()
+        .any { it.asObject().containsKey("\$ref") }
+      if (byReference) {
+        throw OpenApiLensException(
+          "${method.uppercase()} $path takes a parameter by reference, which the pre-pass " +
+            "does not read"
+        )
+      }
     }
   }
 
@@ -264,6 +295,45 @@ object OpenApiLens {
         }
         node.forEach { (key, value) ->
           if (key !in OPAQUE) failOnUnion(value, "$pointer/$key", key.toString())
+        }
+      }
+    }
+  }
+
+  /**
+   * An enum value this build does not know reads as null. Alone in a property that is fine,
+   * every property being nullable; in a list it would be a null among elements typed as
+   * never null.
+   */
+  private fun failOnEnumList(
+    node: Any?,
+    pointer: String,
+    parentKey: String?,
+    schemas: Map<String, Any?>,
+  ) {
+    when (node) {
+      is List<*> -> node.forEachIndexed { i, child ->
+        failOnEnumList(child, "$pointer/$i", null, schemas)
+      }
+
+      is Map<*, *> -> {
+        if (parentKey !in NAME_MAPS) {
+          val items = node["items"].asObject()
+          val reference = (items["\$ref"] as? String)?.removePrefix(SCHEMA_REF)
+          val enum = when {
+            items.containsKey("enum") -> "its own"
+            schemas[reference].asObject().containsKey("enum") -> reference
+            else -> null
+          }
+          if (enum != null) {
+            throw OpenApiLensException(
+              "$pointer is a list of the enum $enum: a value this build does not know would " +
+                "read as a null in the list. Read the list by hand, or ask for another shape."
+            )
+          }
+        }
+        node.forEach { (key, value) ->
+          if (key !in OPAQUE) failOnEnumList(value, "$pointer/$key", key.toString(), schemas)
         }
       }
     }

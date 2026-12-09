@@ -9,9 +9,20 @@ import java.lang.reflect.Proxy
  * It then needs neither to spell out the methods they do not use nor to change when the
  * interface gains one, which a generated interface does whenever its contract grows.
  */
-inline fun <reified T : Any> notFaked(): T = Proxy.newProxyInstance(
-  T::class.java.classLoader,
-  arrayOf(T::class.java),
-) { _, method, _ ->
-  error("${T::class.java.simpleName}.${method.name} is not faked")
-} as T
+inline fun <reified T : Any> notFaked(): T = notFaked(T::class.java)
+
+fun <T : Any> notFaked(type: Class<T>): T = checkNotNull(
+  type.cast(
+    Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { proxy, method, arguments ->
+      // What every object answers, so that it can sit in a collection or a failure message
+      when {
+        method.declaringClass != Any::class.java ->
+          error("${type.simpleName}.${method.name} is not faked")
+
+        method.name == "equals" -> proxy === arguments?.firstOrNull()
+        method.name == "hashCode" -> System.identityHashCode(proxy)
+        else -> "notFaked<${type.simpleName}>"
+      }
+    }
+  )
+)

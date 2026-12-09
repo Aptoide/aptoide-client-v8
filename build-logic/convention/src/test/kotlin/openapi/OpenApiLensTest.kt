@@ -1,0 +1,399 @@
+package openapi
+
+import groovy.json.JsonSlurper
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+/**
+ * The pre-pass on a small spec in the shape FastAPI exports: every rule it applies, and every
+ * case where it must stop the build instead of writing a spec that generates the wrong code.
+ */
+internal class OpenApiLensTest {
+
+  private val config = LensConfig(pathPrefix = "/api/v1/", operationIdMarker = "_api_v1_")
+
+  @Test
+  fun `A route gets a short name and the tag of its resource`() {
+    val spec = lensed()
+
+    assertEquals("list_things", spec.at("paths", "/api/v1/things", "get", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/api/v1/things", "get", "tags"))
+    assertEquals("put_thing", spec.at("paths", "/api/v1/things/{id}", "put", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/api/v1/things/{id}", "put", "tags"))
+  }
+
+  @Test
+  fun `A route outside the prefix stops the build`() {
+    val failure = fails(config = LensConfig(pathPrefix = "/api/v2/", operationIdMarker = "_api_v1_"))
+
+    assertTrue(failure.contains("outside the prefix"), failure)
+  }
+
+  @Test
+  fun `An operation id without the marker stops the build`() {
+    val failure = fails(config = LensConfig(pathPrefix = "/api/v1/", operationIdMarker = "_other_"))
+
+    assertTrue(failure.contains("does not contain '_other_'"), failure)
+  }
+
+  @Test
+  fun `Two routes that would share a name stop the build`() {
+    val failure = fails(SPEC.replace("_put_thing_api_v1_", "_list_things_api_v1_"))
+
+    assertTrue(failure.contains("would both be named 'list_things'"), failure)
+  }
+
+  @Test
+  fun `Error responses go, with the schemas only they used`() {
+    val spec = lensed()
+
+    assertEquals(setOf("200"), spec.map("paths", "/api/v1/things", "get", "responses").keys)
+    assertFalse(spec.schemas().containsKey("HTTPValidationError"))
+    assertFalse(spec.schemas().containsKey("ValidationError"))
+  }
+
+  @Test
+  fun `A schema an error response shares with a success response stays`() {
+    val shared = SPEC.replace(
+      """"422":{""",
+      """"404":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/Thing"}}}},"422":{""",
+    )
+    val spec = lensed(shared)
+
+    assertEquals(setOf("200"), spec.map("paths", "/api/v1/things", "get", "responses").keys)
+    assertTrue(spec.schemas().containsKey("Thing"))
+    assertTrue(spec.schemas().containsKey("Owner"), "and so does what it refers to")
+    assertFalse(spec.schemas().containsKey("HTTPValidationError"))
+  }
+
+  @Test
+  fun `An optional value is its type, without the null alternative`() {
+    val spec = lensed()
+
+    assertEquals(
+      mapOf("type" to "string", "title" to "Next"),
+      spec.at("components", "schemas", "ThingsResponse", "properties", "next_cursor"),
+    )
+    assertEquals(
+      mapOf("\$ref" to "#/components/schemas/Owner"),
+      spec.at("components", "schemas", "Thing", "properties", "owner"),
+    )
+    assertEquals(
+      mapOf("\$ref" to "#/components/schemas/Sort"),
+      spec.parameter("/api/v1/things", "sort")["schema"],
+    )
+  }
+
+  @Test
+  fun `A response schema loses required and a request schema keeps it`() {
+    val spec = lensed()
+
+    assertFalse(spec.map("components", "schemas", "Thing").containsKey("required"))
+    assertFalse(spec.map("components", "schemas", "ThingsResponse").containsKey("required"))
+    assertEquals(listOf("name"), spec.at("components", "schemas", "ThingRequest", "required"))
+    assertEquals(listOf("level"), spec.at("components", "schemas", "RequestDetail", "required"))
+  }
+
+  @Test
+  fun `A required path parameter stays required`() {
+    val spec = lensed()
+
+    assertEquals(true, spec.parameter("/api/v1/things/{id}", "id", method = "put")["required"])
+  }
+
+  @Test
+  fun `Defaults and constants go, from schemas and parameters alike`() {
+    val spec = lensed()
+
+    assertEquals(
+      mapOf("type" to "string"),
+      spec.at("components", "schemas", "Thing", "properties", "kind"),
+    )
+    assertEquals(mapOf("type" to "integer"), spec.parameter("/api/v1/things", "limit")["schema"])
+    assertEquals(
+      mapOf("type" to "integer"),
+      spec.at("components", "schemas", "RequestDetail", "properties", "level"),
+    )
+  }
+
+  @Test
+  fun `A property that is named like a keyword is a property`() {
+    val properties = lensed().map("components", "schemas", "Thing", "properties")
+
+    assertEquals(mapOf("type" to "string"), properties["default"])
+    assertEquals(mapOf("type" to "boolean"), properties["required"])
+    assertEquals(mapOf("type" to "string"), properties["const"])
+  }
+
+  @Test
+  fun `A mapped union becomes a reference to its hand-written type`() {
+    val spec = lensed(
+      config = config.with(unions = mapOf("Thing.shape" to "Shape", "Thing.shapes" to "Shape")),
+    )
+
+    val shape = mapOf("\$ref" to "#/components/schemas/Shape")
+    assertEquals(shape, spec.at("components", "schemas", "Thing", "properties", "shape"))
+    assertEquals(shape, spec.at("components", "schemas", "Thing", "properties", "shapes", "items"))
+    assertEquals("array", spec.at("components", "schemas", "Thing", "properties", "shapes", "type"))
+    assertTrue(spec.schemas().containsKey("Shape"))
+    assertTrue(spec.schemas().containsKey("Circle"), "the members are still generated")
+  }
+
+  @Test
+  fun `A union nobody mapped stops the build, saying where it is`() {
+    val failure = fails(config = config.with(unions = mapOf("Thing.shape" to "Shape")))
+
+    assertTrue(failure.contains("#/components/schemas/Thing/properties/shapes/items"), failure)
+    assertTrue(failure.contains("oneOf"), failure)
+  }
+
+  @Test
+  fun `A union mapping that matches nothing stops the build`() {
+    val missing = fails(config = unionsMapped(extra = mapOf("Thing.nope" to "Nope")))
+    val notAUnion = fails(config = unionsMapped(extra = mapOf("Thing.id" to "Id")))
+
+    assertTrue(missing.contains("Union Thing.nope is not in the spec"), missing)
+    assertTrue(notAUnion.contains("Thing.id is not a union any more"), notAUnion)
+  }
+
+  @Test
+  fun `A listed counter is widened to int64, by name or by schema and name`() {
+    val spec = lensed(
+      config = unionsMapped().with(int64Properties = setOf("count", "Thing.size")),
+    )
+
+    assertEquals(
+      mapOf("type" to "integer", "format" to "int64"),
+      spec.at("components", "schemas", "Thing", "properties", "count"),
+    )
+    assertEquals(
+      mapOf("type" to "integer", "format" to "int64"),
+      spec.at("components", "schemas", "Thing", "properties", "size"),
+    )
+    assertEquals(
+      mapOf("type" to "integer"),
+      spec.at("components", "schemas", "Owner", "properties", "size"),
+      "the same name in another schema is left alone",
+    )
+  }
+
+  @Test
+  fun `An int64 stop-gap the spec no longer needs, or never matched, stops the build`() {
+    val alreadyWide = fails(
+      SPEC.replace(""""count":{"type":"integer"}""", """"count":{"type":"integer","format":"int64"}"""),
+      unionsMapped().with(int64Properties = setOf("count")),
+    )
+    val matchesNothing = fails(config = unionsMapped().with(int64Properties = setOf("clicks")))
+    val notAnInteger = fails(config = unionsMapped().with(int64Properties = setOf("Thing.id")))
+
+    assertTrue(alreadyWide.contains("Thing.count is int64 in the spec now"), alreadyWide)
+    assertTrue(matchesNothing.contains("match no integer in the spec: [clicks]"), matchesNothing)
+    assertTrue(notAnInteger.contains("match no integer in the spec: [Thing.id]"), notAnInteger)
+  }
+
+  @Test
+  fun `An undeclared query parameter is added as optional`() {
+    val spec = lensed(
+      config = unionsMapped().with(
+        undeclaredQueryParameters = mapOf("/api/v1/things" to listOf("refresh:integer", "tag")),
+      ),
+    )
+
+    assertEquals(
+      mapOf(
+        "name" to "refresh",
+        "in" to "query",
+        "required" to false,
+        "schema" to mapOf("type" to "integer"),
+      ),
+      spec.parameter("/api/v1/things", "refresh"),
+    )
+    assertEquals(mapOf("type" to "string"), spec.parameter("/api/v1/things", "tag")["schema"])
+  }
+
+  @Test
+  fun `A query stop-gap the spec no longer needs, or for a route it lacks, stops the build`() {
+    val declared = fails(
+      config = unionsMapped().with(
+        undeclaredQueryParameters = mapOf("/api/v1/things" to listOf("limit:integer")),
+      ),
+    )
+    val noRoute = fails(
+      config = unionsMapped().with(
+        undeclaredQueryParameters = mapOf("/api/v1/nothing" to listOf("refresh:integer")),
+      ),
+    )
+
+    assertTrue(declared.contains("now declares 'limit'"), declared)
+    assertTrue(noRoute.contains("no GET /api/v1/nothing"), noRoute)
+  }
+
+  @Test
+  fun `A dropped header leaves the route, whatever its case, and other parameters stay`() {
+    val spec = lensed(config = unionsMapped().with(droppedHeaders = setOf("x-variant")))
+
+    val names = spec.list("paths", "/api/v1/things", "get", "parameters")
+      .map { (it as Map<*, *>)["name"] }
+    assertEquals(listOf("limit", "sort"), names)
+  }
+
+  @Test
+  fun `A header that is not dropped stays`() {
+    val names = lensed().list("paths", "/api/v1/things", "get", "parameters")
+      .map { (it as Map<*, *>)["name"] }
+
+    assertEquals(listOf("limit", "sort", "X-Variant"), names)
+  }
+
+  @Test
+  fun `A parameter the pre-pass would not see stops the build`() {
+    val onThePath = fails(
+      SPEC.replace(
+        """"/api/v1/things":{"get":{""",
+        """"/api/v1/things":{"parameters":[{"name":"X-Variant","in":"header"}],"get":{""",
+      )
+    )
+    val byReference = fails(
+      SPEC.replace(
+        """{"name":"limit","in":"query","required":false,"schema":{"type":"integer","default":25}}""",
+        """{"${'$'}ref":"#/components/parameters/Limit"}""",
+      )
+    )
+
+    assertTrue(onThePath.contains("/api/v1/things declares parameters for all its methods"), onThePath)
+    assertTrue(byReference.contains("GET /api/v1/things takes a parameter by reference"), byReference)
+  }
+
+  @Test
+  fun `A list of enum values in a response stops the build`() {
+    // An unknown value would read as a null inside a list typed as holding none
+    val failure = fails(
+      SPEC.replace(
+        """"id":{"type":"string"},""",
+        """"id":{"type":"string"},"sorts":{"type":"array","items":{"${'$'}ref":"#/components/schemas/Sort"}},""",
+      )
+    )
+
+    assertTrue(failure.contains("#/components/schemas/Thing/properties/sorts"), failure)
+    assertTrue(failure.contains("list of the enum Sort"), failure)
+  }
+
+  @Test
+  fun `A list of enum values in a request is fine`() {
+    val spec = lensed(
+      SPEC.replace(
+        """"name":{"type":"string"},""",
+        """"name":{"type":"string"},"sorts":{"type":"array","items":{"${'$'}ref":"#/components/schemas/Sort"}},""",
+      )
+    )
+
+    assertTrue(spec.map("components", "schemas", "ThingRequest", "properties").containsKey("sorts"))
+  }
+
+  // --- helpers ---
+
+  private fun unionsMapped(extra: Map<String, String> = emptyMap()) =
+    config.with(unions = mapOf("Thing.shape" to "Shape", "Thing.shapes" to "Shape") + extra)
+
+  private fun LensConfig.with(
+    unions: Map<String, String> = this.unions,
+    int64Properties: Set<String> = this.int64Properties,
+    undeclaredQueryParameters: Map<String, List<String>> = this.undeclaredQueryParameters,
+    droppedHeaders: Set<String> = this.droppedHeaders,
+  ) = LensConfig(
+    pathPrefix = pathPrefix,
+    operationIdMarker = operationIdMarker,
+    unions = unions,
+    int64Properties = int64Properties,
+    undeclaredQueryParameters = undeclaredQueryParameters,
+    droppedHeaders = droppedHeaders,
+  )
+
+  /** The spec after the pre-pass. Unions are mapped unless the test is about them. */
+  private fun lensed(
+    json: String = SPEC,
+    config: LensConfig = unionsMapped(),
+  ): MutableMap<String, Any?> = parse(json).also { OpenApiLens.apply(it, config) }
+
+  private fun fails(json: String = SPEC, config: LensConfig = unionsMapped()): String =
+    assertThrows(OpenApiLensException::class.java) {
+      OpenApiLens.apply(parse(json), config)
+    }.message.orEmpty()
+
+  @Suppress("UNCHECKED_CAST")
+  private fun parse(json: String) = JsonSlurper().parseText(json) as MutableMap<String, Any?>
+
+  private fun Map<String, Any?>.at(vararg path: String): Any? =
+    path.fold(this as Any?) { node, key -> (node as Map<*, *>)[key] }
+
+  @Suppress("UNCHECKED_CAST")
+  private fun Map<String, Any?>.map(vararg path: String) = at(*path) as Map<String, Any?>
+
+  private fun Map<String, Any?>.list(vararg path: String) = at(*path) as List<*>
+
+  private fun Map<String, Any?>.schemas() = map("components", "schemas")
+
+  @Suppress("UNCHECKED_CAST")
+  private fun Map<String, Any?>.parameter(
+    path: String,
+    name: String,
+    method: String = "get",
+  ): Map<String, Any?> = list("paths", path, method, "parameters")
+    .map { it as Map<String, Any?> }
+    .single { it["name"] == name }
+
+  private companion object {
+    private const val UNION =
+      """{"oneOf":[{"${'$'}ref":"#/components/schemas/Circle"},{"${'$'}ref":"#/components/schemas/Square"}],"discriminator":{"propertyName":"type","mapping":{"circle":"#/components/schemas/Circle","square":"#/components/schemas/Square"}}}"""
+
+    private val SPEC = """
+      {"openapi":"3.1.0","paths":{
+        "/api/v1/things":{"get":{
+          "operationId":"_list_things_api_v1_things_get",
+          "parameters":[
+            {"name":"limit","in":"query","required":false,"schema":{"type":"integer","default":25}},
+            {"name":"sort","in":"query","required":false,"schema":{"anyOf":[{"${'$'}ref":"#/components/schemas/Sort"},{"type":"null"}],"title":"Sort"}},
+            {"name":"X-Variant","in":"header","required":false,"schema":{"anyOf":[{"type":"string"},{"type":"null"}]}}
+          ],
+          "responses":{
+            "200":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/ThingsResponse"}}}},
+            "422":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/HTTPValidationError"}}}}
+          }}},
+        "/api/v1/things/{id}":{"put":{
+          "operationId":"_put_thing_api_v1_things__id__put",
+          "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],
+          "requestBody":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/ThingRequest"}}}},
+          "responses":{"200":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/Thing"}}}}}
+        }}
+      },"components":{"schemas":{
+        "Sort":{"type":"string","enum":["a","b"]},
+        "ThingsResponse":{"type":"object","required":["items"],"properties":{
+          "items":{"type":"array","items":{"${'$'}ref":"#/components/schemas/Thing"}},
+          "next_cursor":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Next"}}},
+        "Thing":{"type":"object","required":["id","count"],"properties":{
+          "id":{"type":"string"},
+          "count":{"type":"integer"},
+          "size":{"anyOf":[{"type":"integer"},{"type":"null"}]},
+          "default":{"type":"string","default":"x"},
+          "required":{"type":"boolean"},
+          "const":{"type":"string"},
+          "kind":{"type":"string","const":"thing","default":"thing"},
+          "owner":{"anyOf":[{"${'$'}ref":"#/components/schemas/Owner"},{"type":"null"}],"description":"Who has it"},
+          "shape":$UNION,
+          "shapes":{"type":"array","items":$UNION}}},
+        "Owner":{"type":"object","properties":{"size":{"type":"integer"}}},
+        "Circle":{"type":"object","properties":{"type":{"type":"string","const":"circle"}}},
+        "Square":{"type":"object","properties":{"type":{"type":"string","const":"square"}}},
+        "ThingRequest":{"type":"object","required":["name"],"properties":{
+          "name":{"type":"string"},
+          "detail":{"anyOf":[{"${'$'}ref":"#/components/schemas/RequestDetail"},{"type":"null"}]}}},
+        "RequestDetail":{"type":"object","required":["level"],"properties":{"level":{"type":"integer","default":1}}},
+        "HTTPValidationError":{"type":"object","properties":{"detail":{"type":"array","items":{"${'$'}ref":"#/components/schemas/ValidationError"}}}},
+        "ValidationError":{"type":"object","properties":{"loc":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"integer"}]}}}}
+      }}}
+    """.trimIndent()
+  }
+}
