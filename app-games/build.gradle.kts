@@ -402,6 +402,17 @@ androidComponents {
         comment = "Host of the device API"
       )
     )
+    // Empty for CI and the releases, which leave each surface to the remote config. A local
+    // build passes -Pv1Surfaces=appview,search (or none) to read those surfaces, and only
+    // those, from the new services, so that either side can be checked on a device
+    variant.buildConfigFields?.put(
+      "V1_SURFACES",
+      com.android.build.api.variant.BuildConfigField(
+        type = "String",
+        value = "\"${project.findProperty("v1Surfaces")?.toString().orEmpty()}\"",
+        comment = "Surfaces a local build reads from the new services"
+      )
+    )
   }
 }
 

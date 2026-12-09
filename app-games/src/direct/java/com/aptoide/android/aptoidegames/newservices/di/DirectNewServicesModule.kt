@@ -1,0 +1,25 @@
+package com.aptoide.android.aptoidegames.newservices.di
+
+import cm.aptoide.pt.aptoide_network.di.BackendOverride
+import cm.aptoide.pt.feature_apps.data.AppRepository
+import com.aptoide.android.aptoidegames.newservices.SwitchedAppRepository
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/**
+ * Backs the repositories of the direct builds, Aptoide Games and Vanilla alike, with the ones
+ * that read the new services or v7 as the remote config says, surface by surface. Shared
+ * modules declare what can be replaced; the Play build replaces it its own way.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+internal object DirectNewServicesModule {
+
+  @Provides
+  @Singleton
+  @BackendOverride
+  fun provideAppRepository(switched: SwitchedAppRepository): AppRepository = switched
+}

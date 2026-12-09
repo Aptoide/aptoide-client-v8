@@ -8,9 +8,11 @@ import cm.aptoide.pt.device_api.di.DeviceApiDomain
 import cm.aptoide.pt.device_api.di.DeviceApiOkHttp
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.api.UnamesApi
 import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
 import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiUnamesDataSource
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
 import dagger.Module
@@ -86,6 +88,16 @@ internal object DeviceApiNetworkModule {
     storeName = storeName,
     deviceProfile = deviceProfileProvider::get,
     locale = localeProvider::get,
+    dispatcher = Dispatchers.IO,
+  )
+
+  // The names apps go by in the links of the site, the same in every catalog
+  @Provides
+  @Singleton
+  fun provideDeviceApiUnamesDataSource(
+    @DeviceApiRetrofit retrofit: Retrofit,
+  ): DeviceApiUnamesDataSource = DeviceApiUnamesDataSource(
+    api = retrofit.create(UnamesApi::class.java),
     dispatcher = Dispatchers.IO,
   )
 }

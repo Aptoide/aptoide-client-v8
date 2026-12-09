@@ -5,6 +5,7 @@ import cm.aptoide.pt.feature_flags.data.FeatureFlagsRepository
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.feature_flags.domain.FeatureFlagsImpl
 import cm.aptoide.pt.test.gherkin.coScenario
+import cm.aptoide.pt.test.gherkin.scenario
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -14,6 +15,8 @@ import kotlinx.coroutines.test.runCurrent
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.io.IOException
@@ -232,4 +235,75 @@ internal class SurfaceBackendTest {
       assertFalse(answeredEarly)
       assertFalse(search.await())
     }
+
+  @Test
+  fun `A build told which surfaces read the new services does not ask the config`() =
+    coScenario {
+      m Given "a build made to read the app view from the new services, whatever the config"
+      val flags = Flags(mutableMapOf("v1_appview" to false, "v1_search" to true))
+      val backend = SurfaceBackend(flags, forced = setOf(Surface.APP_VIEW))
+
+      m When "the app view and search are asked where they read from"
+      val appView = backend.readsV1(Surface.APP_VIEW)
+      val search = backend.readsV1(Surface.SEARCH)
+
+      // The build names every surface on the new services: the others are v7's
+      m Then "the app view reads the new services and search reads v7"
+      assertTrue(appView)
+      assertFalse(search)
+      m And "the config was not read"
+      assertTrue(flags.reads.isEmpty())
+    }
+
+  @Test
+  fun `A build told that no surface reads the new services reads v7 everywhere`() =
+    coScenario {
+      m Given "a build made to read v7, and a config with no word on any surface"
+      val flags = Flags()
+      val backend = SurfaceBackend(flags, forced = emptySet())
+
+      m When "each surface is asked where it reads from"
+      val answers = Surface.entries.map { backend.readsV1(it) }
+
+      m Then "every one reads v7, and the config was not read"
+      assertEquals(Surface.entries.map { false }, answers)
+      assertTrue(flags.reads.isEmpty())
+    }
+
+  @Test
+  fun `A build told nothing leaves every surface to the config`() = scenario {
+    m Given "a build made as CI and the releases make it"
+
+    m When "what it was told is read"
+    val forced = forcedSurfaces("")
+
+    m Then "nothing is forced"
+    assertNull(forced)
+  }
+
+  @Test
+  fun `What a build is told names surfaces as their keys do, without the prefix`() = scenario {
+    m Given "what a developer passes to a local build"
+
+    m When "it is read"
+    val some = forcedSurfaces("appview, search")
+    val none = forcedSurfaces("none")
+
+    m Then "the surfaces named are the ones forced, and none means not one"
+    assertEquals(setOf(Surface.APP_VIEW, Surface.SEARCH), some)
+    assertEquals(emptySet<Surface>(), none)
+  }
+
+  @Test
+  fun `A surface that does not exist is a mistake, not a silent v7`() = scenario {
+    m Given "a build told about a surface nobody knows"
+
+    m When "what it was told is read"
+    val failure = runCatching { forcedSurfaces("appview,serach") }.exceptionOrNull()
+
+    m Then "it fails naming the surface and the ones that exist"
+    assertInstanceOf(IllegalArgumentException::class.java, failure)
+    assertTrue("serach" in failure!!.message!!)
+    assertTrue("appview" in failure.message!!)
+  }
 }
