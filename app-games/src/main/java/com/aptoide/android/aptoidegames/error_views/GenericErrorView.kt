@@ -17,7 +17,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import cm.aptoide.pt.extensions.PreviewDark
-import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
@@ -27,12 +26,12 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
- * The text colour of an error drawn on the app's usual screen background. A screen with a
- * background of its own (the redeem flow's gradient) passes the colour that reads on it.
+ * The text colour of an error drawn on the app's usual screen background, in every brand and
+ * theme: [Palette.White] is the colour that reads on it (dark in Vanilla's light theme). A
+ * screen with a background of its own (the redeem flow's gradient) passes its own colour.
  */
 @Composable
-fun errorContentColor(): Color =
-  if (BuildConfig.FLAVOR_brand == "vanilla") Palette.Black else Palette.White
+fun errorContentColor(): Color = Palette.White
 
 /**
  * @param imageVector the illustration above the text; null draws none and centres the text
