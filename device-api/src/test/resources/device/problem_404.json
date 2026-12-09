@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "App 'com.does.not.exist.zzz' is not in the catalog.",
+  "instance": "/android/v1/apps/com.does.not.exist.zzz"
+}

@@ -1,0 +1,219 @@
+package cm.aptoide.pt.device_api.contract
+
+import cm.aptoide.pt.device_api.generated.model.AppResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ArtifactKind
+import cm.aptoide.pt.device_api.generated.model.CardsResponse
+import cm.aptoide.pt.device_api.generated.model.HomeResponse
+import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
+import cm.aptoide.pt.device_api.generated.model.PromoKind
+import cm.aptoide.pt.device_api.generated.model.SearchResponse
+import cm.aptoide.pt.device_api.union.HomeSection
+import cm.aptoide.pt.device_api.union.PromoTarget
+import cm.aptoide.pt.test.gherkin.scenario
+import com.google.gson.Gson
+import com.google.gson.JsonParser
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Test
+import java.io.File
+
+/**
+ * What the client must survive: the contract grows without notice, and a response that is
+ * new to this build, or incomplete, costs the part that is not understood and nothing else.
+ */
+internal class ContractToleranceTest {
+
+  private val gson = Gson()
+
+  @Test
+  fun `An enum value this build does not know reads as nothing`() = scenario {
+    m Given "a card of a kind added after this build, and an artifact of a new kind"
+    val card = """{"kind":"flash_sale","headline":"Today only","subtitle":"s"}"""
+    val app = """
+      {"package_name":"com.app","release":{"version_code":7,"artifacts":[
+        {"kind":"asset_pack","url":"https://dl/1","size_bytes":10},
+        {"kind":"apk","url":"https://dl/2","size_bytes":20}
+      ]}}
+    """
+
+    m When "they are read"
+    val readCard = gson.read<PromoCardResponse>(card)
+    val readApp = gson.read<AppResponse>(app)
+
+    m Then "the unknown values are absent and everything around them is intact"
+    assertNull(readCard.kind)
+    assertEquals("Today only", readCard.headline)
+    assertEquals("s", readCard.subtitle)
+    val artifacts = readApp.release?.artifacts.orEmpty()
+    assertNull(artifacts[0].kind)
+    assertEquals("https://dl/1", artifacts[0].url)
+    assertEquals(ArtifactKind.APK, artifacts[1].kind)
+    assertEquals(7, readApp.release?.versionCode)
+  }
+
+  @Test
+  fun `A known enum value is read`() = scenario {
+    m Given "a card of a kind this build knows"
+    m When "it is read"
+    val card = gson.read<PromoCardResponse>("""{"kind":"new_version"}""")
+
+    m Then "the kind is there"
+    assertEquals(PromoKind.NEW_VERSION, card.kind)
+  }
+
+  @Test
+  fun `A home section of a type this build does not know is kept apart, not fatal`() = scenario {
+    m Given "a home with a section type added after this build, between two known ones"
+    val home = """
+      {"variant":"aptoide-games","sections":[
+        {"type":"app_collection","title":"Picks","apps":[{"package_name":"com.a"}]},
+        {"type":"live_event","title":"Tonight","starts_at":"2026-12-10T20:00:00Z"},
+        {"type":"top_chart","title":"Top","apps":[{"package_name":"com.b"}]}
+      ]}
+    """
+
+    m When "it is read"
+    val sections = gson.read<HomeResponse>(home).sections.orEmpty()
+
+    m Then "the unknown section is marked as such, with the type that was sent"
+    assertEquals(HomeSection.Unknown("live_event"), sections[1])
+    m And "the sections around it are whole and in order"
+    val picks = assertInstanceOf(HomeSection.AppCollection::class.java, sections[0]).section
+    val top = assertInstanceOf(HomeSection.TopChart::class.java, sections[2]).section
+    assertEquals("Picks", picks.title)
+    assertEquals("com.a", picks.apps?.single()?.packageName)
+    assertEquals("Top", top.title)
+    assertEquals("com.b", top.apps?.single()?.packageName)
+  }
+
+  @Test
+  fun `A home section without a readable type is unknown`() = scenario {
+    m Given "sections with no type, a type that is not text, and one that is not an object"
+    val home = """{"sections":[{"title":"No type"},{"type":7},"nonsense",{"type":null}]}"""
+
+    m When "they are read"
+    val sections = gson.read<HomeResponse>(home).sections
+
+    m Then "each is unknown and none fails the response"
+    assertEquals(
+      listOf(
+        HomeSection.Unknown(null),
+        HomeSection.Unknown("7"),
+        HomeSection.Unknown(null),
+        HomeSection.Unknown(null),
+      ),
+      sections,
+    )
+  }
+
+  @Test
+  fun `A promo card with a target this build does not know keeps the rest`() = scenario {
+    m Given "cards leading to a collection, which this build does not know, and to an editorial"
+    val cards = """
+      {"cards":[
+        {"kind":"event","headline":"New","target":{"type":"collection","slug":"winter"}},
+        {"kind":"news","headline":"Read","target":{"type":"editorial","slug":"story"}}
+      ]}
+    """
+
+    m When "they are read"
+    val read = gson.read<CardsResponse>(cards).cards.orEmpty()
+
+    m Then "the unknown target is marked as such and its card is otherwise whole"
+    assertEquals(PromoTarget.Unknown("collection"), read[0].target)
+    assertEquals(PromoKind.EVENT, read[0].kind)
+    assertEquals("New", read[0].headline)
+    m And "the known target is read"
+    val editorial = assertInstanceOf(PromoTarget.Editorial::class.java, read[1].target).target
+    assertEquals("story", editorial.slug)
+  }
+
+  @Test
+  fun `Every section and target type in the contract is known to this build`() = scenario {
+    m Given "the types the vendored contract declares for home sections and card targets"
+    val schemas = JsonParser.parseString(File("openapi/device.json").readText())
+      .asJsonObject["components"].asJsonObject["schemas"].asJsonObject
+    fun types(schema: String, property: String, inItems: Boolean) =
+      schemas[schema].asJsonObject["properties"].asJsonObject[property].asJsonObject
+        .let { if (inItems) it["items"].asJsonObject else it }["discriminator"]
+        .asJsonObject["mapping"].asJsonObject.keySet()
+
+    val sectionTypes = types("HomeResponse", "sections", inItems = true)
+    val targetTypes = types("PromoCardResponse", "target", inItems = false)
+
+    m When "a section and a target of each type are read"
+    val sections = sectionTypes.associateWith {
+      gson.read<HomeResponse>("""{"sections":[{"type":"$it"}]}""").sections?.single()
+    }
+    val targets = targetTypes.associateWith {
+      gson.read<PromoCardResponse>("""{"target":{"type":"$it"}}""").target
+    }
+
+    m Then "none is unknown: a type added to the contract needs a decision here"
+    assertFalse(sectionTypes.isEmpty())
+    assertFalse(targetTypes.isEmpty())
+    assertEquals(emptyList<String>(), sections.filterValues { it is HomeSection.Unknown }.keys.toList())
+    assertEquals(emptyList<String>(), targets.filterValues { it is PromoTarget.Unknown }.keys.toList())
+  }
+
+  @Test
+  fun `A missing field costs that field and nothing else`() = scenario {
+    m Given "a page whose items lack most fields, and an empty object"
+    val page = """{"items":[{"package_name":"com.a"},{"name":"Nameless"}]}"""
+
+    m When "they are read"
+    val read = gson.read<SearchResponse>(page)
+    val empty = gson.read<SearchResponse>("{}")
+
+    m Then "what was sent is there"
+    assertEquals("com.a", read.items?.get(0)?.packageName)
+    assertEquals("Nameless", read.items?.get(1)?.name)
+    m And "what was not is absent"
+    assertNull(read.items?.get(0)?.name)
+    assertNull(read.items?.get(0)?.rating)
+    assertNull(read.items?.get(1)?.packageName)
+    assertNull(read.nextCursor)
+    assertNotNull(empty)
+    assertNull(empty.items)
+  }
+
+  @Test
+  fun `A field this build does not know is ignored`() = scenario {
+    m Given "an app summary with a field added after this build"
+    val summary = """{"package_name":"com.a","campaign":{"click_url":"https://c"},"name":"A"}"""
+
+    m When "it is read"
+    val read = gson.read<AppSummaryResponse>(summary)
+
+    m Then "the known fields are there"
+    assertEquals("com.a", read.packageName)
+    assertEquals("A", read.name)
+  }
+
+  @Test
+  fun `Every counter holds more than an Int does`() = scenario {
+    m Given "an app whose downloads, size and rating counts are all beyond two billion"
+    val app = """
+      {"package_name":"com.big","downloads":3000000000,"aptoide_downloads":3000000001,
+       "rating":{"average":4.5,"count":3000000002,
+                 "distribution":[{"stars":5,"count":3000000003}]},
+       "release":{"size_bytes":5000000000,
+                  "artifacts":[{"kind":"obb_main","size_bytes":5000000001}]}}
+    """
+
+    m When "it is read"
+    val read = gson.read<AppResponse>(app)
+
+    m Then "each counter is whole"
+    assertEquals(3_000_000_000L, read.downloads)
+    assertEquals(3_000_000_001L, read.aptoideDownloads)
+    assertEquals(3_000_000_002L, read.rating?.count)
+    assertEquals(3_000_000_003L, read.rating?.distribution?.single()?.count)
+    assertEquals(5_000_000_000L, read.release?.sizeBytes)
+    assertEquals(5_000_000_001L, read.release?.artifacts?.single()?.sizeBytes)
+  }
+}
