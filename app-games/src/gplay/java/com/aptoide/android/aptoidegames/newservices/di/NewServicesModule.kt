@@ -2,10 +2,11 @@ package com.aptoide.android.aptoidegames.newservices.di
 
 import cm.aptoide.pt.aptoide_network.di.BackendOverride
 import cm.aptoide.pt.aptoide_network.di.V7Backend
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
-import cm.aptoide.pt.device_api.di.DeviceApiVariant
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.api.SearchApi
+import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
 import cm.aptoide.pt.feature_apps.data.AppRepository
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
@@ -92,10 +93,12 @@ internal object NewServicesModule {
   @Singleton
   fun provideDeviceApiCategoriesDataSource(
     @DeviceApiRetrofit retrofit: Retrofit,
-    @DeviceApiVariant variant: String,
+    variant: CatalogVariant,
+    localeProvider: DeviceLocaleProvider,
   ): DeviceApiCategoriesDataSource = DeviceApiCategoriesDataSource(
     api = retrofit.create(CategoriesApi::class.java),
     variant = variant,
+    locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
   )
 
@@ -103,7 +106,7 @@ internal object NewServicesModule {
   @Singleton
   fun provideDeviceApiSuggestDataSource(
     @DeviceApiRetrofit retrofit: Retrofit,
-    @DeviceApiVariant variant: String,
+    variant: CatalogVariant,
   ): DeviceApiSuggestDataSource = DeviceApiSuggestDataSource(
     api = retrofit.create(SearchApi::class.java),
     variant = variant,

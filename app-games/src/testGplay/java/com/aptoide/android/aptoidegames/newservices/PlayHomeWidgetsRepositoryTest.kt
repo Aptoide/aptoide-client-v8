@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.newservices
 
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
 import cm.aptoide.pt.device_api.generated.model.CategoryResponse
@@ -238,7 +239,8 @@ internal class PlayHomeWidgetsRepositoryTest {
       storeName = "a-store",
       categories = DeviceApiCategoriesDataSource(
         api = api,
-        variant = "google-certified",
+        variant = CatalogVariant.GoogleCertified,
+        locale = { null },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),
     )

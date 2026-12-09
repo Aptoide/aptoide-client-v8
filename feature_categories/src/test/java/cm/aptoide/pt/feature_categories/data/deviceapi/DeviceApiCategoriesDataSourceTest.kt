@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_categories.data.deviceapi
 
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
@@ -192,7 +193,8 @@ internal class DeviceApiCategoriesDataSourceTest {
   private fun dataSource(api: CategoriesApi, scope: TestScope) =
     DeviceApiCategoriesDataSource(
       api = api,
-      variant = "google-certified",
+      variant = CatalogVariant.GoogleCertified,
+      locale = { null },
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
 }

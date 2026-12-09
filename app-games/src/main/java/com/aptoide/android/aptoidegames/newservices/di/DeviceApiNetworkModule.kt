@@ -3,15 +3,16 @@ package com.aptoide.android.aptoidegames.newservices.di
 import cm.aptoide.pt.aptoide_network.data.network.AcceptLanguageInterceptor
 import cm.aptoide.pt.aptoide_network.data.network.UserAgentInterceptor
 import cm.aptoide.pt.aptoide_network.di.StoreName
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.di.DeviceApiDomain
 import cm.aptoide.pt.device_api.di.DeviceApiOkHttp
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
-import cm.aptoide.pt.device_api.di.DeviceApiVariant
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
 import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
 import com.aptoide.android.aptoidegames.BuildConfig
-import com.aptoide.android.aptoidegames.newservices.DEVICE_API_VARIANT
+import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,9 +32,9 @@ internal object DeviceApiNetworkModule {
   @DeviceApiDomain
   fun provideDeviceApiDomain(): String = BuildConfig.DEVICE_API_DOMAIN
 
+  // The catalog of this build: each brand and distribution defines its own, in its source set
   @Provides
-  @DeviceApiVariant
-  fun provideDeviceApiVariant(): String = DEVICE_API_VARIANT
+  fun provideCatalogVariant(): CatalogVariant = CATALOG_VARIANT
 
   // One client for everything on the device API host, so the catalog reads and the inline
   // install configuration share a connection pool. It carries none of the v7 query
@@ -70,19 +71,21 @@ internal object DeviceApiNetworkModule {
     .addConverterFactory(GsonConverterFactory.create())
     .build()
 
-  // Shared by the Play build's catalog and the direct build's apkfy fallback
+  // The apps of the catalog of this build
   @Provides
   @Singleton
   fun provideDeviceApiAppsDataSource(
     @DeviceApiRetrofit retrofit: Retrofit,
-    @DeviceApiVariant variant: String,
+    variant: CatalogVariant,
     @StoreName storeName: String,
     deviceProfileProvider: DeviceProfileProvider,
+    localeProvider: DeviceLocaleProvider,
   ): DeviceApiAppsDataSource = DeviceApiAppsDataSource(
     api = retrofit.create(AppsApi::class.java),
     variant = variant,
     storeName = storeName,
     deviceProfile = deviceProfileProvider::get,
+    locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
   )
 }

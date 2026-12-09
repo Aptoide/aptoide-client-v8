@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.generated.api.AppsApi
 import cm.aptoide.pt.device_api.generated.model.AppResponse
@@ -289,9 +290,10 @@ internal class DeviceApiAppsDataSourceTest {
     scope: kotlinx.coroutines.test.TestScope,
   ) = DeviceApiAppsDataSource(
     api = service,
-    variant = "google-certified",
+    variant = CatalogVariant.GoogleCertified,
     storeName = "a-store",
     deviceProfile = { profile },
+    locale = { null },
     dispatcher = StandardTestDispatcher(scope.testScheduler),
   )
 }
