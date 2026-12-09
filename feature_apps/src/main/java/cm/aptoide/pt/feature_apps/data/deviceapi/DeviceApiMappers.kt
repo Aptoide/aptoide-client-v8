@@ -1,16 +1,17 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.aptoide_network.data.network.model.Screenshot
+import cm.aptoide.pt.device_api.generated.model.AppResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ArtifactKind
+import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
+import cm.aptoide.pt.device_api.generated.model.RatingResponse
+import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
 import cm.aptoide.pt.feature_apps.data.Aab
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.File
 import cm.aptoide.pt.feature_apps.data.Obb
 import cm.aptoide.pt.feature_apps.data.Split
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppSummaryResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.ArtifactResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.RatingResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.ScreenshotResponse
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Store
@@ -94,7 +95,7 @@ fun AppResponse.toApp(storeName: String): App? {
   val downloads = downloads.toDownloads()
   val rating = rating.toRating()
   val artifacts = release?.artifacts.orEmpty()
-  val apk = artifacts.firstOrNull { it.kind == ARTIFACT_APK }
+  val apk = artifacts.firstOrNull { it.kind == ArtifactKind.APK }
   return App(
     appId = 0L,
     name = name.orEmpty(),
@@ -142,11 +143,6 @@ fun AppResponse.toApp(storeName: String): App? {
   )
 }
 
-private const val ARTIFACT_APK = "apk"
-private const val ARTIFACT_SPLIT = "split"
-private const val ARTIFACT_OBB_MAIN = "obb_main"
-private const val ARTIFACT_OBB_PATCH = "obb_patch"
-
 // The app view lays a screenshot out by its shape, which a missing or zero dimension cannot
 // give; the Play catalog sends none, so those get a landscape shape
 private const val DEFAULT_SCREENSHOT_WIDTH = 1920
@@ -171,17 +167,17 @@ private fun ArtifactResponse?.toFile(): File = File(
 )
 
 private fun List<ArtifactResponse>.toAab(): Aab? {
-  val splits = filter { it.kind == ARTIFACT_SPLIT }
+  val splits = filter { it.kind == ArtifactKind.SPLIT }
   if (splits.isEmpty()) return null
   return Aab(
     requiredSplitTypes = emptyList(),
-    baseSplits = splits.map { Split(type = it.filename ?: ARTIFACT_SPLIT, file = it.toFile()) },
+    baseSplits = splits.map { Split(type = it.filename ?: ArtifactKind.SPLIT.value, file = it.toFile()) },
   )
 }
 
 private fun List<ArtifactResponse>.toObb(): Obb? {
-  val main = firstOrNull { it.kind == ARTIFACT_OBB_MAIN } ?: return null
-  val patch = firstOrNull { it.kind == ARTIFACT_OBB_PATCH }
+  val main = firstOrNull { it.kind == ArtifactKind.OBB_MAIN } ?: return null
+  val patch = firstOrNull { it.kind == ArtifactKind.OBB_PATCH }
   return Obb(main = main.toFile(), patch = patch?.toFile())
 }
 
@@ -189,12 +185,14 @@ internal fun RatingResponse?.toRating(): Rating = Rating(
   avgRating = this?.average ?: 0.0,
   totalVotes = this?.count ?: 0,
   votes = this?.distribution?.mapNotNull { bucket ->
-    bucket.stars?.let { Votes(value = it, count = bucket.count ?: 0) }
+    bucket.stars?.let { Votes(value = it, count = bucket.count.clampToInt()) }
   },
 )
 
 // The app model counts downloads in an Int, the device API in totals that do not fit one
-internal fun Long?.toDownloads(): Int = (this ?: 0L).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+internal fun Long?.toDownloads(): Int = clampToInt()
+
+private fun Long?.clampToInt(): Int = (this ?: 0L).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
 
 private val v7DateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
 

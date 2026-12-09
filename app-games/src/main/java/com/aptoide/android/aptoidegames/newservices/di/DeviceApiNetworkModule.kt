@@ -7,9 +7,9 @@ import cm.aptoide.pt.device_api.di.DeviceApiDomain
 import cm.aptoide.pt.device_api.di.DeviceApiOkHttp
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
 import cm.aptoide.pt.device_api.di.DeviceApiVariant
+import cm.aptoide.pt.device_api.generated.api.AppsApi
 import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
-import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsService
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.newservices.DEVICE_API_VARIANT
 import dagger.Module
@@ -79,7 +79,7 @@ internal object DeviceApiNetworkModule {
     @StoreName storeName: String,
     deviceProfileProvider: DeviceProfileProvider,
   ): DeviceApiAppsDataSource = DeviceApiAppsDataSource(
-    service = retrofit.create(DeviceApiAppsService::class.java),
+    api = retrofit.create(AppsApi::class.java),
     variant = variant,
     storeName = storeName,
     deviceProfile = deviceProfileProvider::get,

@@ -2,10 +2,10 @@ package com.aptoide.android.aptoidegames.newservices
 
 import app.cash.turbine.test
 import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.generated.api.SearchApi
+import cm.aptoide.pt.device_api.generated.model.SuggestResponse
+import cm.aptoide.pt.device_api.generated.model.SuggestionResponse
 import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestDataSource
-import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestService
-import cm.aptoide.pt.feature_search.data.deviceapi.SuggestResponse
-import cm.aptoide.pt.feature_search.data.deviceapi.SuggestionResponse
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.AutoCompleteResult
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.PopularAppSearchResult
@@ -154,8 +154,8 @@ internal class PlaySearchRepositoryTest {
     deviceApi: FakeDeviceApi = FakeDeviceApi(),
     suggestions: List<String> = emptyList(),
   ): Pair<PlaySearchRepository, FakeV7SearchRepository> {
-    val suggestService = object : DeviceApiSuggestService {
-      override suspend fun suggest(q: String, limit: Int?, variant: String) =
+    val suggestApi = object : SearchApi {
+      override suspend fun suggest(q: String, limit: Int?, variant: String?) =
         SuggestResponse(suggestions.map { SuggestionResponse(it) })
     }
     val v7 = FakeV7SearchRepository()
@@ -163,7 +163,7 @@ internal class PlaySearchRepositoryTest {
       v7 = v7,
       apps = deviceApi.dataSource(scope),
       suggestions = DeviceApiSuggestDataSource(
-        service = suggestService,
+        api = suggestApi,
         variant = "google-certified",
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),

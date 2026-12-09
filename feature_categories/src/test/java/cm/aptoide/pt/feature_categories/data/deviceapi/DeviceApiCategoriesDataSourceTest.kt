@@ -1,6 +1,9 @@
 package cm.aptoide.pt.feature_categories.data.deviceapi
 
 import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.generated.api.CategoriesApi
+import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
+import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -186,9 +189,9 @@ internal class DeviceApiCategoriesDataSourceTest {
     assertInstanceOf(DeviceApiException.Upstream::class.java, thrown)
   }
 
-  private fun dataSource(service: DeviceApiCategoriesService, scope: TestScope) =
+  private fun dataSource(api: CategoriesApi, scope: TestScope) =
     DeviceApiCategoriesDataSource(
-      service = service,
+      api = api,
       variant = "google-certified",
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
@@ -197,11 +200,15 @@ internal class DeviceApiCategoriesDataSourceTest {
 private class FakeCategoriesService(
   private val categories: List<CategoryResponse>?,
   private val failure: Throwable? = null,
-) : DeviceApiCategoriesService {
+) : CategoriesApi {
 
-  val variants = mutableListOf<String>()
+  val variants = mutableListOf<String?>()
 
-  override suspend fun getCategories(variant: String): CategoriesResponse {
+  override suspend fun listCategories(
+    locale: String?,
+    refresh: Int?,
+    variant: String?,
+  ): CategoriesResponse {
     variants += variant
     failure?.let { throw it }
     return CategoriesResponse(categories)

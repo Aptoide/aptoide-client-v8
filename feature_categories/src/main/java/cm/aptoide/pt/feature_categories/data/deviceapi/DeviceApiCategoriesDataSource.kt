@@ -1,6 +1,8 @@
 package cm.aptoide.pt.feature_categories.data.deviceapi
 
 import cm.aptoide.pt.device_api.error.deviceApiCall
+import cm.aptoide.pt.device_api.generated.api.CategoriesApi
+import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.feature_categories.domain.Category
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -11,7 +13,7 @@ import kotlinx.coroutines.withContext
  * as they are.
  */
 class DeviceApiCategoriesDataSource(
-  private val service: DeviceApiCategoriesService,
+  private val api: CategoriesApi,
   private val variant: String,
   private val dispatcher: CoroutineDispatcher,
 ) {
@@ -22,7 +24,7 @@ class DeviceApiCategoriesDataSource(
    * browsed by. Those known to have no apps are left out.
    */
   suspend fun categories(parent: String): List<Category> = withContext(dispatcher) {
-    deviceApiCall { service.getCategories(variant) }
+    deviceApiCall { api.listCategories(variant = variant) }
       .categories.orEmpty()
       .filter { it.parent == parent && it.appCount != 0 }
       .mapNotNull { it.toCategory() }

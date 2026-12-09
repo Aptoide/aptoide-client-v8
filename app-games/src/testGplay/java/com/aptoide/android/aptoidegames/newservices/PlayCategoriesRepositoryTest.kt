@@ -1,10 +1,10 @@
 package com.aptoide.android.aptoidegames.newservices
 
 import cm.aptoide.pt.feature_categories.data.CategoriesRepository
-import cm.aptoide.pt.feature_categories.data.deviceapi.CategoriesResponse
-import cm.aptoide.pt.feature_categories.data.deviceapi.CategoryResponse
+import cm.aptoide.pt.device_api.generated.api.CategoriesApi
+import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
+import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
-import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesService
 import cm.aptoide.pt.feature_categories.domain.AppCategory
 import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.test.gherkin.coScenario
@@ -74,8 +74,12 @@ internal class PlayCategoriesRepositoryTest {
   private fun repository(
     scope: TestScope,
   ): Pair<PlayCategoriesRepository, FakeV7CategoriesRepository> {
-    val service = object : DeviceApiCategoriesService {
-      override suspend fun getCategories(variant: String) = CategoriesResponse(
+    val api = object : CategoriesApi {
+      override suspend fun listCategories(
+        locale: String?,
+        refresh: Int?,
+        variant: String?,
+      ) = CategoriesResponse(
         listOf(
           CategoryResponse(slug = "business", title = "Business", parent = "apps", appCount = 9),
           CategoryResponse(slug = "game_action", title = "Action", parent = "games", appCount = 5),
@@ -84,7 +88,7 @@ internal class PlayCategoriesRepositoryTest {
       )
     }
     val dataSource = DeviceApiCategoriesDataSource(
-      service = service,
+      api = api,
       variant = "google-certified",
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
