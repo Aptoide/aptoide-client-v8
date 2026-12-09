@@ -4,6 +4,7 @@ import cm.aptoide.pt.feature_apps.domain.AppSource
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 // AND-914: the appview route's query must start with a parameter, never with "?&": Navigation
@@ -40,7 +41,8 @@ internal class AppViewRouteTest {
 
     m Then "every parameter follows the previous one with a single separator"
     assertEquals(
-      "app/app_id=42?utm_campaign=c&utm_medium=m&utm_content=x&utm_source=s&is_gamified=true",
+      "app/app_id=42?utm_campaign=c&utm_medium=m&utm_content=x&utm_source=s&is_gamified=true" +
+        "&app_package=com.example.game",
       route,
     )
     assertFalse(route.contains("?&") || route.contains("&&"))
@@ -56,5 +58,45 @@ internal class AppViewRouteTest {
 
     m Then "it is the path alone, with is_gamified=false as the only parameter"
     assertEquals("app/app_id=42?is_gamified=false", route)
+  }
+
+  // APT-274: the new services know an app by its package and not by its v7 id, so a route
+  // built from a v7 card says both, and the screen picks the one its backend understands.
+  @Test
+  fun `An app known by id and package says its package too`() = scenario {
+    m Given "a card of a v7 list, which knows the id and the package of its app"
+    val source = AppSource.of(appId = 42, packageName = "com.example.game")
+
+    m When "its appview route is built"
+    val route = buildAppViewRoute(appSource = source)
+
+    m Then "the id stays the source and the package follows the other parameters"
+    assertEquals("app/app_id=42?is_gamified=false&app_package=com.example.game", route)
+  }
+
+  @Test
+  fun `An app known by package alone says it once`() = scenario {
+    m Given "an app of the new services, which has no v7 id"
+    val source = AppSource.of(appId = 0, packageName = "com.example.game")
+
+    m When "its appview route is built"
+    val route = buildAppViewRoute(appSource = source)
+
+    m Then "the package is the source and is not repeated"
+    assertEquals("app/package_name=com.example.game?is_gamified=false", route)
+  }
+
+  @Test
+  fun `A link kept outside the app is the one it always was`() = scenario {
+    m Given "an app a notification will open, known by id and package"
+    val source = AppSource.of(appId = 42, packageName = "com.example.game")
+
+    m When "its deep link is built"
+    val link = buildAppViewDeepLinkUri(source)
+
+    // The pattern links are matched against names no such parameter: what is stored in a
+    // notification stays what every version of the app can open
+    m Then "it names the id alone"
+    assertTrue(link.endsWith("app/app_id=42?is_gamified=false"))
   }
 }

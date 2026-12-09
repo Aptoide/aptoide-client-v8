@@ -160,6 +160,9 @@ private const val UTM_SOURCE = "utm_source"
 private const val UTM_CONTENT = "utm_content"
 private const val IS_GAMIFIED = "is_gamified"
 
+// The package of an app opened by its v7 id, for the backend that knows no ids
+private const val APP_PACKAGE = "app_package"
+
 private val allAppViewArguments = listOf(
   navArgument(UTM_CAMPAIGN) {
     type = NavType.StringType
@@ -181,13 +184,17 @@ private val allAppViewArguments = listOf(
     type = NavType.BoolType
     defaultValue = false
   },
+  navArgument(APP_PACKAGE) {
+    type = NavType.StringType
+    nullable = true
+  },
 )
 
 const val appViewRoute =
   "${APP_PATH}/{$SOURCE}?"
 
 fun appViewScreen() = ScreenData.withAnalytics(
-  route = "$appViewRoute$UTM_MEDIUM={$UTM_MEDIUM}&$UTM_CONTENT={$UTM_CONTENT}&$UTM_SOURCE={$UTM_SOURCE}&$UTM_CAMPAIGN={$UTM_CAMPAIGN}&$IS_GAMIFIED={$IS_GAMIFIED}",
+  route = "$appViewRoute$UTM_MEDIUM={$UTM_MEDIUM}&$UTM_CONTENT={$UTM_CONTENT}&$UTM_SOURCE={$UTM_SOURCE}&$UTM_CAMPAIGN={$UTM_CAMPAIGN}&$IS_GAMIFIED={$IS_GAMIFIED}&$APP_PACKAGE={$APP_PACKAGE}",
   screenAnalyticsName = "AppView",
   arguments = allAppViewArguments,
   deepLinks = listOf(
@@ -220,18 +227,47 @@ fun appViewScreen() = ScreenData.withAnalytics(
     content = arguments.getString(UTM_CONTENT),
     navigate = navigate,
   ) { navigate ->
-    AppViewScreen(
-      source = if (isRtb || isGamified) source else source.appendIfRequired(BuildConfig.MARKET_NAME),
-      navigate = navigate,
-      navigateBack = navigateBack,
-      utmsMap = utmsMap,
-      isRtb = isRtb,
-      isGamified = isGamified
+    val opened = rememberAppViewSource(
+      source = source,
+      packageName = arguments.getString(APP_PACKAGE),
     )
+    if (opened == null) {
+      LoadingView()
+    } else {
+      AppViewScreen(
+        source = if (isRtb || isGamified) {
+          opened
+        } else {
+          opened.appendIfRequired(BuildConfig.MARKET_NAME)
+        },
+        navigate = navigate,
+        navigateBack = navigateBack,
+        utmsMap = utmsMap,
+        isRtb = isRtb,
+        isGamified = isGamified
+      )
+    }
   }
 }
 
 fun buildAppViewRoute(
+  appSource: AppSource,
+  utmCampaign: String? = "",
+  utmMedium: String? = "",
+  utmContent: String? = "",
+  utmSource: String? = "",
+  isGamified: Boolean = false
+): String =
+  appViewRouteTo(appSource, utmCampaign, utmMedium, utmContent, utmSource, isGamified)
+    // An app named by its v7 id says its package too: the new services know no ids
+    .withParameter(APP_PACKAGE, appSource.packageName.takeIf { appSource.hasV7Id() })
+
+// A link kept outside the app, in a notification, names no package beside the id: the
+// pattern it is matched against knows no such parameter
+fun buildAppViewDeepLinkUri(appSource: AppSource) =
+  BuildConfig.DEEP_LINK_SCHEMA + appViewRouteTo(appSource)
+
+private fun appViewRouteTo(
   appSource: AppSource,
   utmCampaign: String? = "",
   utmMedium: String? = "",
@@ -248,8 +284,7 @@ fun buildAppViewRoute(
     .withParameter(UTM_SOURCE, utmSource)
     .withParameter(IS_GAMIFIED, isGamified.toString())
 
-fun buildAppViewDeepLinkUri(appSource: AppSource) =
-  BuildConfig.DEEP_LINK_SCHEMA + buildAppViewRoute(appSource)
+private fun AppSource.hasV7Id() = (appId ?: 0) > 0
 
 @Composable
 fun AppViewScreen(
