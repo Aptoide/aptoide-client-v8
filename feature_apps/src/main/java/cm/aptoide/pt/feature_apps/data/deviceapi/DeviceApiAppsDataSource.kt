@@ -44,6 +44,9 @@ class DeviceApiAppsDataSource(
    * A page of the apps of [category]: the first without a [cursor], else the one the cursor
    * of the page before points to. A cursor is only good with the category and the sort it
    * was served for, and is passed on as it came.
+   *
+   * [refresh] is for what the user pulled to see again. It makes the service skip its cache,
+   * so it marks the first page alone, whatever page it is passed with.
    */
   suspend fun browsePage(
     category: String,
@@ -144,7 +147,7 @@ class DeviceApiAppsDataSource(
         tv = profile.tv,
         density = profile.density,
         locale = locale(),
-        refresh = if (refresh) 1 else null,
+        refresh = if (refresh && cursor == null) 1 else null,
       )
     }
     Page(items = response.items.toApps(), nextCursor = response.nextCursor)

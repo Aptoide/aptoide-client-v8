@@ -358,4 +358,27 @@ internal class DeviceApiAppsDataSourceWireTest {
     locale = localeProvider,
     dispatcher = StandardTestDispatcher(scope.testScheduler),
   )
+  @Test
+  fun `A refresh marks the first page only`() = coScenario { scope ->
+    m Given "a list that is refreshed and then read on, page after page"
+    server.enqueue(page("com.a", nextCursor = "c1"))
+    server.enqueue(page("com.b"))
+    val dataSource = dataSource(scope)
+    val pager = Pager { cursor ->
+      dataSource.browsePage(category = "games", cursor = cursor, refresh = true)
+    }
+
+    m When "two pages are read"
+    pager.next()
+    pager.next()
+
+    // The mark makes the service skip its cache: right for what the user pulled to see again,
+    // wasteful for every page they then scroll to
+    m Then "the first request carries the mark and the second does not"
+    assertEquals(
+      listOf("1", null),
+      List(2) { server.takeRequest().requestUrl!!.queryParameter("refresh") },
+    )
+  }
+
 }

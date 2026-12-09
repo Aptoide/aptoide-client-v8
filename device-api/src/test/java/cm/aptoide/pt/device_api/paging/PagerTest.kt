@@ -2,7 +2,12 @@ package cm.aptoide.pt.device_api.paging
 
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.test.gherkin.coScenario
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
@@ -14,7 +19,7 @@ import java.io.IOException
 internal class PagerTest {
 
   /** A list served in pages, which records the cursor of every request it gets. */
-  private class Served(private val answer: (cursor: String?) -> Page<String>) {
+  private class Served(private val answer: suspend (cursor: String?) -> Page<String>) {
     val asked = mutableListOf<String?>()
 
     val pager = Pager { cursor ->
@@ -196,4 +201,74 @@ internal class PagerTest {
       assertInstanceOf(DeviceApiException.Upstream::class.java, failure)
       assertEquals(listOf(null, "c1"), list.asked)
     }
+  @Test
+  fun `A restart that fails leaves the pager able to try again`() = coScenario {
+    m Given "a list that refuses its cursor, and loses the connection while starting over"
+    var firstPages = 0
+    val list = Served { asked ->
+      when {
+        asked == "stale" -> refused()
+        ++firstPages == 2 -> throw IOException("no connection")
+        else -> Page(listOf("a"), nextCursor = "stale")
+      }
+    }
+    list.pager.next()
+
+    m When "the next page is read twice"
+    val first = runCatching { list.pager.next() }
+    val second = list.pager.next()
+
+    m Then "the lost connection reached the caller"
+    assertTrue(first.exceptionOrNull() is IOException)
+    m And "the retry went the same way again, and this time started the list over"
+    assertEquals(listOf(null, "stale", null, "stale", null), list.asked)
+    assertEquals(PagerStep(listOf("a"), restarted = true, hasMore = true), second)
+  }
+
+  @Test
+  fun `Two readers at once get two pages, one after the other`() = coScenario { scope ->
+    m Given "a list whose pages take a while to arrive"
+    val arrives = CompletableDeferred<Unit>()
+    val list = Served { asked ->
+      arrives.await()
+      if (asked == null) Page(listOf("a"), nextCursor = "c1") else Page(listOf("b"), null)
+    }
+
+    m When "two readers ask for the next page before the first answer arrives"
+    val first = scope.async { list.pager.next() }
+    val second = scope.async { list.pager.next() }
+    scope.runCurrent()
+    arrives.complete(Unit)
+    val pages = listOf(first.await(), second.await()).map { it?.items }
+
+    m Then "the second waited for the first and asked for the page after it"
+    assertEquals(listOf(null, "c1"), list.asked)
+    assertEquals(listOf(listOf("a"), listOf("b")), pages)
+  }
+
+  @Test
+  fun `A read that is cancelled leaves the pager where it was`() = coScenario { scope ->
+    m Given "a list whose second page is still on its way when its reader goes away"
+    val arrives = CompletableDeferred<Unit>()
+    val list = Served { asked ->
+      if (asked == null) {
+        Page(listOf("a"), nextCursor = "c1")
+      } else {
+        arrives.await()
+        Page(listOf("b"), nextCursor = null)
+      }
+    }
+    list.pager.next()
+    val reader = scope.launch { list.pager.next() }
+    scope.runCurrent()
+
+    m When "that read is cancelled and another reader asks"
+    reader.cancelAndJoin()
+    arrives.complete(Unit)
+    val step = list.pager.next()
+
+    m Then "the same page is asked for again: nothing was skipped, and nothing is held"
+    assertEquals(listOf(null, "c1", "c1"), list.asked)
+    assertEquals(PagerStep(listOf("b"), restarted = false, hasMore = false), step)
+  }
 }

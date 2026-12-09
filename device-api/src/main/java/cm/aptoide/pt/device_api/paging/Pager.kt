@@ -13,7 +13,8 @@ import kotlinx.coroutines.sync.withLock
  * failure reaches the caller and leaves the pager where it was, so calling [next] again
  * retries the same page.
  *
- * One pager reads one list once. To refresh, make a new one.
+ * One pager reads one list once. To refresh, make a new one, and cancel what the old one was
+ * still reading so that it cannot answer into the new list.
  */
 class Pager<T>(private val load: suspend (cursor: String?) -> Page<T>) {
 
@@ -21,7 +22,13 @@ class Pager<T>(private val load: suspend (cursor: String?) -> Page<T>) {
   private var started = false
   private var cursor: String? = null
 
-  /** The next page, or null once the last one has been read. Calls are served one at a time. */
+  /**
+   * The next page, or null once the last one has been read: [PagerStep.hasMore] says ahead of
+   * time whether there is one to ask for.
+   *
+   * Calls are served one at a time and each reads a page of its own, so a caller that may ask
+   * twice for the same scroll, as a list does, has to hold back while a read is under way.
+   */
   suspend fun next(): PagerStep<T>? = mutex.withLock {
     if (started && cursor == null) return null
     val asked = cursor
@@ -29,7 +36,9 @@ class Pager<T>(private val load: suspend (cursor: String?) -> Page<T>) {
     val page = try {
       load(asked)
     } catch (e: DeviceApiException) {
-      // With no cursor there is nothing to start over from: the request itself was refused
+      // With no cursor there is nothing to start over from: the request itself was refused.
+      // With one, the service answers the same to anything else it cannot accept, which then
+      // costs this one more request before it reaches the caller from the first page
       if (asked == null || e.statusCode != REFUSED) throw e
       restarted = true
       load(null)

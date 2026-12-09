@@ -8,6 +8,8 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -151,6 +153,31 @@ internal class SurfaceBackendTest {
     m Then "both get the same answer, from a single read"
     assertEquals(listOf(true, true), listOf(first.await(), second.await()))
     assertEquals(1, reads)
+  }
+
+  @Test
+  fun `A reader that goes away before the config answers decides nothing`() = coScenario { scope ->
+    m Given "flags that have not answered when the reader asking about search goes away"
+    val answer = CompletableDeferred<Boolean>()
+    var reads = 0
+    val flags = object : FeatureFlags {
+      override suspend fun getFlag(key: String, default: Boolean): Boolean {
+        reads++
+        return answer.await()
+      }
+    }
+    val backend = SurfaceBackend(flags)
+    val reader = scope.launch { backend.readsV1(Surface.SEARCH) }
+    scope.runCurrent()
+    reader.cancelAndJoin()
+
+    m When "the config sends search back to v7 and another reader asks"
+    answer.complete(false)
+    val search = backend.readsV1(Surface.SEARCH)
+
+    m Then "the flags were read again and their answer stands"
+    assertFalse(search)
+    assertEquals(2, reads)
   }
 
   @Test

@@ -68,4 +68,16 @@ internal class DeviceLocaleTest {
     assertEquals(listOf(null, null), tags)
     assertNull(Locale.ROOT.toDeviceApiLocale())
   }
+  @Test
+  fun `Tags of other shapes keep their language and their region`() = scenario {
+    m Given "Spanish of Latin America, Filipino, and Japanese with a calendar of its own"
+    val locales = listOf("es-419", "fil-PH", "ja-JP-u-ca-japanese").map(Locale::forLanguageTag)
+
+    m When "each is put as the device API takes it"
+    val tags = locales.map { it.toDeviceApiLocale() }
+
+    m Then "a region of digits and a language of three letters pass, an extension is dropped"
+    assertEquals(listOf("es-419", "fil-PH", "ja-JP"), tags)
+  }
+
 }

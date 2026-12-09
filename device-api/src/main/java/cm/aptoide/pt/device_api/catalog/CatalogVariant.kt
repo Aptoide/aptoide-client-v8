@@ -4,13 +4,13 @@ package cm.aptoide.pt.device_api.catalog
  * The catalog a build reads, sent as `?variant=` on every read that takes one. Which one is a
  * product decision made per build; the service alone decides what each holds.
  *
- * A null [slug] is the whole catalog, for which no variant is sent at all.
+ * The catalogs are the ones listed here and no other can be made, so that none is named by a
+ * typo or by anything read at run time. A null [slug] is the whole catalog, for which no
+ * variant is sent at all.
  */
-data class CatalogVariant(val slug: String?) {
+class CatalogVariant private constructor(val slug: String?) {
 
-  init {
-    require(slug == null || slug.isNotBlank()) { "A catalog is named by a slug, or by none" }
-  }
+  override fun toString(): String = "CatalogVariant(${slug ?: "whole"})"
 
   companion object {
     /** Everything the service serves. */

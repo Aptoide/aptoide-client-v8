@@ -3,7 +3,6 @@ package cm.aptoide.pt.device_api.catalog
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 // Which catalog a build reads decides every app it can show. The slugs are the service's
@@ -33,14 +32,24 @@ internal class CatalogVariantTest {
   }
 
   @Test
-  fun `A catalog cannot be named by a blank`() = scenario {
-    m Given "a blank where a slug should be"
+  fun `A catalog says which one it is when it is printed`() = scenario {
+    m Given "the three catalogs"
 
-    m When "a catalog is made of it"
-    val make = { CatalogVariant("  ") }
+    m When "each is printed, as a failed assertion or a log line would"
+    val printed = listOf(
+      CatalogVariant.Whole,
+      CatalogVariant.AptoideGames,
+      CatalogVariant.GoogleCertified,
+    ).map { it.toString() }
 
-    // Sent as it is, the service would answer as for an unknown catalog
-    m Then "it is refused"
-    assertThrows(IllegalArgumentException::class.java) { make() }
+    m Then "each is told apart by its slug"
+    assertEquals(
+      listOf(
+        "CatalogVariant(whole)",
+        "CatalogVariant(aptoide-games)",
+        "CatalogVariant(google-certified)",
+      ),
+      printed,
+    )
   }
 }
