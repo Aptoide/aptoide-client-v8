@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.newservices
 import cm.aptoide.pt.campaigns.data.PaECampaignsRepository
 import cm.aptoide.pt.campaigns.domain.PaEApp
 import cm.aptoide.pt.campaigns.domain.PaEBundles
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.generated.api.AppsApi
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
@@ -92,11 +93,12 @@ internal class FakeDeviceApi(
 
   fun dataSource(scope: TestScope) = DeviceApiAppsDataSource(
     api = this,
-    variant = "google-certified",
+    variant = CatalogVariant.GoogleCertified,
     storeName = "a-store",
     deviceProfile = {
       DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
     },
+    locale = { null },
     dispatcher = StandardTestDispatcher(scope.testScheduler),
   )
 

@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.newservices
 
 import app.cash.turbine.test
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.device_api.generated.model.SuggestResponse
@@ -164,7 +165,7 @@ internal class PlaySearchRepositoryTest {
       apps = deviceApi.dataSource(scope),
       suggestions = DeviceApiSuggestDataSource(
         api = suggestApi,
-        variant = "google-certified",
+        variant = CatalogVariant.GoogleCertified,
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),
     )

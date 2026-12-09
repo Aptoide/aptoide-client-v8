@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_search.data.deviceapi
 
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.device_api.generated.model.SuggestResponse
 import cm.aptoide.pt.device_api.generated.model.SuggestionResponse
@@ -119,7 +120,7 @@ internal class DeviceApiSuggestDataSourceTest {
   private fun dataSource(api: SearchApi, scope: TestScope) =
     DeviceApiSuggestDataSource(
       api = api,
-      variant = "google-certified",
+      variant = CatalogVariant.GoogleCertified,
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
 }

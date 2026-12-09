@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_search.data.deviceapi
 
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -41,7 +42,7 @@ internal class DeviceApiSuggestDataSourceWireTest {
           .addConverterFactory(GsonConverterFactory.create())
           .build()
           .create(SearchApi::class.java),
-        variant = "google-certified",
+        variant = CatalogVariant.GoogleCertified,
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       )
 
@@ -58,4 +59,27 @@ internal class DeviceApiSuggestDataSourceWireTest {
       m And "the terms come back in order"
       assertEquals(listOf("subway surfers", "subway"), terms)
     }
+  @Test
+  fun `A build that reads the whole catalog asks with what was typed alone`() =
+    coScenario { scope ->
+      m Given "a service that suggests nothing"
+      server.enqueue(MockResponse().setBody("""{"suggestions":[]}"""))
+      val dataSource = DeviceApiSuggestDataSource(
+        api = Retrofit.Builder()
+          .baseUrl(server.url("/"))
+          .addConverterFactory(GsonConverterFactory.create())
+          .build()
+          .create(SearchApi::class.java),
+        variant = CatalogVariant.Whole,
+        dispatcher = StandardTestDispatcher(scope.testScheduler),
+      )
+
+      m When "suggestions are read, as Vanilla reads them"
+      dataSource.suggest(query = "subw")
+
+      // The route takes no language: a suggestion is what people typed, in no one's words
+      m Then "the route receives the text, and neither a variant nor a locale"
+      assertEquals(setOf("q"), server.takeRequest().requestUrl!!.queryParameterNames)
+    }
+
 }

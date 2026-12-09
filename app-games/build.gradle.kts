@@ -16,10 +16,13 @@ plugins {
 android {
   // Code for Aptoide Games off Google Play only, such as the apkfy device API fallback. AGP
   // creates no source set for two of the three flavor dimensions, so both modes share one
-  // directory. Added through the DSL so annotation processing (Hilt) sees it too
+  // directory, and so do their unit tests. Added through the DSL so annotation processing
+  // (Hilt) sees it too
   sourceSets {
-    listOf("aptoideGamesDirectDev", "aptoideGamesDirectProd").forEach {
-      maybeCreate(it).java.srcDir("src/aptoideGamesDirect/java")
+    listOf("AptoideGamesDirectDev", "AptoideGamesDirectProd").forEach {
+      maybeCreate(it.replaceFirstChar(Char::lowercase))
+        .java.srcDir("src/aptoideGamesDirect/java")
+      maybeCreate("test$it").java.srcDir("src/testAptoideGamesDirect/java")
     }
   }
 

@@ -19,8 +19,3 @@ annotation class DeviceApiRetrofit
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class DeviceApiDomain
-
-/** The catalog variant slug sent as `?variant=` on catalog reads. */
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class DeviceApiVariant
