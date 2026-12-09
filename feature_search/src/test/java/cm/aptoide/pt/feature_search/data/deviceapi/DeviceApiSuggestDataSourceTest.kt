@@ -1,5 +1,8 @@
 package cm.aptoide.pt.feature_search.data.deviceapi
 
+import cm.aptoide.pt.device_api.generated.api.SearchApi
+import cm.aptoide.pt.device_api.generated.model.SuggestResponse
+import cm.aptoide.pt.device_api.generated.model.SuggestionResponse
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -113,9 +116,9 @@ internal class DeviceApiSuggestDataSourceTest {
     assertEquals("typed another letter", cancellation.message)
   }
 
-  private fun dataSource(service: DeviceApiSuggestService, scope: TestScope) =
+  private fun dataSource(api: SearchApi, scope: TestScope) =
     DeviceApiSuggestDataSource(
-      service = service,
+      api = api,
       variant = "google-certified",
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
@@ -124,11 +127,11 @@ internal class DeviceApiSuggestDataSourceTest {
 private class FakeSuggestService(
   private val terms: List<String?> = emptyList(),
   private val failure: Throwable? = null,
-) : DeviceApiSuggestService {
+) : SearchApi {
 
-  val calls = mutableListOf<Pair<String, String>>()
+  val calls = mutableListOf<Pair<String, String?>>()
 
-  override suspend fun suggest(q: String, limit: Int?, variant: String): SuggestResponse {
+  override suspend fun suggest(q: String, limit: Int?, variant: String?): SuggestResponse {
     calls += q to variant
     failure?.let { throw it }
     return SuggestResponse(terms.map { SuggestionResponse(it) })

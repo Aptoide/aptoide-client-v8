@@ -1,11 +1,14 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.AppResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ListingSort
+import cm.aptoide.pt.device_api.generated.model.RelatedAppsResponse
+import cm.aptoide.pt.device_api.generated.model.SearchResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppSummaryResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppsPageResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.RelatedAppsResponse
+import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -243,11 +246,49 @@ internal class DeviceApiAppsDataSourceTest {
     assertInstanceOf(DeviceApiException.NotInVariant::class.java, failure)
   }
 
+  @Test
+  fun `Every sort of the contract goes as its wire value`() = coScenario { scope ->
+    m Given "a data source"
+    val service = FakeAppsService()
+    val dataSource = dataSource(service, scope)
+
+    m When "a category is browsed in each of the sorts the data source names"
+    listOf(
+      DeviceApiAppsDataSource.SORT_DOWNLOADS,
+      DeviceApiAppsDataSource.SORT_LATEST,
+      DeviceApiAppsDataSource.SORT_TRENDING,
+      DeviceApiAppsDataSource.SORT_ALPHA,
+    ).forEach { dataSource.browse(category = "games", sort = it) }
+
+    m Then "the listing is asked for each by the name the contract gives it"
+    assertEquals(
+      listOf("downloads", "latest", "trending", "alpha"),
+      service.listingCalls.map { it.sort },
+    )
+  }
+
+  @Test
+  fun `A sort the contract does not have fails the read without asking`() = coScenario { scope ->
+    m Given "a data source"
+    val service = FakeAppsService()
+    val dataSource = dataSource(service, scope)
+
+    m When "a category is browsed in a sort the device API does not have"
+    val failure = runCatching {
+      dataSource.browse(category = "games", sort = "pdownloads")
+    }.exceptionOrNull()
+
+    m Then "the read fails as a device API failure, which callers already handle"
+    assertInstanceOf(DeviceApiException.Generic::class.java, failure)
+    m And "nothing was asked of the service"
+    assertEquals(emptyList<ListingCall>(), service.listingCalls)
+  }
+
   private fun dataSource(
     service: FakeAppsService,
     scope: kotlinx.coroutines.test.TestScope,
   ) = DeviceApiAppsDataSource(
-    service = service,
+    api = service,
     variant = "google-certified",
     storeName = "a-store",
     deviceProfile = { profile },
@@ -260,7 +301,7 @@ internal data class ListingCall(
   val category: String?,
   val sort: String?,
   val limit: Int?,
-  val variant: String,
+  val variant: String?,
   val sdk: Int?,
   val abi: String?,
   val tv: Boolean?,
@@ -270,7 +311,7 @@ internal data class ListingCall(
 
 internal data class DetailCall(
   val packageName: String,
-  val variant: String,
+  val variant: String?,
   val sdk: Int?,
   val abi: String?,
   val tv: Boolean?,
@@ -280,7 +321,7 @@ internal data class DetailCall(
 internal data class RelatedCall(
   val packageName: String,
   val limit: Int?,
-  val variant: String,
+  val variant: String?,
   val sdk: Int?,
   val abi: String?,
   val tv: Boolean?,
@@ -292,7 +333,7 @@ internal class FakeAppsService(
   private val related: List<AppSummaryResponse> = emptyList(),
   private val detail: AppResponse = AppResponse(packageName = "d.detail", name = "Detail"),
   private val failure: Throwable? = null,
-) : DeviceApiAppsService {
+) : AppsApi by notFaked() {
 
   val listingCalls = mutableListOf<ListingCall>()
   val relatedCalls = mutableListOf<RelatedCall>()
@@ -300,42 +341,52 @@ internal class FakeAppsService(
 
   override suspend fun getApp(
     packageName: String,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    locale: String?,
+    variant: String?,
+    country: String?,
   ): AppResponse {
     detailCalls += DetailCall(packageName, variant, sdk, abi, tv, density)
     failure?.let { throw it }
     return detail
   }
 
-  override suspend fun getApps(
+  override suspend fun searchApps(
     q: String?,
+    packages: String?,
     category: String?,
-    sort: String?,
+    aptoideBilling: Boolean?,
+    variant: String?,
+    sort: ListingSort?,
+    cursor: String?,
     limit: Int?,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    locale: String?,
+    country: String?,
     refresh: Int?,
-  ): AppsPageResponse {
-    listingCalls += ListingCall(q, category, sort, limit, variant, sdk, abi, tv, density, refresh)
+  ): SearchResponse {
+    listingCalls +=
+      ListingCall(q, category, sort?.value, limit, variant, sdk, abi, tv, density, refresh)
     failure?.let { throw it }
-    return AppsPageResponse(items = listing, nextCursor = null)
+    return SearchResponse(items = listing, nextCursor = null)
   }
 
-  override suspend fun getRelated(
+  override suspend fun listRelated(
     packageName: String,
     limit: Int?,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    variant: String?,
+    locale: String?,
+    country: String?,
   ): RelatedAppsResponse {
     relatedCalls += RelatedCall(packageName, limit, variant, sdk, abi, tv, density)
     failure?.let { throw it }

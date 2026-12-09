@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "cursor is not a token issued by this API",
+  "instance": "/android/v1/apps"
+}

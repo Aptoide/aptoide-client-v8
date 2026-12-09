@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "package_name": "com.google.android.apps.youtube.music",
+      "uname": "youtube-music-stream-music-and-play-videos",
+      "name": "YouTube Music",
+      "icon_url": "https://pool.img.aptoide.com/market2019arabic/03b22a2d5bba9d8fa2ac503b30d3b216_icon.png",
+      "downloads": 2000000000,
+      "rating": {
+        "average": 4.21,
+        "count": 461,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/market2019arabic/d1e11e70ba9497a332a03630ad6a5b83_fgraphic.png",
+      "updated_at": "2026-12-05T16:30:03Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "music-and-audio",
+        "title": "Music & Audio",
+        "parent": "applications"
+      },
+      "version_name": "9.47.53",
+      "size_bytes": 82065537
+    },
+    {
+      "package_name": "com.google.android.as.oss",
+      "uname": "private-compute-services",
+      "name": "Private Compute Services",
+      "icon_url": "https://pool.img.aptoide.com/apkmolds/4869da904956356d835ee7fdae7d5aed_icon.png",
+      "downloads": 2000000000,
+      "rating": {
+        "average": 3.77,
+        "count": 13,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/apkmolds/c79f5ac03b044c799e1a221a729b1bf8_fgraphic.png",
+      "updated_at": "2026-12-08T02:53:46Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "tools",
+        "title": "Tools",
+        "parent": "applications"
+      },
+      "version_name": "1.0.release.1026835660",
+      "size_bytes": 14126199
+    },
+    {
+      "package_name": "com.sec.android.app.myfiles",
+      "uname": "my-files",
+      "name": "Samsung My Files",
+      "icon_url": "https://pool.img.aptoide.com/nelcas/6da920644fcda47b4198bc4b6da271f1_icon.png",
+      "downloads": 2000000000,
+      "rating": {
+        "average": 4.08,
+        "count": 268,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/nelcas/dbdfe7c2fb7f4d6f239df8a6905ded17_fgraphic.png",
+      "updated_at": "2026-10-10T00:57:48Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "productivity",
+        "title": "Productivity",
+        "parent": "applications"
+      },
+      "version_name": "15.6.03.3",
+      "size_bytes": 59203456
+    }
+  ],
+  "next_cursor": "djdvOjM="
+}

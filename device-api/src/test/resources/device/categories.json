@@ -1,0 +1,298 @@
+{
+  "categories": [
+    {
+      "slug": "art-and-design",
+      "title": "Art & Design",
+      "parent": "applications",
+      "app_count": 2750
+    },
+    {
+      "slug": "auto-and-vehicles",
+      "title": "Auto & Vehicles",
+      "parent": "applications",
+      "app_count": 3286
+    },
+    {
+      "slug": "beauty",
+      "title": "Beauty",
+      "parent": "applications",
+      "app_count": 1168
+    },
+    {
+      "slug": "books-and-reference",
+      "title": "Books & Reference",
+      "parent": "applications",
+      "app_count": 16080
+    },
+    {
+      "slug": "business",
+      "title": "Business",
+      "parent": "applications",
+      "app_count": 15219
+    },
+    {
+      "slug": "comics",
+      "title": "Comics",
+      "parent": "applications",
+      "app_count": 711
+    },
+    {
+      "slug": "communication",
+      "title": "Communication",
+      "parent": "applications",
+      "app_count": 6933
+    },
+    {
+      "slug": "dating",
+      "title": "Dating",
+      "parent": "applications",
+      "app_count": 932
+    },
+    {
+      "slug": "education",
+      "title": "Education",
+      "parent": "applications",
+      "app_count": 31934
+    },
+    {
+      "slug": "entertainment",
+      "title": "Entertainment",
+      "parent": "applications",
+      "app_count": 19274
+    },
+    {
+      "slug": "events",
+      "title": "Events",
+      "parent": "applications",
+      "app_count": 1586
+    },
+    {
+      "slug": "finance",
+      "title": "Finance",
+      "parent": "applications",
+      "app_count": 12766
+    },
+    {
+      "slug": "food-and-drink",
+      "title": "Food & Drink",
+      "parent": "applications",
+      "app_count": 4309
+    },
+    {
+      "slug": "health-and-fitness",
+      "title": "Health & Fitness",
+      "parent": "applications",
+      "app_count": 10815
+    },
+    {
+      "slug": "house-and-home",
+      "title": "House & Home",
+      "parent": "applications",
+      "app_count": 2029
+    },
+    {
+      "slug": "libraries-and-demo",
+      "title": "Libraries & Demo",
+      "parent": "applications",
+      "app_count": 899
+    },
+    {
+      "slug": "lifestyle",
+      "title": "Lifestyle",
+      "parent": "applications",
+      "app_count": 14026
+    },
+    {
+      "slug": "maps-and-navigation",
+      "title": "Maps & Navigation",
+      "parent": "applications",
+      "app_count": 4962
+    },
+    {
+      "slug": "medical",
+      "title": "Medical",
+      "parent": "applications",
+      "app_count": 4736
+    },
+    {
+      "slug": "music-and-audio",
+      "title": "Music & Audio",
+      "parent": "applications",
+      "app_count": 14781
+    },
+    {
+      "slug": "news-and-magazines",
+      "title": "News & Magazines",
+      "parent": "applications",
+      "app_count": 7156
+    },
+    {
+      "slug": "parenting",
+      "title": "Parenting",
+      "parent": "applications",
+      "app_count": 913
+    },
+    {
+      "slug": "personalization",
+      "title": "Personalization",
+      "parent": "applications",
+      "app_count": 15932
+    },
+    {
+      "slug": "photography",
+      "title": "Photography",
+      "parent": "applications",
+      "app_count": 7094
+    },
+    {
+      "slug": "productivity",
+      "title": "Productivity",
+      "parent": "applications",
+      "app_count": 12471
+    },
+    {
+      "slug": "shopping",
+      "title": "Shopping",
+      "parent": "applications",
+      "app_count": 6818
+    },
+    {
+      "slug": "social",
+      "title": "Social",
+      "parent": "applications",
+      "app_count": 5070
+    },
+    {
+      "slug": "sports",
+      "title": "Sports",
+      "parent": "applications",
+      "app_count": 6491
+    },
+    {
+      "slug": "tools",
+      "title": "Tools",
+      "parent": "applications",
+      "app_count": 31667
+    },
+    {
+      "slug": "travel-and-local",
+      "title": "Travel & Local",
+      "parent": "applications",
+      "app_count": 8072
+    },
+    {
+      "slug": "video-players",
+      "title": "Video Players & Editors",
+      "parent": "applications",
+      "app_count": 4345
+    },
+    {
+      "slug": "weather",
+      "title": "Weather",
+      "parent": "applications",
+      "app_count": 1831
+    },
+    {
+      "slug": "action",
+      "title": "Action",
+      "parent": "games",
+      "app_count": 7537
+    },
+    {
+      "slug": "adventure",
+      "title": "Adventure",
+      "parent": "games",
+      "app_count": 5942
+    },
+    {
+      "slug": "arcade",
+      "title": "Arcade",
+      "parent": "games",
+      "app_count": 7169
+    },
+    {
+      "slug": "board",
+      "title": "Board",
+      "parent": "games",
+      "app_count": 3463
+    },
+    {
+      "slug": "card",
+      "title": "Card",
+      "parent": "games",
+      "app_count": 3214
+    },
+    {
+      "slug": "casino",
+      "title": "Casino",
+      "parent": "games",
+      "app_count": 1577
+    },
+    {
+      "slug": "casual",
+      "title": "Casual",
+      "parent": "games",
+      "app_count": 11410
+    },
+    {
+      "slug": "educational",
+      "title": "Educational",
+      "parent": "games",
+      "app_count": 4614
+    },
+    {
+      "slug": "music",
+      "title": "Music",
+      "parent": "games",
+      "app_count": 1269
+    },
+    {
+      "slug": "puzzle",
+      "title": "Puzzle",
+      "parent": "games",
+      "app_count": 11580
+    },
+    {
+      "slug": "racing",
+      "title": "Racing",
+      "parent": "games",
+      "app_count": 3503
+    },
+    {
+      "slug": "role-playing",
+      "title": "Role Playing",
+      "parent": "games",
+      "app_count": 5303
+    },
+    {
+      "slug": "simulation",
+      "title": "Simulation",
+      "parent": "games",
+      "app_count": 10090
+    },
+    {
+      "slug": "sports",
+      "title": "Sports",
+      "parent": "games",
+      "app_count": 2513
+    },
+    {
+      "slug": "strategy",
+      "title": "Strategy",
+      "parent": "games",
+      "app_count": 3442
+    },
+    {
+      "slug": "trivia",
+      "title": "Trivia",
+      "parent": "games",
+      "app_count": 2258
+    },
+    {
+      "slug": "word",
+      "title": "Word",
+      "parent": "games",
+      "app_count": 2334
+    }
+  ]
+}

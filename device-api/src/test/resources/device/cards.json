@@ -1,0 +1,37 @@
+{
+  "variant": "aptoide-games",
+  "cards": [
+    {
+      "kind": "news",
+      "headline": "headline",
+      "subtitle": "subtitle",
+      "image_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+      "target": {
+        "type": "app",
+        "package_name": "com.epicgames.fortnite",
+        "app": {
+          "package_name": "com.epicgames.fortnite",
+          "uname": "fortnite-app",
+          "name": "Fortnite",
+          "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+          "downloads": 10000000,
+          "rating": {
+            "average": 3.82,
+            "count": 6727,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+          "updated_at": "2026-12-01T19:44:49Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "40.41.0-54326946-Android",
+          "size_bytes": 368116089
+        }
+      }
+    }
+  ]
+}

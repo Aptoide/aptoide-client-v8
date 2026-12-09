@@ -2,9 +2,11 @@ package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.error.deviceApiCall
+import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.feature_apps.data.App
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppSummaryResponse
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -16,7 +18,7 @@ import kotlinx.coroutines.withContext
  * Every read returns the first page only, as every list in the app is loaded in one go.
  */
 class DeviceApiAppsDataSource(
-  private val service: DeviceApiAppsService,
+  private val api: AppsApi,
   private val variant: String,
   private val storeName: String,
   private val deviceProfile: () -> DeviceProfile,
@@ -54,13 +56,13 @@ class DeviceApiAppsDataSource(
   suspend fun detail(packageName: String): App = withContext(dispatcher) {
     val profile = deviceProfile()
     deviceApiCall {
-      service.getApp(
+      api.getApp(
         packageName = packageName,
-        variant = variant,
         sdk = profile.sdk,
         abi = profile.abi,
         tv = profile.tv,
         density = profile.density,
+        variant = variant,
       )
     }.toApp(storeName)
       ?: throw DeviceApiException.Generic(
@@ -73,14 +75,14 @@ class DeviceApiAppsDataSource(
     withContext(dispatcher) {
       val profile = deviceProfile()
       deviceApiCall {
-        service.getRelated(
+        api.listRelated(
           packageName = packageName,
           limit = limit?.coerceIn(1, MAX_RELATED),
-          variant = variant,
           sdk = profile.sdk,
           abi = profile.abi,
           tv = profile.tv,
           density = profile.density,
+          variant = variant,
         )
       }.items.toApps().distinctBy { it.packageName }
     }
@@ -93,13 +95,14 @@ class DeviceApiAppsDataSource(
     refresh: Boolean,
   ): List<App> = withContext(dispatcher) {
     val profile = deviceProfile()
+    val listingSort = sort?.toListingSort()
     deviceApiCall {
-      service.getApps(
+      api.searchApps(
         q = q,
         category = category,
-        sort = sort,
-        limit = limit?.coerceIn(1, MAX_PAGE),
         variant = variant,
+        sort = listingSort,
+        limit = limit?.coerceIn(1, MAX_PAGE),
         sdk = profile.sdk,
         abi = profile.abi,
         tv = profile.tv,
@@ -112,11 +115,20 @@ class DeviceApiAppsDataSource(
   private fun List<AppSummaryResponse>?.toApps(): List<App> =
     orEmpty().mapNotNull { it.toApp(storeName) }
 
+  // Sorts travel through the app as their wire values. One the contract does not have used to
+  // be refused by the service; it is refused here, as the same kind of failure
+  private fun String.toListingSort(): ListingSort =
+    ListingSort.entries.firstOrNull { it.value == this }
+      ?: throw DeviceApiException.Generic(
+        DeviceApiException.NO_STATUS,
+        "'$this' is not a sort of the device API",
+      )
+
   companion object {
-    const val SORT_DOWNLOADS = "downloads"
-    const val SORT_LATEST = "latest"
-    const val SORT_TRENDING = "trending"
-    const val SORT_ALPHA = "alpha"
+    val SORT_DOWNLOADS = ListingSort.DOWNLOADS.value
+    val SORT_LATEST = ListingSort.LATEST.value
+    val SORT_TRENDING = ListingSort.TRENDING.value
+    val SORT_ALPHA = ListingSort.ALPHA.value
 
     // The largest pages the service accepts
     private const val MAX_PAGE = 50

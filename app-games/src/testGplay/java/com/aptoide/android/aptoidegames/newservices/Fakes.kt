@@ -3,16 +3,18 @@ package com.aptoide.android.aptoidegames.newservices
 import cm.aptoide.pt.campaigns.data.PaECampaignsRepository
 import cm.aptoide.pt.campaigns.domain.PaEApp
 import cm.aptoide.pt.campaigns.domain.PaEBundles
+import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.AppResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ListingSort
+import cm.aptoide.pt.device_api.generated.model.RelatedAppsResponse
+import cm.aptoide.pt.device_api.generated.model.SearchResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
-import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsService
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppSummaryResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppsPageResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.RelatedAppsResponse
 import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.test.fakes.notFaked
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 
@@ -29,7 +31,7 @@ internal class FakeDeviceApi(
   private val listing: List<String> = listOf("device.api.app"),
   private val failure: Throwable? = null,
   private val billing: Boolean = false,
-) : DeviceApiAppsService {
+) : AppsApi by notFaked() {
 
   val listings = mutableListOf<ListingRequest>()
   val related = mutableListOf<String>()
@@ -37,42 +39,51 @@ internal class FakeDeviceApi(
 
   override suspend fun getApp(
     packageName: String,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    locale: String?,
+    variant: String?,
+    country: String?,
   ): AppResponse {
     details += packageName
     failure?.let { throw it }
     return AppResponse(packageName = packageName, name = packageName, aptoideBilling = billing)
   }
 
-  override suspend fun getApps(
+  override suspend fun searchApps(
     q: String?,
+    packages: String?,
     category: String?,
-    sort: String?,
+    aptoideBilling: Boolean?,
+    variant: String?,
+    sort: ListingSort?,
+    cursor: String?,
     limit: Int?,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    locale: String?,
+    country: String?,
     refresh: Int?,
-  ): AppsPageResponse {
-    listings += ListingRequest(q, category, sort, limit, refresh)
+  ): SearchResponse {
+    listings += ListingRequest(q, category, sort?.value, limit, refresh)
     failure?.let { throw it }
-    return AppsPageResponse(items = listing.map { it.toSummary() }, nextCursor = null)
+    return SearchResponse(items = listing.map { it.toSummary() }, nextCursor = null)
   }
 
-  override suspend fun getRelated(
+  override suspend fun listRelated(
     packageName: String,
     limit: Int?,
-    variant: String,
     sdk: Int?,
     abi: String?,
     tv: Boolean?,
     density: Int?,
+    variant: String?,
+    locale: String?,
+    country: String?,
   ): RelatedAppsResponse {
     related += packageName
     failure?.let { throw it }
@@ -80,7 +91,7 @@ internal class FakeDeviceApi(
   }
 
   fun dataSource(scope: TestScope) = DeviceApiAppsDataSource(
-    service = this,
+    api = this,
     variant = "google-certified",
     storeName = "a-store",
     deviceProfile = {

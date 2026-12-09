@@ -1,0 +1,134 @@
+{
+  "variant": "aptoide-games",
+  "sections": [
+    {
+      "type": "featured_banner",
+      "app": {
+        "package_name": "com.epicgames.fortnite",
+        "uname": "fortnite-app",
+        "name": "Fortnite",
+        "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+        "downloads": 10000000,
+        "rating": {
+          "average": 3.82,
+          "count": 6727,
+          "distribution": []
+        },
+        "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+        "updated_at": "2026-12-01T19:44:49Z",
+        "aptoide_billing": false,
+        "category": {
+          "slug": "action",
+          "title": "Action",
+          "parent": "games"
+        },
+        "version_name": "40.41.0-54326946-Android",
+        "size_bytes": 368116089
+      },
+      "tagline": "Editor's pick",
+      "image_url": null
+    },
+    {
+      "type": "editorial_card",
+      "slug": "battle-royale-heavyweights",
+      "title": "Battle Royale Heavyweights",
+      "cover_image_url": "https://pool.img.aptoide.com/appupdater/3e96be25f89a00e782cb888a341b7c8a_fgraphic.jpg"
+    },
+    {
+      "type": "category_grid",
+      "title": "categories grid",
+      "categories": [
+        {
+          "slug": "action",
+          "title": "Action",
+          "parent": "games",
+          "app_count": 7537
+        },
+        {
+          "slug": "puzzle",
+          "title": "Puzzle",
+          "parent": "games",
+          "app_count": 11580
+        },
+        {
+          "slug": "card",
+          "title": "Card",
+          "parent": "games",
+          "app_count": 3214
+        }
+      ]
+    },
+    {
+      "type": "app_collection",
+      "title": "best apps collection",
+      "apps": [
+        {
+          "package_name": "com.roblox.client",
+          "uname": "roblox-game",
+          "name": "Roblox",
+          "icon_url": "https://pool.img.aptoide.com/eb203036af2bf931259d9c2ae254b2cd.png",
+          "downloads": 1763032439,
+          "rating": {
+            "average": 4.26,
+            "count": 54505180,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/7a4d577cbb73a091958a0ac297b81638.png",
+          "updated_at": "2026-12-04T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "adventure",
+            "title": "Adventure",
+            "parent": "games"
+          },
+          "version_name": "2.749.1427",
+          "size_bytes": 157850794
+        },
+        {
+          "package_name": "com.whatsapp",
+          "uname": "whatsapp",
+          "name": "WhatsApp",
+          "icon_url": "https://pool.img.aptoide.com/27d8f9ef7935216a2c8fddfa54a32901.png",
+          "downloads": 12594562576,
+          "rating": {
+            "average": 4.64,
+            "count": 249398166,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/c253cb2d71508e03763b95d66b3b4ca4.png",
+          "updated_at": "2026-12-04T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "communication",
+            "title": "Communication",
+            "parent": "applications"
+          },
+          "version_name": "2.26.48.74",
+          "size_bytes": 221273407
+        },
+        {
+          "package_name": "com.facebook.katana",
+          "uname": "facebook",
+          "name": "Facebook",
+          "icon_url": "https://pool.img.aptoide.com/3a358df023050199d97d4ee04ca27f00.png",
+          "downloads": 12287732526,
+          "rating": {
+            "average": 4.56,
+            "count": 188597736,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/6bf7f638d02f88283c699a82ce97b017.png",
+          "updated_at": "2026-12-02T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "social",
+            "title": "Social",
+            "parent": "applications"
+          },
+          "version_name": "589.0.0.103.55",
+          "size_bytes": 122814110
+        }
+      ]
+    }
+  ]
+}

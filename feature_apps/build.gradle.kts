@@ -12,8 +12,11 @@ android {
 
 dependencies {
   implementation(projects.aptoideNetwork)
-  implementation(projects.deviceApi)
+  // The device API data sources take its generated interfaces in their constructors
+  api(projects.deviceApi)
   implementation(projects.extension)
   implementation(projects.featureFlags)
   api(projects.featureCampaigns)
+
+  testImplementation(libs.okhttp.mockwebserver)
 }

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "package_name": "com.miui.videoplayer",
+      "uname": "miui-videoplayer",
+      "name": "Mi Video-Short Video Download",
+      "icon_url": "https://pool.img.aptoide.com/appupdater/27af8c23377ca2a53ed3874eca60bccf_icon.png",
+      "downloads": 1000000000,
+      "rating": {
+        "average": 4.06,
+        "count": 54,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/995416f546f3b841782a7bb8ce277df2_fgraphic.png",
+      "updated_at": "2026-11-09T14:12:16Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "entertainment",
+        "title": "Entertainment",
+        "parent": "applications"
+      },
+      "version_name": "2026110900(MiVideo-GP)",
+      "size_bytes": 103827855
+    },
+    {
+      "package_name": "com.oplus.games",
+      "uname": "games-bravo-unicorn-pte-ltd",
+      "name": "Games",
+      "icon_url": "https://pool.img.aptoide.com/appupdater/1824c838e261de5069974196137080f9_icon.png",
+      "downloads": 1000000000,
+      "rating": {
+        "average": 4.83,
+        "count": 6,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/f1a5ac9e3fa5cbb2953045b4333bccb9_fgraphic.png",
+      "updated_at": "2026-12-04T08:25:58Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "entertainment",
+        "title": "Entertainment",
+        "parent": "applications"
+      },
+      "version_name": "10.37.7",
+      "size_bytes": 100196046
+    },
+    {
+      "package_name": "com.transsion.magicshow",
+      "uname": "magicmovie",
+      "name": "Visha-Video Player All Formats",
+      "icon_url": "https://pool.img.aptoide.com/appupdater/8da2b884b92fec975f237aa687220ac1_icon.png",
+      "downloads": 1000000000,
+      "rating": {
+        "average": 5.0,
+        "count": 4,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/13397f138ee211c704a90118191a7dc3_fgraphic.png",
+      "updated_at": "2026-11-25T06:18:33Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "video-players",
+        "title": "Video Players & Editors",
+        "parent": "applications"
+      },
+      "version_name": "8.3.0.37",
+      "size_bytes": 46977437
+    }
+  ]
+}

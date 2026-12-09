@@ -1,13 +1,14 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.AppSummaryResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.ArtifactResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.RatingBucketResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.RatingResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.ReleaseResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.ScreenshotResponse
-import cm.aptoide.pt.feature_apps.data.deviceapi.model.VideoResponse
+import cm.aptoide.pt.device_api.generated.model.AppResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ArtifactKind
+import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
+import cm.aptoide.pt.device_api.generated.model.RatingBucketResponse
+import cm.aptoide.pt.device_api.generated.model.RatingResponse
+import cm.aptoide.pt.device_api.generated.model.ReleaseResponse
+import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
+import cm.aptoide.pt.device_api.generated.model.VideoResponse
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Votes
@@ -233,7 +234,7 @@ internal class DeviceApiMappersTest {
       releasedAt = "2026-08-18T13:33:50Z",
       artifacts = listOf(
         ArtifactResponse(
-          kind = "apk",
+          kind = ArtifactKind.APK,
           url = "https://dl/app.apk",
           sizeBytes = 902_932_742L,
           md5 = "96fb146242d4cbffd306e1c8464d133f",
@@ -314,19 +315,19 @@ internal class DeviceApiMappersTest {
   fun `Split and expansion artifacts map to the app bundle and its expansion files`() =
     scenario {
       m Given "a detail whose release ships a base apk, two splits and both expansion files"
-      val artifact = ArtifactResponse(kind = "apk", url = "https://dl/base.apk", sizeBytes = 100)
+      val artifact = ArtifactResponse(kind = ArtifactKind.APK, url = "https://dl/base.apk", sizeBytes = 100)
       val bundled = detail.copy(
         release = detail.release?.copy(
           artifacts = listOf(
             artifact,
-            artifact.copy(kind = "split", url = "https://dl/config.arm64.apk", filename = "arm64"),
+            artifact.copy(kind = ArtifactKind.SPLIT, url = "https://dl/config.arm64.apk", filename = "arm64"),
             artifact.copy(
-              kind = "split",
+              kind = ArtifactKind.SPLIT,
               url = "https://dl/config.xxhdpi.apk",
               filename = "xxhdpi",
             ),
-            artifact.copy(kind = "obb_main", url = "https://dl/main.obb", sizeBytes = 1_000),
-            artifact.copy(kind = "obb_patch", url = "https://dl/patch.obb", sizeBytes = 10),
+            artifact.copy(kind = ArtifactKind.OBB_MAIN, url = "https://dl/main.obb", sizeBytes = 1_000),
+            artifact.copy(kind = ArtifactKind.OBB_PATCH, url = "https://dl/patch.obb", sizeBytes = 10),
           )
         )
       )
@@ -393,7 +394,7 @@ internal class DeviceApiMappersTest {
     scenario {
       m Given "a detail whose release ships a base apk and two splits, each with its checksum"
       val artifact = ArtifactResponse(
-        kind = "apk",
+        kind = ArtifactKind.APK,
         url = "https://dl/base.apk",
         sizeBytes = 100,
         md5 = "md5-base",
@@ -402,8 +403,8 @@ internal class DeviceApiMappersTest {
         release = detail.release?.copy(
           artifacts = listOf(
             artifact,
-            artifact.copy(kind = "split", url = "https://dl/arm64.apk", md5 = "md5-arm64"),
-            artifact.copy(kind = "split", url = "https://dl/xxhdpi.apk", md5 = "md5-xxhdpi"),
+            artifact.copy(kind = ArtifactKind.SPLIT, url = "https://dl/arm64.apk", md5 = "md5-arm64"),
+            artifact.copy(kind = ArtifactKind.SPLIT, url = "https://dl/xxhdpi.apk", md5 = "md5-xxhdpi"),
           )
         )
       )
@@ -439,4 +440,54 @@ internal class DeviceApiMappersTest {
     m Then "it is an AppCoins app"
     assertTrue(app.isAppCoins)
   }
+  @Test
+  fun `Votes beyond what the app counts in are capped, and odd counts read as none`() = scenario {
+    m Given "a rating whose buckets count three billion votes, none at all, and a negative"
+    val rating = RatingResponse(
+      average = 4.0,
+      count = 3_000_000_001,
+      distribution = listOf(
+        RatingBucketResponse(stars = 5, count = 3_000_000_000),
+        RatingBucketResponse(stars = 4, count = null),
+        RatingBucketResponse(stars = 3, count = -1),
+      ),
+    )
+
+    m When "it is mapped"
+    val mapped = rating.toRating()
+
+    m Then "the total is whole, as the app counts it in a Long"
+    assertEquals(3_000_000_001L, mapped.totalVotes)
+    m And "each bucket fits an Int: capped at the top, never below zero"
+    assertEquals(
+      listOf(Votes(5, Int.MAX_VALUE), Votes(4, 0), Votes(3, 0)),
+      mapped.votes,
+    )
+  }
+
+  @Test
+  fun `A release with only artifacts of a kind this build does not know has no file`() =
+    scenario {
+      m Given "a detail whose only artifact has no kind, as an unknown one reads"
+      val response = AppResponse(
+        packageName = "com.app",
+        release = ReleaseResponse(
+          versionCode = 3,
+          artifacts = listOf(
+            ArtifactResponse(kind = null, url = "https://dl/pack", sizeBytes = 9, md5 = "m"),
+          ),
+        ),
+      )
+
+      m When "it is mapped"
+      val app = response.toApp("a-store")
+
+      m Then "there is an app, with its version and nothing to install it with"
+      assertEquals(3, app?.versionCode)
+      assertEquals("", app?.file?.path)
+      assertEquals("", app?.md5)
+      assertNull(app?.aab)
+      assertNull(app?.obb)
+    }
+
 }

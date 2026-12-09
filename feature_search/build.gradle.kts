@@ -18,7 +18,8 @@ android {
 dependencies {
   implementation(projects.featureAppview)
   implementation(projects.aptoideNetwork)
-  implementation(projects.deviceApi)
+  // The device API data sources take its generated interfaces in their constructors
+  api(projects.deviceApi)
   implementation(projects.featureApps)
   implementation(projects.extension)
 
@@ -26,4 +27,6 @@ dependencies {
   implementation(libs.room)
   ksp(libs.room.compiler)
   implementation(libs.room.ktx)
+
+  testImplementation(libs.okhttp.mockwebserver)
 }

@@ -1,9 +1,9 @@
 package com.aptoide.android.aptoidegames.newservices
 
-import cm.aptoide.pt.feature_categories.data.deviceapi.CategoriesResponse
-import cm.aptoide.pt.feature_categories.data.deviceapi.CategoryResponse
+import cm.aptoide.pt.device_api.generated.api.CategoriesApi
+import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
+import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
-import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesService
 import cm.aptoide.pt.feature_home.domain.WidgetActionType
 import cm.aptoide.pt.feature_home.domain.WidgetLayout
 import cm.aptoide.pt.feature_home.domain.WidgetType
@@ -224,8 +224,12 @@ internal class PlayHomeWidgetsRepositoryTest {
     categories: List<CategoryResponse> = emptyList(),
     failure: Throwable? = null,
   ): PlayHomeWidgetsRepository {
-    val service = object : DeviceApiCategoriesService {
-      override suspend fun getCategories(variant: String): CategoriesResponse {
+    val api = object : CategoriesApi {
+      override suspend fun listCategories(
+        locale: String?,
+        refresh: Int?,
+        variant: String?,
+      ): CategoriesResponse {
         failure?.let { throw it }
         return CategoriesResponse(categories)
       }
@@ -233,7 +237,7 @@ internal class PlayHomeWidgetsRepositoryTest {
     return PlayHomeWidgetsRepository(
       storeName = "a-store",
       categories = DeviceApiCategoriesDataSource(
-        service = service,
+        api = api,
         variant = "google-certified",
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),

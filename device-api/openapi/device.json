@@ -1,0 +1,4300 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Aptoide Device API",
+    "description": "api.aptoide.com \u2014 read-heavy, cached, anonymous-friendly device contract.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/android/v1/home": {
+      "get": {
+        "summary": "Typed home sections for the requesting variant (curated + derived)",
+        "description": "Ordered, client-rendered sections. Clients MUST ignore section types they don't recognize \u2014 new types are an additive contract change (D-007).",
+        "operationId": "_get_home_android_v1_home_get",
+        "parameters": [
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache.",
+              "title": "Variant"
+            },
+            "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "BCP47 locale for translated content (e.g. `ja`, `pt-br`). Unknown or absent falls back to English.",
+              "title": "Locale"
+            },
+            "description": "BCP47 locale for translated content (e.g. `ja`, `pt-br`). Unknown or absent falls back to English."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          },
+          {
+            "name": "x-aptoide-variant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fallback for ?variant= (D-045/D-056).",
+              "title": "X-Aptoide-Variant"
+            },
+            "description": "Fallback for ?variant= (D-045/D-056)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid variant (param or header)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Curation store or catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/collections/{slug}": {
+      "get": {
+        "summary": "One curated app collection for the requesting variant (cursor-paginated)",
+        "description": "A named, reusable, editorially-ordered list of apps. Membership is frozen \u2014 it changes only when a curator saves \u2014 so a cursor is stable across pages. Scoped to the variant: the same slug in another variant is a different collection.",
+        "operationId": "_get_collection_android_v1_collections__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque pagination cursor from a previous page.",
+              "title": "Cursor"
+            },
+            "description": "Opaque pagination cursor from a previous page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Page size.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Page size."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache.",
+              "title": "Variant"
+            },
+            "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          },
+          {
+            "name": "x-aptoide-variant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fallback for ?variant= (D-045/D-056).",
+              "title": "X-Aptoide-Variant"
+            },
+            "description": "Fallback for ?variant= (D-045/D-056)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown collection slug in this variant",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid variant (param or header), or a malformed cursor",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Collection store or catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/cards": {
+      "get": {
+        "summary": "Top-of-home 'what's fresh' promotional cards for the requesting variant",
+        "description": "Ordered announcement cards (new app / new version / event / news). Clients MUST ignore card kinds they don't recognize \u2014 new kinds are additive.",
+        "operationId": "_get_cards_android_v1_cards_get",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache.",
+              "title": "Variant"
+            },
+            "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          },
+          {
+            "name": "x-aptoide-variant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fallback for ?variant= (D-045/D-056).",
+              "title": "X-Aptoide-Variant"
+            },
+            "description": "Fallback for ?variant= (D-045/D-056)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid variant (param or header)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Promo store or catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps": {
+      "get": {
+        "summary": "Search apps or browse a category (cursor-paginated summaries)",
+        "operationId": "_search_apps_android_v1_apps_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search query.",
+              "title": "Q"
+            },
+            "description": "Search query."
+          },
+          {
+            "name": "packages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10050
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bulk lookup: comma-separated package names (at most 50 distinct). Summaries come back in request order; unknown, policy-denied and non-member packages are left out, and next_cursor is null. Not combinable with q, category, sort or cursor; limit is ignored. Send the list in a stable order to share the edge cache.",
+              "title": "Packages"
+            },
+            "description": "Bulk lookup: comma-separated package names (at most 50 distinct). Summaries come back in request order; unknown, policy-denied and non-member packages are left out, and next_cursor is null. Not combinable with q, category, sort or cursor; limit is ignored. Send the list in a stable order to share the edge cache."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Category slug (see GET /categories).",
+              "title": "Category"
+            },
+            "description": "Category slug (see GET /categories)."
+          },
+          {
+            "name": "aptoide_billing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "true restricts a category listing to apps that take AppCoins payments, in any sort. Only 'true' is accepted, and only with 'category' (not with 'q' or 'packages', nor on the google-certified catalog). Answers 503 while the search index cannot apply it yet.",
+              "title": "Aptoide Billing"
+            },
+            "description": "true restricts a category listing to apps that take AppCoins payments, in any sort. Only 'true' is accepted, and only with 'category' (not with 'q' or 'packages', nor on the google-certified catalog). Answers 503 while the search index cannot apply it yet."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache).",
+              "title": "Variant"
+            },
+            "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache)."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ListingSort"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Ordering for the browse modes (bare listing and category). Defaults to 'downloads' on the bare listing and on a category. On the google-certified catalog a parent category (games, applications) is always in 'downloads' order. Not valid with 'q' \u2014 search is relevance-ranked.",
+              "title": "Sort"
+            },
+            "description": "Ordering for the browse modes (bare listing and category). Defaults to 'downloads' on the bare listing and on a category. On the google-certified catalog a parent category (games, applications) is always in 'downloads' order. Not valid with 'q' \u2014 search is relevance-ranked."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque pagination cursor from a previous page.",
+              "title": "Cursor"
+            },
+            "description": "Opaque pagination cursor from a previous page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Page size.",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Page size."
+          },
+          {
+            "name": "sdk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it.",
+              "title": "Sdk"
+            },
+            "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it."
+          },
+          {
+            "name": "abi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page.",
+              "title": "Abi"
+            },
+            "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "tv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page.",
+              "title": "Tv"
+            },
+            "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "density",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 10000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1.",
+              "title": "Density"
+            },
+            "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown category",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or missing query/category, cursor, or limit",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AppCoins filter is not available yet",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/search/suggest": {
+      "get": {
+        "summary": "Typo-tolerant query suggestions for a prefix (demand-ranked)",
+        "description": "Autocomplete for the search box. Fired per keystroke: on any backend problem this degrades to an empty list \u2014 clients never need an error state on this endpoint (D-049).",
+        "operationId": "_suggest_android_v1_search_suggest_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Query prefix.",
+              "title": "Q"
+            },
+            "description": "Query prefix."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "description": "Max suggestions.",
+              "default": 8,
+              "title": "Limit"
+            },
+            "description": "Max suggestions."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached).",
+              "title": "Variant"
+            },
+            "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query or limit",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/categories": {
+      "get": {
+        "summary": "Browseable categories",
+        "operationId": "_list_categories_android_v1_categories_get",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriesResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/{package_name}/releases": {
+      "get": {
+        "summary": "Version history (newest first); app detail embeds the resolved release",
+        "operationId": "_list_releases_android_v1_apps__package_name__releases_get",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque pagination cursor from a previous page.",
+              "title": "Cursor"
+            },
+            "description": "Opaque pagination cursor from a previous page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Page size.",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Page size."
+          },
+          {
+            "name": "sdk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it.",
+              "title": "Sdk"
+            },
+            "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it."
+          },
+          {
+            "name": "abi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page.",
+              "title": "Abi"
+            },
+            "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "tv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page.",
+              "title": "Tv"
+            },
+            "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "density",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 10000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1.",
+              "title": "Density"
+            },
+            "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug (APT-122 membership gate).",
+              "title": "Variant"
+            },
+            "description": "Variant slug (APT-122 membership gate)."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseHistoryResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "App removed by serving policy (public reason in `detail`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "451": {
+            "description": "App unavailable in the requesting country",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "App is rated 18+ (band in `age_rating`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgeRestrictedProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid cursor or limit",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/updates": {
+      "post": {
+        "summary": "Batch update check (max 100 installed apps per request)",
+        "operationId": "_check_updates_android_v1_apps_updates_post",
+        "parameters": [
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug. Under a CURATED variant, non-member installed apps read NO_UPDATE \u2014 the client only manages what this catalog distributes (APT-122 grill). Uncached POST, so the query param carries no cache concerns.",
+              "title": "Variant"
+            },
+            "description": "Variant slug. Under a CURATED variant, non-member installed apps read NO_UPDATE \u2014 the client only manages what this catalog distributes (APT-122 grill). Uncached POST, so the query param carries no cache concerns."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body or batch larger than 100",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/{package_name}/related": {
+      "get": {
+        "summary": "Similar apps (carousel; unpaginated \u2014 source ordering is not stable)",
+        "description": "Unknown packages answer an empty list, not 404. Results are device-filtered when device params are present (fail-open).",
+        "operationId": "_list_related_android_v1_apps__package_name__related_get",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "description": "Carousel size.",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Carousel size."
+          },
+          {
+            "name": "sdk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it.",
+              "title": "Sdk"
+            },
+            "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it."
+          },
+          {
+            "name": "abi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page.",
+              "title": "Abi"
+            },
+            "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "tv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page.",
+              "title": "Tv"
+            },
+            "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "density",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 10000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1.",
+              "title": "Density"
+            },
+            "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug (APT-122 membership gate).",
+              "title": "Variant"
+            },
+            "description": "Variant slug (APT-122 membership gate)."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelatedAppsResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "App removed by serving policy (public reason in `detail`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "451": {
+            "description": "App unavailable in the requesting country",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid limit",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/{package_name}/reviews": {
+      "get": {
+        "summary": "User reviews (newest first, non-empty bodies only)",
+        "description": "Read-only review list. Unknown packages answer an empty page, not 404 (list surfaces never 404).",
+        "operationId": "_list_reviews_android_v1_apps__package_name__reviews_get",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque pagination cursor from a previous page.",
+              "title": "Cursor"
+            },
+            "description": "Opaque pagination cursor from a previous page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Page size.",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Page size."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug (APT-122 membership gate).",
+              "title": "Variant"
+            },
+            "description": "Variant slug (APT-122 membership gate)."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language preference for reviews: the reader's language, then English (APT-212). BCP47 or Android form (`pt-br`, `pt_BR`, `ja`), resolved into the site's 32 supported locales; absent or unsupported means no preference, never an error. Re-send with every cursor page.",
+              "title": "Locale"
+            },
+            "description": "Language preference for reviews: the reader's language, then English (APT-212). BCP47 or Android form (`pt-br`, `pt_BR`, `ja`), resolved into the site's 32 supported locales; absent or unsupported means no preference, never an error. Re-send with every cursor page."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewsResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "App removed by serving policy (public reason in `detail`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "451": {
+            "description": "App unavailable in the requesting country",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid cursor or limit",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/{package_name}/review": {
+      "put": {
+        "summary": "Create or edit your review (authed)",
+        "description": "One review per user per app; rating and review are one entity \u2014 a bare star rating is this same call without text. PUT is an idempotent edit-in-place: 201 on first create, 200 on edit. Requires a Bearer access token.",
+        "operationId": "_put_own_review_android_v1_apps__package_name__review_put",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$",
+              "description": "Android package name.",
+              "title": "Package Name"
+            },
+            "description": "Android package name."
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewPutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnReviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid rating or oversized text",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Reviews or authentication not configured",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Review created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnReviewResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Daily review limit reached",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Reviews store unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Your review of this app (authed)",
+        "description": "The caller's own review, for prefilling the edit form. 404 when you have not reviewed this app.",
+        "operationId": "_get_own_review_android_v1_apps__package_name__review_get",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$",
+              "description": "Android package name.",
+              "title": "Package Name"
+            },
+            "description": "Android package name."
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnReviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Reviews or authentication not configured",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No review by this user",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Reviews store unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete your review (authed)",
+        "description": "Removes the caller's review; the app's aggregate drops it immediately. 404 when there is nothing to delete.",
+        "operationId": "_delete_own_review_android_v1_apps__package_name__review_delete",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$",
+              "description": "Android package name.",
+              "title": "Package Name"
+            },
+            "description": "Android package name."
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Reviews or authentication not configured",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No review by this user",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Reviews store unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/apps/{package_name}": {
+      "get": {
+        "summary": "App detail with the resolved release for the requesting device",
+        "operationId": "_get_app_android_v1_apps__package_name__get",
+        "parameters": [
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          },
+          {
+            "name": "sdk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it.",
+              "title": "Sdk"
+            },
+            "description": "Device Android SDK level (Build.VERSION.SDK_INT). Search excludes apps that require a newer SDK; app detail and releases resolve the embedded release for the device. Apps with unknown requirements fail open (always shown). Stateless: re-send with every request and cursor page. Query param (not header) so CDN caching keys on it."
+          },
+          {
+            "name": "abi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9._-]+(,[A-Za-z0-9._-]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page.",
+              "title": "Abi"
+            },
+            "description": "Comma-separated supported ABIs \u2014 the full Build.SUPPORTED_ABIS list in order (e.g. 'arm64-v8a,armeabi-v7a,armeabi'). Search excludes apps with no matching native code; app detail resolves which ABI split ships. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "tv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page.",
+              "title": "Tv"
+            },
+            "description": "Whether the device is a TV (Leanback). false excludes TV-only apps from search results. Stateless: re-send with every request and cursor page."
+          },
+          {
+            "name": "density",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 10000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1.",
+              "title": "Density"
+            },
+            "description": "Screen density in dpi (displayMetrics.densityDpi). Used for release/split resolution on app detail and releases; accepted on search for client uniformity but unused for filtering in v1."
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109).",
+              "title": "Locale"
+            },
+            "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug. Under a CURATED variant a non-member package is a plain 404 (catalog scoping, never a takedown story \u2014 APT-122). Query-string only: the CDN keys on the URL.",
+              "title": "Variant"
+            },
+            "description": "Variant slug. Under a CURATED variant a non-member package is a plain 404 (catalog scoping, never a takedown story \u2014 APT-122). Query-string only: the CDN keys on the URL."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown package",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "App removed by serving policy (public reason in `detail`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "451": {
+            "description": "App unavailable in the requesting country",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "App is rated 18+ (band in `age_rating`)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgeRestrictedProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid package name",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Catalog source unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/unames/{uname}": {
+      "get": {
+        "summary": "Which package owns a uname",
+        "description": "Resolves the site's `<uname>.<lang>.aptoide.com` handle to its package (APT-206, D-103). Resolve only: fetch the app itself with `/apps/{package_name}`, where policy and variants apply. A uname never changes once assigned; hits and misses cache for minutes, because a hit carries the website's takedowns (D-119). An invalid label is simply unknown.",
+        "operationId": "_get_uname_android_v1_unames__uname__get",
+        "parameters": [
+          {
+            "name": "uname",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uname"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnameResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No package holds this uname",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Uname registry unavailable or not configured",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/config": {
+      "get": {
+        "summary": "Resolved remote config for this install",
+        "description": "The flat key\u2192string map resolved server-side from the variant's highest published config template (D-087): per key, ordered first-match-wins conditions over country / version-code range / deterministic percentile, else the default. Fetched once at app startup; `no-store` because `bucket_id` is per-install. 404 = no template for this variant \u2014 keep the baked-in defaults.",
+        "operationId": "_get_client_config_android_v1_config_get",
+        "parameters": [
+          {
+            "name": "version_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The requesting app's versionCode, for version-scoped config conditions. Absent: version-constrained conditions never match.",
+              "title": "Version Code"
+            },
+            "description": "The requesting app's versionCode, for version-scoped config conditions. Absent: version-constrained conditions never match."
+          },
+          {
+            "name": "bucket_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9._-]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Stable per-install id (client-generated UUID) for deterministic percentage rollouts. Absent: percentile conditions never match (the install stays in every default arm).",
+              "title": "Bucket Id"
+            },
+            "description": "Stable per-install id (client-generated UUID) for deterministic percentage rollouts. Absent: percentile conditions never match (the install stays in every default arm)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache.",
+              "title": "Variant"
+            },
+            "description": "Product variant (e.g. aptoide, aptoide-games, app-arena). Lives in the URL so the CDN caches per variant (D-056); defaults to 'aptoide'. The X-Aptoide-Variant header remains a supported fallback but never varies the edge cache."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide.",
+              "title": "Country"
+            },
+            "description": "ISO 3166-1 alpha-2 country override. Defaults to the edge-detected country (CF-IPCountry); invalid/unknown is treated as worldwide."
+          },
+          {
+            "name": "x-aptoide-variant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fallback for ?variant= (D-045/D-056).",
+              "title": "X-Aptoide-Variant"
+            },
+            "description": "Fallback for ?variant= (D-045/D-056)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientConfigResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No config template published for this variant",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Config store not configured",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/android/v1/config/play-inline/{package}": {
+      "get": {
+        "summary": "Google Play inline-install token for one package",
+        "description": "The opaque Play `delivery_token` for this package, served verbatim. 404 covers BOTH unknown package and expired token \u2014 one uniform signal to fall back to opening Play normally.",
+        "operationId": "_get_play_inline_android_v1_config_play_inline__package__get",
+        "parameters": [
+          {
+            "name": "package",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayInlineResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No usable token (unknown package or expired)",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid package name",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Token store unavailable",
+            "content": {
+              "application/problem+json": {},
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgeRatingResponse": {
+        "properties": {
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rating",
+          "label",
+          "code"
+        ],
+        "title": "AgeRatingResponse"
+      },
+      "AgeRestrictedProblem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance"
+          },
+          "age_rating": {
+            "type": "integer",
+            "title": "Age Rating"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "age_rating"
+        ],
+        "title": "AgeRestrictedProblem",
+        "description": "The one typed problem on this contract (APT-127, D-073) \u2014 every other\nerror is `about:blank`. It carries `age_rating` so a client age-gate\nscreen can say WHICH band refused, without a second round trip. That is\nalso the accepted disclosure: a 403 here admits the package exists and is\n18+, which a uniform 404 would not."
+      },
+      "AppCategoryResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "parent": {
+            "type": "string",
+            "title": "Parent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "parent"
+        ],
+        "title": "AppCategoryResponse",
+        "description": "The category an app belongs to (APT-246); `CategoryResponse` minus the\nlisting-only `app_count`."
+      },
+      "AppCollectionSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "app_collection",
+            "title": "Type",
+            "default": "app_collection"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/AppSummaryResponse"
+            },
+            "type": "array",
+            "title": "Apps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "apps"
+        ],
+        "title": "AppCollectionSectionResponse"
+      },
+      "AppResponse": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "title": "Package Name"
+          },
+          "uname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uname"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon Url"
+          },
+          "publisher_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisher Name"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "downloads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Downloads",
+            "description": "Source-observed total downloads (mostly Google's number, via v7/the catalog stream). The app's downloads across all sources."
+          },
+          "aptoide_downloads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aptoide Downloads",
+            "description": "Downloads counted on Aptoide (our own metric, APT-94). null until the nightly rollup has a total; independent of `downloads` and can differ in magnitude. The client chooses which to show."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "screenshots": {
+            "items": {
+              "$ref": "#/components/schemas/ScreenshotResponse"
+            },
+            "type": "array",
+            "title": "Screenshots"
+          },
+          "videos": {
+            "items": {
+              "$ref": "#/components/schemas/VideoResponse"
+            },
+            "type": "array",
+            "title": "Videos"
+          },
+          "feature_graphic_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Graphic Url"
+          },
+          "age_rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgeRatingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "whats_new": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whats New"
+          },
+          "developer_website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Developer Website"
+          },
+          "developer_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Developer Email"
+          },
+          "privacy_policy_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Privacy Policy Url"
+          },
+          "aptoide_billing": {
+            "type": "boolean",
+            "title": "Aptoide Billing",
+            "default": false
+          },
+          "release": {
+            "$ref": "#/components/schemas/ReleaseResponse"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/TrustResponse"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppCategoryResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The app's category: `slug` is one `/categories` lists and `/apps?category=` browses; `title` follows `?locale=`. null when the catalog has none for this app (APT-246)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "name",
+          "icon_url",
+          "publisher_name",
+          "summary",
+          "description",
+          "downloads",
+          "rating",
+          "screenshots",
+          "videos",
+          "feature_graphic_url",
+          "age_rating",
+          "whats_new",
+          "developer_website",
+          "developer_email",
+          "privacy_policy_url",
+          "release",
+          "trust"
+        ],
+        "title": "AppResponse",
+        "description": "App detail with the release resolved for the requesting device embedded (D-004)."
+      },
+      "AppSummaryResponse": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "title": "Package Name"
+          },
+          "uname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uname"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon Url"
+          },
+          "downloads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Downloads"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feature_graphic_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Graphic Url"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At",
+            "description": "The app's last update where the source has one, otherwise the release date of its newest build. null when the source has neither."
+          },
+          "aptoide_billing": {
+            "type": "boolean",
+            "title": "Aptoide Billing",
+            "default": false
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppCategoryResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Name",
+            "description": "Version label of the app's newest published build, NOT the build resolved for the requesting device: detail resolves per device, so a device that cannot take the newest build may see a different value there. null where the source does not have it."
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "Install size in bytes (base plus splits and expansion files) of the app's newest published build, NOT the build resolved for the requesting device, so detail may differ. null where the source cannot give the full size: the search index, Play, and apps with expansion files on the legacy catalog."
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "name",
+          "icon_url",
+          "downloads",
+          "rating"
+        ],
+        "title": "AppSummaryResponse"
+      },
+      "AppTargetResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "app",
+            "title": "Type",
+            "default": "app"
+          },
+          "package_name": {
+            "type": "string",
+            "title": "Package Name"
+          },
+          "app": {
+            "$ref": "#/components/schemas/AppSummaryResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "app"
+        ],
+        "title": "AppTargetResponse"
+      },
+      "ArtifactKind": {
+        "type": "string",
+        "enum": [
+          "apk",
+          "split",
+          "obb_main",
+          "obb_patch"
+        ],
+        "title": "ArtifactKind"
+      },
+      "ArtifactResponse": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ArtifactKind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "md5": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Md5"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "url",
+          "size_bytes",
+          "md5",
+          "filename"
+        ],
+        "title": "ArtifactResponse"
+      },
+      "CardsResponse": {
+        "properties": {
+          "variant": {
+            "type": "string",
+            "title": "Variant"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/PromoCardResponse"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "variant",
+          "cards"
+        ],
+        "title": "CardsResponse",
+        "description": "Top-of-home 'what's fresh' announcement cards for the requesting variant.\nNew `kind` values are additive \u2014 clients ignore kinds they don't recognize."
+      },
+      "CategoriesResponse": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryResponse"
+            },
+            "type": "array",
+            "title": "Categories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "title": "CategoriesResponse"
+      },
+      "CategoryGridSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "category_grid",
+            "title": "Type",
+            "default": "category_grid"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryResponse"
+            },
+            "type": "array",
+            "title": "Categories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "categories"
+        ],
+        "title": "CategoryGridSectionResponse"
+      },
+      "CategoryResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "parent": {
+            "type": "string",
+            "title": "Parent"
+          },
+          "app_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "parent",
+          "app_count"
+        ],
+        "title": "CategoryResponse"
+      },
+      "ClientConfigResponse": {
+        "properties": {
+          "template_version": {
+            "type": "integer",
+            "title": "Template Version"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "template_version",
+          "values"
+        ],
+        "title": "ClientConfigResponse",
+        "description": "Server-side resolved remote config for one install (APT-161, D-087).\nValues are opaque strings served verbatim \u2014 the client JSON-decodes the\nkeys it knows carry structured data. Fetched once at app startup; the\nclient keeps its own last-known-good snapshot and baked-in defaults."
+      },
+      "CollectionResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AppSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "items",
+          "next_cursor"
+        ],
+        "title": "CollectionResponse",
+        "description": "One reusable app collection, paginated (APT-148).\n\nCarries `slug` rather than the internal id: the slug is the stable public\nhandle a consumer addresses, and echoing it back keeps a client's own\ncaching keyed on the same thing the request was."
+      },
+      "DeviceRequest": {
+        "properties": {
+          "sdk": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sdk",
+            "description": "Device Android SDK level (Build.VERSION.SDK_INT)."
+          },
+          "abis": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abis",
+            "description": "Supported ABIs, most-preferred first (Build.SUPPORTED_ABIS)."
+          },
+          "tv": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tv",
+            "description": "Whether the device is a TV (Leanback)."
+          },
+          "density": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Density",
+            "description": "Screen density in dpi (displayMetrics.densityDpi)."
+          }
+        },
+        "type": "object",
+        "title": "DeviceRequest",
+        "description": "The requesting device's capabilities (APT-78) \u2014 the POST-body twin of\nthe detail path's sdk/abi/tv/density query params (D-050; this endpoint is\nan uncached POST, so nothing needs to ride the URL). Optional and\nfail-open: absent fields never constrain. When given, update verdicts are\ndevice-eligible \u2014 a newer version the device can't install is no_update."
+      },
+      "EditorialCardSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "editorial_card",
+            "title": "Type",
+            "default": "editorial_card"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "cover_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Image Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "cover_image_url"
+        ],
+        "title": "EditorialCardSectionResponse"
+      },
+      "EditorialTargetResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "editorial",
+            "title": "Type",
+            "default": "editorial"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "title": "EditorialTargetResponse"
+      },
+      "FeaturedBannerSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "featured_banner",
+            "title": "Type",
+            "default": "featured_banner"
+          },
+          "app": {
+            "$ref": "#/components/schemas/AppSummaryResponse"
+          },
+          "tagline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tagline"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "app",
+          "tagline",
+          "image_url"
+        ],
+        "title": "FeaturedBannerSectionResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HomeResponse": {
+        "properties": {
+          "variant": {
+            "type": "string",
+            "title": "Variant"
+          },
+          "sections": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FeaturedBannerSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/AppCollectionSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/TopChartSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryGridSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/EditorialCardSectionResponse"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "app_collection": "#/components/schemas/AppCollectionSectionResponse",
+                  "category_grid": "#/components/schemas/CategoryGridSectionResponse",
+                  "editorial_card": "#/components/schemas/EditorialCardSectionResponse",
+                  "featured_banner": "#/components/schemas/FeaturedBannerSectionResponse",
+                  "top_chart": "#/components/schemas/TopChartSectionResponse"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Sections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "variant",
+          "sections"
+        ],
+        "title": "HomeResponse",
+        "description": "Typed, client-rendered home sections (D-007). New section types are an\nadditive contract change \u2014 clients MUST ignore section types they don't\nrecognize."
+      },
+      "InstalledAppRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "version_code": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Version Code"
+          },
+          "signer_sha1": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{40}$",
+            "title": "Signer Sha1",
+            "description": "Hex SHA-1 of the installed APK's signing certificate."
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "version_code",
+          "signer_sha1"
+        ],
+        "title": "InstalledAppRequest"
+      },
+      "ListingSort": {
+        "type": "string",
+        "enum": [
+          "downloads",
+          "latest",
+          "alpha",
+          "trending"
+        ],
+        "title": "ListingSort",
+        "description": "Orderings for the browse listing (APT-91). TRENDING (APT-94 C2) is\nOUR windowed download velocity \u2014 served from a nightly snapshot (up to\n~24h stale, so a newly-popular app can take a day to surface), not the\nsource's fake all-time \"trending\". Rating waits for count-weighted\nordering (see the v7-http adapter for why it is absent from v1)."
+      },
+      "OwnReviewResponse": {
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "title": "Rating"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "author_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rating",
+          "title",
+          "body",
+          "author_name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "OwnReviewResponse",
+        "description": "The caller's own review (authed surface). No id and no user_id \u2014 the\npackage + the bearer token identify the row."
+      },
+      "PlayInlineResponse": {
+        "properties": {
+          "catalog_token": {
+            "type": "string",
+            "title": "Catalog Token"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "catalog_token",
+          "expires_at"
+        ],
+        "title": "PlayInlineResponse",
+        "description": "Google Play inline-install config for one package (APT-126). The token\nis Google's opaque `delivery_token`, served verbatim; absence (a 404) is\nthe client's signal to fall back to opening Play normally."
+      },
+      "Problem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "title": "Problem"
+      },
+      "PromoCardResponse": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/PromoKind"
+          },
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "image_url": {
+            "type": "string",
+            "title": "Image Url"
+          },
+          "target": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppTargetResponse"
+              },
+              {
+                "$ref": "#/components/schemas/EditorialTargetResponse"
+              }
+            ],
+            "title": "Target",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "app": "#/components/schemas/AppTargetResponse",
+                "editorial": "#/components/schemas/EditorialTargetResponse"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "headline",
+          "subtitle",
+          "image_url",
+          "target"
+        ],
+        "title": "PromoCardResponse"
+      },
+      "PromoKind": {
+        "type": "string",
+        "enum": [
+          "new_app",
+          "new_version",
+          "event",
+          "news"
+        ],
+        "title": "PromoKind",
+        "description": "The announcement kind \u2014 drives which promotional card the client renders.\nNew kinds are an additive contract change; clients ignore kinds they don't know."
+      },
+      "Provenance": {
+        "type": "string",
+        "enum": [
+          "developer_upload",
+          "mirrored",
+          "unknown"
+        ],
+        "title": "Provenance"
+      },
+      "RatingBucketResponse": {
+        "properties": {
+          "stars": {
+            "type": "integer",
+            "title": "Stars"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stars",
+          "count"
+        ],
+        "title": "RatingBucketResponse"
+      },
+      "RatingResponse": {
+        "properties": {
+          "average": {
+            "type": "number",
+            "title": "Average"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "distribution": {
+            "items": {
+              "$ref": "#/components/schemas/RatingBucketResponse"
+            },
+            "type": "array",
+            "title": "Distribution",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "average",
+          "count"
+        ],
+        "title": "RatingResponse"
+      },
+      "RelatedAppsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AppSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "RelatedAppsResponse",
+        "description": "Deliberately unpaginated: the upstream shuffles per call, so a cursor\nwould page over a reshuffled list (dups/gaps)."
+      },
+      "ReleaseHistoryItemResponse": {
+        "properties": {
+          "release": {
+            "$ref": "#/components/schemas/ReleaseResponse"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/TrustResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "release",
+          "trust"
+        ],
+        "title": "ReleaseHistoryItemResponse"
+      },
+      "ReleaseHistoryResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseHistoryItemResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "ReleaseHistoryResponse"
+      },
+      "ReleaseResponse": {
+        "properties": {
+          "version_name": {
+            "type": "string",
+            "title": "Version Name"
+          },
+          "version_code": {
+            "type": "integer",
+            "title": "Version Code"
+          },
+          "min_sdk": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Sdk"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "released_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Released At"
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/ArtifactResponse"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permissions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "version_name",
+          "version_code",
+          "min_sdk",
+          "size_bytes",
+          "released_at",
+          "artifacts"
+        ],
+        "title": "ReleaseResponse"
+      },
+      "ReviewPutRequest": {
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Rating"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "author_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Name",
+            "description": "Display name snapshotted onto this review (the account stores no profile). Omit for an anonymous review."
+          }
+        },
+        "type": "object",
+        "required": [
+          "rating"
+        ],
+        "title": "ReviewPutRequest",
+        "description": "One review per user per app; rating and review are ONE entity \u2014 the\nbare star rating is this same call without text (D-053)."
+      },
+      "ReviewResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "author_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Name"
+          },
+          "author_avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Avatar Url"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "helpful_votes": {
+            "type": "integer",
+            "title": "Helpful Votes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "author_name",
+          "author_avatar_url",
+          "rating",
+          "title",
+          "body",
+          "created_at",
+          "helpful_votes"
+        ],
+        "title": "ReviewResponse"
+      },
+      "ReviewsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "ReviewsResponse"
+      },
+      "ScanVerdict": {
+        "type": "string",
+        "enum": [
+          "trusted",
+          "unknown",
+          "warning",
+          "critical"
+        ],
+        "title": "ScanVerdict"
+      },
+      "ScreenshotResponse": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "ScreenshotResponse"
+      },
+      "SearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AppSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "SearchResponse"
+      },
+      "SignerConsistency": {
+        "type": "string",
+        "enum": [
+          "consistent",
+          "different_signer",
+          "unknown"
+        ],
+        "title": "SignerConsistency"
+      },
+      "SuggestResponse": {
+        "properties": {
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionResponse"
+            },
+            "type": "array",
+            "title": "Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "suggestions"
+        ],
+        "title": "SuggestResponse",
+        "description": "Typo-tolerant query completions, ranked by real search demand. Degrades\nto an empty list on any backend problem \u2014 clients never need an error\nstate on this endpoint."
+      },
+      "SuggestionResponse": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          }
+        },
+        "type": "object",
+        "required": [
+          "term"
+        ],
+        "title": "SuggestionResponse"
+      },
+      "TopChartSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "top_chart",
+            "title": "Type",
+            "default": "top_chart"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/AppSummaryResponse"
+            },
+            "type": "array",
+            "title": "Apps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "apps"
+        ],
+        "title": "TopChartSectionResponse"
+      },
+      "TrustResponse": {
+        "properties": {
+          "scan_verdict": {
+            "$ref": "#/components/schemas/ScanVerdict"
+          },
+          "signer_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signer Sha256"
+          },
+          "signer_consistency": {
+            "$ref": "#/components/schemas/SignerConsistency"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scan_verdict",
+          "signer_sha256",
+          "signer_consistency",
+          "provenance"
+        ],
+        "title": "TrustResponse"
+      },
+      "UnameResponse": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "title": "Package Name"
+          },
+          "uname": {
+            "type": "string",
+            "title": "Uname"
+          },
+          "blocked_locales": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocked Locales",
+            "description": "Locales (as on `?locale=`, e.g. `pt-br`) in which this uname is taken down on the website, sorted; empty when none. The site answers not-found for its language when it is listed, and sends list routes the exact locale of its subdomain (`pt-pt`, never a bare `pt`, which resolves to `pt-br`). A response without this field means no blocks."
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "uname"
+        ],
+        "title": "UnameResponse",
+        "description": "`GET /android/v1/unames/{uname}` (APT-206, D-103): which package owns\nthis uname. Resolve only; the app itself is `/apps/{package_name}`."
+      },
+      "UpdateStatus": {
+        "type": "string",
+        "enum": [
+          "update_available",
+          "no_update"
+        ],
+        "title": "UpdateStatus"
+      },
+      "UpdateVerdictResponse": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "title": "Package Name"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UpdateStatus"
+          },
+          "update": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_name",
+          "status",
+          "update"
+        ],
+        "title": "UpdateVerdictResponse"
+      },
+      "UpdatesRequest": {
+        "properties": {
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/InstalledAppRequest"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Apps",
+            "description": "Installed apps to check; chunk client-side at 100."
+          },
+          "device": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeviceRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Device capabilities for update eligibility (APT-78). Omit for version-code-only verdicts (legacy behavior)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "apps"
+        ],
+        "title": "UpdatesRequest"
+      },
+      "UpdatesResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/UpdateVerdictResponse"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "UpdatesResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VideoResponse": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Url"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "thumbnail_url",
+          "kind"
+        ],
+        "title": "VideoResponse"
+      }
+    }
+  }
+}

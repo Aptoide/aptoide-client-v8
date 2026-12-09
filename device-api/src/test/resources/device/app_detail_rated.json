@@ -1,0 +1,129 @@
+{
+  "package_name": "com.epicgames.fortnite",
+  "uname": "fortnite-app",
+  "name": "Fortnite",
+  "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+  "publisher_name": "Epic Games, Inc",
+  "summary": null,
+  "description": "Fortnite is a battle royale game for Android on which up to 100 players parachute in a remote island to gear up, fight each other and prove they’ve got the necessary skills to be the last man standing. Fortnite is free to download in Android devices and offers and a truly cross-platform experience, since it’s available for PlayStation 4, XBox One, PC, MAC and even Nintendo Switch! There are many reasons for Fortnite to have taken the world by storm since it was released in 2017, including amazing graphics created by the well-known technology Unreal Engine, an unprecedent Creative Mode or the constant in-game events that will always make the gaming experience feel like new every day! \r\n\r\nThe gameplay in battle royale is common to all of us: a number of players meet in an island that’s getting smaller as time passes by with the only goal of defeating the rest of the players and being the only survivor. The good thing you’ll notice after you download Fortnite in your Android device is the variety of game modes available. You can play online with random players from other parts of the world, or you can play with friends in one of the several default game modes Fortnite offers: solo, duos and squads. The first one is the well-known “you against the world”. In the duos game mode, teams composed by 2 players will face each other, while in the squads mode things get a bit more complex and teams of up to 4 players will play together at once. \r\n\r\nYour first goal once landing in a Fortnite game will be gearing up. Initially you’ll only have a harvesting tool, you move around, explore and open the crates you find to obtain different items, including the most amazing weapons, shields and useful items that you’ll find handy to stay alive. \r\n\r\nAmong all the battle royales you can download in Android these days, Fortnite stands out for many reasons, and character customization is one of those. In Fortnite your looks can truly say who you are (and what are you capable of), since you can change your outfits, skins and looks as you wish with an incredibly massive number of options in the Fortnite in-app store. With your unique harvesting tool and a very colorful glider you’ll stand out from the crowd for sure! On top of that, Fortnite also allows you to customize your emotes so your character will celebrate your victories with your favorite dance. \r\n\r\nAnother important reason to download and install Fortnite in your Android device is that we’re talking about a battle royale that allows to get creative... for real! The items you harvest after parachuting in the island can be used to build structures like walls or.... massive buildings. The possibilities are endless with a lot of types of walls, floors, stairs or roofs.  \r\n\r\nThe graphics in Fortnite are full of details and textures, and this is thanks to the best technology in terms of visuals out there: Unreal Engine. You’ll find very realistic textures everywhere, and the moves and animations of characters are extreme real. Although this technology has been initially developed to be used in the gaming world, it’s made its way to super famous sci-fi productions like The Mandalorian! Combined with immersive sounds effects, Fortnite is the realistic experience you were looking for! \r\nFortnite is not only about killing the other characters and staying alive; Epic Games offers a wide variety of events and weekly challenges to level up your characters and unlock a lot of different items, including the latest outfits and accessories! \r\n\r\nReady for the ultimate battle royale adventure? If you’re looking for the best graphics out there, a wide variety of game modes and constant events, challenges and updates, download Fortnite now in your Android device and show ‘em who rules in the island! ",
+  "downloads": 10000000,
+  "aptoide_downloads": 1,
+  "rating": {
+    "average": 3.82,
+    "count": 6727,
+    "distribution": [
+      {
+        "stars": 5,
+        "count": 3941
+      },
+      {
+        "stars": 4,
+        "count": 426
+      },
+      {
+        "stars": 3,
+        "count": 812
+      },
+      {
+        "stars": 2,
+        "count": 311
+      },
+      {
+        "stars": 1,
+        "count": 1237
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "url": "https://pool.img.aptoide.com/jeuxvideo131/947ba95505999713ba7721a9a6af317f_screen.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "url": "https://pool.img.aptoide.com/jeuxvideo131/e19a4f974a63a336a2344cb86876e8d1_screen.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "url": "https://pool.img.aptoide.com/jeuxvideo131/be5ed796f256cf71a2122d8bdd34ed58_screen.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "url": "https://pool.img.aptoide.com/jeuxvideo131/78ed98f8f6d49d9113c6c1e5d0fc5a2e_screen.jpg",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "url": "https://pool.img.aptoide.com/jeuxvideo131/c792093f802f55421dbe39e71e09b9ca_screen.jpg",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/embed/nAxQwvfPZpU",
+      "thumbnail_url": "https://i4.ytimg.com/vi/nAxQwvfPZpU/hqdefault.jpg",
+      "kind": "youtube"
+    }
+  ],
+  "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+  "age_rating": {
+    "rating": 12,
+    "label": "Low Maturity",
+    "code": "PEGI-12"
+  },
+  "whats_new": "Daily Rewards, Power Hours, and LEGENDary POIs\r\n\r\nLove & Legends continues with daily level-up rewards and Power Hours every weekend. Also, two POIs each match will be “Legendary” increasing the chance of Rare Chests.\r\n\r\nReload Teams of 8\r\n\r\nReload will feature 8-player teams until February 25 — the biggest team size ever in Reload. Drop in with the whole crew! Until February 25, complete 3 Reload Quests to unlock the “Bring it!” Spray and 8 to unlock the “Love the Game” Emoticon.",
+  "developer_website": null,
+  "developer_email": "help@fortnite.com",
+  "privacy_policy_url": null,
+  "aptoide_billing": false,
+  "release": {
+    "version_name": "40.41.0-54326946-Android",
+    "version_code": 54326946,
+    "min_sdk": 26,
+    "size_bytes": 368116089,
+    "released_at": "2026-06-10T03:16:11Z",
+    "artifacts": [
+      {
+        "kind": "apk",
+        "url": "https://dl.dev.aptoide.com/dl?p=com.epicgames.fortnite&to=https%3A%2F%2Furl-provider.aptoide.com%2Fdownload%2FcGFja2FnZV9uYW1lPWNvbS5lcGljZ2FtZXMuZm9ydG5pdGUmYXBrX21kNXN1bT05MTVlYjg2NGJhMDMyMzYxNjI1NmM4YWMyZWJlNTExYiZ2ZXJjb2RlPTU0MzI2OTQ2JmxvY2FsZT1lbl9VUyZhYWI9MCZxPWJXRjRVMlJyUFRNMEptMTVRMUJWUFdGeWJUWTBMWFk0WVN4aGNtMWxZV0pwTFhZM1lTWnRlVVJsYm5OcGRIazlORGd3Sm14bFlXNWlZV05yUFRBJnVybF9hcHRvaWRlPWh0dHBzJTNBJTJGJTJGcG9vbC5hcGsuYXB0b2lkZS5jb20lMkZqZXV4dmlkZW8xMzElMkZjb20tZXBpY2dhbWVzLWZvcnRuaXRlLTU0MzI2OTQ2LTc1MTM2MDg2LTkxNWViODY0YmEwMzIzNjE2MjU2YzhhYzJlYmU1MTFiLmFwaw%3D%3D&sig=1053eb929a9ae36ff2ad30a75597aa875814531d55c8fb88f8cd0492137e3e68",
+        "size_bytes": 368116089,
+        "md5": "915eb864ba0323616256c8ac2ebe511b",
+        "filename": null
+      }
+    ],
+    "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.GET_ACCOUNTS",
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE",
+      "android.permission.WAKE_LOCK",
+      "com.android.vending.BILLING",
+      "com.android.vending.CHECK_LICENSE",
+      "com.epicgames.fortnite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "com.google.android.c2dm.permission.RECEIVE",
+      "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+      "com.samsung.android.iap.permission.BILLING"
+    ]
+  },
+  "trust": {
+    "scan_verdict": "trusted",
+    "signer_sha256": null,
+    "signer_consistency": "unknown",
+    "provenance": "unknown"
+  },
+  "category": {
+    "slug": "action",
+    "title": "Action",
+    "parent": "games"
+  }
+}

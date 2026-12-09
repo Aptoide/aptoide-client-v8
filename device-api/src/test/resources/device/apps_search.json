@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "package_name": "com.mojang.minecrafttrialpe",
+      "uname": "version-de-prueba-de-minecraft",
+      "name": "Minecraft Trial",
+      "icon_url": "https://pool.img.aptoide.com/appupdaterx/62f2d1cdf27ee60e20d627b2674beae3_icon.png",
+      "downloads": 100000000,
+      "rating": {
+        "average": 3.99,
+        "count": 3455,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdaterx/41c8ee4dd06d3bddcbd9ca61e8174476_fgraphic.png",
+      "updated_at": "2026-11-24T23:16:22Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "arcade",
+        "title": "Arcade",
+        "parent": "games"
+      },
+      "version_name": null,
+      "size_bytes": null
+    },
+    {
+      "package_name": "com.mojang.minecraftedu",
+      "uname": "minecraft-education-edition-mojang",
+      "name": "Minecraft Education",
+      "icon_url": "https://pool.img.aptoide.com/appupdater/a879828090c54164ef884bbb04f87caf_icon.png",
+      "downloads": 50000000,
+      "rating": {
+        "average": 4.16,
+        "count": 338,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/f7742f53d6ff6040972648b4040fa5ff_fgraphic.jpg",
+      "updated_at": "2026-11-15T10:31:37Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "education",
+        "title": "Education",
+        "parent": "applications"
+      },
+      "version_name": null,
+      "size_bytes": null
+    },
+    {
+      "package_name": "com.mcpe.bedrock.maps.Mods.Master",
+      "uname": "mcpe-master-reagill",
+      "name": "Minecraft mods skins maps mcpe",
+      "icon_url": "https://pool.img.aptoide.com/appupdater/cc4401cf991dda7acf5537a2a97a6251_icon.png",
+      "downloads": 10000000,
+      "rating": {
+        "average": 0.0,
+        "count": 0,
+        "distribution": []
+      },
+      "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/e5f1d5a049af08da55ed1122d7f8d123_fgraphic.jpg",
+      "updated_at": "2025-01-12T06:13:48Z",
+      "aptoide_billing": false,
+      "category": {
+        "slug": "personalization",
+        "title": "Personalization",
+        "parent": "applications"
+      },
+      "version_name": null,
+      "size_bytes": null
+    }
+  ],
+  "next_cursor": "bWVpbGk6Mw=="
+}
