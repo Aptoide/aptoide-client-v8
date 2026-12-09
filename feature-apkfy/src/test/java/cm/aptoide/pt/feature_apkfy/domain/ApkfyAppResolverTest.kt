@@ -8,6 +8,7 @@ import cm.aptoide.pt.feature_apps.data.Obb
 import cm.aptoide.pt.feature_apps.data.Split
 import cm.aptoide.pt.feature_apps.data.emptyApp
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_apps.domain.UnavailableReason
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -275,7 +276,12 @@ internal class ApkfyAppResolverTest {
   @Test
   fun `A device API title with well-formed expansion files is installable`() = coScenario {
     m Given "v7 does not know the title and the device API serves it with both expansion files"
-    val app = deviceApiApp.copy(obb = Obb(main = file("main"), patch = file("patch")))
+    val app = deviceApiApp.copy(
+      obb = Obb(
+        main = file("main").copy(_fileName = "main.9.com.spotify.music.obb"),
+        patch = file("patch").copy(_fileName = "patch.9.com.spotify.music.obb"),
+      )
+    )
     val resolver = resolver(v7 = { throw v7NotFound() }, fallback = FakeFallback { app })
 
     m When "apkfy resolves it"

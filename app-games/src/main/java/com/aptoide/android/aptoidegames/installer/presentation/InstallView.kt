@@ -178,8 +178,12 @@ private fun InstallViewContent(
         modifier = Modifier.fillMaxWidth(),
       )
 
-      InstallAvailability.NOT_OFFERED -> InstallViewNotAvailable(
-        modifier = Modifier.fillMaxWidth()
+      InstallAvailability.NOT_OFFERED,
+      InstallAvailability.NOT_INSTALLABLE_YET,
+      InstallAvailability.NEEDS_NEWER_ANDROID,
+        -> InstallViewNotAvailable(
+        availability = installViewState.availability,
+        modifier = Modifier.fillMaxWidth(),
       )
     }
 
@@ -334,14 +338,22 @@ private fun UpdateAction(
     modifier = modifier,
   )
 
-  InstallAvailability.NOT_OFFERED -> InstallViewNotAvailable(modifier = modifier)
+  InstallAvailability.NOT_OFFERED,
+  InstallAvailability.NOT_INSTALLABLE_YET,
+  InstallAvailability.NEEDS_NEWER_ANDROID,
+    -> InstallViewNotAvailable(availability = installViewState.availability, modifier = modifier)
 }
 
-// Play cannot install the app and nothing else may on this build
+// Nothing on this build can install the app as it is: Play has no consent for it, or the
+// new services list no files this device can install it from
 @Composable
-private fun InstallViewNotAvailable(modifier: Modifier = Modifier) {
+private fun InstallViewNotAvailable(
+  availability: InstallAvailability,
+  modifier: Modifier = Modifier,
+) {
+  val message = availability.messageRes() ?: return
   Text(
-    text = stringResource(string.install_not_available_message),
+    text = stringResource(message),
     style = AGTypography.InputsM,
     color = Palette.GreyLight,
     textAlign = TextAlign.Center,

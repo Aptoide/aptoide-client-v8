@@ -20,6 +20,9 @@ class AppMetaUseCase @Inject constructor(
   suspend fun getMetaInfo(source: String): App {
     val app = appRepository.getAppMeta(source = source.filterMetaSource()).copy(hasMeta = true)
     if (app.isPixelBlast()) return app.withPixelBlastApkOverride()
+    // The new services list every file of the release. The packs v7 keeps apart are asked for
+    // by the checksum of a v7 file, which such an app does not have
+    if (app.origin == AppOrigin.DEVICE_API) return app
 
     return app.run {
       aab

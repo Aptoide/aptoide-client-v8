@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.installer.presentation
 
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -77,7 +78,12 @@ fun installViewStates(
   val isPlayCatalog = catalogStatus == CatalogStatus.IN_CATALOG
   // Only the app view looks the catalog up, which is also the only place that may withhold
   // an install
-  val availability = installAvailability(app, catalogStatus, onAppView = prefetchPlayCatalog)
+  val availability = installAvailability(
+    app = app,
+    status = catalogStatus,
+    onAppView = prefetchPlayCatalog,
+    deviceSdk = Build.VERSION.SDK_INT,
+  )
   val context = LocalContext.current
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
@@ -400,10 +406,8 @@ private fun InstallViewState.withheldWhen(
   app: App,
 ): InstallViewState {
   if (!uiState.isWithheldBy(availability)) return this
-  val stateDescription = when (availability) {
-    InstallAvailability.NOT_OFFERED -> stringResource(R.string.install_not_available_message)
-    else -> stateDescription
-  }
+  val stateDescription = availability.messageRes()?.let { stringResource(it) }
+    ?: stateDescription
   return copy(
     availability = availability,
     actionLabel = null,
@@ -586,3 +590,12 @@ fun ConstraintsResolver.onResolvedNotNull(onResolved: () -> Unit): ConstraintsRe
       onResolved()
     }
   }
+
+/** What is shown in the place of an install that is not to be had; null when it is. */
+@StringRes
+fun InstallAvailability.messageRes(): Int? = when (this) {
+  InstallAvailability.AVAILABLE, InstallAvailability.CHECKING -> null
+  InstallAvailability.NOT_OFFERED -> R.string.install_not_available_message
+  InstallAvailability.NOT_INSTALLABLE_YET -> R.string.apkfy_not_available_yet
+  InstallAvailability.NEEDS_NEWER_ANDROID -> R.string.apkfy_not_available_min_sdk
+}

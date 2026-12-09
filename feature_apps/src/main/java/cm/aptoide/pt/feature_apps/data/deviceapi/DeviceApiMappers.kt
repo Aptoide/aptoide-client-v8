@@ -178,8 +178,18 @@ private fun List<ArtifactResponse>.toAab(): Aab? {
 private fun List<ArtifactResponse>.toObb(): Obb? {
   val main = firstOrNull { it.kind == ArtifactKind.OBB_MAIN } ?: return null
   val patch = firstOrNull { it.kind == ArtifactKind.OBB_PATCH }
-  return Obb(main = main.toFile(), patch = patch?.toFile())
+  return Obb(main = main.toExpansionFile(), patch = patch?.toExpansionFile())
 }
+
+// A game looks for its expansion files under the names they were published with, so those
+// are kept; an apk is named by its checksum. The name becomes a path on the device's storage,
+// so one that is more than a file name is dropped, and the file is left with no name of its
+// own - which an expansion file cannot be installed without
+private fun ArtifactResponse.toExpansionFile(): File =
+  toFile().copy(_fileName = filename?.takeIf { it.matches(FILE_NAME) })
+
+// Letters, digits, dots, dashes and underscores, and no dot to start with: no folder, no way up
+private val FILE_NAME = Regex("[A-Za-z0-9_-][A-Za-z0-9._-]*")
 
 internal fun RatingResponse?.toRating(): Rating = Rating(
   avgRating = this?.average ?: 0.0,
