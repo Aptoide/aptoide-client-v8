@@ -4,6 +4,7 @@ plugins {
   alias(libs.plugins.hilt)
   alias(libs.plugins.composable)
   alias(libs.plugins.ksp)
+  alias(libs.plugins.tests)
 }
 
 android {
@@ -27,4 +28,6 @@ dependencies {
   //WorkManager
   implementation(libs.work.manager)
   implementation(libs.hilt.work)
+
+  testImplementation(projects.featureFlags)
 }

@@ -20,7 +20,7 @@ enum class UnavailableReason(val analyticsValue: String) {
  * The installer downloads every file from its url and names and verifies it by its checksum,
  * so a file the installer cannot trust that way is as good as missing. An expansion file is
  * looked for by the game under the name it was published with, so one that has no name of its
- * own is as good as missing too.
+ * own, or shares it with the other, is as good as missing too.
  */
 fun App.unavailableReason(deviceSdk: Int): UnavailableReason? {
   val hasBase = file.path.isNotBlank()
@@ -32,14 +32,34 @@ fun App.unavailableReason(deviceSdk: Int): UnavailableReason? {
     files.any { !it.isTrusted() } || files.distinctBy { it.md5 }.size < files.size ->
       UnavailableReason.NOT_INSTALLABLE_YET
 
-    expansions.any { it.fileName == it.md5 } -> UnavailableReason.NOT_INSTALLABLE_YET
     (minSdk ?: 0) > deviceSdk -> UnavailableReason.MIN_SDK
+    expansions.any { !it.hasOwnName } -> UnavailableReason.NOT_INSTALLABLE_YET
+    expansions.distinctBy { it.fileName.lowercase() }.size < expansions.size ->
+      UnavailableReason.NOT_INSTALLABLE_YET
+
     !hasBase -> UnavailableReason.NO_COMPATIBLE_SPLIT
     else -> null
   }
 }
 
-private val MD5 = Regex("[0-9a-fA-F]{32}")
+/** An install that was stopped because of [reason]. */
+class NotInstallableException(
+  val reason: UnavailableReason,
+  packageName: String,
+) : IllegalStateException("$packageName cannot be installed: ${reason.analyticsValue}")
+
+/**
+ * Stops the install of an app of the new services that [unavailableReason] says cannot be
+ * installed. Called where every install passes, so that none skips it; v7 apps install as
+ * they always did.
+ */
+fun App.requireInstallable(deviceSdk: Int) {
+  if (origin != AppOrigin.DEVICE_API) return
+  unavailableReason(deviceSdk)?.let { throw NotInstallableException(it, packageName) }
+}
+
+// In lower case, as the installer compares it as text with the one it computes
+private val MD5 = Regex("[0-9a-f]{32}")
 
 // The checksum doubles as the file's name on disk, so it must be one and nothing else
 private fun File.isTrusted() = md5.matches(MD5) && path.startsWith("https://")

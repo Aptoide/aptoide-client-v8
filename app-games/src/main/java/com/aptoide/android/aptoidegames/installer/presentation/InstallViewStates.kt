@@ -73,17 +73,19 @@ fun installViewStates(
   onCancel: () -> Unit = {},
   autoOpenAfterInstall: Boolean? = null,
   prefetchPlayCatalog: Boolean = false,
+  judgedByFiles: Boolean = false,
 ): InstallViewState {
   val catalogStatus = rememberCatalogStatus(app = app, prefetch = prefetchPlayCatalog)
   val isPlayCatalog = catalogStatus == CatalogStatus.IN_CATALOG
   // Only the app view looks the catalog up, which is also the only place that may withhold
   // an install
-  val availability = installAvailability(
-    app = app,
-    status = catalogStatus,
-    onAppView = prefetchPlayCatalog,
-    deviceSdk = Build.VERSION.SDK_INT,
-  )
+  // [judgedByFiles] is for a view that has somewhere to say why there is no install, on a
+  // build that installs from the files the new services list; such a build has no catalog
+  val availability = if (judgedByFiles) {
+    fileAvailability(app, deviceSdk = Build.VERSION.SDK_INT)
+  } else {
+    installAvailability(app, catalogStatus, onAppView = prefetchPlayCatalog)
+  }
   val context = LocalContext.current
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current

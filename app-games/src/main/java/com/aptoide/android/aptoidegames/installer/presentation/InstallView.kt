@@ -51,6 +51,7 @@ import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.design_system.SecondaryOutlinedButton
 import com.aptoide.android.aptoidegames.design_system.SecondarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.drawables.icons.getError
+import com.aptoide.android.aptoidegames.installer.INSTALLS_FROM_LISTED_FILES
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -106,6 +107,7 @@ fun InstallView(
     onCancel = onCancel,
     autoOpenAfterInstall = autoOpenAfterInstall,
     prefetchPlayCatalog = true,
+    judgedByFiles = INSTALLS_FROM_LISTED_FILES,
   )
   val uninstallLabel = stringResource(string.uninstall_button)
 

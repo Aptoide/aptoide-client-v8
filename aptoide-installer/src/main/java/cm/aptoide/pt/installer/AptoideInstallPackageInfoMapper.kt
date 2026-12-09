@@ -1,5 +1,6 @@
 package cm.aptoide.pt.installer
 
+import android.os.Build
 import android.os.Environment
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.DynamicSplit
@@ -9,6 +10,7 @@ import cm.aptoide.pt.feature_apps.data.hasObb
 import cm.aptoide.pt.feature_apps.data.isAab
 import cm.aptoide.pt.feature_apps.data.isInCatappult
 import cm.aptoide.pt.feature_apps.domain.AppMetaUseCase
+import cm.aptoide.pt.feature_apps.domain.requireInstallable
 import cm.aptoide.pt.install_info_mapper.domain.InstallPackageInfoMapper
 import cm.aptoide.pt.install_manager.dto.InstallPackageInfo
 import cm.aptoide.pt.install_manager.dto.InstallationFile
@@ -16,11 +18,19 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class AptoideInstallPackageInfoMapper @Inject constructor(
+class AptoideInstallPackageInfoMapper(
   private val appMetaUseCase: AppMetaUseCase,
+  private val deviceSdk: () -> Int,
 ) : InstallPackageInfoMapper {
+
+  @Inject
+  constructor(appMetaUseCase: AppMetaUseCase) : this(appMetaUseCase, { Build.VERSION.SDK_INT })
+
   override suspend fun map(app: App): InstallPackageInfo {
     val appMeta = app.takeIf(App::hasMeta) ?: appMetaUseCase.getMetaInfo(source = app.asSource())
+    // Every install passes here, whatever screen started it: an app of the new services whose
+    // files cannot be downloaded, checked and put in place is stopped before any is named
+    appMeta.requireInstallable(deviceSdk())
 
     return InstallPackageInfo(
       versionCode = appMeta.versionCode.toLong(),

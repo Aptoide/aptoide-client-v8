@@ -31,7 +31,7 @@ import java.time.format.DateTimeFormatter
  * [storeName] is the store this build reads, which is what install analytics report.
  */
 fun AppSummaryResponse.toApp(storeName: String): App? {
-  val packageName = packageName?.takeIf { it.isNotBlank() } ?: return null
+  val packageName = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   val updateDate = updatedAt?.toV7Date()
   val downloads = downloads.toDownloads()
   val rating = rating.toRating()
@@ -88,7 +88,7 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
  * without a package name.
  */
 fun AppResponse.toApp(storeName: String): App? {
-  val packageName = packageName?.takeIf { it.isNotBlank() } ?: return null
+  val packageName = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   // The detail dates its latest release and nothing else, so it stands for every date the app
   // shows, release and update alike
   val releaseDate = release?.releasedAt?.toV7Date()
@@ -188,8 +188,13 @@ private fun List<ArtifactResponse>.toObb(): Obb? {
 private fun ArtifactResponse.toExpansionFile(): File =
   toFile().copy(_fileName = filename?.takeIf { it.matches(FILE_NAME) })
 
-// Letters, digits, dots, dashes and underscores, and no dot to start with: no folder, no way up
-private val FILE_NAME = Regex("[A-Za-z0-9_-][A-Za-z0-9._-]*")
+// Letters, digits, dots, dashes and underscores, no dot to start with and the extension the
+// installer would otherwise add: no folder, no way up, and no name other than the one given
+private val FILE_NAME = Regex("[A-Za-z0-9_-][A-Za-z0-9._-]*\\.obb")
+
+// The package names folders on the device, among them the one its expansion files go in:
+// segments of letters, digits and underscores with dots between, and nothing else
+private val A_PACKAGE = Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")
 
 internal fun RatingResponse?.toRating(): Rating = Rating(
   avgRating = this?.average ?: 0.0,

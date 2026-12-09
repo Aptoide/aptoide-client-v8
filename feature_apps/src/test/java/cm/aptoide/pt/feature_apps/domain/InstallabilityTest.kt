@@ -76,6 +76,48 @@ internal class InstallabilityTest {
     assertEquals(UnavailableReason.NOT_INSTALLABLE_YET, reason)
   }
 
+  // The check sits where every install passes, so that no way into one skips it: the app
+  // view says it before the tap, a card finds out at the tap
+
+  @Test
+  fun `An install of an app that cannot be installed is refused, with the reason`() = scenario {
+    m Given "an app of the new services listed before its files are"
+    val sentinel = app.copy(versionCode = 0, file = noFile, aab = null)
+
+    m When "it is about to be installed"
+    val refusal = runCatching { sentinel.requireInstallable(deviceSdk = DEVICE_SDK) }
+      .exceptionOrNull()
+
+    m Then "the install is refused, and says why"
+    assertEquals(
+      UnavailableReason.NOT_INSTALLABLE_YET,
+      (refusal as NotInstallableException).reason,
+    )
+  }
+
+  @Test
+  fun `An install of an app that can be installed goes on`() = scenario {
+    m Given "an app of the new services with a base apk and a split, both well-formed"
+
+    m When "it is about to be installed"
+    val refusal = runCatching { app.requireInstallable(deviceSdk = DEVICE_SDK) }.exceptionOrNull()
+
+    m Then "nothing stops it"
+    assertNull(refusal)
+  }
+
+  @Test
+  fun `An install of a v7 app is never judged by this rule`() = scenario {
+    m Given "a v7 app with a file the rule for the new services would refuse"
+    val v7 = app.copy(origin = AppOrigin.V7, file = file("base").copy(path = "http://dl/base"))
+
+    m When "it is about to be installed"
+    val refusal = runCatching { v7.requireInstallable(deviceSdk = DEVICE_SDK) }.exceptionOrNull()
+
+    m Then "nothing stops it: v7 installs as it always did"
+    assertNull(refusal)
+  }
+
   @ParameterizedTest(name = "{0}")
   @MethodSource("notInstallable")
   fun `An app whose files cannot be installed says why`(
@@ -143,8 +185,29 @@ internal class InstallabilityTest {
         UnavailableReason.NOT_INSTALLABLE_YET,
       ),
       arrayOf(
+        // The installer compares checksums as text, against one it computes in lower case
+        "a checksum in upper case, which the installer would never match",
+        app.copy(file = file("base").copy(md5 = "ABCDEF0123456789ABCDEF0123456789")),
+        UnavailableReason.NOT_INSTALLABLE_YET,
+      ),
+      arrayOf(
+        "two expansion files under one name, where the second would replace the first",
+        app.copy(
+          obb = Obb(
+            main = file("main").copy(_fileName = "main.9.com.spotify.music.obb"),
+            patch = file("patch").copy(_fileName = "main.9.com.spotify.music.obb"),
+          )
+        ),
+        UnavailableReason.NOT_INSTALLABLE_YET,
+      ),
+      arrayOf(
         "a minimum Android above the device's",
         app.copy(minSdk = DEVICE_SDK + 1),
+        UnavailableReason.MIN_SDK,
+      ),
+      arrayOf(
+        "an unnamed expansion file and a minimum Android above the device's",
+        app.copy(obb = Obb(main = file("main"), patch = null), minSdk = DEVICE_SDK + 1),
         UnavailableReason.MIN_SDK,
       ),
       arrayOf(

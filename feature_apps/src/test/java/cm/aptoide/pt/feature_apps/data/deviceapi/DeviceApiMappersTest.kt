@@ -434,6 +434,24 @@ internal class DeviceApiMappersTest {
       assertEquals("1".repeat(32), app.obb?.main?.fileName)
     }
 
+  // The package names folders on the device, among them the one an app's expansion files
+  // are put in - and emptied first. Only what a package can be called is one.
+  @ParameterizedTest(name = "[{0}]")
+  @ValueSource(strings = ["../../Download", "com.my/defense", "com.my defense", ".", "..", "a"])
+  fun `An app whose package could not be one is no app`(packageName: String) = scenario {
+    m Given "a detail and a summary that come with something that is no package name"
+    val odd = detail.copy(packageName = packageName)
+    val oddSummary = summary.copy(packageName = packageName)
+
+    m When "they are mapped"
+    val app = odd.toApp(storeName = "a-store")
+    val listed = oddSummary.toApp(storeName = "a-store")
+
+    m Then "there is no app"
+    assertNull(app)
+    assertNull(listed)
+  }
+
   @Test
   fun `A detail without artifacts has nothing to install with`() = scenario {
     m Given "a detail as the Play catalog sends it, with no version and no artifacts"
