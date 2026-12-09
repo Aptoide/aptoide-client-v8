@@ -37,6 +37,7 @@ internal class AppViewRouteTest {
       utmContent = "x",
       utmSource = "s",
       isGamified = true,
+      opensByPackage = true,
     )
 
     m Then "every parameter follows the previous one with a single separator"
@@ -67,11 +68,23 @@ internal class AppViewRouteTest {
     m Given "a card of a v7 list, which knows the id and the package of its app"
     val source = AppSource.of(appId = 42, packageName = "com.example.game")
 
-    m When "its appview route is built"
-    val route = buildAppViewRoute(appSource = source)
+    m When "its appview route is built on a build that opens apps by package"
+    val route = buildAppViewRoute(appSource = source, opensByPackage = true)
 
     m Then "the id stays the source and the package follows the other parameters"
     assertEquals("app/app_id=42?is_gamified=false&app_package=com.example.game", route)
+  }
+
+  @Test
+  fun `A build that does not open by package says the id alone`() = scenario {
+    m Given "a card of a v7 list, which knows the id and the package of its app"
+    val source = AppSource.of(appId = 42, packageName = "com.example.game")
+
+    m When "its appview route is built on a build that opens apps by id, as the Play build"
+    val route = buildAppViewRoute(appSource = source, opensByPackage = false)
+
+    m Then "the route is the one it always was"
+    assertEquals("app/app_id=42?is_gamified=false", route)
   }
 
   @Test

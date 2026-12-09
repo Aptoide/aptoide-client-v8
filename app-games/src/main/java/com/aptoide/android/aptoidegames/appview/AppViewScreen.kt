@@ -257,11 +257,16 @@ fun buildAppViewRoute(
   utmMedium: String? = "",
   utmContent: String? = "",
   utmSource: String? = "",
-  isGamified: Boolean = false
+  isGamified: Boolean = false,
+  opensByPackage: Boolean = APPVIEW_OPENS_BY_PACKAGE,
 ): String =
   appViewRouteTo(appSource, utmCampaign, utmMedium, utmContent, utmSource, isGamified)
-    // An app named by its v7 id says its package too: the new services know no ids
-    .withParameter(APP_PACKAGE, appSource.packageName.takeIf { appSource.hasV7Id() })
+    // Where apps open by package, one named by its v7 id says its package too: the new
+    // services know no ids. Elsewhere the route is the one it always was
+    .withParameter(
+      APP_PACKAGE,
+      appSource.packageName.takeIf { opensByPackage && appSource.hasV7Id() },
+    )
 
 // A link kept outside the app, in a notification, names no package beside the id: the
 // pattern it is matched against knows no such parameter
@@ -297,6 +302,11 @@ fun AppViewScreen(
   isGamified: Boolean
 ) {
   val (baseUiState, reload) = rememberApp(source = source)
+  // What was read is kept for as long as the app runs, and an app that was not to be had has
+  // no retry: it is asked for again each time its screen is entered, as it may be by now
+  LaunchedEffect(Unit) {
+    if (baseUiState is AppUiState.Unavailable) reload()
+  }
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
 

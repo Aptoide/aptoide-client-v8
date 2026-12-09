@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.appview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.aptoide.android.aptoidegames.newservices.Surface
@@ -24,20 +25,32 @@ internal class AppViewSourceResolver(
   @Inject
   constructor(surfaces: SurfaceBackend) : this(surfaces, APPVIEW_OPENS_BY_PACKAGE)
 
-  /** The source to open, when it does not depend on where the app view reads from. */
-  fun settled(source: String, packageName: String?): String? =
-    source.takeUnless {
-      opensByPackage && !packageName.isNullOrBlank() && source.startsWith(V7_ID)
-    }
+  /**
+   * The source to open, when it can be told without waiting: always, but for an app named by
+   * id whose package is known, before the app view's switch was first read.
+   */
+  fun settled(source: String, packageName: String?): String? {
+    if (!mayOpenByPackage(source, packageName)) return source
+    return surfaces.decided(Surface.APP_VIEW)?.let { source.orByPackage(packageName, it) }
+  }
 
   /** The source to open: [source], or [packageName] in its place. May wait for the config. */
-  suspend fun resolve(source: String, packageName: String?): String =
-    settled(source, packageName)
-      ?: if (surfaces.readsV1(Surface.APP_VIEW)) "$PACKAGE_NAME$packageName" else source
+  suspend fun resolve(source: String, packageName: String?): String {
+    if (!mayOpenByPackage(source, packageName)) return source
+    return source.orByPackage(packageName, surfaces.readsV1(Surface.APP_VIEW))
+  }
+
+  // The package ends up in the path of a request, so only what a package can be called counts
+  private fun mayOpenByPackage(source: String, packageName: String?) =
+    opensByPackage && source.startsWith(V7_ID) && packageName?.matches(A_PACKAGE) == true
+
+  private fun String.orByPackage(packageName: String?, readsV1: Boolean) =
+    if (readsV1) "$PACKAGE_NAME$packageName" else this
 
   private companion object {
     const val V7_ID = "app_id="
     const val PACKAGE_NAME = "package_name="
+    val A_PACKAGE = Regex("[A-Za-z0-9_.]+")
   }
 }
 
@@ -48,16 +61,15 @@ internal class AppViewSourceInjectionsProvider @Inject constructor(
 
 /**
  * The source to open the app view with, null while the config that decides it is awaited:
- * only on a first launch, and only for an app named by id whose package is known.
+ * only until the app view's switch was first read, and only for an app named by id whose
+ * package is known.
  */
 @Composable
 internal fun rememberAppViewSource(source: String, packageName: String?): String? {
   val resolver = hiltViewModel<AppViewSourceInjectionsProvider>().resolver
-  return produceState(
-    initialValue = resolver.settled(source, packageName),
-    source,
-    packageName,
-  ) {
+  val settled = remember(source, packageName) { resolver.settled(source, packageName) }
+  if (settled != null) return settled
+  return produceState<String?>(initialValue = null, source, packageName) {
     value = resolver.resolve(source, packageName)
   }.value
 }

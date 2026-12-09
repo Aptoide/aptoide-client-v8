@@ -6,6 +6,7 @@ import com.aptoide.android.aptoidegames.newservices.Surface
 import com.aptoide.android.aptoidegames.newservices.SurfaceBackend
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -101,6 +102,64 @@ internal class AppViewSourceResolverTest {
     m Then "the id is what it is opened by, and no flag was read"
     assertEquals("app_id=42", source)
     assertTrue(asked.isEmpty())
+  }
+
+  // The hint ends up in the path of a request: only what a package can be called is taken
+  @ParameterizedTest(name = "[{0}]")
+  @ValueSource(strings = ["com.example/../other", "com.example game", "com.example?x=1", "a=b"])
+  fun `A package that could not be one is not opened by`(packageName: String) = coScenario {
+    m Given "a build that opens by package, with the app view on the new services"
+    val resolver = resolver(readsV1 = true)
+
+    m When "an app is opened by its v7 id, with something that is no package name beside it"
+    val source = resolver.resolve(source = "app_id=42", packageName = packageName)
+
+    m Then "the id is what it is opened by"
+    assertEquals("app_id=42", source)
+  }
+
+  // The screen draws with what is settled and waits only for what is not: once the switch
+  // was read, an app opens without a moment of loading in between
+
+  @Test
+  fun `Before the switch was read, an app opened by id is not settled`() = coScenario {
+    m Given "a build that opens by package, whose config nobody has asked yet"
+    val resolver = resolver(readsV1 = true)
+
+    m When "the screen asks what is settled for an app opened by id, its package known"
+    val settled = resolver.settled(source = "app_id=42", packageName = "com.example.game")
+
+    m Then "nothing is: the config decides"
+    assertNull(settled)
+  }
+
+  @Test
+  fun `Once the switch was read, an app opened by id is settled at once`() = coScenario {
+    m Given "two builds that open by package, one reading v1 and one v7, both asked once"
+    val onV1 = resolver(readsV1 = true)
+    val onV7 = resolver(readsV1 = false)
+    onV1.resolve(source = "app_id=1", packageName = "com.first.game")
+    onV7.resolve(source = "app_id=1", packageName = "com.first.game")
+
+    m When "the screen asks what is settled for the next app"
+    val byPackage = onV1.settled(source = "app_id=42", packageName = "com.example.game")
+    val byId = onV7.settled(source = "app_id=42", packageName = "com.example.game")
+
+    m Then "each is, with no wait: the package on v1, the id on v7"
+    assertEquals("package_name=com.example.game", byPackage)
+    assertEquals("app_id=42", byId)
+  }
+
+  @Test
+  fun `An app not opened by id is settled whatever the switch`() = coScenario {
+    m Given "a build that opens by package, whose config nobody has asked yet"
+    val resolver = resolver(readsV1 = true)
+
+    m When "the screen asks what is settled for an app opened by package"
+    val settled = resolver.settled(source = "package_name=com.example.game", packageName = null)
+
+    m Then "it is the source it came with"
+    assertEquals("package_name=com.example.game", settled)
   }
 
   private fun resolver(readsV1: Boolean) = AppViewSourceResolver(

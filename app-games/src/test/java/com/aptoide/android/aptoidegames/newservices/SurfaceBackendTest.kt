@@ -306,4 +306,52 @@ internal class SurfaceBackendTest {
     assertTrue("serach" in failure!!.message!!)
     assertTrue("appview" in failure.message!!)
   }
+
+  // A screen that only needs the answer when there already is one must not wait for it
+
+  @Test
+  fun `A surface nobody has asked about is not decided yet`() = scenario {
+    m Given "a backend whose config has not been read"
+    val backend = SurfaceBackend(object : FeatureFlags {}, forced = null)
+
+    m When "it is asked what is decided for the app view"
+    val decided = backend.decided(Surface.APP_VIEW)
+
+    m Then "nothing is"
+    assertNull(decided)
+  }
+
+  @Test
+  fun `A surface that was read stays decided, without the config`() = coScenario {
+    m Given "a backend that read the app view's switch as v7"
+    val backend = SurfaceBackend(
+      object : FeatureFlags {
+        override suspend fun getFlag(key: String, default: Boolean) = false
+      },
+      forced = null,
+    )
+    backend.readsV1(Surface.APP_VIEW)
+
+    m When "it is asked what is decided, for that surface and for another"
+    val appView = backend.decided(Surface.APP_VIEW)
+    val search = backend.decided(Surface.SEARCH)
+
+    m Then "the app view is decided as v7, and search is still open"
+    assertEquals(false, appView)
+    assertNull(search)
+  }
+
+  @Test
+  fun `A build told which surfaces read the new services has every one decided`() = scenario {
+    m Given "a build told that only the app view reads the new services"
+    val backend = SurfaceBackend(object : FeatureFlags {}, forced = setOf(Surface.APP_VIEW))
+
+    m When "it is asked what is decided"
+    val appView = backend.decided(Surface.APP_VIEW)
+    val search = backend.decided(Surface.SEARCH)
+
+    m Then "both are, as it was told"
+    assertEquals(true, appView)
+    assertEquals(false, search)
+  }
 }

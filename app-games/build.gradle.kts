@@ -403,13 +403,17 @@ androidComponents {
       )
     )
     // Empty for CI and the releases, which leave each surface to the remote config. A local
-    // build passes -Pv1Surfaces=appview,search (or none) to read those surfaces, and only
-    // those, from the new services, so that either side can be checked on a device
+    // debug build passes -Pv1Surfaces=appview,search (or none) to read those surfaces, and
+    // only those, from the new services, so that either side can be checked on a device.
+    // A release build never takes it: there the remote config must stay the one switch
+    val v1Surfaces = project.findProperty("v1Surfaces")?.toString().orEmpty()
+      .takeIf { variant.buildType == "debug" }
+      .orEmpty()
     variant.buildConfigFields?.put(
       "V1_SURFACES",
       com.android.build.api.variant.BuildConfigField(
         type = "String",
-        value = "\"${project.findProperty("v1Surfaces")?.toString().orEmpty()}\"",
+        value = "\"$v1Surfaces\"",
         comment = "Surfaces a local build reads from the new services"
       )
     )

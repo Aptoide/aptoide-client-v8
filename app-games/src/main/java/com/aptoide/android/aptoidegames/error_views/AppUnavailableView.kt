@@ -35,10 +35,14 @@ fun AppUnavailableView(
     // The reason is the service's own words, in the language asked for when it has them
     subtitle = (reason as? AppUnavailable.Removed)?.reason
       ?.takeIf { it.isNotBlank() }
-      ?.translateOrKeep(LocalContext.current),
+      ?.translateOrKeep(LocalContext.current)
+      ?.take(REASON_MAX_LENGTH),
     actionTitle = stringResource(R.string.go_back_button),
   )
 }
+
+// A reason is a sentence or two; whatever else the service sends, the screen stays a screen
+private const val REASON_MAX_LENGTH = 300
 
 @PreviewDark
 @Composable

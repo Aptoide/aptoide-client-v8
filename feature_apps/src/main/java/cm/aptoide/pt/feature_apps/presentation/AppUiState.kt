@@ -1,8 +1,8 @@
 package cm.aptoide.pt.feature_apps.presentation
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import java.io.IOException
 

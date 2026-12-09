@@ -4,6 +4,7 @@ import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import com.aptoide.android.aptoidegames.BuildConfig
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -47,13 +48,20 @@ internal class SurfaceBackend(
     this(featureFlags, forcedSurfaces(BuildConfig.V1_SURFACES))
 
   private val mutex = Mutex()
-  private val decided = mutableMapOf<Surface, Boolean>()
+  private val decided = ConcurrentHashMap<Surface, Boolean>()
+
+  /**
+   * What is already decided for [surface], or null while nobody has asked: for a caller that
+   * cannot wait, and only needs to when there is no answer yet.
+   */
+  fun decided(surface: Surface): Boolean? = forced?.let { surface in it } ?: decided[surface]
 
   /** Whether [surface] reads the new services. False sends it to v7. */
   suspend fun readsV1(surface: Surface): Boolean {
     forced?.let { return surface in it }
     return mutex.withLock {
-      decided.getOrPut(surface) { featureFlags.getFlag(surface.key, default = true) }
+      decided[surface]
+        ?: featureFlags.getFlag(surface.key, default = true).also { decided[surface] = it }
     }
   }
 }
