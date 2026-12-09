@@ -114,6 +114,7 @@ import com.aptoide.android.aptoidegames.editorial.EditorialsViewCardLarge
 import com.aptoide.android.aptoidegames.editorial.buildEditorialRoute
 import com.aptoide.android.aptoidegames.editorial.relatedEditorialsCardViewModel
 import com.aptoide.android.aptoidegames.editorial.rememberRelatedEditorials
+import com.aptoide.android.aptoidegames.error_views.AppUnavailableView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.SmallEmptyView
@@ -385,6 +386,11 @@ fun MainAppViewView(
 
     is AppUiState.NoConnection -> NoConnectionView(onRetryClick = noNetworkReload)
     is AppUiState.Error -> GenericErrorView(reload)
+    is AppUiState.Unavailable -> AppUnavailableView(
+      reason = uiState.reason,
+      onBackClick = navigateBack,
+    )
+
     is AppUiState.Loading -> LoadingView()
   }
 }

@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import java.io.IOException
 
 class AppViewModel(
   private val appMetaUseCase: AppMetaUseCase,
@@ -37,12 +36,7 @@ class AppViewModel(
         viewModelState.update { AppUiState.Idle(app) }
       } catch (e: Throwable) {
         Timber.w(e)
-        viewModelState.update {
-          when (e) {
-            is IOException -> AppUiState.NoConnection
-            else -> AppUiState.Error
-          }
-        }
+        viewModelState.update { e.toAppUiState() }
       }
     }
   }

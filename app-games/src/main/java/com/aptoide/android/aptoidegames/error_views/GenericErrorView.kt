@@ -38,6 +38,7 @@ fun errorContentColor(): Color =
  * @param imageVector the illustration above the text; null draws none and centres the text
  * (an answer that is not a malfunction, such as Play & Earn's anti-fraud responses).
  * @param onRetryClick null for an error that retrying cannot fix: no Retry button is drawn.
+ * @param actionTitle what the button says, for an error whose one way out is not a retry.
  * @param contentColor the title and subtitle colour; it must read on the caller's background.
  */
 @Composable
@@ -48,6 +49,7 @@ fun ErrorView(
   onRetryClick: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
   contentColor: Color = errorContentColor(),
+  actionTitle: String = stringResource(id = R.string.retry_button),
 ) {
   Box(modifier = modifier) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -91,9 +93,12 @@ fun ErrorView(
       Spacer(modifier = Modifier.weight(24f))
       onRetryClick?.let {
         PaddedRow(sideWeight = 16f) {
-          RetryButton(
+          PrimaryButton(
             onClick = it,
-            modifier = Modifier.weight(328f)
+            modifier = Modifier
+              .weight(328f)
+              .fillMaxWidth(),
+            title = actionTitle,
           )
         }
       }
@@ -112,6 +117,7 @@ fun ErrorView(
  * @param onRetryClick null hides the Retry button.
  * @param title and [subtitle] replace the generic text, for an error with its own message.
  * @param contentColor the text and illustration outline colour; see [ErrorView].
+ * @param actionTitle what the button says; see [ErrorView].
  */
 @Composable
 fun GenericErrorView(
@@ -120,6 +126,7 @@ fun GenericErrorView(
   title: String = stringResource(R.string.error_message_generic_title),
   subtitle: String? = stringResource(R.string.error_message_generic_body),
   contentColor: Color = errorContentColor(),
+  actionTitle: String = stringResource(id = R.string.retry_button),
 ) {
   ErrorView(
     imageVector = getGenericError(Palette.Primary, Palette.GreyLight, contentColor),
@@ -128,6 +135,7 @@ fun GenericErrorView(
     onRetryClick = onRetryClick,
     modifier = modifier,
     contentColor = contentColor,
+    actionTitle = actionTitle,
   )
 }
 

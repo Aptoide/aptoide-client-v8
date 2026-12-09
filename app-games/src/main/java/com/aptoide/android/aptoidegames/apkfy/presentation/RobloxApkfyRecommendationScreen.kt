@@ -109,7 +109,8 @@ fun RobloxApkfyRecommendationScreen() = ScreenData.withAnalytics(
               )
 
               AppUiState.Error,
-              AppUiState.NoConnection -> GenericErrorView(navigateBack)
+              AppUiState.NoConnection,
+              is AppUiState.Unavailable -> GenericErrorView(navigateBack)
 
               AppUiState.Loading -> Unit
             }

@@ -402,6 +402,11 @@
   <string name="apkfy_multi_install_highlighted_game_short">Top Played</string>
   <string name="apkfy_multi_install_auto_open">Opens automatically when installation is complete.</string>
   <string name="appview_auto_open_when_ready">Auto-open when ready</string>
+  <string name="appview_unavailable_removed_title">This app is no longer available</string>
+  <string name="appview_unavailable_country_title">This app isn\'t available in your country</string>
+  <string name="appview_unavailable_age_title">This app is for ages %1$d and up</string>
+  <string name="appview_unavailable_age_unknown_title">This app is age-restricted</string>
+  <string name="appview_unavailable_not_found_title">We couldn\'t find this app</string>
 
   <string name="play_and_earn_exclusive_offer">Exclusive offer</string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[You earned <1>%1$s</1> in %2$s!]]></string>
