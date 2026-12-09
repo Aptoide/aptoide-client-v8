@@ -45,7 +45,13 @@ val generatedDeviceApi = layout.buildDirectory.dir("generated/openapi/device")
 val generateDeviceApi = tasks.register<GenerateTask>("generateDeviceApi") {
   generatorName = "kotlin"
   library = "jvm-retrofit2"
-  inputSpec = prepareDeviceSpec.flatMap { it.output }
+  // As an encoded URI and not as a file: the generator resolves references against the
+  // location of the spec and refuses a path with a space in it, which the CI workspace has
+  val preparedSpec = prepareDeviceSpec.flatMap { it.output }
+  inputs.file(preparedSpec)
+    .withPropertyName("preparedSpec")
+    .withPathSensitivity(PathSensitivity.NONE)
+  remoteInputSpec = preparedSpec.map { it.asFile.toURI().toASCIIString() }
   outputDir = generatedDeviceApi
   packageName = generatedPackage
   apiPackage = "$generatedPackage.api"
