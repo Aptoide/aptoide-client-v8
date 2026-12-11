@@ -115,6 +115,7 @@ import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.search.SearchType
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
+import java.net.URLEncoder
 
 private const val QUERY = "query"
 
@@ -122,8 +123,18 @@ private const val searchRoute = "search?$QUERY={$QUERY}"
 
 private const val TAG = "search"
 
+/**
+ * The route of the search of [query], or of the search screen with nothing searched. The
+ * term travels percent-encoded: as it is typed, or as the service names it, it can hold the
+ * characters a route gives a meaning to ("&", "#", "?", "%"), which would cut it short.
+ */
 fun buildSearchRoute(query: String? = null): String =
-  searchRoute.replace("{$QUERY}", query.toString())
+  searchRoute.replace("{$QUERY}", query?.percentEncoded().toString())
+
+// Navigation decodes an argument with Uri.decode, which keeps "+" literal: a space has to
+// travel as %20, not as the "+" that URLEncoder writes
+private fun String.percentEncoded(): String =
+  URLEncoder.encode(this, Charsets.UTF_8.name()).replace("+", "%20")
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun searchScreen() = ScreenData.withAnalytics(
@@ -349,13 +360,11 @@ fun SearchView(
           )
         } else {
           SearchResultsView(
-            searchResults = uiState.searchResults,
+            results = uiState,
             searchValue = searchValue,
             onItemClick = onItemClick,
             onItemInstallStarted = onItemInstallStarted,
             sponsoredApp = sponsoredApp,
-            hasMore = uiState.hasMore,
-            loadingMore = uiState.loadingMore,
             onLoadMore = onLoadMore,
             navigate = navigate,
           )
@@ -777,17 +786,23 @@ internal fun nearsItsEnd(lastVisibleIndex: Int?, totalItems: Int): Boolean =
 
 private const val ROWS_AHEAD = 5
 
+/**
+ * Whether the list asks by itself for the results after the ones it shows. Not after a read
+ * of them failed: then it shows a way to ask again, and leaves it to the user.
+ */
+internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
+  nearsItsEnd && hasMore && !loadingMore && !loadMoreFailed
+
 @Composable fun SearchResultsView(
-  searchResults: List<App>,
+  results: SearchUiState.Results,
   searchValue: String,
   onItemClick: (Int, App) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   sponsoredApp: RTBApp? = null,
-  hasMore: Boolean = false,
-  loadingMore: Boolean = false,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
 ) {
+  val searchResults = results.searchResults
   val listState = rememberLazyListState()
   val nearsItsEnd by remember(listState) {
     derivedStateOf {
@@ -795,10 +810,10 @@ private const val ROWS_AHEAD = 5
       nearsItsEnd(layout.visibleItemsInfo.lastOrNull()?.index, layout.totalItemsCount)
     }
   }
-  // Asked again when results landed and the end is still near, as a page can bring few of
-  // them. One that failed is not asked for again until the list moves: the keys are the same
-  LaunchedEffect(nearsItsEnd, searchResults.size, hasMore) {
-    if (nearsItsEnd && hasMore) onLoadMore()
+  // Run again whenever the results change, so that a page that landed with the end still
+  // near, having brought few results or a list started over, is followed by the next
+  LaunchedEffect(nearsItsEnd, results) {
+    if (results.asksForMore(nearsItsEnd)) onLoadMore()
   }
 
   LazyColumn(
@@ -879,15 +894,22 @@ private const val ROWS_AHEAD = 5
       }
     }
 
-    if (loadingMore) {
-      item(key = "loading-more") {
+    if (results.loadingMore || results.loadMoreFailed) {
+      item(key = "more-results") {
         Box(
           modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 16.dp),
           contentAlignment = Alignment.Center,
         ) {
-          IndeterminateCircularLoading(size = 32.dp, color = Palette.Primary)
+          if (results.loadingMore) {
+            IndeterminateCircularLoading(size = 32.dp, color = Palette.Primary)
+          } else {
+            PrimarySmallOutlinedButton(
+              onClick = onLoadMore,
+              title = stringResource(R.string.retry_button),
+            )
+          }
         }
       }
     }

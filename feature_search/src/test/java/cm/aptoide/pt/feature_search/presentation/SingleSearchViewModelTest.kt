@@ -228,22 +228,69 @@ internal class SingleSearchViewModelTest {
     }
 
   @Test
-  fun `A next page that fails leaves the list as it was, to be asked for again`() = scenario {
-    m Given "the first page on screen and a second one that fails once"
-    val pages = Pages(page("a", next = "2"), page("b"), failing = "2" to IOException("timeout"))
+  fun `A next page that fails leaves the list as it was, saying so, to be asked for again`() =
+    scenario {
+      m Given "the first page on screen and a second one that fails once"
+      val pages =
+        Pages(page("a", next = "2"), page("b"), failing = "2" to IOException("timeout"))
+      val viewModel = SingleSearchViewModel("clash", SearchUseCase(Searches(pages)))
+      viewModel.loadResults()
+
+      m When "the list asks for more, and again once the connection is back"
+      viewModel.loadMore()
+      val afterFailure = viewModel.uiState.value
+      pages.failing = null
+      viewModel.loadMore()
+
+      m Then "the list stayed, said its next page failed, and the same page was read again"
+      assertEquals(results("a", hasMore = true, loadMoreFailed = true), afterFailure)
+      assertEquals(results("a", "b"), viewModel.uiState.value)
+      assertEquals(listOf(null, "2", "2"), pages.asked)
+    }
+
+  @Test
+  fun `While a failed page is read again the list shows it loading, not failed`() = scenario {
+    m Given "a list whose second page failed, and now waits"
+    val gate = CompletableDeferred<Unit>()
+    val pages = Pages(
+      page("a", next = "2"), page("b"),
+      holdAt = "2" to gate,
+      failing = "2" to IOException("timeout"),
+    )
     val viewModel = SingleSearchViewModel("clash", SearchUseCase(Searches(pages)))
     viewModel.loadResults()
-
-    m When "the list asks for more, and again once the connection is back"
+    gate.complete(Unit)
     viewModel.loadMore()
-    val afterFailure = viewModel.uiState.value
+
+    m When "it is asked for again"
     pages.failing = null
     viewModel.loadMore()
 
-    m Then "the list stayed, still with more to come, and the same page was read again"
-    assertEquals(results("a", hasMore = true), afterFailure)
+    m Then "the failure is gone from the list"
     assertEquals(results("a", "b"), viewModel.uiState.value)
     assertEquals(listOf(null, "2", "2"), pages.asked)
+  }
+
+  @Test
+  fun `A search asked for again while its first page is on its way is read once`() = scenario {
+    m Given "a search whose first page is on its way"
+    val gate = CompletableDeferred<Unit>()
+    val pages = Pages(page("a", next = "2"), page("b"), holdAt = null to gate)
+    val searches = Searches(pages)
+    val viewModel = SingleSearchViewModel("clash", SearchUseCase(searches))
+    viewModel.loadResults()
+
+    m When "the results are asked for again before it lands, and then the next page"
+    viewModel.loadResults()
+    val waiting = viewModel.uiState.value
+    gate.complete(Unit)
+    viewModel.loadMore()
+
+    m Then "one search was made, kept once, and its pages follow one another"
+    assertEquals(SearchUiState.ResultsLoading, waiting)
+    assertEquals(results("a", "b"), viewModel.uiState.value)
+    assertEquals(listOf(null, "2"), pages.asked)
+    assertEquals(listOf("clash"), searches.history)
   }
 
   @Test
@@ -327,7 +374,8 @@ internal class SingleSearchViewModelTest {
     vararg packages: String,
     hasMore: Boolean = false,
     loadingMore: Boolean = false,
-  ) = Shown(packages.toList(), hasMore, loadingMore)
+    loadMoreFailed: Boolean = false,
+  ) = Shown(packages.toList(), hasMore, loadingMore, loadMoreFailed)
 
   private fun failure(status: Int) = DeviceApiException.Generic(status, "failed")
 
@@ -336,13 +384,19 @@ internal class SingleSearchViewModelTest {
     val packages: List<String>,
     val hasMore: Boolean,
     val loadingMore: Boolean,
+    val loadMoreFailed: Boolean,
   )
 
   private fun assertEquals(expected: Shown, actual: SearchUiState) {
     val results = assertInstanceOf(SearchUiState.Results::class.java, actual)
     assertEquals(
       expected,
-      Shown(results.searchResults.map { it.packageName }, results.hasMore, results.loadingMore),
+      Shown(
+        packages = results.searchResults.map { it.packageName },
+        hasMore = results.hasMore,
+        loadingMore = results.loadingMore,
+        loadMoreFailed = results.loadMoreFailed,
+      ),
     )
   }
 
@@ -365,7 +419,8 @@ internal class SingleSearchViewModelTest {
     val asked = mutableListOf<String?>()
     private var refused = false
 
-    val pager = Pager { cursor -> load(cursor).map { apps(it).single() } }
+    /** A reader of its own for every search made, each starting at the first page. */
+    fun pager() = Pager { cursor -> load(cursor).map { apps(it).single() } }
 
     private suspend fun load(cursor: String?): Page<String> {
       if (cursor == null && refused) return afterRefusal!!
@@ -394,7 +449,7 @@ internal class SingleSearchViewModelTest {
       emit(whole)
     }
 
-    override suspend fun searchPager(keyword: String): Pager<App>? = pages?.pager
+    override suspend fun searchPager(keyword: String): Pager<App>? = pages?.pager()
 
     override fun getSearchHistory(): Flow<List<String>> = flowOf(emptyList())
 

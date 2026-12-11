@@ -10,6 +10,7 @@ import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import cm.aptoide.pt.feature_search.domain.usecase.SearchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
@@ -29,6 +30,9 @@ class SingleSearchViewModel(
 
   // Set once the backend says it serves this search in pages
   private var pagedResults: PagedSearchResults? = null
+
+  // The read of the first results, while it is under way
+  private var firstRead: Job? = null
 
   private val viewModelState = MutableStateFlow<SearchUiState>(SearchUiState.FirstLoading)
 
@@ -92,14 +96,14 @@ class SingleSearchViewModel(
 
   /**
    * Reads the results after the ones shown, when there are any and none are on their way
-   * already: for the list to call as it nears its end. A failure leaves the list as it is,
-   * and the next call asks for the same results again.
+   * already: for the list to call as it nears its end. A failure leaves the list as it is
+   * and says so in it, and the next call asks for the same results again.
    */
   fun loadMore() {
     val paged = pagedResults ?: return
     val shown = resultsState as? SearchUiState.Results ?: return
     if (!shown.hasMore || shown.loadingMore) return
-    remember(shown.copy(loadingMore = true))
+    remember(shown.copy(loadingMore = true, loadMoreFailed = false))
     viewModelScope.launch {
       val next = try {
         paged.more()
@@ -107,7 +111,7 @@ class SingleSearchViewModel(
         throw e
       } catch (e: Exception) {
         e.printStackTrace()
-        shown
+        shown.copy(loadMoreFailed = true)
       }
       remember(next)
     }
@@ -123,7 +127,10 @@ class SingleSearchViewModel(
   private fun fetchResults() {
     if (query != null) {
       viewModelState.update { SearchUiState.ResultsLoading }
-      viewModelScope.launch {
+      // Asked for again before it landed: the read under way answers. A second one would
+      // leave the list of one search to be continued by the pages of the other
+      if (firstRead?.isActive == true) return
+      firstRead = viewModelScope.launch {
         val paged = try {
           searchUseCase.searchPager(query)?.let(::PagedSearchResults)
         } catch (e: CancellationException) {

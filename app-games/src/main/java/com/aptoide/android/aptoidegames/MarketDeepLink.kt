@@ -4,7 +4,6 @@ import cm.aptoide.pt.feature_apps.domain.AppSource
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.search.presentation.buildSearchRoute
 import java.net.URLDecoder
-import java.net.URLEncoder
 
 private const val MARKET_PREFIX = "market://"
 private const val DETAILS_HOST = "details"
@@ -45,7 +44,7 @@ fun marketUriToDeepLink(
       ?.trim()
       ?.take(MAX_SEARCH_QUERY_LENGTH)
       ?.takeIf(String::isNotEmpty)
-      ?.let { scheme + buildSearchRoute(it.percentEncoded()) }
+      ?.let { scheme + buildSearchRoute(it) }
 
     else -> null
   }
@@ -62,8 +61,3 @@ private fun parseQuery(query: String): Map<String, String> = buildMap {
 
 private fun String.formDecoded(): String =
   runCatching { URLDecoder.decode(this, Charsets.UTF_8.name()) }.getOrDefault(this)
-
-// Navigation decodes deep-link arguments with Uri.decode, which keeps "+" literal; a space must
-// therefore travel as %20, not as the form-encoding "+" that URLEncoder produces.
-private fun String.percentEncoded(): String =
-  URLEncoder.encode(this, Charsets.UTF_8.name()).replace("+", "%20")
