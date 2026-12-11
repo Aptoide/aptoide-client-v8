@@ -3,13 +3,13 @@ package cm.aptoide.pt.feature_apps.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.feature_apps.domain.AppMetaUseCase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import java.io.IOException
 
 class AppViewModel(
   private val appMetaUseCase: AppMetaUseCase,
@@ -35,14 +35,12 @@ class AppViewModel(
       try {
         val app = appMetaUseCase.getMetaInfo(source = source)
         viewModelState.update { AppUiState.Idle(app) }
+      } catch (e: CancellationException) {
+        // Nobody's error: whoever asked is gone
+        throw e
       } catch (e: Throwable) {
         Timber.w(e)
-        viewModelState.update {
-          when (e) {
-            is IOException -> AppUiState.NoConnection
-            else -> AppUiState.Error
-          }
-        }
+        viewModelState.update { e.toAppUiState() }
       }
     }
   }

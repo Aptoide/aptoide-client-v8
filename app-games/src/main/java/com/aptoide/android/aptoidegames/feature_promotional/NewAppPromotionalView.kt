@@ -70,7 +70,8 @@ fun NewAppPromotionalView(
         Spacer(Modifier.size(spaceBy.dp))
       }
       is AppUiState.NoConnection,
-      is AppUiState.Error -> Unit
+      is AppUiState.Error,
+      is AppUiState.Unavailable -> Unit
     }
   }
 }

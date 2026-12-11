@@ -17,7 +17,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import cm.aptoide.pt.extensions.PreviewDark
-import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
@@ -27,17 +26,18 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
- * The text colour of an error drawn on the app's usual screen background. A screen with a
- * background of its own (the redeem flow's gradient) passes the colour that reads on it.
+ * The text colour of an error drawn on the app's usual screen background, in every brand and
+ * theme: [Palette.White] is the colour that reads on it (dark in Vanilla's light theme). A
+ * screen with a background of its own (the redeem flow's gradient) passes its own colour.
  */
 @Composable
-fun errorContentColor(): Color =
-  if (BuildConfig.FLAVOR_brand == "vanilla") Palette.Black else Palette.White
+fun errorContentColor(): Color = Palette.White
 
 /**
  * @param imageVector the illustration above the text; null draws none and centres the text
  * (an answer that is not a malfunction, such as Play & Earn's anti-fraud responses).
  * @param onRetryClick null for an error that retrying cannot fix: no Retry button is drawn.
+ * @param actionTitle what the button says, for an error whose one way out is not a retry.
  * @param contentColor the title and subtitle colour; it must read on the caller's background.
  */
 @Composable
@@ -48,6 +48,7 @@ fun ErrorView(
   onRetryClick: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
   contentColor: Color = errorContentColor(),
+  actionTitle: String = stringResource(id = R.string.retry_button),
 ) {
   Box(modifier = modifier) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -91,9 +92,12 @@ fun ErrorView(
       Spacer(modifier = Modifier.weight(24f))
       onRetryClick?.let {
         PaddedRow(sideWeight = 16f) {
-          RetryButton(
+          PrimaryButton(
             onClick = it,
-            modifier = Modifier.weight(328f)
+            modifier = Modifier
+              .weight(328f)
+              .fillMaxWidth(),
+            title = actionTitle,
           )
         }
       }
@@ -112,6 +116,7 @@ fun ErrorView(
  * @param onRetryClick null hides the Retry button.
  * @param title and [subtitle] replace the generic text, for an error with its own message.
  * @param contentColor the text and illustration outline colour; see [ErrorView].
+ * @param actionTitle what the button says; see [ErrorView].
  */
 @Composable
 fun GenericErrorView(
@@ -120,6 +125,7 @@ fun GenericErrorView(
   title: String = stringResource(R.string.error_message_generic_title),
   subtitle: String? = stringResource(R.string.error_message_generic_body),
   contentColor: Color = errorContentColor(),
+  actionTitle: String = stringResource(id = R.string.retry_button),
 ) {
   ErrorView(
     imageVector = getGenericError(Palette.Primary, Palette.GreyLight, contentColor),
@@ -128,6 +134,7 @@ fun GenericErrorView(
     onRetryClick = onRetryClick,
     modifier = modifier,
     contentColor = contentColor,
+    actionTitle = actionTitle,
   )
 }
 

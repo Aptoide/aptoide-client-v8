@@ -114,6 +114,7 @@ import com.aptoide.android.aptoidegames.editorial.EditorialsViewCardLarge
 import com.aptoide.android.aptoidegames.editorial.buildEditorialRoute
 import com.aptoide.android.aptoidegames.editorial.relatedEditorialsCardViewModel
 import com.aptoide.android.aptoidegames.editorial.rememberRelatedEditorials
+import com.aptoide.android.aptoidegames.error_views.AppUnavailableView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.SmallEmptyView
@@ -160,6 +161,9 @@ private const val UTM_SOURCE = "utm_source"
 private const val UTM_CONTENT = "utm_content"
 private const val IS_GAMIFIED = "is_gamified"
 
+// The package of an app opened by its v7 id, for the backend that knows no ids
+private const val APP_PACKAGE = "app_package"
+
 private val allAppViewArguments = listOf(
   navArgument(UTM_CAMPAIGN) {
     type = NavType.StringType
@@ -181,13 +185,17 @@ private val allAppViewArguments = listOf(
     type = NavType.BoolType
     defaultValue = false
   },
+  navArgument(APP_PACKAGE) {
+    type = NavType.StringType
+    nullable = true
+  },
 )
 
 const val appViewRoute =
   "${APP_PATH}/{$SOURCE}?"
 
 fun appViewScreen() = ScreenData.withAnalytics(
-  route = "$appViewRoute$UTM_MEDIUM={$UTM_MEDIUM}&$UTM_CONTENT={$UTM_CONTENT}&$UTM_SOURCE={$UTM_SOURCE}&$UTM_CAMPAIGN={$UTM_CAMPAIGN}&$IS_GAMIFIED={$IS_GAMIFIED}",
+  route = "$appViewRoute$UTM_MEDIUM={$UTM_MEDIUM}&$UTM_CONTENT={$UTM_CONTENT}&$UTM_SOURCE={$UTM_SOURCE}&$UTM_CAMPAIGN={$UTM_CAMPAIGN}&$IS_GAMIFIED={$IS_GAMIFIED}&$APP_PACKAGE={$APP_PACKAGE}",
   screenAnalyticsName = "AppView",
   arguments = allAppViewArguments,
   deepLinks = listOf(
@@ -220,18 +228,52 @@ fun appViewScreen() = ScreenData.withAnalytics(
     content = arguments.getString(UTM_CONTENT),
     navigate = navigate,
   ) { navigate ->
-    AppViewScreen(
-      source = if (isRtb || isGamified) source else source.appendIfRequired(BuildConfig.MARKET_NAME),
-      navigate = navigate,
-      navigateBack = navigateBack,
-      utmsMap = utmsMap,
-      isRtb = isRtb,
-      isGamified = isGamified
+    val opened = rememberAppViewSource(
+      source = source,
+      packageName = arguments.getString(APP_PACKAGE),
     )
+    if (opened == null) {
+      LoadingView()
+    } else {
+      AppViewScreen(
+        source = if (isRtb || isGamified) {
+          opened
+        } else {
+          opened.appendIfRequired(BuildConfig.MARKET_NAME)
+        },
+        navigate = navigate,
+        navigateBack = navigateBack,
+        utmsMap = utmsMap,
+        isRtb = isRtb,
+        isGamified = isGamified
+      )
+    }
   }
 }
 
 fun buildAppViewRoute(
+  appSource: AppSource,
+  utmCampaign: String? = "",
+  utmMedium: String? = "",
+  utmContent: String? = "",
+  utmSource: String? = "",
+  isGamified: Boolean = false,
+  opensByPackage: Boolean = APPVIEW_OPENS_BY_PACKAGE,
+): String =
+  appViewRouteTo(appSource, utmCampaign, utmMedium, utmContent, utmSource, isGamified)
+    // Where apps open by package, one named by its v7 id says its package too: the new
+    // services know no ids. Elsewhere the route is the one it always was
+    .withParameter(
+      APP_PACKAGE,
+      appSource.packageName.takeIf { opensByPackage && appSource.hasV7Id() },
+    )
+
+// A link kept outside the app, in a notification, names no package beside the id: the
+// pattern it is matched against knows no such parameter
+fun buildAppViewDeepLinkUri(appSource: AppSource) =
+  BuildConfig.DEEP_LINK_SCHEMA + appViewRouteTo(appSource)
+
+private fun appViewRouteTo(
   appSource: AppSource,
   utmCampaign: String? = "",
   utmMedium: String? = "",
@@ -248,8 +290,7 @@ fun buildAppViewRoute(
     .withParameter(UTM_SOURCE, utmSource)
     .withParameter(IS_GAMIFIED, isGamified.toString())
 
-fun buildAppViewDeepLinkUri(appSource: AppSource) =
-  BuildConfig.DEEP_LINK_SCHEMA + buildAppViewRoute(appSource)
+private fun AppSource.hasV7Id() = (appId ?: 0) > 0
 
 @Composable
 fun AppViewScreen(
@@ -261,6 +302,11 @@ fun AppViewScreen(
   isGamified: Boolean
 ) {
   val (baseUiState, reload) = rememberApp(source = source)
+  // What was read is kept for as long as the app runs, and an app that was not to be had has
+  // no retry: it is asked for again each time its screen is entered, as it may be by now
+  LaunchedEffect(Unit) {
+    if (baseUiState is AppUiState.Unavailable) reload()
+  }
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
 
@@ -350,6 +396,11 @@ fun MainAppViewView(
 
     is AppUiState.NoConnection -> NoConnectionView(onRetryClick = noNetworkReload)
     is AppUiState.Error -> GenericErrorView(reload)
+    is AppUiState.Unavailable -> AppUnavailableView(
+      reason = uiState.reason,
+      onBackClick = navigateBack,
+    )
+
     is AppUiState.Loading -> LoadingView()
   }
 }
