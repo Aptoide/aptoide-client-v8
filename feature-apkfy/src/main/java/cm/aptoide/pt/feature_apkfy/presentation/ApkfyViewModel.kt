@@ -16,10 +16,10 @@ import cm.aptoide.pt.feature_apkfy.domain.ApkfyManager
 import cm.aptoide.pt.feature_apkfy.domain.ApkfyModel
 import cm.aptoide.pt.feature_apkfy.domain.ApkfyResolution
 import cm.aptoide.pt.feature_apkfy.domain.ApkfyResolutionReporter
-import cm.aptoide.pt.feature_apkfy.domain.UnavailableReason
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.aptoide_network.di.V7Backend
 import cm.aptoide.pt.feature_apps.domain.AppMetaUseCase
+import cm.aptoide.pt.feature_apps.domain.UnavailableReason
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow

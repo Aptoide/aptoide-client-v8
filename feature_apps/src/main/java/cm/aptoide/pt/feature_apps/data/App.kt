@@ -74,6 +74,9 @@ data class File(
   val path_alt: String,
 ) {
   val fileName get() = _fileName ?: md5
+
+  /** Whether the file was given a name, and is not merely known by its checksum. */
+  val hasOwnName get() = _fileName != null
 }
 
 data class Aab(

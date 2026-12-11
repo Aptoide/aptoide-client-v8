@@ -18,6 +18,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 // A device API summary describes an app with far fewer fields than a v7 one. What the rest of
 // the app reads from the resulting App - above all where it came from and whether it installs
@@ -341,6 +343,114 @@ internal class DeviceApiMappersTest {
       assertEquals("https://dl/patch.obb", app.obb?.patch?.path)
       assertEquals(100L + 100 + 100 + 1_000 + 10, app.appSize)
     }
+
+  // An expansion file is found by the game under the name it was published with, so that
+  // name is kept. An apk is named by its checksum, as it always was.
+  @Test
+  fun `An expansion file keeps the name it was published with`() = scenario {
+    m Given "a detail whose release ships both expansion files, each with its name"
+    val artifact = ArtifactResponse(kind = ArtifactKind.APK, url = "https://dl/base.apk", sizeBytes = 100)
+    val expanded = detail.copy(
+      release = detail.release?.copy(
+        artifacts = listOf(
+          artifact.copy(md5 = "0".repeat(32)),
+          artifact.copy(
+            kind = ArtifactKind.OBB_MAIN,
+            md5 = "1".repeat(32),
+            filename = "main.135194.com.my.defense.obb",
+          ),
+          artifact.copy(
+            kind = ArtifactKind.OBB_PATCH,
+            md5 = "2".repeat(32),
+            filename = "patch.135194.com.my.defense.obb",
+          ),
+        )
+      )
+    )
+
+    m When "it is mapped"
+    val app = expanded.toApp(storeName = "a-store")!!
+
+    m Then "each expansion file is called what the service calls it"
+    assertEquals("main.135194.com.my.defense.obb", app.obb?.main?.fileName)
+    assertEquals("patch.135194.com.my.defense.obb", app.obb?.patch?.fileName)
+  }
+
+  @Test
+  fun `An apk is named by its checksum, whatever the service calls it`() = scenario {
+    m Given "a detail whose base apk and split both come with a name"
+    val artifact = ArtifactResponse(kind = ArtifactKind.APK, url = "https://dl/base.apk", sizeBytes = 100)
+    val named = detail.copy(
+      release = detail.release?.copy(
+        artifacts = listOf(
+          artifact.copy(md5 = "0".repeat(32), filename = "base.apk"),
+          artifact.copy(
+            kind = ArtifactKind.SPLIT,
+            md5 = "1".repeat(32),
+            filename = "com-my-defense-135194-config-arm64-v8a.apk",
+          ),
+        )
+      )
+    )
+
+    m When "it is mapped"
+    val app = named.toApp(storeName = "a-store")!!
+
+    m Then "both are named by the checksum the installer checks them by"
+    assertEquals("0".repeat(32), app.file.fileName)
+    assertEquals(listOf("1".repeat(32)), app.aab?.baseSplits?.map { it.file.fileName })
+  }
+
+  // The name becomes a path on the device's storage: one that is more than a file name
+  // could put the file somewhere else
+  @ParameterizedTest(name = "[{0}]")
+  @ValueSource(
+    strings = [
+      "../../../data/main.1.com.my.defense.obb",
+      "obb/main.1.com.my.defense.obb",
+      "main.1.com.my.defense.obb/",
+      "..",
+      "main 1.obb",
+      "",
+    ]
+  )
+  fun `An expansion file whose name is more than a file name is left unnamed`(name: String) =
+    scenario {
+      m Given "a detail whose expansion file comes with a name that is not a plain file name"
+      val artifact = ArtifactResponse(kind = ArtifactKind.APK, url = "https://dl/base.apk", sizeBytes = 100)
+      val odd = detail.copy(
+        release = detail.release?.copy(
+          artifacts = listOf(
+            artifact.copy(md5 = "0".repeat(32)),
+            artifact.copy(kind = ArtifactKind.OBB_MAIN, md5 = "1".repeat(32), filename = name),
+          )
+        )
+      )
+
+      m When "it is mapped"
+      val app = odd.toApp(storeName = "a-store")!!
+
+      m Then "the name is dropped, and the file is known by its checksum alone"
+      assertEquals("1".repeat(32), app.obb?.main?.fileName)
+    }
+
+  // The package names folders on the device, among them the one an app's expansion files
+  // are put in - and emptied first. Only what a package can be called is one.
+  @ParameterizedTest(name = "[{0}]")
+  @ValueSource(strings = ["../../Download", "com.my/defense", "com.my defense", ".", "..", "a"])
+  fun `An app whose package could not be one is no app`(packageName: String) = scenario {
+    m Given "a detail and a summary that come with something that is no package name"
+    val odd = detail.copy(packageName = packageName)
+    val oddSummary = summary.copy(packageName = packageName)
+
+    m When "they are mapped"
+    val app = odd.toApp(storeName = "a-store")
+    val listed = oddSummary.toApp(storeName = "a-store")
+
+    m Then "there is no app"
+    assertNull(app)
+    assertNull(listed)
+  }
 
   @Test
   fun `A detail without artifacts has nothing to install with`() = scenario {

@@ -3,6 +3,9 @@ package com.aptoide.android.aptoidegames.installer.presentation
 import cm.aptoide.pt.download_view.presentation.DownloadUiState
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_apps.domain.UnavailableReason
+import cm.aptoide.pt.feature_apps.domain.requireInstallable
+import cm.aptoide.pt.feature_apps.domain.unavailableReason
 import com.aptoide.android.aptoidegames.apkfy.isFreeFire
 import com.aptoide.android.aptoidegames.apkfy.isRoblox
 import com.aptoide.android.aptoidegames.installer.CatalogStatus
@@ -17,16 +20,31 @@ enum class InstallAvailability {
 
   /** Play cannot install the app and nothing else may, so no install is offered. */
   NOT_OFFERED,
+
+  /** The new services list the app, but not files this build can install it from. */
+  NOT_INSTALLABLE_YET,
+
+  /** The release needs a newer Android than the device runs. */
+  NEEDS_NEWER_ANDROID,
 }
 
 /**
- * Whether this state loses its action when the app is [availability]. Installing and updating
- * both go through Play, so both are withheld; an installed app keeps its Open button, and
- * anything in progress keeps its progress.
+ * Whether this state loses its action when the app is [availability]. Play installs and
+ * updates alike, so an app it cannot install loses both. An app whose listed files cannot be
+ * installed loses its install; one already on the device is left as it was, its update refused
+ * at the tap. An installed app keeps its Open button, and anything in progress its progress.
  */
 fun DownloadUiState?.isWithheldBy(availability: InstallAvailability): Boolean =
-  availability != InstallAvailability.AVAILABLE &&
-    (this is DownloadUiState.Install || this is DownloadUiState.Outdated)
+  when (availability) {
+    InstallAvailability.AVAILABLE -> false
+    InstallAvailability.CHECKING,
+    InstallAvailability.NOT_OFFERED,
+      -> this is DownloadUiState.Install || this is DownloadUiState.Outdated
+
+    InstallAvailability.NOT_INSTALLABLE_YET,
+    InstallAvailability.NEEDS_NEWER_ANDROID,
+      -> this is DownloadUiState.Install
+  }
 
 /**
  * An app of the new services that Play's catalog does not hold is not offered: it installs
@@ -55,5 +73,23 @@ fun installAvailability(
     CatalogStatus.UNKNOWN -> InstallAvailability.CHECKING
     CatalogStatus.NOT_IN_CATALOG -> InstallAvailability.NOT_OFFERED
     CatalogStatus.IN_CATALOG, CatalogStatus.FAILED -> InstallAvailability.AVAILABLE
+  }
+}
+
+/**
+ * Whether an app this build installs from the files the new services list can be, on a device
+ * running [deviceSdk]: they can list an app before its files, or with a file the installer
+ * cannot check. Only an app read whole is judged - one that was not carries no files, they
+ * are read, and judged, when it installs. This is what the app view says before the tap; the
+ * install itself is stopped by [requireInstallable], wherever it was started from.
+ */
+fun fileAvailability(app: App, deviceSdk: Int): InstallAvailability {
+  if (app.origin != AppOrigin.DEVICE_API || !app.hasMeta) return InstallAvailability.AVAILABLE
+  return when (app.unavailableReason(deviceSdk)) {
+    null -> InstallAvailability.AVAILABLE
+    UnavailableReason.MIN_SDK -> InstallAvailability.NEEDS_NEWER_ANDROID
+    UnavailableReason.NOT_INSTALLABLE_YET,
+    UnavailableReason.NO_COMPATIBLE_SPLIT,
+      -> InstallAvailability.NOT_INSTALLABLE_YET
   }
 }

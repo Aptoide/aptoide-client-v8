@@ -1,5 +1,9 @@
 package com.aptoide.android.aptoidegames.installer.presentation
 
+import cm.aptoide.pt.feature_apps.data.Aab
+import cm.aptoide.pt.feature_apps.data.File
+import cm.aptoide.pt.feature_apps.data.Split
+import cm.aptoide.pt.feature_apps.data.emptyApp
 import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.test.gherkin.scenario
@@ -117,5 +121,127 @@ internal class InstallAvailabilityTest {
 
     m Then "it is available"
     assertEquals(InstallAvailability.AVAILABLE, availability)
+  }
+
+  // A direct build installs every app itself, from the files the new services list. An app
+  // can be listed before its files are, and a file the installer cannot check is one it must
+  // not install: on the app view such an app is shown without an Install button. The install
+  // itself is refused where every install passes, whatever the button said.
+
+  @Test
+  fun `An app of the new services with files to install is available`() = scenario {
+    m Given "an app read whole from the new services"
+
+    m When "its files are judged"
+    val availability = fileAvailability(listed, deviceSdk = DEVICE_SDK)
+
+    m Then "it is available"
+    assertEquals(InstallAvailability.AVAILABLE, availability)
+  }
+
+  @Test
+  fun `An app listed before its files are is not installable yet`() = scenario {
+    m Given "an app the new services list with no version and no files"
+    val sentinel = listed.copy(versionCode = 0, file = noFile, aab = null)
+
+    m When "its files are judged"
+    val availability = fileAvailability(sentinel, deviceSdk = DEVICE_SDK)
+
+    m Then "it is not installable yet"
+    assertEquals(InstallAvailability.NOT_INSTALLABLE_YET, availability)
+  }
+
+  @Test
+  fun `An app with a file that has no checksum is not installable yet`() = scenario {
+    m Given "an app whose split comes without the checksum the installer checks it by"
+    val unchecked = listed.copy(
+      aab = Aab(
+        requiredSplitTypes = emptyList(),
+        baseSplits = listOf(Split("arm64", file("arm64").copy(md5 = ""))),
+      )
+    )
+
+    m When "its files are judged"
+    val availability = fileAvailability(unchecked, deviceSdk = DEVICE_SDK)
+
+    m Then "it is not installable yet"
+    assertEquals(InstallAvailability.NOT_INSTALLABLE_YET, availability)
+  }
+
+  @Test
+  fun `An app with splits and no base apk is not installable yet`() = scenario {
+    m Given "an app whose release lists a split and no base apk to install it on"
+    val baseless = listed.copy(
+      file = noFile,
+      aab = Aab(
+        requiredSplitTypes = emptyList(),
+        baseSplits = listOf(Split("arm64", file("arm64"))),
+      ),
+    )
+
+    m When "its files are judged"
+    val availability = fileAvailability(baseless, deviceSdk = DEVICE_SDK)
+
+    m Then "it is not installable yet"
+    assertEquals(InstallAvailability.NOT_INSTALLABLE_YET, availability)
+  }
+
+  @Test
+  fun `An app that needs a newer Android says so`() = scenario {
+    m Given "an app whose release needs a newer Android than the device runs"
+    val newer = listed.copy(minSdk = DEVICE_SDK + 1)
+
+    m When "its files are judged"
+    val availability = fileAvailability(newer, deviceSdk = DEVICE_SDK)
+
+    m Then "it needs a newer Android"
+    assertEquals(InstallAvailability.NEEDS_NEWER_ANDROID, availability)
+  }
+
+  @Test
+  fun `An app whose files are not known yet is available`() = scenario {
+    m Given "an app of the new services that was not read whole, and so carries no files"
+    val card = listed.copy(hasMeta = false, versionCode = 0, file = noFile)
+
+    m When "its files are judged"
+    val availability = fileAvailability(card, deviceSdk = DEVICE_SDK)
+
+    m Then "it is available: its files are read, and judged, when it is installed"
+    assertEquals(InstallAvailability.AVAILABLE, availability)
+  }
+
+  @Test
+  fun `A v7 app is never judged by its files`() = scenario {
+    m Given "a v7 app read whole, with a file the rule for the new services would refuse"
+    val v7 = listed.copy(origin = AppOrigin.V7, file = file("base").copy(md5 = "not-an-md5"))
+
+    m When "its files are judged"
+    val availability = fileAvailability(v7, deviceSdk = DEVICE_SDK)
+
+    m Then "it is available, as it always was"
+    assertEquals(InstallAvailability.AVAILABLE, availability)
+  }
+
+  private companion object {
+    const val DEVICE_SDK = 30
+
+    fun file(name: String) = File(
+      md5 = "%032x".format(name.hashCode().toLong() and 0xffffffffL),
+      size = 10,
+      path = "https://dl/$name",
+      path_alt = "",
+    )
+
+    val noFile = File(md5 = "", size = 0, path = "", path_alt = "")
+
+    // An app as the app view has it from the new services: read whole, files included
+    val listed = emptyApp.copy(
+      packageName = "com.example.game",
+      versionCode = 9,
+      file = file("base"),
+      origin = AppOrigin.DEVICE_API,
+      minSdk = 24,
+      hasMeta = true,
+    )
   }
 }
