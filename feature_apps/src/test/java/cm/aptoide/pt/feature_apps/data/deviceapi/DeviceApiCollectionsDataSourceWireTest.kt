@@ -115,7 +115,10 @@ internal class DeviceApiCollectionsDataSourceWireTest {
       val apps = dataSource(scope).apps(slug = "top-searched")
 
       m Then "the two that can be told apart come back, in the order served"
-      assertEquals(listOf("com.b" to "Bravo", "com.a" to "Alpha"), apps.map { it.packageName to it.name })
+      assertEquals(
+        listOf("com.b" to "Bravo", "com.a" to "Alpha"),
+        apps.map { it.packageName to it.name },
+      )
       assertTrue(apps.all { it.origin == AppOrigin.DEVICE_API })
     }
 
