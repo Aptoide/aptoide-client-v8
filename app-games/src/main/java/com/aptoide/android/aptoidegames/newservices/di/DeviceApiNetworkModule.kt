@@ -8,11 +8,15 @@ import cm.aptoide.pt.device_api.di.DeviceApiDomain
 import cm.aptoide.pt.device_api.di.DeviceApiOkHttp
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.api.CollectionsApi
+import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.device_api.generated.api.UnamesApi
 import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
 import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiUnamesDataSource
+import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestDataSource
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
 import dagger.Module
@@ -88,6 +92,34 @@ internal object DeviceApiNetworkModule {
     storeName = storeName,
     deviceProfile = deviceProfileProvider::get,
     locale = localeProvider::get,
+    dispatcher = Dispatchers.IO,
+  )
+
+  // The collections a curator keeps for the catalog of this build
+  @Provides
+  @Singleton
+  fun provideDeviceApiCollectionsDataSource(
+    @DeviceApiRetrofit retrofit: Retrofit,
+    variant: CatalogVariant,
+    @StoreName storeName: String,
+    localeProvider: DeviceLocaleProvider,
+  ): DeviceApiCollectionsDataSource = DeviceApiCollectionsDataSource(
+    api = retrofit.create(CollectionsApi::class.java),
+    variant = variant,
+    storeName = storeName,
+    locale = localeProvider::get,
+    dispatcher = Dispatchers.IO,
+  )
+
+  // What the catalog of this build suggests for what is being typed
+  @Provides
+  @Singleton
+  fun provideDeviceApiSuggestDataSource(
+    @DeviceApiRetrofit retrofit: Retrofit,
+    variant: CatalogVariant,
+  ): DeviceApiSuggestDataSource = DeviceApiSuggestDataSource(
+    api = retrofit.create(SearchApi::class.java),
+    variant = variant,
     dispatcher = Dispatchers.IO,
   )
 
