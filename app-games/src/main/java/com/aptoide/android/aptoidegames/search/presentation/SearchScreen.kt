@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.compose.material.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,6 +87,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.analytics.presentation.withSearchMeta
 import com.aptoide.android.aptoidegames.appview.LoadingView
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
+import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.drawables.icons.getAsterisk
 import com.aptoide.android.aptoidegames.drawables.icons.getClose
@@ -268,6 +271,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               searchViewModel.loadResults()
             }
           },
+          onLoadMore = searchViewModel::loadMore,
           navigate = navigateTo,
           onAskGameGenie = askGameGenie?.let { ask ->
             { entryPoint ->
@@ -295,6 +299,7 @@ fun SearchView(
   onItemInstallStarted: (App) -> Unit,
   onEmptyView: () -> Unit,
   onRetry: () -> Unit,
+  onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
   onAskGameGenie: ((GameGenieEntryPoint) -> Unit)? = null,
 ) {
@@ -349,6 +354,9 @@ fun SearchView(
             onItemClick = onItemClick,
             onItemInstallStarted = onItemInstallStarted,
             sponsoredApp = sponsoredApp,
+            hasMore = uiState.hasMore,
+            loadingMore = uiState.loadingMore,
+            onLoadMore = onLoadMore,
             navigate = navigate,
           )
         }
@@ -759,16 +767,42 @@ fun EmptySearchView(
   }
 }
 
+/**
+ * Whether a list of [totalItems] rows, the last one on screen being [lastVisibleIndex], is
+ * close enough to its end to ask for the rows after it: with [ROWS_AHEAD] or fewer left
+ * below the screen, so that they are there before the user reaches them.
+ */
+internal fun nearsItsEnd(lastVisibleIndex: Int?, totalItems: Int): Boolean =
+  lastVisibleIndex != null && totalItems - 1 - lastVisibleIndex <= ROWS_AHEAD
+
+private const val ROWS_AHEAD = 5
+
 @Composable fun SearchResultsView(
   searchResults: List<App>,
   searchValue: String,
   onItemClick: (Int, App) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   sponsoredApp: RTBApp? = null,
+  hasMore: Boolean = false,
+  loadingMore: Boolean = false,
+  onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
 ) {
+  val listState = rememberLazyListState()
+  val nearsItsEnd by remember(listState) {
+    derivedStateOf {
+      val layout = listState.layoutInfo
+      nearsItsEnd(layout.visibleItemsInfo.lastOrNull()?.index, layout.totalItemsCount)
+    }
+  }
+  // Asked again when results landed and the end is still near, as a page can bring few of
+  // them. One that failed is not asked for again until the list moves: the keys are the same
+  LaunchedEffect(nearsItsEnd, searchResults.size, hasMore) {
+    if (nearsItsEnd && hasMore) onLoadMore()
+  }
+
   LazyColumn(
-    state = rememberBottomBarMenuScrollState(state = rememberLazyListState(), route = searchRoute),
+    state = rememberBottomBarMenuScrollState(state = listState, route = searchRoute),
     modifier = Modifier.padding(start = 16.dp, end = 16.dp),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
@@ -841,6 +875,19 @@ fun EmptySearchView(
           onClick = openAppView,
         ) {
           installViewShort()
+        }
+      }
+    }
+
+    if (loadingMore) {
+      item(key = "loading-more") {
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp),
+          contentAlignment = Alignment.Center,
+        ) {
+          IndeterminateCircularLoading(size = 32.dp, color = Palette.Primary)
         }
       }
     }
