@@ -113,10 +113,11 @@ internal class SurfaceBackendTest {
     val after = backend.readsV1(Surface.SEARCH)
 
     // A screen half on one backend and half on the other would mix two catalogs
+    // Once for search and once for the app view, which search cannot do without
     m Then "the answer is the first one, and the config was read once"
     assertTrue(before)
     assertTrue(after)
-    assertEquals(listOf("v1_search"), flags.reads)
+    assertEquals(listOf("v1_search", "v1_appview"), flags.reads)
   }
 
   @Test
@@ -305,6 +306,122 @@ internal class SurfaceBackendTest {
     assertInstanceOf(IllegalArgumentException::class.java, failure)
     assertTrue("serach" in failure!!.message!!)
     assertTrue("appview" in failure.message!!)
+  }
+
+  // A result of the new services' search names its app by package alone, which only their
+  // app view opens right: search reads them when the app view does, and v7 otherwise
+
+  @Test
+  fun `Search reads v7 while the app view does, whatever its own switch says`() = coScenario {
+    m Given "a config that keeps search on the new services and sends the app view back to v7"
+    val backend = SurfaceBackend(Flags(mutableMapOf("v1_search" to true, "v1_appview" to false)))
+
+    m When "search is asked where it reads from"
+    val search = backend.readsV1(Surface.SEARCH)
+
+    m Then "it reads v7"
+    assertFalse(search)
+  }
+
+  @Test
+  fun `Search reads the new services when the app view reads them too`() = coScenario {
+    m Given "a config that keeps both search and the app view on the new services"
+    val backend = SurfaceBackend(Flags(mutableMapOf("v1_search" to true, "v1_appview" to true)))
+
+    m When "search is asked where it reads from"
+    val search = backend.readsV1(Surface.SEARCH)
+
+    m Then "it reads the new services"
+    assertTrue(search)
+  }
+
+  @Test
+  fun `Search sent back to v7 does not ask about the app view`() = coScenario {
+    m Given "a config that sends search back to v7"
+    val flags = Flags(mutableMapOf("v1_search" to false))
+    val backend = SurfaceBackend(flags)
+
+    m When "search is asked where it reads from"
+    val search = backend.readsV1(Surface.SEARCH)
+
+    m Then "it reads v7, and the app view is left for whoever asks about it"
+    assertFalse(search)
+    assertEquals(listOf("v1_search"), flags.reads)
+    assertNull(backend.decided(Surface.APP_VIEW))
+  }
+
+  @Test
+  fun `The app view search was decided with stays the app view's answer`() = coScenario {
+    m Given "a search decided while the config kept the app view on the new services"
+    val flags = Flags(mutableMapOf("v1_search" to true, "v1_appview" to true))
+    val backend = SurfaceBackend(flags)
+    backend.readsV1(Surface.SEARCH)
+
+    m When "the config sends the app view back to v7 and the app view is asked"
+    flags["v1_appview"] = false
+    val appView = backend.readsV1(Surface.APP_VIEW)
+
+    // Search already shows results only the new services' app view can open
+    m Then "the app view reads the new services, as search was told, from a single read"
+    assertTrue(appView)
+    assertEquals(listOf("v1_search", "v1_appview"), flags.reads)
+  }
+
+  @Test
+  fun `Search follows an app view that was already decided`() = coScenario {
+    m Given "an app view decided as v7, and a config that has since turned everything on"
+    val flags = Flags(mutableMapOf("v1_appview" to false))
+    val backend = SurfaceBackend(flags)
+    backend.readsV1(Surface.APP_VIEW)
+    flags["v1_appview"] = true
+
+    m When "search is asked where it reads from"
+    val search = backend.readsV1(Surface.SEARCH)
+
+    m Then "it reads v7, as the app view of this run does"
+    assertFalse(search)
+  }
+
+  @Test
+  fun `A build told that search alone reads the new services reads v7 for it`() = coScenario {
+    m Given "a build told about search and not about the app view"
+    val backend = SurfaceBackend(Flags(), forced = setOf(Surface.SEARCH))
+
+    m When "search is asked where it reads from, waiting or not"
+    val search = backend.readsV1(Surface.SEARCH)
+    val decided = backend.decided(Surface.SEARCH)
+
+    m Then "it reads v7 either way"
+    assertFalse(search)
+    assertEquals(false, decided)
+  }
+
+  @Test
+  fun `A build told that search and the app view read the new services reads them`() =
+    coScenario {
+      m Given "a build told about both"
+      val backend = SurfaceBackend(Flags(), forced = setOf(Surface.SEARCH, Surface.APP_VIEW))
+
+      m When "search is asked where it reads from, waiting or not"
+      val search = backend.readsV1(Surface.SEARCH)
+      val decided = backend.decided(Surface.SEARCH)
+
+      m Then "it reads the new services either way"
+      assertTrue(search)
+      assertEquals(true, decided)
+    }
+
+  @Test
+  fun `Only search waits on another surface`() = scenario {
+    m Given "the surfaces that can be sent back"
+
+    m When "what each one needs is listed"
+    val needs = Surface.entries.filter { it.needs != null }.associate { it to it.needs }
+
+    // Each list that moves to the new services will need the app view too: it is added here
+    // with the list, not ahead of it
+    m Then "search needs the app view and nothing else needs anything"
+    assertEquals(mapOf(Surface.SEARCH to Surface.APP_VIEW), needs)
   }
 
   // A screen that only needs the answer when there already is one must not wait for it

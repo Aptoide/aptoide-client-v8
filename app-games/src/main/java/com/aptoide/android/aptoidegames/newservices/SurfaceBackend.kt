@@ -20,7 +20,18 @@ internal enum class Surface(val key: String) {
   APP_VIEW("v1_appview"),
   UPDATES("v1_updates"),
   HOME("v1_home"),
-  EDITORIAL("v1_editorial"),
+  EDITORIAL("v1_editorial");
+
+  /**
+   * The surface this one cannot read the new services without. A list of theirs names each
+   * app by package alone, which only their app view opens right: v7 looks a package up in
+   * the store of the brand, and finds another app there or none.
+   */
+  val needs: Surface?
+    get() = when (this) {
+      SEARCH -> APP_VIEW
+      else -> null
+    }
 }
 
 /**
@@ -31,6 +42,9 @@ internal enum class Surface(val key: String) {
  * A surface is decided the first time it is asked about and stays so until the app restarts,
  * so that no screen ends up showing two catalogs. On a first launch the answer waits for the
  * config to be fetched, as every flag does.
+ *
+ * A surface that [needs][Surface.needs] another reads the new services only when both are
+ * told to, and deciding it decides the other one with it.
  *
  * A local build can be told which surfaces read the new services ([forced], from
  * `-Pv1Surfaces`), to check either side on a device whatever the config says. Such a build
@@ -54,16 +68,23 @@ internal class SurfaceBackend(
    * What is already decided for [surface], or null while nobody has asked: for a caller that
    * cannot wait, and only needs to when there is no answer yet.
    */
-  fun decided(surface: Surface): Boolean? = forced?.let { surface in it } ?: decided[surface]
+  fun decided(surface: Surface): Boolean? = forced?.tells(surface) ?: decided[surface]
 
   /** Whether [surface] reads the new services. False sends it to v7. */
   suspend fun readsV1(surface: Surface): Boolean {
-    forced?.let { return surface in it }
-    return mutex.withLock {
-      decided[surface]
-        ?: featureFlags.getFlag(surface.key, default = true).also { decided[surface] = it }
-    }
+    forced?.let { return it.tells(surface) }
+    return mutex.withLock { decide(surface) }
   }
+
+  // Under the lock. Its own switch first: a surface sent back to v7 asks about nothing else
+  private suspend fun decide(surface: Surface): Boolean =
+    decided[surface] ?: run {
+      val told = featureFlags.getFlag(surface.key, default = true)
+      (told && surface.needs?.let { decide(it) } != false).also { decided[surface] = it }
+    }
+
+  private fun Set<Surface>.tells(surface: Surface): Boolean =
+    surface in this && surface.needs?.let { tells(it) } != false
 }
 
 /**
