@@ -32,6 +32,23 @@ internal class CatalogVariantTest {
   }
 
   @Test
+  fun `Only the catalog curated for Aptoide Games cannot be browsed by category`() = scenario {
+    // The service refuses a category inside a curated catalog (422): a build reading one
+    // keeps its category screens where they were
+    m Given "the three catalogs"
+
+    m When "each is asked whether its apps can be listed by category"
+    val browsable = listOf(
+      CatalogVariant.Whole,
+      CatalogVariant.AptoideGames,
+      CatalogVariant.GoogleCertified,
+    ).map { it.browsesCategories }
+
+    m Then "all but the curated one can"
+    assertEquals(listOf(true, false, true), browsable)
+  }
+
+  @Test
   fun `A catalog says which one it is when it is printed`() = scenario {
     m Given "the three catalogs"
 

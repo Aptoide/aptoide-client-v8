@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -29,7 +28,6 @@ import androidx.compose.material.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,7 +85,6 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.analytics.presentation.withSearchMeta
 import com.aptoide.android.aptoidegames.appview.LoadingView
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
-import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.drawables.icons.getAsterisk
 import com.aptoide.android.aptoidegames.drawables.icons.getClose
@@ -112,10 +109,14 @@ import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
 import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.mmp.WithUTM
+import com.aptoide.android.aptoidegames.paging.asksForMore
+import com.aptoide.android.aptoidegames.paging.moreRow
+import com.aptoide.android.aptoidegames.paging.moreRowItem
+import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
+import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.search.SearchType
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
-import java.net.URLEncoder
 
 private const val QUERY = "query"
 
@@ -130,11 +131,6 @@ private const val TAG = "search"
  */
 fun buildSearchRoute(query: String? = null): String =
   searchRoute.replace("{$QUERY}", query?.percentEncoded().toString())
-
-// Navigation decodes an argument with Uri.decode, which keeps "+" literal: a space has to
-// travel as %20, not as the "+" that URLEncoder writes
-private fun String.percentEncoded(): String =
-  URLEncoder.encode(this, Charsets.UTF_8.name()).replace("+", "%20")
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun searchScreen() = ScreenData.withAnalytics(
@@ -777,21 +773,11 @@ fun EmptySearchView(
 }
 
 /**
- * Whether a list of [totalItems] rows, the last one on screen being [lastVisibleIndex], is
- * close enough to its end to ask for the rows after it: with [ROWS_AHEAD] or fewer left
- * below the screen, so that they are there before the user reaches them.
- */
-internal fun nearsItsEnd(lastVisibleIndex: Int?, totalItems: Int): Boolean =
-  lastVisibleIndex != null && totalItems - 1 - lastVisibleIndex <= ROWS_AHEAD
-
-private const val ROWS_AHEAD = 5
-
-/**
  * Whether the list asks by itself for the results after the ones it shows. Not after a read
  * of them failed: then it shows a way to ask again, and leaves it to the user.
  */
 internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
-  nearsItsEnd && hasMore && !loadingMore && !loadMoreFailed
+  asksForMore(nearsItsEnd, hasMore, loadingMore, loadMoreFailed)
 
 @Composable fun SearchResultsView(
   results: SearchUiState.Results,
@@ -804,12 +790,7 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
 ) {
   val searchResults = results.searchResults
   val listState = rememberLazyListState()
-  val nearsItsEnd by remember(listState) {
-    derivedStateOf {
-      val layout = listState.layoutInfo
-      nearsItsEnd(layout.visibleItemsInfo.lastOrNull()?.index, layout.totalItemsCount)
-    }
-  }
+  val nearsItsEnd by rememberNearsItsEnd(listState)
   // Run again whenever the results change, so that a page that landed with the end still
   // near, having brought few results or a list started over, is followed by the next
   LaunchedEffect(nearsItsEnd, results) {
@@ -894,24 +875,9 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
       }
     }
 
-    if (results.loadingMore || results.loadMoreFailed) {
-      item(key = "more-results") {
-        Box(
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 16.dp),
-          contentAlignment = Alignment.Center,
-        ) {
-          if (results.loadingMore) {
-            IndeterminateCircularLoading(size = 32.dp, color = Palette.Primary)
-          } else {
-            PrimarySmallOutlinedButton(
-              onClick = onLoadMore,
-              title = stringResource(R.string.retry_button),
-            )
-          }
-        }
-      }
-    }
+    moreRowItem(
+      row = moreRow(results.loadingMore, results.loadMoreFailed),
+      onRetry = onLoadMore,
+    )
   }
 }

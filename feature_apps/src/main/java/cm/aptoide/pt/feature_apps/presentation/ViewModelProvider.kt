@@ -152,13 +152,50 @@ fun eSkillsApps(
   return uiState to vm::reload
 }
 
+/**
+ * The apps of a category for a screen that shows them once. Over a backend that pages a
+ * category this is its first page only: a screen that reads on uses [pagedCategoryApps].
+ */
 @Composable
 fun categoryApps(
   categoryName: String,
   salt: String? = null,
 ): Pair<AppsListUiState, KFunction0<Unit>> {
+  val vm = categoryAppsViewModel(categoryName, salt)
+  val uiState by vm.uiState.collectAsState()
+
+  return uiState to vm::reload
+}
+
+/**
+ * The apps of a category for a screen that reads on as it is scrolled: [categoryApps], with
+ * the way to ask for the apps after the ones shown.
+ */
+@Composable
+fun pagedCategoryApps(
+  categoryName: String,
+  salt: String? = null,
+): PagedAppsList {
+  val vm = categoryAppsViewModel(categoryName, salt)
+  val uiState by vm.uiState.collectAsState()
+
+  return PagedAppsList(uiState = uiState, reload = vm::reload, loadMore = vm::loadMore)
+}
+
+/** A list of apps on its screen: what it shows, and how to read it again and to read on. */
+class PagedAppsList(
+  val uiState: AppsListUiState,
+  val reload: () -> Unit,
+  val loadMore: () -> Unit,
+)
+
+@Composable
+private fun categoryAppsViewModel(
+  categoryName: String,
+  salt: String?,
+): AppsListViewModel {
   val injectionsProvider = hiltViewModel<InjectionsProvider>()
-  val vm: AppsListViewModel = viewModel(
+  return viewModel(
     key = "categoryApps/$categoryName/$salt",
     factory = object : ViewModelProvider.Factory {
       override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -170,9 +207,6 @@ fun categoryApps(
       }
     }
   )
-  val uiState by vm.uiState.collectAsState()
-
-  return uiState to vm::reload
 }
 
 @Composable

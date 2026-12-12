@@ -29,7 +29,7 @@ internal enum class Surface(val key: String) {
    */
   val needs: Surface?
     get() = when (this) {
-      SEARCH -> APP_VIEW
+      SEARCH, LISTINGS, CATEGORIES -> APP_VIEW
       else -> null
     }
 }

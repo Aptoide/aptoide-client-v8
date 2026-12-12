@@ -64,6 +64,22 @@ class DeviceApiAppsDataSource(
   )
 
   /**
+   * The first apps of the catalog as [sort] orders them, whatever their category: its chart,
+   * when the sort is by downloads.
+   */
+  suspend fun chart(
+    sort: String = SORT_DOWNLOADS,
+    limit: Int? = null,
+  ): List<App> = getApps(
+    q = null,
+    category = null,
+    sort = sort,
+    cursor = null,
+    limit = limit,
+    refresh = false,
+  ).items
+
+  /**
    * The first apps matching [query], in the whole catalog: the service takes no category
    * with it.
    */

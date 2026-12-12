@@ -7,7 +7,17 @@ import kotlin.random.Random
 import kotlin.random.nextInt
 
 sealed class AppsListUiState {
-  data class Idle(val apps: List<App>) : AppsListUiState()
+  /**
+   * The [apps] of the list. One that pages also says whether there are [more][hasMore]
+   * after them, whether they are [on their way][loadingMore] and whether reading them
+   * [failed][loadMoreFailed]; one that does not page leaves all three false.
+   */
+  data class Idle(
+    val apps: List<App>,
+    val hasMore: Boolean = false,
+    val loadingMore: Boolean = false,
+    val loadMoreFailed: Boolean = false,
+  ) : AppsListUiState()
   object Loading : AppsListUiState()
   object Empty : AppsListUiState()
   object NoConnection : AppsListUiState()
