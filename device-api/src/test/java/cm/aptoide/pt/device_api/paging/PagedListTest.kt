@@ -97,6 +97,103 @@ internal class PagedListTest {
   }
 
   @Test
+  fun `A list whose cursors keep being refused ends instead of starting over for ever`() =
+    coScenario {
+      m Given "a service that serves the first page and refuses every cursor it gave"
+      val asked = mutableListOf<String?>()
+      val list = PagedList(
+        Pager { cursor ->
+          asked += cursor
+          if (cursor == null) {
+            Page(listOf("a", "b"), "2")
+          } else {
+            throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+          }
+        }
+      )
+      list.more()
+
+      m When "the next page is read, and again, and once more"
+      val first = list.more()
+      val second = list.more()
+      val third = list.more()
+
+      m Then "the list starts over once, with more to come"
+      assertEquals(PagedItems(listOf("a", "b"), hasMore = true), first)
+      m And "starting over a second time in a row ends it"
+      assertEquals(PagedItems(listOf("a", "b"), hasMore = false), second)
+      m And "after that nothing is asked"
+      assertEquals(second, third)
+      assertEquals(listOf(null, "2", null, "2", null), asked)
+    }
+
+  @Test
+  fun `A list started over twice with a page read in between goes on`() = coScenario {
+    m Given "a list of three pages whose cursors are refused now and then"
+    val refused = mutableSetOf<String>()
+    val list = PagedList(
+      Pager { cursor ->
+        when (cursor) {
+          in refused -> throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+          null -> Page(listOf("a"), "2")
+          "2" -> Page(listOf("b"), "3")
+          else -> Page(listOf("c"), null)
+        }
+      }
+    )
+    list.more()
+
+    m When "it starts over, reads its second page, and starts over again"
+    refused += "2"
+    list.more()
+    refused.clear()
+    list.more()
+    refused += "3"
+    val shown = list.more()
+
+    m Then "it is the first page again, with more to come: each cursor was refused once"
+    assertEquals(PagedItems(listOf("a"), hasMore = true), shown)
+  }
+
+  @Test
+  fun `A list started over that has nothing any more is shown with nothing`() = coScenario {
+    m Given "a list whose cursor is refused, and which is empty when read again"
+    var emptied = false
+    val list = PagedList(
+      Pager { cursor ->
+        when {
+          cursor == null && !emptied -> Page(listOf("a", "b"), "2")
+          cursor == null -> Page(emptyList(), null)
+          else -> throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+        }
+      }
+    )
+    list.more()
+    emptied = true
+
+    m When "the next page is read"
+    val shown = list.more()
+
+    m Then "the list is what the service lists now: nothing"
+    assertEquals(PagedItems(emptyList<String>(), hasMore = false), shown)
+  }
+
+  @Test
+  fun `An item a later page repeats is kept, as the service lists it`() = coScenario {
+    m Given "a list whose second page repeats an item of the first"
+    val served = Served(
+      mapOf(null to Page(listOf("a", "b"), "2"), "2" to Page(listOf("b", "c"), null))
+    )
+
+    m When "both pages are read"
+    served.list.more()
+    val shown = served.list.more()
+
+    m Then "the item is there twice: what is listed is not for this list to choose"
+    assertEquals(PagedItems(listOf("a", "b", "b", "c"), hasMore = false), shown)
+  }
+
+  @Test
   fun `A page with nothing in it and more to come is read past`() = coScenario {
     // A service that drops what a catalog does not hold after ranking serves such pages
     m Given "a list whose second page is empty and names a third"

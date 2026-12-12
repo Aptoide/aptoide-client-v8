@@ -152,6 +152,10 @@ fun eSkillsApps(
   return uiState to vm::reload
 }
 
+/**
+ * The apps of a category for a screen that shows them once. Over a backend that pages a
+ * category this is its first page only: a screen that reads on uses [pagedCategoryApps].
+ */
 @Composable
 fun categoryApps(
   categoryName: String,

@@ -55,6 +55,25 @@ internal class SwitchedCategoriesRepositoryTest {
   }
 
   @Test
+  fun `A row of categories on the home reads what the categories screen reads`() =
+    coScenario { scope ->
+      // A tile opens the category screen by its slug wherever the tile is shown, and a slug
+      // is only good for the backend that listed it: so every list of categories switches
+      // with the category screen, the home's row included
+      m Given "new services listing application and game categories"
+      val world = World(scope, listed = listed)
+
+      m When "the categories are read by the url of a home row and by the screen's"
+      val row = world.repository.getCategoriesList("store/groups/get/widget_id=home-row")
+      val screen = world.repository.getCategoriesList(V7_URL)
+
+      m Then "both are the new services' list, and v7 is not asked for either"
+      assertEquals(screen.map { it.name }, row.map { it.name })
+      assertEquals(listOf("communication", "tools", "action"), row.map { it.name })
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
   fun `Sent back to v7, the categories come from v7 by the url asked`() = coScenario { scope ->
     m Given "the categories sent back to v7"
     val world = World(scope, flags = mapOf("v1_categories" to false), listed = listed)

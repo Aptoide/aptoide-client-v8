@@ -163,6 +163,33 @@ internal class SurfaceBackendTest {
   }
 
   @Test
+  fun `Two readers asking at once about a surface that waits on another read each key once`() =
+    coScenario { scope ->
+      m Given "flags that are still being read when a second reader asks"
+      val gate = CompletableDeferred<Unit>()
+      val reads = mutableListOf<String>()
+      val flags = object : FeatureFlags {
+        override suspend fun getFlag(key: String, default: Boolean): Boolean {
+          reads += key
+          gate.await()
+          return true
+        }
+      }
+      val backend = SurfaceBackend(flags)
+
+      m When "two readers ask about the listings, which wait on the app view"
+      val first = scope.async { backend.readsV1(Surface.LISTINGS) }
+      val second = scope.async { backend.readsV1(Surface.LISTINGS) }
+      scope.runCurrent()
+      gate.complete(Unit)
+
+      m Then "both get the same answer"
+      assertEquals(listOf(true, true), listOf(first.await(), second.await()))
+      m And "the listings and the app view were each read once"
+      assertEquals(listOf("v1_listings", "v1_appview"), reads)
+    }
+
+  @Test
   fun `A reader that goes away before the config answers decides nothing`() = coScenario { scope ->
     m Given "flags that have not answered when the reader asking about search goes away"
     val answer = CompletableDeferred<Boolean>()

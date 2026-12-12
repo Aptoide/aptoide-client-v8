@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -30,6 +31,7 @@ import cm.aptoide.pt.feature_apps.presentation.AppsListUiStateProvider
 import cm.aptoide.pt.feature_apps.presentation.pagedCategoryApps
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListCard
+import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListPlan
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListSlotEffect
 import com.aptoide.android.aptoidegames.ads.native_ads.itemsWithNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberCategoryListNativeAd
@@ -52,6 +54,7 @@ import com.aptoide.android.aptoidegames.paging.asksForMore
 import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
+import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 const val categoryDetailRoute = "category/{title}/{name}"
@@ -75,10 +78,15 @@ fun categoryDetailScreen() = ScreenData.withAnalytics(
   )
 }
 
+/**
+ * The route of the screen of the category called [name], under its [title]. Both travel
+ * percent-encoded: a title is whatever the service calls the category, and one with a "/" or
+ * a "?" in it would otherwise be a route to nowhere.
+ */
 fun buildCategoryDetailRoute(
   title: String,
   name: String,
-) = "category/$title/$name"
+) = "category/${title.percentEncoded()}/${name.percentEncoded()}"
 
 @Composable
 fun CategoryDetailView(
@@ -131,61 +139,68 @@ fun CategoryDetailView(
       is AppsListUiState.Empty -> EmptyView(text = stringResource(R.string.empty_category_body))
       is AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = onError)
       is AppsListUiState.Error -> GenericErrorView(onError)
-      is AppsListUiState.Idle -> CategoryAppsList(
-        size = uiState.apps.size,
-        state = categoryListState,
-      ) {
-        // One native card after the first organic rows (browse_native_category_position); the
-        // apps keep their original index on both sides of it.
-        itemsWithNativeAd(
-          items = uiState.apps,
-          nativeAd = categoryNativeAdState,
-          placement = categoryNativeAd.placement,
-          key = { _, app -> app.packageName },
-          adContent = { loaded ->
-            NativeAdListCard(
-              ad = loaded.ad,
-              template = categoryNativeAd.placement.template,
-              onRender = categoryNativeAd::render,
-              modifier = Modifier.padding(vertical = 16.dp),
-            )
-          },
-        ) { index, app ->
-
-          val openAppView = {
-            bundleAnalytics.sendAppPromoClick(
-              app = app,
-              analyticsContext = analyticsContext.copy(itemPosition = index)
-            )
-            navigateToApp(app, index)
-          }
-          val installViewShort: @Composable () -> Unit = {
-            InstallViewShort(
-              app = app,
-              onInstallStarted = {},
-              onNavigateToAppView = openAppView.reportingCampaignClick(app),
-            )
-          }
-          if (index == 0) {
-            LargeAppItem(
-              app = app,
-              onClick = openAppView
-            ) {
-              installViewShort()
-            }
-          } else {
-            AppItem(
-              app = app,
-              onClick = openAppView,
-            ) {
-              installViewShort()
-            }
-          }
+      is AppsListUiState.Idle -> {
+        // Pages are read at different moments, and a list can come back with the same app
+        // on two of them: every row still needs a key of its own
+        val keys = remember(uiState.apps) {
+          NativeAdListPlan.uniqueKeys(uiState.apps.map { it.packageName })
         }
-        moreRowItem(
-          row = moreRow(uiState.loadingMore, uiState.loadMoreFailed),
-          onRetry = onLoadMore,
-        )
+        CategoryAppsList(
+          size = uiState.apps.size,
+          state = categoryListState,
+        ) {
+          // One native card after the first organic rows (browse_native_category_position);
+          // the apps keep their original index on both sides of it.
+          itemsWithNativeAd(
+            items = uiState.apps,
+            nativeAd = categoryNativeAdState,
+            placement = categoryNativeAd.placement,
+            key = { index, _ -> keys[index] },
+            adContent = { loaded ->
+              NativeAdListCard(
+                ad = loaded.ad,
+                template = categoryNativeAd.placement.template,
+                onRender = categoryNativeAd::render,
+                modifier = Modifier.padding(vertical = 16.dp),
+              )
+            },
+          ) { index, app ->
+
+            val openAppView = {
+              bundleAnalytics.sendAppPromoClick(
+                app = app,
+                analyticsContext = analyticsContext.copy(itemPosition = index)
+              )
+              navigateToApp(app, index)
+            }
+            val installViewShort: @Composable () -> Unit = {
+              InstallViewShort(
+                app = app,
+                onInstallStarted = {},
+                onNavigateToAppView = openAppView.reportingCampaignClick(app),
+              )
+            }
+            if (index == 0) {
+              LargeAppItem(
+                app = app,
+                onClick = openAppView
+              ) {
+                installViewShort()
+              }
+            } else {
+              AppItem(
+                app = app,
+                onClick = openAppView,
+              ) {
+                installViewShort()
+              }
+            }
+          }
+          moreRowItem(
+            row = moreRow(uiState.loadingMore, uiState.loadMoreFailed),
+            onRetry = onLoadMore,
+          )
+        }
       }
     }
   }

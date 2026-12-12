@@ -113,10 +113,10 @@ import com.aptoide.android.aptoidegames.paging.asksForMore
 import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
+import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.search.SearchType
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
-import java.net.URLEncoder
 
 private const val QUERY = "query"
 
@@ -131,11 +131,6 @@ private const val TAG = "search"
  */
 fun buildSearchRoute(query: String? = null): String =
   searchRoute.replace("{$QUERY}", query?.percentEncoded().toString())
-
-// Navigation decodes an argument with Uri.decode, which keeps "+" literal: a space has to
-// travel as %20, not as the "+" that URLEncoder writes
-private fun String.percentEncoded(): String =
-  URLEncoder.encode(this, Charsets.UTF_8.name()).replace("+", "%20")
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun searchScreen() = ScreenData.withAnalytics(
