@@ -25,13 +25,23 @@ class DeviceApiCategoriesDataSource(
    * the order the service sent them. Each is named by its slug, which is what its apps are
    * browsed by. Those known to have no apps are left out.
    */
-  suspend fun categories(parent: String): List<Category> = withContext(dispatcher) {
-    deviceApiCall { api.listCategories(locale = locale(), variant = variant.slug) }
-      .categories.orEmpty()
-      .filter { it.parent == parent && it.appCount != 0 }
-      .mapNotNull { it.toCategory() }
-      .distinctBy { it.name }
-  }
+  suspend fun categories(parent: String): List<Category> =
+    listed { it.parent == parent && it.appCount != 0 }
+
+  /**
+   * Every category of the catalog, whatever its parent and however many apps it counts, in
+   * the order the service sent them: what a build shows when it offers all the service lists.
+   */
+  suspend fun allCategories(): List<Category> = listed { true }
+
+  private suspend fun listed(wanted: (CategoryResponse) -> Boolean): List<Category> =
+    withContext(dispatcher) {
+      deviceApiCall { api.listCategories(locale = locale(), variant = variant.slug) }
+        .categories.orEmpty()
+        .filter(wanted)
+        .mapNotNull { it.toCategory() }
+        .distinctBy { it.name }
+    }
 
   // A slug becomes part of urls and tags, so only a plain identifier is accepted as one
   private fun CategoryResponse.toCategory(): Category? {

@@ -1,0 +1,395 @@
+package com.aptoide.android.aptoidegames.newservices
+
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
+import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.ListingSort
+import cm.aptoide.pt.device_api.generated.model.SearchResponse
+import cm.aptoide.pt.device_api.network.DeviceProfile
+import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_apps.data.AppsListRepository
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_flags.domain.FeatureFlags
+import cm.aptoide.pt.test.fakes.notFaked
+import cm.aptoide.pt.test.gherkin.coScenario
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
+import retrofit2.HttpException
+import retrofit2.Response
+import java.io.IOException
+
+// The lists of apps of the direct builds. Two of them have an address in the new services:
+// the chart of the catalog, and the apps of a category where the catalog can be browsed by
+// category. Each answers to its own switch, and both take the app view reading the new
+// services too. Everything else a list can be asked for is addressed the v7 way and stays
+// v7's, exactly as asked.
+@ExperimentalCoroutinesApi
+internal class SwitchedAppsListRepositoryTest {
+
+  // The chart
+
+  @Test
+  fun `The chart is read from the new services, by the sort closest to the one asked`() =
+    coScenario { scope ->
+      m Given "new services charting two apps"
+      val world = World(scope, listing = listOf("a.first", "b.second"))
+
+      m When "the fifty most downloaded apps are read, named the v7 way"
+      val apps = world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+
+      m Then "they are the new services', in their order"
+      assertEquals(listOf("a.first", "b.second"), apps.map { it.packageName })
+      assertTrue(apps.all { it.origin == AppOrigin.DEVICE_API })
+      m And "they were asked for by downloads alone: no category, no query"
+      assertEquals(
+        listOf(Listing(category = null, sort = "downloads", limit = 50)),
+        world.catalog.listings,
+      )
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `Sent back to v7, the chart comes from v7 as asked`() = coScenario { scope ->
+    m Given "the charts sent back to v7"
+    val world = World(scope, flags = mapOf("v1_listings" to false))
+
+    m When "the chart is read"
+    val apps = world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+
+    m Then "v7 answers it, with the sort and the size it was asked with"
+    assertSame(world.v7.apps, apps)
+    assertEquals(listOf("sorted:pdownloads:50"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  @Test
+  fun `The chart reads v7 while the app view does`() = coScenario { scope ->
+    m Given "the app view sent back to v7 and the charts left on the new services"
+    val world = World(scope, flags = mapOf("v1_appview" to false))
+
+    m When "the chart is read"
+    world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+
+    m Then "v7 answers it"
+    assertEquals(listOf("sorted:pdownloads:50"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  @ParameterizedTest(name = "{0} stays on v7")
+  @ValueSource(strings = ["appc_billing_pdownloads", "appc"])
+  fun `A chart of the apps with AppCoins is always v7's`(sort: String) = coScenario { scope ->
+    // The new services chart no such thing outside a category
+    m Given "everything on the new services"
+    val world = World(scope)
+
+    m When "the apps with AppCoins are charted"
+    val apps = world.repository.getSortedAppsList(sort = sort, limit = 50)
+
+    m Then "v7 answers, and neither the new services nor the config are asked"
+    assertSame(world.v7.apps, apps)
+    assertEquals(listOf("sorted:$sort:50"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+    assertTrue(world.flagsRead.isEmpty())
+  }
+
+  @Test
+  fun `A failure of the new services reaches the reader, and v7 is not tried`() =
+    coScenario { scope ->
+      m Given "new services whose source is down"
+      val world = World(scope, failure = http(502))
+
+      m When "the chart is read"
+      val failure = runCatching {
+        world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+      }.exceptionOrNull()
+
+      m Then "it fails as the service said, with v7 left alone"
+      assertInstanceOf(DeviceApiException.Upstream::class.java, failure)
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `No connection reaches the reader as it is`() = coScenario { scope ->
+    m Given "new services that cannot be reached"
+    val world = World(scope, failure = IOException("timeout"))
+
+    m When "the chart is read"
+    val failure = runCatching {
+      world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+    }.exceptionOrNull()
+
+    m Then "the failure is the connection's, so the screen can tell it apart"
+    assertInstanceOf(IOException::class.java, failure)
+    assertTrue(world.v7.calls.isEmpty())
+  }
+
+  @Test
+  fun `A chart with nothing in it is an answer, not a reason to ask v7`() = coScenario { scope ->
+    m Given "new services charting nothing"
+    val world = World(scope, listing = emptyList())
+
+    m When "the chart is read"
+    val apps = world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+
+    m Then "it is empty, and v7 is not asked"
+    assertTrue(apps.isEmpty())
+    assertTrue(world.v7.calls.isEmpty())
+  }
+
+  // The apps of a category
+
+  @Test
+  fun `The apps of a category are read from the new services, by its slug`() =
+    coScenario { scope ->
+      m Given "a catalog that can be browsed by category"
+      val world = World(scope, listing = listOf("a.first", "b.second"))
+
+      m When "the apps of a category are read"
+      val apps = world.repository.getCategoryAppsList("communication")
+
+      m Then "they are the new services', the most downloaded first, as many as v7 gave"
+      assertEquals(listOf("a.first", "b.second"), apps.map { it.packageName })
+      assertEquals(
+        listOf(Listing(category = "communication", sort = "downloads", limit = 50)),
+        world.catalog.listings,
+      )
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `Sent back to v7, the apps of a category come from v7`() = coScenario { scope ->
+    m Given "the categories sent back to v7"
+    val world = World(scope, flags = mapOf("v1_categories" to false))
+
+    m When "the apps of a category are read"
+    val apps = world.repository.getCategoryAppsList("communication")
+
+    m Then "v7 answers"
+    assertSame(world.v7.apps, apps)
+    assertEquals(listOf("category:communication"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  @Test
+  fun `The apps of a category read v7 while the app view does`() = coScenario { scope ->
+    m Given "the app view sent back to v7 and the categories left on the new services"
+    val world = World(scope, flags = mapOf("v1_appview" to false))
+
+    m When "the apps of a category are read"
+    world.repository.getCategoryAppsList("communication")
+
+    m Then "v7 answers"
+    assertEquals(listOf("category:communication"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  @Test
+  fun `In a catalog that cannot be browsed by category, a category is always v7's`() =
+    coScenario { scope ->
+      // The service refuses a category inside the catalog curated for Aptoide Games
+      m Given "the curated catalog, with everything on the new services"
+      val world = World(scope, catalog = CatalogVariant.AptoideGames)
+
+      m When "the apps of a category are read"
+      val apps = world.repository.getCategoryAppsList("action")
+
+      m Then "v7 answers, and neither the new services nor the config are asked"
+      assertSame(world.v7.apps, apps)
+      assertEquals(listOf("category:action"), world.v7.calls)
+      assertTrue(world.catalog.listings.isEmpty())
+      assertTrue(world.flagsRead.isEmpty())
+    }
+
+  @Test
+  fun `The curated catalog still charts on the new services`() = coScenario { scope ->
+    m Given "the curated catalog, with everything on the new services"
+    val world = World(scope, catalog = CatalogVariant.AptoideGames, listing = listOf("a.game"))
+
+    m When "the chart is read"
+    val apps = world.repository.getSortedAppsList(sort = "downloads", limit = 50)
+
+    m Then "the new services answer"
+    assertEquals(listOf("a.game"), apps.map { it.packageName })
+    assertTrue(world.v7.calls.isEmpty())
+  }
+
+  @Test
+  fun `The charts and the categories are sent back one without the other`() =
+    coScenario { scope ->
+      m Given "the charts sent back to v7 and the categories left on the new services"
+      val world = World(scope, flags = mapOf("v1_listings" to false))
+
+      m When "the chart and the apps of a category are read"
+      world.repository.getSortedAppsList(sort = "pdownloads", limit = 50)
+      world.repository.getCategoryAppsList("communication")
+
+      m Then "v7 answers the chart and the new services the category"
+      assertEquals(listOf("sorted:pdownloads:50"), world.v7.calls)
+      assertEquals(listOf("communication"), world.catalog.listings.map { it.category })
+    }
+
+  // What only v7 can be asked for
+
+  @Test
+  fun `Everything addressed the v7 way stays v7's, exactly as asked`() = coScenario { scope ->
+    m Given "everything on the new services"
+    val world = World(scope)
+
+    m When "a list is asked for by url, by store group, by package, by versions or by names"
+    val answers = listOf(
+      world.repository.getAppsList("listApps/store_id=15/group_id=2", bypassCache = true),
+      world.repository.getAppsList(storeId = 15, groupId = 14, bypassCache = false),
+      world.repository.getRecommended("package_name=a.game"),
+      world.repository.getAppVersions("a.game"),
+      world.repository.getAppsList(packageNames = "a.game,b.game"),
+    )
+
+    m Then "v7 answers each one, with what it was asked with"
+    assertTrue(answers.all { it === world.v7.apps })
+    assertEquals(
+      listOf(
+        "url:listApps/store_id=15/group_id=2:true",
+        "group:15:14:false",
+        "recommended:package_name=a.game",
+        "versions:a.game",
+        "packages:a.game,b.game",
+      ),
+      world.v7.calls,
+    )
+    m And "the new services are not asked"
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  private fun http(status: Int) = HttpException(
+    Response.error<Any>(status, "{}".toResponseBody("application/problem+json".toMediaType()))
+  )
+
+  private data class Listing(val category: String?, val sort: String?, val limit: Int?)
+
+  /** A direct build with its catalog, its v7 and its config. */
+  private class World(
+    scope: TestScope,
+    catalog: CatalogVariant = CatalogVariant.Whole,
+    flags: Map<String, Boolean> = emptyMap(),
+    listing: List<String> = emptyList(),
+    failure: Throwable? = null,
+  ) {
+    val catalog = Catalog(listing, failure)
+    val v7 = V7()
+    val flagsRead = mutableListOf<String>()
+    val repository = SwitchedAppsListRepository(
+      v7 = v7,
+      apps = DeviceApiAppsDataSource(
+        api = this.catalog,
+        variant = catalog,
+        storeName = "a-store",
+        deviceProfile = {
+          DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
+        },
+        locale = { null },
+        dispatcher = StandardTestDispatcher(scope.testScheduler),
+      ),
+      catalog = catalog,
+      surfaces = SurfaceBackend(
+        object : FeatureFlags {
+          override suspend fun getFlag(key: String, default: Boolean): Boolean {
+            flagsRead += key
+            return flags[key] ?: default
+          }
+        },
+        forced = null,
+      ),
+    )
+  }
+
+  private class Catalog(
+    private val listing: List<String>,
+    private val failure: Throwable?,
+  ) : AppsApi by notFaked() {
+    val listings = mutableListOf<Listing>()
+
+    override suspend fun searchApps(
+      q: String?,
+      packages: String?,
+      category: String?,
+      aptoideBilling: Boolean?,
+      variant: String?,
+      sort: ListingSort?,
+      cursor: String?,
+      limit: Int?,
+      sdk: Int?,
+      abi: String?,
+      tv: Boolean?,
+      density: Int?,
+      locale: String?,
+      country: String?,
+      refresh: Int?,
+    ): SearchResponse {
+      check(q == null && packages == null) { "A list is not a search" }
+      listings += Listing(category, sort?.value, limit)
+      failure?.let { throw it }
+      return SearchResponse(
+        items = listing.map { AppSummaryResponse(packageName = it, name = it) },
+      )
+    }
+  }
+
+  private class V7 : AppsListRepository {
+    val apps = listOf(randomApp.copy(packageName = "v7.app"))
+    val calls = mutableListOf<String>()
+
+    override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> {
+      calls += "url:$url:$bypassCache"
+      return apps
+    }
+
+    override suspend fun getAppsList(
+      storeId: Long,
+      groupId: Long,
+      bypassCache: Boolean,
+    ): List<App> {
+      calls += "group:$storeId:$groupId:$bypassCache"
+      return apps
+    }
+
+    override suspend fun getRecommended(path: String): List<App> {
+      calls += "recommended:$path"
+      return apps
+    }
+
+    override suspend fun getCategoryAppsList(categoryName: String): List<App> {
+      calls += "category:$categoryName"
+      return apps
+    }
+
+    override suspend fun getAppVersions(packageName: String): List<App> {
+      calls += "versions:$packageName"
+      return apps
+    }
+
+    override suspend fun getAppsList(packageNames: String): List<App> {
+      calls += "packages:$packageNames"
+      return apps
+    }
+
+    override suspend fun getSortedAppsList(sort: String, limit: Int): List<App> {
+      calls += "sorted:$sort:$limit"
+      return apps
+    }
+  }
+}

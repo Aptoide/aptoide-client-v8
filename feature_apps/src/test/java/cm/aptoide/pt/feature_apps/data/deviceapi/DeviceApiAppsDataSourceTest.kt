@@ -63,6 +63,47 @@ internal class DeviceApiAppsDataSourceTest {
   }
 
   @Test
+  fun `The chart of the catalog sends a sort and neither a category nor a query`() =
+    coScenario { scope ->
+      m Given "a data source for the google-certified catalog"
+      val service = FakeAppsService()
+      val dataSource = dataSource(service, scope)
+
+      m When "the most downloaded apps of the catalog are read, fifty of them"
+      dataSource.chart(sort = "downloads", limit = 50)
+
+      m Then "the listing is asked for by sort alone, with the catalog and the device profile"
+      assertEquals(
+        ListingCall(
+          q = null,
+          category = null,
+          sort = "downloads",
+          limit = 50,
+          variant = "google-certified",
+          sdk = 34,
+          abi = "arm64-v8a,armeabi-v7a",
+          tv = false,
+          density = 480,
+          refresh = null,
+        ),
+        service.listingCalls.single()
+      )
+    }
+
+  @Test
+  fun `The chart returns the apps in the order the service sent them`() = coScenario { scope ->
+    m Given "a service charting three apps"
+    val service = FakeAppsService(listing = listOf(summary("a.one"), summary("b.two")))
+    val dataSource = dataSource(service, scope)
+
+    m When "the chart is read"
+    val apps = dataSource.chart(sort = "downloads")
+
+    m Then "they come back as charted"
+    assertEquals(listOf("a.one", "b.two"), apps.map { it.packageName })
+  }
+
+  @Test
   fun `Browsing returns the apps in the order the service sent them`() = coScenario { scope ->
     m Given "a listing of two apps"
     val service = FakeAppsService(listing = listOf(summary("a.first"), summary("b.second")))

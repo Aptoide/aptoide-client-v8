@@ -42,6 +42,60 @@ internal class DeviceApiCategoriesDataSourceTest {
   }
 
   @Test
+  fun `Every category comes back when no parent is asked for`() = coScenario { scope ->
+    m Given "a catalog with app and game categories"
+    val dataSource = dataSource(FakeCategoriesService(all), scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "apps and games come back alike, in the order the service sent them"
+    assertEquals(listOf("business", "game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(listOf("Business", "Action", "Puzzle"), categories.map { it.title })
+  }
+
+  @Test
+  fun `Reading every category drops none for the apps it counts`() = coScenario { scope ->
+    // What a catalog offers is the service's to say: a build that shows all of it shows it
+    // as listed
+    m Given "a catalog where one category counts no apps"
+    val service = FakeCategoriesService(
+      listOf(
+        CategoryResponse(slug = "game_card", title = "Card", parent = "games", appCount = 0),
+        CategoryResponse(slug = "tools", title = "Tools", parent = "apps", appCount = 7),
+      )
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "both come back"
+    assertEquals(listOf("game_card", "tools"), categories.map { it.name })
+  }
+
+  @Test
+  fun `Reading every category still leaves out what could not be browsed`() =
+    coScenario { scope ->
+      m Given "a catalog with a category without a slug, an odd slug and one listed twice"
+      val service = FakeCategoriesService(
+        listOf(
+          CategoryResponse(slug = null, title = "Nameless", parent = "apps", appCount = 4),
+          CategoryResponse(slug = "a/b=1", title = "Odd", parent = "apps", appCount = 4),
+          CategoryResponse(slug = "tools", title = "Tools", parent = "apps", appCount = 4),
+          CategoryResponse(slug = "tools", title = "Tools", parent = "apps", appCount = 4),
+        )
+      )
+      val dataSource = dataSource(service, scope)
+
+      m When "all the categories are read"
+      val categories = dataSource.allCategories()
+
+      m Then "only the one that can be browsed comes back, once"
+      assertEquals(listOf("tools"), categories.map { it.name })
+    }
+
+  @Test
   fun `A category is named by its slug and titled as the service says`() = coScenario { scope ->
     m Given "a catalog with the action category"
     val dataSource = dataSource(FakeCategoriesService(all), scope)

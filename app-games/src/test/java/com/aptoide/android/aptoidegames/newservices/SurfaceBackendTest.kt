@@ -19,6 +19,8 @@ import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.EnumSource
 import java.io.IOException
 import java.util.Optional
 
@@ -148,9 +150,10 @@ internal class SurfaceBackendTest {
     }
     val backend = SurfaceBackend(flags)
 
-    m When "two readers ask about listings before the flags answer"
-    val first = scope.async { backend.readsV1(Surface.LISTINGS) }
-    val second = scope.async { backend.readsV1(Surface.LISTINGS) }
+    // Updates wait on no other surface, so one decision is one read
+    m When "two readers ask about updates before the flags answer"
+    val first = scope.async { backend.readsV1(Surface.UPDATES) }
+    val second = scope.async { backend.readsV1(Surface.UPDATES) }
     scope.runCurrent()
     gate.complete(Unit)
 
@@ -412,17 +415,85 @@ internal class SurfaceBackendTest {
     }
 
   @Test
-  fun `Only search waits on another surface`() = scenario {
-    m Given "the surfaces that can be sent back"
+  fun `Every list of the new services waits on the app view, and nothing else waits`() =
+    scenario {
+      m Given "the surfaces that can be sent back"
 
-    m When "what each one needs is listed"
-    val needs = Surface.entries.filter { it.needs != null }.associate { it to it.needs }
+      m When "what each one needs is listed"
+      val needs = Surface.entries.filter { it.needs != null }.associate { it to it.needs }
 
-    // Each list that moves to the new services will need the app view too: it is added here
-    // with the list, not ahead of it
-    m Then "search needs the app view and nothing else needs anything"
-    assertEquals(mapOf(Surface.SEARCH to Surface.APP_VIEW), needs)
+      // Each list that moves to the new services needs the app view too: it is added here
+      // with the list, not ahead of it
+      m Then "search, the charts and the categories need the app view and nothing else does"
+      assertEquals(
+        mapOf(
+          Surface.SEARCH to Surface.APP_VIEW,
+          Surface.LISTINGS to Surface.APP_VIEW,
+          Surface.CATEGORIES to Surface.APP_VIEW,
+        ),
+        needs,
+      )
+    }
+
+  @ParameterizedTest(name = "{0} reads v7 while the app view does")
+  @EnumSource(value = Surface::class, names = ["LISTINGS", "CATEGORIES"])
+  fun `A list reads v7 while the app view does, whatever its own switch says`(
+    list: Surface,
+  ) = coScenario {
+    m Given "a config that keeps the list on the new services and sends the app view back"
+    val backend = SurfaceBackend(Flags(mutableMapOf(list.key to true, "v1_appview" to false)))
+
+    m When "the list is asked where it reads from"
+    val reads = backend.readsV1(list)
+
+    m Then "it reads v7"
+    assertFalse(reads)
   }
+
+  @ParameterizedTest(name = "{0} is decided on its own")
+  @EnumSource(value = Surface::class, names = ["LISTINGS", "CATEGORIES"])
+  fun `The charts and the categories are sent back one without the other`(
+    list: Surface,
+  ) = coScenario {
+    m Given "a config that sends that list back to v7 and keeps everything else"
+    val backend = SurfaceBackend(Flags(mutableMapOf(list.key to false)))
+
+    m When "both lists are asked where they read from"
+    val reads = listOf(Surface.LISTINGS, Surface.CATEGORIES).associateWith {
+      backend.readsV1(it)
+    }
+
+    m Then "only the one sent back reads v7"
+    assertEquals(
+      mapOf(
+        Surface.LISTINGS to (list != Surface.LISTINGS),
+        Surface.CATEGORIES to (list != Surface.CATEGORIES),
+      ),
+      reads,
+    )
+  }
+
+  @Test
+  fun `A build told that the lists read the new services needs the app view named too`() =
+    scenario {
+      m Given "what a build can be told"
+
+      m When "it is told the lists alone, and the lists with the app view"
+      val alone = SurfaceBackend(
+        object : FeatureFlags {},
+        forced = forcedSurfaces("listings,categories"),
+      )
+      val withAppView = SurfaceBackend(
+        object : FeatureFlags {},
+        forced = forcedSurfaces("appview,listings,categories"),
+      )
+
+      m Then "alone they read v7, and with the app view they read the new services"
+      assertEquals(false, alone.decided(Surface.LISTINGS))
+      assertEquals(false, alone.decided(Surface.CATEGORIES))
+      assertEquals(true, withAppView.decided(Surface.LISTINGS))
+      assertEquals(true, withAppView.decided(Surface.CATEGORIES))
+    }
 
   // A screen that only needs the answer when there already is one must not wait for it
 
