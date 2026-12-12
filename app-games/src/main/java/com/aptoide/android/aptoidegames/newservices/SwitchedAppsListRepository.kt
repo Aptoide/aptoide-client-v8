@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.newservices
 
 import cm.aptoide.pt.aptoide_network.di.V7Backend
 import cm.aptoide.pt.device_api.catalog.CatalogVariant
+import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
@@ -11,8 +12,8 @@ import javax.inject.Singleton
 /**
  * The lists of apps, read from the new services or from v7 as [SurfaceBackend] says, asked
  * on every read. Two lists have an address in the new services: the chart of the catalog,
- * and the apps of a category where the [catalog] can be browsed by category. Each has its
- * own switch.
+ * and the apps of a category where the [catalog] can be browsed by category, which come a
+ * page at a time to a screen that asks for pages. Each has its own switch.
  *
  * Everything else is addressed the v7 way - an url of the v7 home, a store group, a list of
  * packages, the AppCoins charts - and is v7's until what addresses it moves.
@@ -45,6 +46,16 @@ internal class SwitchedAppsListRepository @Inject constructor(
       v7.getCategoryAppsList(categoryName)
     }
 
+  // Every page is asked for the way the first is: a cursor is only good for that
+  override suspend fun categoryAppsPager(categoryName: String): Pager<App>? =
+    if (readsCategoriesFromV1()) {
+      Pager { cursor ->
+        apps.browsePage(category = categoryName, cursor = cursor, limit = CATEGORY_PAGE)
+      }
+    } else {
+      null
+    }
+
   override suspend fun getAppVersions(packageName: String): List<App> =
     v7.getAppVersions(packageName)
 
@@ -68,7 +79,8 @@ internal class SwitchedAppsListRepository @Inject constructor(
     // The new services chart the apps with AppCoins only within a category
     const val APPCOINS_SORT_PREFIX = "appc"
 
-    // As many as a category shows in v7, which has no limit of its own and answers with 50
+    // As many as a category shows in v7, which has no limit of its own and answers with 50.
+    // It is also the most the new services give in one page
     const val CATEGORY_PAGE = 50
   }
 }

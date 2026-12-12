@@ -22,6 +22,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -228,6 +229,68 @@ internal class SwitchedAppsListRepositoryTest {
     assertTrue(world.v7.calls.isEmpty())
   }
 
+  // The apps of a category, a page at a time
+
+  @Test
+  fun `The apps of a category are served a page at a time, by the cursor of the page before`() =
+    coScenario { scope ->
+      m Given "a category with two pages of apps"
+      val world = World(
+        scope,
+        pages = mapOf(
+          null to page("a.first", "b.second", next = "cursor-2"),
+          "cursor-2" to page("c.third"),
+        ),
+      )
+
+      m When "its apps are walked to their end"
+      val pager = world.repository.categoryAppsPager("communication")
+      val first = pager?.next()
+      val second = pager?.next()
+      val end = pager?.next()
+
+      m Then "each page comes from the new services, the second by the cursor of the first"
+      assertEquals(listOf("a.first", "b.second"), first?.items?.map { it.packageName })
+      assertEquals(listOf("c.third"), second?.items?.map { it.packageName })
+      assertNull(end)
+      assertEquals(listOf(null, "cursor-2"), world.catalog.cursors)
+      m And "every page was asked for the same way: the category, by downloads, fifty apps"
+      assertEquals(
+        List(2) { Listing(category = "communication", sort = "downloads", limit = 50) },
+        world.catalog.listings,
+      )
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @ParameterizedTest(name = "with {0} sent back to v7 a category has no pages")
+  @ValueSource(strings = ["v1_categories", "v1_appview"])
+  fun `Sent back to v7, the apps of a category do not page`(key: String) = coScenario { scope ->
+    m Given "that surface sent back to v7"
+    val world = World(scope, flags = mapOf(key to false))
+
+    m When "the pages of a category are asked for"
+    val pager = world.repository.categoryAppsPager("communication")
+
+    m Then "there are none: v7 answers a category all at once"
+    assertNull(pager)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
+
+  @Test
+  fun `In a catalog that cannot be browsed by category, a category has no pages`() =
+    coScenario { scope ->
+      m Given "the curated catalog, with everything on the new services"
+      val world = World(scope, catalog = CatalogVariant.AptoideGames)
+
+      m When "the pages of a category are asked for"
+      val pager = world.repository.categoryAppsPager("action")
+
+      m Then "there are none, and the config is not asked"
+      assertNull(pager)
+      assertTrue(world.flagsRead.isEmpty())
+    }
+
   @Test
   fun `The charts and the categories are sent back one without the other`() =
     coScenario { scope ->
@@ -279,6 +342,11 @@ internal class SwitchedAppsListRepositoryTest {
     Response.error<Any>(status, "{}".toResponseBody("application/problem+json".toMediaType()))
   )
 
+  private fun page(vararg packages: String, next: String? = null) = SearchResponse(
+    items = packages.map { AppSummaryResponse(packageName = it, name = it) },
+    nextCursor = next,
+  )
+
   private data class Listing(val category: String?, val sort: String?, val limit: Int?)
 
   /** A direct build with its catalog, its v7 and its config. */
@@ -287,9 +355,10 @@ internal class SwitchedAppsListRepositoryTest {
     catalog: CatalogVariant = CatalogVariant.Whole,
     flags: Map<String, Boolean> = emptyMap(),
     listing: List<String> = emptyList(),
+    pages: Map<String?, SearchResponse>? = null,
     failure: Throwable? = null,
   ) {
-    val catalog = Catalog(listing, failure)
+    val catalog = Catalog(listing, pages, failure)
     val v7 = V7()
     val flagsRead = mutableListOf<String>()
     val repository = SwitchedAppsListRepository(
@@ -319,9 +388,11 @@ internal class SwitchedAppsListRepositoryTest {
 
   private class Catalog(
     private val listing: List<String>,
+    private val pages: Map<String?, SearchResponse>?,
     private val failure: Throwable?,
   ) : AppsApi by notFaked() {
     val listings = mutableListOf<Listing>()
+    val cursors = mutableListOf<String?>()
 
     override suspend fun searchApps(
       q: String?,
@@ -342,7 +413,9 @@ internal class SwitchedAppsListRepositoryTest {
     ): SearchResponse {
       check(q == null && packages == null) { "A list is not a search" }
       listings += Listing(category, sort?.value, limit)
+      cursors += cursor
       failure?.let { throw it }
+      pages?.let { return it.getValue(cursor) }
       return SearchResponse(
         items = listing.map { AppSummaryResponse(packageName = it, name = it) },
       )

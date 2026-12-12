@@ -12,4 +12,7 @@ class CategoryAppsUseCase @Inject constructor(
    */
   override suspend fun getAppsList(source: String) =
     appsListRepository.getCategoryAppsList(categoryName = source)
+
+  override suspend fun pager(source: String) =
+    appsListRepository.categoryAppsPager(categoryName = source)
 }

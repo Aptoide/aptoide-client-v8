@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -26,7 +27,7 @@ import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiStateProvider
-import cm.aptoide.pt.feature_apps.presentation.categoryApps
+import cm.aptoide.pt.feature_apps.presentation.pagedCategoryApps
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListCard
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListSlotEffect
@@ -47,6 +48,10 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundle
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
+import com.aptoide.android.aptoidegames.paging.asksForMore
+import com.aptoide.android.aptoidegames.paging.moreRow
+import com.aptoide.android.aptoidegames.paging.moreRowItem
+import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 const val categoryDetailRoute = "category/{title}/{name}"
@@ -57,13 +62,14 @@ fun categoryDetailScreen() = ScreenData.withAnalytics(
 ) { arguments, navigate, navigateBack ->
   val categoryTitle = arguments?.getString("title")!!
   val categoryName = arguments.getString("name")!!
-  val (uiState, reload) = categoryApps(categoryName)
+  val apps = pagedCategoryApps(categoryName)
 
   CategoryDetailView(
     title = categoryTitle,
     categoryName = categoryName,
-    uiState = uiState,
-    onError = reload,
+    uiState = apps.uiState,
+    onError = apps.reload,
+    onLoadMore = apps.loadMore,
     navigateBack = navigateBack,
     navigate = navigate,
   )
@@ -80,6 +86,7 @@ fun CategoryDetailView(
   categoryName: String,
   uiState: AppsListUiState,
   onError: () -> Unit,
+  onLoadMore: () -> Unit = {},
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
 ) {
@@ -113,6 +120,12 @@ fun CategoryDetailView(
       itemCount = (uiState as? AppsListUiState.Idle)?.apps?.size ?: 0,
       listState = categoryListState,
     )
+    // A category that pages reads on as its end comes near. Run again whenever the list
+    // changes, so that a page that landed with the end still near is followed by the next
+    val nearsItsEnd by rememberNearsItsEnd(categoryListState)
+    LaunchedEffect(nearsItsEnd, uiState) {
+      if ((uiState as? AppsListUiState.Idle)?.asksForMore(nearsItsEnd) == true) onLoadMore()
+    }
     when (uiState) {
       is AppsListUiState.Loading -> LoadingView()
       is AppsListUiState.Empty -> EmptyView(text = stringResource(R.string.empty_category_body))
@@ -169,6 +182,10 @@ fun CategoryDetailView(
             }
           }
         }
+        moreRowItem(
+          row = moreRow(uiState.loadingMore, uiState.loadMoreFailed),
+          onRetry = onLoadMore,
+        )
       }
     }
   }
