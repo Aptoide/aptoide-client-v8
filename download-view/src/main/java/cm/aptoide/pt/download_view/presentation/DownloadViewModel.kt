@@ -261,12 +261,14 @@ class DownloadViewModel(
   private suspend fun startRegularInstall(resolver: ConstraintsResolver) {
     try {
       installPackageInfoMapper.map(app)
-    } catch (_: Exception) {
+    } catch (e: Exception) {
       // The resolver never runs, so a pending fallback continuation was not consumed and
       // must not leak into suppressing a later, genuinely new install action
       pendingFallbackContinuation = false
+      // Why the app's files could not be read is kept: a refusal of the catalog is not
+      // worth trying again, and the view decides what to offer instead
       viewModelState.update {
-        DownloadUiState.Error(retryWith = ::install)
+        DownloadUiState.Error(retryWith = ::install, cause = e)
       }
       null
     }?.let {

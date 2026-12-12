@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.download_view.presentation.DownloadUiState
 import cm.aptoide.pt.download_view.presentation.ExecutionBlocker.UNMETERED
@@ -17,6 +19,7 @@ import cm.aptoide.pt.download_view.presentation.downloadUiStates
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
+import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.AccentSmallButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
@@ -85,27 +88,45 @@ private fun InstallViewShortContent(
     onNavigateToAppView = onNavigateToAppView,
     divertsToAppView = FEED_INSTALL_DIVERTS_TO_APPVIEW,
   )
+  // Non-null once the new services refused this row's install, which trying again cannot
+  // change: the app view tells why - see [refusalDiversion]
+  val refusal = installViewState.uiState.refusalDiversion(
+    onNavigateToAppView = onNavigateToAppView,
+    alreadyDiverted = divert != null,
+  )
+  // The first change of state after a tap on this row is its answer: when it is a refusal
+  // the app view opens by itself, once. Shown again, the row opens it from its button
+  val rowTap = remember { RowTap() }
+  LaunchedEffect(installViewState.uiState) {
+    rowTap.answeredBy(refusal)?.invoke()
+  }
+  val tapping: (() -> Unit) -> () -> Unit = { action ->
+    {
+      rowTap.tapped()
+      action()
+    }
+  }
   when (val state = installViewState.uiState) {
     is DownloadUiState.Install -> PrimarySmallButton(
-      onClick = divert ?: state.install,
+      onClick = divert ?: tapping(state.install),
       modifier = modifier,
       title = installViewState.actionLabel,
     )
 
     is DownloadUiState.Migrate -> AccentSmallButton(
-      onClick = divert ?: state.migrate,
+      onClick = divert ?: tapping(state.migrate),
       modifier = modifier,
       title = installViewState.actionLabel,
     )
 
     is DownloadUiState.MigrateAlias -> AccentSmallButton(
-      onClick = divert ?: state.migrateAlias,
+      onClick = divert ?: tapping(state.migrateAlias),
       modifier = modifier,
       title = installViewState.actionLabel,
     )
 
     is DownloadUiState.Outdated -> PrimarySmallButton(
-      onClick = divert ?: state.update,
+      onClick = divert ?: tapping(state.update),
       modifier = modifier,
       title = installViewState.actionLabel,
     )
@@ -148,9 +169,13 @@ private fun InstallViewShortContent(
     )
 
     is DownloadUiState.Error -> PrimarySmallButton(
-      onClick = divert ?: state.retry,
+      onClick = divert ?: refusal ?: tapping(state.retry),
       modifier = modifier,
-      title = installViewState.actionLabel,
+      title = if (refusal != null) {
+        stringResource(R.string.appview_details_tab_title)
+      } else {
+        installViewState.actionLabel
+      },
     )
 
     null,
