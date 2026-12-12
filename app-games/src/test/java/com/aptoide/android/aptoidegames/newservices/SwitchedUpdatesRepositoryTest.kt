@@ -127,8 +127,28 @@ internal class SwitchedUpdatesRepositoryTest {
     val loaded = world.repository.loadUpdates(listOf(installed))
 
     m Then "there are none, and v7 was not asked instead"
+    assertEquals(listOf(listOf("a.b")), world.service.asked)
     assertEquals(emptyList<Any>(), loaded)
     assertEquals(emptyList<Any>(), world.v7.asked)
+  }
+
+  // The updates are built when the app starts, on its main thread, for every user
+  @ParameterizedTest(name = "updates on the new services: {0}")
+  @ValueSource(booleans = [true, false])
+  fun `The client of the new services is built only by a build that reads them`(
+    v1: Boolean,
+  ) = coScenario { scope ->
+    m Given "a config that says where the updates are read"
+    val world = World(scope, flags = mapOf("v1_updates" to v1))
+    val builtAtStart = world.v1Built
+
+    m When "the updates are loaded and the kept ones read"
+    world.repository.loadUpdates(listOf(installed))
+    world.repository.getUpdates().first()
+
+    m Then "nothing was built at the start, and afterwards only what the updates read"
+    assertEquals(0, builtAtStart)
+    assertEquals(if (v1) 1 else 0, world.v1Built)
   }
 
   // The list is built when the app starts, before anything may wait for the config
@@ -166,16 +186,21 @@ internal class SwitchedUpdatesRepositoryTest {
     val dao = FakeDao()
     val v7 = V7(keptByV7)
     val flagsRead = mutableListOf<String>()
-    val repository = SwitchedUpdatesRepository(
-      v7 = v7,
-      v1 = DeviceApiUpdatesRepository(
+    var v1Built = 0
+    private val v1 by lazy {
+      v1Built++
+      DeviceApiUpdatesRepository(
         api = service,
         dao = dao,
         variant = CatalogVariant.Whole,
         storeName = "a-store",
         deviceProfile = { DeviceProfile(sdk = 34, abis = emptyList(), tv = false, density = 480) },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
-      ),
+      )
+    }
+    val repository = SwitchedUpdatesRepository(
+      v7 = v7,
+      v1 = { v1 },
       surfaces = SurfaceBackend(
         object : FeatureFlags {
           override suspend fun getFlag(key: String, default: Boolean): Boolean {

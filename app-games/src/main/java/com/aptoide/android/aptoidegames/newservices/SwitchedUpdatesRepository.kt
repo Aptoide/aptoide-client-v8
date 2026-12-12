@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
+import javax.inject.Provider
 import javax.inject.Singleton
 
 /**
@@ -19,11 +20,14 @@ import javax.inject.Singleton
  *
  * The store checks its own package with the others, so its own update follows the same
  * switch.
+ *
+ * Built when the app starts, on its main thread and for every user: the client of the new
+ * services is built only once the updates are read from them.
  */
 @Singleton
 internal class SwitchedUpdatesRepository @Inject constructor(
   @V7Backend private val v7: UpdatesRepository,
-  private val v1: DeviceApiUpdatesRepository,
+  private val v1: Provider<DeviceApiUpdatesRepository>,
   private val surfaces: SurfaceBackend,
 ) : UpdatesRepository {
 
@@ -37,5 +41,5 @@ internal class SwitchedUpdatesRepository @Inject constructor(
   override suspend fun remove(packageNames: List<String>) = backend().remove(packageNames)
 
   private suspend fun backend(): UpdatesRepository =
-    if (surfaces.readsV1(Surface.UPDATES)) v1 else v7
+    if (surfaces.readsV1(Surface.UPDATES)) v1.get() else v7
 }

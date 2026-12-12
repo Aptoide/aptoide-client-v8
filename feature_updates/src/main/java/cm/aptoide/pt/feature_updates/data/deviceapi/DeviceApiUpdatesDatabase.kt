@@ -8,6 +8,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -41,4 +42,19 @@ interface DeviceApiAppUpdateDao {
 
   @Query("DELETE FROM DeviceApiAppUpdate WHERE packageName IN (:packageNames)")
   suspend fun remove(packageNames: List<String>)
+
+  /**
+   * Forgets the updates of [forgotten] and keeps [kept], as one change: the list is never
+   * read with the one done and the other still to do.
+   */
+  @Transaction
+  suspend fun replace(forgotten: List<String>, kept: List<DeviceApiAppUpdateData>) {
+    forgotten.chunked(MAX_PER_STATEMENT).forEach { remove(it) }
+    save(kept)
+  }
+
+  private companion object {
+    // Well under the number of values SQLite takes in one statement
+    const val MAX_PER_STATEMENT = 100
+  }
 }

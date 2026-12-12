@@ -7,6 +7,7 @@ import cm.aptoide.pt.device_api.generated.model.ArtifactKind
 import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
 import cm.aptoide.pt.device_api.generated.model.DeviceRequest
 import cm.aptoide.pt.device_api.generated.model.InstalledAppRequest
+import cm.aptoide.pt.device_api.generated.model.RatingResponse
 import cm.aptoide.pt.device_api.generated.model.ReleaseResponse
 import cm.aptoide.pt.device_api.generated.model.UpdateStatus
 import cm.aptoide.pt.device_api.generated.model.UpdateVerdictResponse
@@ -17,6 +18,7 @@ import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_updates.domain.ApkData
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -37,8 +39,8 @@ internal class DeviceApiUpdatesRepositoryTest {
 
   @Test
   fun `An update the service has is returned with its files and kept`() = coScenario { scope ->
-    m Given "a service with an update for the installed app, in an apk and a split"
-    val world = World(scope) { listOf(update("a.b", versionCode = 2, splits = listOf("arm64"))) }
+    m Given "a service with an update for the installed app, in an apk, a split and two obbs"
+    val world = World(scope) { listOf(wholeUpdate("a.b")) }
 
     m When "the updates are loaded"
     val loaded = world.repository.loadUpdates(listOf(installed("a.b")))
@@ -50,7 +52,15 @@ internal class DeviceApiUpdatesRepositoryTest {
     assertEquals("a-store", app.store.storeName)
     assertEquals("https://dl/a.b/base.apk", app.file.path)
     assertEquals(listOf("https://dl/a.b/arm64.apk"), app.aab?.baseSplits?.map { it.file.path })
-    m And "it is kept for the list, the same"
+    assertEquals(
+      "main.2.a.b.obb" to "patch.2.a.b.obb",
+      app.obb?.main?.fileName to app.obb?.patch?.fileName,
+    )
+    m And "with what the list sorts and shows it by"
+    assertEquals("2026-08-18 13:33:50", app.modifiedDate)
+    assertEquals(4.5, app.rating.avgRating)
+    assertEquals(24, app.minSdk)
+    m And "it is kept for the list, the same in every field"
     assertEquals(loaded, world.repository.getUpdates().first())
   }
 
@@ -230,6 +240,76 @@ internal class DeviceApiUpdatesRepositoryTest {
   }
 
   @Test
+  fun `The last word about an app is the one taken`() = coScenario { scope ->
+    m Given "a kept update of one app"
+    var answers = listOf(update("a.b", 2))
+    val world = World(scope) { answers }
+    val apps = listOf(installed("a.b"), installed("c.d"))
+    world.repository.loadUpdates(apps)
+
+    m And "a service that then answers twice for each app"
+    answers = listOf(update("a.b", 3), noUpdate("a.b"), update("c.d", 4), update("c.d", 5))
+
+    m When "the updates are loaded again"
+    val loaded = world.repository.loadUpdates(apps)
+
+    m Then "each app is returned and kept as it was last told"
+    assertEquals(listOf("c.d" to 5), loaded.map { it.packageName to it.versionCode })
+    assertEquals(listOf("c.d" to 5), world.keptVersions())
+  }
+
+  @Test
+  fun `An answer that cannot be read costs only itself`() = coScenario { scope ->
+    m Given "a service whose answer for one app holds what no app of the contract does"
+    val world = World(scope) { listOf(unreadable("a.b"), update("c.d", 3)) }
+
+    m When "the updates are loaded"
+    val loaded = world.repository.loadUpdates(listOf(installed("a.b"), installed("c.d")))
+
+    m Then "the other update is returned and kept"
+    assertEquals(listOf("c.d"), loaded.map { it.packageName })
+    assertEquals(listOf("c.d"), world.kept())
+  }
+
+  // A row past what the database hands back in one piece would break every later read
+  @Test
+  fun `An update too large to keep is left out`() = coScenario { scope ->
+    m Given "a service whose update for one app is larger than a row can be read back"
+    val huge = update("a.b", 2).let {
+      it.copy(update = it.update?.copy(description = "x".repeat(600_000)))
+    }
+    val world = World(scope) { listOf(huge, update("c.d", 3)) }
+
+    m When "the updates are loaded"
+    val loaded = world.repository.loadUpdates(listOf(installed("a.b"), installed("c.d")))
+
+    m Then "the other update is returned and kept, and the list can still be read"
+    assertEquals(listOf("c.d"), loaded.map { it.packageName })
+    assertEquals(listOf("c.d"), world.kept())
+  }
+
+  @Test
+  fun `Updates the service no longer has are forgotten a hundred at a time`() =
+    coScenario { scope ->
+      m Given "250 kept updates, which the service then has none of"
+      var withdrawn = false
+      val world = World(scope) { request ->
+        request.apps.map { if (withdrawn) noUpdate(it.packageName) else update(it.packageName, 2) }
+      }
+      val apps = (1..250).map { installed("a.b$it") }
+      world.repository.loadUpdates(apps)
+      withdrawn = true
+
+      m When "the updates are loaded again"
+      world.repository.loadUpdates(apps)
+
+      m Then "none is kept, and no more than a hundred were forgotten in one statement"
+      assertEquals(emptyList<Any>(), world.kept())
+      assertEquals(250, world.dao.removed.sum())
+      assertTrue(world.dao.removed.all { it <= 100 })
+    }
+
+  @Test
   fun `A failing chunk costs only its own answers`() = coScenario { scope ->
     m Given "150 installed apps, with kept updates for the first and the last"
     val apps = (1..150).map { installed("a.b$it") }
@@ -266,16 +346,21 @@ internal class DeviceApiUpdatesRepositoryTest {
 
   @Test
   fun `Kept updates are read back by a later start of the app`() = coScenario { scope ->
-    m Given "an update kept by an earlier start, next to a row that can no longer be read"
+    m Given "an update kept by an earlier start, next to rows that can no longer be read"
     val earlier = World(scope) { listOf(update("a.b", 2)) }
     earlier.repository.loadUpdates(listOf(installed("a.b")))
-    earlier.dao.save(listOf(DeviceApiAppUpdateData(packageName = "broken", data = "{")))
+    earlier.dao.save(
+      listOf(
+        DeviceApiAppUpdateData(packageName = "broken", data = "{"),
+        DeviceApiAppUpdateData(packageName = "un.readable", data = UNREADABLE),
+      )
+    )
 
     m When "a later start reads what is kept"
     val later = World(scope, dao = earlier.dao)
     val kept = later.repository.getUpdates().first()
 
-    m Then "the update is there with its files, the service was not asked, the row is skipped"
+    m Then "the update is there with its files, the service was not asked, the rows are skipped"
     assertEquals(listOf("a.b" to 2), kept.map { it.packageName to it.versionCode })
     assertEquals("https://dl/a.b/base.apk", kept.single().file.path)
     assertTrue(later.service.requests.isEmpty())
@@ -352,8 +437,13 @@ internal class DeviceApiUpdatesRepositoryTest {
     override suspend fun save(data: List<DeviceApiAppUpdateData>) =
       rows.update { it + data.associateBy { row -> row.packageName } }
 
-    override suspend fun remove(packageNames: List<String>) =
+    /** How many packages each statement was asked to forget. */
+    val removed = mutableListOf<Int>()
+
+    override suspend fun remove(packageNames: List<String>) {
+      removed += packageNames.size
       rows.update { it - packageNames.toSet() }
+    }
   }
 
   private companion object {
@@ -361,6 +451,57 @@ internal class DeviceApiUpdatesRepositoryTest {
 
     fun installed(packageName: String) =
       ApkData(signature = SIGNER, packageName = packageName, versionCode = 1)
+
+    // A list with nothing in one of its places, which the contract does not allow and the
+    // parser lets through
+    const val UNREADABLE = """{"package_name": "un.readable", "screenshots": [null]}"""
+
+    fun unreadable(packageName: String) = UpdateVerdictResponse(
+      packageName = packageName,
+      status = UpdateStatus.UPDATE_AVAILABLE,
+      update = Gson().fromJson(
+        UNREADABLE.replace("un.readable", packageName),
+        AppResponse::class.java,
+      ),
+    )
+
+    /** An update with everything the list, the app view and the installer read from it. */
+    fun wholeUpdate(packageName: String) = update(packageName, 2, splits = listOf("arm64")).let {
+      val app = checkNotNull(it.update)
+      val release = checkNotNull(app.release)
+      it.copy(
+        update = app.copy(
+          description = "A description",
+          whatsNew = "What is new",
+          iconUrl = "https://img/icon.png",
+          downloads = 1_000_000L,
+          rating = RatingResponse(average = 4.5, count = 10),
+          aptoideBilling = true,
+          release = release.copy(
+            minSdk = 24,
+            sizeBytes = 110,
+            releasedAt = "2026-08-18T13:33:50Z",
+            permissions = listOf("android.permission.INTERNET"),
+            artifacts = release.artifacts.orEmpty() + listOf(
+              ArtifactResponse(
+                kind = ArtifactKind.OBB_MAIN,
+                url = "https://dl/$packageName/main.obb",
+                md5 = "00112233445566778899aabbccddeeff",
+                sizeBytes = 1000,
+                filename = "main.2.$packageName.obb",
+              ),
+              ArtifactResponse(
+                kind = ArtifactKind.OBB_PATCH,
+                url = "https://dl/$packageName/patch.obb",
+                md5 = "ffeeddccbbaa99887766554433221100",
+                sizeBytes = 100,
+                filename = "patch.2.$packageName.obb",
+              ),
+            ),
+          ),
+        ),
+      )
+    }
 
     fun noUpdate(packageName: String) = UpdateVerdictResponse(
       packageName = packageName,

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 /**
  * The updates as the new services answer them for the catalog of this build ([variant]).
@@ -31,7 +32,7 @@ import kotlinx.coroutines.withContext
  * the whole app and the files this device installs, or none. Both are taken as told: an
  * update is kept for the list as the payload it came in, and one the service no longer has
  * is forgotten. An answer that says neither - a status this build does not know, an update
- * with no app - changes nothing, and so does a chunk that fails.
+ * with no app, one that cannot be read - changes nothing, and so does a chunk that fails.
  */
 class DeviceApiUpdatesRepository(
   private val api: AppsApi,
@@ -54,13 +55,11 @@ class DeviceApiUpdatesRepository(
           .awaitAll()
       }
       val updates = answers.flatMap { it.updates }
-      answers.flatMap { it.withdrawn }.chunked(CHUNK_SIZE).forEach { dao.remove(it) }
-      dao.save(
-        updates.map { (app, payload) ->
-          DeviceApiAppUpdateData(packageName = app.packageName, data = gson.toJson(payload))
-        }
+      dao.replace(
+        forgotten = answers.flatMap { it.withdrawn },
+        kept = updates.map { it.row },
       )
-      updates.map { (app, _) -> app }
+      updates.map { it.app }
     }
 
   override fun getUpdates(): Flow<List<App>> = dao.getAll()
@@ -68,48 +67,61 @@ class DeviceApiUpdatesRepository(
     .flowOn(dispatcher)
 
   override suspend fun remove(packageNames: List<String>) = withContext(dispatcher) {
-    packageNames.chunked(CHUNK_SIZE).forEach { dao.remove(it) }
+    dao.replace(forgotten = packageNames, kept = emptyList())
   }
 
-  private suspend fun check(chunk: List<InstalledAppRequest>, device: DeviceRequest): Answers {
-    val verdicts = try {
-      api.checkUpdates(
+  // A chunk that fails, or whose answer is not one the contract allows, costs only its own
+  // answers and forgets nothing
+  private suspend fun check(chunk: List<InstalledAppRequest>, device: DeviceRequest): Answers =
+    try {
+      val verdicts = api.checkUpdates(
         updatesRequest = UpdatesRequest(apps = chunk, device = device),
         variant = variant.slug,
       ).results.orEmpty()
+      // Only what was asked about is answered, and each app once: its last word
+      val asked = chunk.mapTo(HashSet()) { it.packageName }
+      val told = verdicts.filter { it.packageName in asked }.associateBy { it.packageName }.values
+      Answers(
+        updates = told.mapNotNull { it.toUpdate() },
+        withdrawn = told.filter { it.status == UpdateStatus.NO_UPDATE }
+          .mapNotNull { it.packageName },
+      )
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      emptyList() // A failing chunk costs only its own answers, and forgets nothing
+      Timber.w(e, "The updates of %d apps could not be checked", chunk.size)
+      Answers(updates = emptyList(), withdrawn = emptyList())
     }
-    // Only what was asked about is answered: an answer names an app this device installs
-    val asked = chunk.mapTo(HashSet()) { it.packageName }
-    val told = verdicts.filter { it.packageName in asked }
-    return Answers(
-      updates = told.mapNotNull { it.toUpdate() },
-      withdrawn = told.filter { it.status == UpdateStatus.NO_UPDATE }.mapNotNull { it.packageName },
-    )
-  }
 
-  private fun UpdateVerdictResponse.toUpdate(): Pair<App, AppResponse>? {
+  // An update that cannot be read, or kept, costs only itself
+  private fun UpdateVerdictResponse.toUpdate(): Update? {
     if (status != UpdateStatus.UPDATE_AVAILABLE) return null
     val payload = update ?: return null
-    val app = payload.toApp(storeName)?.takeIf { it.packageName == packageName } ?: return null
-    return app to payload
+    return runCatching {
+      val app = payload.toApp(storeName)?.takeIf { it.packageName == packageName }
+      val data = gson.toJson(payload)
+      // A row past what the database hands back in one piece would break every later read
+      app?.takeIf { data.length <= MAX_ROW_LENGTH }
+        ?.let { Update(app = it, row = DeviceApiAppUpdateData(it.packageName, data)) }
+    }
+      .onFailure { Timber.w(it, "The update of %s could not be read", packageName) }
+      .getOrNull()
   }
 
   // A row this build can no longer read is skipped: the next check writes it anew
   private fun DeviceApiAppUpdateData.toApp(): App? =
-    runCatching { gson.fromJson(data, AppResponse::class.java) }.getOrNull()?.toApp(storeName)
+    runCatching { gson.fromJson(data, AppResponse::class.java)?.toApp(storeName) }.getOrNull()
 
-  private class Answers(
-    val updates: List<Pair<App, AppResponse>>,
-    val withdrawn: List<String>,
-  )
+  private class Update(val app: App, val row: DeviceApiAppUpdateData)
+
+  private class Answers(val updates: List<Update>, val withdrawn: List<String>)
 
   private companion object {
     // The most apps the service takes in one request
     const val CHUNK_SIZE = 100
+
+    // In characters. An app of the service takes a few thousand
+    const val MAX_ROW_LENGTH = 500_000
   }
 }
 
