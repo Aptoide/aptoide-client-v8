@@ -38,20 +38,33 @@ fun DownloadUiState?.refusalDiversion(
  * for the tap that was refused. A row that is shown again - the user came back from the app
  * view, or scrolled away and back - starts with nothing remembered: its install is still
  * refused, and the app view is then opened from its button.
+ *
+ * A tap is not kept for ever. One that changed nothing - the user dismissed the dialog it
+ * opened - would otherwise still be waiting when another row of the same app, which shares
+ * this one's install state, is refused later, and both rows would open the app view.
  */
-class RowTap {
-  private var pending = false
+class RowTap(private val now: () -> Long = { System.nanoTime() / NANOS_PER_MILLI }) {
+  private var tappedAt: Long? = null
 
   /** The row's button started, or tried again, an install. */
   fun tapped() {
-    pending = true
+    tappedAt = now()
   }
 
   /**
    * Called when the state of the install changes, with what [refusalDiversion] says of the
    * new one: the first change after a tap is its answer. Returns the app view to open now,
-   * which is only ever for a tap that ended refused, and forgets the tap either way.
+   * which is only ever for a recent tap that ended refused, and forgets the tap either way.
    */
-  fun answeredBy(refusal: (() -> Unit)?): (() -> Unit)? =
-    refusal.takeIf { pending }.also { pending = false }
+  fun answeredBy(refusal: (() -> Unit)?): (() -> Unit)? {
+    val waiting = tappedAt?.let { now() - it <= ANSWER_WINDOW_MILLIS } == true
+    tappedAt = null
+    return refusal.takeIf { waiting }
+  }
+
+  private companion object {
+    // Longer than any read of an app's files takes to fail or to answer
+    const val ANSWER_WINDOW_MILLIS = 60_000L
+    const val NANOS_PER_MILLI = 1_000_000L
+  }
 }

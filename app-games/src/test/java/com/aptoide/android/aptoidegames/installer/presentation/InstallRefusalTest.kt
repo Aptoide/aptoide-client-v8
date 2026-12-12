@@ -121,6 +121,27 @@ internal class InstallRefusalTest {
   }
 
   @Test
+  fun `A Play build's row, which diverts a failed install, takes nothing from the refusal`() =
+    scenario {
+      m Given "a row of a Play build whose shared install state is a refusal"
+      val state = failedWith(refusals.first())
+      val divert = state.appViewDiversion(
+        onNavigateToAppView = navigateToAppView,
+        divertsToAppView = true,
+      )
+
+      m When "the row asks what the refusal changes"
+      val result = state.refusalDiversion(
+        onNavigateToAppView = navigateToAppView,
+        alreadyDiverted = divert != null,
+      )
+
+      m Then "its button is the diversion it always had, and nothing else"
+      assertSame(navigateToAppView, divert)
+      assertNull(result)
+    }
+
+  @Test
   fun `Only a failed install can be a refusal`() = scenario {
     m Given "every state of a row that is not a failed install"
     val states = DownloadUiStateFixtures.all.filterNot { it is DownloadUiState.Error }
@@ -173,5 +194,35 @@ internal class InstallRefusalTest {
 
     m Then "neither opens the app view"
     assertEquals(listOf<(() -> Unit)?>(null, null), listOf(started, later))
+  }
+
+  @Test
+  fun `A tap answered late, but within a minute, still opens the app view`() = scenario {
+    m Given "a row tapped on a slow connection"
+    var now = 0L
+    val tap = RowTap(now = { now })
+    tap.tapped()
+
+    m When "the refusal arrives 59 seconds later"
+    now = 59_000
+    val result = tap.answeredBy(refusal = navigateToAppView)
+
+    m Then "it is still the answer to that tap"
+    assertSame(navigateToAppView, result)
+  }
+
+  @Test
+  fun `A tap that got no answer is forgotten after a minute`() = scenario {
+    m Given "a row whose tap changed nothing, as when the user dismisses a dialog"
+    var now = 0L
+    val tap = RowTap(now = { now })
+    tap.tapped()
+
+    m When "a refusal shows up more than a minute later, from another row of the same app"
+    now = 61_000
+    val result = tap.answeredBy(refusal = navigateToAppView)
+
+    m Then "this row does not open the app view for it"
+    assertNull(result)
   }
 }
