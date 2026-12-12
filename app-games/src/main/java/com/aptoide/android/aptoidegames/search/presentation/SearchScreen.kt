@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.compose.material.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,6 +87,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.analytics.presentation.withSearchMeta
 import com.aptoide.android.aptoidegames.appview.LoadingView
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
+import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.drawables.icons.getAsterisk
 import com.aptoide.android.aptoidegames.drawables.icons.getClose
@@ -112,6 +115,7 @@ import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.search.SearchType
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
+import java.net.URLEncoder
 
 private const val QUERY = "query"
 
@@ -119,8 +123,18 @@ private const val searchRoute = "search?$QUERY={$QUERY}"
 
 private const val TAG = "search"
 
+/**
+ * The route of the search of [query], or of the search screen with nothing searched. The
+ * term travels percent-encoded: as it is typed, or as the service names it, it can hold the
+ * characters a route gives a meaning to ("&", "#", "?", "%"), which would cut it short.
+ */
 fun buildSearchRoute(query: String? = null): String =
-  searchRoute.replace("{$QUERY}", query.toString())
+  searchRoute.replace("{$QUERY}", query?.percentEncoded().toString())
+
+// Navigation decodes an argument with Uri.decode, which keeps "+" literal: a space has to
+// travel as %20, not as the "+" that URLEncoder writes
+private fun String.percentEncoded(): String =
+  URLEncoder.encode(this, Charsets.UTF_8.name()).replace("+", "%20")
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun searchScreen() = ScreenData.withAnalytics(
@@ -268,6 +282,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               searchViewModel.loadResults()
             }
           },
+          onLoadMore = searchViewModel::loadMore,
           navigate = navigateTo,
           onAskGameGenie = askGameGenie?.let { ask ->
             { entryPoint ->
@@ -295,6 +310,7 @@ fun SearchView(
   onItemInstallStarted: (App) -> Unit,
   onEmptyView: () -> Unit,
   onRetry: () -> Unit,
+  onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
   onAskGameGenie: ((GameGenieEntryPoint) -> Unit)? = null,
 ) {
@@ -344,11 +360,12 @@ fun SearchView(
           )
         } else {
           SearchResultsView(
-            searchResults = uiState.searchResults,
+            results = uiState,
             searchValue = searchValue,
             onItemClick = onItemClick,
             onItemInstallStarted = onItemInstallStarted,
             sponsoredApp = sponsoredApp,
+            onLoadMore = onLoadMore,
             navigate = navigate,
           )
         }
@@ -759,16 +776,48 @@ fun EmptySearchView(
   }
 }
 
+/**
+ * Whether a list of [totalItems] rows, the last one on screen being [lastVisibleIndex], is
+ * close enough to its end to ask for the rows after it: with [ROWS_AHEAD] or fewer left
+ * below the screen, so that they are there before the user reaches them.
+ */
+internal fun nearsItsEnd(lastVisibleIndex: Int?, totalItems: Int): Boolean =
+  lastVisibleIndex != null && totalItems - 1 - lastVisibleIndex <= ROWS_AHEAD
+
+private const val ROWS_AHEAD = 5
+
+/**
+ * Whether the list asks by itself for the results after the ones it shows. Not after a read
+ * of them failed: then it shows a way to ask again, and leaves it to the user.
+ */
+internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
+  nearsItsEnd && hasMore && !loadingMore && !loadMoreFailed
+
 @Composable fun SearchResultsView(
-  searchResults: List<App>,
+  results: SearchUiState.Results,
   searchValue: String,
   onItemClick: (Int, App) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   sponsoredApp: RTBApp? = null,
+  onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
 ) {
+  val searchResults = results.searchResults
+  val listState = rememberLazyListState()
+  val nearsItsEnd by remember(listState) {
+    derivedStateOf {
+      val layout = listState.layoutInfo
+      nearsItsEnd(layout.visibleItemsInfo.lastOrNull()?.index, layout.totalItemsCount)
+    }
+  }
+  // Run again whenever the results change, so that a page that landed with the end still
+  // near, having brought few results or a list started over, is followed by the next
+  LaunchedEffect(nearsItsEnd, results) {
+    if (results.asksForMore(nearsItsEnd)) onLoadMore()
+  }
+
   LazyColumn(
-    state = rememberBottomBarMenuScrollState(state = rememberLazyListState(), route = searchRoute),
+    state = rememberBottomBarMenuScrollState(state = listState, route = searchRoute),
     modifier = Modifier.padding(start = 16.dp, end = 16.dp),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
@@ -841,6 +890,26 @@ fun EmptySearchView(
           onClick = openAppView,
         ) {
           installViewShort()
+        }
+      }
+    }
+
+    if (results.loadingMore || results.loadMoreFailed) {
+      item(key = "more-results") {
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp),
+          contentAlignment = Alignment.Center,
+        ) {
+          if (results.loadingMore) {
+            IndeterminateCircularLoading(size = 32.dp, color = Palette.Primary)
+          } else {
+            PrimarySmallOutlinedButton(
+              onClick = onLoadMore,
+              title = stringResource(R.string.retry_button),
+            )
+          }
         }
       }
     }

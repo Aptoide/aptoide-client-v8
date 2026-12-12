@@ -13,8 +13,17 @@ sealed class SearchUiState {
 
   object Error : SearchUiState()
 
+  /**
+   * The results read so far. [hasMore] says there are others after them, to be asked for as
+   * the list nears its end, [loadingMore] that they are on their way, and [loadMoreFailed]
+   * that the last read of them failed: they are then asked for again only when the user
+   * says so.
+   */
   data class Results(
     val searchResults: List<App>,
+    val hasMore: Boolean = false,
+    val loadingMore: Boolean = false,
+    val loadMoreFailed: Boolean = false,
   ) : SearchUiState()
 
   data class Suggestions(

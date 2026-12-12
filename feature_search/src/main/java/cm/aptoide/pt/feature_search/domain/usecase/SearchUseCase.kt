@@ -1,5 +1,7 @@
 package cm.aptoide.pt.feature_search.domain.usecase
 
+import cm.aptoide.pt.device_api.paging.Pager
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_search.domain.model.SearchSuggestionType.AUTO_COMPLETE
 import cm.aptoide.pt.feature_search.domain.model.SearchSuggestionType.SEARCH_HISTORY
 import cm.aptoide.pt.feature_search.domain.model.SearchSuggestions
@@ -22,6 +24,13 @@ class SearchUseCase @Inject constructor(private val searchRepository: SearchRepo
   fun searchApp(keyword: String): Flow<SearchAppResult> {
     return searchRepository.searchApp(keyword).onStart { addAppToSearchHistory(keyword) }
   }
+
+  /**
+   * The results of [keyword] a page at a time, or null from a backend that answers them all
+   * at once, to be read with [searchApp]. Either way the search is kept in the history once.
+   */
+  suspend fun searchPager(keyword: String): Pager<App>? =
+    searchRepository.searchPager(keyword)?.also { addAppToSearchHistory(keyword) }
 
   private suspend fun addAppToSearchHistory(appName: String) {
     searchRepository.addAppToSearchHistory(appName)

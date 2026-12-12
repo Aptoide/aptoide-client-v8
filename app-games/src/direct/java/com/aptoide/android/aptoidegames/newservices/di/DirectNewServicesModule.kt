@@ -2,7 +2,9 @@ package com.aptoide.android.aptoidegames.newservices.di
 
 import cm.aptoide.pt.aptoide_network.di.BackendOverride
 import cm.aptoide.pt.feature_apps.data.AppRepository
+import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedAppRepository
+import com.aptoide.android.aptoidegames.newservices.SwitchedSearchRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,4 +24,9 @@ internal object DirectNewServicesModule {
   @Singleton
   @BackendOverride
   fun provideAppRepository(switched: SwitchedAppRepository): AppRepository = switched
+
+  @Provides
+  @Singleton
+  @BackendOverride
+  fun provideSearchRepository(switched: SwitchedSearchRepository): SearchRepository = switched
 }

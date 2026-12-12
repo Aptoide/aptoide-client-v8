@@ -1,10 +1,17 @@
 package cm.aptoide.pt.feature_search.domain.repository
 
+import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import kotlinx.coroutines.flow.Flow
 
 interface SearchRepository {
   fun searchApp(keyword: String): Flow<SearchAppResult>
+
+  /**
+   * The results of [keyword] page by page, from a backend that serves them so. Null from one
+   * that answers them all at once, through [searchApp].
+   */
+  suspend fun searchPager(keyword: String): Pager<App>? = null
 
   fun getSearchHistory(): Flow<List<String>>
 
