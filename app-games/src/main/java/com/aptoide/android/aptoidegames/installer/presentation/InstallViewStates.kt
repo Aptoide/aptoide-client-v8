@@ -370,7 +370,8 @@ fun installViewStates(
           }
         )
 
-        is DownloadUiState.Error -> DownloadUiState.Error(
+        // A copy, so that what the failure carries - its cause - is not lost on the way
+        is DownloadUiState.Error -> downloadUiState.copy(
           resolver = resolver.onResolvedNotNull {
             installAnalytics.sendClickEvent(
               app = app,

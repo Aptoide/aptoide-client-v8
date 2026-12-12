@@ -62,9 +62,15 @@ sealed class DownloadUiState {
       get() = { updateWith(resolver) }
   }
 
+  /**
+   * [cause] is what stopped the install before it started, when that is known: a view that
+   * can tell a failure worth trying again from one that is not reads it. A download or an
+   * installation that failed on the way carries none.
+   */
   data class Error(
     val resolver: ConstraintsResolver = defaultResolver,
     val retryWith: (resolver: ConstraintsResolver) -> Unit,
+    val cause: Throwable? = null,
   ) : DownloadUiState() {
     val retry: () -> Unit
       get() = { retryWith(resolver) }
