@@ -58,7 +58,7 @@ fun AppsGridBundle(
   navigate: (String) -> Unit,
   spaceBy: Int = 0
 ) {
-  val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
+  val uiState = rememberBundleApps(bundle)
 
   RealAppsGridBundle(
     bundle = bundle,

@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiState
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiStateType
@@ -101,9 +102,11 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.perCarouselVie
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_promotional.AppComingSoonPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.EventPromotionalView
+import com.aptoide.android.aptoidegames.feature_promotional.FeaturedBannerView
 import com.aptoide.android.aptoidegames.feature_promotional.NewAppPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.NewAppVersionPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.NewsPromotionalView
+import com.aptoide.android.aptoidegames.feature_promotional.PromoCardView
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.RTBSectionView
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.GamesFeedBundle
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.rememberGamesFeedVisibility
@@ -331,7 +334,22 @@ fun BundlesView(
           navigate = navigate
         ) { navigate ->
           OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateTo ->
-            when (bundle.type) {
+            // A card of a home answered whole says itself what it shows and where it leads
+            val promo = bundle.content as? BundleContent.Promo
+            if (promo != null) {
+              PromoCardView(
+                bundle = bundle,
+                promo = promo,
+                navigate = navigateTo,
+                spaceBy = 32,
+              )
+            } else when (bundle.type) {
+              Type.FEATURE_GRAPHIC -> FeaturedBannerView(
+                bundle = bundle,
+                navigate = navigateTo,
+                spaceBy = 32,
+              )
+
               Type.APP_GRID -> AppsGridBundle(
                 bundle = bundle,
                 navigate = navigateTo,

@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.mmp
 
 import cm.aptoide.pt.feature_campaigns.UTMInfo
+import cm.aptoide.pt.feature_home.data.deviceapi.TAG_PREFIX
 import cm.aptoide.pt.feature_home.domain.Type
 
 private const val MORE_SUFFIX = "-more"
@@ -27,6 +28,9 @@ fun getBundleHomeUTMInfo(tag: String, type: Type? = null): UTMInfo {
     else -> if (baseTag.startsWith(APPS_GROUP_PREFIX)) {
       val suffix = baseTag.removePrefix(APPS_GROUP_PREFIX)
       UTMInfo(utmContent = "home-$suffix")
+    } else if (baseTag.startsWith(TAG_PREFIX)) {
+      // A row of a home of the new services, named by its kind and place
+      UTMInfo(utmContent = baseTag)
     } else {
       UTMInfo()
     }

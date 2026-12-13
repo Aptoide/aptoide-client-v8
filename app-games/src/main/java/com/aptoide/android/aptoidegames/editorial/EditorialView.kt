@@ -6,20 +6,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -35,6 +36,7 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiState
 import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiStateProvider
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.randomBundle
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.BuildConfig
@@ -66,12 +68,18 @@ fun EditorialBundle(
   spaceBy: Int = 0,
   readsV7: Boolean = false,
 ) {
-  val (uiState, _) = rememberEditorialListState(
-    tag = bundle.tag,
-    subtype = subtype,
-    salt = bundle.timestamp,
-    readsV7 = readsV7,
-  )
+  // The article the home said, when it was answered whole: else the row reads its list
+  val held = bundle.content as? BundleContent.Article
+  val uiState = if (held != null) {
+    remember(held) { ArticleListUiState.Idle(articles = listOf(held.article)) }
+  } else {
+    rememberEditorialListState(
+      tag = bundle.tag,
+      subtype = subtype,
+      salt = bundle.timestamp,
+      readsV7 = readsV7,
+    ).uiState
+  }
 
   WithUTM(
     medium = "editorial",

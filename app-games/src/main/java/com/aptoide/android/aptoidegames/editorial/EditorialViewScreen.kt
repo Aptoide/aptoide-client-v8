@@ -160,7 +160,10 @@ fun buildEditorialRoute(articleId: String): String = "$PATH/$articleId"
  * of its v7 card otherwise.
  */
 fun buildEditorialRoute(article: ArticleMeta): String =
-  article.slug?.let { "$SLUG_PATH/${it.percentEncoded()}" } ?: buildEditorialRoute(article.id)
+  article.slug?.let(::buildEditorialRouteBySlug) ?: buildEditorialRoute(article.id)
+
+/** The way to an article of the new services, which goes by its slug. */
+fun buildEditorialRouteBySlug(slug: String): String = "$SLUG_PATH/${slug.percentEncoded()}"
 
 @Composable
 private fun EditorialViewScreen(
