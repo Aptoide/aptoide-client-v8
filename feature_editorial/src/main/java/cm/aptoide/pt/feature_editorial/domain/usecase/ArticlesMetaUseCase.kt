@@ -1,6 +1,7 @@
 package cm.aptoide.pt.feature_editorial.domain.usecase
 
 import cm.aptoide.pt.aptoide_network.domain.UrlsCache
+import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_editorial.data.EditorialRepository
 import cm.aptoide.pt.feature_editorial.di.DefaultEditorialUrl
 import cm.aptoide.pt.feature_editorial.domain.ARTICLE_CACHE_ID_PREFIX
@@ -36,6 +37,14 @@ class ArticlesMetaUseCase @Inject constructor(
       Timber.w(t)
       emptyList()
     }
+
+  /**
+   * The same articles a page at a time, when they are read from a backend that pages them:
+   * null otherwise, and [getArticlesMeta] is then the whole list. Such a backend lists by
+   * kind alone, so no tag is asked for; its failures reach the caller.
+   */
+  suspend fun pager(subtype: String?): Pager<ArticleMeta>? =
+    editorialRepository.articlesPager(subtype)
 }
 
 fun List<ArticleMeta>.tagsUrls(relatedUrl: String?): Map<String, String> = map {
