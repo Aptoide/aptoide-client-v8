@@ -36,11 +36,11 @@ class BundlesViewModel (
     reload(loadingState = BundlesViewUiStateType.LOADING)
   }
 
-  private fun reload(loadingState: BundlesViewUiStateType) {
+  private fun reload(loadingState: BundlesViewUiStateType, refresh: Boolean = false) {
     viewModelScope.launch {
       viewModelState.update { it.copy(type = loadingState) }
       try {
-        val result = bundlesUseCase.getHomeBundles(context = context)
+        val result = bundlesUseCase.getHomeBundles(context = context, refresh = refresh)
         viewModelState.update { it.copy(bundles = result, type = BundlesViewUiStateType.IDLE) }
       } catch (e: Throwable) {
         Timber.w(e)
@@ -58,6 +58,6 @@ class BundlesViewModel (
 
   fun loadFreshHomeBundles() {
     urlsCache.invalidate()
-    reload(loadingState = BundlesViewUiStateType.RELOADING)
+    reload(loadingState = BundlesViewUiStateType.RELOADING, refresh = true)
   }
 }
