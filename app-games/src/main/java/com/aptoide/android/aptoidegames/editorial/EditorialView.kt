@@ -115,6 +115,8 @@ private fun EditorialBundleContent(
 
     is ArticleListUiState.Idle -> {
       val items = uiState.articles.filter { it.id != filterId }
+      // A row whose only article is the one it is shown under has nothing to show
+      if (items.isEmpty()) return
       val lazyListState = rememberLazyListState()
       RealEditorialBundle(
         modifier = modifier,
