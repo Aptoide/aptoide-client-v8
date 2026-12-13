@@ -67,6 +67,8 @@ val prepareEditorialSpec = tasks.register<PrepareOpenApiSpecTask>("prepareEditor
   pathPrefix = "/"
   operationIdMarker = "_editorials"
   unions = mapOf("EditorialResponse.blocks" to "ArticleBlock")
+  // A counter, as those of the device API that outgrew an Int
+  int64Properties = setOf("view_count")
   droppedHeaders = setOf("x-aptoide-variant")
 }
 

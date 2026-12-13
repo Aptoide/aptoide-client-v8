@@ -8,6 +8,7 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.usecase.ArticlesMetaUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -56,6 +57,8 @@ class EditorialsListViewModel(
         paged = pages
         val state = pages?.more()?.toState()
           ?: articlesMetaUseCase.getArticlesMeta(tag, subtype).toState()
+        // Whatever a read does once it is no longer wanted, what it brings is not shown
+        ensureActive()
         viewModelState.update { state }
       } catch (e: CancellationException) {
         throw e
@@ -83,7 +86,7 @@ class EditorialsListViewModel(
     viewModelState.value = shown.copy(loadingMore = true, loadMoreFailed = false)
     reading = viewModelScope.launch {
       viewModelState.value = try {
-        pages.more().toState()
+        pages.more().toState().also { ensureActive() }
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {

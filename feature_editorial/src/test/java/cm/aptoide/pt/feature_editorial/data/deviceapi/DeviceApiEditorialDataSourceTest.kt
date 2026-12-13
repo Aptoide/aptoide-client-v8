@@ -38,6 +38,8 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import retrofit2.HttpException
 import retrofit2.Response
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 // The editorial service lists articles newest first, a page at a time, and addresses each by
 // its slug. An article is a list of typed blocks, which the screen shows one after another.
@@ -428,6 +430,98 @@ internal class DeviceApiEditorialDataSourceTest {
   }
 
   @Test
+  fun `A cover or an icon that is not on the web is not loaded`() = coScenario { scope ->
+    // What an image loader is handed it reads, the files of the phone included
+    m Given "an article and a list whose covers and app icon are not addresses of the web"
+    val service = FakeEditorialService(
+      pages = listOf(page(fortnite.copy(coverImageUrl = "content://media/external/images/1"))),
+      article = EditorialResponse(
+        slug = "s",
+        coverImageUrl = "file:///data/data/x.png",
+        blocks = listOf(
+          ArticleBlock.AppEmbed(
+            AppEmbedBlockResponse(
+              packageName = "com.epicgames.fortnite",
+              name = "Fortnite",
+              iconUrl = "android.resource://com.epicgames.fortnite/1",
+            )
+          ),
+        ),
+      ),
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "both are read"
+    val listed = dataSource.articles().next()!!.items.single()
+    val article = dataSource.article(slug = "s")
+
+    m Then "the article and its app are there, without those pictures"
+    assertEquals("", listed.image)
+    assertEquals("", article.image)
+    assertEquals("", article.content.single().app!!.icon)
+    assertEquals("Fortnite", article.content.single().app!!.name)
+  }
+
+  @Test
+  fun `A date is told in the time of the phone, where the screens read it`() =
+    coScenario { scope ->
+      // The screens read a date as the time of day of the phone, and say how long ago it was
+      m Given "an article published at 09:59 in London, read on a phone two hours ahead"
+      val service = FakeEditorialService(
+        pages = listOf(page(fortnite)),
+        comments = listOf(
+          CommentsListResponse(
+            items = listOf(
+              CommentResponse(id = "c", body = "b", createdAt = "2026-07-20T23:30:00Z")
+            ),
+          )
+        ),
+      )
+      val dataSource = dataSource(service, scope, zone = ZoneOffset.ofHours(2))
+
+      m When "the article and a comment written at 23:30 are read"
+      val listed = dataSource.articles().next()!!.items.single()
+      val comment = dataSource.comments("s").pager.next()!!.items.single()
+
+      m Then "each date is the same instant, on the clock of the phone"
+      assertEquals("2026-07-20 11:59:15", listed.date)
+      assertEquals("2026-07-21 01:30:00", comment.date)
+    }
+
+  @Test
+  fun `A comment is edited when it was changed, however its dates are written`() =
+    coScenario { scope ->
+      m Given "a comment whose two dates are one instant written two ways, and one changed"
+      val service = FakeEditorialService(
+        comments = listOf(
+          CommentsListResponse(
+            items = listOf(
+              CommentResponse(
+                id = "same",
+                body = "b",
+                createdAt = "2026-07-15T11:45:11Z",
+                updatedAt = "2026-07-15T12:45:11.000+01:00",
+              ),
+              CommentResponse(
+                id = "changed",
+                body = "b",
+                createdAt = "2026-07-15T11:45:11Z",
+                updatedAt = "2026-07-15T11:45:12Z",
+              ),
+              CommentResponse(id = "odd", body = "b", createdAt = "then", updatedAt = "now"),
+            ),
+          )
+        ),
+      )
+
+      m When "the comments are read"
+      val read = dataSource(service, scope).comments("s").pager.next()!!.items
+
+      m Then "only the one whose instant changed is edited"
+      assertEquals(listOf(false, true, false), read.map { it.edited })
+    }
+
+  @Test
   fun `An article with no blocks, kind or date is still an article`() = coScenario { scope ->
     m Given "an article the service answers with its title alone"
     val service = FakeEditorialService(article = EditorialResponse(title = "Bare"))
@@ -580,6 +674,7 @@ internal class DeviceApiEditorialDataSourceTest {
     api: EditorialsApi,
     scope: TestScope,
     variant: CatalogVariant = CatalogVariant.Whole,
+    zone: ZoneId = ZoneOffset.UTC,
     locale: () -> String? = { "en" },
   ) = DeviceApiEditorialDataSource(
     api = api,
@@ -587,6 +682,7 @@ internal class DeviceApiEditorialDataSourceTest {
     storeName = "apps",
     locale = locale,
     dispatcher = StandardTestDispatcher(scope.testScheduler),
+    zone = { zone },
   )
 }
 

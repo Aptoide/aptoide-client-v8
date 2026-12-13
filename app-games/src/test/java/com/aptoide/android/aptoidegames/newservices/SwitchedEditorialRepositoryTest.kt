@@ -154,12 +154,16 @@ internal class SwitchedEditorialRepositoryTest {
     m Given "the app view sent back to v7 and the articles left on the new services"
     val world = World(scope, flags = mapOf("v1_appview" to false))
 
-    m When "the articles are asked for a page at a time, and about an app"
+    m When "the articles are asked for a page at a time, by slug, with comments and about an app"
     val pager = world.repository.articlesPager(null)
+    val bySlug = world.repository.getArticleBySlug("app-of-the-week")
+    val comments = world.repository.commentsOf("app-of-the-week")
     world.repository.getRelatedArticlesMeta("a.game")
 
-    m Then "v7 answers"
+    m Then "v7 answers, which has no paging, slugs or comments"
     assertNull(pager)
+    assertNull(bySlug)
+    assertNull(comments)
     assertEquals(listOf("related:a.game"), world.v7.calls)
     assertTrue(world.service.calls.isEmpty())
   }

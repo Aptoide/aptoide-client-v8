@@ -14,8 +14,10 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_editorial.domain.Paragraph
 import cm.aptoide.pt.feature_editorial.domain.RELATED_ARTICLE_CACHE_ID_PREFIX
+import cm.aptoide.pt.feature_editorial.domain.asWebAddress
+import java.time.Instant
 import java.time.OffsetDateTime
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
@@ -23,7 +25,7 @@ import java.time.format.DateTimeFormatter
  * it has no v7 address and no free-text badge, the card shows the kind of the article in
  * its place. Null when there is no slug, as such an article could not be opened.
  */
-internal fun EditorialListItemResponse.toArticleMeta(): ArticleMeta? {
+internal fun EditorialListItemResponse.toArticleMeta(zone: ZoneId): ArticleMeta? {
   val slug = slug?.takeIf { it.isNotBlank() } ?: return null
   return ArticleMeta(
     id = slug,
@@ -31,10 +33,10 @@ internal fun EditorialListItemResponse.toArticleMeta(): ArticleMeta? {
     url = "",
     caption = "",
     summary = summary.orEmpty(),
-    image = coverImageUrl.orEmpty(),
+    image = coverImageUrl.asWebAddress().orEmpty(),
     subtype = subtype.toArticleType(),
-    date = publishedAt.toV7Date(),
-    views = viewCount?.toLong() ?: 0,
+    date = publishedAt.toV7Date(zone),
+    views = viewCount ?: 0,
     slug = slug,
   )
 }
@@ -44,16 +46,20 @@ internal fun EditorialListItemResponse.toArticleMeta(): ArticleMeta? {
  * after another as written. It goes by the slug it answers with, or by [askedSlug], the one
  * it was read by, when it answers with none.
  */
-internal fun EditorialResponse.toArticle(askedSlug: String, storeName: String): Article {
+internal fun EditorialResponse.toArticle(
+  askedSlug: String,
+  storeName: String,
+  zone: ZoneId,
+): Article {
   val slug = slug?.takeIf { it.isNotBlank() } ?: askedSlug
   return Article(
     id = slug,
     title = title.orEmpty(),
     caption = "",
     subtype = subtype.toArticleType(),
-    image = coverImageUrl.orEmpty(),
-    date = publishedAt.toV7Date(),
-    views = viewCount?.toLong() ?: 0,
+    image = coverImageUrl.asWebAddress().orEmpty(),
+    date = publishedAt.toV7Date(zone),
+    views = viewCount ?: 0,
     relatedTag = RELATED_ARTICLE_CACHE_ID_PREFIX + slug,
     content = blocks.orEmpty().mapNotNull { it.toParagraph(storeName) },
     slug = slug,
@@ -66,22 +72,22 @@ private fun ArticleBlock.toParagraph(storeName: String): Paragraph? = when (this
   is ArticleBlock.Paragraph ->
     block.text.said()?.let { paragraph(message = it, formatted = true) }
 
-  is ArticleBlock.Image -> block.url.webAddress()?.let {
+  is ArticleBlock.Image -> block.url.asWebAddress()?.let {
     paragraph(media = Media(type = IMAGE, description = block.alt, image = it, url = null))
   }
 
-  is ArticleBlock.Video -> block.url.webAddress()?.let {
+  is ArticleBlock.Video -> block.url.asWebAddress()?.let {
     paragraph(media = Media(type = VIDEO, description = null, image = null, url = it))
   }
 
   is ArticleBlock.AppEmbed -> deviceApiSummaryApp(
     packageName = block.packageName,
     name = block.name,
-    icon = block.iconUrl,
+    icon = block.iconUrl.asWebAddress(),
     storeName = storeName,
   )?.let { paragraph().copy(app = it) }
 
-  is ArticleBlock.CtaAction -> block.url.webAddress()?.let { url ->
+  is ArticleBlock.CtaAction -> block.url.asWebAddress()?.let { url ->
     block.label.said()?.let { paragraph(action = Action(title = it, url = url)) }
   }
 
@@ -104,16 +110,18 @@ private fun paragraph(
 )
 
 /** Null for a comment without an id or without a text: there is nothing of it to show. */
-internal fun CommentResponse.toArticleComment(): ArticleComment? {
+internal fun CommentResponse.toArticleComment(zone: ZoneId): ArticleComment? {
   val id = id.said() ?: return null
   val body = body.said() ?: return null
+  val written = createdAt.toInstant()
+  val changed = updatedAt.toInstant()
   return ArticleComment(
     id = id,
     author = authorName.said(),
     body = body,
-    date = createdAt.toV7Date(),
-    // The service marks an edit by the two dates differing
-    edited = createdAt != null && updatedAt != null && createdAt != updatedAt,
+    date = createdAt.toV7Date(zone),
+    // The service marks an edit by the two dates differing: as instants, however written
+    edited = written != null && changed != null && written != changed,
   )
 }
 
@@ -139,18 +147,16 @@ private fun Subtype?.toArticleType(): ArticleType = when (this) {
 
 private fun String?.said(): String? = this?.takeIf { it.isNotBlank() }
 
-// The service stores web addresses only. Anything else is not for the app to open or load
-private fun String?.webAddress(): String? = this?.trim()?.takeIf { WEB_ADDRESS.matches(it) }
-
-private val WEB_ADDRESS = Regex("https?://[^\\s/]+\\S*", RegexOption.IGNORE_CASE)
-
 private const val IMAGE = "image"
 private const val VIDEO = "video_webview"
 
 private val v7DateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
 
-// The service sends ISO-8601 instants, the app reads dates in the v7 format. Empty for a
-// date that is missing or cannot be read
-private fun String?.toV7Date(): String = runCatching {
-  OffsetDateTime.parse(this).withOffsetSameInstant(ZoneOffset.UTC).format(v7DateFormat)
-}.getOrNull().orEmpty()
+private fun String?.toInstant(): Instant? =
+  runCatching { OffsetDateTime.parse(this).toInstant() }.getOrNull()
+
+// The service sends ISO-8601 instants. The app reads a date in the v7 format, as the time of
+// day in [zone], the phone's: so is it written. Empty for a date that is missing or cannot
+// be read
+private fun String?.toV7Date(zone: ZoneId): String =
+  toInstant()?.atZone(zone)?.format(v7DateFormat).orEmpty()

@@ -13,6 +13,8 @@ import cm.aptoide.pt.feature_editorial.urlsCache
 import cm.aptoide.pt.test.gherkin.scenario
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -186,6 +188,28 @@ internal class EditorialsListViewModelTest {
     assertEquals(2, repository.pagersAsked.size)
     assertEquals(shown("fresh"), viewModel.uiState.value)
   }
+
+  @Test
+  fun `A page still on its way when the list is read anew does not land in the new list`() =
+    scenario {
+      m Given "a list whose second page takes its time, and comes whatever happens meanwhile"
+      val pages = Pages(
+        page(*articles("a"), next = "2"),
+        page(*articles("anew")),
+        page(*articles("late")),
+      )
+      val viewModel = viewModel(SlugEditorialRepository(pages))
+      val gate = CompletableDeferred<Unit>()
+      pages.before = { withContext(NonCancellable) { gate.await() } }
+      viewModel.loadMore()
+
+      m When "the list is read anew before that page comes, and then it comes"
+      viewModel.reload()
+      gate.complete(Unit)
+
+      m Then "only the new list is shown"
+      assertEquals(shown("anew"), viewModel.uiState.value)
+    }
 
   private fun articles(vararg ids: String) = metas(*ids).toTypedArray()
 

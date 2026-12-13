@@ -7,7 +7,6 @@ import cm.aptoide.pt.feature_editorial.di.DefaultEditorialUrl
 import cm.aptoide.pt.feature_editorial.domain.ARTICLE_CACHE_ID_PREFIX
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.EDITORIAL_DEFAULT_TAG
-import cm.aptoide.pt.feature_editorial.domain.EDITORIAL_MORE_TAG
 import cm.aptoide.pt.feature_editorial.domain.RELATED_ARTICLE_CACHE_ID_PREFIX
 import dagger.hilt.android.scopes.ViewModelScoped
 import timber.log.Timber
@@ -26,11 +25,13 @@ class ArticlesMetaUseCase @Inject constructor(
     try {
       val url = urlsCache.get(id = tag).takeIf { !it.isNullOrEmpty() } ?: defaultEditorialUrl
       editorialRepository.getArticlesMeta(url, subtype)
-        .also {
-          when (tag) {
-            EDITORIAL_DEFAULT_TAG -> urlsCache.putAll(it.tagsUrls(url))
-            EDITORIAL_MORE_TAG -> urlsCache.putAll(it.tagsUrls(urlsCache.get(EDITORIAL_DEFAULT_TAG)))
-            else -> urlsCache.putAll(it.tagsUrls(urlsCache.get(EDITORIAL_DEFAULT_TAG)))
+        .also { articles ->
+          // Only an article of v7 is opened by urls to remember. One that goes by a slug is
+          // opened by it alone
+          val ofV7 = articles.filter { it.slug == null }
+          if (ofV7.isNotEmpty()) {
+            val listUrl = if (tag == EDITORIAL_DEFAULT_TAG) url else urlsCache.get(EDITORIAL_DEFAULT_TAG)
+            urlsCache.putAll(ofV7.tagsUrls(listUrl))
           }
         }
     } catch (t: Throwable) {

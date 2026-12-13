@@ -12,6 +12,7 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import java.time.ZoneId
 
 /**
  * Reads the articles of the catalog [variant] from the editorial service, written in the
@@ -21,6 +22,8 @@ import kotlinx.coroutines.withContext
  *
  * An article goes by its slug: it is its id, and what it is opened by. [storeName] is the
  * store this build reads, which the apps an article writes about report when installed.
+ * Dates are told as the time of day in [zone], the phone's, which is how the screens read
+ * them.
  */
 class DeviceApiEditorialDataSource(
   private val api: EditorialsApi,
@@ -28,6 +31,7 @@ class DeviceApiEditorialDataSource(
   private val storeName: String,
   private val locale: () -> String?,
   private val dispatcher: CoroutineDispatcher,
+  private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) {
 
   /**
@@ -46,7 +50,7 @@ class DeviceApiEditorialDataSource(
         )
       }
       Page(
-        items = page.items.orEmpty().mapNotNull { it.toArticleMeta() },
+        items = page.items.orEmpty().mapNotNull { it.toArticleMeta(zone()) },
         nextCursor = page.nextCursor,
       )
     }
@@ -61,28 +65,28 @@ class DeviceApiEditorialDataSource(
         limit = RELATED_SIZE,
         variant = variant.slug,
       )
-    }.items.orEmpty().mapNotNull { it.toArticleMeta() }
+    }.items.orEmpty().mapNotNull { it.toArticleMeta(zone()) }
   }
 
   /** The article of [slug], which says by itself what catalog and language it is of. */
   suspend fun article(slug: String): Article = withContext(dispatcher) {
-    deviceApiCall { api.getEditorial(slug = slug) }.toArticle(askedSlug = slug, storeName)
+    deviceApiCall { api.getEditorial(slug = slug) }
+      .toArticle(askedSlug = slug, storeName = storeName, zone = zone())
   }
 
   /** What readers wrote under the article of [slug], newest first. */
   fun comments(slug: String): ArticleComments {
     var total: Int? = null
     val pager = Pager<ArticleComment> { cursor ->
-      withContext(dispatcher) {
-        val page = deviceApiCall {
-          api.listComments(slug = slug, cursor = cursor, limit = PAGE_SIZE)
-        }
-        total = page.total
-        Page(
-          items = page.items.orEmpty().mapNotNull { it.toArticleComment() },
-          nextCursor = page.nextCursor,
-        )
+      val page = withContext(dispatcher) {
+        deviceApiCall { api.listComments(slug = slug, cursor = cursor, limit = PAGE_SIZE) }
       }
+      // Back where the page was asked from, which is where the count is read
+      total = page.total
+      Page(
+        items = page.items.orEmpty().mapNotNull { it.toArticleComment(zone()) },
+        nextCursor = page.nextCursor,
+      )
     }
     return ArticleComments(pager = pager, counted = { total })
   }

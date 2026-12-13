@@ -25,8 +25,8 @@ internal class AGEditorialRepository(
   override suspend fun getRelatedArticlesMeta(packageName: String): List<ArticleMeta> =
     editorialRepository.getRelatedArticlesMeta(packageName).filterOutAppArena()
 
-  // What follows only a backend that says what its catalog holds answers: nothing of it is
-  // filtered here
+  // What follows only the new services answer, which say what the catalog holds: nothing of
+  // it is filtered here
   override suspend fun getArticleBySlug(slug: String): Article? =
     editorialRepository.getArticleBySlug(slug)
 
