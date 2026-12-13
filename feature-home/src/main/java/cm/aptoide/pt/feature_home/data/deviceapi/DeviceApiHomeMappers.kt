@@ -16,10 +16,14 @@ import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
 import cm.aptoide.pt.feature_home.domain.PromoDestination
 import cm.aptoide.pt.feature_home.domain.Type
+import cm.aptoide.pt.feature_home.domain.WHOLE_HOME_TAG_PREFIX
 
 /**
  * The sections of a home as its rows, in the order served. A section of a kind this build
- * does not know is skipped, and so is one with nothing left to show.
+ * does not know is skipped, and so is one with nothing left to show: all but a grid of
+ * categories, which is a row even when it lists none. A build that reads its categories
+ * elsewhere takes only the place from the section, so whether a grid with none is shown is
+ * for the one that shows it.
  *
  * The service names no section, and a title is written in the language of the phone. A row
  * is named by its kind and the place the service gave it, counting every section: that is
@@ -38,7 +42,7 @@ private fun HomeSection.toBundle(place: Int, storeName: String): Bundle? = when 
     row("top_chart", place, Type.CAROUSEL, section.title, it)
   }
 
-  is HomeSection.FeaturedBanner -> section.app?.toApp(storeName)?.let { app ->
+  is HomeSection.FeaturedBanner -> section.app?.toShownApp(storeName)?.let { app ->
     val tagline = section.tagline.said()
     row(
       kind = "featured_banner",
@@ -49,12 +53,15 @@ private fun HomeSection.toBundle(place: Int, storeName: String): Bundle? = when 
     )
   }
 
-  is HomeSection.CategoryGrid -> section.categories.orEmpty()
-    .mapNotNull { it?.toCategory() }
-    .takeIf { it.isNotEmpty() }
-    ?.let {
-      row("category_grid", place, Type.CATEGORIES, section.title, BundleContent.Categories(it))
-    }
+  is HomeSection.CategoryGrid -> row(
+    kind = "category_grid",
+    place = place,
+    type = Type.CATEGORIES,
+    title = section.title,
+    content = BundleContent.Categories(
+      section.categories.orEmpty().mapNotNull { it?.toCategory() }
+    ),
+  )
 
   is HomeSection.EditorialCard -> section.slug.said()?.let { slug ->
     // The card is the article: the row has no title of its own
@@ -84,9 +91,20 @@ private fun HomeSection.toBundle(place: Int, storeName: String): Bundle? = when 
 }
 
 private fun List<AppSummaryResponse?>?.toApps(storeName: String): BundleContent.Apps? =
-  orEmpty().mapNotNull { it?.toApp(storeName) }
+  orEmpty().mapNotNull { it?.toShownApp(storeName) }
     .takeIf { it.isNotEmpty() }
     ?.let(BundleContent::Apps)
+
+/**
+ * The app as a row shows it. Its pictures are loaded only from the web: an address of
+ * anything else, as a file of the phone, is no picture.
+ */
+private fun AppSummaryResponse.toShownApp(storeName: String): App? = toApp(storeName)?.let {
+  it.copy(
+    icon = it.icon.asWebAddress().orEmpty(),
+    featureGraphic = it.featureGraphic.asWebAddress().orEmpty(),
+  )
+}
 
 /**
  * The promo cards of a home as its first rows, in the order served. A card of a kind this
@@ -99,7 +117,7 @@ internal fun List<PromoCardResponse?>.toCardBundles(storeName: String): List<Bun
 private fun PromoCardResponse.toBundle(place: Int, storeName: String): Bundle? {
   val kind = kind ?: return null
   val leadsTo = target?.toDestination(storeName) ?: return null
-  val headline = headline.orEmpty()
+  val headline = headline.said().orEmpty()
   return row(
     kind = "card-${kind.value}",
     place = place,
@@ -115,7 +133,7 @@ private fun PromoCardResponse.toBundle(place: Int, storeName: String): Bundle? {
 }
 
 private fun PromoTarget.toDestination(storeName: String): PromoDestination? = when (this) {
-  is PromoTarget.App -> target.app?.toApp(storeName)?.let(PromoDestination::ToApp)
+  is PromoTarget.App -> target.app?.toShownApp(storeName)?.let(PromoDestination::ToApp)
   is PromoTarget.Editorial -> target.slug.said()?.let(PromoDestination::ToArticle)
   is PromoTarget.Unknown -> null
 }
@@ -134,16 +152,13 @@ private fun row(
   title: String?,
   content: BundleContent,
 ) = Bundle(
-  title = title.orEmpty(),
+  title = title.said().orEmpty(),
   actions = emptyList(),
   type = type,
-  tag = "$TAG_PREFIX$kind-$place",
+  tag = "$WHOLE_HOME_TAG_PREFIX$kind-$place",
   // Sections and cards are picked by people, as the rows v7 marks manual are
   bundleSource = BundleSource.MANUAL,
   content = content,
 )
 
 private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
-
-/** What the tag of every row of a home of the new services starts with. */
-const val TAG_PREFIX = "home-"

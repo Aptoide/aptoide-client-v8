@@ -5,6 +5,12 @@ import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 
 /**
+ * What the tag of every row of a home answered whole starts with. Such a row is named by
+ * its kind and its place (`home-app_collection-3`), as the service names none.
+ */
+const val WHOLE_HOME_TAG_PREFIX = "home-"
+
+/**
  * What a row of the home shows, when the home that listed the row already said it: the new
  * services answer a home whole, each section with its apps. A row with none of this reads
  * what it shows by itself, by its tag, as every row of v7 does.

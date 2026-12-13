@@ -56,8 +56,19 @@ class BundlesViewModel (
     }
   }
 
+  /** The person asked for the home anew, as by pulling it down. */
   fun loadFreshHomeBundles() {
     urlsCache.invalidate()
     reload(loadingState = BundlesViewUiStateType.RELOADING, refresh = true)
+  }
+
+  /**
+   * The person asked again for a home that could not be read. It is read past what this app
+   * remembers of v7, as before, but the service is not asked for a fresh one: that is for
+   * the person who has a home and wants a newer.
+   */
+  fun retryHomeBundles() {
+    urlsCache.invalidate()
+    reload(loadingState = BundlesViewUiStateType.RELOADING)
   }
 }

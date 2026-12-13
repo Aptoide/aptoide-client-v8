@@ -63,7 +63,7 @@ import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiState
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiStateType
-import cm.aptoide.pt.feature_home.presentation.bundlesList
+import cm.aptoide.pt.feature_home.presentation.homeBundles
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.Platform.isHmd
@@ -138,7 +138,8 @@ val translatedTitles = mapOf(
 fun BundlesScreen(
   navigate: (String) -> Unit,
 ) {
-  val (viewState, loadFreshHomeBundles) = bundlesList()
+  val home = homeBundles()
+  val viewState = home.uiState
   val gamesFeedVisibility = rememberGamesFeedVisibility()
   val homeNativeAd = rememberHomeNativeAd()
   val homeDeepNativeAd = rememberHomeDeepNativeAd()
@@ -148,7 +149,7 @@ fun BundlesScreen(
 
   val pullRefreshState = rememberPullRefreshState(
     refreshing = isRefreshing,
-    onRefresh = loadFreshHomeBundles
+    onRefresh = home.refresh
   )
 
   Box(
@@ -163,14 +164,13 @@ fun BundlesScreen(
       when {
         shouldShowLoadingView || viewState.type == BundlesViewUiStateType.LOADING || viewState.type == BundlesViewUiStateType.RELOADING -> LoadingView()
 
+        // Trying again is not pulling the home down: only that asks for a fresh one
         viewState.type == BundlesViewUiStateType.NO_CONNECTION -> NoConnectionView(
-          onRetryClick = {
-            loadFreshHomeBundles()
-          }
+          onRetryClick = home.retry
         )
 
         viewState.type == BundlesViewUiStateType.ERROR -> GenericErrorView(
-          onRetryClick = loadFreshHomeBundles
+          onRetryClick = home.retry
         )
 
         viewState.type == BundlesViewUiStateType.IDLE -> {

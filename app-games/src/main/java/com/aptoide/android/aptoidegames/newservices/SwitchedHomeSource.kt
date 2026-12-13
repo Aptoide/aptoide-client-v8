@@ -6,6 +6,7 @@ import cm.aptoide.pt.feature_categories.domain.storeCategoriesUrl
 import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_home.data.deviceapi.DeviceApiHomeDataSource
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
 import javax.inject.Inject
 import javax.inject.Provider
@@ -38,8 +39,16 @@ internal class SwitchedHomeSource @Inject constructor(
     val rows = home.get().home(refresh)
     if (rows.none { it.type == Type.CATEGORIES }) return rows
     val listsCategories = catalog.browsesCategories && surfaces.readsV1(Surface.CATEGORIES)
-    return if (listsCategories) rows else rows.map { it.readingCategoriesFromV7() }
+    return if (listsCategories) {
+      rows.filterNot { it.listsNoCategory() }
+    } else {
+      rows.map { it.readingCategoriesFromV7() }
+    }
   }
+
+  // A grid with nothing to list is no row, where what it lists is what is shown
+  private fun Bundle.listsNoCategory(): Boolean =
+    (content as? BundleContent.Categories)?.categories?.isEmpty() == true
 
   private fun Bundle.readingCategoriesFromV7(): Bundle =
     if (type == Type.CATEGORIES) {

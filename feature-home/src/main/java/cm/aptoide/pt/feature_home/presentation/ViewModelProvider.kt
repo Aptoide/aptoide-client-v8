@@ -24,12 +24,30 @@ class InjectionsProvider @Inject constructor(
 ) : ViewModel()
 
 @Composable
-fun bundlesList(): Pair<BundlesViewUiState, () -> Unit> = runPreviewable(
+fun bundlesList(): Pair<BundlesViewUiState, () -> Unit> =
+  homeBundles().let { it.uiState to it.refresh }
+
+/**
+ * The home on screen, with the two ways to ask for it again: [refresh] for the person who
+ * has it and pulls it down for a newer one, [retry] for the one it could not be shown to.
+ */
+class HomeBundles(
+  val uiState: BundlesViewUiState,
+  val refresh: () -> Unit,
+  val retry: () -> Unit,
+)
+
+@Composable
+fun homeBundles(): HomeBundles = runPreviewable(
   preview = {
-    BundlesViewUiState(
-      List(Type.values().size) { randomBundle.copy(type = Type.values()[it]) }.shuffled(),
-      IDLE
-    ) to {}
+    HomeBundles(
+      uiState = BundlesViewUiState(
+        List(Type.values().size) { randomBundle.copy(type = Type.values()[it]) }.shuffled(),
+        IDLE
+      ),
+      refresh = {},
+      retry = {},
+    )
   },
   real = {
     val injectionsProvider = hiltViewModel<InjectionsProvider>()
@@ -47,7 +65,7 @@ fun bundlesList(): Pair<BundlesViewUiState, () -> Unit> = runPreviewable(
       }
     )
     val uiState by vm.uiState.collectAsState()
-    uiState to vm::loadFreshHomeBundles
+    HomeBundles(uiState, vm::loadFreshHomeBundles, vm::retryHomeBundles)
   }
 )
 

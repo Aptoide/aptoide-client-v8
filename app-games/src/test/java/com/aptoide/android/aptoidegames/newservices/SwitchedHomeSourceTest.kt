@@ -131,13 +131,43 @@ internal class SwitchedHomeSourceTest {
     assertEquals(true, row.view?.startsWith("store/groups/get/store_name=aptoide-games/"))
   }
 
+  @Test
+  fun `A grid that lists nothing still marks the place of the categories read from v7`() =
+    coScenario { scope ->
+      // Aptoide Games takes only the place from the section: what it lists does not matter
+      m Given "the Aptoide Games catalog, whose grid of categories lists none"
+      val world = World(scope, catalog = CatalogVariant.AptoideGames, categories = emptyList())
+
+      m When "the home is read"
+      val rows = world.source.bundles(refresh = false)!!
+
+      m Then "the categories row is in its place, to read v7"
+      assertEquals(listOf(Type.APP_GRID, Type.CATEGORIES), rows.map { it.type })
+      assertNull(rows.last().content)
+      assertEquals(true, rows.last().view?.startsWith("store/groups/get/"))
+    }
+
+  @Test
+  fun `A grid that lists nothing is no row where its categories are what is shown`() =
+    coScenario { scope ->
+      m Given "the whole catalog, whose grid of categories lists none"
+      val world = World(scope, catalog = CatalogVariant.Whole, categories = emptyList())
+
+      m When "the home is read"
+      val rows = world.source.bundles(refresh = false)!!
+
+      m Then "there is no categories row"
+      assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
+    }
+
   private class World(
     scope: TestScope,
     flags: Map<String, Boolean> = emptyMap(),
     catalog: CatalogVariant = CatalogVariant.Whole,
     failure: Throwable? = null,
+    categories: List<CategoryResponse> = listOf(CategoryResponse(slug = "action", title = "Action")),
   ) {
-    val service = Service(failure)
+    val service = Service(failure, categories)
     var built = 0
     val source = SwitchedHomeSource(
       home = {
@@ -163,7 +193,10 @@ internal class SwitchedHomeSourceTest {
     )
   }
 
-  private class Service(private val failure: Throwable?) : HomeApi {
+  private class Service(
+    private val failure: Throwable?,
+    private val categories: List<CategoryResponse>,
+  ) : HomeApi {
     val refreshes = mutableListOf<Int?>()
 
     override suspend fun getHome(
@@ -183,10 +216,7 @@ internal class SwitchedHomeSourceTest {
             )
           ),
           HomeSection.CategoryGrid(
-            CategoryGridSectionResponse(
-              title = "Browse",
-              categories = listOf(CategoryResponse(slug = "action", title = "Action")),
-            )
+            CategoryGridSectionResponse(title = "Browse", categories = categories)
           ),
         )
       )
