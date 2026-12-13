@@ -33,9 +33,11 @@ fun NewsPromotionalView(
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
 ) {
+  // A card the v7 home places: its article is v7's, as the home is
   val (uiState) = rememberEditorialListState(
     tag = bundle.tag,
-    salt = bundle.timestamp
+    salt = bundle.timestamp,
+    readsV7 = true,
   )
   NewsBundleContent(
     uiState = uiState,
@@ -73,7 +75,7 @@ private fun NewsBundleContent(
         articleMeta = editorialMeta,
         onClick = {
           navigate(
-            buildEditorialRoute(editorialMeta.id)
+            buildEditorialRoute(editorialMeta)
           )
         },
       )

@@ -7,6 +7,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
+import cm.aptoide.pt.aptoide_network.di.V7Backend
 import cm.aptoide.pt.aptoide_network.domain.UrlsCache
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.feature_editorial.data.EditorialRepository
@@ -16,6 +17,8 @@ import cm.aptoide.pt.feature_editorial.domain.randomArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.usecase.ArticleUseCase
 import cm.aptoide.pt.feature_editorial.domain.usecase.ArticlesMetaUseCase
 import cm.aptoide.pt.feature_editorial.domain.usecase.RelatedArticlesMetaUseCase
+import cm.aptoide.pt.feature_editorial.presentation.ArticleCommentsUiState
+import cm.aptoide.pt.feature_editorial.presentation.ArticleCommentsViewModel
 import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiState
 import cm.aptoide.pt.feature_editorial.presentation.EditorialViewModel
 import cm.aptoide.pt.feature_editorial.presentation.EditorialsListViewModel
@@ -26,45 +29,102 @@ import javax.inject.Inject
 @HiltViewModel
 internal class AGInjectionsProvider @Inject constructor(
   editorialRepository: EditorialRepository,
+  @V7Backend v7Repository: EditorialRepository,
   urlsCache: UrlsCache,
   @DefaultEditorialUrl defaultEditorialUrl: String,
   val articleUseCase: ArticleUseCase,
 ) : ViewModel() {
 
-  private val agRepository = AGEditorialRepository(editorialRepository)
+  val editorialRepository: EditorialRepository = AGEditorialRepository(editorialRepository)
 
-  val articlesMetaUseCase = ArticlesMetaUseCase(agRepository, urlsCache, defaultEditorialUrl)
-  val relatedArticlesMetaUseCase = RelatedArticlesMetaUseCase(agRepository, urlsCache)
+  val articlesMetaUseCase =
+    ArticlesMetaUseCase(this.editorialRepository, urlsCache, defaultEditorialUrl)
+  val relatedArticlesMetaUseCase =
+    RelatedArticlesMetaUseCase(this.editorialRepository, urlsCache)
+
+  // What the v7 home places is v7's, whatever the other lists of articles read: its rows
+  // name their articles by the tags and the card ids of v7
+  val v7ArticlesMetaUseCase =
+    ArticlesMetaUseCase(AGEditorialRepository(v7Repository), urlsCache, defaultEditorialUrl)
 }
 
+/** A list of articles on its screen, with the ways to read it again and to read on. */
+data class EditorialListState(
+  val uiState: ArticleListUiState,
+  val reload: () -> Unit,
+  /** For a list that pages to call as it nears its end. Does nothing in any other. */
+  val loadMore: () -> Unit,
+)
+
+/**
+ * The articles of [tag]. A list the v7 home places [readsV7] always, as do the articles it
+ * opens. Any other reads what the build reads its articles from.
+ */
 @Composable
 fun rememberEditorialListState(
   tag: String,
   subtype: String? = null,
   salt: String? = null,
-): Pair<ArticleListUiState, () -> Unit> = runPreviewable(
+  readsV7: Boolean = false,
+): EditorialListState = runPreviewable(
   preview = {
-    ArticleListUiState.Idle(List((0..50).random()) { randomArticleMeta }) to {}
+    EditorialListState(
+      uiState = ArticleListUiState.Idle(List((0..50).random()) { randomArticleMeta }),
+      reload = {},
+      loadMore = {},
+    )
   },
   real = {
     val injectionsProvider = hiltViewModel<AGInjectionsProvider>()
     val vm: EditorialsListViewModel = viewModel(
-      key = tag + subtype + salt,
+      // Two lists of one tag that read different backends are two lists
+      key = (if (readsV7) "v7/" else "") + tag + subtype + salt,
       factory = object : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
           @Suppress("UNCHECKED_CAST")
           return EditorialsListViewModel(
             tag = tag,
             subtype = subtype,
-            articlesMetaUseCase = injectionsProvider.articlesMetaUseCase,
+            articlesMetaUseCase = if (readsV7) {
+              injectionsProvider.v7ArticlesMetaUseCase
+            } else {
+              injectionsProvider.articlesMetaUseCase
+            },
           ) as T
         }
       }
     )
     val uiState by vm.uiState.collectAsState()
-    uiState to vm::reload
+    EditorialListState(uiState = uiState, reload = vm::reload, loadMore = vm::loadMore)
   }
 )
+
+/**
+ * What readers wrote under the article of [slug], and the way to read on: null where the
+ * build reads its articles from a backend without comments, and until there is an answer.
+ */
+@Composable
+internal fun rememberArticleComments(slug: String): Pair<ArticleCommentsUiState?, () -> Unit> =
+  runPreviewable(
+    preview = { null to {} },
+    real = {
+      val injectionsProvider = hiltViewModel<AGInjectionsProvider>()
+      val vm: ArticleCommentsViewModel = viewModel(
+        key = "comments/$slug",
+        factory = object : ViewModelProvider.Factory {
+          override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            @Suppress("UNCHECKED_CAST")
+            return ArticleCommentsViewModel(
+              slug = slug,
+              editorialRepository = injectionsProvider.editorialRepository,
+            ) as T
+          }
+        }
+      )
+      val uiState by vm.uiState.collectAsState()
+      uiState to vm::loadMore
+    }
+  )
 
 @Composable
 fun relatedEditorialsCardViewModel(packageName: String): RelatedEditorialsCardViewModel {

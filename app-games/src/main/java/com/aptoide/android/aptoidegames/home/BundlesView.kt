@@ -338,10 +338,12 @@ fun BundlesView(
                 spaceBy = 32
               )
 
+              // A row this home places is v7's, as the home is
               Type.EDITORIAL -> EditorialBundle(
                 bundle = bundle.hideActionItemCurationTitleForVanilla(),
                 navigate = navigateTo,
-                spaceBy = 32
+                spaceBy = 32,
+                readsV7 = true,
               )
 
               Type.CAROUSEL -> {

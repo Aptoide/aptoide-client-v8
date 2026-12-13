@@ -109,6 +109,17 @@
   <string name="trusted_badge">Trusted</string>
   <string name="official_game_badge">Official Game</string>
   <string name="editorial_card_views_short">%s views</string>
+  <string name="editorial_kind_app_of_the_week">App of the Week</string>
+  <string name="editorial_kind_game_of_the_week">Game of the Week</string>
+  <string name="editorial_kind_collection">Collection</string>
+  <string name="editorial_kind_news">News</string>
+  <string name="editorial_kind_new_app">New App</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d comment</item>
+    <item quantity="other">%d comments</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Anonymous</string>
+  <string name="editorial_comment_edited">edited</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Out of Space</string>
   <string name="out_of_space_body">You need %s to continue with the installation.</string>

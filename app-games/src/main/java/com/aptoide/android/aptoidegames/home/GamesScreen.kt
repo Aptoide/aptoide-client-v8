@@ -146,7 +146,7 @@ private fun AppCoinsTabView(navigate: (String) -> Unit) {
 @Composable
 private fun EditorialTabView(navigate: (String) -> Unit) {
   val tag = "editorials-more"
-  val (uiState, reload) = rememberEditorialListState(
+  val (uiState, reload, loadMore) = rememberEditorialListState(
     tag = tag,
     subtype = null
   )
@@ -155,7 +155,8 @@ private fun EditorialTabView(navigate: (String) -> Unit) {
     tag = tag,
     uiState = uiState,
     navigate = navigate,
-    onError = reload
+    onError = reload,
+    onLoadMore = loadMore,
   )
 }
 

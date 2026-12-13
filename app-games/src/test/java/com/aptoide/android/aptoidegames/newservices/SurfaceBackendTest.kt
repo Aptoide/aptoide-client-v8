@@ -451,12 +451,13 @@ internal class SurfaceBackendTest {
 
       // Each list that moves to the new services needs the app view too: it is added here
       // with the list, not ahead of it
-      m Then "search, the charts and the categories need the app view and nothing else does"
+      m Then "search, the charts, the categories and the articles need the app view"
       assertEquals(
         mapOf(
           Surface.SEARCH to Surface.APP_VIEW,
           Surface.LISTINGS to Surface.APP_VIEW,
           Surface.CATEGORIES to Surface.APP_VIEW,
+          Surface.EDITORIAL to Surface.APP_VIEW,
         ),
         needs,
       )

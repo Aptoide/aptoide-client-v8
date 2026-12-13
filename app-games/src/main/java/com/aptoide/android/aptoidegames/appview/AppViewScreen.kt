@@ -1124,7 +1124,7 @@ private fun ShowRelatedContentView(
           articleMeta = articleMeta,
           onClick = {
             navigate(
-              buildEditorialRoute(articleMeta.id)
+              buildEditorialRoute(articleMeta)
             )
           }
         )
