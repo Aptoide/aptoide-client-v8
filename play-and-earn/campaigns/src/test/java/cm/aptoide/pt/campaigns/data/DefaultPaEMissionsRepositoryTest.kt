@@ -67,10 +67,15 @@ internal class DefaultPaEMissionsRepositoryTest {
     progress = null,
   )
 
-  private fun responseJson(tracking: String?, mmp: String? = null) = PaEMissionsJson(
+  private fun responseJson(
+    tracking: String?,
+    mmp: String? = null,
+    campaignName: String? = null,
+  ) = PaEMissionsJson(
     checkpoints = emptyList(),
     missions = listOf(missionJson("Level 5")),
     campaignId = 17,
+    campaignName = campaignName,
     mmpClickUrl = null,
     attribution = null,
     tracking = tracking,
@@ -196,5 +201,30 @@ internal class DefaultPaEMissionsRepositoryTest {
     assertNull(older.mmp)
     assertNull(newer.mmp)
     assertTrue(newer.missions.isNotEmpty())
+  }
+
+  @Test
+  fun `A fetch carries the campaign's name`() = coScenario {
+    m Given "a backend that names the campaign"
+    val api = FakeApi(responseJson(tracking = "MMP", campaignName = "Autumn launch"))
+
+    m When "the missions are fetched"
+    val missions = fetch(api)
+
+    m Then "the name is in the domain model"
+    assertEquals("Autumn launch", missions.campaignName)
+  }
+
+  @Test
+  fun `A campaign without a name, or an older backend, leaves the name unknown`() = coScenario {
+    m Given "a backend that sends no name, and one that sends a blank one"
+    val none = FakeApi(responseJson(tracking = "MMP"))
+    val blank = FakeApi(responseJson(tracking = "MMP", campaignName = "  "))
+
+    m When "the missions are fetched"
+    val names = listOf(fetch(none).campaignName, fetch(blank).campaignName)
+
+    m Then "no name is made up"
+    assertEquals(listOf<String?>(null, null), names)
   }
 }

@@ -9,6 +9,8 @@ internal data class PaEMissionsJson(
   val checkpoints: List<PaEMissionJson>,
   val missions: List<PaEMissionJson>,
   @SerializedName("campaign_id") val campaignId: Long?,
+  // AND-985: the serving campaign's name. Absent on older backends, null when it has none.
+  @SerializedName("campaign_name") val campaignName: String? = null,
   @SerializedName("mmp_click_url") val mmpClickUrl: String?,
   val attribution: PaEAttributionJson?,
   // AND-920: `APTOIDE` or `MMP`, who tracks the campaign. Absent on older backends.
