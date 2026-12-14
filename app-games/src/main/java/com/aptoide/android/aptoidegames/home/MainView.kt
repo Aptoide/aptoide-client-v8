@@ -49,8 +49,8 @@ import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRoute
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyScreen
 import com.aptoide.android.aptoidegames.appview.appReviewsScreen
 import com.aptoide.android.aptoidegames.appview.appViewScreen
-import com.aptoide.android.aptoidegames.appview.reviewFormScreen
 import com.aptoide.android.aptoidegames.appview.permissions.appPermissionsScreen
+import com.aptoide.android.aptoidegames.appview.reviewFormScreen
 import com.aptoide.android.aptoidegames.bottom_bar.AppGamesBottomBar
 import com.aptoide.android.aptoidegames.categories.presentation.allCategoriesScreen
 import com.aptoide.android.aptoidegames.categories.presentation.categoryDetailScreen

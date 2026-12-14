@@ -54,15 +54,17 @@ internal class OwnReviewViewModelsTest {
     override suspend fun delete(packageName: String) {
       before()
       failure?.let { throw it }
+      // What the app is told of the review comes later, as from the real one
       deleted += packageName
-      told.value = OwnReviewState.None
     }
   }
 
   private class Names(name: DisplayName) : DisplayNames {
     override val name = MutableStateFlow(name)
+    var failure: Exception? = null
 
     override suspend fun choose(name: String?) {
+      failure?.let { throw it }
       this.name.value =
         name?.takeIf { it.isNotBlank() }?.let { DisplayName.Named(it) } ?: DisplayName.Anonymous
     }
@@ -280,6 +282,48 @@ internal class OwnReviewViewModelsTest {
   }
 
   @Test
+  fun `A name that cannot be kept stops the review, which stays as typed`() = scenario {
+    m Given "a reader asked for a name, on a phone that cannot keep one"
+    val form = Form(name = DisplayName.NotAsked)
+    form.names.failure = IOException("disk")
+    form.viewModel.rate(5)
+    form.viewModel.write("Loved it")
+    form.viewModel.send()
+
+    m When "they answer Maria"
+    form.viewModel.nameChosen("Maria")
+
+    // Sent all the same, it would go without the name they were just asked for
+    m Then "nothing was sent, and the form says something went wrong"
+    assertEquals(emptyList<Pair<String, OwnReviewDraft>>(), form.reviews.written)
+    assertEquals(
+      ReviewFormUiState.Editing(
+        rating = 5,
+        body = "Loved it",
+        failure = ReviewFormFailure.UNEXPECTED,
+      ),
+      form.state,
+    )
+  }
+
+  @Test
+  fun `Stars are from one to five, whatever is asked`() = scenario {
+    m Given "an empty form"
+    val form = Form()
+
+    m When "none and nine stars are given"
+    form.viewModel.rate(0)
+    val none = form.state
+    form.viewModel.rate(9)
+
+    m Then "they are one and five"
+    assertEquals(
+      listOf(ReviewFormUiState.Editing(rating = 1), ReviewFormUiState.Editing(rating = 5)),
+      listOf(none, form.state),
+    )
+  }
+
+  @Test
   fun `Changing a review keeps the title it had`() = scenario {
     m Given "a review written elsewhere, with a title this form does not show"
     val form = Form(written(rating = 4, title = "Great game", body = "Good"))
@@ -297,10 +341,11 @@ internal class OwnReviewViewModelsTest {
 
   @Test
   fun `What stops a review says what it was, and keeps what was typed`() = scenario {
-    m Given "the limit of a day, a session that ended, no connection, and a surprise"
+    m Given "the limit of a day, a session ended or refused, no connection, and a surprise"
     val failures = listOf(
       DeviceApiException.RateLimited(null),
       SignedOutException(),
+      DeviceApiException.Unauthorized(null),
       IOException("offline"),
       IllegalStateException("surprise"),
     )
@@ -317,6 +362,7 @@ internal class OwnReviewViewModelsTest {
     assertEquals(
       listOf(
         ReviewFormFailure.DAILY_LIMIT,
+        ReviewFormFailure.SIGNED_OUT,
         ReviewFormFailure.SIGNED_OUT,
         ReviewFormFailure.NO_CONNECTION,
         ReviewFormFailure.UNEXPECTED,

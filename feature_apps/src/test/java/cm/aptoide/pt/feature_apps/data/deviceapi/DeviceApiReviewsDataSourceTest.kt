@@ -253,7 +253,7 @@ internal class DeviceApiReviewsDataSourceTest {
       val dataSource = dataSource(service, scope)
 
       m When "both are written"
-      dataSource.writeOwnReview(
+      val kept = dataSource.writeOwnReview(
         packageName = "com.some.game",
         draft = OwnReviewDraft(rating = 5, title = "Great", body = " Loved it \n"),
         authorName = "Maria",
@@ -289,6 +289,47 @@ internal class DeviceApiReviewsDataSourceTest {
           ),
         ),
         service.ownCalls,
+      )
+      m And "the first came back as the service kept it"
+      assertEquals(
+        OwnReview(
+          rating = 5,
+          title = "Great",
+          body = "Loved it",
+          author = "Maria",
+          date = "2026-07-01 23:30:00",
+        ),
+        kept,
+      )
+    }
+
+  @Test
+  fun `A review longer than the service takes is read up to what it takes`() =
+    coScenario { scope ->
+      m Given "a review kept with a text, a title and a name beyond every limit"
+      val service = Service().apply {
+        own = OwnReviewResponse(
+          rating = 9,
+          title = "t".repeat(300),
+          body = "b".repeat(3_999) + "\uD83D\uDE00\uD83D\uDE00",
+          authorName = "n".repeat(100),
+        )
+      }
+
+      m When "it is read"
+      val read = dataSource(service, scope).ownReview("com.some.game", "Bearer t0k3n")
+
+      // Drawn whole it could stall the screen, and an edit would send it back to be refused
+      m Then "each is cut at its limit, no emoji in half, and the stars are five at most"
+      assertEquals(
+        OwnReview(
+          rating = 5,
+          title = "t".repeat(256),
+          body = "b".repeat(3_999) + "\uD83D\uDE00",
+          author = "n".repeat(64),
+          date = "",
+        ),
+        read,
       )
     }
 

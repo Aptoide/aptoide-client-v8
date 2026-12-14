@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
@@ -36,6 +37,7 @@ import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_apps.domain.OwnReviewDraft
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.account.DisplayNameDialog
+import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
@@ -59,7 +61,7 @@ fun buildReviewFormRoute(packageName: String) = "appReviewForm/$packageName"
 fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
   route = reviewFormRoute,
   screenAnalyticsName = "ReviewForm",
-) { arguments, _, navigateBack ->
+) { arguments, navigate, navigateBack ->
   val packageName = arguments?.getString(PACKAGE_NAME)!!
   val viewModel = rememberReviewForm(packageName)
   val uiState by viewModel.uiState.collectAsState()
@@ -92,6 +94,8 @@ fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
       onWrite = viewModel::write,
       onSend = viewModel::send,
       onRetry = viewModel::load,
+      // The form stays under the sign-in, with what was typed, to be sent after it
+      onSignIn = { navigate(accountEmailSignInRoute) },
     )
   }
   if (editing?.asksName == true) {
@@ -110,6 +114,7 @@ internal fun ReviewFormContent(
   onWrite: (String) -> Unit,
   onSend: () -> Unit,
   onRetry: () -> Unit,
+  onSignIn: () -> Unit,
 ) = when (uiState) {
   ReviewFormUiState.Loading, ReviewFormUiState.Sent, ReviewFormUiState.Closed -> Busy()
 
@@ -196,6 +201,13 @@ internal fun ReviewFormContent(
     }
     if (uiState.busy) {
       Busy()
+    } else if (uiState.failure == ReviewFormFailure.SIGNED_OUT) {
+      // Sending again would be refused again: the way on is to sign in
+      PrimaryButton(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onSignIn,
+        title = stringResource(R.string.account_sign_in_title),
+      )
     } else {
       PrimaryButton(
         modifier = Modifier.fillMaxWidth(),
@@ -213,7 +225,7 @@ private fun StarPicker(
   rating: Int,
   enabled: Boolean,
   onRate: (Int) -> Unit,
-) = Row {
+) = Row(modifier = Modifier.selectableGroup()) {
   repeat(5) { index ->
     val stars = index + 1
     val description =
@@ -261,6 +273,7 @@ private fun ReviewFormPreview() {
       onWrite = {},
       onSend = {},
       onRetry = {},
+      onSignIn = {},
     )
   }
 }

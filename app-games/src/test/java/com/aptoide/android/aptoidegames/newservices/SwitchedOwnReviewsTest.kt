@@ -19,6 +19,7 @@ import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.account.AccountGate
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,6 +49,8 @@ internal class SwitchedOwnReviewsTest {
   private class Service : AppsApi by notFaked() {
     var own: OwnReviewResponse? = null
     var failure: Exception? = null
+    var refused: String? = null
+    var answer: CompletableDeferred<Unit>? = null
     val calls = mutableListOf<String>()
     val sent = mutableListOf<ReviewPutRequest>()
 
@@ -67,6 +70,8 @@ internal class SwitchedOwnReviewsTest {
     ): OwnReviewResponse {
       calls += "put $packageName $authorization"
       failure?.let { throw it }
+      if (authorization == refused) throw refusal(401)
+      answer?.await()
       sent += reviewPutRequest
       return OwnReviewResponse(
         rating = reviewPutRequest.rating,
@@ -125,7 +130,7 @@ internal class SwitchedOwnReviewsTest {
           override suspend fun token() =
             "t0k3n".takeIf { account && bound.held.value is AccountState.SignedIn }
 
-          override suspend fun renewed(rejected: String): String? = null
+          override suspend fun renewed(rejected: String): String? = "fr3sh"
         }
       ),
       reviews = {
@@ -253,8 +258,10 @@ internal class SwitchedOwnReviewsTest {
         ),
         maria.service.sent + nobody.service.sent,
       )
-      m And "the app was told of the change, and read the review again"
+      // The answer to the write says what was kept: it is not asked for again
+      m And "the app was told of the change, and shows the review as it was kept"
       assertEquals(listOf(GAME), changes)
+      assertEquals(listOf("get $GAME Bearer t0k3n", "put $GAME Bearer t0k3n"), maria.service.calls)
       assertEquals(
         listOf(
           OwnReviewState.Loading,
@@ -279,10 +286,58 @@ internal class SwitchedOwnReviewsTest {
     scope.runCurrent()
 
     m Then "it went with their token, and the app shows none"
-    assertEquals("delete $GAME Bearer t0k3n", world.service.calls[1])
+    assertEquals(
+      listOf("get $GAME Bearer t0k3n", "delete $GAME Bearer t0k3n"),
+      world.service.calls,
+    )
     assertEquals(OwnReviewState.None, told.last())
     assertEquals(3, told.size)
   }
+
+  @Test
+  fun `A token the service refuses is renewed, and the review written with the new one`() =
+    coScenario { scope ->
+      m Given "a reader whose token the service no longer takes"
+      val world = World(scope).apply { service.refused = "Bearer t0k3n" }
+
+      m When "they write a review"
+      world.repository.write(GAME, OwnReviewDraft(rating = 5, title = null, body = "Good"))
+
+      m Then "it was tried, refused, and written once with the renewed token"
+      assertEquals(
+        listOf("put $GAME Bearer t0k3n", "put $GAME Bearer fr3sh"),
+        world.service.calls,
+      )
+      assertEquals(1, world.service.sent.size)
+    }
+
+  @Test
+  fun `A reader who leaves while a review is on its way still has it written`() =
+    coScenario { scope ->
+      m Given "a reader shown that they have no review, who sends one"
+      val world = World(scope)
+      val answer = CompletableDeferred<Unit>().also { world.service.answer = it }
+      val told = world.watch(scope)
+      val sending = scope.launch {
+        world.repository.write(GAME, OwnReviewDraft(rating = 5, title = null, body = "Good"))
+      }
+      scope.runCurrent()
+
+      m When "they leave the form before the answer comes"
+      sending.cancel()
+      answer.complete(Unit)
+      scope.runCurrent()
+
+      // Stopped half way, the review could be kept by the service and unknown to the app
+      m Then "the review was written, and the app shows it"
+      assertEquals(1, world.service.sent.size)
+      assertEquals(
+        OwnReviewState.Written(
+          OwnReview(rating = 5, title = null, body = "Good", author = "Maria", date = "")
+        ),
+        told.last(),
+      )
+    }
 
   private companion object {
     const val GAME = "com.some.game"

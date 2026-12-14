@@ -78,13 +78,15 @@ class DeviceApiReviewsDataSource(
   /**
    * Keeps [draft] as the review of the bearer, in place of the one before. Signed with
    * [authorName], or anonymous without one: what is not given is left out, not sent empty.
+   *
+   * The review as the service kept it, or null when its answer does not say.
    */
   suspend fun writeOwnReview(
     packageName: String,
     draft: OwnReviewDraft,
     authorName: String?,
     authorization: String,
-  ) {
+  ): OwnReview? =
     withContext(dispatcher) {
       deviceApiCall {
         api.putOwnReview(
@@ -97,9 +99,8 @@ class DeviceApiReviewsDataSource(
           ),
           authorization = authorization,
         )
-      }
+      }.toOwnReview(zone())
     }
-  }
 
   /** Removes the review of the bearer. One that is gone already, a 404, is removed. */
   suspend fun deleteOwnReview(packageName: String, authorization: String) {
@@ -117,17 +118,31 @@ class DeviceApiReviewsDataSource(
   }
 }
 
-/** Null for one without stars: there is nothing of it to show, or to start an edit from. */
+/**
+ * Null for one without stars: there is nothing of it to show, or to start an edit from.
+ *
+ * The texts are held to what the service takes. A review may have been written by another
+ * client, and one longer than that would be drawn whole, and sent back whole by an edit.
+ */
 internal fun OwnReviewResponse.toOwnReview(zone: ZoneId): OwnReview? {
   val rating = rating ?: return null
   return OwnReview(
     rating = rating.coerceIn(1, 5),
-    title = title.said(),
-    body = body.said().orEmpty(),
-    author = authorName.said(),
+    title = title.said()?.cutAt(MAX_TITLE_LENGTH),
+    body = body.said().orEmpty().cutAt(OwnReviewDraft.MAX_BODY_LENGTH),
+    author = authorName.said()?.cutAt(MAX_AUTHOR_LENGTH),
     date = (updatedAt ?: createdAt).toLocalV7Date(zone),
   )
 }
+
+// The longest title and name the service takes, in characters
+private const val MAX_TITLE_LENGTH = 256
+private const val MAX_AUTHOR_LENGTH = 64
+
+// By characters, as the service counts them: an emoji is one, and is never cut in half
+private fun String.cutAt(characters: Int): String =
+  if (codePointCount(0, length) <= characters) this
+  else substring(0, offsetByCodePoints(0, characters))
 
 /**
  * Null for a review without an id, without stars that can be drawn, or with nothing written:

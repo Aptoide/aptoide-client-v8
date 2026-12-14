@@ -152,7 +152,8 @@ internal class ReviewsViewModelTest {
     repository.pages = Pages(page(review("mine"))).apply { failures = 1 }
     runBlocking { changes.emit("com.some.game") }
 
-    m Then "what was shown is still there"
+    m Then "the list was asked for again, and what was shown is still there"
+    assertEquals(listOf("com.some.game", "com.some.game"), repository.asked)
     assertEquals(shown, viewModel.uiState.value)
     assertEquals(listOf("r2", "r1"), shown?.reviews?.map { it.id })
   }

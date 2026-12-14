@@ -59,7 +59,8 @@ internal class OwnReviewViewModel(
     viewModelScope.launch {
       try {
         reviews.delete(packageName)
-        state.update { it.copy(deleting = false) }
+        // Gone, as of now: the card does not come back while the app is told so
+        state.update { it.copy(own = OwnReviewState.None, deleting = false) }
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {

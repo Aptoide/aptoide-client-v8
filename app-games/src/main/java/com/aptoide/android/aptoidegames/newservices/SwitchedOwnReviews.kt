@@ -11,19 +11,20 @@ import com.aptoide.android.aptoidegames.account.AccountGate
 import com.aptoide.android.aptoidegames.account.AccountUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 /**
@@ -40,8 +41,11 @@ internal class SwitchedOwnReviews(
   private val reviews: () -> DeviceApiReviewsDataSource,
 ) : OwnReviewsRepository {
 
-  private val changed = MutableSharedFlow<String>(extraBufferCapacity = CHANGES_KEPT)
-  override val changes: Flow<String> = changed.asSharedFlow()
+  // What changed, and what the review is now where the answer said: null means "read it"
+  private class Change(val packageName: String, val now: OwnReviewState?)
+
+  private val changed = MutableSharedFlow<Change>(extraBufferCapacity = CHANGES_KEPT)
+  override val changes: Flow<String> = changed.map { it.packageName }
 
   @OptIn(ExperimentalCoroutinesApi::class)
   override fun of(packageName: String): Flow<OwnReviewState> = flow {
@@ -51,8 +55,8 @@ internal class SwitchedOwnReviews(
     }
     emitAll(
       gate.state
-        // Who is in does not matter here, and a session renewed is the same session
-        .distinctUntilChangedBy { it::class }
+        // A session renewed is the same session. Another reader is another review
+        .distinctUntilChanged()
         .flatMapLatest { account ->
           when (account) {
             AccountUiState.Unavailable -> flowOf(OwnReviewState.Unavailable)
@@ -61,9 +65,9 @@ internal class SwitchedOwnReviews(
               emit(OwnReviewState.Loading)
               emitAll(
                 changed
-                  .filter { it == packageName }
-                  .onStart { emit(packageName) }
-                  .mapLatest { read(packageName) }
+                  .filter { it.packageName == packageName }
+                  .onStart { emit(Change(packageName, now = null)) }
+                  .mapLatest { it.now ?: read(packageName) }
               )
             }
           }
@@ -75,14 +79,20 @@ internal class SwitchedOwnReviews(
     check(surfaces.readsV1(Surface.REVIEWS)) { "The reviews are off" }
     // Read when the review is sent: the name may have been chosen a moment ago
     val name = gate.names()?.name?.first()?.authorName
-    authorized.call { reviews().writeOwnReview(packageName, draft, name, it) }
-    changed.tryEmit(packageName)
+    // Once on its way a review is seen through, and the app told: a reader who leaves the
+    // form meanwhile would otherwise find the app showing what was there before
+    withContext(NonCancellable) {
+      val kept = authorized.call { reviews().writeOwnReview(packageName, draft, name, it) }
+      changed.tryEmit(Change(packageName, now = kept?.let { OwnReviewState.Written(it) }))
+    }
   }
 
   override suspend fun delete(packageName: String) {
     check(surfaces.readsV1(Surface.REVIEWS)) { "The reviews are off" }
-    authorized.call { reviews().deleteOwnReview(packageName, it) }
-    changed.tryEmit(packageName)
+    withContext(NonCancellable) {
+      authorized.call { reviews().deleteOwnReview(packageName, it) }
+      changed.tryEmit(Change(packageName, now = OwnReviewState.None))
+    }
   }
 
   private suspend fun read(packageName: String): OwnReviewState = try {
