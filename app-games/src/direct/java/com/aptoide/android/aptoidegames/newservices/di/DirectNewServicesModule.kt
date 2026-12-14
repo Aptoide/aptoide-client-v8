@@ -5,10 +5,12 @@ import cm.aptoide.pt.feature_apps.data.AppRepository
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_categories.data.CategoriesRepository
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
+import cm.aptoide.pt.feature_updates.data.UpdatesRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedAppRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedAppsListRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedCategoriesRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedSearchRepository
+import com.aptoide.android.aptoidegames.newservices.SwitchedUpdatesRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -46,4 +48,10 @@ internal object DirectNewServicesModule {
   fun provideCategoriesRepository(
     switched: SwitchedCategoriesRepository,
   ): CategoriesRepository = switched
+
+  @Provides
+  @Singleton
+  @BackendOverride
+  fun provideUpdatesRepository(switched: SwitchedUpdatesRepository): UpdatesRepository =
+    switched
 }
