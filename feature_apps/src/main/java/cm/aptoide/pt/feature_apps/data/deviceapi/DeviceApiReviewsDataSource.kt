@@ -1,11 +1,16 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.device_api.catalog.CatalogVariant
+import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.OwnReviewResponse
+import cm.aptoide.pt.device_api.generated.model.ReviewPutRequest
 import cm.aptoide.pt.device_api.generated.model.ReviewResponse
 import cm.aptoide.pt.device_api.paging.Page
 import cm.aptoide.pt.device_api.paging.Pager
+import cm.aptoide.pt.feature_apps.domain.OwnReview
+import cm.aptoide.pt.feature_apps.domain.OwnReviewDraft
 import cm.aptoide.pt.feature_apps.domain.Review
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -54,9 +59,74 @@ class DeviceApiReviewsDataSource(
     }
   }
 
+  /**
+   * The review the bearer of [authorization] wrote of [packageName]. Null: they wrote none,
+   * which the service tells as a 404.
+   *
+   * The three calls of one's own review are made as they are, with no token of their own:
+   * whoever holds the session gives the bearer, and renews it when it is refused.
+   */
+  suspend fun ownReview(packageName: String, authorization: String): OwnReview? =
+    withContext(dispatcher) {
+      try {
+        deviceApiCall { api.getOwnReview(packageName, authorization) }.toOwnReview(zone())
+      } catch (e: DeviceApiException.NotInVariant) {
+        null
+      }
+    }
+
+  /**
+   * Keeps [draft] as the review of the bearer, in place of the one before. Signed with
+   * [authorName], or anonymous without one: what is not given is left out, not sent empty.
+   */
+  suspend fun writeOwnReview(
+    packageName: String,
+    draft: OwnReviewDraft,
+    authorName: String?,
+    authorization: String,
+  ) {
+    withContext(dispatcher) {
+      deviceApiCall {
+        api.putOwnReview(
+          packageName = packageName,
+          reviewPutRequest = ReviewPutRequest(
+            rating = draft.rating,
+            title = draft.title.said(),
+            body = draft.body.said(),
+            authorName = authorName.said(),
+          ),
+          authorization = authorization,
+        )
+      }
+    }
+  }
+
+  /** Removes the review of the bearer. One that is gone already, a 404, is removed. */
+  suspend fun deleteOwnReview(packageName: String, authorization: String) {
+    withContext(dispatcher) {
+      try {
+        deviceApiCall { api.deleteOwnReview(packageName, authorization) }
+      } catch (e: DeviceApiException.NotInVariant) {
+        // Gone, which is what was asked for
+      }
+    }
+  }
+
   private companion object {
     const val PAGE_SIZE = 25
   }
+}
+
+/** Null for one without stars: there is nothing of it to show, or to start an edit from. */
+internal fun OwnReviewResponse.toOwnReview(zone: ZoneId): OwnReview? {
+  val rating = rating ?: return null
+  return OwnReview(
+    rating = rating.coerceIn(1, 5),
+    title = title.said(),
+    body = body.said().orEmpty(),
+    author = authorName.said(),
+    date = (updatedAt ?: createdAt).toLocalV7Date(zone),
+  )
 }
 
 /**
