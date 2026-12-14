@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Diga-nos o que achou do Aptoide!\n\u2022 Algum novo recurso que você gostaria de ver?\n\u2022 Como você acha que podemos melhorar?</string>
   <string name="settings_clear_cache_title">Limpar armazenamento do Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Por favor, vá em Configurações e conceda permissões ao <1>Aptoide</1> para instalar apps!]]></string>
   <string name="apkfy_whats_aptoide_games_title">O que é a Aptoide?</string>

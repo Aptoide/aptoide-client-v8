@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Kongsikan pandangan anda tentang Aptoide dengan kami\n\u2022 Sebarang ciri baru yang anda mahu lihat?\n\u2022 Apa cadangan anda untuk kami tambah baik?</string>
   <string name="settings_clear_cache_title">Bersihkan storan Aptoide</string>
   <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide?</string>
   <string name="apkfy_install_body">Dapatkan permainan kegemaran anda dan banyak lagi di Aptoide!</string>

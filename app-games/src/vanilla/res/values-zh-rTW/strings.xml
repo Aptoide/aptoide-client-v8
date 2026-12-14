@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">讓我們知道您對 Aptoide 的看法！\n\u2022 有任何您想看到的新功能嗎？\n\u2022 您認為我們可以如何改進？</string>
   <string name="error_install_permissions_body"><![CDATA[請前往「設定」，並授予<1>Aptoide</1>安裝應用程式的權限！]]></string>
   <string name="apkfy_whats_aptoide_games_title">什麼是 Aptoide？</string>
   <string name="apkfy_install_body">在 Aptoide 獲得您喜愛的遊戲和更多！</string>

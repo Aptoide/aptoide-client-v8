@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Aptoideについてのご意見をお聞かせください！\n\u2022 追加してほしい新機能はありますか？\n\u2022どのように改善できると思いますか？</string>
   <string name="error_install_permissions_body"><![CDATA[設定から<1>Aptoide</1>にアプリのインストール許可を与えてください。]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoideとは？</string>
   <string name="apkfy_install_body">Aptoideでお気に入りのゲームやその他のものを手に入れよう！</string>

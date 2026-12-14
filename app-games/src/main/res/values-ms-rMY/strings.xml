@@ -16,10 +16,7 @@
   <string name="settings_general_title">Am</string>
   <string name="settings_title">Tetapan</string>
   <string name="settings_support">Sokongan</string>
-  <string name="settings_feedback_button">Hantar Maklum Balas</string>
-  <string name="settings_feedback_title">Hantar Maklum Balas</string>
   <string name="settings_legal_title">Undang-undang</string>
-  <string name="settings_send_feedback_body">Kongsikan pandangan anda tentang Aptoide Games dengan kami\n\u2022 Sebarang ciri baru yang anda mahu lihat?\n\u2022 Apa cadangan anda untuk kami tambah baik?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Keterangan (Min. 50 karakter)</string>
   <string name="settings_storage_title">Bersihkan Ingatan</string>
   <string name="settings_storage_clear_cache_title">Bersihkan cache</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">Kemas kini auto permainan</string>
   <string name="powered_by_title" comment="powered_by">Dikuasakan oleh</string>
   <string name="contact_support_title" comment="contact_support">Hubungi Sokongan</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Sila berikan kami segala butiran:\n\u2022 Bila masalah mula\n\u2022 Pada permainan mana anda buat pembelian\n\nSetelah anda ketik Hantar, aplikasi e-mel anda akan terbuka. Sila lampirkan tangkap layar atau video berkenaan isu!</string>
+  <string name="support_field_body">Beritahu kami apa yang berlaku:\n\u2022 Aplikasi atau permainan mana yang terlibat?\n\u2022 Apa yang anda jangkakan, dan apa yang berlaku sebaliknya?\n\nSetelah anda ketik Hantar, aplikasi e-mel anda akan terbuka. Sila lampirkan tangkap layar atau video berkenaan isu!</string>
+  <string name="support_category_title">Kategori*</string>
+  <string name="support_category_placeholder">Pilih kategori</string>
+  <string name="support_category_app_request_title">Permintaan Aplikasi</string>
+  <string name="support_category_app_request_body">Minta aplikasi yang tiada di %1$s atau yang sudah lapuk</string>
+  <string name="support_category_aptoide_app_title">Aplikasi %1$s</string>
+  <string name="support_category_aptoide_app_body">Isu dengan aplikasi Android %1$s kami</string>
+  <string name="support_category_apps_support_title">Sokongan Aplikasi</string>
+  <string name="support_category_apps_support_body">Isu dengan aplikasi yang diedarkan di kedai %1$s</string>
+  <string name="support_category_account_delete_title">Padam Akaun</string>
+  <string name="support_category_account_delete_body">Permintaan pemadaman akaun</string>
+  <string name="support_category_play_and_earn_body">Isu dengan ciri Play &amp; Earn</string>
+  <string name="support_category_others_title">Lain-lain</string>
+  <string name="support_category_others_body">Sebarang perkara lain yang anda ingin beritahu kami</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Anda mahu pasang permainan?</string>
   <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide Games?</string>
   <string name="apkfy_install_body">Dapatkan permainan kegemaran anda dan banyak lagi di Aptoide Games!</string>

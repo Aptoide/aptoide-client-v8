@@ -16,10 +16,7 @@
   <string name="settings_general_title">ทั่วไป</string>
   <string name="settings_title">การตั้งค่า</string>
   <string name="settings_support">สนับสนุน</string>
-  <string name="settings_feedback_button">ส่งฟี๊ดแบ็ค</string>
-  <string name="settings_feedback_title">ส่งฟี๊ดแบ็ค</string>
   <string name="settings_legal_title">กฎหมาย</string>
-  <string name="settings_send_feedback_body">โปรดแจ้งให้เราทราบว่าคุณคิดอย่างไรเกี่ยวกับเกมส์ของ Aptoide!\n\u2022 ฟีเจอร์ใหม่ใดที่คุณอยากเห็น\n\u2022 คุณคิดว่าเราจะปรับปรุงได้อย่างไร</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">คำบรรยาย(อย่างน้อย 50 อักขระ)</string>
   <string name="settings_storage_title">ล้างหน่วยความจำ</string>
   <string name="settings_storage_clear_cache_title">ล้างแคช</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">อัปเดตเกมอัตโนมัติ</string>
   <string name="powered_by_title" comment="powered_by">สนับสนุนโดย</string>
   <string name="contact_support_title" comment="contact_support">ติดต่อฝ่ายสนับสนุน</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">โปรดให้รายละเอียดทั้งหมดแก่เรา:\n\u2022 ปัญหาเริ่มต้นเมื่อใด\n\u2022 คุณกำลังทำการซื้อเกมใด\n\nเมื่อคุณแตะส่ง แอปอีเมลของคุณจะเปิดขึ้น คุณสามารถแนบภาพหน้าจอหรือวิดีโอเกี่ยวกับปัญหานี้ได้เลย!</string>
+  <string name="support_field_body">บอกเราว่าเกิดอะไรขึ้น:\n\u2022 เกี่ยวกับแอปหรือเกมใด\n\u2022 คุณคาดหวังอะไร และเกิดอะไรขึ้นแทน\n\nเมื่อคุณแตะส่ง แอปอีเมลของคุณจะเปิดขึ้น คุณสามารถแนบภาพหน้าจอหรือวิดีโอเกี่ยวกับปัญหาได้</string>
+  <string name="support_category_title">หมวดหมู่*</string>
+  <string name="support_category_placeholder">เลือกหมวดหมู่</string>
+  <string name="support_category_app_request_title">ขอแอป</string>
+  <string name="support_category_app_request_body">ขอแอปที่ไม่มีใน %1$s หรือเป็นเวอร์ชันเก่า</string>
+  <string name="support_category_aptoide_app_title">แอป %1$s</string>
+  <string name="support_category_aptoide_app_body">ปัญหาเกี่ยวกับแอป %1$s สำหรับ Android</string>
+  <string name="support_category_apps_support_title">การสนับสนุนแอป</string>
+  <string name="support_category_apps_support_body">ปัญหาเกี่ยวกับแอปที่เผยแพร่ในสโตร์ %1$s</string>
+  <string name="support_category_account_delete_title">ลบบัญชี</string>
+  <string name="support_category_account_delete_body">คำขอลบบัญชี</string>
+  <string name="support_category_play_and_earn_body">ปัญหาเกี่ยวกับฟีเจอร์ Play &amp; Earn</string>
+  <string name="support_category_others_title">อื่นๆ</string>
+  <string name="support_category_others_body">เรื่องอื่นๆ ที่คุณต้องการแจ้งให้เราทราบ</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">คุณต้องการติดตั้งเกมส์นี้ไหม</string>
   <string name="apkfy_whats_aptoide_games_title">เกมส์ Aptoide คืออะไร</string>
   <string name="apkfy_install_body">รับเกมส์โปรดของคุณและอีกมากมายในแอปเกมส์ของแอป!</string>

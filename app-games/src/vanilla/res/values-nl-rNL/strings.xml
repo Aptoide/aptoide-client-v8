@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Laat ons weten wat je van Aptoide vindt!\n\u2022 Mis je een functie die je graag zou gebruiken?\n\u2022 Wat kunnen we verbeteren?</string>
   <string name="settings_clear_cache_title">Aptoide-opslag wissen</string>
   <string name="error_install_permissions_body"><![CDATA[Ga naar Instellingen en geef <1>Aptoide</1> toestemming om apps te installeren!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Wat is Aptoide?</string>

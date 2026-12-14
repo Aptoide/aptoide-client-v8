@@ -17,8 +17,6 @@
   <string name="settings_theme_options_title">Tema</string>
   <string name="settings_title">Ajustes</string>
   <string name="settings_support">Ayuda</string>
-  <string name="settings_feedback_button">Enviar comentarios</string>
-  <string name="settings_feedback_title">Enviar Comentarios</string>
   <string name="settings_payment_support_description_title">Descripción</string>
   <!-- MyGames -->
   <string name="my_games_empty">No encontramos ningún juego instalado en este dispositivo.</string>
@@ -121,7 +119,6 @@
   <string name="bonus_banner_title" comment="up_to_s_bonus">Hasta %s%% de Bonus</string>
   <string name="settings_payments_title" comment="contact_support_team">Contactar al Equipo de Soporte</string>
   <string name="settings_billing_terms_body" comment="payments">Pagos</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Por favor, danos todos los detalles:\n\u2022 Cuándo comenzó el problema\n\u2022 En qué juego estabas haciendo una compra\n\nUna vez toques en Enviar, se abrirá tu app de correo. ¡Puedes adjuntar una captura de pantalla o un vídeo sobre el problema!</string>
   <string name="uninstalled_title" comment="uninstalled">Desinstalado</string>
   <string name="error_no_internet_body" comment="please_check_your_internet_connection">Por favor, comprueba tu conexión a internet.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Pagar con la AppCoins Wallet</string>

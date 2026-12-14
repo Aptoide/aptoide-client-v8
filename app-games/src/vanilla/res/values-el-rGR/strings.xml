@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Πείτε μας τη γνώμη σας για το Aptoide!\n\u2022 Θέλετε να δείτε κάποια νέα λειτουργία;\n\u2022 Πώς νομίζετε ότι μπορούμε να βελτιωθούμε;</string>
   <string name="settings_clear_cache_title">Εκκαθάριση αποθηκευτικού χώρου Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Πηγαίνετε στις Ρυθμίσεις και παραχωρήστε στο <1>Aptoide</1> την άδεια να εγκαθιστά εφαρμογές!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Τι είναι το Aptoide;</string>

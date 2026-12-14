@@ -16,10 +16,7 @@
   <string name="settings_general_title">Yleinen</string>
   <string name="settings_title">Asetukset</string>
   <string name="settings_support">Tuki</string>
-  <string name="settings_feedback_button">Lähetä palautetta</string>
-  <string name="settings_feedback_title">Lähetä palautetta</string>
   <string name="settings_legal_title">Oikeudellinen</string>
-  <string name="settings_send_feedback_body">Kerro meille, mitä mieltä olet Aptoide Gamesista!\n\u2022 Haluaisitko nähdä jonkin uuden ominaisuuden?\n\u2022 Miten voisimme mielestäsi parantaa?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Kuvaus (vähintään 50 merkkiä)</string>
   <string name="settings_storage_title">Tyhjennä muisti</string>
   <string name="settings_storage_clear_cache_title">Tyhjennä välimuisti</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">Automaattisesti päivittyvät pelit</string>
   <string name="powered_by_title" comment="powered_by">Powered by</string>
   <string name="contact_support_title" comment="contact_support">Ota yhteyttä asiakaspalveluun</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Kerro meille kaikki yksityiskohdat:\n\u2022\n\u2022 Missä pelissä teet ostoksen\n\nKun napautat Lähetä, sähköpostisovellus avautuu. Voit vapaasti liittää kuvakaappauksen tai videon ongelmasta!</string>
+  <string name="support_field_body">Kerro, mitä tapahtui:\n\u2022 Mitä sovellusta tai peliä asia koskee?\n\u2022 Mitä odotit tapahtuvan ja mitä tapahtui?\n\nKun napautat Lähetä, sähköpostisovellus avautuu. Voit vapaasti liittää kuvakaappauksen tai videon ongelmasta!</string>
+  <string name="support_category_title">Luokka*</string>
+  <string name="support_category_placeholder">Valitse luokka</string>
+  <string name="support_category_app_request_title">Sovelluspyyntö</string>
+  <string name="support_category_app_request_body">Pyydä sovellusta, jota ei ole saatavilla %1$s-palvelussa tai joka on vanhentunut</string>
+  <string name="support_category_aptoide_app_title">%1$s-sovellus</string>
+  <string name="support_category_aptoide_app_body">Ongelmat %1$s-sovelluksessa Androidille</string>
+  <string name="support_category_apps_support_title">Sovellustuki</string>
+  <string name="support_category_apps_support_body">Ongelmat %1$s-kaupassa jaelluissa sovelluksissa</string>
+  <string name="support_category_account_delete_title">Tilin poisto</string>
+  <string name="support_category_account_delete_body">Tilin poistopyynnöt</string>
+  <string name="support_category_play_and_earn_body">Ongelmat Play &amp; Earn -ominaisuudessa</string>
+  <string name="support_category_others_title">Muut</string>
+  <string name="support_category_others_body">Mikä tahansa muu aihe, josta haluat kertoa meille</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Haluatko asentaa tämän pelin?</string>
   <string name="apkfy_whats_aptoide_games_title">Mikä on Aptoide Games?</string>
   <string name="apkfy_install_body">Hanki suosikkipelisi ja paljon muuta Aptoide Gamesissa!</string>

@@ -16,10 +16,7 @@
   <string name="settings_general_title">Tổng quát</string>
   <string name="settings_title">Cài đặt</string>
   <string name="settings_support">Hỗ trợ</string>
-  <string name="settings_feedback_button">Gửi phản hồi</string>
-  <string name="settings_feedback_title">Gửi Phản hồi</string>
   <string name="settings_legal_title">Pháp lý</string>
-  <string name="settings_send_feedback_body">Hãy cho chúng tôi biết suy nghĩ của bạn về Aptoide Games!\n\u2022 Bạn có muốn xem tính năng mới nào không?\n\u2022 Bạn nghĩ chúng tôi có thể cải thiện thêm gì nữa không?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Mô tả (tối thiểu 50 ký tự)</string>
   <string name="settings_storage_title">Dọn Bộ Nhớ</string>
   <string name="settings_storage_clear_cache_title">Xóa bộ nhớ</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">Trò chơi tự động cập nhật</string>
   <string name="powered_by_title" comment="powered_by">Được cung cấp bởi</string>
   <string name="contact_support_title" comment="contact_support">Liên hệ bộ phận hỗ trợ</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Vui lòng cung cấp cho chúng tôi tất cả thông tin chi tiết:\n\u2022 Sự cố bắt đầu khi nào\n\u2022 Bạn đang mua hàng trên trò chơi nào\n\nNgay khi nhấn Gửi, ứng dụng thư của bạn sẽ mở ra. Vui lòng đính kèm ảnh chụp màn hình hoặc video về vấn đề này!</string>
+  <string name="support_field_body">Hãy cho chúng tôi biết điều gì đã xảy ra:\n\u2022 Vấn đề liên quan đến ứng dụng hoặc trò chơi nào?\n\u2022 Bạn mong đợi điều gì và điều gì đã xảy ra?\n\nNgay khi nhấn Gửi, ứng dụng thư của bạn sẽ mở ra. Vui lòng đính kèm ảnh chụp màn hình hoặc video về vấn đề này!</string>
+  <string name="support_category_title">Danh mục*</string>
+  <string name="support_category_placeholder">Chọn danh mục</string>
+  <string name="support_category_app_request_title">Yêu cầu ứng dụng</string>
+  <string name="support_category_app_request_body">Yêu cầu ứng dụng chưa có trên %1$s hoặc đã lỗi thời</string>
+  <string name="support_category_aptoide_app_title">Ứng dụng %1$s</string>
+  <string name="support_category_aptoide_app_body">Sự cố với ứng dụng Android %1$s của chúng tôi</string>
+  <string name="support_category_apps_support_title">Hỗ trợ ứng dụng</string>
+  <string name="support_category_apps_support_body">Sự cố với ứng dụng được phân phối trên cửa hàng %1$s</string>
+  <string name="support_category_account_delete_title">Xóa tài khoản</string>
+  <string name="support_category_account_delete_body">Yêu cầu xóa tài khoản</string>
+  <string name="support_category_play_and_earn_body">Sự cố với tính năng Play &amp; Earn</string>
+  <string name="support_category_others_title">Khác</string>
+  <string name="support_category_others_body">Bất kỳ chủ đề nào khác bạn muốn chia sẻ với chúng tôi</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Bạn có muốn cài đặt trò chơi này không?</string>
   <string name="apkfy_whats_aptoide_games_title">Trò chơi Aptoide là gì?</string>
   <string name="apkfy_install_body">Tải trò chơi yêu thích của bạn và nhiều hơn nữa tại Trò chơi Aptoide!</string>

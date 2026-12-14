@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Mondd el nekünk, mi a véleményed az Aptoide-ről!\n\u2022 Van olyan funkció, aminek örülnél?\n\u2022 Hogyan tehetnénk jobbá?</string>
   <string name="settings_clear_cache_title">Aptoide tárhely törlése</string>
   <string name="error_install_permissions_body"><![CDATA[Nyisd meg a Beállításokat és engedélyezd, hogy az <1>Aptoide</1> appokat telepíthessen.]]></string>
   <string name="apkfy_whats_aptoide_games_title">Mi az Aptoide?</string>

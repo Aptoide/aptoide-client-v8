@@ -83,8 +83,6 @@ import com.aptoide.android.aptoidegames.play_and_earn.di.rememberWalletAddress
 import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESmallTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.hasPaEPermissions
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEServicePreferencesViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnSignInRoute
@@ -120,7 +118,6 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
   val isPaEUsageTrackingEnabled = rememberIsPaEUsageTrackingEnabled()
   val hasUsagePermissions = rememberHasUsagePermissionsOnResume()
   // AND-951: a restricted account is sent here by the restricted screen to contact support.
-  val restrictedGate = rememberPaERestrictedGateState()
 
   val askGameGenie = rememberAskGameGenie(navigate)
 
@@ -154,10 +151,7 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
     onTermsConditionsClick = { UrlActivity.open(context, tcUrl) },
     sendFeedback = {
       settingsAnalytics.sendSendFeedbackClicked()
-      SupportActivity.openFromSettings(
-        context = context,
-        accountRestricted = restrictedGate == PaERestrictedGateState.RESTRICTED,
-      )
+      SupportActivity.open(context)
     },
     copyInfo = {
       coroutineScope.launch {
@@ -256,7 +250,7 @@ fun SettingsViewContent(
           modifier = Modifier.padding(horizontal = 16.dp),
         ) {
           SettingsCaretItem(
-            title = stringResource(R.string.settings_feedback_button),
+            title = stringResource(R.string.contact_support_title),
             onClick = sendFeedback
           )
           Text(

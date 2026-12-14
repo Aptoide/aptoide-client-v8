@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Hãy cho chúng tôi biết suy nghĩ của bạn về Aptoide!\n\u2022 Bạn có muốn xem tính năng mới nào không?\n\u2022 Bạn nghĩ chúng tôi có thể cải thiện thêm gì nữa không?</string>
   <string name="error_install_permissions_body"><![CDATA[Vui lòng vào Cài đặt và cấp quyền cho <1>Aptoide</1> để cài đặt ứng dụng!]]></string>
   <string name="apkfy_aptoide_games_intro">Bạn đang sử dụng Aptoide để cài đặt %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Tại sao nên giữ Aptoide?</string>

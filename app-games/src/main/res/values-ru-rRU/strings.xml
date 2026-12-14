@@ -16,10 +16,7 @@
   <string name="settings_general_title">Общие</string>
   <string name="settings_title">Настройки</string>
   <string name="settings_support">Поддержка</string>
-  <string name="settings_feedback_button">Отправить</string>
-  <string name="settings_feedback_title">Обратная связь</string>
   <string name="settings_legal_title">Законодательство</string>
-  <string name="settings_send_feedback_body">Дайте нам знать, что вы думаете об Aptoide Games!\n\u2022 Какие новые функции вы хотели бы увидеть?\n\u2022 Как, по вашему мнению, мы можем улучшить?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Описание (50 символов мин.)</string>
   <string name="settings_storage_title">Хранилище</string>
   <string name="settings_storage_clear_cache_title">Очистить кэш</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">Автоматически обновлять игры</string>
   <string name="powered_by_title" comment="powered_by">На основе</string>
   <string name="contact_support_title" comment="contact_support">Свяжитесь с поддержкой</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Сообщите нам всю информацию:\n\u2022 Когда возникла проблема\n\u2022 В какой игре вы совершаете покупку\n\nКак только вы нажмете «Отправить», откроется почтовое приложение. Если можете - прикрепите скриншот или видео о проблеме!</string>
+  <string name="support_field_body">Расскажите, что произошло:\n\u2022 О каком приложении или игре идёт речь?\n\u2022 Чего вы ожидали и что произошло на самом деле?\n\nКак только вы нажмете «Отправить», откроется почтовое приложение. Если можете, прикрепите скриншот или видео о проблеме!</string>
+  <string name="support_category_title">Категория*</string>
+  <string name="support_category_placeholder">Выберите категорию</string>
+  <string name="support_category_app_request_title">Запрос приложения</string>
+  <string name="support_category_app_request_body">Запросите приложение, которого нет в %1$s или которое устарело</string>
+  <string name="support_category_aptoide_app_title">Приложение %1$s</string>
+  <string name="support_category_aptoide_app_body">Проблемы с нашим приложением %1$s для Android</string>
+  <string name="support_category_apps_support_title">Поддержка приложений</string>
+  <string name="support_category_apps_support_body">Проблемы с приложениями из магазина %1$s</string>
+  <string name="support_category_account_delete_title">Удаление аккаунта</string>
+  <string name="support_category_account_delete_body">Запросы на удаление аккаунта</string>
+  <string name="support_category_play_and_earn_body">Проблемы с функцией Play &amp; Earn</string>
+  <string name="support_category_others_title">Другое</string>
+  <string name="support_category_others_body">Любая другая тема, о которой вы хотите нам сообщить</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Хотите установить эту игру?</string>
   <string name="apkfy_whats_aptoide_games_title">Что такое Aptoide Games?</string>
   <string name="apkfy_install_body">Получите свою любимую игру и многое другое в Aptoide Games!</string>

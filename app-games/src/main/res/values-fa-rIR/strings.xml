@@ -16,10 +16,7 @@
   <string name="settings_general_title">عمومی</string>
   <string name="settings_title">تنظیمات</string>
   <string name="settings_support">پشتیبانی</string>
-  <string name="settings_feedback_button">تجربه شما از اپ‌توید</string>
-  <string name="settings_feedback_title">ارسال بازخورد</string>
   <string name="settings_legal_title">قانونی</string>
-  <string name="settings_send_feedback_body">به ما بگویید که درباره بازی‌های Aptoide چه فکر می‌کنید!\n\u2022 آیا می‌خواهید ویژگی جدیدی ببینید؟\n\u2022 چگونه می‌توانیم خود را تقویت کنیم؟</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">توضیحات (حداقل ۵۰ حرف)</string>
   <string name="settings_storage_title">حافظه</string>
   <string name="settings_storage_clear_cache_title">پاک کردن حافظه موقت</string>
@@ -144,7 +141,20 @@
   <string name="settings_auto_update_button">بروزرسانی اتوماتیک بازی‌ها</string>
   <string name="powered_by_title" comment="powered_by">توسط:</string>
   <string name="contact_support_title" comment="contact_support">تماس با پشتیبانی</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">لطفا همه جزییات را به ما بدهید:\n\u2022 مشکل در چه زمانی رخ داده‌است\n\u2022پرداخت شما در حال انجام چه بازی بود\n\nزمانی که روی ارسال کلیک می‌کنید اپلیکیشن ایمیل شما باز خواهد شد. می‌توانید یک اسکرین‌شات یا ویدیو درباره مشکل ارسال کنید!</string>
+  <string name="support_field_body">به ما بگویید چه اتفاقی افتاد:\n\u2022 درباره کدام برنامه یا بازی است؟\n\u2022 چه انتظاری داشتید و به‌جای آن چه شد؟\n\nزمانی که روی ارسال ضربه بزنید، اپلیکیشن ایمیل شما باز خواهد شد. می‌توانید یک اسکرین‌شات یا ویدیو درباره مشکل پیوست کنید!</string>
+  <string name="support_category_title">دسته‌بندی*</string>
+  <string name="support_category_placeholder">یک دسته‌بندی انتخاب کنید</string>
+  <string name="support_category_app_request_title">درخواست برنامه</string>
+  <string name="support_category_app_request_body">درخواست برنامه‌ای که در %1$s موجود نیست یا قدیمی است</string>
+  <string name="support_category_aptoide_app_title">برنامه %1$s</string>
+  <string name="support_category_aptoide_app_body">مشکلات برنامه اندروید %1$s</string>
+  <string name="support_category_apps_support_title">پشتیبانی برنامه‌ها</string>
+  <string name="support_category_apps_support_body">مشکلات برنامه‌های توزیع‌شده در فروشگاه %1$s</string>
+  <string name="support_category_account_delete_title">حذف حساب</string>
+  <string name="support_category_account_delete_body">درخواست‌های حذف حساب</string>
+  <string name="support_category_play_and_earn_body">مشکلات قابلیت Play &amp; Earn</string>
+  <string name="support_category_others_title">سایر</string>
+  <string name="support_category_others_body">هر موضوع دیگری که می‌خواهید به ما بگویید</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">آیا می‌خواهید این بازی را نصب کنید؟</string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide Games چیست؟</string>
   <string name="apkfy_install_body">بازی‌های محبوب خود و خیلی چیزهای دیگر را در Aptoide Games بگیرید!</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Spune-ne părerea ta despre Aptoide!\n\u2022 Ai vrea să vezi o funcție nouă?\n\u2022 Ce ar trebui să facem ca să devenim mai buni?</string>
   <string name="settings_clear_cache_title">Eliberează spațiu de stocare Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Accesează Setări și acordă permisiunile pentru <1>Aptoide</1> pentru a instala aplicații!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Ce este Aptoide?</string>
