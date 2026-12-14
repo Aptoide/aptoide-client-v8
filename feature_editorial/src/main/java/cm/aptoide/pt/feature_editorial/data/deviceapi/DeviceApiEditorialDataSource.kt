@@ -33,6 +33,11 @@ class DeviceApiEditorialDataSource(
   private val locale: () -> String?,
   private val dispatcher: CoroutineDispatcher,
   private val zone: () -> ZoneId = ZoneId::systemDefault,
+  /**
+   * The service as writes reach it. A build gives one whose connection is not tried again
+   * on its own: a comment sent twice is two comments, and its writer cannot delete one.
+   */
+  private val writes: EditorialsApi = api,
 ) {
 
   /**
@@ -107,7 +112,7 @@ class DeviceApiEditorialDataSource(
     authorization: String,
   ): ArticleComment? = withContext(dispatcher) {
     deviceApiCall {
-      api.createComment(
+      writes.createComment(
         slug = slug,
         commentWriteRequest = CommentWriteRequest(
           body = body.trim(),

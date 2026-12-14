@@ -83,8 +83,8 @@ internal fun LazyListScope.articleComments(
   onSend: () -> Unit = {},
   onSignIn: () -> Unit = {},
 ) {
-  val section = commentsSection(comments, box.writing) ?: return
   if (comments == null) return
+  val section = commentsSection(comments, box.writing) ?: return
   item {
     // The service counts them all. Should it not say, those read so far are all there is
     val count = comments.total ?: comments.comments.size
@@ -193,6 +193,13 @@ private fun CommentBox(
         color = Palette.GreyLight,
         textAlign = TextAlign.End,
       )
+      if (box.sent) {
+        Text(
+          text = stringResource(R.string.editorial_comment_box_sent_message),
+          style = AGTypography.Body,
+          color = Palette.GreyLight,
+        )
+      }
       box.failure?.let {
         Text(
           text = stringResource(

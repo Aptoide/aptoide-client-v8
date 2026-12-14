@@ -146,18 +146,20 @@ internal class ArticleCommentsViewModelTest {
         page(comment("c2"), comment("c1")),
         page(comment("mine"), comment("c2"), next = "2"),
       )
-      val repository = SlugEditorialRepository(comments = pages, commentsTotal = 3)
+      val repository = SlugEditorialRepository(comments = pages, commentsTotal = 2)
       val changes = MutableSharedFlow<String>()
       val viewModel = ArticleCommentsViewModel("an-article", repository, changes)
 
       m When "the reader comments on another article, and then on this one"
       runBlocking { changes.emit("another-article") }
       val untouched = viewModel.uiState.value
+      repository.commentsTotal = 3
       runBlocking { changes.emit("an-article") }
 
       m Then "the other article's changed nothing here"
       assertEquals(listOf("c2", "c1"), untouched?.comments?.map { it.id })
-      m And "this article's comments start over, with the new one first"
+      assertEquals(2, untouched?.total)
+      m And "this article's comments start over, with the new one first and counted"
       assertEquals(listOf("an-article", "an-article"), repository.commentsAsked)
       assertEquals(listOf<String?>(null, null), pages.asked)
       assertEquals(

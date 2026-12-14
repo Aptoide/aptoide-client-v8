@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.editorial
 
+import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.feature_account.domain.DisplayName
 import cm.aptoide.pt.feature_account.domain.DisplayNames
@@ -14,6 +15,7 @@ import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -22,7 +24,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.io.IOException
@@ -132,8 +133,11 @@ internal class CommentBoxViewModelTest {
     m Then "nothing went the first two times, and the comment went the third"
     assertEquals(emptyList<Pair<String, String>>(), nothing)
     assertEquals(listOf(ARTICLE to "Running great"), box.writer.posted)
-    m And "the box is empty again, ready for another"
-    assertEquals(CommentBoxUiState(writing = CommentWriting.READY), box.state)
+    // Should the comments fail to be read again, this is all that tells it went
+    m And "the box is empty again and says the comment went, until another is started"
+    assertEquals(CommentBoxUiState(writing = CommentWriting.READY, sent = true), box.state)
+    box.viewModel.write("And")
+    assertEquals(CommentBoxUiState(writing = CommentWriting.READY, body = "And"), box.state)
     // That it happened, and nothing of what was said, where, or by whom
     m And "that a comment was sent is counted, with nothing of it"
     assertEquals(
@@ -148,7 +152,8 @@ internal class CommentBoxViewModelTest {
     val box = Box(name = DisplayName.NotAsked)
     box.viewModel.write("First!")
 
-    m When "they send it, close the question, send it again, and answer Maria"
+    m When "they send it, twice, close the question, send it again, and answer Maria"
+    box.viewModel.send()
     box.viewModel.send()
     val asked = box.state
     box.viewModel.nameDismissed()
@@ -167,6 +172,98 @@ internal class CommentBoxViewModelTest {
     m And "the name was kept and the comment went"
     assertEquals(DisplayName.Named("Maria"), box.names.name.value)
     assertEquals(listOf(ARTICLE to "First!"), box.writer.posted)
+  }
+
+  @Test
+  fun `No name is an answer too, and the comment goes without one`() = scenario {
+    m Given "two readers asked for a name, each with a comment typed"
+    val boxes = listOf(Box(name = DisplayName.NotAsked), Box(name = DisplayName.NotAsked))
+    boxes.forEach {
+      it.viewModel.write("First!")
+      it.viewModel.send()
+    }
+
+    m When "one saves an empty name, and the other none at all"
+    boxes[0].viewModel.nameChosen("  ")
+    boxes[1].viewModel.nameChosen(null)
+
+    m Then "both are anonymous from now on, and both comments went"
+    assertEquals(List(2) { DisplayName.Anonymous }, boxes.map { it.names.name.value })
+    assertEquals(List(2) { listOf(ARTICLE to "First!") }, boxes.map { it.writer.posted })
+  }
+
+  @Test
+  fun `What was typed goes with a reader who signs out`() = scenario {
+    m Given "a reader with a comment typed, and one told of the limit of a day"
+    val typed = Box().apply { viewModel.write("Mine alone") }
+    val limited = Box().apply {
+      writer.failure = DeviceApiException.RateLimited(null)
+      viewModel.write("Mine alone")
+      viewModel.send()
+    }
+
+    m When "each signs out, and someone signs in"
+    val after = listOf(typed, limited).map {
+      it.writer.writing.value = CommentWriting.SIGNED_OUT
+      val signedOut = it.state
+      it.writer.writing.value = CommentWriting.READY
+      signedOut to it.state
+    }
+
+    // Kept, it would be shown to whoever signs in next on this phone
+    m Then "the box asked for a sign-in, and came back empty"
+    assertEquals(
+      List(2) {
+        CommentBoxUiState(writing = CommentWriting.SIGNED_OUT) to
+          CommentBoxUiState(writing = CommentWriting.READY)
+      },
+      after,
+    )
+  }
+
+  @Test
+  fun `A session that ends under a comment leaves it for when they sign in again`() =
+    scenario {
+      m Given "a comment sent into a session that ended: told before, and after, it failed"
+      val before = Box().apply {
+        writer.before = {
+          writer.writing.value = CommentWriting.SIGNED_OUT
+          throw SignedOutException()
+        }
+      }
+      val after = Box().apply { writer.failure = DeviceApiException.Unauthorized(null) }
+      listOf(before, after).forEach {
+        it.viewModel.write("Running great")
+        it.viewModel.send()
+      }
+      after.writer.writing.value = CommentWriting.SIGNED_OUT
+
+      m When "the reader signs in again"
+      listOf(before, after).forEach { it.writer.writing.value = CommentWriting.READY }
+
+      m Then "the comment is there as typed, with nothing said of what stopped it"
+      assertEquals(
+        List(2) { CommentBoxUiState(writing = CommentWriting.READY, body = "Running great") },
+        listOf(before, after).map { it.state },
+      )
+    }
+
+  @Test
+  fun `A reader who leaves while a comment is on its way still has it counted`() = scenario {
+    m Given "a comment being sent, the answer not yet in"
+    val box = Box()
+    val answer = CompletableDeferred<Unit>()
+    box.writer.before = { answer.await() }
+    box.viewModel.write("First!")
+    box.viewModel.send()
+
+    m When "they leave the article, and the answer comes"
+    box.viewModel.viewModelScope.cancel()
+    answer.complete(Unit)
+
+    m Then "the comment went, and was counted"
+    assertEquals(listOf(ARTICLE to "First!"), box.writer.posted)
+    assertEquals(listOf("comment_sent"), box.events.map { it.first })
   }
 
   @Test
@@ -301,7 +398,13 @@ internal class CommentBoxViewModelTest {
       listOf(null, null, CommentsSection(CommentsHeading.COUNT, showsBox = false), null, null),
       mayNot,
     )
-    assertNull(commentsSection(null, CommentWriting.SIGNED_OUT))
+    m And "who is signed out sees what a reader who may write sees: the box asks them in"
+    assertEquals(
+      may,
+      listOf(unread, none, one, failed, null).map {
+        commentsSection(it, CommentWriting.SIGNED_OUT)
+      },
+    )
   }
 
   private companion object {

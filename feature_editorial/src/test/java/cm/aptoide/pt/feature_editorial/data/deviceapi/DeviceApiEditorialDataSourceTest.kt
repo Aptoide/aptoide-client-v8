@@ -624,6 +624,32 @@ internal class DeviceApiEditorialDataSourceTest {
     }
 
   @Test
+  fun `A comment goes by the way of writes, and nothing else does`() = coScenario { scope ->
+    m Given "a service for reading, and the same service as writes reach it"
+    val reads = FakeEditorialService(
+      comments = listOf(CommentsListResponse(items = emptyList(), total = 0, nextCursor = null))
+    )
+    val writes = FakeEditorialService()
+    val dataSource = DeviceApiEditorialDataSource(
+      api = reads,
+      variant = CatalogVariant.Whole,
+      storeName = "apps",
+      locale = { "en" },
+      dispatcher = StandardTestDispatcher(scope.testScheduler),
+      writes = writes,
+    )
+
+    m When "the comments of an article are read, and one is written"
+    dataSource.comments("an-article").pager.next()
+    dataSource.createComment("an-article", "First!", null, "Bearer t0k3n")
+
+    // The way of writes does not try a failed connection again: twice sent is twice written
+    m Then "the comment went by the way of writes, and the reading by the other"
+    assertEquals(listOf(1, 0), listOf(writes, reads).map { it.commentsWritten.size })
+    assertEquals(listOf(0, 1), listOf(writes, reads).map { it.commentsAsked.size })
+  }
+
+  @Test
   fun `A comment is written with the bearer and the name, or with no name at all`() =
     coScenario { scope ->
       m Given "a comment signed Maria, and one with no name"

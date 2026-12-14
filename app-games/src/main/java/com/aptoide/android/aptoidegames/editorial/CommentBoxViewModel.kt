@@ -10,6 +10,7 @@ import cm.aptoide.pt.feature_editorial.data.ArticleCommentWriter
 import cm.aptoide.pt.feature_editorial.data.CommentWriting
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.IOException
 
@@ -30,8 +32,24 @@ internal data class CommentBoxUiState(
   val failure: CommentFailure? = null,
   /** Whether the reader is being asked what name to sign with, before the first write. */
   val asksName: Boolean = false,
+  /** Whether the last comment went, until another is started: the box says so. */
+  val sent: Boolean = false,
 ) {
   val canSend: Boolean get() = body.isNotBlank() && !busy
+
+  /**
+   * The box once the reader [may] write, or no longer may.
+   *
+   * What was typed is theirs, and goes with them when they sign out. Not when the session
+   * ended under a comment on its way: it stays for when they sign in again to send it.
+   */
+  fun now(may: CommentWriting): CommentBoxUiState = when {
+    may == writing -> this
+    writing == CommentWriting.READY && !busy && failure != CommentFailure.SIGNED_OUT ->
+      CommentBoxUiState(writing = may)
+
+    else -> copy(writing = may, failure = null, sent = false)
+  }
 }
 
 /**
@@ -56,7 +74,7 @@ internal class CommentBoxViewModel(
       viewModelScope.launch {
         writer.writing
           .catch { Timber.w(it) }
-          .collect { writing -> state.update { it.copy(writing = writing) } }
+          .collect { writing -> state.update { it.now(writing) } }
       }
     }
   }
@@ -68,7 +86,7 @@ internal class CommentBoxViewModel(
     val characters = body.codePointCount(0, body.length)
     val kept = if (characters <= ArticleCommentWriter.MAX_LENGTH) body
     else body.substring(0, body.offsetByCodePoints(0, ArticleCommentWriter.MAX_LENGTH))
-    state.update { it.copy(body = kept, failure = null) }
+    state.update { it.copy(body = kept, failure = null, sent = false) }
   }
 
   fun send() {
@@ -81,10 +99,13 @@ internal class CommentBoxViewModel(
         if (names()?.name?.first() == DisplayName.NotAsked) {
           state.update { it.copy(busy = false, asksName = true) }
         } else {
-          writer.post(slug, box.body)
-          // That it happened, and nothing of what was said, under what, or by whom
-          analytics.logEvent(name = COMMENT_SENT_EVENT, params = emptyMap())
-          state.update { it.copy(body = "", busy = false) }
+          // The writer sees a comment through when the reader leaves, and so is it counted
+          withContext(NonCancellable) {
+            writer.post(slug, box.body)
+            // That it happened, and nothing of what was said, under what, or by whom
+            analytics.logEvent(name = COMMENT_SENT_EVENT, params = emptyMap())
+          }
+          state.update { it.copy(body = "", busy = false, sent = true) }
         }
       } catch (e: CancellationException) {
         throw e
