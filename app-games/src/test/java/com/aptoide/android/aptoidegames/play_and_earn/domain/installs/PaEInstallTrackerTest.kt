@@ -11,8 +11,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDa
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall.Click
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
+import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickCampaign
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickSender
-import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickTemplate
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickUrlSource
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CompletableDeferred
@@ -92,9 +92,10 @@ internal class PaEInstallTrackerTest {
 
   private fun tracker(
     scope: TestScope = TestScope(),
-    mmpClick: suspend (String, String) -> Unit = { packageName, clickId ->
+    mmpClick: suspend (String, String, Int?) -> Unit = { packageName, clickId, position ->
       mmpFailure?.let { throw it }
-      mmpClicks += "$packageName $clickId"
+      mmpClicks += listOfNotNull(packageName, clickId, position?.let { "at $it" })
+        .joinToString(" ")
     },
     deviceReport: PaEDeviceReport = PaEDeviceReport.None,
   ) = PaEInstallTracker(
@@ -224,6 +225,19 @@ internal class PaEInstallTrackerTest {
   }
 
   @Test
+  fun `The MMP click carries the position of the card the install started on`() = coScenario {
+    m Given "a signed-in user and a game that is not installed"
+    val tracker = tracker()
+
+    m When "the install starts from the third card of a Play & Earn list"
+    tracker.start("com.game", fromPaEView = true, position = 2)
+
+    m Then "the MMP click knows the position; the backend click is as before"
+    assertEquals(listOf("com.game click-1 at 2"), mmpClicks)
+    assertEquals(listOf("click com.game click-1"), repository.calls)
+  }
+
+  @Test
   fun `An install from anywhere else sends the backend click only`() = coScenario {
     m Given "a signed-in user and a Play & Earn game that is not installed"
     val tracker = tracker()
@@ -242,14 +256,16 @@ internal class PaEInstallTrackerTest {
     val knocked = mutableListOf<String>()
     val sender = PaEMmpClickSender(
       urlSource = object : PaEMmpClickUrlSource {
-        override suspend fun clickTemplate(packageName: String): PaEMmpClickTemplate? = null
+        override suspend fun clickCampaign(packageName: String): PaEMmpClickCampaign? = null
       },
       campaignRepository = object : CampaignRepository {
         override suspend fun knock(url: String) {
           knocked += url
         }
       },
-      walletAddress = { wallet },
+      baseUrl = "https://aptoide-mmp.aptoide.com/api/v1/",
+      oemId = { "oem-1" },
+      guestUid = { null },
       advertisingId = { "gaid-1" },
     )
     val tracker = tracker(mmpClick = sender::sendNow)
@@ -724,7 +740,7 @@ internal class PaEInstallTrackerTest {
           override fun isInstalled(packageName: String): Boolean = error("package manager died")
           override fun evidence(packageName: String) = null
         },
-        mmpClick = { _, _ -> mmpClicks += "sent" },
+        mmpClick = { _, _, _ -> mmpClicks += "sent" },
         scope = scope,
         deviceReport = PaEDeviceReport.None,
       )

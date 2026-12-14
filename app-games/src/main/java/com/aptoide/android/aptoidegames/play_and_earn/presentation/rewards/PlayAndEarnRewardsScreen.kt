@@ -160,7 +160,8 @@ fun PaEHorizontalBundleView(
             buildAppViewRoute(app, isGamified = true).withItemPosition(index)
           )
         },
-        navigate = navigate
+        navigate = navigate,
+        position = index,
       )
     }
   }
@@ -192,7 +193,8 @@ fun PaEVerticalBundleView(
         PaELargeAppItem(
           app = app,
           onClick = { navigate(buildAppViewRoute(app, isGamified = true).withItemPosition(index)) },
-          navigate = navigate
+          navigate = navigate,
+          position = index,
         )
       }
     }

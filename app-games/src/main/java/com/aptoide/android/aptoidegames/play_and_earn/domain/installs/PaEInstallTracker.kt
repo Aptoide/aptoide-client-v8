@@ -65,7 +65,7 @@ class PaEInstallTracker internal constructor(
   private val isTrackingAllowed: suspend () -> Boolean,
   private val isPaEGame: suspend (packageName: String) -> Boolean,
   private val installedGames: PaEInstalledGames,
-  private val mmpClick: suspend (packageName: String, clickId: String) -> Unit,
+  private val mmpClick: suspend (packageName: String, clickId: String, position: Int?) -> Unit,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
 ) {
@@ -118,9 +118,14 @@ class PaEInstallTracker internal constructor(
   /** One reporting pass at a time: a report is never sent twice at once. */
   private val reportMutex = Mutex()
 
-  /** An install started from a Play & Earn install view: the MMP click goes too. */
-  fun onPaEViewInstallStarted(packageName: String) {
-    scope.launch { contained("install start") { start(packageName, fromPaEView = true) } }
+  /**
+   * An install started from a Play & Earn install view: the MMP click goes too, with the
+   * [position] of the game in the list it started on, when there is one.
+   */
+  fun onPaEViewInstallStarted(packageName: String, position: Int? = null) {
+    scope.launch {
+      contained("install start") { start(packageName, fromPaEView = true, position = position) }
+    }
   }
 
   /** An install started anywhere (the install manager queued it, or Google Play took it). */
@@ -152,7 +157,11 @@ class PaEInstallTracker internal constructor(
   /** The installs whose report failed since the app started. Only touched under [reportMutex]. */
   private val failedReports = mutableSetOf<String>()
 
-  internal suspend fun start(packageName: String, fromPaEView: Boolean) {
+  internal suspend fun start(
+    packageName: String,
+    fromPaEView: Boolean,
+    position: Int? = null,
+  ) {
     val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return
     if (!isPaEAvailable()) return
     // An update, a migration or a retry of an installed game: not a new install.
@@ -161,10 +170,12 @@ class PaEInstallTracker internal constructor(
     if (!fromPaEView && !isPaEGame(packageName)) return
     if (!isTrackingAllowed()) {
       // The user switched Play & Earn tracking off (AND-954): our backend is told nothing of
-      // their installs. The MMP's click still goes, with an id of its own: without it a game
-      // whose missions the MMP confirms could never pay this user, and those missions do not
-      // need tracking.
-      if (fromPaEView) contained("MMP click") { mmpClick(packageName, newUntrackedClickId()) }
+      // their installs. The MMP's click still goes, with an id of its own, so the MMP still
+      // credits the install to Aptoide. Since AND-985 the link has no wallet, so the backend
+      // can't tell whose install that id is: those postbacks name nobody.
+      if (fromPaEView) {
+        contained("MMP click") { mmpClick(packageName, newUntrackedClickId(), position) }
+      }
       return
     }
 
@@ -174,7 +185,7 @@ class PaEInstallTracker internal constructor(
     }
     coroutineScope {
       if (fromPaEView) {
-        launch { contained("MMP click") { mmpClick(packageName, install.clickId) } }
+        launch { contained("MMP click") { mmpClick(packageName, install.clickId, position) } }
       }
       if (sendClick) {
         launch {
