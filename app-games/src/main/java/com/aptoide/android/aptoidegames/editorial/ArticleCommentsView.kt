@@ -2,22 +2,34 @@ package com.aptoide.android.aptoidegames.editorial
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
+import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import cm.aptoide.pt.feature_editorial.data.ArticleCommentWriter
+import cm.aptoide.pt.feature_editorial.data.CommentWriting
 import cm.aptoide.pt.feature_editorial.domain.ArticleComment
 import cm.aptoide.pt.feature_editorial.presentation.ArticleCommentsUiState
 import com.aptoide.android.aptoidegames.DateUtils
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
+import com.aptoide.android.aptoidegames.design_system.PrimaryButton
+import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.paging.asksForMore
 import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
@@ -32,22 +44,57 @@ import com.aptoide.android.aptoidegames.theme.Palette
 internal fun ArticleCommentsUiState.asksForMore(nearsItsEnd: Boolean): Boolean =
   comments.isNotEmpty() && asksForMore(nearsItsEnd, hasMore, loadingMore, loadMoreFailed)
 
+internal enum class CommentsHeading { COUNT, BE_THE_FIRST }
+
+/** What the end of an article shows of its comments, when it shows anything of them. */
+internal data class CommentsSection(val heading: CommentsHeading, val showsBox: Boolean)
+
+/**
+ * What the end of an article shows of comments: null for nothing at all.
+ *
+ * Its comments under their count, when it has some. With a way to write, also the box to
+ * write in, and for an article known to have none an invitation to be the first. Not while
+ * the first comments have not come, nor when they failed to: an invitation over comments
+ * not read yet would be taken back a moment later.
+ */
+internal fun commentsSection(
+  comments: ArticleCommentsUiState?,
+  writing: CommentWriting,
+): CommentsSection? {
+  if (comments == null) return null
+  val showsBox = writing != CommentWriting.UNAVAILABLE
+  if (comments.comments.isNotEmpty()) return CommentsSection(CommentsHeading.COUNT, showsBox)
+  val read = !comments.hasMore && !comments.loadingMore && !comments.loadMoreFailed
+  return CommentsSection(CommentsHeading.BE_THE_FIRST, showsBox = true)
+    .takeIf { read && showsBox }
+}
+
 /**
  * What readers wrote under an article, at the end of it: how many comments there are, and
- * each of them. Nothing at all for an article without comments, for one whose backend has
- * none, and while the first ones have not come: they are an addition to the article, never
- * a reason to show it loading or failing.
+ * each of them, and where the reader may write, the [box] to write one in. Nothing at all
+ * where [commentsSection] says so: comments are an addition to the article, never a reason
+ * to show it loading or failing.
  */
 internal fun LazyListScope.articleComments(
   comments: ArticleCommentsUiState?,
   onLoadMore: () -> Unit,
+  box: CommentBoxUiState = CommentBoxUiState(),
+  onWrite: (String) -> Unit = {},
+  onSend: () -> Unit = {},
+  onSignIn: () -> Unit = {},
 ) {
-  if (comments == null || comments.comments.isEmpty()) return
+  if (comments == null) return
+  val section = commentsSection(comments, box.writing) ?: return
   item {
     // The service counts them all. Should it not say, those read so far are all there is
     val count = comments.total ?: comments.comments.size
     Text(
-      text = pluralStringResource(R.plurals.editorial_comments_count, count, count),
+      text = when (section.heading) {
+        CommentsHeading.COUNT ->
+          pluralStringResource(R.plurals.editorial_comments_count, count, count)
+
+        CommentsHeading.BE_THE_FIRST -> stringResource(R.string.editorial_comments_first_title)
+      },
       style = AGTypography.InputsL,
       color = Palette.White,
       modifier = Modifier
@@ -56,6 +103,20 @@ internal fun LazyListScope.articleComments(
         .padding(top = 32.dp, bottom = 8.dp)
         .padding(horizontal = 16.dp)
     )
+  }
+  if (section.showsBox) {
+    item {
+      CommentBox(
+        box = box,
+        onWrite = onWrite,
+        onSend = onSend,
+        onSignIn = onSignIn,
+        modifier = Modifier
+          .fillMaxWidth()
+          .background(color = Palette.Black)
+          .padding(vertical = 8.dp, horizontal = 16.dp)
+      )
+    }
   }
   items(comments.comments) { comment ->
     ArticleCommentView(
@@ -70,6 +131,103 @@ internal fun LazyListScope.articleComments(
     row = moreRow(comments.loadingMore, comments.loadMoreFailed),
     onRetry = onLoadMore,
   )
+}
+
+/**
+ * Where the reader writes under the article: the way to sign in for whoever is not, and
+ * for whoever is, a text of up to [ArticleCommentWriter.MAX_LENGTH] characters and its
+ * count, with what stopped the last one sent, if anything did.
+ */
+@Composable
+private fun CommentBox(
+  box: CommentBoxUiState,
+  onWrite: (String) -> Unit,
+  onSend: () -> Unit,
+  onSignIn: () -> Unit,
+  modifier: Modifier = Modifier,
+) = Column(
+  modifier = modifier,
+  verticalArrangement = Arrangement.spacedBy(8.dp),
+) {
+  when (box.writing) {
+    CommentWriting.UNAVAILABLE -> Unit
+
+    CommentWriting.SIGNED_OUT -> PrimarySmallOutlinedButton(
+      modifier = Modifier.fillMaxWidth(),
+      onClick = onSignIn,
+      title = stringResource(R.string.editorial_comment_sign_in_button),
+    )
+
+    CommentWriting.READY -> {
+      OutlinedTextField(
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = 96.dp),
+        value = box.body,
+        onValueChange = onWrite,
+        enabled = !box.busy,
+        placeholder = {
+          Text(
+            text = stringResource(R.string.editorial_comment_box_hint),
+            style = AGTypography.DescriptionGames,
+            color = Palette.GreyLight,
+          )
+        },
+        shape = RectangleShape,
+        textStyle = AGTypography.DescriptionGames.copy(color = Palette.White),
+        colors = TextFieldDefaults.outlinedTextFieldColors(
+          textColor = Palette.White,
+          cursorColor = Palette.White,
+          focusedBorderColor = Palette.White,
+          unfocusedBorderColor = Palette.White,
+        ),
+      )
+      Text(
+        modifier = Modifier.fillMaxWidth(),
+        text = stringResource(
+          R.string.editorial_comment_box_counter,
+          box.body.codePointCount(0, box.body.length),
+          ArticleCommentWriter.MAX_LENGTH,
+        ),
+        style = AGTypography.Body,
+        color = Palette.GreyLight,
+        textAlign = TextAlign.End,
+      )
+      if (box.sent) {
+        Text(
+          text = stringResource(R.string.editorial_comment_box_sent_message),
+          style = AGTypography.Body,
+          color = Palette.GreyLight,
+        )
+      }
+      box.failure?.let {
+        Text(
+          text = stringResource(
+            when (it) {
+              CommentFailure.DAILY_LIMIT -> R.string.editorial_comment_failure_daily_limit_body
+              CommentFailure.SIGNED_OUT -> R.string.account_failure_signed_out_body
+              CommentFailure.NO_CONNECTION -> R.string.account_failure_no_connection_body
+              CommentFailure.UNEXPECTED -> R.string.account_failure_unexpected_body
+            }
+          ),
+          style = AGTypography.Body,
+          color = Palette.Error,
+        )
+      }
+      if (box.busy) {
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+          IndeterminateCircularLoading(color = Palette.Primary)
+        }
+      } else {
+        PrimaryButton(
+          modifier = Modifier.fillMaxWidth(),
+          onClick = onSend,
+          enabled = box.canSend,
+          title = stringResource(R.string.editorial_comment_box_send_button),
+        )
+      }
+    }
+  }
 }
 
 @Composable

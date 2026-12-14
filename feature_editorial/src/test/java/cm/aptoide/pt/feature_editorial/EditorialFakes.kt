@@ -95,7 +95,7 @@ internal open class UrlEditorialRepository(
 internal class SlugEditorialRepository(
   private val articles: Pages<ArticleMeta>? = null,
   private val comments: Pages<ArticleComment>? = null,
-  private val commentsTotal: Int? = null,
+  var commentsTotal: Int? = null,
 ) : UrlEditorialRepository() {
   val slugs = mutableListOf<String>()
   val pagersAsked = mutableListOf<String?>()
