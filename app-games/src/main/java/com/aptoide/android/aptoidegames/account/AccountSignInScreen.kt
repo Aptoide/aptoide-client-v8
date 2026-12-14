@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.account
 
 import android.util.Patterns
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -93,6 +94,8 @@ private fun AccountSignInScreen(
   LaunchedEffect(uiState) {
     if (uiState == AccountSignInUiState.Done) navigateBack()
   }
+  // The system's back does what the arrow does: from the code to the address
+  BackHandler(enabled = uiState is AccountSignInUiState.Code, onBack = viewModel::changeEmail)
 
   Column(modifier = Modifier.fillMaxSize()) {
     AppGamesTopBar(
