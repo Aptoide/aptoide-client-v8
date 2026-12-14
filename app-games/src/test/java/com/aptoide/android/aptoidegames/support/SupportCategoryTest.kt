@@ -66,5 +66,10 @@ internal class SupportCategoryTest {
     assertEquals("feedback_sent", events.single().first)
     assertEquals("play_and_earn", events.single().second?.get("feedback_type"))
     assertEquals("true", events.single().second?.get("pae_restricted"))
+
+    m And "an account that is not restricted is reported as such"
+    analytics.sendFeedbackSent(SupportCategory.OTHERS, restricted = false)
+    assertEquals("others", events.last().second?.get("feedback_type"))
+    assertEquals("false", events.last().second?.get("pae_restricted"))
   }
 }

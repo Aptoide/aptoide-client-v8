@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.support
 
 import cm.aptoide.pt.test.gherkin.scenario
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -112,20 +111,9 @@ internal class SupportMailBodyTest {
 
     m And "not with a shorter message"
     assertFalse(canSendSupportMail("a".repeat(49), SupportCategory.OTHERS, true))
-  }
 
-  @Test
-  fun `The form waits for the account's status, but not for ever`() = scenario {
-    m Given "the restriction check"
-    m When "the form reads its answer"
-    m Then "a restricted account is marked and an open one is not"
-    assertEquals(true, supportRestrictionOf(PaERestrictedGateState.RESTRICTED, false))
-    assertEquals(false, supportRestrictionOf(PaERestrictedGateState.OPEN, false))
-
-    m And "while it is loading the answer is not known"
-    assertEquals(null, supportRestrictionOf(PaERestrictedGateState.LOADING, waitedEnough = false))
-
-    m And "after waiting long enough the form goes on unmarked"
-    assertEquals(false, supportRestrictionOf(PaERestrictedGateState.LOADING, waitedEnough = true))
+    m And "blank space does not make a message long enough"
+    assertFalse(canSendSupportMail(" ".repeat(60), SupportCategory.OTHERS, true))
+    assertFalse(canSendSupportMail("a".repeat(49) + "\n\n", SupportCategory.OTHERS, true))
   }
 }

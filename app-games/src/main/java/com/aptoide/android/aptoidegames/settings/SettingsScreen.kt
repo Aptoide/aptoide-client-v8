@@ -117,7 +117,6 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
   val shouldShowPlayAndEarn = rememberShouldShowPlayAndEarn()
   val isPaEUsageTrackingEnabled = rememberIsPaEUsageTrackingEnabled()
   val hasUsagePermissions = rememberHasUsagePermissionsOnResume()
-  // AND-951: a restricted account is sent here by the restricted screen to contact support.
 
   val askGameGenie = rememberAskGameGenie(navigate)
 

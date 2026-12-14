@@ -16,9 +16,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.home.AppThemeViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.restrictedOrNull
 import com.aptoide.android.aptoidegames.settings.rememberDeviceInfo
 import com.aptoide.android.aptoidegames.support.SupportView
-import com.aptoide.android.aptoidegames.support.supportRestrictionOf
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -42,8 +42,10 @@ class SupportActivity : AppCompatActivity() {
       val themeViewModel = hiltViewModel<AppThemeViewModel>()
       val isDarkTheme by themeViewModel.uiState.collectAsState()
       AptoideTheme(darkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
-        val walletAddress by produceState<String?>(null) {
-          value = runCatching { walletCoreDataSource.getCurrentWalletAddress() }.getOrNull()
+        // null until the stored wallet has been read; a wallet that cannot be read is no one
+        // signed in.
+        val wallet by produceState<Result<String?>?>(null) {
+          value = runCatching { walletCoreDataSource.getCurrentWalletAddress() }
         }
         val waitedEnough by produceState(false) {
           delay(RESTRICTION_WAIT_MILLIS)
@@ -53,8 +55,10 @@ class SupportActivity : AppCompatActivity() {
           title = stringResource(id = R.string.contact_support_title),
           placeholderText = stringResource(id = R.string.support_field_body),
           deviceInfo = rememberDeviceInfo(),
-          walletAddress = walletAddress,
-          restricted = supportRestrictionOf(rememberPaERestrictedGateState(), waitedEnough),
+          walletAddress = wallet?.getOrNull(),
+          restricted = rememberPaERestrictedGateState()
+            .restrictedOrNull(waitedEnough)
+            .takeIf { wallet != null },
           email = FEEDBACK_EMAIL,
           context = LocalContext.current,
           navigateBack = ::finish

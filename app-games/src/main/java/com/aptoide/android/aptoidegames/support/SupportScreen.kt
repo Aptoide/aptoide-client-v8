@@ -32,6 +32,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +42,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,7 +52,6 @@ import cm.aptoide.pt.extensions.sendMail
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.icons.getArrowDown
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -62,7 +63,8 @@ import com.aptoide.android.aptoidegames.toolbar.SimpleAppGamesToolbar
  * the user's mail app with the e-mail ready; nothing leaves the device before they send it there.
  *
  * @param walletAddress the signed-in account, null when no one is signed in.
- * @param restricted Play & Earn has restricted the account; null while that is not known yet.
+ * @param restricted Play & Earn has restricted the account; null while that, or the wallet
+ * address, is not known yet.
  */
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
@@ -77,8 +79,8 @@ fun SupportView(
   restricted: Boolean? = false,
 ) {
   val supportAnalytics = rememberSupportAnalytics()
-  var text by remember { mutableStateOf("") }
-  var category by remember { mutableStateOf<SupportCategory?>(null) }
+  var text by rememberSaveable { mutableStateOf("") }
+  var category by rememberSaveable { mutableStateOf<SupportCategory?>(null) }
   val isKeyboardOpen by keyboardAsState()
   Scaffold(
     topBar = { if (isKeyboardOpen == Keyboard.Closed) SimpleAppGamesToolbar() }
@@ -125,7 +127,7 @@ fun SupportView(
           .clip(RectangleShape)
           .border(
             width = 1.dp,
-            color = if (text.length >= SUPPORT_MAIL_MIN_LENGTH) Palette.White else Palette.Grey,
+            color = if (isLongEnough(text)) Palette.White else Palette.Grey,
             shape = RectangleShape
           ),
         colors = TextFieldDefaults.textFieldColors(
@@ -204,7 +206,10 @@ private fun SupportCategoryPicker(
             color = if (selected != null) Palette.White else Palette.Grey,
             shape = RectangleShape
           )
-          .clickable { expanded = true }
+          .clickable(
+            onClickLabel = stringResource(R.string.support_category_placeholder),
+            role = Role.DropdownList,
+          ) { expanded = true }
           .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
@@ -257,28 +262,19 @@ private fun SupportCategoryPicker(
 
 internal const val SUPPORT_MAIL_MIN_LENGTH = 50
 
+/** Blank space around the message does not count towards the minimum. */
+private fun isLongEnough(text: String): Boolean = text.trim().length >= SUPPORT_MAIL_MIN_LENGTH
+
 /**
- * A message can go once it is long enough, says what it is about, and it is known whether the
- * account is restricted: the e-mail says so, so it must not leave before the answer.
+ * A message can go once it is long enough, says what it is about, and it is known whose it is
+ * (the wallet address and whether the account is restricted): the e-mail says so, so it must
+ * not leave before the answer.
  */
 internal fun canSendSupportMail(
   text: String,
   category: SupportCategory?,
   restrictionKnown: Boolean,
-): Boolean = text.length >= SUPPORT_MAIL_MIN_LENGTH && category != null && restrictionKnown
-
-/**
- * Whether the account writing to support is restricted, null while still being asked. The form
- * is not held for ever: once it has [waitedEnough] without an answer, it goes unmarked.
- */
-internal fun supportRestrictionOf(
-  gate: PaERestrictedGateState,
-  waitedEnough: Boolean,
-): Boolean? = when (gate) {
-  PaERestrictedGateState.RESTRICTED -> true
-  PaERestrictedGateState.OPEN -> false
-  PaERestrictedGateState.LOADING -> if (waitedEnough) false else null
-}
+): Boolean = isLongEnough(text) && category != null && restrictionKnown
 
 /** In English whatever the device's language: support filters its mailbox on the category. */
 internal fun supportMailSubject(category: SupportCategory): String =
