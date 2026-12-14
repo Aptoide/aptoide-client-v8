@@ -281,6 +281,10 @@ private fun CodeStep(
   onChangeEmail: () -> Unit,
 ) {
   var code by rememberSaveable { mutableStateOf("") }
+  // The code as it was when something was last asked of it. A failure is about that one:
+  // once another is typed over it, it says nothing of what is there
+  var asked by rememberSaveable { mutableStateOf("") }
+  val failure = step.failure.takeIf { code == asked }
 
   Text(
     text = stringResource(R.string.account_sign_in_code_title),
@@ -294,16 +298,19 @@ private fun CodeStep(
   )
   CodeTextField(
     value = code,
-    isError = step.failure == AccountSignInFailure.WRONG_OR_EXPIRED_CODE,
+    isError = failure == AccountSignInFailure.WRONG_OR_EXPIRED_CODE,
     onValueChange = { code = it },
     enabled = !step.busy,
   )
-  step.failure?.let { AccountFailureText(text = stringResource(it.text)) }
+  failure?.let { AccountFailureText(text = stringResource(it.text)) }
   if (step.busy) {
     AccountBusy()
   } else {
     PrimaryButton(
-      onClick = { onSubmitCode(code) },
+      onClick = {
+        asked = code
+        onSubmitCode(code)
+      },
       modifier = Modifier.fillMaxWidth(),
       enabled = code.length == CODE_LENGTH,
       title = stringResource(R.string.account_sign_in_code_confirm_button),
@@ -318,7 +325,10 @@ private fun CodeStep(
       )
     } else {
       PrimaryTextButton(
-        onClick = onResendCode,
+        onClick = {
+          asked = code
+          onResendCode()
+        },
         text = stringResource(R.string.account_sign_in_code_resend_button),
       )
     }

@@ -7,7 +7,10 @@ import androidx.compose.material.Text
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
@@ -34,7 +37,11 @@ fun CodeTextField(
     letterSpacing = 8.sp,
   )
   OutlinedTextField(
-    modifier = modifier.fillMaxWidth(),
+    // Said to be a code sent to the user, and typed on the keys of a number: called a
+    // password, the phone offers to keep it as one, for an account it would never open again
+    modifier = modifier
+      .fillMaxWidth()
+      .semantics { contentType = ContentType.SmsOtpCode },
     value = value,
     // The ten digits a code is made of, and not those of other scripts
     onValueChange = { typed -> onValueChange(typed.filter { it in '0'..'9' }.take(length)) },
@@ -43,7 +50,7 @@ fun CodeTextField(
     isError = isError,
     shape = RectangleShape,
     textStyle = style,
-    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     placeholder = {
       Text(
         text = "0".repeat(length),
