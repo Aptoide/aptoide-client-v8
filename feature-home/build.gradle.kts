@@ -16,7 +16,6 @@ dependencies {
   implementation(projects.featureApps)
   implementation(projects.featureCategories)
   implementation(projects.featureEditorial)
-  implementation(projects.featureReactions)
   implementation(projects.extension)
   implementation(projects.featureBonus)
 }

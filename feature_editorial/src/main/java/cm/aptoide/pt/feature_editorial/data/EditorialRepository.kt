@@ -6,7 +6,6 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleComments
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 
 interface EditorialRepository {
-  suspend fun getLatestArticle(): List<ArticleMeta>
   suspend fun getArticle(editorialUrl: String): Article
   suspend fun getArticlesMeta(editorialWidgetUrl: String, subtype: String?): List<ArticleMeta>
   suspend fun getRelatedArticlesMeta(packageName: String): List<ArticleMeta>
