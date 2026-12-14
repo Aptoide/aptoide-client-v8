@@ -64,6 +64,8 @@ internal object DeviceApiNetworkModule {
     .addInterceptor(userAgentInterceptor)
     .addInterceptor(
       HttpLoggingInterceptor().apply {
+        // The writes carry the token of the session, which no log may hold
+        redactHeader("authorization")
         level = if (BuildConfig.DEBUG) {
           HttpLoggingInterceptor.Level.BODY
         } else {

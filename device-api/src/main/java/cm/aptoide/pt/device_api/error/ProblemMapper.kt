@@ -26,6 +26,9 @@ object ProblemMapper {
       410 -> DeviceApiException.Removed(reason, e)
       451 -> DeviceApiException.CountryUnavailable(reason, e)
       404 -> DeviceApiException.NotInVariant(reason, e)
+      401 -> DeviceApiException.Unauthorized(reason, e)
+      422 -> DeviceApiException.Invalid(reason, e)
+      429 -> DeviceApiException.RateLimited(reason, e)
       502 -> DeviceApiException.Upstream(reason, e)
       403 -> if (problem?.type == AGE_RESTRICTED_TYPE) {
         DeviceApiException.AgeRestricted(problem.ageRating, reason, e)
