@@ -18,14 +18,27 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
@@ -36,7 +49,9 @@ import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_editorial.data.model.Media
 import cm.aptoide.pt.feature_editorial.domain.Article
+import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.randomArticle
+import cm.aptoide.pt.feature_editorial.presentation.ArticleCommentsUiState
 import cm.aptoide.pt.feature_editorial.presentation.EditorialUiState
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleSource.MANUAL
@@ -63,6 +78,8 @@ import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
+import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
+import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
@@ -72,7 +89,10 @@ private const val ARTICLE_ID = "id"
 private const val PATH = "editorial"
 private const val SLUG = "slug"
 
+private const val SLUG_PATH = "editorialArticle"
+
 const val editorialRoute = "editorial/{$ARTICLE_ID}"
+private const val editorialBySlugRoute = "$SLUG_PATH/{$SLUG}"
 
 fun editorialScreen() = ScreenData.withAnalytics(
   route = editorialRoute,
@@ -87,42 +107,81 @@ fun editorialScreen() = ScreenData.withAnalytics(
     ?: arguments?.getString(SLUG)!!
       .let { "$SLUG=$it" }
 
+  EditorialScreen(source = source, navigate = navigate, navigateBack = navigateBack)
+}
+
+/**
+ * The article of a slug, as the lists of the new services name theirs. Reached from inside
+ * the app only: the links to an article that come from outside keep to [editorialScreen].
+ */
+fun editorialBySlugScreen() = ScreenData.withAnalytics(
+  route = editorialBySlugRoute,
+  screenAnalyticsName = "Editorial",
+) { arguments, navigate, navigateBack ->
+  EditorialScreen(
+    source = "$SLUG=${arguments?.getString(SLUG)!!}",
+    navigate = navigate,
+    navigateBack = navigateBack,
+  )
+}
+
+@Composable
+private fun EditorialScreen(
+  source: String,
+  navigate: (String) -> Unit,
+  navigateBack: () -> Unit,
+) {
   val viewModel = editorialViewModel(source)
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
   val uiState by viewModel.uiState.collectAsState()
+  // Only an article of the new services goes by a slug, and only they have comments
+  val slug = (uiState as? EditorialUiState.Idle)?.article?.slug
+  val (comments, loadMoreComments) = slug?.let { rememberArticleComments(it) } ?: (null to {})
 
   EditorialViewScreen(
     state = uiState,
+    comments = comments,
     navigateBack = {
       generalAnalytics.sendBackButtonClick(analyticsContext)
       navigateBack()
     },
     navigate = { navigate(it) },
     onRetryNetwork = viewModel::reload,
-    onRetryError = viewModel::reload
+    onRetryError = viewModel::reload,
+    onLoadMoreComments = loadMoreComments,
   )
 }
 
 fun buildEditorialRoute(articleId: String): String = "$PATH/$articleId"
 
+/**
+ * The way to an article of a list: by its slug when the new services listed it, by the id
+ * of its v7 card otherwise.
+ */
+fun buildEditorialRoute(article: ArticleMeta): String =
+  article.slug?.let { "$SLUG_PATH/${it.percentEncoded()}" } ?: buildEditorialRoute(article.id)
+
 @Composable
 private fun EditorialViewScreen(
   state: EditorialUiState,
+  comments: ArticleCommentsUiState? = null,
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
   onRetryNetwork: () -> Unit,
   onRetryError: () -> Unit,
-
-  ) {
+  onLoadMoreComments: () -> Unit = {},
+) {
   when (state) {
     is EditorialUiState.Loading -> LoadingView()
     is EditorialUiState.NoConnection -> NoConnectionView(onRetryClick = onRetryNetwork)
     is EditorialUiState.Error -> GenericErrorView(onRetryError)
     is EditorialUiState.Idle -> ArticleViewContent(
       article = state.article,
+      comments = comments,
       navigateBack = navigateBack,
       navigate = navigate,
+      onLoadMoreComments = onLoadMoreComments,
     )
   }
 }
@@ -141,10 +200,18 @@ private fun LoadingView() {
 @Composable
 private fun ArticleViewContent(
   article: Article?,
+  comments: ArticleCommentsUiState?,
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
+  onLoadMoreComments: () -> Unit,
 ) {
   val lazyListState = rememberLazyListState()
+  // The comments read on as the end of the article comes near. Run again whenever they
+  // change, so that a page that landed with the end still near is followed by the next
+  val nearsItsEnd by rememberNearsItsEnd(lazyListState)
+  LaunchedEffect(nearsItsEnd, comments) {
+    if (comments?.asksForMore(nearsItsEnd) == true) onLoadMoreComments()
+  }
   var scrolledY = 0f
   var previousOffset = 0
   Box(
@@ -202,10 +269,10 @@ private fun ArticleViewContent(
         content.forEach { content ->
           content.title?.ifBlank { null }?.let {
             item {
-              Text(
+              ArticleText(
                 text = it,
+                formatted = content.formatted,
                 style = AGTypography.InputsL,
-                color = Palette.White,
                 modifier = Modifier
                   .fillMaxWidth()
                   .background(color = Palette.Black)
@@ -216,10 +283,10 @@ private fun ArticleViewContent(
           }
           content.message?.ifBlank { null }?.let {
             item {
-              Text(
+              ArticleText(
                 text = it,
+                formatted = content.formatted,
                 style = AGTypography.ArticleText,
-                color = Palette.White,
                 modifier = Modifier
                   .fillMaxWidth()
                   .background(color = Palette.Black)
@@ -267,16 +334,19 @@ private fun ArticleViewContent(
             }
           }
         }
-        item {
-          Text(
-            modifier = Modifier
-              .fillMaxWidth()
-              .background(color = Palette.Black)
-              .padding(16.dp),
-            text = DateUtils.getTimeDiffPublishedString(LocalContext.current, date),
-            style = AGTypography.SmallGames,
-            color = Palette.White,
-          )
+        // An article the new services give no date for says nothing of when it was written
+        if (date.isNotBlank()) {
+          item {
+            Text(
+              modifier = Modifier
+                .fillMaxWidth()
+                .background(color = Palette.Black)
+                .padding(16.dp),
+              text = DateUtils.getTimeDiffPublishedString(LocalContext.current, date),
+              style = AGTypography.SmallGames,
+              color = Palette.White,
+            )
+          }
         }
         item {
           EditorialBundle(
@@ -294,9 +364,59 @@ private fun ArticleViewContent(
             filterId = article.id,
             subtype = subtype.toString(),
             navigate = navigate,
+            // Under an article of v7 are the articles of v7, which open as it did
+            readsV7 = article.slug == null,
           )
         }
+        articleComments(comments = comments, onLoadMore = onLoadMoreComments)
       }
+    }
+  }
+}
+
+/**
+ * A title or a text of an article. One that is [formatted] marks bold, italic and links the
+ * way markdown does, and is drawn so, a link opening as a button of the article does.
+ */
+@Composable
+private fun ArticleText(
+  text: String,
+  formatted: Boolean,
+  style: TextStyle,
+  modifier: Modifier = Modifier,
+) {
+  val context = LocalContext.current
+  val linkColor = Palette.Primary
+  val shown = remember(text, formatted, linkColor) {
+    if (formatted) {
+      parseInlineMarkdown(text).toAnnotatedString(linkColor) { UrlActivity.open(context, it) }
+    } else {
+      AnnotatedString(text)
+    }
+  }
+  Text(text = shown, style = style, color = Palette.White, modifier = modifier)
+}
+
+private fun List<InlineSpan>.toAnnotatedString(
+  linkColor: Color,
+  onLink: (String) -> Unit,
+): AnnotatedString = buildAnnotatedString {
+  this@toAnnotatedString.forEach { span ->
+    val style = SpanStyle(
+      fontWeight = FontWeight.Bold.takeIf { span.bold },
+      fontStyle = FontStyle.Italic.takeIf { span.italic },
+    )
+    val address = span.link
+    if (address == null) {
+      withStyle(style) { append(span.text) }
+    } else {
+      val link = LinkAnnotation.Clickable(
+        tag = address,
+        styles = TextLinkStyles(
+          SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)
+        ),
+      ) { onLink(address) }
+      withLink(link) { withStyle(style) { append(span.text) } }
     }
   }
 }

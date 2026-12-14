@@ -6,7 +6,8 @@ package openapi
  * @param pathPrefix common prefix of every route; the path segment after it names the
  *   generated interface (`/android/v1/apps/{package_name}` gives `AppsApi`).
  * @param operationIdMarker the part of a FastAPI operation id where the route starts; what
- *   comes before it is the method name (`_get_home_android_v1_home_get` gives `getHome`).
+ *   comes before its last occurrence is the method name (`_get_home_android_v1_home_get`
+ *   gives `getHome`).
  * @param unions `Schema.property` of each discriminated union, and the hand-written type that
  *   reads it. The generator's own union wrapper throws on a type it does not know.
  * @param int64Properties stop-gap: integer properties (`property` or `Schema.property`) that
@@ -99,7 +100,9 @@ object OpenApiLens {
         throw OpenApiLensException("$route is outside the prefix ${config.pathPrefix}")
       }
       val id = (operation["operationId"] as? String).orEmpty().trimStart('_')
-      val cut = id.indexOf(config.operationIdMarker)
+      // The last one: the name itself may hold the marker, as `list_editorials` does when
+      // the route starts at `_editorials`
+      val cut = id.lastIndexOf(config.operationIdMarker)
       if (cut <= 0) {
         throw OpenApiLensException(
           "$route: operation id '$id' does not contain '${config.operationIdMarker}'"

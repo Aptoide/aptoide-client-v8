@@ -16,7 +16,14 @@ class RelatedArticlesMetaUseCase @Inject constructor(
   suspend fun getRelatedArticlesMeta(packageName: String): List<ArticleMeta> =
     try {
       editorialRepository.getRelatedArticlesMeta(packageName)
-        .also { urlsCache.putAll(it.tagsUrls(urlsCache.get(EDITORIAL_DEFAULT_TAG))) }
+        .also { articles ->
+          // Only an article of v7 is opened by urls to remember, which the v7 home tells.
+          // One that goes by a slug is opened by it alone
+          val ofV7 = articles.filter { it.slug == null }
+          if (ofV7.isNotEmpty()) {
+            urlsCache.putAll(ofV7.tagsUrls(urlsCache.get(EDITORIAL_DEFAULT_TAG)))
+          }
+        }
     } catch (t: Throwable) {
       Timber.w(t)
       emptyList()

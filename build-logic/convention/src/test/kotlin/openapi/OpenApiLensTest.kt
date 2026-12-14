@@ -26,6 +26,22 @@ internal class OpenApiLensTest {
   }
 
   @Test
+  fun `A route named after its own resource keeps its whole name`() {
+    // A service at the root of its host: the resource is all there is to mark where the
+    // route starts, and it is also in the name of the operation that lists it
+    val rooted = SPEC.replace("/api/v1/", "/").replace("_api_v1_things", "_things")
+    val spec = lensed(
+      rooted,
+      config = unionsMapped(LensConfig(pathPrefix = "/", operationIdMarker = "_things")),
+    )
+
+    assertEquals("list_things", spec.at("paths", "/things", "get", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/things", "get", "tags"))
+    assertEquals("put_thing", spec.at("paths", "/things/{id}", "put", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/things/{id}", "put", "tags"))
+  }
+
+  @Test
   fun `A route outside the prefix stops the build`() {
     val failure = fails(config = LensConfig(pathPrefix = "/api/v2/", operationIdMarker = "_api_v1_"))
 
@@ -295,7 +311,9 @@ internal class OpenApiLensTest {
 
   // --- helpers ---
 
-  private fun unionsMapped(extra: Map<String, String> = emptyMap()) =
+  private fun unionsMapped(extra: Map<String, String> = emptyMap()) = unionsMapped(config, extra)
+
+  private fun unionsMapped(config: LensConfig, extra: Map<String, String> = emptyMap()) =
     config.with(unions = mapOf("Thing.shape" to "Shape", "Thing.shapes" to "Shape") + extra)
 
   private fun LensConfig.with(

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
+import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiState
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
@@ -42,6 +43,10 @@ internal fun asksForMore(
 
 /** [asksForMore] for a list of apps. One that does not page never has more, so never asks. */
 internal fun AppsListUiState.Idle.asksForMore(nearsItsEnd: Boolean): Boolean =
+  asksForMore(nearsItsEnd, hasMore, loadingMore, loadMoreFailed)
+
+/** [asksForMore] for a list of articles. */
+internal fun ArticleListUiState.Idle.asksForMore(nearsItsEnd: Boolean): Boolean =
   asksForMore(nearsItsEnd, hasMore, loadingMore, loadMoreFailed)
 
 /** What a list that pages shows under its last row. */

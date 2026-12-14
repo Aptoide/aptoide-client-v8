@@ -26,11 +26,12 @@ internal enum class Surface(val key: String) {
    * The surface this one cannot read the new services without. A list of theirs names each
    * app by package alone, which only their app view opens right: v7 looks a package up in
    * the store of the brand, and finds another app there or none. The updates are such a
-   * list.
+   * list. So does an article of theirs name the apps it writes about.
    */
   val needs: Surface?
     get() = when (this) {
       SEARCH, LISTINGS, CATEGORIES, UPDATES -> APP_VIEW
+      EDITORIAL -> APP_VIEW
       else -> null
     }
 }

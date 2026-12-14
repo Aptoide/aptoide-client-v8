@@ -8,9 +8,17 @@ import com.google.gson.Gson
  * by a new recording and never edited.
  */
 internal object Fixtures {
-  fun read(name: String): String =
-    checkNotNull(Fixtures::class.java.getResource("/device/$name.json")) {
-      "No recorded response named $name"
+  fun read(name: String): String = recorded("device", name)
+
+  /**
+   * The same for the editorial service, recorded from `api.dev.aptoide.com/editorials` on
+   * 2026-12-13 under `src/test/resources/editorial`.
+   */
+  fun editorial(name: String): String = recorded("editorial", name)
+
+  private fun recorded(folder: String, name: String): String =
+    checkNotNull(Fixtures::class.java.getResource("/$folder/$name.json")) {
+      "No recorded response named $name under $folder"
     }.readText()
 }
 

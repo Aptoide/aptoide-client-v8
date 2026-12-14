@@ -14,9 +14,20 @@ class ArticleUseCase @Inject constructor(
   private val urlsCache: UrlsCache,
   @StoreName private val storeName: String,
 ) {
+  /**
+   * The article [source] names, as `id=<id>` or `slug=<slug>`. One named by its slug is read
+   * by it where the repository can; any other by the url of its card.
+   */
   suspend fun getDetails(source: String): Article {
+    if (source.startsWith(SLUG_SOURCE)) {
+      editorialRepository.getArticleBySlug(source.removePrefix(SLUG_SOURCE))?.let { return it }
+    }
     val editorialUrl = urlsCache.get(id = ARTICLE_CACHE_ID_PREFIX + source)
       ?: "card/get/$source/store_name=$storeName"
     return editorialRepository.getArticle(editorialUrl)
+  }
+
+  private companion object {
+    const val SLUG_SOURCE = "slug="
   }
 }
