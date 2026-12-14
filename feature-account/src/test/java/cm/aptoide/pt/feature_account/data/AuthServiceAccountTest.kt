@@ -203,6 +203,8 @@ internal class AuthServiceAccountTest {
         stored?.tokens,
       )
       assertEquals(AccountState.SignedIn("someone@example.com"), world.account.state.first())
+      m And "a name left by a session that ended on its own does not sign this person's writes"
+      assertEquals(DisplayName.NotAsked, world.names.held.value)
     }
 
   @Test
@@ -227,6 +229,8 @@ internal class AuthServiceAccountTest {
       m Then "each is told as a wrong or expired code, and nobody is signed in"
       told.forEach { assertInstanceOf(AccountFailure.WrongOrExpiredCode::class.java, it) }
       worlds.forEach { assertNull(it.store.current) }
+      m And "the name on the device is as it was: nobody new came in"
+      worlds.forEach { assertEquals(DisplayName.Named("Maria"), it.names.held.value) }
     }
 
   @Test

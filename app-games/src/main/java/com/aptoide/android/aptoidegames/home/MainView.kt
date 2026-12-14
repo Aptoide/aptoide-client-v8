@@ -32,6 +32,9 @@ import cm.aptoide.pt.extensions.animatedComposable
 import cm.aptoide.pt.extensions.staticComposable
 import com.aptoide.android.aptoidegames.AptoideGamesBottomSheet
 import com.aptoide.android.aptoidegames.BottomSheetContent
+import com.aptoide.android.aptoidegames.account.accountDeletionScreen
+import com.aptoide.android.aptoidegames.account.accountEmailSignInScreen
+import com.aptoide.android.aptoidegames.account.accountSignInScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.ApkfyHandler
 import com.aptoide.android.aptoidegames.apkfy.presentation.RobloxApkfyRecommendationScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.apkfyScreen
@@ -452,6 +455,24 @@ private fun NavigationGraph(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
       screenData = playAndEarnSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountEmailSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountDeletionScreen(showSnack = showSnack)
     )
 
     animatedComposable(
