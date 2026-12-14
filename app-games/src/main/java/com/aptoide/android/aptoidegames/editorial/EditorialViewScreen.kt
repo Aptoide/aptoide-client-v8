@@ -66,6 +66,8 @@ import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.DateUtils
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.UrlActivity
+import com.aptoide.android.aptoidegames.account.DisplayNameDialog
+import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
@@ -138,10 +140,24 @@ private fun EditorialScreen(
   // Only an article of the new services goes by a slug, and only they have comments
   val slug = (uiState as? EditorialUiState.Idle)?.article?.slug
   val (comments, loadMoreComments) = slug?.let { rememberArticleComments(it) } ?: (null to {})
+  // Where the reader writes under it. None in a build without an account to sign with
+  val commentBox = slug?.let { rememberCommentBox(it) }
+  val box = commentBox?.uiState?.collectAsState()?.value ?: CommentBoxUiState()
+
+  if (box.asksName && commentBox != null) {
+    DisplayNameDialog(
+      current = null,
+      onSave = commentBox::nameChosen,
+      onDismiss = commentBox::nameDismissed,
+    )
+  }
 
   EditorialViewScreen(
     state = uiState,
     comments = comments,
+    commentBox = box,
+    onWriteComment = { commentBox?.write(it) },
+    onSendComment = { commentBox?.send() },
     navigateBack = {
       generalAnalytics.sendBackButtonClick(analyticsContext)
       navigateBack()
@@ -169,11 +185,14 @@ fun buildEditorialRouteBySlug(slug: String): String = "$SLUG_PATH/${slug.percent
 private fun EditorialViewScreen(
   state: EditorialUiState,
   comments: ArticleCommentsUiState? = null,
+  commentBox: CommentBoxUiState = CommentBoxUiState(),
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
   onRetryNetwork: () -> Unit,
   onRetryError: () -> Unit,
   onLoadMoreComments: () -> Unit = {},
+  onWriteComment: (String) -> Unit = {},
+  onSendComment: () -> Unit = {},
 ) {
   when (state) {
     is EditorialUiState.Loading -> LoadingView()
@@ -182,9 +201,12 @@ private fun EditorialViewScreen(
     is EditorialUiState.Idle -> ArticleViewContent(
       article = state.article,
       comments = comments,
+      commentBox = commentBox,
       navigateBack = navigateBack,
       navigate = navigate,
       onLoadMoreComments = onLoadMoreComments,
+      onWriteComment = onWriteComment,
+      onSendComment = onSendComment,
     )
   }
 }
@@ -204,9 +226,12 @@ private fun LoadingView() {
 private fun ArticleViewContent(
   article: Article?,
   comments: ArticleCommentsUiState?,
+  commentBox: CommentBoxUiState,
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
   onLoadMoreComments: () -> Unit,
+  onWriteComment: (String) -> Unit,
+  onSendComment: () -> Unit,
 ) {
   val lazyListState = rememberLazyListState()
   // The comments read on as the end of the article comes near. Run again whenever they
@@ -371,7 +396,15 @@ private fun ArticleViewContent(
             readsV7 = article.slug == null,
           )
         }
-        articleComments(comments = comments, onLoadMore = onLoadMoreComments)
+        articleComments(
+          comments = comments,
+          onLoadMore = onLoadMoreComments,
+          box = commentBox,
+          onWrite = onWriteComment,
+          onSend = onSendComment,
+          // A comment is signed with the Aptoide account, so that is the sign-in it leads to
+          onSignIn = { navigate(accountEmailSignInRoute) },
+        )
       }
     }
   }

@@ -120,6 +120,12 @@
   </plurals>
   <string name="editorial_comment_anonymous">Anonymous</string>
   <string name="editorial_comment_edited">edited</string>
+  <string name="editorial_comments_first_title">Be the first to comment</string>
+  <string name="editorial_comment_sign_in_button">Sign in to comment</string>
+  <string name="editorial_comment_box_hint">Write a comment</string>
+  <string name="editorial_comment_box_counter" translatable="false">%1$d/%2$d</string>
+  <string name="editorial_comment_box_send_button">Send</string>
+  <string name="editorial_comment_failure_daily_limit_body">You\'ve reached today\'s limit of comments. Please try again tomorrow.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Out of Space</string>
   <string name="out_of_space_body">You need %s to continue with the installation.</string>
