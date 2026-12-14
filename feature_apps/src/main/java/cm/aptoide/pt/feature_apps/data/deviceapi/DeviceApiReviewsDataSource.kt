@@ -29,25 +29,29 @@ class DeviceApiReviewsDataSource(
 
   /**
    * What was written about [packageName], newest first. The service orders the list by the
-   * language it is asked in, so the language goes with every page: a page asked without it
-   * would be a page of another list.
+   * language it is asked in, so the language goes with every page, and it is the one the
+   * list was started in: a page asked without it, or in another the phone has changed to
+   * meanwhile, would be a page of another list.
    */
-  fun reviews(packageName: String): Pager<Review> = Pager { cursor ->
-    val page = withContext(dispatcher) {
-      deviceApiCall {
-        api.listReviews(
-          packageName = packageName,
-          cursor = cursor,
-          limit = PAGE_SIZE,
-          variant = variant.slug,
-          locale = locale(),
-        )
+  fun reviews(packageName: String): Pager<Review> {
+    val language = locale()
+    return Pager { cursor ->
+      val page = withContext(dispatcher) {
+        deviceApiCall {
+          api.listReviews(
+            packageName = packageName,
+            cursor = cursor,
+            limit = PAGE_SIZE,
+            variant = variant.slug,
+            locale = language,
+          )
+        }
       }
+      Page(
+        items = page.items.orEmpty().mapNotNull { it.toReview(zone()) },
+        nextCursor = page.nextCursor,
+      )
     }
-    Page(
-      items = page.items.orEmpty().mapNotNull { it.toReview(zone()) },
-      nextCursor = page.nextCursor,
-    )
   }
 
   private companion object {

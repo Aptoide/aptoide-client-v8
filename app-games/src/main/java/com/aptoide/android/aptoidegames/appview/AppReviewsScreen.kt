@@ -60,7 +60,9 @@ private fun AppReviewsList(
   val nearsItsEnd by rememberNearsItsEnd(listState)
   val asksForMore = reviews.reviews.isNotEmpty() &&
     asksForMore(nearsItsEnd, reviews.hasMore, reviews.loadingMore, reviews.loadMoreFailed)
-  LaunchedEffect(asksForMore) {
+  // Run again whenever the list grows, so that a page that landed with the end still near
+  // is followed by the next
+  LaunchedEffect(asksForMore, reviews.reviews.size) {
     if (asksForMore) onLoadMore()
   }
 

@@ -6,7 +6,6 @@ import cm.aptoide.pt.feature_apps.domain.Votes
 import cm.aptoide.pt.feature_apps.presentation.ReviewsUiState
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 /**
@@ -148,6 +147,64 @@ internal class AppViewReviewsTest {
       listOf(ReviewsNote.LOADING, ReviewsNote.RETRY, ReviewsNote.NONE_YET, null),
       notes,
     )
-    assertNull(reviewsPreview(states.last()).note)
+  }
+
+  @Test
+  fun `Exactly three reviews with no more are all there is, and lead nowhere`() = scenario {
+    m Given "an app with three reviews and no more, and one with four"
+    val three = ReviewsUiState(reviews = (1..3).map { review("r$it") })
+    val four = ReviewsUiState(reviews = (1..4).map { review("r$it") })
+
+    m When "what the app shows of each is worked out"
+    val shown = listOf(reviewsPreview(three), reviewsPreview(four))
+
+    // A way to "all" that showed the same three again would be a button to nothing
+    m Then "the three stand alone, and the four lead to the screen with all of them"
+    assertEquals(
+      listOf(
+        ReviewsPreview(reviews = three.reviews, seeAll = false),
+        ReviewsPreview(reviews = four.reviews.take(3), seeAll = true),
+      ),
+      shown,
+    )
+  }
+
+  @Test
+  fun `What parts paragraphs may hold spaces, and a line may end the old way`() = scenario {
+    m Given "a description whose empty line holds a space and a tab, and one of lone returns"
+    val spaced = "A game of cards.\n \t\nFeatures: decks."
+    val returns = "A game of cards.\rFeatures: decks."
+
+    m When "each is folded"
+    val folded = listOf(aboutText(spaced), aboutText(returns))
+
+    m Then "both open with the first paragraph alone"
+    assertEquals(listOf("A game of cards.", "A game of cards."), folded.map { it?.lead })
+    assertEquals(listOf(true, true), folded.map { it?.hasMore })
+  }
+
+  @Test
+  fun `Counts that make no sense draw no bar longer than the row`() = scenario {
+    m Given "stars counted below zero, and a star counted twice"
+    val rating = Rating(
+      avgRating = 3.0,
+      totalVotes = 10,
+      votes = listOf(Votes(5, -4), Votes(4, 2), Votes(4, 8), Votes(1, 4)),
+    )
+
+    m When "the bars are worked out"
+    val bars = ratingBars(rating)
+
+    m Then "the one below zero is empty, the one counted twice takes its last count"
+    assertEquals(
+      listOf(
+        RatingBar(stars = 5, share = 0f),
+        RatingBar(stars = 4, share = 1f),
+        RatingBar(stars = 3, share = 0f),
+        RatingBar(stars = 2, share = 0f),
+        RatingBar(stars = 1, share = 0.5f),
+      ),
+      bars,
+    )
   }
 }

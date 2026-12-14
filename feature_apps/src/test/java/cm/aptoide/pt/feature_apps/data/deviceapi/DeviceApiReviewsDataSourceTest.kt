@@ -39,6 +39,7 @@ internal class DeviceApiReviewsDataSourceTest {
   private class Service(private vararg val pages: ReviewsResponse) : AppsApi by notFaked() {
     val calls = mutableListOf<Call>()
     var failure: Exception? = null
+    var refusedCursor: String? = null
 
     override suspend fun listReviews(
       packageName: String,
@@ -50,21 +51,32 @@ internal class DeviceApiReviewsDataSourceTest {
     ): ReviewsResponse {
       calls += Call(packageName, cursor, limit, variant, locale, country)
       failure?.let { throw it }
-      return pages[calls.size - 1]
+      if (cursor != null && cursor == refusedCursor) throw refusal(422)
+      // The page a cursor points to: the first for none, else the one after its giver
+      return if (cursor == null) pages.first()
+      else pages[pages.indexOfFirst { it.nextCursor == cursor } + 1]
     }
   }
 
-  private fun dataSource(service: Service, scope: TestScope, locale: String? = "pt-PT") =
+  private fun dataSource(
+    service: Service,
+    scope: TestScope,
+    locale: () -> String? = { "pt-PT" },
+  ) =
     DeviceApiReviewsDataSource(
       api = service,
       variant = CatalogVariant.AptoideGames,
-      locale = { locale },
+      locale = locale,
       zone = { ZoneId.of("Europe/Lisbon") },
       dispatcher = StandardTestDispatcher(scope.testScheduler),
     )
 
-  private fun review(id: String?, rating: Int? = 5, body: String? = "Good", title: String? = null) =
-    ReviewResponse(id = id, rating = rating, body = body, title = title)
+  private fun review(
+    id: String?,
+    rating: Int? = 5,
+    body: String? = "Good",
+    title: String? = null,
+  ) = ReviewResponse(id = id, rating = rating, body = body, title = title)
 
   @Test
   fun `Every page of the reviews goes with the catalog and the language`() = coScenario { scope ->
@@ -98,13 +110,58 @@ internal class DeviceApiReviewsDataSourceTest {
   }
 
   @Test
+  fun `A list goes on in the language it was started in`() = coScenario { scope ->
+    m Given "a phone whose language changes from Portuguese to English while a list is read"
+    val service = Service(
+      ReviewsResponse(items = listOf(review("r2")), nextCursor = "next"),
+      ReviewsResponse(items = listOf(review("r1")), nextCursor = null),
+    )
+    var language = "pt-PT"
+    val dataSource = dataSource(service, scope, locale = { language })
+    val pager = dataSource.reviews("com.some.game")
+
+    m When "the first page is read, the language changes, and the second is read"
+    pager.next()
+    language = "en-GB"
+    pager.next()
+    dataSource.reviews("com.some.game").next()
+
+    // A cursor is of the list it was served for: in another language it is another list
+    m Then "the second page went in Portuguese too, and a list started after goes in English"
+    assertEquals(listOf("pt-PT", "pt-PT", "en-GB"), service.calls.map { it.locale })
+  }
+
+  @Test
+  fun `A cursor the service no longer takes starts the list over, in the same language`() =
+    coScenario { scope ->
+      m Given "an app with two pages of reviews, whose cursor the service refuses"
+      val service = Service(
+        ReviewsResponse(items = listOf(review("r2")), nextCursor = "next"),
+        ReviewsResponse(items = listOf(review("r1")), nextCursor = null),
+      )
+      service.refusedCursor = "next"
+      val pager = dataSource(service, scope).reviews("com.some.game")
+
+      m When "the first page is read, and then the next"
+      pager.next()
+      val again = pager.next()
+
+      m Then "the list was read again from its first page, and says it started over"
+      assertEquals(listOf(null, "next", null), service.calls.map { it.cursor })
+      assertEquals(List(3) { "pt-PT" }, service.calls.map { it.locale })
+      assertEquals(List(3) { "aptoide-games" }, service.calls.map { it.variant })
+      assertEquals(listOf("r2"), again?.items?.map { it.id })
+      assertEquals(true, again?.restarted)
+    }
+
+  @Test
   fun `A phone without a language of the service asks with no preference`() =
     coScenario { scope ->
       m Given "a data source with no language to ask in"
       val service = Service(ReviewsResponse(items = emptyList()))
 
       m When "the reviews of an app are read"
-      val step = dataSource(service, scope, locale = null).reviews("com.some.game").next()
+      val step = dataSource(service, scope, locale = { null }).reviews("com.some.game").next()
 
       m Then "no language goes, and an app without reviews is an empty list, not a failure"
       assertNull(service.calls.single().locale)
@@ -187,11 +244,7 @@ internal class DeviceApiReviewsDataSourceTest {
   fun `A failure of the service or of the connection reaches the caller as it is`() =
     coScenario { scope ->
       m Given "a service that is down, and a phone that is offline"
-      val down = Service().apply {
-        failure = HttpException(
-          Response.error<Any>(503, "".toResponseBody("text/plain".toMediaType()))
-        )
-      }
+      val down = Service().apply { failure = refusal(503) }
       val offline = Service().apply { failure = IOException("offline") }
 
       m When "the reviews are read from each"
@@ -203,3 +256,7 @@ internal class DeviceApiReviewsDataSourceTest {
       assertInstanceOf(IOException::class.java, unreachable.exceptionOrNull())
     }
 }
+
+private fun refusal(status: Int) = HttpException(
+  Response.error<Any>(status, "".toResponseBody("text/plain".toMediaType()))
+)

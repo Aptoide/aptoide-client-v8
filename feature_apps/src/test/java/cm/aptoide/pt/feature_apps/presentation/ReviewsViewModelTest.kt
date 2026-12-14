@@ -22,7 +22,11 @@ import java.io.IOException
 @ExperimentalCoroutinesApi
 internal class ReviewsViewModelTest {
 
-  private class Pages(private vararg val pages: Page<Review>) {
+  // Each page is served for the cursor the page before it gave, and for no other
+  private class Pages(vararg pages: Page<Review>) {
+    private val byCursor = pages.withIndex().associate { (index, page) ->
+      (if (index == 0) null else pages[index - 1].nextCursor) to page
+    }
     val asked = mutableListOf<String?>()
     var before: suspend () -> Unit = {}
     var failures = 0
@@ -34,7 +38,7 @@ internal class ReviewsViewModelTest {
         failures--
         throw IOException("offline")
       }
-      pages[asked.toSet().size - 1]
+      byCursor[cursor] ?: error("no page was served a cursor '$cursor'")
     }
   }
 
@@ -106,6 +110,27 @@ internal class ReviewsViewModelTest {
     m And "asking again after the end reads nothing"
     viewModel.loadMore()
     assertEquals(listOf(null, "2"), pages.asked)
+  }
+
+  @Test
+  fun `A review that comes on two pages is shown once`() = scenario {
+    m Given "an app whose second page starts with the review the first one ended with"
+    val pages = Pages(
+      page(review("r3"), review("r2"), next = "2"),
+      page(review("r2"), review("r1")),
+    )
+    val viewModel = ReviewsViewModel("com.some.game", Repository(pages))
+
+    m When "both pages are read"
+    viewModel.loadMore()
+
+    // Someone wrote a review between the two reads, and pushed the others down a place.
+    // A list draws each row under the id of its review: the same id twice would crash it
+    m Then "each review is there once, in the order it first came"
+    assertEquals(
+      listOf("r3", "r2", "r1"),
+      viewModel.uiState.value?.reviews?.map { it.id },
+    )
   }
 
   @Test

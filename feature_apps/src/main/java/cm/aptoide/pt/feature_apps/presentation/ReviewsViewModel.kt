@@ -70,7 +70,9 @@ class ReviewsViewModel(
     viewModelScope.launch {
       viewModelState.value = try {
         val read = pages.more()
-        ReviewsUiState(reviews = read.items, hasMore = read.hasMore)
+        // A review written while the list is read pushes the others down a place, and the
+        // last of one page comes again as the first of the next: it is shown once
+        ReviewsUiState(reviews = read.items.distinctBy { it.id }, hasMore = read.hasMore)
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {

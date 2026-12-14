@@ -27,6 +27,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
@@ -44,6 +45,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
+import kotlin.math.roundToInt
 
 /**
  * The description of an app, folded: its first paragraph, and a way to read the rest in
@@ -112,7 +114,8 @@ internal fun RatingsAndReviewsSection(
       color = Palette.White,
     )
     RatingSummary(rating = rating)
-    preview.reviews.forEach { ReviewView(review = it) }
+    // A taste of each: the screen with all of them shows them whole
+    preview.reviews.forEach { ReviewView(review = it, bodyMaxLines = PREVIEW_BODY_LINES) }
     when (preview.note) {
       ReviewsNote.LOADING -> Box(
         modifier = Modifier.fillMaxWidth(),
@@ -167,7 +170,10 @@ private fun RatingSummary(rating: Rating) {
         style = AGTypography.Title,
         color = Palette.White,
       )
-      Stars(filled = rating.avgRating.toInt().coerceIn(0, 5), size = 12.dp)
+      // None for an app nobody rated: five empty ones would read as the worst of ratings
+      if (rating.avgRating > 0.0) {
+        Stars(filled = rating.avgRating.roundToInt().coerceIn(0, 5), size = 12.dp)
+      }
       Text(
         text = pluralStringResource(R.plurals.appview_reviews_ratings_count, votes, votes),
         style = AGTypography.SmallGames,
@@ -238,6 +244,7 @@ internal fun Stars(
 internal fun ReviewView(
   review: Review,
   modifier: Modifier = Modifier,
+  bodyMaxLines: Int = Int.MAX_VALUE,
 ) = Column(
   modifier = modifier.fillMaxWidth(),
   verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -246,6 +253,8 @@ internal fun ReviewView(
     text = review.author ?: stringResource(R.string.appview_review_anonymous),
     style = AGTypography.BodyBold,
     color = Palette.White,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
   )
   Row(
     verticalAlignment = Alignment.CenterVertically,
@@ -263,12 +272,26 @@ internal fun ReviewView(
   }
   // What someone wrote is shown as written: nothing in it is a mark or a link
   review.title?.let {
-    Text(text = it, style = AGTypography.BodyBold, color = Palette.White)
+    Text(
+      text = it,
+      style = AGTypography.BodyBold,
+      color = Palette.White,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+    )
   }
   if (review.body.isNotEmpty()) {
-    Text(text = review.body, style = AGTypography.ArticleText, color = Palette.White)
+    Text(
+      text = review.body,
+      style = AGTypography.ArticleText,
+      color = Palette.White,
+      maxLines = bodyMaxLines,
+      overflow = TextOverflow.Ellipsis,
+    )
   }
 }
+
+private const val PREVIEW_BODY_LINES = 6
 
 @PreviewDark
 @Composable

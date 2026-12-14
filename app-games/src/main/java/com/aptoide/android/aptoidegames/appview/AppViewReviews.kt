@@ -17,7 +17,7 @@ internal data class AboutText(val lead: String, val whole: String) {
  * a description without one is taken a line at a time. Null when nothing is written.
  */
 internal fun aboutText(description: String): AboutText? {
-  val whole = description.replace("\r\n", "\n").trim()
+  val whole = description.replace("\r\n", "\n").replace('\r', '\n').trim()
   if (whole.isEmpty()) return null
   val paragraphs = whole.split(EMPTY_LINE)
   val lead = if (paragraphs.size > 1) paragraphs.first() else whole.substringBefore('\n')
