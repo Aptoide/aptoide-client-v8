@@ -83,6 +83,34 @@ val generateEditorialApi = tasks.register<GenerateTask>("generateEditorialApi") 
   )
 }
 
+// The auth service has a host and a contract of its own (openapi/auth.json, vendored with the
+// others). Its routes are under `/user`, so they land in one interface, `UserApi`.
+val generatedAuthPackage = "cm.aptoide.pt.device_api.auth.generated"
+
+val prepareAuthSpec = tasks.register<PrepareOpenApiSpecTask>("prepareAuthSpec") {
+  spec = layout.projectDirectory.file("openapi/auth.json")
+  output = layout.buildDirectory.file("openapi/auth.json")
+  pathPrefix = "/"
+  operationIdMarker = "_user_"
+  // The keys the other services check a token with: no client calls it
+  droppedPaths = setOf("/.well-known/jwks.json")
+  // One route for every step of signing in, answering a code request or a pair of tokens
+  responseUnions = mapOf("POST /user/authorize" to "AuthorizeResult")
+  // The routes that need a token take it as the review and comment routes do
+  bearerSchemes = mapOf("HTTPBearer" to "authorization")
+}
+
+val generatedAuthApi = layout.buildDirectory.dir("generated/openapi/auth")
+
+val generateAuthApi = tasks.register<GenerateTask>("generateAuthApi") {
+  retrofitClient(
+    preparedSpec = prepareAuthSpec.flatMap { it.output },
+    into = generatedAuthApi,
+    basePackage = generatedAuthPackage,
+    unionTypes = mapOf("AuthorizeResult" to "cm.aptoide.pt.device_api.union.AuthorizeResult"),
+  )
+}
+
 /**
  * Retrofit interfaces and Gson models for [preparedSpec], and nothing else, written [into]
  * a folder of their own under [basePackage]. Each of the [unionTypes] is a placeholder the
@@ -138,9 +166,10 @@ android {
   // A plain directory: AGP takes no Provider here, so the task dependency is declared below
   sourceSets["main"].java.srcDir(generatedDeviceApi.get().dir("src/main/kotlin").asFile)
   sourceSets["main"].java.srcDir(generatedEditorialApi.get().dir("src/main/kotlin").asFile)
+  sourceSets["main"].java.srcDir(generatedAuthApi.get().dir("src/main/kotlin").asFile)
 }
 
-tasks.named("preBuild") { dependsOn(generateDeviceApi, generateEditorialApi) }
+tasks.named("preBuild") { dependsOn(generateDeviceApi, generateEditorialApi, generateAuthApi) }
 
 dependencies {
   implementation(projects.environmentInfo)
