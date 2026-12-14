@@ -69,5 +69,6 @@ include(
   ":feature-wallet:gamification",
   ":feature-usage-stats",
   ":play-and-earn:sessions",
-  ":device-api"
+  ":device-api",
+  ":feature-account"
 )

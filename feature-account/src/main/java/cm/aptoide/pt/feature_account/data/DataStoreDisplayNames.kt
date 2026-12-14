@@ -1,0 +1,50 @@
+package cm.aptoide.pt.feature_account.data
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import cm.aptoide.pt.feature_account.domain.DisplayName
+import cm.aptoide.pt.feature_account.domain.DisplayNames
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+/** The display name, in a DataStore of the device. It is no secret, so it is not sealed. */
+class DataStoreDisplayNames(private val dataStore: DataStore<Preferences>) : DisplayNames {
+
+  override val name: Flow<DisplayName> = dataStore.data.map { preferences ->
+    val name = preferences[NAME]
+    when {
+      name != null -> DisplayName.Named(name)
+      preferences[ASKED] == true -> DisplayName.Anonymous
+      else -> DisplayName.NotAsked
+    }
+  }
+
+  override suspend fun choose(name: String?) {
+    val kept = name?.trim()?.takeIf { it.isNotEmpty() }?.cutAt(DisplayName.MAX_LENGTH)
+    dataStore.edit {
+      it[ASKED] = true
+      if (kept != null) it[NAME] = kept else it.remove(NAME)
+    }
+  }
+
+  override suspend fun forget() {
+    dataStore.edit {
+      it.remove(ASKED)
+      it.remove(NAME)
+    }
+  }
+
+  // By characters and not by `Char`s, as the services count: a cut in the middle of an
+  // emoji would leave half of one
+  private fun String.cutAt(characters: Int): String =
+    if (codePointCount(0, length) <= characters) this
+    else substring(0, offsetByCodePoints(0, characters))
+
+  private companion object {
+    val NAME = stringPreferencesKey("display_name")
+    val ASKED = booleanPreferencesKey("display_name_asked")
+  }
+}
