@@ -14,6 +14,8 @@ import cm.aptoide.pt.feature_updates.data.StoreNameProvider
 import cm.aptoide.pt.feature_updates.data.UpdatesRepository
 import cm.aptoide.pt.feature_updates.data.database.AppUpdateDao
 import cm.aptoide.pt.feature_updates.data.database.UpdatesDatabase
+import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiAppUpdateDao
+import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiUpdatesDatabase
 import cm.aptoide.pt.feature_updates.data.network.UpdatesApi
 import dagger.Module
 import dagger.Provides
@@ -66,6 +68,26 @@ internal object RepositoryModule {
   @Provides
   fun provideUpdatesDatabase(@ApplicationContext appContext: Context): UpdatesDatabase = Room
     .databaseBuilder(appContext, UpdatesDatabase::class.java, "aptoide_updates.db")
+    .build()
+
+  // Opened only by a build that reads its updates from the new services
+  @Singleton
+  @Provides
+  fun provideDeviceApiAppUpdateDao(database: DeviceApiUpdatesDatabase): DeviceApiAppUpdateDao =
+    database.appUpdateDao()
+
+  @Singleton
+  @Provides
+  fun provideDeviceApiUpdatesDatabase(
+    @ApplicationContext appContext: Context,
+  ): DeviceApiUpdatesDatabase = Room
+    .databaseBuilder(
+      appContext,
+      DeviceApiUpdatesDatabase::class.java,
+      DeviceApiUpdatesDatabase.FILE_NAME,
+    )
+    // Nothing here that the next check does not bring back
+    .fallbackToDestructiveMigration(dropAllTables = true)
     .build()
 
   @Singleton

@@ -150,10 +150,10 @@ internal class SurfaceBackendTest {
     }
     val backend = SurfaceBackend(flags)
 
-    // Updates wait on no other surface, so one decision is one read
-    m When "two readers ask about updates before the flags answer"
-    val first = scope.async { backend.readsV1(Surface.UPDATES) }
-    val second = scope.async { backend.readsV1(Surface.UPDATES) }
+    // The app view waits on no other surface, so one decision is one read
+    m When "two readers ask about the app view before the flags answer"
+    val first = scope.async { backend.readsV1(Surface.APP_VIEW) }
+    val second = scope.async { backend.readsV1(Surface.APP_VIEW) }
     scope.runCurrent()
     gate.complete(Unit)
 
@@ -450,13 +450,14 @@ internal class SurfaceBackendTest {
       val needs = Surface.entries.filter { it.needs != null }.associate { it to it.needs }
 
       // Each list that moves to the new services needs the app view too: it is added here
-      // with the list, not ahead of it
-      m Then "search, the charts, the categories and the articles need the app view"
+      // with the list, not ahead of it. The updates are such a list: each opens its app
+      m Then "search, the charts, the categories, the updates and the articles need it"
       assertEquals(
         mapOf(
           Surface.SEARCH to Surface.APP_VIEW,
           Surface.LISTINGS to Surface.APP_VIEW,
           Surface.CATEGORIES to Surface.APP_VIEW,
+          Surface.UPDATES to Surface.APP_VIEW,
           Surface.EDITORIAL to Surface.APP_VIEW,
         ),
         needs,
@@ -464,7 +465,7 @@ internal class SurfaceBackendTest {
     }
 
   @ParameterizedTest(name = "{0} reads v7 while the app view does")
-  @EnumSource(value = Surface::class, names = ["LISTINGS", "CATEGORIES"])
+  @EnumSource(value = Surface::class, names = ["LISTINGS", "CATEGORIES", "UPDATES"])
   fun `A list reads v7 while the app view does, whatever its own switch says`(
     list: Surface,
   ) = coScenario {
@@ -509,11 +510,11 @@ internal class SurfaceBackendTest {
       m When "it is told the lists alone, and the lists with the app view"
       val alone = SurfaceBackend(
         object : FeatureFlags {},
-        forced = forcedSurfaces("listings,categories"),
+        forced = forcedSurfaces("listings,categories,updates"),
       )
       val withAppView = SurfaceBackend(
         object : FeatureFlags {},
-        forced = forcedSurfaces("appview,listings,categories"),
+        forced = forcedSurfaces("appview,listings,categories,updates"),
       )
 
       m Then "alone they read v7, and with the app view they read the new services"
@@ -521,6 +522,8 @@ internal class SurfaceBackendTest {
       assertEquals(false, alone.decided(Surface.CATEGORIES))
       assertEquals(true, withAppView.decided(Surface.LISTINGS))
       assertEquals(true, withAppView.decided(Surface.CATEGORIES))
+      assertEquals(false, alone.decided(Surface.UPDATES))
+      assertEquals(true, withAppView.decided(Surface.UPDATES))
     }
 
   // A screen that only needs the answer when there already is one must not wait for it

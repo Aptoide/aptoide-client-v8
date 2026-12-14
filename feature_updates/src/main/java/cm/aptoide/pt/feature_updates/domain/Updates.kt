@@ -156,7 +156,7 @@ class Updates @Inject constructor(
     if (shouldInstall && updatesNotificationsVisibilityManager.shouldAutoUpdateGames()) {
       coroutineScope {
         installedAppsToUpdate
-          .forEach { appInstaller ->
+          .eachOnItsOwn { appInstaller ->
             filteredUpdates
               .firstOrNull { it.packageName == appInstaller.packageName }
               ?.also {
@@ -250,7 +250,7 @@ class Updates @Inject constructor(
     }
 
     coroutineScope {
-      installers.forEach { appInstaller ->
+      installers.eachOnItsOwn { appInstaller ->
         updates
           .firstOrNull { it.packageName == appInstaller.packageName }
           ?.also {

@@ -21,6 +21,8 @@ import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiUnamesDataSource
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
 import cm.aptoide.pt.feature_editorial.data.deviceapi.DeviceApiEditorialDataSource
 import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestDataSource
+import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiAppUpdateDao
+import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiUpdatesRepository
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
 import dagger.Module
@@ -154,6 +156,24 @@ internal object DeviceApiNetworkModule {
   ): DeviceApiSuggestDataSource = DeviceApiSuggestDataSource(
     api = retrofit.create(SearchApi::class.java),
     variant = variant,
+    dispatcher = Dispatchers.IO,
+  )
+
+  // The updates the catalog of this build has for the apps installed on this device
+  @Provides
+  @Singleton
+  fun provideDeviceApiUpdatesRepository(
+    @DeviceApiRetrofit retrofit: Retrofit,
+    dao: DeviceApiAppUpdateDao,
+    variant: CatalogVariant,
+    @StoreName storeName: String,
+    deviceProfileProvider: DeviceProfileProvider,
+  ): DeviceApiUpdatesRepository = DeviceApiUpdatesRepository(
+    api = retrofit.create(AppsApi::class.java),
+    dao = dao,
+    variant = variant,
+    storeName = storeName,
+    deviceProfile = deviceProfileProvider::get,
     dispatcher = Dispatchers.IO,
   )
 
