@@ -75,8 +75,6 @@ internal open class UrlEditorialRepository(
   val articleUrls = mutableListOf<String>()
   val listUrls = mutableListOf<Pair<String, String?>>()
 
-  override suspend fun getLatestArticle(): List<ArticleMeta> = list().take(1)
-
   override suspend fun getArticle(editorialUrl: String): Article {
     articleUrls += editorialUrl
     return article(id = "from-url")
