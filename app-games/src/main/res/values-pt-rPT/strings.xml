@@ -378,6 +378,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Saiba mais</string>
   <string name="play_and_earn_rewards_paused_info_title">Porque é que as minhas recompensas estão em pausa?</string>
   <string name="play_and_earn_rewards_paused_info_body">Cada jogo utiliza uma ferramenta de rastreamento para confirmar as instalações feitas através do Aptoide Games. As recompensas desta campanha começam quando esta confirmar a sua, normalmente poucos minutos depois de abrir o jogo pela primeira vez.\n\nMantenha o jogo instalado e jogue normalmente. O que fizer no jogo enquanto aguarda conta assim que a sua instalação for confirmada.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Confirme que:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Instalou o jogo através do botão Play &amp; Earn nesta aplicação. Jogos instalados a partir de outra loja, ou que já estavam no telemóvel, não podem ser confirmados.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Abriu o jogo e aceitou os pedidos de consentimento ou de privacidade que este apresenta. Sem eles, o jogo não consegue confirmar a sua instalação.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Está online e o jogo continua instalado.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Ainda em pausa ao fim de um dia? Contacte-nos em Definições → Apoio.</string>
   <string name="play_and_earn_not_eligible_info_title">Porque é que o meu dispositivo não é elegível?</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo utiliza uma ferramenta de rastreamento para confirmar as instalações feitas através do Aptoide Games e decide quais são elegíveis. As instalações assinaladas pelas suas verificações de segurança, por exemplo a partir de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos Play &amp; Earn podem continuar disponíveis para si.</string>
   <string name="play_and_earn_waiting_title">Aguardando...</string>

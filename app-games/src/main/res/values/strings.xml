@@ -449,6 +449,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Learn more</string>
   <string name="play_and_earn_rewards_paused_info_title">Why are my rewards paused?</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Make sure that:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">You installed the game with its Play &amp; Earn button in this app. Games installed from another store, or already on your phone, can\'t be confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">You opened the game and accepted the consent or privacy prompts it shows. The game can\'t confirm your install without them.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
   <string name="play_and_earn_not_eligible_info_title">Why isn\'t my device eligible?</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="play_and_earn_waiting_title">Waiting...</string>

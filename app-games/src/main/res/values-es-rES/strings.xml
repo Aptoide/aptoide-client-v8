@@ -378,6 +378,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Más información</string>
   <string name="play_and_earn_rewards_paused_info_title">¿Por qué mis recompensas están en pausa?</string>
   <string name="play_and_earn_rewards_paused_info_body">Cada juego usa una herramienta de seguimiento para confirmar las instalaciones hechas desde Aptoide Games. Las recompensas de esta campaña empiezan cuando confirma la tuya, normalmente unos minutos después de abrir el juego por primera vez.\n\nMantén el juego instalado y juega como siempre. Lo que hagas en el juego mientras esperas cuenta cuando se confirme tu instalación.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Comprueba que:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Instalaste el juego con su botón Play &amp; Earn en esta app. Los juegos instalados desde otra tienda, o que ya estaban en tu teléfono, no se pueden confirmar.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Abriste el juego y aceptaste los avisos de consentimiento o privacidad que muestra. Sin ellos, el juego no puede confirmar tu instalación.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Tienes conexión y el juego sigue instalado.</string>
+  <string name="play_and_earn_rewards_paused_info_support">¿Siguen en pausa después de un día? Contáctanos en Configuración → Ayuda.</string>
   <string name="play_and_earn_not_eligible_info_title">¿Por qué mi dispositivo no cumple los requisitos?</string>
   <string name="play_and_earn_not_eligible_info_body">Cada juego usa una herramienta de seguimiento para confirmar las instalaciones hechas desde Aptoide Games y decide cuáles cumplen los requisitos. Las instalaciones que marcan sus controles de seguridad, por ejemplo desde emuladores o herramientas automatizadas, no cuentan para la campaña.\n\nPuede que otros juegos de Play &amp; Earn sigan disponibles para ti.</string>
   <string name="play_and_earn_waiting_title">Esperando...</string>

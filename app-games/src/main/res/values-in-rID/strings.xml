@@ -367,6 +367,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Pelajari Lebih Lanjut</string>
   <string name="play_and_earn_rewards_paused_info_title">Mengapa hadiah saya dijeda?</string>
   <string name="play_and_earn_rewards_paused_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide Games. Hadiah kampanye ini dimulai setelah alat tersebut mengonfirmasi instalasi Anda, biasanya beberapa menit setelah Anda membuka game pertama kali.\n\nBiarkan game tetap terinstal dan bermainlah seperti biasa. Apa yang Anda lakukan di game selama menunggu tetap dihitung setelah instalasi Anda dikonfirmasi.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Pastikan bahwa:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Anda menginstal game dengan tombol Play &amp; Earn di aplikasi ini. Game yang diinstal dari toko lain, atau yang sudah ada di ponsel Anda, tidak dapat dikonfirmasi.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Anda membuka game dan menyetujui permintaan persetujuan atau privasi yang ditampilkan. Tanpa itu, game tidak dapat mengonfirmasi instalasi Anda.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Anda online dan game masih terinstal.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Masih dijeda setelah sehari? Hubungi kami di Pengaturan → Dukungan.</string>
   <string name="play_and_earn_not_eligible_info_title">Mengapa perangkat saya tidak memenuhi syarat?</string>
   <string name="play_and_earn_not_eligible_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide Games dan menentukan mana yang memenuhi syarat. Instalasi yang ditandai oleh pemeriksaan keamanannya, misalnya dari emulator atau alat otomatis, tidak dihitung untuk kampanye.\n\nGame Play &amp; Earn lainnya mungkin masih tersedia untuk Anda.</string>
   <string name="play_and_earn_waiting_title">Menunggu...</string>
