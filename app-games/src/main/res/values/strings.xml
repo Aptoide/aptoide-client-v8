@@ -625,4 +625,19 @@
   <string name="account_delete_code_body">We sent a 6-digit code to your account\'s email. Enter it to delete your account for good.</string>
   <string name="account_delete_confirm_button">Delete my account</string>
   <string name="account_delete_done_message">Your account was deleted.</string>
+  <string name="appview_about_title">About this game</string>
+  <string name="appview_about_read_more_button">Read more</string>
+  <string name="appview_about_show_less_button">Show less</string>
+  <string name="appview_reviews_title">Ratings &amp; Reviews</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s rating</item>
+    <item quantity="other">%1$s ratings</item>
+  </plurals>
+  <string name="appview_reviews_none_body">No reviews yet.</string>
+  <string name="appview_reviews_see_all_button">See all reviews</string>
+  <string name="appview_review_anonymous">Anonymous</string>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">%d star out of 5</item>
+    <item quantity="other">%d stars out of 5</item>
+  </plurals>
 </resources>
