@@ -180,6 +180,43 @@ internal class PaERefusalsTest {
     assertNull(refusal)
   }
 
+  // AND-982: the 24h wait before a first redeem has a screen of its own.
+  @Test
+  fun `Reads the first-redeem wait as the reason of a redeem limit`() = scenario {
+    m Given "a redeem limit whose reason is the first-redeem wait"
+    val error = httpError(
+      429,
+      """{"detail":{"code":"REDEEM_LIMIT","retry_at":"2026-12-15T14:05:00Z",""" +
+        """"reason":"FIRST_REDEEM_WAIT"}}"""
+    )
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "the reason comes with the code and the retry time"
+    assertEquals(
+      PaERefusal(
+        code = PaERefusalCode.REDEEM_LIMIT,
+        retryAt = Instant.parse("2026-12-15T14:05:00Z"),
+        reason = PaERefusalReason.FIRST_REDEEM_WAIT,
+      ),
+      refusal
+    )
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @ValueSource(strings = [""""SOMETHING_NEW"""", "7", "null", """{"a":1}""", """"""""])
+  fun `A reason the app does not know keeps the refusal`(reason: String) = scenario {
+    m Given "a redeem limit whose reason is $reason"
+    val error = httpError(429, """{"detail":{"code":"REDEEM_LIMIT","reason":$reason}}""")
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "it is still a redeem limit, with no reason"
+    assertEquals(PaERefusal(PaERefusalCode.REDEEM_LIMIT), refusal)
+  }
+
   @Test
   fun `An unreadable retry time keeps the refusal`() = scenario {
     m Given "a too-many-attempts refusal whose retry_at is not a date"

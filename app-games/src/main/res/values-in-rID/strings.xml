@@ -470,6 +470,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Akun Anda dibatasi karena mekanisme anti-penipuan. Hubungi Dukungan di Pengaturan.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda bisa menukar lagi pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percobaan. Coba lagi setelah %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Hadiah Anda segera terbuka</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Penukaran pertama terbuka 24 jam setelah hadiah pertama Anda. Anda bisa menukar dalam:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d j %2$d mnt</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d mnt</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Terus Hasilkan</string>
   <string name="play_and_earn_install_limit_body">Anda telah mencapai batas pemasangan Play &amp; Earn hari ini. Game Anda tetap akan diunduh.</string>
   <string name="play_and_earn_install_limit_body_until">Anda telah mencapai batas pemasangan Play &amp; Earn hari ini. Game Anda tetap akan diunduh. Batas diatur ulang pada %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Email Anda aman bersama kami. Kami hanya menggunakannya untuk mengirimkan hadiah ini.</string>

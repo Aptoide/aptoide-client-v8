@@ -491,6 +491,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">부정 행위 방지 정책에 따라 계정이 제한되었습니다. 설정 &gt; 지원에서 문의하세요.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s부터 다시 사용할 수 있습니다.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">시도 횟수가 너무 많습니다. %1$s 이후에 다시 시도하세요.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">곧 보상을 사용할 수 있습니다</string>
+  <string name="play_and_earn_exchange_first_redeem_body">첫 사용은 첫 보상을 받은 후 24시간이 지나면 가능합니다. 사용 가능까지:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d시간 %2$d분</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d분</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">계속 벌기</string>
   <string name="play_and_earn_install_limit_body">오늘의 Play &amp; Earn 설치 한도에 도달했습니다. 게임은 그대로 다운로드됩니다.</string>
   <string name="play_and_earn_install_limit_body_until">오늘의 Play &amp; Earn 설치 한도에 도달했습니다. 게임은 그대로 다운로드됩니다. 한도는 %1$s에 초기화됩니다.</string>
   <string name="play_and_earn_exchange_success_email_sent">%1$s(으)로 코드를 보냈습니다. 24시간 이내에 받은 편지함을 확인하세요.</string>

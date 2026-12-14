@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import androidx.annotation.StringRes
 import com.aptoide.android.aptoidegames.R
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -31,7 +32,10 @@ fun exchangeLimitBody(
 ): ExchangeErrorBody? {
   val end = retryAt?.takeIf { it.isAfter(now) }
   return when (kind) {
-    ExchangeErrorKind.Limit -> end
+    // A first-redeem wait that cannot draw its card (no end, or one already gone) reads as the
+    // redeem limit it is.
+    ExchangeErrorKind.Limit,
+    ExchangeErrorKind.FirstRedeemWait -> end
       ?.let {
         ExchangeErrorBody(
           text = R.string.play_and_earn_exchange_error_limit_body_until,
@@ -90,8 +94,43 @@ fun exchangeFixedErrorText(kind: ExchangeErrorKind): ExchangeErrorText? = when (
   ExchangeErrorKind.Vpn -> ExchangeErrorText.Vpn
   ExchangeErrorKind.Generic,
   ExchangeErrorKind.Limit,
+  ExchangeErrorKind.FirstRedeemWait,
   ExchangeErrorKind.TooManyAttempts -> null
 }
+
+/**
+ * The time card of the first-redeem wait (AND-982): what is left, and when it ends.
+ * @param endsAt the end as the phone writes it: only the time when it is today.
+ */
+data class FirstRedeemWaitCard(
+  val hours: Long,
+  val minutes: Long,
+  val endsAt: String,
+)
+
+/**
+ * The card for a wait ending at [retryAt]; null when the backend did not say when, or that
+ * moment is already gone. A started minute counts as a whole one: the card never promises
+ * less time than is left, and never shows 0m while the wait is on.
+ */
+fun firstRedeemWaitCard(
+  retryAt: Instant?,
+  now: Instant,
+  zone: ZoneId,
+  locale: Locale,
+): FirstRedeemWaitCard? {
+  val end = retryAt?.takeIf { it.isAfter(now) } ?: return null
+  val millisLeft = Duration.between(now, end).toMillis()
+  val minutesLeft = (millisLeft + MILLIS_PER_MINUTE - 1) / MILLIS_PER_MINUTE
+  return FirstRedeemWaitCard(
+    hours = minutesLeft / MINUTES_PER_HOUR,
+    minutes = minutesLeft % MINUTES_PER_HOUR,
+    endsAt = formatLimitEnd(end, now, zone, locale, timeOnlyToday = true),
+  )
+}
+
+private const val MILLIS_PER_MINUTE = 60_000L
+private const val MINUTES_PER_HOUR = 60L
 
 /**
  * [end] as the phone writes a date and time in [locale] and [zone]: only the time when

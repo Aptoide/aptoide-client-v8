@@ -413,6 +413,77 @@ internal class ExchangeByEmailViewModelTest {
     )
   }
 
+  // AND-982
+  @Test
+  fun `The first-redeem wait shows its own error, with when it ends`() = coScenario {
+    m Given "a redeem refused because the 24h wait after the first reward is not over"
+    val retryAt = "2026-12-15T14:05:00Z"
+    repository.results +=
+      Result.failure(httpError(429, "REDEEM_LIMIT", retryAt, reason = "FIRST_REDEEM_WAIT"))
+
+    m When "the user redeems"
+    val viewModel = viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }
+
+    m Then "it is the first-redeem wait, not the redeem limit"
+    assertEquals(
+      ExchangeEmailUiState.Error(ExchangeErrorKind.FirstRedeemWait, Instant.parse(retryAt)),
+      viewModel.uiState.value
+    )
+  }
+
+  @Test
+  fun `A redeem limit with another reason or none is still the redeem limit`() = coScenario {
+    m Given "redeem limits with no reason, and with one this app does not know"
+    val retryAt = "2026-12-15T14:05:00Z"
+    val failures = listOf(
+      httpError(429, "REDEEM_LIMIT", retryAt),
+      httpError(429, "REDEEM_LIMIT", retryAt, reason = "SOMETHING_NEW"),
+    )
+
+    m When "the user redeems once for each"
+    val shown = failures.map { failure ->
+      repository.results += Result.failure(failure)
+      viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }.uiState.value
+    }
+
+    m Then "both show the redeem limit as before"
+    val limit = ExchangeEmailUiState.Error(ExchangeErrorKind.Limit, Instant.parse(retryAt))
+    assertEquals(listOf(limit, limit), shown)
+  }
+
+  @Test
+  fun `The first-redeem wait is only a redeem limit's reason`() = coScenario {
+    m Given "too many attempts carrying the first-redeem wait reason"
+    repository.results += Result.failure(
+      httpError(429, "TOO_MANY_ATTEMPTS", "2026-12-15T14:05:00Z", reason = "FIRST_REDEEM_WAIT")
+    )
+
+    m When "the user redeems"
+    val viewModel = viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }
+
+    m Then "it is still too many attempts"
+    assertEquals(
+      ExchangeErrorKind.TooManyAttempts,
+      (viewModel.uiState.value as ExchangeEmailUiState.Error).kind
+    )
+  }
+
+  @Test
+  fun `A first-redeem wait gets a new request id`() = coScenario {
+    m Given "a redeem refused by the first-redeem wait, then one that goes through"
+    repository.results += Result.failure(
+      httpError(429, "REDEEM_LIMIT", "2026-12-15T14:05:00Z", reason = "FIRST_REDEEM_WAIT")
+    )
+    val viewModel = viewModel()
+
+    m When "the user redeems twice"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "the second is a new redeem"
+    assertEquals(2, repository.calls.map { it.requestId }.distinct().size)
+  }
+
   @Test
   fun `Only the generic and the VPN errors can be retried`() = coScenario {
     m Given "every kind of redeem error"
@@ -619,14 +690,25 @@ internal class ExchangeByEmailViewModelTest {
       integrityTokens = integrityTokens,
     )
 
-  private fun httpError(status: Int, code: String, retryAt: String? = null) = HttpException(
-    Response.error<Any>(
-      status,
-      (retryAt?.let { """{"detail":{"code":"$code","retry_at":"$it"}}""" }
-        ?: """{"detail":{"code":"$code"}}""")
-        .toResponseBody("application/json".toMediaType())
+  private fun httpError(
+    status: Int,
+    code: String,
+    retryAt: String? = null,
+    reason: String? = null,
+  ): HttpException {
+    val fields = listOfNotNull(
+      """"code":"$code"""",
+      retryAt?.let { """"retry_at":"$it"""" },
+      reason?.let { """"reason":"$it"""" },
     )
-  )
+    return HttpException(
+      Response.error<Any>(
+        status,
+        """{"detail":{${fields.joinToString(",")}}}"""
+          .toResponseBody("application/json".toMediaType())
+      )
+    )
+  }
 
   private companion object {
     const val EMAIL = "user@example.com"
