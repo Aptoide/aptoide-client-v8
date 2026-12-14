@@ -205,7 +205,11 @@ internal class PaERefusalsTest {
   }
 
   @ParameterizedTest(name = "{0}")
-  @ValueSource(strings = [""""SOMETHING_NEW"""", "7", "null", """{"a":1}""", """"""""])
+  @ValueSource(
+    strings = [
+      """"SOMETHING_NEW"""", """"first_redeem_wait"""", "7", "null", """{"a":1}""", """""""",
+    ]
+  )
   fun `A reason the app does not know keeps the refusal`(reason: String) = scenario {
     m Given "a redeem limit whose reason is $reason"
     val error = httpError(429, """{"detail":{"code":"REDEEM_LIMIT","reason":$reason}}""")

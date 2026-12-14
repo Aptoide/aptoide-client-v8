@@ -235,15 +235,65 @@ internal class ExchangeErrorBodyTest {
 
   @Test
   fun `The countdown never shows less time than is left`() = scenario {
-    m Given "waits ending 1 second, 60 seconds and 61 seconds from now"
-    val ends = listOf(1L, 60L, 61L).map { now.plusSeconds(it) }
+    m Given "waits ending 1 second, 60 seconds, 61 seconds and just under an hour from now"
+    val ends = listOf(1_000L, 60_000L, 61_000L, 3_599_500L).map { now.plusMillis(it) }
 
     m When "their cards are made"
     val left = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
       .map { it?.hours to it?.minutes }
 
     m Then "a started minute counts as a whole one, so 0m is never shown while waiting"
-    assertEquals(listOf(0L to 1L, 0L to 1L, 0L to 2L), left)
+    assertEquals(listOf(0 to 1, 0 to 1, 0 to 2, 1 to 0), left)
+  }
+
+  @Test
+  fun `The countdown rolls minutes into hours`() = scenario {
+    m Given "waits of exactly 1 hour, 1 hour and a second, 24 hours, and 24 hours and a second"
+    val ends = listOf(3_600L, 3_601L, 86_400L, 86_401L).map { now.plusSeconds(it) }
+
+    m When "their cards are made"
+    val left = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+      .map { it?.hours to it?.minutes }
+
+    m Then "they are 1h 0m, 1h 1m, 24h 0m and 24h 1m"
+    assertEquals(listOf(1 to 0, 1 to 1, 24 to 0, 24 to 1), left)
+  }
+
+  @Test
+  fun `An end absurdly far away has no card and breaks nothing`() = scenario {
+    m Given "ends a week and a second away, and as far as a date can be written"
+    val ends = listOf(now.plusSeconds(7 * 86_400L + 1), Instant.MAX)
+
+    m When "their cards and the time to the next change are asked for"
+    val cards = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "there are none: the wait is a day, so such an end is not one to count down to"
+    assertEquals(listOf<Any?>(null, null, null, null), cards + waits)
+  }
+
+  @Test
+  fun `The card is looked at again exactly when its minutes change`() = scenario {
+    m Given "waits with 1 ms, a minute, a minute and a millisecond and 2.5 minutes left"
+    val ends = listOf(1L, 60_000L, 60_001L, 150_000L).map { now.plusMillis(it) }
+
+    m When "the time until each card changes is asked for"
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "it is what is left of the minute that has started"
+    assertEquals(listOf<Long?>(1L, 60_000L, 1L, 30_000L), waits)
+  }
+
+  @Test
+  fun `A wait that is over has nothing left to look at`() = scenario {
+    m Given "a wait with no end, one ending now and one already over"
+    val ends = listOf(null, now, now.minusMillis(1))
+
+    m When "the time until each card changes is asked for"
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "there is none"
+    assertEquals(listOf<Long?>(null, null, null), waits)
   }
 
   @Test

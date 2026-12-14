@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +38,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import cm.aptoide.pt.extensions.PreviewDark
@@ -61,7 +65,6 @@ import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 import kotlinx.coroutines.delay
-import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 
@@ -143,8 +146,8 @@ fun ExchangeEmailScreen(
   navigateBack: () -> Unit,
   onSubmit: (email: String) -> Unit,
   onRetry: () -> Unit,
-  onWaitOver: () -> Unit = {},
-  onKeepEarning: () -> Unit = {},
+  onWaitOver: () -> Unit,
+  onKeepEarning: () -> Unit,
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -221,13 +224,10 @@ private fun ExchangeErrorView(
 
     // The anti-fraud answers below have no illustration: the error one is a bug, and these are
     // the rules working, not the app failing.
-    ExchangeErrorKind.Limit -> ErrorView(
-      imageVector = null,
-      onRetryClick = onRetryClick,
-      modifier = modifier,
+    ExchangeErrorKind.Limit -> LimitErrorView(
+      limitText = limitText,
       contentColor = contentColor,
-      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-      subtitle = limitText,
+      modifier = modifier,
     )
 
     ExchangeErrorKind.FirstRedeemWait -> FirstRedeemWaitView(
@@ -240,13 +240,10 @@ private fun ExchangeErrorView(
     )
 
     // Shares the limit's title: "Something went wrong" over "Too many attempts" read wrong.
-    ExchangeErrorKind.TooManyAttempts -> ErrorView(
-      imageVector = null,
-      onRetryClick = onRetryClick,
-      modifier = modifier,
+    ExchangeErrorKind.TooManyAttempts -> LimitErrorView(
+      limitText = limitText,
       contentColor = contentColor,
-      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-      subtitle = limitText,
+      modifier = modifier,
     )
 
     ExchangeErrorKind.BeingChecked -> FixedTextErrorView(
@@ -272,14 +269,29 @@ private fun ExchangeErrorView(
   }
 }
 
+/** A limit's message: no illustration and no Retry, which could not help before it ends. */
+@Composable
+private fun LimitErrorView(
+  limitText: String?,
+  contentColor: Color,
+  modifier: Modifier = Modifier,
+) = ErrorView(
+  imageVector = null,
+  modifier = modifier,
+  contentColor = contentColor,
+  title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
+  subtitle = limitText,
+)
+
 /**
  * The 24h wait before a first redeem (AND-982): why, a card counting down to its end, and a way
- * back to earning. The card follows the clock; when the wait ends while the user is here,
- * [onWaitOver] brings the form back.
+ * back to earning. The card follows the clock, and is brought up to date whenever the screen
+ * is back in front (a timer does not run while the phone sleeps). When the wait ends while the
+ * user is here, [onWaitOver] brings the form back.
  *
- * Without a card (the backend gave no end, or the phone's clock is already past it) this is the
- * redeem limit's own message, [limitText]: a screen that returned to the form at once would
- * only be refused again.
+ * Without a card (the backend gave no usable end, or the phone's clock is already past it)
+ * this is the redeem limit's own message, [limitText]: a screen that returned to the form at
+ * once would only be refused again.
  */
 @Composable
 private fun FirstRedeemWaitView(
@@ -296,87 +308,93 @@ private fun FirstRedeemWaitView(
     firstRedeemWaitCard(retryAt, now, ZoneId.systemDefault(), locale)
   }
   val currentOnWaitOver by rememberUpdatedState(onWaitOver)
-  LaunchedEffect(retryAt) {
-    val end = retryAt?.takeIf { it.isAfter(Instant.now()) } ?: return@LaunchedEffect
-    while (true) {
-      val millisLeft = Duration.between(Instant.now(), end).toMillis()
-      if (millisLeft <= 0) break
-      // Until the minute shown changes: what is left of the one that has started.
-      delay((millisLeft - 1) % MILLIS_PER_MINUTE + 1)
-      if (end.isAfter(Instant.now())) now = Instant.now()
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  LaunchedEffect(retryAt, lifecycle) {
+    // Never had a card: the limit's message stays, and nothing is counted down.
+    if (millisUntilFirstRedeemWaitChanges(retryAt, Instant.now()) == null) return@LaunchedEffect
+    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+      while (true) {
+        val untilChange = millisUntilFirstRedeemWaitChanges(retryAt, Instant.now())
+        if (untilChange == null) {
+          currentOnWaitOver()
+          break
+        }
+        now = Instant.now()
+        delay(untilChange)
+      }
     }
-    currentOnWaitOver()
   }
 
   if (card == null) {
-    ErrorView(
-      imageVector = null,
-      modifier = modifier,
-      contentColor = contentColor,
-      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-      subtitle = limitText,
-    )
+    LimitErrorView(limitText = limitText, contentColor = contentColor, modifier = modifier)
     return
   }
 
-  Column(
-    modifier = modifier.fillMaxWidth(),
-    horizontalAlignment = Alignment.CenterHorizontally,
-  ) {
-    Spacer(modifier = Modifier.weight(1f))
-    Text(
-      modifier = Modifier.padding(horizontal = 32.dp),
-      text = stringResource(R.string.play_and_earn_exchange_first_redeem_title),
-      style = AGTypography.Title,
-      color = contentColor,
-      textAlign = TextAlign.Center,
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-    Text(
-      modifier = Modifier.padding(horizontal = 32.dp),
-      text = stringResource(R.string.play_and_earn_exchange_first_redeem_body),
-      style = AGTypography.DescriptionGames,
-      color = contentColor,
-      textAlign = TextAlign.Center,
-    )
-    Spacer(modifier = Modifier.height(16.dp))
+  Column(modifier = modifier.fillMaxWidth()) {
+    // Scrolls when the text does not fit (long translations, large fonts, small screens), so
+    // the button is always reachable; centred when it does.
     Column(
       modifier = Modifier
-        .border(width = 1.dp, color = Palette.Primary)
-        .padding(horizontal = 24.dp, vertical = 12.dp),
+        .weight(1f)
+        .fillMaxWidth()
+        .verticalScroll(rememberScrollState())
+        .padding(vertical = 16.dp),
+      verticalArrangement = Arrangement.Center,
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       Text(
-        text = if (card.hours > 0) {
-          stringResource(
-            R.string.play_and_earn_exchange_first_redeem_countdown,
-            card.hours.toInt(),
-            card.minutes.toInt(),
-          )
-        } else {
-          stringResource(
-            R.string.play_and_earn_exchange_first_redeem_countdown_minutes,
-            card.minutes.toInt(),
-          )
-        },
+        modifier = Modifier.padding(horizontal = 32.dp),
+        text = stringResource(R.string.play_and_earn_exchange_first_redeem_title),
         style = AGTypography.Title,
-        color = Palette.Primary,
-      )
-      Text(
-        text = card.endsAt,
-        style = AGTypography.SmallGames,
         color = contentColor,
+        textAlign = TextAlign.Center,
+      )
+      Spacer(modifier = Modifier.height(8.dp))
+      Text(
+        modifier = Modifier.padding(horizontal = 32.dp),
+        text = stringResource(R.string.play_and_earn_exchange_first_redeem_body),
+        style = AGTypography.DescriptionGames,
+        color = contentColor,
+        textAlign = TextAlign.Center,
+      )
+      Spacer(modifier = Modifier.height(16.dp))
+      Column(
+        modifier = Modifier
+          .border(width = 1.dp, color = Palette.Primary)
+          .padding(horizontal = 24.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+      ) {
+        Text(
+          text = if (card.hours > 0) {
+            stringResource(
+              R.string.play_and_earn_exchange_first_redeem_countdown,
+              card.hours,
+              card.minutes,
+            )
+          } else {
+            stringResource(
+              R.string.play_and_earn_exchange_first_redeem_countdown_minutes,
+              card.minutes,
+            )
+          },
+          style = AGTypography.Title,
+          color = Palette.Primary,
+        )
+        Text(
+          text = card.endsAt,
+          style = AGTypography.SmallGames,
+          color = contentColor,
+        )
+      }
+      Spacer(modifier = Modifier.height(24.dp))
+      PrimaryButton(
+        onClick = onKeepEarning,
+        modifier = Modifier
+          .padding(horizontal = 16.dp)
+          .fillMaxWidth(),
+        title = stringResource(R.string.play_and_earn_exchange_first_redeem_keep_earning_button),
       )
     }
-    Spacer(modifier = Modifier.height(24.dp))
-    PrimaryButton(
-      onClick = onKeepEarning,
-      modifier = Modifier
-        .padding(horizontal = 16.dp)
-        .fillMaxWidth(),
-      title = stringResource(R.string.play_and_earn_exchange_first_redeem_keep_earning_button),
-    )
-    Spacer(modifier = Modifier.weight(1f))
     Image(
       imageVector = getChessPatternBanner(Palette.Primary),
       contentDescription = null,
@@ -385,8 +403,6 @@ private fun FirstRedeemWaitView(
     )
   }
 }
-
-private const val MILLIS_PER_MINUTE = 60_000L
 
 @Composable
 private fun FixedTextErrorView(
@@ -590,6 +606,8 @@ private fun ExchangeEmailRobuxPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -604,6 +622,8 @@ private fun ExchangeEmailDiamondsPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -621,6 +641,8 @@ private fun ExchangeEmailLimitPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -638,6 +660,8 @@ private fun ExchangeEmailFirstRedeemWaitPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -652,5 +676,7 @@ private fun ExchangeEmailBeingCheckedPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }

@@ -73,10 +73,11 @@ class PaERefusalException(
  * The one parser of Play & Earn refusals. A refusal is the only error of that API whose `detail`
  * is an object:
  * `{"detail": {"code": "REDEEM_LIMIT", "message": "...", "retry_at": "2026-11-20T14:05:00Z"}}`,
- * with an optional `"reason"` ([PaERefusalReason]), on the HTTP status [PaERefusalCode.httpStatus] documents for its code. Every other error (a
- * string or validation-list `detail`, an unknown or missing code, a code on another status, a
- * body that is not JSON, a network failure) is not a refusal and keeps the caller's generic
- * error. Never throws, reads at most [MAX_BODY_BYTES] of the body and does not consume it.
+ * with an optional `"reason"` ([PaERefusalReason]), on the HTTP status
+ * [PaERefusalCode.httpStatus] documents for its code. Every other error (a string or
+ * validation-list `detail`, an unknown or missing code, a code on another status, a body that
+ * is not JSON, a network failure) is not a refusal and keeps the caller's generic error. Never
+ * throws, reads at most [MAX_BODY_BYTES] of the body and does not consume it.
  */
 object PaERefusals {
 

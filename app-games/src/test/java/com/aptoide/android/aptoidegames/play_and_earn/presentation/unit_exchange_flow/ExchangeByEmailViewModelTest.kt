@@ -432,6 +432,23 @@ internal class ExchangeByEmailViewModelTest {
   }
 
   @Test
+  fun `A first-redeem wait without an end is still that wait, and leaving it shows the form`() =
+    coScenario {
+      m Given "a first-redeem wait the backend gave no end for"
+      repository.results +=
+        Result.failure(httpError(429, "REDEEM_LIMIT", reason = "FIRST_REDEEM_WAIT"))
+      val viewModel = viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }
+      val refused = viewModel.uiState.value
+
+      m When "the wait is over"
+      viewModel.resetState()
+
+      m Then "it was the wait with no end, and the form is back"
+      assertEquals(ExchangeEmailUiState.Error(ExchangeErrorKind.FirstRedeemWait, null), refused)
+      assertEquals(ExchangeEmailUiState.Idle, viewModel.uiState.value)
+    }
+
+  @Test
   fun `A redeem limit with another reason or none is still the redeem limit`() = coScenario {
     m Given "redeem limits with no reason, and with one this app does not know"
     val retryAt = "2026-12-15T14:05:00Z"
