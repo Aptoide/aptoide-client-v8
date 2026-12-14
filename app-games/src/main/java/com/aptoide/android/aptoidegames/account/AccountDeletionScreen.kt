@@ -120,6 +120,9 @@ internal fun AccountDeletionContent(
 
       is AccountDeletionUiState.Code -> {
         var code by rememberSaveable { mutableStateOf("") }
+        // A failure is about the code that was sent: typed over, it says nothing of the new one
+        var asked by rememberSaveable { mutableStateOf("") }
+        val failure = uiState.failure.takeIf { code == asked }
         Text(
           text = stringResource(R.string.account_sign_in_code_title),
           style = AGTypography.Title,
@@ -132,16 +135,19 @@ internal fun AccountDeletionContent(
         )
         CodeTextField(
           value = code,
-          isError = uiState.failure == AccountDeletionFailure.WRONG_OR_EXPIRED_CODE,
+          isError = failure == AccountDeletionFailure.WRONG_OR_EXPIRED_CODE,
           onValueChange = { code = it },
           enabled = !uiState.busy,
         )
-        uiState.failure?.let { AccountFailureText(text = stringResource(it.text)) }
+        failure?.let { AccountFailureText(text = stringResource(it.text)) }
         if (uiState.busy) {
           AccountBusy()
         } else {
           PrimaryButton(
-            onClick = { onConfirm(code) },
+            onClick = {
+              asked = code
+              onConfirm(code)
+            },
             modifier = Modifier.fillMaxWidth(),
             enabled = code.length == CODE_LENGTH,
             title = stringResource(R.string.account_delete_confirm_button),
