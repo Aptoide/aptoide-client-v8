@@ -30,8 +30,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
 import cm.aptoide.pt.extensions.PreviewDark
+import cm.aptoide.pt.feature_apps.domain.OwnReview
+import cm.aptoide.pt.feature_apps.domain.OwnReviewState
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Review
 import cm.aptoide.pt.feature_apps.domain.Votes
@@ -39,6 +42,7 @@ import cm.aptoide.pt.feature_apps.presentation.ReviewsUiState
 import com.aptoide.android.aptoidegames.DateUtils
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
+import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryTextButton
 import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
@@ -99,6 +103,10 @@ internal fun RatingsAndReviewsSection(
   onRetry: () -> Unit,
   onSeeAll: () -> Unit,
   modifier: Modifier = Modifier,
+  own: OwnReviewUiState = OwnReviewUiState(),
+  onSignIn: () -> Unit = {},
+  onWrite: () -> Unit = {},
+  onDelete: () -> Unit = {},
 ) {
   val preview = reviewsPreview(reviews)
 
@@ -114,6 +122,7 @@ internal fun RatingsAndReviewsSection(
       color = Palette.White,
     )
     RatingSummary(rating = rating)
+    OwnReviewSlot(own = own, onSignIn = onSignIn, onWrite = onWrite, onDelete = onDelete)
     // A taste of each: the screen with all of them shows them whole
     preview.reviews.forEach { ReviewView(review = it, bodyMaxLines = PREVIEW_BODY_LINES) }
     when (preview.note) {
@@ -287,6 +296,154 @@ internal fun ReviewView(
       color = Palette.White,
       maxLines = bodyMaxLines,
       overflow = TextOverflow.Ellipsis,
+    )
+  }
+}
+
+/**
+ * The reader's place among the reviews: the one they wrote, with the ways to change and
+ * delete it, or the way to write one. Nothing where there is no review writing.
+ */
+@Composable
+private fun OwnReviewSlot(
+  own: OwnReviewUiState,
+  onSignIn: () -> Unit,
+  onWrite: () -> Unit,
+  onDelete: () -> Unit,
+) = when (val state = own.own) {
+  // Nothing to write here, or not known yet: what others wrote is all there is to show
+  OwnReviewState.Unavailable, OwnReviewState.Loading -> Unit
+
+  // Signing in comes first, and brings the reader back here
+  OwnReviewState.SignedOut -> WriteReviewButton(onClick = onSignIn)
+
+  // Unknown too: the form reads the review again, and says so if it cannot
+  OwnReviewState.None, OwnReviewState.Unknown -> WriteReviewButton(onClick = onWrite)
+
+  is OwnReviewState.Written -> OwnReviewCard(
+    review = state.review,
+    deleting = own.deleting,
+    deleteFailed = own.deleteFailed,
+    onEdit = onWrite,
+    onDelete = onDelete,
+  )
+}
+
+@Composable
+private fun WriteReviewButton(onClick: () -> Unit) = PrimarySmallOutlinedButton(
+  modifier = Modifier.fillMaxWidth(),
+  onClick = onClick,
+  title = stringResource(R.string.appview_review_write_button),
+)
+
+@Composable
+private fun OwnReviewCard(
+  review: OwnReview,
+  deleting: Boolean,
+  deleteFailed: Boolean,
+  onEdit: () -> Unit,
+  onDelete: () -> Unit,
+) {
+  var confirms by rememberSaveable { mutableStateOf(false) }
+
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .background(Palette.GreyDark)
+      .padding(all = 16.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    Text(
+      text = stringResource(R.string.appview_review_own_title),
+      style = AGTypography.BodyBold,
+      color = Palette.White,
+    )
+    Stars(filled = review.rating, size = 12.dp)
+    review.title?.let {
+      Text(
+        text = it,
+        style = AGTypography.BodyBold,
+        color = Palette.White,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+    if (review.body.isNotEmpty()) {
+      Text(
+        text = review.body,
+        style = AGTypography.ArticleText,
+        color = Palette.White,
+        maxLines = PREVIEW_BODY_LINES,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+    if (deleteFailed) {
+      Text(
+        text = stringResource(R.string.appview_review_delete_failed_body),
+        style = AGTypography.Body,
+        color = Palette.Error,
+      )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      PrimaryTextButton(
+        modifier = Modifier.weight(1f),
+        onClick = onEdit,
+        enabled = !deleting,
+        text = stringResource(R.string.appview_review_edit_button),
+      )
+      PrimaryTextButton(
+        modifier = Modifier.weight(1f),
+        onClick = { confirms = true },
+        enabled = !deleting,
+        text = stringResource(R.string.appview_review_delete_button),
+      )
+    }
+  }
+
+  if (confirms) {
+    Dialog(onDismissRequest = { confirms = false }) {
+      DeleteReviewDialogContent(
+        onConfirm = {
+          confirms = false
+          onDelete()
+        },
+        onDismiss = { confirms = false },
+      )
+    }
+  }
+}
+
+@Composable
+private fun DeleteReviewDialogContent(
+  onConfirm: () -> Unit,
+  onDismiss: () -> Unit,
+) = Column(
+  modifier = Modifier
+    .fillMaxWidth()
+    .background(Palette.GreyDark)
+    .padding(all = 24.dp),
+  verticalArrangement = Arrangement.spacedBy(16.dp),
+) {
+  Text(
+    text = stringResource(R.string.appview_review_delete_title),
+    style = AGTypography.Title,
+    color = Palette.White,
+  )
+  Text(
+    text = stringResource(R.string.appview_review_delete_body),
+    style = AGTypography.Body,
+    color = Palette.White,
+  )
+  Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    PrimaryTextButton(
+      modifier = Modifier.weight(1f),
+      onClick = onDismiss,
+      text = stringResource(R.string.cancel_button),
+    )
+    PrimaryButton(
+      modifier = Modifier.weight(1f),
+      onClick = onConfirm,
+      title = stringResource(R.string.appview_review_delete_button),
     )
   }
 }

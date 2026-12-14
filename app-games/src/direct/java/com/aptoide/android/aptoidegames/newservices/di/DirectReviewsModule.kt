@@ -4,9 +4,13 @@ import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
 import cm.aptoide.pt.device_api.generated.api.AppsApi
 import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
+import cm.aptoide.pt.feature_account.domain.Authorized
+import cm.aptoide.pt.feature_apps.data.OwnReviewsRepository
 import cm.aptoide.pt.feature_apps.data.ReviewsRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiReviewsDataSource
+import com.aptoide.android.aptoidegames.account.AccountGate
 import com.aptoide.android.aptoidegames.newservices.SurfaceBackend
+import com.aptoide.android.aptoidegames.newservices.SwitchedOwnReviews
 import com.aptoide.android.aptoidegames.newservices.SwitchedReviewsRepository
 import dagger.Module
 import dagger.Provides
@@ -43,4 +47,18 @@ internal object DirectReviewsModule {
     surfaces: SurfaceBackend,
     reviews: Provider<DeviceApiReviewsDataSource>,
   ): ReviewsRepository = SwitchedReviewsRepository(surfaces, reviews::get)
+
+  @Provides
+  @Singleton
+  fun provideOwnReviewsRepository(
+    surfaces: SurfaceBackend,
+    gate: AccountGate,
+    authorized: Authorized,
+    reviews: Provider<DeviceApiReviewsDataSource>,
+  ): OwnReviewsRepository = SwitchedOwnReviews(
+    surfaces = surfaces,
+    gate = gate,
+    authorized = authorized,
+    reviews = reviews::get,
+  )
 }
