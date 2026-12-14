@@ -77,6 +77,55 @@ internal class DataStoreDisplayNamesTest {
   }
 
   @Test
+  fun `A name keeps only what can be seen`() = coScenario { scope ->
+    m Given "names that turn the text around, hide characters, or break the line"
+    val names = names(scope)
+    val typed = listOf(
+      "\u202Eerutpac",
+      "Ma\u200Bri\u2066a\u2069",
+      "Maria\n\tSilva\u00A0 Costa",
+      "\u200E\u200F\u061C",
+    )
+
+    m When "each is chosen"
+    val kept = typed.map {
+      names.choose(it)
+      names.name.first()
+    }
+
+    // Shown beside the names of others, such a name could pass for another's
+    m Then "each is kept as it reads, on one line, and one with nothing to read is no name"
+    assertEquals(
+      listOf(
+        DisplayName.Named("erutpac"),
+        DisplayName.Named("Maria"),
+        DisplayName.Named("Maria Silva Costa"),
+        DisplayName.Anonymous,
+      ),
+      kept,
+    )
+  }
+
+  @Test
+  fun `What joins an emoji or a script is not taken out of a name`() = coScenario { scope ->
+    m Given "a family of joined emoji, a flag spelled in tags, and a Persian word with its joiner"
+    val names = names(scope)
+    val family = "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67"
+    val england = "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65" +
+      "\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F"
+    val persian = "\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645"
+
+    m When "each is chosen"
+    val kept = listOf(family, england, persian).map {
+      names.choose(it)
+      names.name.first()
+    }
+
+    m Then "each is kept whole"
+    assertEquals(listOf(family, england, persian).map { DisplayName.Named(it) }, kept)
+  }
+
+  @Test
   fun `A name longer than the services take is cut to what they take`() = coScenario { scope ->
     m Given "a name of seventy letters"
     val names = names(scope)

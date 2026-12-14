@@ -58,5 +58,7 @@ internal class AccountGate @Inject constructor(
 
   suspend fun names(): DisplayNames? = names.getOrNull()?.takeIf { isOn() }
 
+  // The account that is bound answers "signed out" when it is switched off. A screen has to
+  // tell that from someone who could sign in, so the switch is asked here too
   private suspend fun isOn(): Boolean = surfaces.readsV1(Surface.ACCOUNT)
 }

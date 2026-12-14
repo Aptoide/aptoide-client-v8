@@ -105,7 +105,11 @@ class AuthServiceAccount(
           accepted = accepted,
         )
       }
-      sessions.start(Session(email = challenge.email, tokens = tokens.tokensOf(result)))
+      val session = Session(email = challenge.email, tokens = tokens.tokensOf(result))
+      // A name still here is from a session that ended without a sign out: whoever signs in
+      // now is asked for theirs
+      names.forget()
+      sessions.start(session)
     }
 
   // Both or neither: a name left behind would sign the writes of whoever comes next

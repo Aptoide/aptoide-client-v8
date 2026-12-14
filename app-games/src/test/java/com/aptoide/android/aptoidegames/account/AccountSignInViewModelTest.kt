@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.account
 
 import cm.aptoide.pt.feature_account.domain.Account
 import cm.aptoide.pt.feature_account.domain.AccountFailure
+import cm.aptoide.pt.feature_account.domain.AccountState
 import cm.aptoide.pt.feature_account.domain.CodeChallenge
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.test.fakes.notFaked
@@ -12,6 +13,8 @@ import com.aptoide.android.aptoidegames.newservices.SurfaceBackend
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -29,9 +32,12 @@ internal class AccountSignInViewModelTest {
 
   private class Service : Account by notFaked() {
     val calls = mutableListOf<String>()
-    var codeFailure: AccountFailure? = null
-    var signInFailure: AccountFailure? = null
+    var codeFailure: Exception? = null
+    var signInFailure: Exception? = null
     var gate: CompletableDeferred<Unit>? = null
+    val held = MutableStateFlow<AccountState>(AccountState.SignedOut)
+
+    override val state: Flow<AccountState> = held
 
     override suspend fun requestCode(email: String): CodeChallenge {
       calls += "code:$email"
@@ -47,8 +53,14 @@ internal class AccountSignInViewModelTest {
     }
   }
 
-  private class World(scope: TestScope, bound: Boolean = true) {
-    val service = Service()
+  private class World(
+    scope: TestScope,
+    bound: Boolean = true,
+    signedIn: Boolean = false,
+  ) {
+    val service = Service().apply {
+      if (signedIn) held.value = AccountState.SignedIn("someone@example.com")
+    }
     val events = mutableListOf<Pair<String, Map<String, Any?>?>>()
     val viewModel: AccountSignInViewModel
 
@@ -248,6 +260,142 @@ internal class AccountSignInViewModelTest {
       assertEquals(AccountSignInFailure.TOO_MANY_REQUESTS, refused.failure)
       assertEquals("sign-in:st-1:123456", world.service.calls.last())
       assertEquals(AccountSignInUiState.Done, world.state)
+      // Another try at once would only be refused again
+      m And "the wait had started over"
+      assertEquals(30, refused.resendIn)
+    }
+
+  @Test
+  fun `A new code that fails for the connection can be asked for again at once`() =
+    coScenario { scope ->
+      m Given "the code step after half a minute, and no connection"
+      val world = World(scope)
+      world.viewModel.requestCode("someone@example.com")
+      scope.runCurrent()
+      scope.advanceTimeBy(30_000)
+      scope.runCurrent()
+      world.service.codeFailure = AccountFailure.NoConnection()
+
+      m When "a new code is asked for, and again once the connection is back"
+      world.viewModel.resendCode()
+      scope.runCurrent()
+      val failed = world.state as AccountSignInUiState.Code
+      world.service.codeFailure = null
+      world.viewModel.resendCode()
+      scope.runCurrent()
+
+      m Then "the first says there is no connection without a wait, and the second goes out"
+      assertEquals(AccountSignInFailure.NO_CONNECTION, failed.failure)
+      assertEquals(0, failed.resendIn)
+      assertEquals(3, world.service.calls.size)
+      assertEquals(AccountSignInUiState.Code("someone@example.com", resendIn = 30), world.state)
+    }
+
+  @Test
+  fun `While a code is being checked, a second tap and a new code send nothing`() =
+    coScenario { scope ->
+      m Given "the code step after half a minute, with a code on its way to be checked"
+      val world = World(scope)
+      world.viewModel.requestCode("someone@example.com")
+      scope.runCurrent()
+      scope.advanceTimeBy(30_000)
+      scope.runCurrent()
+      world.service.gate = CompletableDeferred()
+      world.viewModel.submitCode("123456")
+      scope.runCurrent()
+
+      m When "the code is given again, a new one is asked for, and the person goes back"
+      world.viewModel.submitCode("123456")
+      world.viewModel.resendCode()
+      world.viewModel.changeEmail()
+      scope.runCurrent()
+      val waiting = world.state
+
+      // Going back with a request on its way would let its answer land on a step that
+      // never asked for it
+      m Then "one check went out, and the step waits for it"
+      assertEquals(listOf("code:someone@example.com", "sign-in:st-1:123456"), world.service.calls)
+      assertEquals(AccountSignInUiState.Code("someone@example.com", busy = true), waiting)
+    }
+
+  @Test
+  fun `Going back while a new code is on its way waits for it`() = coScenario { scope ->
+    m Given "the code step, with a new code being asked for"
+    val world = World(scope)
+    world.viewModel.requestCode("someone@example.com")
+    scope.runCurrent()
+    scope.advanceTimeBy(30_000)
+    scope.runCurrent()
+    world.service.gate = CompletableDeferred()
+    world.viewModel.resendCode()
+    scope.runCurrent()
+
+    m When "the person goes back before it answers, and again after"
+    world.viewModel.changeEmail()
+    val during = world.state
+    world.service.gate?.complete(Unit)
+    scope.runCurrent()
+    world.viewModel.changeEmail()
+    world.viewModel.submitCode("123456")
+    scope.runCurrent()
+
+    // A late answer must not become the handle of a code asked for another address
+    m Then "the first is ignored, the second leaves the step, and no code can be given there"
+    assertEquals(AccountSignInUiState.Code("someone@example.com", busy = true), during)
+    assertEquals(AccountSignInUiState.Email(), world.state)
+    assertEquals(List(2) { "code:someone@example.com" }, world.service.calls)
+  }
+
+  @Test
+  fun `Each failure of the code step has its own text`() = coScenario { scope ->
+    m Given "each way the code step fails, one of them not the account's own"
+    val failures = mapOf(
+      AccountFailure.WrongOrExpiredCode() to AccountSignInFailure.WRONG_OR_EXPIRED_CODE,
+      AccountFailure.TooManyRequests() to AccountSignInFailure.TOO_MANY_REQUESTS,
+      AccountFailure.NoConnection() to AccountSignInFailure.NO_CONNECTION,
+      AccountFailure.DeliveryFailed() to AccountSignInFailure.DELIVERY_FAILED,
+      AccountFailure.SignedOut() to AccountSignInFailure.UNEXPECTED,
+      AccountFailure.Unavailable() to AccountSignInFailure.UNEXPECTED,
+      AccountFailure.Unexpected() to AccountSignInFailure.UNEXPECTED,
+      IllegalStateException("not the account's") to AccountSignInFailure.UNEXPECTED,
+    )
+    val world = World(scope)
+    world.viewModel.requestCode("someone@example.com")
+    scope.runCurrent()
+
+    m When "a code is given under each"
+    val states = failures.keys.map { failure ->
+      world.service.signInFailure = failure
+      world.viewModel.submitCode("000000")
+      scope.runCurrent()
+      world.state as AccountSignInUiState.Code
+    }
+
+    m Then "each is told as itself, the step takes another code, and nobody signed in"
+    assertEquals(failures.values.toList(), states.map { it.failure })
+    assertEquals(List(failures.size) { false }, states.map { it.busy })
+    assertEquals(emptyList<Pair<String, Map<String, Any?>?>>(), world.events)
+  }
+
+  @Test
+  fun `A failure nobody foresaw at the email step is told, and the step can be tried again`() =
+    coScenario { scope ->
+      m Given "an account that fails in a way that is not its own"
+      val world = World(scope)
+      world.service.codeFailure = IllegalStateException("not the account's")
+
+      m When "an address is given, and again once the account works"
+      world.viewModel.requestCode("someone@example.com")
+      scope.runCurrent()
+      val failed = world.state
+      world.service.codeFailure = null
+      world.viewModel.requestCode("someone@example.com")
+      scope.runCurrent()
+
+      // Left uncaught it would bring the app down, with the step busy for good
+      m Then "the first says something went wrong, and the second moves on"
+      assertEquals(AccountSignInUiState.Email(failure = AccountSignInFailure.UNEXPECTED), failed)
+      assertEquals(AccountSignInUiState.Code("someone@example.com", resendIn = 30), world.state)
     }
 
   @Test
@@ -257,31 +405,65 @@ internal class AccountSignInViewModelTest {
     world.viewModel.requestCode("someone@example.com")
     scope.runCurrent()
 
-    m When "the person goes back to change the address, and time passes"
+    m When "the person goes back, time passes, and another address is given"
     world.viewModel.changeEmail()
     scope.advanceTimeBy(60_000)
     scope.runCurrent()
+    val back = world.state
+    world.viewModel.submitCode("123456")
+    world.viewModel.resendCode()
+    scope.runCurrent()
+    val callsOnEmailStep = world.service.calls.size
+    world.viewModel.requestCode("other@example.com")
+    scope.runCurrent()
+    val again = world.state
+    world.viewModel.submitCode("123456")
+    scope.runCurrent()
 
-    m Then "the screen is on the email step, and stays there"
-    assertEquals(AccountSignInUiState.Email(), world.state)
+    m Then "the screen went to the email step and stayed, and no code could be given there"
+    assertEquals(AccountSignInUiState.Email(), back)
+    assertEquals(1, callsOnEmailStep)
+    m And "the new address has its own wait, and its code goes with its own state"
+    assertEquals(AccountSignInUiState.Code("other@example.com", resendIn = 30), again)
+    assertEquals("sign-in:st-2:123456", world.service.calls.last())
   }
 
   @Test
-  fun `Where there is no account, the email step fails without a call`() = coScenario { scope ->
-    m Given "a build that binds no account, reached all the same"
+  fun `Where there is no account, the screen leaves and sends nothing`() = coScenario { scope ->
+    m Given "a build that binds no account, whose sign-in screen was reached all the same"
     val world = World(scope, bound = false)
 
-    m When "an address is given"
+    m When "it opens, and an address is given"
+    scope.runCurrent()
+    val opened = world.state
     world.viewModel.requestCode("someone@example.com")
     scope.runCurrent()
 
-    m Then "the step fails, and nothing was sent"
-    assertEquals(
-      AccountSignInUiState.Email(failure = AccountSignInFailure.UNEXPECTED),
-      world.state,
-    )
+    // Any app can send this activity a route: the screen must not stay where it has no use
+    m Then "the screen is done at once, and nothing was sent"
+    assertEquals(AccountSignInUiState.Done, opened)
+    assertEquals(AccountSignInUiState.Done, world.state)
     assertEquals(emptyList<String>(), world.service.calls)
+    assertEquals(emptyList<Pair<String, Map<String, Any?>?>>(), world.events)
   }
+
+  @Test
+  fun `Someone signed in already has nothing to do on the sign-in screen`() =
+    coScenario { scope ->
+      m Given "someone signed in, whose sign-in screen was reached all the same"
+      val world = World(scope, signedIn = true)
+
+      m When "it opens, and an address is given"
+      scope.runCurrent()
+      world.viewModel.requestCode("other@example.com")
+      scope.runCurrent()
+
+      // A second sign-in would put another person's session over this one
+      m Then "the screen is done at once, no code is asked for, and no event says signed in"
+      assertEquals(AccountSignInUiState.Done, world.state)
+      assertEquals(emptyList<String>(), world.service.calls)
+      assertEquals(emptyList<Pair<String, Map<String, Any?>?>>(), world.events)
+    }
 
   @Test
   fun `What the screen holds does not print the address`() = coScenario {

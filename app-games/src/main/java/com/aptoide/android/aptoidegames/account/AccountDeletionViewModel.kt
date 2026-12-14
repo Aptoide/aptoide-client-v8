@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.feature_account.domain.AccountFailure
 import cm.aptoide.pt.feature_account.domain.DeletionChallenge
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Why a step of deleting the account did not go through. The screen has a text for each. */
 internal enum class AccountDeletionFailure {
@@ -17,7 +19,6 @@ internal enum class AccountDeletionFailure {
   DELIVERY_FAILED,
   WRONG_OR_EXPIRED_CODE,
   NO_CONNECTION,
-  SIGNED_OUT,
   UNEXPECTED,
 }
 
@@ -34,8 +35,14 @@ internal sealed interface AccountDeletionUiState {
     val failure: AccountDeletionFailure? = null,
   ) : AccountDeletionUiState
 
-  /** The account is gone: the screen leaves. */
+  /** The account is gone: the screen says so and leaves. */
   data object Done : AccountDeletionUiState
+
+  /** The session ended on the way: the screen says so and leaves. There is no one to delete. */
+  data object SignedOut : AccountDeletionUiState
+
+  /** Nobody was signed in when the screen opened: it leaves without a word. */
+  data object Closed : AccountDeletionUiState
 }
 
 /**
@@ -52,6 +59,16 @@ internal class AccountDeletionViewModel @Inject constructor(
 
   private var challenge: DeletionChallenge? = null
 
+  init {
+    // Only someone signed in has an account to delete. Reached any other way, the screen
+    // leaves
+    viewModelScope.launch {
+      if (gate.state.first() !is AccountUiState.SignedIn) {
+        state.value = AccountDeletionUiState.Closed
+      }
+    }
+  }
+
   fun requestCode() {
     val step = state.value as? AccountDeletionUiState.Explain ?: return
     if (step.busy) return
@@ -60,8 +77,12 @@ internal class AccountDeletionViewModel @Inject constructor(
       try {
         challenge = account().requestDeletion()
         state.value = AccountDeletionUiState.Code()
-      } catch (e: AccountFailure) {
-        state.value = AccountDeletionUiState.Explain(failure = e.toDeletionFailure())
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        state.value = e.toDeletionFailure()
+          ?.let { AccountDeletionUiState.Explain(failure = it) }
+          ?: AccountDeletionUiState.SignedOut
       }
     }
   }
@@ -75,22 +96,26 @@ internal class AccountDeletionViewModel @Inject constructor(
       try {
         account().confirmDeletion(challenge, code)
         state.value = AccountDeletionUiState.Done
-      } catch (e: AccountFailure) {
-        state.value = AccountDeletionUiState.Code(failure = e.toDeletionFailure())
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        state.value = e.toDeletionFailure()
+          ?.let { AccountDeletionUiState.Code(failure = it) }
+          ?: AccountDeletionUiState.SignedOut
       }
     }
   }
 
   private suspend fun account() = gate.account() ?: throw AccountFailure.Unavailable()
 
-  private fun AccountFailure.toDeletionFailure() = when (this) {
+  // What the step can be tried again after. Null when the session is gone: no try will do.
+  // An account answers with its own failures; anything else is one nobody foresaw
+  private fun Exception.toDeletionFailure(): AccountDeletionFailure? = when (this) {
+    is AccountFailure.SignedOut -> null
     is AccountFailure.TooManyRequests -> AccountDeletionFailure.TOO_MANY_REQUESTS
     is AccountFailure.DeliveryFailed -> AccountDeletionFailure.DELIVERY_FAILED
     is AccountFailure.WrongOrExpiredCode -> AccountDeletionFailure.WRONG_OR_EXPIRED_CODE
     is AccountFailure.NoConnection -> AccountDeletionFailure.NO_CONNECTION
-    is AccountFailure.SignedOut -> AccountDeletionFailure.SIGNED_OUT
-    is AccountFailure.InvalidEmail,
-    is AccountFailure.Unavailable,
-    is AccountFailure.Unexpected -> AccountDeletionFailure.UNEXPECTED
+    else -> AccountDeletionFailure.UNEXPECTED
   }
 }

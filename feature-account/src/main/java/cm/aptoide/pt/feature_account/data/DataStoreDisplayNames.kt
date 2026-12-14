@@ -29,7 +29,7 @@ class DataStoreDisplayNames(private val dataStore: DataStore<Preferences>) : Dis
     }
 
   override suspend fun choose(name: String?) {
-    val kept = name?.trim()?.takeIf { it.isNotEmpty() }?.cutAt(DisplayName.MAX_LENGTH)
+    val kept = name?.readable()?.takeIf { it.isNotEmpty() }?.cutAt(DisplayName.MAX_LENGTH)
     dataStore.edit {
       it[ASKED] = true
       if (kept != null) it[NAME] = kept else it.remove(NAME)
@@ -43,6 +43,22 @@ class DataStoreDisplayNames(private val dataStore: DataStore<Preferences>) : Dis
     }
   }
 
+  // A name is shown beside the names of others, so it holds only what can be seen: one that
+  // turned the direction of the text, or hid characters inside it, could pass for another's.
+  // What joins an emoji or a script stays
+  private fun String.readable(): String {
+    val spaced = replace(SPACE, " ")
+    return buildString {
+      spaced.codePoints().forEach { if (!it.isHidden()) appendCodePoint(it) }
+    }.trim()
+  }
+
+  private fun Int.isHidden(): Boolean = when (Character.getType(this).toByte()) {
+    Character.CONTROL, Character.SURROGATE -> true
+    Character.FORMAT -> this != ZERO_WIDTH_JOINER && this != ZERO_WIDTH_NON_JOINER && this !in TAGS
+    else -> false
+  }
+
   // By characters and not by `Char`s, as the services count: a cut in the middle of an
   // emoji would leave half of one
   private fun String.cutAt(characters: Int): String =
@@ -52,5 +68,13 @@ class DataStoreDisplayNames(private val dataStore: DataStore<Preferences>) : Dis
   private companion object {
     val NAME = stringPreferencesKey("display_name")
     val ASKED = booleanPreferencesKey("display_name_asked")
+
+    // Any run of space, of whatever kind, a line break included
+    val SPACE = Regex("[\\s\\p{Z}]+")
+    const val ZERO_WIDTH_NON_JOINER = 0x200C
+    const val ZERO_WIDTH_JOINER = 0x200D
+
+    // The letters of the flags of regions, as of England
+    val TAGS = 0xE0020..0xE007F
   }
 }

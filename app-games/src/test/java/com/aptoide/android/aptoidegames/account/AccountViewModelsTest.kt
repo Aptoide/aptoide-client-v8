@@ -33,8 +33,8 @@ internal class AccountViewModelsTest {
     val calls = mutableListOf<String>()
     val held = MutableStateFlow<AccountState>(AccountState.SignedIn("someone@example.com"))
     var signOutFailure: Exception? = null
-    var deletionFailure: AccountFailure? = null
-    var confirmFailure: AccountFailure? = null
+    var deletionFailure: Exception? = null
+    var confirmFailure: Exception? = null
 
     override val state: Flow<AccountState> = held
 
@@ -61,8 +61,13 @@ internal class AccountViewModelsTest {
     val held = MutableStateFlow<DisplayName>(DisplayName.NotAsked)
     override val name: Flow<DisplayName> = held
 
+    var failure: Exception? = null
+
+    // As the store does: nothing but space is no name
     override suspend fun choose(name: String?) {
-      held.value = name?.let { DisplayName.Named(it) } ?: DisplayName.Anonymous
+      failure?.let { throw it }
+      val kept = name?.trim()?.takeIf { it.isNotEmpty() }
+      held.value = kept?.let { DisplayName.Named(it) } ?: DisplayName.Anonymous
     }
 
     override suspend fun forget() {
@@ -70,8 +75,8 @@ internal class AccountViewModelsTest {
     }
   }
 
-  private class World(scope: TestScope, on: Boolean = true) {
-    val service = Service()
+  private class World(scope: TestScope, on: Boolean = true, signedIn: Boolean = true) {
+    val service = Service().apply { if (!signedIn) held.value = AccountState.SignedOut }
     val names = Names()
     val gate: AccountGate
 
@@ -138,17 +143,36 @@ internal class AccountViewModelsTest {
     scope.runCurrent()
     val before = viewModel.displayName.value
 
-    m When "a name is chosen, and then none"
+    m When "a name is chosen, then an empty one as the dialog saves it, then one that fails"
     viewModel.chooseName("Maria")
     scope.runCurrent()
     val named = viewModel.displayName.value
-    viewModel.chooseName(null)
+    viewModel.chooseName("")
+    scope.runCurrent()
+    val emptied = viewModel.displayName.value
+    world.names.failure = IOException("disk")
+    viewModel.chooseName("Rita")
     scope.runCurrent()
 
-    m Then "the screen is told each"
+    m Then "the screen is told each, and the empty one is an answer: anonymous"
     assertEquals(DisplayName.NotAsked, before)
     assertEquals(DisplayName.Named("Maria"), named)
+    assertEquals(DisplayName.Anonymous, emptied)
+    // Left uncaught, a full disk would bring the app down from a dialog
+    m And "the one that could not be kept changes nothing, without a crash"
     assertEquals(DisplayName.Anonymous, viewModel.displayName.value)
+  }
+
+  @Test
+  fun `Who is signed in does not print their address`() = coScenario {
+    m Given "the state of someone signed in"
+    val state = AccountUiState.SignedIn("someone@example.com")
+
+    m When "it is printed"
+    val printed = state.toString()
+
+    m Then "the address is not in it"
+    assertEquals(false, printed.contains("someone"))
   }
 
   @Test
@@ -201,8 +225,9 @@ internal class AccountViewModelsTest {
         AccountFailure.TooManyRequests() to AccountDeletionFailure.TOO_MANY_REQUESTS,
         AccountFailure.DeliveryFailed() to AccountDeletionFailure.DELIVERY_FAILED,
         AccountFailure.NoConnection() to AccountDeletionFailure.NO_CONNECTION,
-        AccountFailure.SignedOut() to AccountDeletionFailure.SIGNED_OUT,
         AccountFailure.Unexpected() to AccountDeletionFailure.UNEXPECTED,
+        AccountFailure.Unavailable() to AccountDeletionFailure.UNEXPECTED,
+        IllegalStateException("not the account's") to AccountDeletionFailure.UNEXPECTED,
       )
       val world = World(scope)
       val viewModel = AccountDeletionViewModel(world.gate)
@@ -242,5 +267,99 @@ internal class AccountViewModelsTest {
       refused,
     )
     assertEquals(AccountDeletionUiState.Done, viewModel.uiState.value)
+  }
+
+  @Test
+  fun `Each failure of the deletion code is told, and the step takes another`() =
+    coScenario { scope ->
+      m Given "the code step, and each way confirming fails short of losing the session"
+      val failures = mapOf(
+        AccountFailure.TooManyRequests() to AccountDeletionFailure.TOO_MANY_REQUESTS,
+        AccountFailure.NoConnection() to AccountDeletionFailure.NO_CONNECTION,
+        IllegalStateException("not the account's") to AccountDeletionFailure.UNEXPECTED,
+      )
+      val world = World(scope)
+      val viewModel = AccountDeletionViewModel(world.gate)
+      viewModel.requestCode()
+      scope.runCurrent()
+
+      m When "the code is given under each"
+      val states = failures.keys.map { failure ->
+        world.service.confirmFailure = failure
+        viewModel.confirm("654321")
+        scope.runCurrent()
+        viewModel.uiState.value
+      }
+
+      m Then "each stays on the code step with its own failure"
+      assertEquals(failures.values.map { AccountDeletionUiState.Code(failure = it) }, states)
+    }
+
+  @Test
+  fun `A session that ends on the way leaves the deletion, at either step`() =
+    coScenario { scope ->
+      m Given "someone on the explanation and someone on the code step, both signed out since"
+      val asking = World(scope)
+      val confirming = World(scope)
+      val onExplain = AccountDeletionViewModel(asking.gate)
+      val onCode = AccountDeletionViewModel(confirming.gate)
+      onCode.requestCode()
+      scope.runCurrent()
+      asking.service.deletionFailure = AccountFailure.SignedOut()
+      confirming.service.confirmFailure = AccountFailure.SignedOut()
+
+      m When "one asks for the code and the other gives it"
+      onExplain.requestCode()
+      onCode.confirm("654321")
+      scope.runCurrent()
+
+      // With no session no try can work: a step that only said so would hold them there
+      m Then "both screens leave, saying the session ended, and neither can be tried again"
+      assertEquals(AccountDeletionUiState.SignedOut, onExplain.uiState.value)
+      assertEquals(AccountDeletionUiState.SignedOut, onCode.uiState.value)
+      onExplain.requestCode()
+      onCode.confirm("654321")
+      scope.runCurrent()
+      assertEquals(listOf("delete"), asking.service.calls)
+      assertEquals(listOf("delete", "confirm:del-1:654321"), confirming.service.calls)
+    }
+
+  @Test
+  fun `Nobody signed in, or no account, closes the deletion without a word`() =
+    coScenario { scope ->
+      m Given "the deletion screen reached by someone signed out, and with the account off"
+      val signedOut = AccountDeletionViewModel(World(scope, signedIn = false).gate)
+      val off = World(scope, on = false)
+      val unavailable = AccountDeletionViewModel(off.gate)
+
+      m When "each opens, and a code is asked for"
+      scope.runCurrent()
+      signedOut.requestCode()
+      unavailable.requestCode()
+      scope.runCurrent()
+
+      // Any app can send this activity a route: there is no account here to delete
+      m Then "both are closed, and nothing was asked of the account"
+      assertEquals(AccountDeletionUiState.Closed, signedOut.uiState.value)
+      assertEquals(AccountDeletionUiState.Closed, unavailable.uiState.value)
+      assertEquals(emptyList<String>(), off.service.calls)
+    }
+
+  @Test
+  fun `While a deletion step is on its way a second tap sends nothing`() = coScenario { scope ->
+    m Given "the explanation"
+    val world = World(scope)
+    val viewModel = AccountDeletionViewModel(world.gate)
+
+    m When "the code is asked for twice at once, and then given twice at once"
+    viewModel.requestCode()
+    viewModel.requestCode()
+    scope.runCurrent()
+    viewModel.confirm("654321")
+    viewModel.confirm("654321")
+    scope.runCurrent()
+
+    m Then "one of each went out"
+    assertEquals(listOf("delete", "confirm:del-1:654321"), world.service.calls)
   }
 }

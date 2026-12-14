@@ -71,9 +71,12 @@ private fun DisplayNameDialogContent(
     OutlinedTextField(
       modifier = Modifier.fillMaxWidth(),
       value = name,
-      // By characters, as the services count them: an emoji is one
+      // By characters, as the services count them: an emoji is one. What is pasted too
+      // long is kept up to the limit
       onValueChange = { typed ->
-        if (typed.codePointCount(0, typed.length) <= DisplayName.MAX_LENGTH) name = typed
+        val characters = typed.codePointCount(0, typed.length)
+        name = if (characters <= DisplayName.MAX_LENGTH) typed
+        else typed.substring(0, typed.offsetByCodePoints(0, DisplayName.MAX_LENGTH))
       },
       singleLine = true,
       shape = RectangleShape,
@@ -105,8 +108,9 @@ private fun DisplayNameDialogContent(
 internal fun DisplayName?.label(): String = when (this) {
   is DisplayName.Named -> name
   DisplayName.Anonymous -> stringResource(R.string.account_settings_display_name_anonymous_body)
-  DisplayName.NotAsked, null ->
-    stringResource(R.string.account_settings_display_name_not_set_body)
+  DisplayName.NotAsked -> stringResource(R.string.account_settings_display_name_not_set_body)
+  // Not read yet: nothing, and not a "not set" that the next frame takes back
+  null -> ""
 }
 
 @PreviewDark

@@ -94,15 +94,23 @@ private fun AccountSignInScreen(
   LaunchedEffect(uiState) {
     if (uiState == AccountSignInUiState.Done) navigateBack()
   }
-  // The system's back does what the arrow does: from the code to the address
-  BackHandler(enabled = uiState is AccountSignInUiState.Code, onBack = viewModel::changeEmail)
+  // Back goes a step at a time: from the code to the address, from the address to the choice
+  // where there was one, and from there out. The system's back does what the arrow does
+  val onCodeStep = uiState is AccountSignInUiState.Code
+  val onIdleEmailStep = (uiState as? AccountSignInUiState.Email)?.busy == false
+  val backToChoice = offersGoogle && byEmail && onIdleEmailStep
+  val back = {
+    when {
+      onCodeStep -> viewModel.changeEmail()
+      backToChoice -> byEmail = false
+      else -> navigateBack()
+    }
+  }
+  BackHandler(enabled = onCodeStep || backToChoice, onBack = back)
 
   Column(modifier = Modifier.fillMaxSize()) {
     AppGamesTopBar(
-      navigateBack = {
-        // Back from the code goes to the address, and from there out
-        if (uiState is AccountSignInUiState.Code) viewModel.changeEmail() else navigateBack()
-      },
+      navigateBack = back,
       title = stringResource(R.string.account_sign_in_title),
     )
     if (byEmail) {

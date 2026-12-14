@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.feature_account.domain.DisplayName
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -12,6 +11,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Who is signed in to the Aptoide account, the name their writes are signed with, and the
@@ -47,6 +47,14 @@ internal class AccountViewModel @Inject constructor(
 
   /** Keeps [name] as the one writes are signed with; null or blank for none. */
   fun chooseName(name: String?) {
-    viewModelScope.launch { gate.names()?.choose(name) }
+    viewModelScope.launch {
+      try {
+        gate.names()?.choose(name)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        // Not kept: the name stays what it was, as the screen goes on showing
+      }
+    }
   }
 }

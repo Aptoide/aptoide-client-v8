@@ -36,7 +36,8 @@ fun CodeTextField(
   OutlinedTextField(
     modifier = modifier.fillMaxWidth(),
     value = value,
-    onValueChange = { typed -> onValueChange(typed.filter(Char::isDigit).take(length)) },
+    // The ten digits a code is made of, and not those of other scripts
+    onValueChange = { typed -> onValueChange(typed.filter { it in '0'..'9' }.take(length)) },
     enabled = enabled,
     singleLine = true,
     isError = isError,

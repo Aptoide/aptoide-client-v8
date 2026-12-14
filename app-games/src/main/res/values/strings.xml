@@ -584,7 +584,6 @@
   <string name="native_ad_title">Sponsored</string>
   <string name="native_ad_badge" translatable="false">AD</string>
   <string name="account_sign_in_title">Sign in</string>
-  <string name="account_sign_in_body">Sign in to write reviews and comments.</string>
   <string name="account_sign_in_play_and_earn_body">Sign in to write reviews and comments, or to earn rewards with Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Continue with email</string>
   <string name="account_sign_in_google_body">Google sign-in is for Play &amp; Earn rewards.</string>
@@ -610,6 +609,7 @@
   <string name="account_settings_sign_in_button">Sign in</string>
   <string name="account_settings_email_sign_in_button">Sign in with email</string>
   <string name="account_settings_title">Aptoide account</string>
+  <string name="account_settings_manage_title">Manage account</string>
   <string name="account_settings_display_name_title">Display name</string>
   <string name="account_settings_display_name_anonymous_body">Anonymous</string>
   <string name="account_settings_display_name_not_set_body">Not set</string>

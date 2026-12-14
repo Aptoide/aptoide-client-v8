@@ -390,7 +390,7 @@ fun SettingsViewContent(
       if (accountSection.managesAccount) {
         SettingsSectionDivider()
         SettingsSection(
-          title = stringResource(R.string.account_settings_title)
+          title = stringResource(R.string.account_settings_manage_title)
         ) {
           Column(
             modifier = Modifier.padding(horizontal = 16.dp),

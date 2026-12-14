@@ -6,14 +6,16 @@ import cm.aptoide.pt.feature_account.domain.AccountFailure
 import cm.aptoide.pt.feature_account.domain.CodeChallenge
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Why a step of signing in did not go through. The screen has a text for each. */
 internal enum class AccountSignInFailure {
@@ -66,6 +68,14 @@ internal class AccountSignInViewModel @Inject constructor(
   private var challenge: CodeChallenge? = null
   private var countdown: Job? = null
 
+  init {
+    // Only someone signed out has anything to do here. Reached any other way (the account
+    // off, or someone signed in already), the screen leaves
+    viewModelScope.launch {
+      if (gate.state.first() != AccountUiState.SignedOut) state.value = AccountSignInUiState.Done
+    }
+  }
+
   fun requestCode(email: String) {
     val step = state.value as? AccountSignInUiState.Email ?: return
     if (step.busy) return
@@ -76,7 +86,9 @@ internal class AccountSignInViewModel @Inject constructor(
         challenge = sent
         state.value = AccountSignInUiState.Code(email = sent.email)
         startCountdown()
-      } catch (e: AccountFailure) {
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
         state.value = AccountSignInUiState.Email(failure = e.toSignInFailure())
       }
     }
@@ -94,7 +106,9 @@ internal class AccountSignInViewModel @Inject constructor(
         // That it happened, and nothing of who: no address, no code
         analytics.logEvent(name = SIGNED_IN_EVENT, params = emptyMap())
         state.value = AccountSignInUiState.Done
-      } catch (e: AccountFailure) {
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
         update { it.copy(busy = false, failure = e.toSignInFailure()) }
       }
     }
@@ -110,15 +124,23 @@ internal class AccountSignInViewModel @Inject constructor(
         challenge = account().requestCode(step.email)
         update { it.copy(busy = false) }
         startCountdown()
-      } catch (e: AccountFailure) {
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
         update { it.copy(busy = false, failure = e.toSignInFailure()) }
+        // Asked too often: another try at once would only be refused again
+        if (e is AccountFailure.TooManyRequests) startCountdown()
       }
     }
   }
 
-  /** Back to the address, to give another. */
+  /**
+   * Back to the address, to give another. Not while a request is on its way: its answer
+   * would land on a step that never asked for it.
+   */
   fun changeEmail() {
-    if (state.value !is AccountSignInUiState.Code) return
+    val step = state.value as? AccountSignInUiState.Code ?: return
+    if (step.busy) return
     countdown?.cancel()
     challenge = null
     state.value = AccountSignInUiState.Email()
@@ -140,15 +162,14 @@ internal class AccountSignInViewModel @Inject constructor(
   private fun update(change: (AccountSignInUiState.Code) -> AccountSignInUiState.Code) =
     state.update { if (it is AccountSignInUiState.Code) change(it) else it }
 
-  private fun AccountFailure.toSignInFailure() = when (this) {
+  // An account answers with its own failures; anything else is one nobody foresaw
+  private fun Exception.toSignInFailure() = when (this) {
     is AccountFailure.InvalidEmail -> AccountSignInFailure.INVALID_EMAIL
     is AccountFailure.TooManyRequests -> AccountSignInFailure.TOO_MANY_REQUESTS
     is AccountFailure.DeliveryFailed -> AccountSignInFailure.DELIVERY_FAILED
     is AccountFailure.WrongOrExpiredCode -> AccountSignInFailure.WRONG_OR_EXPIRED_CODE
     is AccountFailure.NoConnection -> AccountSignInFailure.NO_CONNECTION
-    is AccountFailure.SignedOut,
-    is AccountFailure.Unavailable,
-    is AccountFailure.Unexpected -> AccountSignInFailure.UNEXPECTED
+    else -> AccountSignInFailure.UNEXPECTED
   }
 
   private companion object {

@@ -38,6 +38,33 @@ internal class SettingsAccountSectionTest {
   }
 
   @Test
+  fun `For someone with a wallet, Play & Earn being shown or not changes nothing`() = scenario {
+    m Given "a wallet signed in, under each state of the account"
+    val accounts = listOf(AccountUiState.Unavailable, AccountUiState.SignedOut, signedIn)
+
+    m When "the section is decided with Play & Earn hidden, and with it shown"
+    val hidden = accounts.map { settingsAccountSection(wallet, it, showsPlayAndEarn = false) }
+    val shown = accounts.map { settingsAccountSection(wallet, it, showsPlayAndEarn = true) }
+
+    // The card of Play & Earn is for whoever has no wallet yet
+    m Then "they are the same: the wallet, the email offer or the address, and never a card"
+    assertEquals(shown, hidden)
+    assertEquals(
+      listOf(
+        SettingsAccountSection(wallet = wallet, canSignOut = true),
+        SettingsAccountSection(wallet = wallet, offersEmailSignIn = true, canSignOut = true),
+        SettingsAccountSection(
+          wallet = wallet,
+          accountEmail = "maria@example.com",
+          managesAccount = true,
+          canSignOut = true,
+        ),
+      ),
+      hidden,
+    )
+  }
+
+  @Test
   fun `Signed out of both, one card leads to the one sign-in screen`() = scenario {
     m Given "an account that is there, and nobody signed in to anything"
 

@@ -40,11 +40,22 @@ fun accountDeletionScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytic
   val viewModel = hiltViewModel<AccountDeletionViewModel>()
   val uiState by viewModel.uiState.collectAsState()
   val deleted = stringResource(R.string.account_delete_done_message)
+  val signedOut = stringResource(R.string.account_failure_signed_out_body)
 
   LaunchedEffect(uiState) {
-    if (uiState == AccountDeletionUiState.Done) {
-      showSnack(deleted)
-      navigateBack()
+    when (uiState) {
+      AccountDeletionUiState.Done -> {
+        showSnack(deleted)
+        navigateBack()
+      }
+
+      AccountDeletionUiState.SignedOut -> {
+        showSnack(signedOut)
+        navigateBack()
+      }
+
+      AccountDeletionUiState.Closed -> navigateBack()
+      is AccountDeletionUiState.Explain, is AccountDeletionUiState.Code -> Unit
     }
   }
 
@@ -138,7 +149,9 @@ internal fun AccountDeletionContent(
         }
       }
 
-      AccountDeletionUiState.Done -> AccountBusy()
+      AccountDeletionUiState.Done,
+      AccountDeletionUiState.SignedOut,
+      AccountDeletionUiState.Closed -> AccountBusy()
     }
   }
 }
@@ -149,7 +162,6 @@ internal val AccountDeletionFailure.text: Int
     AccountDeletionFailure.DELIVERY_FAILED -> R.string.account_failure_delivery_failed_body
     AccountDeletionFailure.WRONG_OR_EXPIRED_CODE -> R.string.account_failure_wrong_code_body
     AccountDeletionFailure.NO_CONNECTION -> R.string.account_failure_no_connection_body
-    AccountDeletionFailure.SIGNED_OUT -> R.string.account_failure_signed_out_body
     AccountDeletionFailure.UNEXPECTED -> R.string.account_failure_unexpected_body
   }
 
