@@ -6,9 +6,13 @@ import cm.aptoide.pt.device_api.paging.PagedList
 import cm.aptoide.pt.feature_apps.data.ReviewsRepository
 import cm.aptoide.pt.feature_apps.domain.Review
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -30,18 +34,27 @@ data class ReviewsUiState(
  *
  * Reviews are an addition to the app: a read of them that fails says so in their own place
  * and never fails the screen of the app.
+ *
+ * [changes] names the apps whose reviews the reader has just changed: the list of this one
+ * is then read again from its first page, as the reader's review may be in it, or out of it.
  */
 class ReviewsViewModel(
   private val packageName: String,
   private val repository: ReviewsRepository?,
+  changes: Flow<String> = emptyFlow(),
 ) : ViewModel() {
 
   private val viewModelState = MutableStateFlow<ReviewsUiState?>(null)
   val uiState: StateFlow<ReviewsUiState?> = viewModelState.asStateFlow()
 
   private var paged: PagedList<Review>? = null
+  private var more: Job? = null
+  private var again: Job? = null
 
   init {
+    viewModelScope.launch {
+      changes.filter { it == packageName }.collect { readAgain() }
+    }
     viewModelScope.launch {
       val pager = try {
         repository?.reviewsOf(packageName)
@@ -65,9 +78,10 @@ class ReviewsViewModel(
   fun loadMore() {
     val pages = paged ?: return
     val shown = viewModelState.value ?: return
-    if (!shown.hasMore || shown.loadingMore) return
+    // Not while the list is read again: the pages asked for would be of the list before
+    if (!shown.hasMore || shown.loadingMore || again?.isActive == true) return
     viewModelState.value = shown.copy(loadingMore = true, loadMoreFailed = false)
-    viewModelScope.launch {
+    more = viewModelScope.launch {
       viewModelState.value = try {
         val read = pages.more()
         // A review written while the list is read pushes the others down a place, and the
@@ -78,6 +92,28 @@ class ReviewsViewModel(
       } catch (e: Exception) {
         Timber.w(e)
         shown.copy(loadMoreFailed = true)
+      }
+    }
+  }
+
+  // What is shown stays until the new list has its first page, and for good if it fails:
+  // an old list is better than none, and it is read again the next time the app is opened
+  private fun readAgain() {
+    val shown = viewModelState.value ?: return
+    more?.cancel()
+    again?.cancel()
+    viewModelState.value = shown.copy(loadingMore = false)
+    again = viewModelScope.launch {
+      try {
+        val pages = PagedList(repository?.reviewsOf(packageName) ?: return@launch)
+        val read = pages.more()
+        paged = pages
+        viewModelState.value =
+          ReviewsUiState(reviews = read.items.distinctBy { it.id }, hasMore = read.hasMore)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        Timber.w(e)
       }
     }
   }
