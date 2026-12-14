@@ -630,8 +630,8 @@
   <string name="appview_about_show_less_button">Show less</string>
   <string name="appview_reviews_title">Ratings &amp; Reviews</string>
   <plurals name="appview_reviews_ratings_count">
-    <item quantity="one">%d rating</item>
-    <item quantity="other">%d ratings</item>
+    <item quantity="one">%1$s rating</item>
+    <item quantity="other">%1$s ratings</item>
   </plurals>
   <string name="appview_reviews_none_body">No reviews yet.</string>
   <string name="appview_reviews_see_all_button">See all reviews</string>

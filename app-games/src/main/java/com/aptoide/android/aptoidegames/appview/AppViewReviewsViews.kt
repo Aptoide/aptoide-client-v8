@@ -49,6 +49,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
+import java.text.NumberFormat
 import kotlin.math.roundToInt
 
 /**
@@ -184,7 +185,12 @@ private fun RatingSummary(rating: Rating) {
         Stars(filled = rating.avgRating.roundToInt().coerceIn(0, 5), size = 12.dp)
       }
       Text(
-        text = pluralStringResource(R.plurals.appview_reviews_ratings_count, votes, votes),
+        // Grouped as the language of the phone writes a number: 54,736,282 and not 54736282
+        text = pluralStringResource(
+          R.plurals.appview_reviews_ratings_count,
+          votes,
+          NumberFormat.getIntegerInstance().format(votes),
+        ),
         style = AGTypography.SmallGames,
         color = Palette.GreyLight,
       )
