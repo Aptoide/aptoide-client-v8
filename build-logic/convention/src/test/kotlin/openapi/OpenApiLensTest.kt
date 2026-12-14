@@ -437,6 +437,44 @@ internal class OpenApiLensTest {
     assertTrue(failure.contains("GET /user/me asks for HTTPBearer"), failure)
   }
 
+  @Test
+  fun `Security asked of every route at once stops the build`() {
+    val everywhere = ACCOUNT_SPEC.replaceFirst(
+      """{"openapi":"3.1.0",""",
+      """{"openapi":"3.1.0","security":[{"HTTPBearer":[]}],""",
+    )
+
+    val failure = fails(everywhere, account)
+
+    assertTrue(failure.contains("asks for security on every route"), failure)
+  }
+
+  @Test
+  fun `An answer that is one of several types is read whichever way the spec says so`() {
+    val oneOf = ACCOUNT_SPEC.replace(""""anyOf":[{""", """"oneOf":[{""")
+    check(oneOf != ACCOUNT_SPEC) { "the spec of the test no longer says anyOf" }
+
+    val spec = lensed(oneOf, account)
+
+    assertEquals(
+      mapOf("\$ref" to "#/components/schemas/SignInAnswer"),
+      spec.at(
+        "paths", "/user/authorize", "post", "responses", "200", "content", "application/json",
+        "schema",
+      ),
+    )
+  }
+
+  @Test
+  fun `An answer named as a type the spec already has stops the build`() {
+    val failure = fails(
+      ACCOUNT_SPEC,
+      account.with(responseUnions = mapOf("POST /user/authorize" to "Profile")),
+    )
+
+    assertTrue(failure.contains("already has a type called Profile"), failure)
+  }
+
   // --- helpers ---
 
   private fun unionsMapped(extra: Map<String, String> = emptyMap()) = unionsMapped(config, extra)

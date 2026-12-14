@@ -1,6 +1,7 @@
 package cm.aptoide.pt.feature_account.domain
 
 import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.error.deviceApiCall
 
 /** Where the access token of the session comes from. */
 interface BearerSource {
@@ -18,6 +19,9 @@ interface BearerSource {
  * read carries a token by accident.
  *
  * With no session nothing is called, and the caller gets a [SignedOutException].
+ *
+ * A block may call a generated route as it is: its failures are told here as those of the
+ * device API, so a refusal is seen for what it is whether or not the caller translated it.
  */
 class Authorized(private val source: BearerSource) {
 
@@ -28,10 +32,10 @@ class Authorized(private val source: BearerSource) {
   suspend fun <T> call(block: suspend (authorization: String) -> T): T {
     val token = source.token() ?: throw SignedOutException()
     return try {
-      block(bearer(token))
+      deviceApiCall { block(bearer(token)) }
     } catch (e: DeviceApiException.Unauthorized) {
       val renewed = source.renewed(rejected = token) ?: throw SignedOutException()
-      block(bearer(renewed))
+      deviceApiCall { block(bearer(renewed)) }
     }
   }
 
@@ -40,8 +44,10 @@ class Authorized(private val source: BearerSource) {
    * about the token: the service answers a wrong code and a bad token alike, and trying
    * again would spend one more of the few tries a code has.
    */
-  suspend fun <T> once(block: suspend (authorization: String) -> T): T =
-    block(bearer(source.token() ?: throw SignedOutException()))
+  suspend fun <T> once(block: suspend (authorization: String) -> T): T {
+    val token = source.token() ?: throw SignedOutException()
+    return deviceApiCall { block(bearer(token)) }
+  }
 
   private fun bearer(token: String) = "Bearer $token"
 }

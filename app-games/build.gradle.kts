@@ -417,31 +417,37 @@ androidComponents {
         comment = "Host of the device API"
       )
     )
-    variant.buildConfigFields?.put(
-      "AUTH_API_DOMAIN",
-      com.android.build.api.variant.BuildConfigField(
-        type = "String",
-        value = "\"${authApiDomain(isProdMode)}\"",
-        comment = "Host of the auth service, of the environment of the device API"
+    // The Aptoide account is of the direct builds alone: the Play build is not even told
+    // where the auth service is
+    if (variant.productFlavors.contains("distribution" to "direct")) {
+      variant.buildConfigFields?.put(
+        "AUTH_API_DOMAIN",
+        com.android.build.api.variant.BuildConfigField(
+          type = "String",
+          value = "\"${authApiDomain(isProdMode)}\"",
+          comment = "Host of the auth service, of the environment of the device API"
+        )
       )
-    )
-    // Zero for CI and the releases, which take the lifetime of a token from the service. A
-    // local debug build passes -PaccountTokenTtl=90 to believe that a token lasts ninety
-    // seconds, so that a renewal can be seen on a device without waiting an hour: a short
-    // value shows the renewal ahead of time, a long one the refusal and the retry.
-    // A release build never takes it
-    val tokenTtl = if (variant.buildType == "debug") accountTokenTtl() else 0L
-    variant.buildConfigFields?.put(
-      "ACCOUNT_TOKEN_TTL",
-      com.android.build.api.variant.BuildConfigField(
-        type = "long",
-        value = "${tokenTtl}L",
-        comment = "Seconds a local build takes an access token to last, or 0"
+      // Zero for CI and the releases, which take the lifetime of a token from the service.
+      // A local debug build passes -PaccountTokenTtl=90 to believe that a token lasts ninety
+      // seconds, so that a renewal can be seen on a device without waiting an hour: a short
+      // value shows the renewal ahead of time, a long one the refusal and the retry.
+      // A release build never takes it
+      val tokenTtl = if (variant.buildType == "debug") accountTokenTtl() else 0L
+      variant.buildConfigFields?.put(
+        "ACCOUNT_TOKEN_TTL",
+        com.android.build.api.variant.BuildConfigField(
+          type = "long",
+          value = "${tokenTtl}L",
+          comment = "Seconds a local build takes an access token to last, or 0"
+        )
       )
-    )
+    }
     // Empty for CI and the releases, which leave each surface to the remote config. A local
     // debug build passes -Pv1Surfaces=appview,search (or none) to read those surfaces, and
     // only those, from the new services, so that either side can be checked on a device.
+    // The account and the reviews are named the same way (account, reviews), and such a
+    // build has them off unless it names them.
     // A release build never takes it: there the remote config must stay the one switch
     val v1Surfaces = project.findProperty("v1Surfaces")?.toString().orEmpty()
       .takeIf { variant.buildType == "debug" }

@@ -24,12 +24,27 @@ internal class FakeSessionStore(initial: Session? = null) : SessionStore {
 
   val current: Session? get() = held.value
 
+  /** What the next write fails with, once. */
+  var failNextWrite: Exception? = null
+
   override suspend fun write(session: Session) {
+    failNextWrite?.let {
+      failNextWrite = null
+      log += "failed:${session.tokens.access}"
+      throw it
+    }
     log += "write:${session.tokens.access}"
     held.value = session
   }
 
+  /** What the next clear fails with, once. */
+  var failNextClear: Exception? = null
+
   override suspend fun clear() {
+    failNextClear?.let {
+      failNextClear = null
+      throw it
+    }
     log += "clear"
     held.value = null
   }

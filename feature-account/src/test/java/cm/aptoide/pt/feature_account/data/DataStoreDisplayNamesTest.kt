@@ -7,12 +7,15 @@ import cm.aptoide.pt.feature_account.domain.DisplayName
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.TestScope
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
+import java.io.IOException
 
 /**
  * The name a review or a comment is signed with. The service keeps none, so it lives on the
@@ -83,6 +86,41 @@ internal class DataStoreDisplayNamesTest {
 
     m Then "sixty-four are kept: more would have every review and comment refused"
     assertEquals(DisplayName.Named("a".repeat(64)), names.name.first())
+  }
+
+  @Test
+  fun `A name is cut between characters, never inside one`() = coScenario { scope ->
+    m Given "a name of sixty-three letters and two emoji, and one of exactly sixty-four"
+    val names = names(scope)
+    val long = "a".repeat(63) + "\uD83D\uDE00\uD83D\uDE00"
+
+    m When "each is chosen"
+    names.choose(long)
+    val cut = names.name.first()
+    names.choose("b".repeat(64))
+    val whole = names.name.first()
+
+    // The services count characters. An emoji is two units of text: a cut at sixty-four
+    // units would leave half of one, which no service takes
+    m Then "the first keeps sixty-four characters with one whole emoji, the second is whole"
+    assertEquals(DisplayName.Named("a".repeat(63) + "\uD83D\uDE00"), cut)
+    assertEquals(DisplayName.Named("b".repeat(64)), whole)
+  }
+
+  @Test
+  fun `A file that cannot be read asks for the name again`() = coScenario {
+    m Given "a file that fails to be read"
+    val unreadable = object : DataStore<Preferences> {
+      override val data: Flow<Preferences> = flow { throw IOException("unreadable") }
+      override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+        error("not written here")
+    }
+
+    m When "the name is read"
+    val name = DataStoreDisplayNames(unreadable).name.first()
+
+    m Then "it was not asked for, and nothing fails"
+    assertEquals(DisplayName.NotAsked, name)
   }
 
   @Test

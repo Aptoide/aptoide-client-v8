@@ -3,9 +3,12 @@ package cm.aptoide.pt.feature_account.domain
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Test
+import retrofit2.HttpException
+import retrofit2.Response
 
 /** A call that needs a token: which token it carries, and what a refusal of it does. */
 @ExperimentalCoroutinesApi
@@ -57,6 +60,29 @@ internal class AuthorizedTest {
 
     m Then "the token is renewed and the call is made again with the new one"
     assertEquals(listOf("access-1"), tokens.renewedFor)
+    assertEquals(listOf("Bearer access-1", "Bearer access-2"), sent)
+    assertEquals("done", answer)
+  }
+
+  @Test
+  fun `A refusal the caller did not translate is renewed all the same`() = coScenario {
+    m Given "a call that hands a generated route as it is, and a token the service refuses"
+    val tokens = Tokens()
+    val sent = mutableListOf<String>()
+    val refusal = HttpException(
+      Response.error<Unit>(401, """{"status":401,"title":"Unauthorized"}""".toResponseBody())
+    )
+
+    m When "the call is made"
+    val answer = Authorized(tokens).call { authorization ->
+      sent += authorization
+      if (authorization == "Bearer access-1") throw refusal
+      "done"
+    }
+
+    // A route called without the wrapper of the device API throws what the HTTP client
+    // throws. Missing that would lose the renewal without a word
+    m Then "the token is renewed and the call made again"
     assertEquals(listOf("Bearer access-1", "Bearer access-2"), sent)
     assertEquals("done", answer)
   }

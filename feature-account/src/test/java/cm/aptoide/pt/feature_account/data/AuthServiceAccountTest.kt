@@ -8,6 +8,7 @@ import cm.aptoide.pt.device_api.auth.generated.model.ConfirmDeletionBody
 import cm.aptoide.pt.device_api.auth.generated.model.DeletionRequestResponse
 import cm.aptoide.pt.device_api.auth.generated.model.OAuth2Data
 import cm.aptoide.pt.device_api.auth.generated.model.OAuth2Response
+import cm.aptoide.pt.device_api.auth.generated.model.UserProfile
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.union.AuthorizeResult
 import cm.aptoide.pt.feature_account.domain.AccountFailure
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
@@ -53,6 +55,13 @@ internal class AuthServiceAccountTest {
       }
     }
     var onDeletionConfirmed: () -> Unit = {}
+    var onMe: (authorization: String) -> Unit = {}
+
+    override suspend fun getMe(authorization: String): UserProfile {
+      calls += "me:$authorization"
+      onMe(authorization)
+      return UserProfile()
+    }
 
     override suspend fun authorize(
       type: AuthorizeType,
@@ -243,10 +252,13 @@ internal class AuthServiceAccountTest {
   @Test
   fun `A pair that lacks a token or its lifetime starts no session`() = coScenario { scope ->
     m Given "pairs without an access token, a refresh token or a lifetime, and no pair"
+    // A lifetime of nothing is no lifetime: every call would renew, and each renewal is one
+    // more chance to lose the answer that carries the next refresh token
     val answers = listOf(
       AuthorizeResult.OAuth2(OAuth2Response(data = OAuth2Data(null, 3600, "refresh-2"))),
       AuthorizeResult.OAuth2(OAuth2Response(data = OAuth2Data("access-2", 3600, " "))),
       AuthorizeResult.OAuth2(OAuth2Response(data = OAuth2Data("access-2", null, "refresh-2"))),
+      AuthorizeResult.OAuth2(OAuth2Response(data = OAuth2Data("access-2", 0, "refresh-2"))),
       AuthorizeResult.OAuth2(OAuth2Response(data = null)),
       AuthorizeResult.Code(CodeAuthResponse(state = "again")),
     )
@@ -314,7 +326,11 @@ internal class AuthServiceAccountTest {
     m Then "both steps carry the token, the second the state of the first"
     assertEquals(DeletionChallenge("del-1"), challenge)
     assertEquals(
-      listOf("delete-request:Bearer access-1", "delete-confirm:Bearer access-1:del-1:654321"),
+      listOf(
+        "delete-request:Bearer access-1",
+        "me:Bearer access-1",
+        "delete-confirm:Bearer access-1:del-1:654321",
+      ),
       world.service.calls,
     )
     m And "nothing of the account is left on the device"
@@ -340,6 +356,83 @@ internal class AuthServiceAccountTest {
     m And "the session and the name are as they were"
     assertEquals("access-1", world.store.current?.tokens?.access)
     assertEquals(DisplayName.Named("Maria"), world.names.held.value)
+  }
+
+  @Test
+  fun `A token the service no longer takes is renewed before the code is tried`() =
+    coScenario { scope ->
+      m Given "someone who asked to delete, on a phone whose clock runs behind"
+      val world = World(scope, signedIn = true)
+      val challenge = world.account.requestDeletion()
+      m And "a token the phone takes for good, which the service already refuses"
+      world.service.onMe = { authorization ->
+        if (authorization == "Bearer access-1") throw DeviceApiException.Unauthorized("no")
+      }
+
+      m When "the right code is given"
+      world.account.confirmDeletion(challenge, "654321")
+
+      // The service answers a wrong code and a refused token alike. Without the check the
+      // person would be told the code is wrong, for every code, with no way out
+      m Then "the token is renewed on a route that spends nothing, and the code goes with it"
+      assertEquals(
+        listOf(
+          "me:Bearer access-1",
+          "REFRESH:refresh-1",
+          "me:Bearer access-2",
+          "delete-confirm:Bearer access-2:del-1:654321",
+        ),
+        world.service.calls.drop(1),
+      )
+      assertNull(world.store.current)
+    }
+
+  @Test
+  fun `A session the service ended is told as signed out, not as a wrong code`() =
+    coScenario { scope ->
+      m Given "someone who asked to delete, and whose session the service has ended since"
+      val world = World(scope, signedIn = true)
+      val challenge = world.account.requestDeletion()
+      world.service.onMe = { throw DeviceApiException.Unauthorized("no") }
+      world.service.authorize = { throw DeviceApiException.Unauthorized("no") }
+
+      m When "a code is given"
+      val failure = world.failureOf { world.account.confirmDeletion(challenge, "654321") }
+
+      m Then "it is told as signed out, and the code was never sent"
+      assertInstanceOf(AccountFailure.SignedOut::class.java, failure)
+      assertEquals(0, world.service.calls.count { it.startsWith("delete-confirm") })
+    }
+
+  @Test
+  fun `An account that was deleted is gone even when the device fails to forget it`() =
+    coScenario { scope ->
+      m Given "someone who asked to delete, on a device whose store fails to clear"
+      val world = World(scope, signedIn = true)
+      val challenge = world.account.requestDeletion()
+      world.store.failNextClear = IOException("disk")
+
+      m When "the right code is given"
+      val failure = world.failureOf { world.account.confirmDeletion(challenge, "654321") }
+
+      // Told as a failure, the person would try again with a code that is spent, and read
+      // that it is wrong, about an account that no longer exists
+      m Then "the deletion went through"
+      assertNull(failure)
+    }
+
+  @Test
+  fun `What holds an address does not print it`() = coScenario {
+    m Given "a code on its way to an address, and someone signed in"
+    val challenge = CodeChallenge(email = "someone@example.com", state = "st-1")
+    val signedIn = AccountState.SignedIn("someone@example.com")
+
+    m When "each is printed, as a log line or a crash report would"
+    val printed = "$challenge $signedIn"
+
+    m Then "neither the address nor the handle of the code is in it"
+    assertFalse(printed.contains("someone"), printed)
+    assertFalse(printed.contains("st-1"), printed)
   }
 
   @Test

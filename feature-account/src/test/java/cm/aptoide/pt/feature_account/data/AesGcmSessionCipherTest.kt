@@ -2,6 +2,7 @@ package cm.aptoide.pt.feature_account.data
 
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
@@ -80,6 +81,47 @@ internal class AesGcmSessionCipherTest {
     m Then "there is nothing to read, and nothing fails"
     assertNull(opened[0])
     assertNull(opened[1])
+  }
+
+  @Test
+  fun `A key that stopped working is replaced, and what is sealed opens with the new one`() =
+    scenario {
+      m Given "a keystore whose key fails, and that can make another"
+      val good = key()
+      var current: () -> SecretKey = { error("key permanently invalidated") }
+      var replaced = 0
+      val cipher = AesGcmSessionCipher(
+        key = { current() },
+        freshKey = {
+          replaced++
+          good.also { current = { good } }
+        },
+      )
+
+      m When "a value is sealed, and then opened"
+      val opened = cipher.open(cipher.seal(plain))
+
+      // Without it nobody could sign in on that device again: every session would fail to
+      // be written, for as long as the broken key stayed
+      m Then "the key was replaced once, and the value opens"
+      assertEquals(1, replaced)
+      assertArrayEquals(plain, opened)
+    }
+
+  @Test
+  fun `A key that works is never replaced`() = scenario {
+    m Given "a keystore whose key works"
+    var replaced = 0
+    val good = key()
+    val cipher = AesGcmSessionCipher(key = { good }, freshKey = { replaced++; key() })
+
+    m When "values are sealed and opened"
+    cipher.open(cipher.seal(plain))
+    cipher.open(byteArrayOf(1, 2, 3))
+
+    // Replacing it loses the session it sealed: a value that does not open is no reason
+    m Then "the key is left alone, even after a value that did not open"
+    assertEquals(0, replaced)
   }
 
   @Test

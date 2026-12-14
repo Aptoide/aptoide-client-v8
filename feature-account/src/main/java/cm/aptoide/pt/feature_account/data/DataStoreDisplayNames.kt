@@ -4,23 +4,29 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import cm.aptoide.pt.feature_account.domain.DisplayName
 import cm.aptoide.pt.feature_account.domain.DisplayNames
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 /** The display name, in a DataStore of the device. It is no secret, so it is not sealed. */
 class DataStoreDisplayNames(private val dataStore: DataStore<Preferences>) : DisplayNames {
 
-  override val name: Flow<DisplayName> = dataStore.data.map { preferences ->
-    val name = preferences[NAME]
-    when {
-      name != null -> DisplayName.Named(name)
-      preferences[ASKED] == true -> DisplayName.Anonymous
-      else -> DisplayName.NotAsked
+  // A file that cannot be read is one where nothing was chosen
+  override val name: Flow<DisplayName> = dataStore.data
+    .catch { failure -> if (failure is IOException) emit(emptyPreferences()) else throw failure }
+    .map { preferences ->
+      val name = preferences[NAME]
+      when {
+        name != null -> DisplayName.Named(name)
+        preferences[ASKED] == true -> DisplayName.Anonymous
+        else -> DisplayName.NotAsked
+      }
     }
-  }
 
   override suspend fun choose(name: String?) {
     val kept = name?.trim()?.takeIf { it.isNotEmpty() }?.cutAt(DisplayName.MAX_LENGTH)

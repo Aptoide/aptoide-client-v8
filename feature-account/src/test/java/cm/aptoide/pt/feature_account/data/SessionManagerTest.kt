@@ -257,6 +257,44 @@ internal class SessionManagerTest {
   }
 
   @Test
+  fun `A renewed pair that could not be saved is still the one used`() = coScenario { scope ->
+    m Given "a session, and a disk that refuses the next write"
+    val world = World(scope)
+    world.store.failNextWrite = IOException("disk full")
+
+    m When "the pair is renewed, a token is asked for, and the pair is renewed again"
+    val renewed = world.manager.renewed(rejected = "access-1")
+    val token = world.manager.token()
+    val again = world.manager.renewed(rejected = "access-2")
+
+    // The old refresh token is spent the moment the service answers. Going back to the pair
+    // on disk would present it a second time, which ends the session for good
+    m Then "the new pair is used, and the spent refresh token is never sent again"
+    assertEquals("access-2", renewed)
+    assertEquals("access-2", token)
+    assertEquals("access-3", again)
+    assertEquals(listOf("refresh-1", "refresh-2"), world.renewal.asked)
+    m And "the next pair reaches the disk"
+    assertEquals(listOf("failed:access-2", "write:access-3"), world.store.log)
+    assertEquals("access-3", world.store.current?.tokens?.access)
+  }
+
+  @Test
+  fun `Ending the session forgets a pair that was never saved`() = coScenario { scope ->
+    m Given "a renewed pair that could not be saved"
+    val world = World(scope)
+    world.store.failNextWrite = IOException("disk full")
+    world.manager.renewed(rejected = "access-1")
+
+    m When "the session is ended, and a token is asked for"
+    world.manager.end()
+    val token = world.manager.token()
+
+    m Then "there is none"
+    assertNull(token)
+  }
+
+  @Test
   fun `A session that starts is stored, and one that ends is cleared`() = coScenario { scope ->
     m Given "no session"
     val world = World(scope, initial = null)

@@ -2,7 +2,9 @@ package com.aptoide.android.aptoidegames.newservices.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import cm.aptoide.pt.aptoide_network.data.network.UserAgentInterceptor
 import cm.aptoide.pt.device_api.auth.generated.api.UserApi
@@ -19,6 +21,7 @@ import cm.aptoide.pt.feature_account.domain.BearerSource
 import cm.aptoide.pt.feature_account.domain.DisplayNames
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.newservices.SurfaceBackend
+import com.aptoide.android.aptoidegames.newservices.SwitchedAccount
 import com.aptoide.android.aptoidegames.newservices.SwitchedBearerSource
 import dagger.Module
 import dagger.Provides
@@ -41,7 +44,9 @@ import retrofit2.converter.gson.GsonConverterFactory
  * takes it out of them.
  */
 private val Context.accountDataStore: DataStore<Preferences> by preferencesDataStore(
-  name = "aptoide_account"
+  name = "aptoide_account",
+  // A file that cannot be parsed is started over: it then holds no session and no name
+  corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
 /**
@@ -56,9 +61,10 @@ private val Context.accountDataStore: DataStore<Preferences> by preferencesDataS
 @InstallIn(SingletonComponent::class)
 internal object DirectAccountModule {
 
-  // Its own client. It does not try a failed connection again by itself: a second POST
-  // would present a refresh token the service may already have replaced, which ends the
-  // session. And it never logs a body or a header: they carry the address, the code and
+  // Its own client. It does not try a failed connection again by itself, nor follow a
+  // redirect: either would send a second time a body that holds a code or a refresh token,
+  // and a refresh token the service sees twice ends the session. No route of the service
+  // redirects. And it never logs a body or a header: they carry the address, the code and
   // the tokens
   @Provides
   @Singleton
@@ -66,6 +72,8 @@ internal object DirectAccountModule {
     .client(
       OkHttpClient.Builder()
         .retryOnConnectionFailure(false)
+        .followRedirects(false)
+        .followSslRedirects(false)
         .addInterceptor(userAgentInterceptor)
         .addInterceptor(
           HttpLoggingInterceptor().apply {
@@ -101,7 +109,10 @@ internal object DirectAccountModule {
   ): SessionManager = SessionManager(
     store = EncryptedSessionStore(
       dataStore = context.accountDataStore,
-      cipher = AesGcmSessionCipher(key = KeystoreSessionKey::get),
+      cipher = AesGcmSessionCipher(
+        key = KeystoreSessionKey::get,
+        freshKey = KeystoreSessionKey::fresh,
+      ),
     ),
     renewal = tokens,
     clock = System::currentTimeMillis,
@@ -126,17 +137,25 @@ internal object DirectAccountModule {
 
   @Provides
   @Singleton
-  fun provideAccount(
+  fun provideAuthServiceAccount(
     api: UserApi,
     tokens: AuthServiceTokens,
     sessions: SessionManager,
     authorized: Authorized,
     names: DisplayNames,
-  ): Account = AuthServiceAccount(
+  ): AuthServiceAccount = AuthServiceAccount(
     api = api,
     tokens = tokens,
     sessions = sessions,
     authorized = authorized,
     names = names,
   )
+
+  // What the app is given: the account as the remote config has it, on or off
+  @Provides
+  @Singleton
+  fun provideAccount(
+    surfaces: SurfaceBackend,
+    account: Provider<AuthServiceAccount>,
+  ): Account = SwitchedAccount(surfaces = surfaces, account = account::get)
 }

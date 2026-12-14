@@ -18,9 +18,11 @@ import cm.aptoide.pt.feature_account.domain.Session
 import cm.aptoide.pt.feature_account.domain.SessionTokens
 import cm.aptoide.pt.feature_account.domain.SignedOutException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /**
@@ -47,7 +49,8 @@ class AuthServiceTokens(
     val data = (result as? AuthorizeResult.OAuth2)?.answer?.data
     val access = data?.accessToken?.takeIf { it.isNotBlank() }
     val refresh = data?.refreshToken?.takeIf { it.isNotBlank() }
-    val lasts = lifetimeSeconds ?: data?.expiresIn?.toLong()
+    // A lifetime of nothing would have every call renew, each time at the risk of the pair
+    val lasts = (lifetimeSeconds ?: data?.expiresIn?.toLong())?.takeIf { it > 0 }
     if (access == null || refresh == null || lasts == null) {
       throw DeviceApiException.Generic(
         DeviceApiException.NO_STATUS,
@@ -105,14 +108,15 @@ class AuthServiceAccount(
       sessions.start(Session(email = challenge.email, tokens = tokens.tokensOf(result)))
     }
 
-  override suspend fun signOut() {
+  // Both or neither: a name left behind would sign the writes of whoever comes next
+  override suspend fun signOut() = withContext(NonCancellable) {
     sessions.end()
     names.forget()
   }
 
   override suspend fun requestDeletion(): DeletionChallenge =
     step(refused = AccountFailure::Unexpected, invalid = AccountFailure::Unexpected) {
-      val state = authorized.call { deviceApiCall { api.requestDeletion(it) } }.state
+      val state = authorized.call { api.requestDeletion(it) }.state
         ?.takeIf { it.isNotBlank() }
         ?: throw AccountFailure.Unexpected()
       DeletionChallenge(state)
@@ -123,14 +127,25 @@ class AuthServiceAccount(
       refused = AccountFailure::WrongOrExpiredCode,
       invalid = AccountFailure::WrongOrExpiredCode,
     ) {
-      // Once: the service answers a wrong code as it does a bad token, and the token has
-      // just been used to ask for this code
-      authorized.once {
-        deviceApiCall {
-          api.confirmDeletion(it, ConfirmDeletionBody(state = challenge.state, code = code.trim()))
-        }
+      // The service answers a wrong code as it does a refused token. So the token is made
+      // sure of first, on a route that spends nothing and renews it when it is refused: a
+      // phone whose clock runs behind would otherwise read every code as wrong
+      try {
+        authorized.call { api.getMe(it) }
+      } catch (e: DeviceApiException.Unauthorized) {
+        throw AccountFailure.SignedOut(e)
       }
-      signOut()
+      // And the code goes once: a refusal now is of the code, and each try is one of its few
+      authorized.once {
+        api.confirmDeletion(it, ConfirmDeletionBody(state = challenge.state, code = code.trim()))
+      }
+      // The account is gone whatever comes next. A device that fails to forget it must not
+      // read as a deletion that failed: the next call that needs the session ends it
+      try {
+        signOut()
+      } catch (e: IOException) {
+        // Nothing to tell
+      }
     }
 
   /**

@@ -337,6 +337,11 @@ object OpenApiLens {
       if (answers.isEmpty()) {
         throw OpenApiLensException("$route does not answer one of several types any more")
       }
+      if (typeName in schemas) {
+        throw OpenApiLensException(
+          "Answer of several types: the spec already has a type called $typeName"
+        )
+      }
       val reference = mutableMapOf<String, Any?>("\$ref" to SCHEMA_REF + typeName)
       answers.forEach { it["schema"] = reference.toMutableMap() }
       schemas[typeName] = placeholder()

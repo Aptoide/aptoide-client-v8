@@ -22,10 +22,25 @@ interface SessionCipher {
  *
  * Nothing that goes wrong on opening is told apart: a changed value, another key and a
  * keystore that fails all read as nothing to open.
+ *
+ * A key that fails to seal is replaced by [freshKey], once. A keystore can keep a key it can
+ * no longer use, and nobody could sign in on that device while it stayed. What the old key
+ * sealed is lost with it, which costs nothing: a key that does not seal does not open.
+ * Failing to open is never a reason to replace the key, since that would lose a session over
+ * one bad read.
  */
-class AesGcmSessionCipher(private val key: () -> SecretKey) : SessionCipher {
+class AesGcmSessionCipher(
+  private val key: () -> SecretKey,
+  private val freshKey: () -> SecretKey = key,
+) : SessionCipher {
 
-  override fun seal(plain: ByteArray): ByteArray {
+  override fun seal(plain: ByteArray): ByteArray = try {
+    seal(plain, key)
+  } catch (e: Exception) {
+    seal(plain, freshKey)
+  }
+
+  private fun seal(plain: ByteArray, key: () -> SecretKey): ByteArray {
     val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, key()) }
     val nonce = cipher.iv
     return byteArrayOf(nonce.size.toByte()) + nonce + cipher.doFinal(plain)
@@ -55,9 +70,18 @@ object KeystoreSessionKey {
   private const val ALIAS = "aptoide_account_session"
 
   @Synchronized
-  fun get(): SecretKey {
-    val keyStore = KeyStore.getInstance(KEYSTORE).apply { load(null) }
-    (keyStore.getKey(ALIAS, null) as? SecretKey)?.let { return it }
+  fun get(): SecretKey = (keyStore().getKey(ALIAS, null) as? SecretKey) ?: create()
+
+  /** Throws the key away and makes another: for a key the keystore holds but cannot use. */
+  @Synchronized
+  fun fresh(): SecretKey {
+    keyStore().deleteEntry(ALIAS)
+    return create()
+  }
+
+  private fun keyStore() = KeyStore.getInstance(KEYSTORE).apply { load(null) }
+
+  private fun create(): SecretKey {
     val spec = KeyGenParameterSpec.Builder(
       ALIAS,
       KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,

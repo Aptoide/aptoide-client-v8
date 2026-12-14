@@ -3,10 +3,17 @@ package cm.aptoide.pt.feature_account.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import cm.aptoide.pt.feature_account.domain.Session
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -14,6 +21,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
+import java.io.IOException
+import java.util.Base64
 import javax.crypto.KeyGenerator
 
 /** Where a session is kept: sealed, in one value, so that its two tokens never part. */
@@ -66,13 +75,57 @@ internal class EncryptedSessionStoreTest {
     m When "what is on disk is looked at"
     val stored = data.data.first().asMap()
 
-    m Then "it is one value, which shows no token and no address"
+    // Looked at as the bytes that were written, not as the text they are stored as: that
+    // text would hide a token even from a cipher that sealed nothing
+    m Then "it is one value, whose bytes show no token and no address"
     assertEquals(1, stored.size)
-    val value = stored.values.single().toString()
+    val bytes = Base64.getDecoder().decode(stored.values.single().toString())
+    val value = String(bytes, Charsets.ISO_8859_1)
     assertFalse(value.contains("access-3"), value)
     assertFalse(value.contains("refresh-3"), value)
     assertFalse(value.contains("someone@example.com"), value)
   }
+
+  @Test
+  fun `A file that cannot be read is no session`() = coScenario {
+    m Given "a store whose file fails to be read"
+    val unreadable = object : DataStore<Preferences> {
+      override val data: Flow<Preferences> = flow { throw IOException("unreadable") }
+      override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+        error("not written here")
+    }
+
+    m When "the session is read"
+    val session = EncryptedSessionStore(unreadable, cipher).session.first()
+
+    m Then "there is none, and nothing fails"
+    assertNull(session)
+  }
+
+  @Test
+  fun `A change of something else in the file does not open the session again`() =
+    coScenario { scope ->
+      m Given "a session being watched, in a file that holds other values too"
+      val data = dataStore(scope)
+      var opened = 0
+      val counting = object : SessionCipher by cipher {
+        override fun open(sealed: ByteArray) = cipher.open(sealed).also { opened++ }
+      }
+      val store = EncryptedSessionStore(data, counting)
+      store.write(session(1))
+      val seen = mutableListOf<Session?>()
+      val watching = scope.backgroundScope.launch { store.session.toList(seen) }
+      scope.testScheduler.advanceUntilIdle()
+
+      m When "another value of the file changes"
+      data.edit { it[stringPreferencesKey("display_name")] = "Maria" }
+      scope.testScheduler.advanceUntilIdle()
+      watching.cancel()
+
+      m Then "the session was opened once and told once"
+      assertEquals(listOf<Session?>(session(1)), seen)
+      assertEquals(1, opened)
+    }
 
   @Test
   fun `A newer session replaces the older one`() = coScenario { scope ->

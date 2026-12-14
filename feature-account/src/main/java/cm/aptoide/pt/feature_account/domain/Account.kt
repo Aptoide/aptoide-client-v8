@@ -28,11 +28,19 @@ interface Account {
 
 sealed interface AccountState {
   data object SignedOut : AccountState
-  data class SignedIn(val email: String) : AccountState
+  /** It prints without the address, which no log line or crash report may hold. */
+  data class SignedIn(val email: String) : AccountState {
+    override fun toString() = "SignedIn(redacted)"
+  }
 }
 
-/** A code on its way to [email]. [state] is the handle of the service for that code. */
-data class CodeChallenge(val email: String, val state: String)
+/**
+ * A code on its way to [email]. [state] is the handle of the service for that code. It
+ * prints as nothing, for the same reason.
+ */
+data class CodeChallenge(val email: String, val state: String) {
+  override fun toString() = "CodeChallenge(redacted)"
+}
 
 /** A code on its way to the address of the account, to confirm its deletion. */
 data class DeletionChallenge(val state: String)
@@ -55,6 +63,9 @@ sealed class AccountFailure(cause: Throwable?) : Exception(cause) {
 
   /** The step needs a session and there is none, or it ended. */
   class SignedOut(cause: Throwable? = null) : AccountFailure(cause)
+
+  /** The account is turned off on this device: nothing of it is asked of the service. */
+  class Unavailable(cause: Throwable? = null) : AccountFailure(cause)
 
   /** Anything else, an answer that breaks the contract included. */
   class Unexpected(cause: Throwable? = null) : AccountFailure(cause)

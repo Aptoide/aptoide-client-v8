@@ -9,7 +9,10 @@ import cm.aptoide.pt.feature_account.domain.SessionTokens
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 import java.util.Base64
 
 /** Where the session is kept between runs. */
@@ -25,16 +28,20 @@ interface SessionStore {
  * pair the service ends the session for.
  *
  * A value that does not open, or opens to something else, is no session: the key does not
- * leave the device, so that is what a restore to another one looks like.
+ * leave the device, so that is what a restore to another one looks like. So is a file that
+ * cannot be read.
  */
 class EncryptedSessionStore(
   private val dataStore: DataStore<Preferences>,
   private val cipher: SessionCipher,
 ) : SessionStore {
 
-  override val session: Flow<Session?> = dataStore.data.map { preferences ->
-    preferences[SESSION]?.let(::opened)
-  }
+  // The file holds other values too: only a change of this one is opened and told
+  override val session: Flow<Session?> = dataStore.data
+    .map { preferences -> preferences[SESSION] }
+    .catch { failure -> if (failure is IOException) emit(null) else throw failure }
+    .distinctUntilChanged()
+    .map { stored -> stored?.let(::opened) }
 
   override suspend fun write(session: Session) {
     val sealed = cipher.seal(session.toJson().toByteArray(Charsets.UTF_8))
