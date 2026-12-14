@@ -33,12 +33,6 @@ internal class PlayAppsListRepository @Inject constructor(
       }
       ?: v7.getAppsList(url, bypassCache)
 
-  override suspend fun getAppsList(
-    storeId: Long,
-    groupId: Long,
-    bypassCache: Boolean,
-  ): List<App> = v7.getAppsList(storeId, groupId, bypassCache)
-
   override suspend fun getRecommended(path: String): List<App> =
     path.packageNameOnly()
       ?.let { newServices.related(packageName = it) }

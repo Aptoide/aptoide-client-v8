@@ -31,12 +31,6 @@ internal class SwitchedAppsListRepository @Inject constructor(
   override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> =
     v7.getAppsList(url, bypassCache)
 
-  override suspend fun getAppsList(
-    storeId: Long,
-    groupId: Long,
-    bypassCache: Boolean,
-  ): List<App> = v7.getAppsList(storeId, groupId, bypassCache)
-
   override suspend fun getRecommended(path: String): List<App> = v7.getRecommended(path)
 
   override suspend fun getCategoryAppsList(categoryName: String): List<App> =
