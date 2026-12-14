@@ -18,7 +18,4 @@ interface AppUpdateDao {
 
   @Delete
   suspend fun remove(vararg data: AppUpdateData)
-
-  @Query("DELETE FROM AppUpdate")
-  suspend fun clear()
 }
