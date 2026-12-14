@@ -2,6 +2,7 @@ package cm.aptoide.pt.feature_editorial.data.deviceapi
 
 import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.editorial.generated.api.EditorialsApi
+import cm.aptoide.pt.device_api.editorial.generated.model.CommentWriteRequest
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.paging.Page
 import cm.aptoide.pt.device_api.paging.Pager
@@ -89,6 +90,32 @@ class DeviceApiEditorialDataSource(
       )
     }
     return ArticleComments(pager = pager, counted = { total })
+  }
+
+  /**
+   * Writes [body] under the article of [slug], for the bearer of [authorization]. Signed
+   * with [authorName], or anonymous without one: a name not given is left out, not sent
+   * empty. The comment as the service kept it, or null when its answer does not say.
+   *
+   * The call is made as it is, with no token of its own: whoever holds the session gives
+   * the bearer, and renews it when it is refused.
+   */
+  suspend fun createComment(
+    slug: String,
+    body: String,
+    authorName: String?,
+    authorization: String,
+  ): ArticleComment? = withContext(dispatcher) {
+    deviceApiCall {
+      api.createComment(
+        slug = slug,
+        commentWriteRequest = CommentWriteRequest(
+          body = body.trim(),
+          authorName = authorName?.trim()?.takeIf { it.isNotEmpty() },
+        ),
+        authorization = authorization,
+      )
+    }.toArticleComment(zone())
   }
 
   private companion object {

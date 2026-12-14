@@ -10,6 +10,8 @@ import cm.aptoide.pt.test.gherkin.scenario
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -134,6 +136,57 @@ internal class ArticleCommentsViewModelTest {
       ArticleCommentsUiState(comments = listOf(comment("c1")), total = 1),
       viewModel.uiState.value,
     )
+  }
+
+  @Test
+  fun `A comment written under the article reads its comments again from the first`() =
+    scenario {
+      m Given "an article shown with its two comments, on one page"
+      val pages = Pages(
+        page(comment("c2"), comment("c1")),
+        page(comment("mine"), comment("c2"), next = "2"),
+      )
+      val repository = SlugEditorialRepository(comments = pages, commentsTotal = 3)
+      val changes = MutableSharedFlow<String>()
+      val viewModel = ArticleCommentsViewModel("an-article", repository, changes)
+
+      m When "the reader comments on another article, and then on this one"
+      runBlocking { changes.emit("another-article") }
+      val untouched = viewModel.uiState.value
+      runBlocking { changes.emit("an-article") }
+
+      m Then "the other article's changed nothing here"
+      assertEquals(listOf("c2", "c1"), untouched?.comments?.map { it.id })
+      m And "this article's comments start over, with the new one first"
+      assertEquals(listOf("an-article", "an-article"), repository.commentsAsked)
+      assertEquals(listOf<String?>(null, null), pages.asked)
+      assertEquals(
+        ArticleCommentsUiState(
+          comments = listOf(comment("mine"), comment("c2")),
+          total = 3,
+          hasMore = true,
+        ),
+        viewModel.uiState.value,
+      )
+    }
+
+  @Test
+  fun `A re-read that fails leaves the comments as they were`() = scenario {
+    m Given "an article shown with its comment, and a service that then fails"
+    val pages = Pages(page(comment("c1")), page(comment("mine"), comment("c1")))
+    val repository = SlugEditorialRepository(comments = pages, commentsTotal = 1)
+    val changes = MutableSharedFlow<String>()
+    val viewModel = ArticleCommentsViewModel("an-article", repository, changes)
+    val shown = viewModel.uiState.value
+
+    m When "the reader writes a comment under it"
+    pages.before = { throw IOException("offline") }
+    runBlocking { changes.emit("an-article") }
+
+    m Then "the comments were asked for again, and what was shown is still there"
+    assertEquals(listOf("an-article", "an-article"), repository.commentsAsked)
+    assertEquals(shown, viewModel.uiState.value)
+    assertEquals(listOf("c1"), shown?.comments?.map { it.id })
   }
 
   @Test

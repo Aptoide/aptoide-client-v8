@@ -4,6 +4,7 @@ import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.editorial.generated.api.EditorialsApi
 import cm.aptoide.pt.device_api.editorial.generated.model.AppEmbedBlockResponse
 import cm.aptoide.pt.device_api.editorial.generated.model.CommentResponse
+import cm.aptoide.pt.device_api.editorial.generated.model.CommentWriteRequest
 import cm.aptoide.pt.device_api.editorial.generated.model.CommentsListResponse
 import cm.aptoide.pt.device_api.editorial.generated.model.CtaActionBlockResponse
 import cm.aptoide.pt.device_api.editorial.generated.model.EditorialListItemResponse
@@ -623,6 +624,83 @@ internal class DeviceApiEditorialDataSourceTest {
     }
 
   @Test
+  fun `A comment is written with the bearer and the name, or with no name at all`() =
+    coScenario { scope ->
+      m Given "a comment signed Maria, and one with no name"
+      val service = FakeEditorialService()
+      val dataSource = dataSource(service, scope)
+
+      m When "both are written under an article"
+      val kept = dataSource.createComment(
+        slug = "an-article",
+        body = " Running great \n",
+        authorName = "Maria",
+        authorization = "Bearer t0k3n",
+      )
+      dataSource.createComment(
+        slug = "an-article",
+        body = "First!",
+        authorName = " ",
+        authorization = "Bearer t0k3n",
+      )
+
+      // A name left out is an anonymous comment: an empty one would be a name of nothing
+      m Then "each went with the bearer, the text trimmed, the second with no name"
+      assertEquals(
+        listOf(
+          WriteCall(
+            slug = "an-article",
+            sent = CommentWriteRequest(body = "Running great", authorName = "Maria"),
+            authorization = "Bearer t0k3n",
+          ),
+          WriteCall(
+            slug = "an-article",
+            sent = CommentWriteRequest(body = "First!", authorName = null),
+            authorization = "Bearer t0k3n",
+          ),
+        ),
+        service.commentsWritten,
+      )
+      m And "the first came back as the service kept it"
+      assertEquals(
+        ArticleComment(
+          id = "c-new",
+          author = "Maria",
+          body = "Running great",
+          date = "2026-07-20 23:30:00",
+          edited = false,
+        ),
+        kept,
+      )
+    }
+
+  @Test
+  fun `A refused token and the limit of a day reach the writer as what they are`() =
+    coScenario { scope ->
+      m Given "a service that refuses the token, and one that had its comments of the day"
+      val refusing = FakeEditorialService(failure = refusal(401))
+      val full = FakeEditorialService(failure = refusal(429))
+
+      m When "a comment is written to each"
+      val outcomes = listOf(refusing, full).map {
+        runCatching {
+          dataSource(it, scope).createComment("an-article", "First!", null, "Bearer old")
+        }
+      }
+
+      // Whoever holds the session renews the token on the first, and tries once more
+      m Then "the refusal is told as one, and the limit as a limit"
+      assertInstanceOf(
+        DeviceApiException.Unauthorized::class.java,
+        outcomes[0].exceptionOrNull(),
+      )
+      assertInstanceOf(
+        DeviceApiException.RateLimited::class.java,
+        outcomes[1].exceptionOrNull(),
+      )
+    }
+
+  @Test
   fun `A comment that says nothing is left out`() = coScenario { scope ->
     m Given "comments without a text or without an id among one that has both"
     val service = FakeEditorialService(
@@ -708,6 +786,12 @@ private data class CommentsCall(val slug: String, val cursor: String?, val limit
  * fails every request with [failure]. A list asked from [refusedCursor] is refused as the
  * service refuses a cursor it no longer takes.
  */
+private data class WriteCall(
+  val slug: String,
+  val sent: CommentWriteRequest,
+  val authorization: String?,
+)
+
 private class FakeEditorialService(
   pages: List<EditorialListResponse> = emptyList(),
   private val article: EditorialResponse? = null,
@@ -722,6 +806,23 @@ private class FakeEditorialService(
   val lists = mutableListOf<ListCall>()
   val slugs = mutableListOf<String>()
   val commentsAsked = mutableListOf<CommentsCall>()
+  val commentsWritten = mutableListOf<WriteCall>()
+
+  override suspend fun createComment(
+    slug: String,
+    commentWriteRequest: CommentWriteRequest,
+    authorization: String?,
+  ): CommentResponse {
+    commentsWritten += WriteCall(slug, commentWriteRequest, authorization)
+    failure?.let { throw it }
+    return CommentResponse(
+      id = "c-new",
+      body = commentWriteRequest.body,
+      authorName = commentWriteRequest.authorName,
+      createdAt = "2026-07-20T23:30:00Z",
+      updatedAt = "2026-07-20T23:30:00Z",
+    )
+  }
 
   override suspend fun listEditorials(
     locale: String?,
