@@ -15,8 +15,8 @@ import javax.inject.Singleton
  * and the apps of a category where the [catalog] can be browsed by category, which come a
  * page at a time to a screen that asks for pages. Each has its own switch.
  *
- * Everything else is addressed the v7 way - an url of the v7 home, a store group, a list of
- * packages, the AppCoins charts - and is v7's until what addresses it moves.
+ * Everything else is addressed the v7 way - an url of the v7 home, a list of packages, the
+ * AppCoins charts - and is v7's until what addresses it moves.
  *
  * Nothing the new services answer is looked for in v7 afterwards.
  */

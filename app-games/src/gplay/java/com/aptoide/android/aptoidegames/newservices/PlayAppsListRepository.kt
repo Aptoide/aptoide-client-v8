@@ -11,7 +11,7 @@ import javax.inject.Singleton
 /**
  * The apps lists of the Play build. The catalog is read from the new services, and v7 keeps
  * what only it serves: the AppCoins listings, and whatever is addressed the v7 way - an url,
- * a store group, a list of packages.
+ * a list of packages.
  *
  * Each read goes to exactly one of the two, decided by what is asked.
  */
