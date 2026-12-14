@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.appview
 
+import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.feature_account.domain.DisplayName
 import cm.aptoide.pt.feature_account.domain.DisplayNames
@@ -14,6 +15,7 @@ import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -415,6 +417,27 @@ internal class OwnReviewViewModelsTest {
       listOf(GAME to OwnReviewDraft(rating = 4, title = null, body = "Good")),
       form.reviews.written,
     )
+  }
+
+  @Test
+  fun `A reader who leaves while a review is on its way still has it counted`() = scenario {
+    m Given "a review being sent, the answer not yet in"
+    val form = Form()
+    val answer = CompletableDeferred<Unit>()
+    form.reviews.before = { answer.await() }
+    form.viewModel.rate(4)
+    form.viewModel.send()
+
+    m When "they leave the form, and the answer comes"
+    form.viewModel.viewModelScope.cancel()
+    answer.complete(Unit)
+
+    m Then "the review went, and was counted"
+    assertEquals(
+      listOf(GAME to OwnReviewDraft(rating = 4, title = null, body = "")),
+      form.reviews.written,
+    )
+    assertEquals(listOf("review_sent"), form.events.map { it.first })
   }
 
   private companion object {

@@ -11,6 +11,7 @@ import cm.aptoide.pt.feature_apps.domain.OwnReviewDraft
 import cm.aptoide.pt.feature_apps.domain.OwnReviewState
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.IOException
 
@@ -181,12 +183,15 @@ internal class ReviewFormViewModel(
         if (names()?.name?.first() == DisplayName.NotAsked) {
           form.copy(busy = false, failure = null, asksName = true)
         } else {
-          reviews.write(
-            packageName = packageName,
-            draft = OwnReviewDraft(rating = form.rating, title = title, body = form.body),
-          )
-          // That it happened, and nothing of what was said, of which app, or by whom
-          analytics.logEvent(name = REVIEW_SENT_EVENT, params = emptyMap())
+          // A review on its way goes whether or not the reader stays, and is counted with it
+          withContext(NonCancellable) {
+            reviews.write(
+              packageName = packageName,
+              draft = OwnReviewDraft(rating = form.rating, title = title, body = form.body),
+            )
+            // That it happened, and nothing of what was said, of which app, or by whom
+            analytics.logEvent(name = REVIEW_SENT_EVENT, params = emptyMap())
+          }
           ReviewFormUiState.Sent
         }
       } catch (e: CancellationException) {
