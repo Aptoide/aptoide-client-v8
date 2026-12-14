@@ -452,6 +452,7 @@ internal class SurfaceBackendTest {
       // Each list that moves to the new services needs the app view too: it is added here
       // with the list, not ahead of it. The updates are such a list: each opens its app
       m Then "search, the charts, the categories, the updates and the articles need it"
+      m And "the home needs the articles, and through them the app view"
       assertEquals(
         mapOf(
           Surface.SEARCH to Surface.APP_VIEW,
@@ -459,9 +460,54 @@ internal class SurfaceBackendTest {
           Surface.CATEGORIES to Surface.APP_VIEW,
           Surface.UPDATES to Surface.APP_VIEW,
           Surface.EDITORIAL to Surface.APP_VIEW,
+          Surface.HOME to Surface.EDITORIAL,
         ),
         needs,
       )
+    }
+
+  @Test
+  fun `The home reads v7 while the articles or the app view do`() = coScenario {
+    // A home of the new services opens its articles by slug and its apps by package
+    m Given "a config that sends the articles back, and one that sends the app view back"
+    val withoutArticles = SurfaceBackend(Flags(mutableMapOf("v1_editorial" to false)))
+    val withoutAppView = SurfaceBackend(Flags(mutableMapOf("v1_appview" to false)))
+
+    m When "each is asked where the home reads from"
+    val answers = listOf(
+      withoutArticles.readsV1(Surface.HOME),
+      withoutAppView.readsV1(Surface.HOME),
+    )
+
+    m Then "it reads v7 in both"
+    assertEquals(listOf(false, false), answers)
+  }
+
+  @Test
+  fun `The articles read the new services under a home sent back to v7`() = coScenario {
+    m Given "a config that sends the home back to v7"
+    val backend = SurfaceBackend(Flags(mutableMapOf("v1_home" to false)))
+
+    m When "the home and the articles are asked where they read from"
+    val home = backend.readsV1(Surface.HOME)
+    val articles = backend.readsV1(Surface.EDITORIAL)
+
+    m Then "the home reads v7 and the articles the new services"
+    assertFalse(home)
+    assertTrue(articles)
+  }
+
+  @Test
+  fun `A build told that the home reads the new services needs the articles named too`() =
+    scenario {
+      m Given "a build told the home and the app view, and one told all three"
+      val two = SurfaceBackend(Flags(), forced = forcedSurfaces("home,appview"))
+      val three = SurfaceBackend(Flags(), forced = forcedSurfaces("home,editorial,appview"))
+
+      m When "each is asked what is decided for the home"
+      m Then "only the one told all three reads the new services"
+      assertEquals(false, two.decided(Surface.HOME))
+      assertEquals(true, three.decided(Surface.HOME))
     }
 
   @ParameterizedTest(name = "{0} reads v7 while the app view does")

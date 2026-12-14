@@ -36,6 +36,7 @@ import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.feature_categories.presentation.rememberCategoriesState
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
@@ -55,13 +56,44 @@ fun CategoriesBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
-) = bundle.view?.let {
-  val uiState = rememberCategoriesState(requestUrl = it)
+) {
+  // The categories the home said, when it was answered whole: else the row reads its own
+  val held = bundle.content as? BundleContent.Categories
+  if (held != null) {
+    CategoriesRow(
+      bundle = bundle,
+      loading = false,
+      categories = held.categories,
+      navigate = navigate,
+      spaceBy = spaceBy,
+    )
+  } else {
+    bundle.view?.let {
+      val uiState = rememberCategoriesState(requestUrl = it)
+      CategoriesRow(
+        bundle = bundle,
+        loading = uiState.loading,
+        categories = uiState.categories,
+        navigate = navigate,
+        spaceBy = spaceBy,
+      )
+    }
+  }
+}
+
+@Composable
+private fun CategoriesRow(
+  bundle: Bundle,
+  loading: Boolean,
+  categories: List<Category>,
+  navigate: (String) -> Unit,
+  spaceBy: Int,
+) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
 
   // Don't show the bundle (including the title) when there are no categories to display.
-  if (!uiState.loading && uiState.categories.isEmpty()) return@let
+  if (!loading && categories.isEmpty()) return
 
   Column(
     modifier = Modifier
@@ -81,13 +113,12 @@ fun CategoriesBundle(
       }
     )
     CategoriesListView(
-      loading = uiState.loading,
-      categories = uiState.categories,
+      loading = loading,
+      categories = categories,
       navigate = navigate,
       spaceBy = spaceBy
     )
   }
-
 }
 
 @Composable

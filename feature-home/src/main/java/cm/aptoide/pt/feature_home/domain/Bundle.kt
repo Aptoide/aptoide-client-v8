@@ -15,7 +15,9 @@ data class Bundle(
   val view: String? = null,
   val bundleSource: BundleSource = BundleSource.MANUAL,
   val timestamp: String = System.currentTimeMillis().toString(),
-  val url: String? = null
+  val url: String? = null,
+  /** What the row shows, when its home said it: see [BundleContent]. */
+  val content: BundleContent? = null,
 ) {
 
   val hasMoreAction: Boolean

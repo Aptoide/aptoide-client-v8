@@ -5,12 +5,14 @@ import cm.aptoide.pt.feature_apps.data.AppRepository
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_categories.data.CategoriesRepository
 import cm.aptoide.pt.feature_editorial.data.EditorialRepository
+import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import cm.aptoide.pt.feature_updates.data.UpdatesRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedAppRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedAppsListRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedCategoriesRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedEditorialRepository
+import com.aptoide.android.aptoidegames.newservices.SwitchedHomeSource
 import com.aptoide.android.aptoidegames.newservices.SwitchedSearchRepository
 import com.aptoide.android.aptoidegames.newservices.SwitchedUpdatesRepository
 import dagger.Module
@@ -63,4 +65,9 @@ internal object DirectNewServicesModule {
   fun provideEditorialRepository(
     switched: SwitchedEditorialRepository,
   ): EditorialRepository = switched
+
+  @Provides
+  @Singleton
+  @BackendOverride
+  fun provideHomeSource(switched: SwitchedHomeSource): HomeSource = switched
 }

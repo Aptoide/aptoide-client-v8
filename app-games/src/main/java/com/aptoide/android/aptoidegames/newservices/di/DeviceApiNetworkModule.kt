@@ -9,8 +9,10 @@ import cm.aptoide.pt.device_api.di.DeviceApiOkHttp
 import cm.aptoide.pt.device_api.di.DeviceApiRetrofit
 import cm.aptoide.pt.device_api.editorial.generated.api.EditorialsApi
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.api.CardsApi
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.api.CollectionsApi
+import cm.aptoide.pt.device_api.generated.api.HomeApi
 import cm.aptoide.pt.device_api.generated.api.SearchApi
 import cm.aptoide.pt.device_api.generated.api.UnamesApi
 import cm.aptoide.pt.device_api.network.DeviceLocaleProvider
@@ -20,6 +22,7 @@ import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiUnamesDataSource
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
 import cm.aptoide.pt.feature_editorial.data.deviceapi.DeviceApiEditorialDataSource
+import cm.aptoide.pt.feature_home.data.deviceapi.DeviceApiHomeDataSource
 import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestDataSource
 import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiAppUpdateDao
 import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiUpdatesRepository
@@ -29,12 +32,12 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -141,6 +144,23 @@ internal object DeviceApiNetworkModule {
     localeProvider: DeviceLocaleProvider,
   ): DeviceApiEditorialDataSource = DeviceApiEditorialDataSource(
     api = retrofit.create(EditorialsApi::class.java),
+    variant = variant,
+    storeName = storeName,
+    locale = localeProvider::get,
+    dispatcher = Dispatchers.IO,
+  )
+
+  // The home of the catalog of this build, and its promo cards
+  @Provides
+  @Singleton
+  fun provideDeviceApiHomeDataSource(
+    @DeviceApiRetrofit retrofit: Retrofit,
+    variant: CatalogVariant,
+    @StoreName storeName: String,
+    localeProvider: DeviceLocaleProvider,
+  ): DeviceApiHomeDataSource = DeviceApiHomeDataSource(
+    home = retrofit.create(HomeApi::class.java),
+    cards = retrofit.create(CardsApi::class.java),
     variant = variant,
     storeName = storeName,
     locale = localeProvider::get,

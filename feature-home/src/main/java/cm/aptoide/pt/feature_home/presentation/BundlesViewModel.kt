@@ -36,11 +36,11 @@ class BundlesViewModel (
     reload(loadingState = BundlesViewUiStateType.LOADING)
   }
 
-  private fun reload(loadingState: BundlesViewUiStateType) {
+  private fun reload(loadingState: BundlesViewUiStateType, refresh: Boolean = false) {
     viewModelScope.launch {
       viewModelState.update { it.copy(type = loadingState) }
       try {
-        val result = bundlesUseCase.getHomeBundles(context = context)
+        val result = bundlesUseCase.getHomeBundles(context = context, refresh = refresh)
         viewModelState.update { it.copy(bundles = result, type = BundlesViewUiStateType.IDLE) }
       } catch (e: Throwable) {
         Timber.w(e)
@@ -56,7 +56,18 @@ class BundlesViewModel (
     }
   }
 
+  /** The person asked for the home anew, as by pulling it down. */
   fun loadFreshHomeBundles() {
+    urlsCache.invalidate()
+    reload(loadingState = BundlesViewUiStateType.RELOADING, refresh = true)
+  }
+
+  /**
+   * The person asked again for a home that could not be read. It is read past what this app
+   * remembers of v7, as before, but the service is not asked for a fresh one: that is for
+   * the person who has a home and wants a newer.
+   */
+  fun retryHomeBundles() {
     urlsCache.invalidate()
     reload(loadingState = BundlesViewUiStateType.RELOADING)
   }
