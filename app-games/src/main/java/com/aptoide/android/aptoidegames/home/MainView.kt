@@ -47,6 +47,7 @@ import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRewardRout
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRewardScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRoute
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyScreen
+import com.aptoide.android.aptoidegames.appview.appReviewsScreen
 import com.aptoide.android.aptoidegames.appview.appViewScreen
 import com.aptoide.android.aptoidegames.appview.permissions.appPermissionsScreen
 import com.aptoide.android.aptoidegames.bottom_bar.AppGamesBottomBar
@@ -472,6 +473,12 @@ private fun NavigationGraph(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
       screenData = accountDeletionScreen(showSnack = showSnack)
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = appReviewsScreen()
     )
 
     animatedComposable(
