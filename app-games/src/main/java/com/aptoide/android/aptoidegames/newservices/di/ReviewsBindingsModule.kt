@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.newservices.di
 
+import cm.aptoide.pt.feature_apps.data.OwnReviewsRepository
 import cm.aptoide.pt.feature_apps.data.ReviewsRepository
 import dagger.BindsOptionalOf
 import dagger.Module
@@ -16,4 +17,8 @@ internal interface ReviewsBindingsModule {
 
   @BindsOptionalOf
   fun reviewsRepository(): ReviewsRepository
+
+  /** The reviews a reader writes: only where there is an account to sign them with. */
+  @BindsOptionalOf
+  fun ownReviewsRepository(): OwnReviewsRepository
 }

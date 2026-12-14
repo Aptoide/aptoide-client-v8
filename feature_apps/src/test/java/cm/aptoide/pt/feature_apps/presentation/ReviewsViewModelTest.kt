@@ -8,6 +8,8 @@ import cm.aptoide.pt.test.gherkin.scenario
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -42,7 +44,7 @@ internal class ReviewsViewModelTest {
     }
   }
 
-  private class Repository(private val pages: Pages?) : ReviewsRepository {
+  private class Repository(var pages: Pages?) : ReviewsRepository {
     val asked = mutableListOf<String>()
     var failure: Exception? = null
 
@@ -110,6 +112,50 @@ internal class ReviewsViewModelTest {
     m And "asking again after the end reads nothing"
     viewModel.loadMore()
     assertEquals(listOf(null, "2"), pages.asked)
+  }
+
+  @Test
+  fun `A review written or deleted re-reads the list from its first page`() = scenario {
+    m Given "an app shown with its two pages of reviews, the reader's review not among them"
+    val pages = Pages(page(review("r3"), review("r2"), next = "2"), page(review("r1")))
+    val repository = Repository(pages)
+    val changes = MutableSharedFlow<String>()
+    val viewModel = ReviewsViewModel("com.some.game", repository, changes)
+    viewModel.loadMore()
+
+    m When "the reader writes one of another app, and then one of this app"
+    val after = Pages(page(review("mine"), review("r3"), next = "2"), page(review("r2")))
+    repository.pages = after
+    runBlocking { changes.emit("com.other.game") }
+    val untouched = viewModel.uiState.value
+    runBlocking { changes.emit("com.some.game") }
+
+    m Then "the other app's changed nothing here"
+    assertEquals(listOf("r3", "r2", "r1"), untouched?.reviews?.map { it.id })
+    m And "this app's list starts over, with the new review in it"
+    assertEquals(listOf<String?>(null), after.asked)
+    assertEquals(
+      ReviewsUiState(reviews = listOf(review("mine"), review("r3")), hasMore = true),
+      viewModel.uiState.value,
+    )
+  }
+
+  @Test
+  fun `A re-read that fails leaves the list as it was`() = scenario {
+    m Given "an app shown with its reviews, and a service that then fails"
+    val repository = Repository(Pages(page(review("r2"), review("r1"))))
+    val changes = MutableSharedFlow<String>()
+    val viewModel = ReviewsViewModel("com.some.game", repository, changes)
+    val shown = viewModel.uiState.value
+
+    m When "the reader writes a review of it"
+    repository.pages = Pages(page(review("mine"))).apply { failures = 1 }
+    runBlocking { changes.emit("com.some.game") }
+
+    m Then "the list was asked for again, and what was shown is still there"
+    assertEquals(listOf("com.some.game", "com.some.game"), repository.asked)
+    assertEquals(shown, viewModel.uiState.value)
+    assertEquals(listOf("r2", "r1"), shown?.reviews?.map { it.id })
   }
 
   @Test

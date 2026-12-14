@@ -3,8 +3,12 @@ package cm.aptoide.pt.feature_apps.data.deviceapi
 import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.generated.api.AppsApi
+import cm.aptoide.pt.device_api.generated.model.OwnReviewResponse
+import cm.aptoide.pt.device_api.generated.model.ReviewPutRequest
 import cm.aptoide.pt.device_api.generated.model.ReviewResponse
 import cm.aptoide.pt.device_api.generated.model.ReviewsResponse
+import cm.aptoide.pt.feature_apps.domain.OwnReview
+import cm.aptoide.pt.feature_apps.domain.OwnReviewDraft
 import cm.aptoide.pt.feature_apps.domain.Review
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
@@ -36,10 +40,55 @@ internal class DeviceApiReviewsDataSourceTest {
     val country: String?,
   )
 
+  private data class OwnCall(
+    val route: String,
+    val packageName: String,
+    val authorization: String?,
+    val sent: ReviewPutRequest? = null,
+  )
+
   private class Service(private vararg val pages: ReviewsResponse) : AppsApi by notFaked() {
     val calls = mutableListOf<Call>()
     var failure: Exception? = null
     var refusedCursor: String? = null
+
+    // The review of whoever bears the token, which the service keeps one of per app
+    var own: OwnReviewResponse? = null
+    val ownCalls = mutableListOf<OwnCall>()
+    var ownFailure: Exception? = null
+
+    override suspend fun getOwnReview(
+      packageName: String,
+      authorization: String?,
+    ): OwnReviewResponse {
+      ownCalls += OwnCall("get", packageName, authorization)
+      ownFailure?.let { throw it }
+      return own ?: throw refusal(404)
+    }
+
+    override suspend fun putOwnReview(
+      packageName: String,
+      reviewPutRequest: ReviewPutRequest,
+      authorization: String?,
+    ): OwnReviewResponse {
+      ownCalls += OwnCall("put", packageName, authorization, reviewPutRequest)
+      ownFailure?.let { throw it }
+      return OwnReviewResponse(
+        rating = reviewPutRequest.rating,
+        title = reviewPutRequest.title,
+        body = reviewPutRequest.body,
+        authorName = reviewPutRequest.authorName,
+        createdAt = "2026-07-01T22:30:00Z",
+        updatedAt = "2026-07-01T22:30:00Z",
+      ).also { own = it }
+    }
+
+    override suspend fun deleteOwnReview(packageName: String, authorization: String?) {
+      ownCalls += OwnCall("delete", packageName, authorization)
+      ownFailure?.let { throw it }
+      if (own == null) throw refusal(404)
+      own = null
+    }
 
     override suspend fun listReviews(
       packageName: String,
@@ -152,6 +201,185 @@ internal class DeviceApiReviewsDataSourceTest {
       assertEquals(List(3) { "aptoide-games" }, service.calls.map { it.variant })
       assertEquals(listOf("r2"), again?.items?.map { it.id })
       assertEquals(true, again?.restarted)
+    }
+
+  @Test
+  fun `One's own review is read with the bearer, and having written none is an answer`() =
+    coScenario { scope ->
+      m Given "an app the reader reviewed and later changed, and one they did not review"
+      val reviewed = Service().apply {
+        own = OwnReviewResponse(
+          rating = 4,
+          title = " ",
+          body = " Good ",
+          authorName = "Maria",
+          createdAt = "2026-06-30T10:00:00Z",
+          updatedAt = "2026-07-01T22:30:00Z",
+        )
+      }
+      val untouched = Service()
+
+      m When "each is asked for the reader's review"
+      val read = listOf(reviewed, untouched).map {
+        dataSource(it, scope).ownReview("com.some.game", "Bearer t0k3n")
+      }
+
+      m Then "the one written comes as it was last changed, and the other is none"
+      assertEquals(
+        listOf(
+          OwnReview(
+            rating = 4,
+            title = null,
+            body = "Good",
+            author = "Maria",
+            date = "2026-07-01 23:30:00",
+          ),
+          null,
+        ),
+        read,
+      )
+      m And "both were asked with the bearer"
+      assertEquals(
+        List(2) { listOf(OwnCall("get", "com.some.game", "Bearer t0k3n")) },
+        listOf(reviewed.ownCalls, untouched.ownCalls),
+      )
+    }
+
+  @Test
+  fun `A write carries the stars, the text and the name, and leaves out what was not given`() =
+    coScenario { scope ->
+      m Given "a review of five stars signed Maria, and one of two stars and nothing else"
+      val service = Service()
+      val dataSource = dataSource(service, scope)
+
+      m When "both are written"
+      val kept = dataSource.writeOwnReview(
+        packageName = "com.some.game",
+        draft = OwnReviewDraft(rating = 5, title = "Great", body = " Loved it \n"),
+        authorName = "Maria",
+        authorization = "Bearer t0k3n",
+      )
+      dataSource.writeOwnReview(
+        packageName = "com.other.game",
+        draft = OwnReviewDraft(rating = 2, title = null, body = "  "),
+        authorName = null,
+        authorization = "Bearer t0k3n",
+      )
+
+      // A name left out is an anonymous review: an empty one would be a name of nothing
+      m Then "each went with the bearer, the second with no text and no name at all"
+      assertEquals(
+        listOf(
+          OwnCall(
+            route = "put",
+            packageName = "com.some.game",
+            authorization = "Bearer t0k3n",
+            sent = ReviewPutRequest(
+              rating = 5,
+              title = "Great",
+              body = "Loved it",
+              authorName = "Maria",
+            ),
+          ),
+          OwnCall(
+            route = "put",
+            packageName = "com.other.game",
+            authorization = "Bearer t0k3n",
+            sent = ReviewPutRequest(rating = 2, title = null, body = null, authorName = null),
+          ),
+        ),
+        service.ownCalls,
+      )
+      m And "the first came back as the service kept it"
+      assertEquals(
+        OwnReview(
+          rating = 5,
+          title = "Great",
+          body = "Loved it",
+          author = "Maria",
+          date = "2026-07-01 23:30:00",
+        ),
+        kept,
+      )
+    }
+
+  @Test
+  fun `A review longer than the service takes is read up to what it takes`() =
+    coScenario { scope ->
+      m Given "a review kept with a text, a title and a name beyond every limit"
+      val service = Service().apply {
+        own = OwnReviewResponse(
+          rating = 9,
+          title = "t".repeat(300),
+          body = "b".repeat(3_999) + "\uD83D\uDE00\uD83D\uDE00",
+          authorName = "n".repeat(100),
+        )
+      }
+
+      m When "it is read"
+      val read = dataSource(service, scope).ownReview("com.some.game", "Bearer t0k3n")
+
+      // Drawn whole it could stall the screen, and an edit would send it back to be refused
+      m Then "each is cut at its limit, no emoji in half, and the stars are five at most"
+      assertEquals(
+        OwnReview(
+          rating = 5,
+          title = "t".repeat(256),
+          body = "b".repeat(3_999) + "\uD83D\uDE00",
+          author = "n".repeat(64),
+          date = "",
+        ),
+        read,
+      )
+    }
+
+  @Test
+  fun `Deleting a review removes it, and one that is gone already is done`() =
+    coScenario { scope ->
+      m Given "an app the reader reviewed"
+      val service = Service().apply { own = OwnReviewResponse(rating = 3) }
+      val dataSource = dataSource(service, scope)
+
+      m When "the review is deleted, and deleted again"
+      val outcomes = List(2) {
+        runCatching { dataSource.deleteOwnReview("com.some.game", "Bearer t0k3n") }
+      }
+
+      m Then "both went with the bearer, and neither failed"
+      assertEquals(
+        List(2) { OwnCall("delete", "com.some.game", "Bearer t0k3n") },
+        service.ownCalls,
+      )
+      assertEquals(listOf(true, true), outcomes.map { it.isSuccess })
+      assertNull(service.own)
+    }
+
+  @Test
+  fun `A refused token and the limit of a day reach the caller as what they are`() =
+    coScenario { scope ->
+      m Given "a service that refuses the token, and one that had its reviews of the day"
+      val refusing = Service().apply { ownFailure = refusal(401) }
+      val full = Service().apply { ownFailure = refusal(429) }
+      val draft = OwnReviewDraft(rating = 5, title = null, body = "Good")
+
+      m When "a review is read, written and deleted on the first, and written on the second"
+      val refused = dataSource(refusing, scope).let {
+        listOf(
+          runCatching { it.ownReview("com.some.game", "Bearer old") },
+          runCatching { it.writeOwnReview("com.some.game", draft, null, "Bearer old") },
+          runCatching { it.deleteOwnReview("com.some.game", "Bearer old") },
+        )
+      }
+      val limited = runCatching {
+        dataSource(full, scope).writeOwnReview("com.some.game", draft, null, "Bearer t0k3n")
+      }
+
+      // Whoever holds the session renews the token on the first, and tries once more
+      m Then "each refusal is told as one, and the limit as a limit"
+      refused.forEach {
+        assertInstanceOf(DeviceApiException.Unauthorized::class.java, it.exceptionOrNull())
+      }
+      assertInstanceOf(DeviceApiException.RateLimited::class.java, limited.exceptionOrNull())
     }
 
   @Test

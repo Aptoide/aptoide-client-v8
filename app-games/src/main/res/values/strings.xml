@@ -647,4 +647,20 @@
     <item quantity="one">%d star out of 5</item>
     <item quantity="other">%d stars out of 5</item>
   </plurals>
+  <string name="appview_review_write_button">Write a review</string>
+  <string name="appview_review_own_title">Your review</string>
+  <string name="appview_review_edit_button">Edit</string>
+  <string name="appview_review_delete_button">Delete</string>
+  <string name="appview_review_delete_title">Delete your review?</string>
+  <string name="appview_review_delete_body">Your rating and what you wrote will be removed.</string>
+  <string name="appview_review_delete_failed_body">Your review couldn\'t be deleted. Please try again.</string>
+  <string name="appview_review_form_title">Write a review</string>
+  <string name="appview_review_form_edit_title">Edit your review</string>
+  <string name="appview_review_form_rating_label">Your rating</string>
+  <string name="appview_review_form_body_hint">Tell others what you think (optional)</string>
+  <string name="appview_review_form_counter" translatable="false">%1$d/%2$d</string>
+  <string name="appview_review_form_send_button">Send</string>
+  <string name="appview_review_form_sent_message">Your review was sent.</string>
+  <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>
+  <string name="appview_review_form_failure_daily_limit_body">You\'ve reached today\'s limit of reviews. Please try again tomorrow.</string>
 </resources>
