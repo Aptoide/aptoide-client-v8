@@ -49,7 +49,7 @@ internal class PaEMmpClickSenderTest {
         "https://aptoide-mmp.aptoide.com/api/v1/download" +
           "?package_name=com.game&oemid=oem-1&guest_uid=guest-1" +
           "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
-          "&utm_campaign=Autumn+launch&utm_term=2" +
+          "&utm_campaign=Autumn%20launch&utm_term=2" +
           "&aclid=click-1&af_c_id=23&advertising_id=gaid-1"
       ),
       repository.knocked
@@ -70,7 +70,28 @@ internal class PaEMmpClickSenderTest {
         "https://aptoide-mmp.aptoide.com/api/v1/download" +
           "?package_name=com.game&oemid=oem-1" +
           "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
-          "&utm_campaign=Autumn+launch" +
+          "&utm_campaign=Autumn%20launch" +
+          "&aclid=click-1&af_c_id=23&advertising_id=gaid-1"
+      ),
+      repository.knocked
+    )
+  }
+
+  @Test
+  fun `A campaign with no name sends no utm_campaign`() = coScenario {
+    m Given "a game whose campaign has no name"
+    val repository = FakeCampaignRepository()
+
+    m When "the click is sent"
+    sender(repository, campaign = PaEMmpClickCampaign(id = "23", name = null), guestUid = null)
+      .sendNow("com.game", clickId = "click-1")
+
+    m Then "the campaign is named by its id alone"
+    assertEquals(
+      listOf(
+        "https://aptoide-mmp.aptoide.com/api/v1/download" +
+          "?package_name=com.game&oemid=oem-1" +
+          "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
           "&aclid=click-1&af_c_id=23&advertising_id=gaid-1"
       ),
       repository.knocked

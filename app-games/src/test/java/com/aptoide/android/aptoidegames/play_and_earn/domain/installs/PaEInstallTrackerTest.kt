@@ -138,14 +138,15 @@ internal class PaEInstallTrackerTest {
       trackingAllowed = false
       val tracker = tracker()
 
-      m When "an install starts from a Play & Earn view, and another from anywhere else"
-      tracker.start("com.game", fromPaEView = true)
+      m When "an install starts from a Play & Earn view's fifth card, and another from elsewhere"
+      tracker.start("com.game", fromPaEView = true, position = 4)
       tracker.start("com.game", fromPaEView = false)
 
-      m Then "one MMP click went for the view's install, with an id of its own"
+      m Then "one MMP click went for the view's install, with an id of its own and the position"
       assertEquals(1, mmpClicks.size)
       assertTrue(mmpClicks.single().startsWith("com.game "))
-      assertTrue(mmpClicks.single().substringAfter(" ").isNotBlank())
+      assertTrue(mmpClicks.single().endsWith(" at 4"))
+      assertTrue(mmpClicks.single().removePrefix("com.game ").removeSuffix(" at 4").isNotBlank())
       assertEquals(emptyList<String>(), repository.calls)
     }
 
@@ -235,6 +236,32 @@ internal class PaEInstallTrackerTest {
     m Then "the MMP click knows the position; the backend click is as before"
     assertEquals(listOf("com.game click-1 at 2"), mmpClicks)
     assertEquals(listOf("click com.game click-1"), repository.calls)
+  }
+
+  @Test
+  fun `An Aptoide-MMP call that fails leaves the backend click alone`() = coScenario {
+    m Given "the real MMP click sender, whose call to Aptoide-MMP throws"
+    val sender = PaEMmpClickSender(
+      urlSource = object : PaEMmpClickUrlSource {
+        override suspend fun clickCampaign(packageName: String) =
+          PaEMmpClickCampaign(id = "23", name = "Autumn launch")
+      },
+      campaignRepository = object : CampaignRepository {
+        override suspend fun knock(url: String): Unit = throw IllegalArgumentException("bad url")
+      },
+      baseUrl = "https://aptoide-mmp.aptoide.com/api/v1/",
+      oemId = { "oem-1" },
+      guestUid = { null },
+      advertisingId = { "gaid-1" },
+    )
+    val tracker = tracker(mmpClick = sender::sendNow)
+
+    m When "the install starts from a Play & Earn install view"
+    tracker.start("com.game", fromPaEView = true, position = 2)
+
+    m Then "nothing escapes, and the backend click is recorded all the same"
+    assertEquals(listOf("click com.game click-1"), repository.calls)
+    assertEquals(listOf(Click.RECORDED), pendingInstalls.all().map { it.click })
   }
 
   @Test

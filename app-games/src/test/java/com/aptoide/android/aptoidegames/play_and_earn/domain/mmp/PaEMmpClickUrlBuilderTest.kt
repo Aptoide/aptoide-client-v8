@@ -40,7 +40,7 @@ internal class PaEMmpClickUrlBuilderTest {
       "https://aptoide-mmp.aptoide.com/api/v1/download" +
         "?package_name=com.game&oemid=oem-1&guest_uid=guest-1" +
         "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
-        "&utm_campaign=Autumn+launch&utm_term=2" +
+        "&utm_campaign=Autumn%20launch&utm_term=2" +
         "&aclid=click-1&af_c_id=23" +
         "&advertising_id=38400000-8cf0-11bd-b23e-10b96e40000d",
       url
@@ -76,7 +76,7 @@ internal class PaEMmpClickUrlBuilderTest {
 
   @ParameterizedTest(name = "advertising id \"{0}\"")
   @NullSource
-  @ValueSource(strings = ["", " ", "00000000-0000-0000-0000-000000000000"])
+  @ValueSource(strings = ["", " ", "00000000-0000-0000-0000-000000000000", "----"])
   fun `Leaves out a missing or reset advertising id`(advertisingId: String?) = scenario {
     m Given "a user without a usable advertising id"
     val bare = params.copy(
@@ -121,7 +121,7 @@ internal class PaEMmpClickUrlBuilderTest {
 
     m Then "the name can't add or break a parameter"
     assertEquals(
-      "50%25+off+%26+more%3F",
+      "50%25%20off%20%26%20more%3F",
       url.substringAfter("utm_campaign=").substringBefore("&")
     )
   }
@@ -144,6 +144,43 @@ internal class PaEMmpClickUrlBuilderTest {
     val url = PaEMmpClickUrlBuilder.build(base, params)
 
     m Then "there is none: the call carries the click id and the advertising id"
+    assertNull(url)
+  }
+
+  @Test
+  fun `The first card's position is sent, a negative one is not`() = scenario {
+    m Given "an install from the first card, and one with a position that is none"
+    m When "the click URLs are built"
+    val first = PaEMmpClickUrlBuilder.build(baseUrl, params.copy(position = 0))!!
+    val none = PaEMmpClickUrlBuilder.build(baseUrl, params.copy(position = -1))!!
+
+    m Then "position 0 is a position, and -1 is left out"
+    assertEquals("0", first.substringAfter("utm_term=").substringBefore("&"))
+    assertFalse(none.contains("utm_term"))
+  }
+
+  @Test
+  fun `Encodes every value, the package and the click id too`() = scenario {
+    m Given "values with characters that would add or break a parameter"
+    val odd = params.copy(packageName = "com.game&x=1", clickId = "a b#c", guestUid = "g=1")
+
+    m When "the click URL is built"
+    val url = PaEMmpClickUrlBuilder.build(baseUrl, odd)!!
+
+    m Then "each stays inside its own parameter"
+    assertEquals("com.game%26x%3D1", url.substringAfter("package_name=").substringBefore("&"))
+    assertEquals("a%20b%23c", url.substringAfter("aclid=").substringBefore("&"))
+    assertEquals("g%3D1", url.substringAfter("guest_uid=").substringBefore("&"))
+  }
+
+  @ParameterizedTest(name = "click id \"{0}\"")
+  @ValueSource(strings = ["", "  "])
+  fun `Builds nothing without a click id`(clickId: String) = scenario {
+    m Given "an install with no click id"
+    m When "the click URL is built"
+    val url = PaEMmpClickUrlBuilder.build(baseUrl, params.copy(clickId = clickId))
+
+    m Then "there is none: no postback could be linked to the user"
     assertNull(url)
   }
 }

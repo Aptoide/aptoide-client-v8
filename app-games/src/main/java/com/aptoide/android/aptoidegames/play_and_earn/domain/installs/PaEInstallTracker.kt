@@ -46,8 +46,8 @@ data class PaEInstallLimit(val retryAt: Instant?)
  * install from another account installing the same game on this phone.
  *
  * One click id per install, kept in [PaEPendingInstalls] from the moment the click is tried:
- * the backend click carries it, and so does the developer's MMP click when the install starts
- * from a Play & Earn install view. Neither waits for the other, and neither holds the install.
+ * the backend click carries it, and so does the MMP click, sent through Aptoide-MMP (AND-985),
+ * when the install starts from a Play & Earn install view. Neither waits for the other, and neither holds the install.
  *
  * Nothing is sent while Play & Earn is not available to the user (region, device, remote flag);
  * the installs on record wait, and expire on their own. A start is told for a signed-in user, a

@@ -35,6 +35,8 @@ object PaEMmpClickUrlBuilder {
   fun build(baseUrl: String, params: PaEMmpClickParams): String? {
     // The call carries the click id and the advertising id: never over plain http.
     if (!baseUrl.startsWith("https://")) return null
+    // Without the click id the MMP's postbacks could never be linked to the user.
+    if (params.clickId.isBlank()) return null
 
     val query = listOf(
       "package_name" to params.packageName,
@@ -44,7 +46,7 @@ object PaEMmpClickUrlBuilder {
       "utm_medium" to MEDIUM,
       "utm_content" to PLACEMENT,
       "utm_campaign" to params.campaignName,
-      "utm_term" to params.position?.toString(),
+      "utm_term" to params.position?.takeIf { it >= 0 }?.toString(),
       "aclid" to params.clickId,
       "af_c_id" to params.campaignId,
       "advertising_id" to params.advertisingId?.takeUnless { it.isMissingAdvertisingId() },
@@ -55,7 +57,9 @@ object PaEMmpClickUrlBuilder {
     return "${baseUrl.trimEnd('/')}/download?${query.joinToString("&")}"
   }
 
-  private fun String.encoded(): String = URLEncoder.encode(this, "UTF-8")
+  // %20, not the form encoding's "+": every decoder reads it as a space, and so does the MMP
+  // the value is forwarded to.
+  private fun String.encoded(): String = URLEncoder.encode(this, "UTF-8").replace("+", "%20")
 
   // Users who reset or delete the advertising id get all zeros.
   private fun String.isMissingAdvertisingId() = isBlank() || all { it == '0' || it == '-' }

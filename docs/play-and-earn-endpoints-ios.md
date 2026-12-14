@@ -12,7 +12,7 @@ Sections:
 3. P&E API (rewards host) — what the app calls
 4. P&E API — routes the app must NOT call (for context only)
 5. Supporting endpoints outside the P&E backend
-6. The developer's MMP click link (AppsFlyer)
+6. The MMP click, through Aptoide-MMP
 7. End-to-end flows as Android implements them
 8. Remote config flags
 9. iOS-specific notes and open questions
@@ -149,6 +149,7 @@ Response:
   "checkpoints": [ Mission ],
   "missions":    [ Mission ],
   "campaign_id": 42,
+  "campaign_name": "Autumn launch",
   "mmp_click_url": "https://app.appsflyer.com/com.x.y?pid=aptoide_int&c=…&clickid={transaction_id}&af_sub1=…",
   "attribution": { "status": "active", "reason": null, "confirmed_at": "2026-10-01T12:00:00" }
 }
@@ -176,7 +177,9 @@ Response:
 - `arguments` is a free-form object. Known keys: `event_type` on the FIRST_SIGN_IN event mission
   (3.4), `event_name` on MMP event missions.
 - `campaign_id` + `mmp_click_url`: only present when the game has a **live** campaign with a click
-  link. Both are needed to fire the MMP click (section 6).
+  link. Both are needed to fire the MMP click (section 6): the link is no longer called, it says
+  the developer's MMP tracks the campaign. `campaign_name` comes with them (null when the campaign
+  has none).
 - `attribution`: **only for signed-in callers**, null otherwise. The developer's MMP verdict on this
   user's install:
 
@@ -666,26 +669,35 @@ first iOS cut.
 
 ---
 
-## 6. The developer's MMP click link (AppsFlyer)
+## 6. The MMP click, through Aptoide-MMP
 
 Campaign attribution is done by the **developer's** MMP, not by an SDK in our app. When the user
-taps Install on a P&E game, the app fires one HTTPS GET to the campaign's `mmp_click_url` (from 3.3)
-so AppsFlyer credits the install to Aptoide and later calls our postbacks with the user's wallet.
+taps Install on a P&E game, the app fires one HTTPS GET to Aptoide-MMP's `download` (AND-985).
+Aptoide-MMP answers with a redirect (302) to the developer's MMP link, already filled in; the HTTP
+client follows it, so the MMP credits the install to Aptoide and later calls our postbacks with the
+click id. The campaign's `mmp_click_url` (3.3) is no longer called by the app.
 
-Android (`PaEMmpClickUrlBuilder`, AND-877) fills the template like this:
+`GET {aptoide-mmp host}/api/v1/download`, built by Android's `PaEMmpClickUrlBuilder`:
 
-| Placeholder in template | Value |
+| Query param | Value |
 |---|---|
-| `{transaction_id}` | the install's click id, a UUID: the same one `POST /api/v1/installs/click` carries (3.9) |
-| `{google_aid}` | Google Advertising ID; the whole query param is dropped when missing/zeros |
-| `{affiliate_id}` | channel, `aptoide_games` |
-| `{offer_id}`, `{offer_ref_id}` | `campaign_id` |
-| `af_sub1` (added/overwritten) | the user's wallet address, URL-encoded |
+| `package_name` | the game's package |
+| `oemid` | the app's OEM id, as on every other Aptoide-MMP call |
+| `guest_uid` | the Aptoide-MMP guest id; left out when there is none yet |
+| `utm_source` | `aptoide` |
+| `utm_medium` | `play-earn` |
+| `utm_content` | `home-rewards` (the placement, one value for every P&E surface) |
+| `utm_campaign` | `campaign_name`; left out when the campaign has none |
+| `utm_term` | position of the game in the list the install started on (0-based); left out when unknown |
+| `aclid` | the install's click id, a UUID: the same one `POST /api/v1/installs/click` carries (3.9) |
+| `af_c_id` | `campaign_id` |
+| `advertising_id` | Google Advertising ID; left out when missing/zeros |
 
-Rules: template must start with `https://`; placeholders are only substituted inside query values;
-any unfilled `{…}` left anywhere → do not send. The request is fire-and-forget (response ignored,
-failures logged). It is skipped when the user is not signed in (no wallet → postback can't be linked).
-The link is re-fetched from `/missions` at click time, never from cache.
+Rules: the host must be `https://`; every value is URL-encoded (a space as `%20`); a value that is
+not known is left out, never sent empty; no click id, do not send. The wallet is **not** in the
+link: the backend finds the user by the click id (AND-972). The request is fire-and-forget (response
+ignored, failures logged). The campaign is re-fetched from `/missions` at click time, never from
+cache, and the click is only sent when it has a `campaign_id` and an `mmp_click_url`.
 
 After install, the outcome shows up as `attribution.status` in `/missions` and as `events` in the
 heartbeat response.
