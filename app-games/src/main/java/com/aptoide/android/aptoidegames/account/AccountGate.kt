@@ -15,7 +15,7 @@ import javax.inject.Singleton
 import kotlin.jvm.optionals.getOrNull
 
 /** What a screen is told of the Aptoide account. */
-internal sealed interface AccountUiState {
+sealed interface AccountUiState {
   /** There is no account here: the screen draws what it drew before there was one. */
   data object Unavailable : AccountUiState
 

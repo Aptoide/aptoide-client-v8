@@ -6,6 +6,8 @@ import cm.aptoide.pt.feature_account.domain.CodeChallenge
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
+import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.newservices.SurfaceBackend
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +49,7 @@ internal class AccountSignInViewModelTest {
 
   private class World(scope: TestScope, bound: Boolean = true) {
     val service = Service()
+    val events = mutableListOf<Pair<String, Map<String, Any?>?>>()
     val viewModel: AccountSignInViewModel
 
     init {
@@ -61,7 +64,14 @@ internal class AccountSignInViewModelTest {
             },
             forced = null,
           ),
-        )
+        ),
+        GenericAnalytics(
+          object : AnalyticsSender {
+            override fun logEvent(name: String, params: Map<String, Any?>?) {
+              events += name to params
+            }
+          }
+        ),
       )
     }
 
@@ -160,6 +170,8 @@ internal class AccountSignInViewModelTest {
     m Then "it went with the state of the code that was asked for, and the screen is done"
     assertEquals("sign-in:st-1:123456", world.service.calls.last())
     assertEquals(AccountSignInUiState.Done, world.state)
+    m And "one event says that someone signed in, and nothing of who"
+    assertEquals(listOf("account_signed_in" to emptyMap<String, Any?>()), world.events)
   }
 
   @Test
@@ -174,7 +186,8 @@ internal class AccountSignInViewModelTest {
     world.viewModel.submitCode("000000")
     scope.runCurrent()
 
-    m Then "the step says the code is wrong or expired, and takes another"
+    m Then "the step says the code is wrong or expired, takes another, and no event is sent"
+    assertEquals(emptyList<Pair<String, Map<String, Any?>?>>(), world.events)
     val state = world.state as AccountSignInUiState.Code
     assertEquals(AccountSignInFailure.WRONG_OR_EXPIRED_CODE, state.failure)
     assertEquals(false, state.busy)

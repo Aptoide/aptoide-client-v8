@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.feature_account.domain.AccountFailure
 import cm.aptoide.pt.feature_account.domain.CodeChallenge
+import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -55,6 +56,7 @@ internal sealed interface AccountSignInUiState {
 @HiltViewModel
 internal class AccountSignInViewModel @Inject constructor(
   private val gate: AccountGate,
+  private val analytics: GenericAnalytics,
 ) : ViewModel() {
 
   private val state = MutableStateFlow<AccountSignInUiState>(AccountSignInUiState.Email())
@@ -89,6 +91,8 @@ internal class AccountSignInViewModel @Inject constructor(
       try {
         account().signIn(challenge, code)
         countdown?.cancel()
+        // That it happened, and nothing of who: no address, no code
+        analytics.logEvent(name = SIGNED_IN_EVENT, params = emptyMap())
         state.value = AccountSignInUiState.Done
       } catch (e: AccountFailure) {
         update { it.copy(busy = false, failure = e.toSignInFailure()) }
@@ -149,5 +153,6 @@ internal class AccountSignInViewModel @Inject constructor(
 
   private companion object {
     const val RESEND_AFTER_SECONDS = 30
+    const val SIGNED_IN_EVENT = "account_signed_in"
   }
 }
