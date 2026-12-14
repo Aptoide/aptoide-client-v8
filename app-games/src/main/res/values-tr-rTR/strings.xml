@@ -481,6 +481,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Hesabınız dolandırıcılık önleme mekanizmaları nedeniyle kısıtlandı. Ayarlar &gt; Destek üzerinden bize ulaşın.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s itibarıyla tekrar kullanabilirsiniz.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Çok fazla deneme. %1$s sonrasında tekrar deneyin.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Ödülünüz yakında açılıyor</string>
+  <string name="play_and_earn_exchange_first_redeem_body">İlk kullanım, ilk ödülünüzden 24 saat sonra açılır. Şu süre sonra kullanabilirsiniz:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d sa %2$d dk</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d dk</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Kazanmaya Devam Et</string>
   <string name="play_and_earn_install_limit_body">Bugünkü Play &amp; Earn yükleme sınırına ulaştınız. Oyununuz yine de indirilecek.</string>
   <string name="play_and_earn_install_limit_body_until">Bugünkü Play &amp; Earn yükleme sınırına ulaştınız. Oyununuz yine de indirilecek. Sınır %1$s itibarıyla sıfırlanır.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 E-postanız bizimle güvende. Yalnızca bu ödülü göndermek için kullanacağız.</string>

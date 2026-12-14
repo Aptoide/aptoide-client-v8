@@ -481,6 +481,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">A sua conta foi restrita devido a mecanismos antifraude. Contacte o Apoio nas Definições.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Poderá resgatar novamente a partir de %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Demasiadas tentativas. Tente novamente após %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">A sua recompensa fica disponível em breve</string>
+  <string name="play_and_earn_exchange_first_redeem_body">O primeiro resgate abre 24h após a sua primeira recompensa. Poderá resgatar em:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$dh %2$dmin</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$dmin</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Continuar a ganhar</string>
   <string name="play_and_earn_install_limit_body">Atingiu o limite de instalações do Play &amp; Earn de hoje. O seu jogo será transferido na mesma.</string>
   <string name="play_and_earn_install_limit_body_until">Atingiu o limite de instalações do Play &amp; Earn de hoje. O seu jogo será transferido na mesma. O limite é reposto a %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 O seu e-mail está seguro connosco. Só o usaremos para lhe enviar esta recompensa.</string>

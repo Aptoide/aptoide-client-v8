@@ -572,6 +572,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Your account has been restricted due to anti-fraud mechanisms. Contact support in Settings.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">You can redeem again on %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Too many attempts. Try again after %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Your reward unlocks soon</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Your first redeem opens 24h after your first reward. You can redeem in:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$dh %2$dm</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$dm</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Keep earning</string>
   <string name="play_and_earn_install_limit_body">You\'ve reached today\'s Play &amp; Earn install limit. Your game will still download.</string>
   <string name="play_and_earn_install_limit_body_until">You\'ve reached today\'s Play &amp; Earn install limit. Your game will still download. The limit resets on %1$s.</string>
   <string name="play_and_earn_exchange_success_email_sent">We\'ve sent your code to %1$s. Check your inbox within 24 hours.</string>

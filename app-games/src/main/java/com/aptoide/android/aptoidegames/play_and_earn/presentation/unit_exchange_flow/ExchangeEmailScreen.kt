@@ -2,6 +2,8 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,17 +24,23 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import cm.aptoide.pt.extensions.PreviewDark
@@ -42,9 +50,12 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
+import com.aptoide.android.aptoidegames.design_system.PrimaryButton
+import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
 import com.aptoide.android.aptoidegames.drawables.icons.getError
 import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardHeroArt
@@ -53,6 +64,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.remem
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
+import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
 
@@ -73,7 +85,7 @@ fun exchangeEmailScreen(
     navArgument(rewardTypeArg) { type = NavType.StringType },
     navArgument(amountArg) { type = NavType.StringType },
   ),
-) { args, _, navigateBack ->
+) { args, navigate, navigateBack ->
   // AND-951: a restricted account sees the restricted screen instead, with the back arrow this
   // screen draws for itself.
   PaERestrictedGate(navigateBack = navigateBack) {
@@ -83,6 +95,7 @@ fun exchangeEmailScreen(
     val formattedAmount = args?.getString(amountArg)?.let { android.net.Uri.decode(it) }.orEmpty()
 
     val userInfo = rememberUserInfo()
+    val rewardsDestination = rememberRewardsDestination()
 
     val viewModel = hiltViewModel<ExchangeByEmailViewModel>()
     val uiState by viewModel.uiState.collectAsState()
@@ -117,6 +130,9 @@ fun exchangeEmailScreen(
         viewModel.exchange(email, rewardType)
       },
       onRetry = viewModel::retry,
+      // AND-982: once the first-redeem wait is over the form is back, ready to redeem.
+      onWaitOver = viewModel::resetState,
+      onKeepEarning = { navigate(rewardsDestination) },
     )
   }
 }
@@ -130,6 +146,8 @@ fun ExchangeEmailScreen(
   navigateBack: () -> Unit,
   onSubmit: (email: String) -> Unit,
   onRetry: () -> Unit,
+  onWaitOver: () -> Unit,
+  onKeepEarning: () -> Unit,
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -145,6 +163,8 @@ fun ExchangeEmailScreen(
           kind = uiState.kind,
           retryAt = uiState.retryAt,
           onRetry = onRetry,
+          onWaitOver = onWaitOver,
+          onKeepEarning = onKeepEarning,
           modifier = Modifier.weight(1f),
         )
 
@@ -179,6 +199,8 @@ private fun ExchangeErrorView(
   kind: ExchangeErrorKind,
   retryAt: Instant?,
   onRetry: () -> Unit,
+  onWaitOver: () -> Unit,
+  onKeepEarning: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val onRetryClick = onRetry.takeIf { kind.canRetry }
@@ -202,23 +224,26 @@ private fun ExchangeErrorView(
 
     // The anti-fraud answers below have no illustration: the error one is a bug, and these are
     // the rules working, not the app failing.
-    ExchangeErrorKind.Limit -> ErrorView(
-      imageVector = null,
-      onRetryClick = onRetryClick,
-      modifier = modifier,
+    ExchangeErrorKind.Limit -> LimitErrorView(
+      limitText = limitText,
       contentColor = contentColor,
-      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-      subtitle = limitText,
+      modifier = modifier,
+    )
+
+    ExchangeErrorKind.FirstRedeemWait -> FirstRedeemWaitView(
+      retryAt = retryAt,
+      limitText = limitText,
+      onWaitOver = onWaitOver,
+      onKeepEarning = onKeepEarning,
+      contentColor = contentColor,
+      modifier = modifier,
     )
 
     // Shares the limit's title: "Something went wrong" over "Too many attempts" read wrong.
-    ExchangeErrorKind.TooManyAttempts -> ErrorView(
-      imageVector = null,
-      onRetryClick = onRetryClick,
-      modifier = modifier,
+    ExchangeErrorKind.TooManyAttempts -> LimitErrorView(
+      limitText = limitText,
       contentColor = contentColor,
-      title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-      subtitle = limitText,
+      modifier = modifier,
     )
 
     ExchangeErrorKind.BeingChecked -> FixedTextErrorView(
@@ -240,6 +265,141 @@ private fun ExchangeErrorView(
       onRetryClick = onRetryClick,
       contentColor = contentColor,
       modifier = modifier,
+    )
+  }
+}
+
+/** A limit's message: no illustration and no Retry, which could not help before it ends. */
+@Composable
+private fun LimitErrorView(
+  limitText: String?,
+  contentColor: Color,
+  modifier: Modifier = Modifier,
+) = ErrorView(
+  imageVector = null,
+  modifier = modifier,
+  contentColor = contentColor,
+  title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
+  subtitle = limitText,
+)
+
+/**
+ * The 24h wait before a first redeem (AND-982): why, a card counting down to its end, and a way
+ * back to earning. The card follows the clock, and is brought up to date whenever the screen
+ * is back in front (a timer does not run while the phone sleeps). When the wait ends while the
+ * user is here, [onWaitOver] brings the form back.
+ *
+ * Without a card (the backend gave no usable end, or the phone's clock is already past it)
+ * this is the redeem limit's own message, [limitText]: a screen that returned to the form at
+ * once would only be refused again.
+ */
+@Composable
+private fun FirstRedeemWaitView(
+  retryAt: Instant?,
+  limitText: String?,
+  onWaitOver: () -> Unit,
+  onKeepEarning: () -> Unit,
+  contentColor: Color,
+  modifier: Modifier = Modifier,
+) {
+  val locale = LocalConfiguration.current.locales[0]
+  var now by remember(retryAt) { mutableStateOf(Instant.now()) }
+  val card = remember(retryAt, now, locale) {
+    firstRedeemWaitCard(retryAt, now, ZoneId.systemDefault(), locale)
+  }
+  val currentOnWaitOver by rememberUpdatedState(onWaitOver)
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  LaunchedEffect(retryAt, lifecycle) {
+    // Never had a card: the limit's message stays, and nothing is counted down.
+    if (millisUntilFirstRedeemWaitChanges(retryAt, Instant.now()) == null) return@LaunchedEffect
+    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+      while (true) {
+        val untilChange = millisUntilFirstRedeemWaitChanges(retryAt, Instant.now())
+        if (untilChange == null) {
+          currentOnWaitOver()
+          break
+        }
+        now = Instant.now()
+        delay(untilChange)
+      }
+    }
+  }
+
+  if (card == null) {
+    LimitErrorView(limitText = limitText, contentColor = contentColor, modifier = modifier)
+    return
+  }
+
+  Column(modifier = modifier.fillMaxWidth()) {
+    // Scrolls when the text does not fit (long translations, large fonts, small screens), so
+    // the button is always reachable; centred when it does.
+    Column(
+      modifier = Modifier
+        .weight(1f)
+        .fillMaxWidth()
+        .verticalScroll(rememberScrollState())
+        .padding(vertical = 16.dp),
+      verticalArrangement = Arrangement.Center,
+      horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+      Text(
+        modifier = Modifier.padding(horizontal = 32.dp),
+        text = stringResource(R.string.play_and_earn_exchange_first_redeem_title),
+        style = AGTypography.Title,
+        color = contentColor,
+        textAlign = TextAlign.Center,
+      )
+      Spacer(modifier = Modifier.height(8.dp))
+      Text(
+        modifier = Modifier.padding(horizontal = 32.dp),
+        text = stringResource(R.string.play_and_earn_exchange_first_redeem_body),
+        style = AGTypography.DescriptionGames,
+        color = contentColor,
+        textAlign = TextAlign.Center,
+      )
+      Spacer(modifier = Modifier.height(16.dp))
+      Column(
+        modifier = Modifier
+          .border(width = 1.dp, color = Palette.Primary)
+          .padding(horizontal = 24.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+      ) {
+        Text(
+          text = if (card.hours > 0) {
+            stringResource(
+              R.string.play_and_earn_exchange_first_redeem_countdown,
+              card.hours,
+              card.minutes,
+            )
+          } else {
+            stringResource(
+              R.string.play_and_earn_exchange_first_redeem_countdown_minutes,
+              card.minutes,
+            )
+          },
+          style = AGTypography.Title,
+          color = Palette.Primary,
+        )
+        Text(
+          text = card.endsAt,
+          style = AGTypography.SmallGames,
+          color = contentColor,
+        )
+      }
+      Spacer(modifier = Modifier.height(24.dp))
+      PrimaryButton(
+        onClick = onKeepEarning,
+        modifier = Modifier
+          .padding(horizontal = 16.dp)
+          .fillMaxWidth(),
+        title = stringResource(R.string.play_and_earn_exchange_first_redeem_keep_earning_button),
+      )
+    }
+    Image(
+      imageVector = getChessPatternBanner(Palette.Primary),
+      contentDescription = null,
+      modifier = Modifier.fillMaxWidth(),
+      contentScale = ContentScale.FillWidth,
     )
   }
 }
@@ -446,6 +606,8 @@ private fun ExchangeEmailRobuxPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -460,6 +622,8 @@ private fun ExchangeEmailDiamondsPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -477,6 +641,27 @@ private fun ExchangeEmailLimitPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
+  )
+}
+
+@PreviewDark
+@Composable
+private fun ExchangeEmailFirstRedeemWaitPreview() {
+  ExchangeEmailScreen(
+    uiState = ExchangeEmailUiState.Error(
+      kind = ExchangeErrorKind.FirstRedeemWait,
+      retryAt = Instant.now().plusSeconds(19 * 60 * 60 + 42 * 60),
+    ),
+    rewardType = PaERewardType.ROBUX,
+    formattedAmount = "$5.00",
+    prefilledEmail = "",
+    navigateBack = {},
+    onSubmit = {},
+    onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
 
@@ -491,5 +676,7 @@ private fun ExchangeEmailBeingCheckedPreview() {
     navigateBack = {},
     onSubmit = {},
     onRetry = {},
+    onWaitOver = {},
+    onKeepEarning = {},
   )
 }
