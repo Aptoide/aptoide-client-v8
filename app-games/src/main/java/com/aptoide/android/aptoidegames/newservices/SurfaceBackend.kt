@@ -12,15 +12,27 @@ import javax.inject.Singleton
  * A part of the app that reads either the new services or v7, and the [key] of the remote
  * config flag that can send it back to v7. A key is set in the config service, so renaming
  * one here orphans its value.
+ *
+ * The last two are not parts that moved: they are features only the new services have, with
+ * no v7 behind them. Their key turns them on, and [whenUntold] keeps them off without it.
+ *
+ * @property whenUntold what a surface does while the config says nothing of its key: a part
+ *   that moved reads the new services, a new feature stays off.
  */
-internal enum class Surface(val key: String) {
+internal enum class Surface(val key: String, val whenUntold: Boolean = true) {
   SEARCH("v1_search"),
   LISTINGS("v1_listings"),
   CATEGORIES("v1_categories"),
   APP_VIEW("v1_appview"),
   UPDATES("v1_updates"),
   HOME("v1_home"),
-  EDITORIAL("v1_editorial");
+  EDITORIAL("v1_editorial"),
+
+  /** Signing in to the Aptoide account, and what it takes to write as someone. */
+  ACCOUNT("v1_account", whenUntold = false),
+
+  /** The reviews of an app: reading them, and writing one when [ACCOUNT] is on too. */
+  REVIEWS("v1_reviews", whenUntold = false);
 
   /**
    * The surface this one cannot read the new services without. A list of theirs names each
@@ -28,21 +40,25 @@ internal enum class Surface(val key: String) {
    * the store of the brand, and finds another app there or none. The updates are such a
    * list. So does an article of theirs name the apps it writes about. And a home of theirs
    * names its articles by slug, which only their articles are opened by: it needs them, and
-   * through them the app view.
+   * through them the app view. The reviews are of an app as the new services know it, so
+   * they need their app view as well.
    */
   val needs: Surface?
     get() = when (this) {
       SEARCH, LISTINGS, CATEGORIES, UPDATES -> APP_VIEW
       EDITORIAL -> APP_VIEW
       HOME -> EDITORIAL
-      else -> null
+      REVIEWS -> APP_VIEW
+      APP_VIEW, ACCOUNT -> null
     }
 }
 
 /**
- * Where each [Surface] reads from. A surface reads the new services unless the remote config
- * says otherwise: its flag exists to send it back to v7, for everyone or for the countries,
- * versions and share of users the config service picks.
+ * Where each [Surface] reads from. A surface that moved from v7 reads the new services
+ * unless the remote config says otherwise: its flag exists to send it back to v7, for
+ * everyone or for the countries, versions and share of users the config service picks. A
+ * new feature is the other way round: it is off unless the config turns it on, and "reads
+ * the new services" then means that it is there at all.
  *
  * A surface is decided the first time it is asked about and stays so until the app restarts,
  * so that no screen ends up showing two catalogs. On a first launch the answer waits for the
@@ -84,7 +100,7 @@ internal class SurfaceBackend(
   // Under the lock. Its own switch first: a surface sent back to v7 asks about nothing else
   private suspend fun decide(surface: Surface): Boolean =
     decided[surface] ?: run {
-      val told = featureFlags.getFlag(surface.key, default = true)
+      val told = featureFlags.getFlag(surface.key, default = surface.whenUntold)
       (told && surface.needs?.let { decide(it) } != false).also { decided[surface] = it }
     }
 

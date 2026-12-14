@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The session of the Aptoide account stays on the device it was made on. Cloud backup is off
+  for the whole app (allowBackup), which does not stop a transfer to another device, so the
+  store of the account is left out of one here. Its file is named in DirectAccountModule.
+  What it holds is sealed with a key that never leaves this device: transferred, it could
+  not be opened anyway.
+-->
+<data-extraction-rules>
+  <device-transfer>
+    <exclude
+        domain="file"
+        path="datastore/aptoide_account.preferences_pb" />
+  </device-transfer>
+</data-extraction-rules>
