@@ -26,6 +26,13 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playA
 const val gamesRoute = "games"
 const val INITIAL_HOME_TAB_PARAM = "initialHomeTab"
 
+/**
+ * The route home is registered with. The graph starts at the bare [gamesRoute], which matches
+ * this one, but the two are different destinations by id: reach home on the back stack by this
+ * route, never by the graph's start destination id.
+ */
+const val gamesRoutePattern = "$gamesRoute?$INITIAL_HOME_TAB_PARAM={$INITIAL_HOME_TAB_PARAM}"
+
 fun buildGamesRoute(initialTab: HomeTab? = null): String =
   if (initialTab == null) gamesRoute
   else "$gamesRoute?$INITIAL_HOME_TAB_PARAM=${initialTab.id}"
@@ -45,7 +52,7 @@ fun rememberRewardsDestination(): String {
 }
 
 fun gamesScreen() = ScreenData(
-  route = "$gamesRoute?$INITIAL_HOME_TAB_PARAM={$INITIAL_HOME_TAB_PARAM}",
+  route = gamesRoutePattern,
   arguments = listOf(
     navArgument(INITIAL_HOME_TAB_PARAM) {
       type = NavType.StringType
