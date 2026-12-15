@@ -256,11 +256,7 @@ private fun NavBackStackEntry.lifecycleIsResumed() =
 
 private fun String.getRouteScreenName() = this.substringBefore("/")
 
-/**
- * Goes back to home, closing what was opened over it. Home is looked for by the route it is
- * registered with: the graph's start destination id is the id of the bare "games" route, which
- * no screen on the back stack has, so popping to that id did nothing.
- */
+/** Goes back to home, closing what was opened over it. See [gamesRoutePattern]. */
 fun NavHostController.popToHome() {
   popBackStack(route = gamesRoutePattern, inclusive = false)
 }

@@ -27,9 +27,10 @@ const val gamesRoute = "games"
 const val INITIAL_HOME_TAB_PARAM = "initialHomeTab"
 
 /**
- * The route home is registered with. The graph starts at the bare [gamesRoute], which matches
- * this one, but the two are different destinations by id: reach home on the back stack by this
- * route, never by the graph's start destination id.
+ * The route home is registered with. The graph starts at the bare [gamesRoute], which resolves
+ * to this destination, but the graph's start destination id is the id of the bare route and no
+ * screen on the back stack has it. Reach home on the back stack by this route, never by that id:
+ * popping to the id does nothing.
  */
 const val gamesRoutePattern = "$gamesRoute?$INITIAL_HOME_TAB_PARAM={$INITIAL_HOME_TAB_PARAM}"
 
