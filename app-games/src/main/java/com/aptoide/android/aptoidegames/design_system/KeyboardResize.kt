@@ -49,9 +49,6 @@ private val resizes = WeakHashMap<Window, KeyboardResize>()
  * While this is in the composition, the window makes room for the keyboard: what is on the
  * screen is laid out in the room left above it. Without it the keyboard covers the window,
  * as the screens with the bottom bar need.
- *
- * Only below Android 16 is there anything to switch: from there on the app draws edge to edge
- * and pads for the keyboard itself.
  */
 @Composable
 fun ResizeForKeyboard() {

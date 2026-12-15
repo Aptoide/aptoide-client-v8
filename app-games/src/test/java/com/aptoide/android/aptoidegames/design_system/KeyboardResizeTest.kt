@@ -4,10 +4,13 @@ import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
 import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
 import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
 import android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED
+import android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_STATE
 import android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 internal class KeyboardResizeTest {
 
@@ -108,5 +111,45 @@ internal class KeyboardResizeTest {
     m Then "nothing was set by the first, and the second got its room and gave it back"
     assertEquals(emptyList<Int>(), untouched)
     assertEquals(listOf(SOFT_INPUT_ADJUST_RESIZE, SOFT_INPUT_ADJUST_PAN), window.set)
+  }
+
+  @Test
+  fun `A screen that leaves twice gives the room back once`() = scenario {
+    m Given "a window a screen asked room of and left"
+    val window = Window(SOFT_INPUT_ADJUST_PAN)
+    window.ask()
+    window.leave()
+
+    m When "it leaves again"
+    window.leave()
+
+    m Then "the window was set for it and put back, and nothing more"
+    assertEquals(listOf(SOFT_INPUT_ADJUST_RESIZE, SOFT_INPUT_ADJUST_PAN), window.set)
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+    ints = [
+      SOFT_INPUT_ADJUST_PAN,
+      SOFT_INPUT_ADJUST_RESIZE,
+      SOFT_INPUT_ADJUST_NOTHING,
+      SOFT_INPUT_ADJUST_PAN or SOFT_INPUT_STATE_HIDDEN,
+      SOFT_INPUT_ADJUST_RESIZE or SOFT_INPUT_STATE_HIDDEN,
+      SOFT_INPUT_ADJUST_NOTHING or SOFT_INPUT_STATE_HIDDEN,
+    ]
+  )
+  fun `A window told what to do is put back exactly so`(found: Int) = scenario {
+    m Given "a window told what to do about the keyboard"
+    val window = Window(found)
+
+    m When "a screen asks for room, and then leaves"
+    window.ask()
+    val during = window.mode
+    window.leave()
+
+    m Then "it resized meanwhile, keeping how the keyboard opens"
+    assertEquals(SOFT_INPUT_ADJUST_RESIZE or (found and SOFT_INPUT_MASK_STATE), during)
+    m And "it is put back as it was found, resizing included"
+    assertEquals(found, window.mode)
   }
 }

@@ -15,6 +15,7 @@ import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -93,11 +94,11 @@ internal fun commentsSection(
 internal fun LazyListScope.articleComments(
   comments: ArticleCommentsUiState?,
   onLoadMore: () -> Unit,
+  room: () -> Int,
   box: CommentBoxUiState = CommentBoxUiState(),
   onWrite: (String) -> Unit = {},
   onSend: () -> Unit = {},
   onSignIn: () -> Unit = {},
-  room: () -> Int = { 0 },
 ) {
   if (comments == null) return
   val section = commentsSection(comments, box.writing) ?: return
@@ -173,11 +174,18 @@ private fun CommentBox(
   val roomNow by rememberUpdatedState(room)
   LaunchedEffect(focused) {
     if (!focused) return@LaunchedEffect
+    var roomBefore = Int.MAX_VALUE
+    var ownBefore = 0
     // Read here and not while composing: the list tells of itself at every step of a scroll
-    snapshotFlow { roomNow() to own }.collectLatest {
-      // Asked a frame later: the list has to have been laid out in the room now left to it.
-      withFrameNanos {}
-      whole.bringIntoView()
+    snapshotFlow { roomNow() to own }.collectLatest { (room, own) ->
+      val comes = boxComesIntoView(room, own, roomBefore, ownBefore)
+      roomBefore = room
+      ownBefore = own
+      if (comes) {
+        // Asked a frame later: the list has to have been laid out in the room now left to it.
+        withFrameNanos {}
+        whole.bringIntoView()
+      }
     }
   }
   Column(
@@ -198,6 +206,20 @@ private fun CommentBox(
   }
 }
 
+/**
+ * Whether the box is called into view, now that the list has [room] to show itself in and the
+ * box is [own] tall. Only when it has less room to spare than it had: whoever closes the
+ * keyboard after scrolling away to read is not pulled back to it. And only when it fits: of
+ * a box taller than the room left the top would be shown, and the line being written hidden,
+ * which the field sees to by itself.
+ */
+internal fun boxComesIntoView(
+  room: Int,
+  own: Int,
+  roomBefore: Int,
+  ownBefore: Int,
+): Boolean = (room < roomBefore || own > ownBefore) && own <= room
+
 @Composable
 private fun CommentBoxContent(
   box: CommentBoxUiState,
@@ -216,6 +238,8 @@ private fun CommentBoxContent(
     )
 
     CommentWriting.READY -> {
+      // A field taken away while written in does not say that it lost the focus
+      DisposableEffect(Unit) { onDispose { onFocused(false) } }
       OutlinedTextField(
         modifier = Modifier
           .fillMaxWidth()
