@@ -127,8 +127,7 @@ fun MainView(navController: NavHostController) {
   val showNotificationsRationaleDialog by notificationsPermissionViewModel.uiState.collectAsState()
   val snackBarHostState = remember { SnackbarHostState() }
   val coroutineScope = rememberCoroutineScope()
-  val goBackHome: () -> Unit =
-    { navController.popBackStack(navController.graph.startDestinationId, false) }
+  val goBackHome: () -> Unit = { navController.popToHome() }
 
   var showTopBar by remember { mutableStateOf(true) }
   var padStatusBar by remember { mutableStateOf(false) }
@@ -256,6 +255,11 @@ private fun NavBackStackEntry.lifecycleIsResumed() =
   this.lifecycle.currentState == Lifecycle.State.RESUMED
 
 private fun String.getRouteScreenName() = this.substringBefore("/")
+
+/** Goes back to home, closing what was opened over it. See [gamesRoutePattern]. */
+fun NavHostController.popToHome() {
+  popBackStack(route = gamesRoutePattern, inclusive = false)
+}
 
 fun NavHostController.navigateTo(route: String) {
   if (route.substringBefore("?") == graph.startDestinationRoute?.substringBefore("?")) {
@@ -421,9 +425,7 @@ private fun NavigationGraph(
         navigateToSignIn = {
           navController.navigate(playAndEarnRewardSignInRoute)
         },
-        navigateToHome = {
-          navController.popBackStack(navController.graph.startDestinationId, false)
-        }
+        navigateToHome = { navController.popToHome() }
       )
     )
 
@@ -434,9 +436,7 @@ private fun NavigationGraph(
         navigateToSignIn = {
           navController.navigate(playAndEarnRewardSignInRoute)
         },
-        navigateToHome = {
-          navController.popBackStack(navController.graph.startDestinationId, false)
-        }
+        navigateToHome = { navController.popToHome() }
       )
     )
 
