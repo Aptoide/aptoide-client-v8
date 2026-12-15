@@ -45,6 +45,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -195,18 +196,14 @@ class MainActivity : AppCompatActivity() {
         ?.allowDownloadOnMetered()
     }
     intent.brandDeepLink?.takeIf { isBrandDeepLinkScheme(it.scheme) }?.let {
-      navController?.navigate(it)
+      fromOutside { navController?.navigate(it) }
     }
 
     intent?.getStringExtra(
       com.aptoide.android.aptoidegames.gamesfeed.GamesFeedNotificationBuilder.GAMESFEED_ROUTE_KEY
-    )?.let { route ->
-      navController?.navigateTo(route)
-    }
+    )?.let(::openLaunchRoute)
 
-    intent.consumeNotificationRoute()?.let { route ->
-      navController?.navigateTo(route)
-    }
+    intent.consumeNotificationRoute()?.let(::openLaunchRoute)
 
     // Handle gamesfeed notifications auto-displayed by Firebase when app is in background.
     // When the app is backgrounded, onMessageReceived is NOT called for notification messages,
@@ -216,11 +213,11 @@ class MainActivity : AppCompatActivity() {
     ) {
       val packageName = intent.getStringExtra("package_name")
       val route = if (packageName != null) {
-        "gamesFeed?package_name=$packageName"
+        "gamesFeed?package_name=${Uri.encode(packageName)}"
       } else {
         "gamesFeed"
       }
-      navController?.navigateTo(route)
+      fromOutside { navController?.navigateTo(route) }
     }
 
     if (intent?.getBooleanExtra(PaEForegroundService.NAVIGATE_TO_SETTINGS, false) == true) {
@@ -244,6 +241,26 @@ class MainActivity : AppCompatActivity() {
 
     handleFirebaseNotificationAnalytics(intent)
     handleGameGenieOverlayIntent(intent)
+  }
+
+  private fun openLaunchRoute(route: String) {
+    if (isLaunchRoute(route)) {
+      fromOutside { navController?.navigateTo(route) }
+    } else {
+      Timber.w("A launch route to a screen that launches do not open was not followed")
+    }
+  }
+
+  /**
+   * What comes with the intent that started the app is not ours: where it leads to no screen
+   * of the app, it is passed over and the app stays where it was.
+   */
+  private inline fun fromOutside(navigate: () -> Unit) {
+    try {
+      navigate()
+    } catch (e: IllegalArgumentException) {
+      Timber.w(e, "A launch route or link that leads to no screen was not followed")
+    }
   }
 
   private fun handleFirebaseNotificationAnalytics(intent: Intent?) {

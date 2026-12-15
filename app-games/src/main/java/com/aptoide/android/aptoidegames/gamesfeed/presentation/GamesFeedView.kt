@@ -44,7 +44,7 @@ import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 
-private const val gamesFeedScreenRoute = "gamesFeed"
+internal const val gamesFeedScreenRoute = "gamesFeed"
 private const val PACKAGE_NAME_ARG = "package_name"
 
 private val gamesFeedArguments = listOf(
