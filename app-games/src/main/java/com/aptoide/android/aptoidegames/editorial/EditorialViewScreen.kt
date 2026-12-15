@@ -47,6 +47,7 @@ import androidx.navigation.navDeepLink
 import cm.aptoide.pt.aptoide_ui.video.YoutubePlayer
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
+import cm.aptoide.pt.feature_editorial.data.CommentWriting
 import cm.aptoide.pt.feature_editorial.data.model.Media
 import cm.aptoide.pt.feature_editorial.domain.Article
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
@@ -73,6 +74,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAn
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
+import com.aptoide.android.aptoidegames.design_system.ResizeForKeyboard
 import com.aptoide.android.aptoidegames.design_system.SecondaryButton
 import com.aptoide.android.aptoidegames.drawables.icons.getLeftArrow
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
@@ -143,6 +145,8 @@ private fun EditorialScreen(
   // Where the reader writes under it. None in a build without an account to sign with
   val commentBox = slug?.let { rememberCommentBox(it) }
   val box = commentBox?.uiState?.collectAsState()?.value ?: CommentBoxUiState()
+  // Only where there is something to write in: elsewhere the article is as it always was
+  if (box.writing == CommentWriting.READY) ResizeForKeyboard()
 
   if (box.asksName && commentBox != null) {
     DisplayNameDialog(
@@ -404,6 +408,7 @@ private fun ArticleViewContent(
           onSend = onSendComment,
           // A comment is signed with the Aptoide account, so that is the sign-in it leads to
           onSignIn = { navigate(accountEmailSignInRoute) },
+          room = { lazyListState.layoutInfo.viewportSize.height },
         )
       }
     }
