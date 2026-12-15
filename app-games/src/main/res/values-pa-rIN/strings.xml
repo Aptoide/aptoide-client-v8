@@ -566,9 +566,9 @@
   <string name="appview_review_delete_failed_body">ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਮਿਟਾਈ ਨਹੀਂ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
   <string name="appview_review_form_title">ਸਮੀਖਿਆ ਲਿਖੋ</string>
   <string name="appview_review_form_edit_title">ਆਪਣੀ ਸਮੀਖਿਆ ਸੰਪਾਦਿਤ ਕਰੋ</string>
-  <string name="appview_review_form_rating_label">ਤੁਹਾਡੀ ਰੇਟਿੰਗ</string>
-  <string name="appview_review_form_body_label">ਤੁਹਾਡੀ ਸਮੀਖਿਆ</string>
-  <string name="appview_review_form_body_hint">ਦੂਜਿਆਂ ਨੂੰ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੀ ਸੋਚਦੇ ਹੋ (ਵਿਕਲਪਿਕ)</string>
+  <string name="appview_review_form_rating_label">ਤੁਹਾਡੀ ਰੇਟਿੰਗ (ਲਾਜ਼ਮੀ)</string>
+  <string name="appview_review_form_body_label">ਤੁਹਾਡੀ ਸਮੀਖਿਆ (ਵਿਕਲਪਿਕ)</string>
+  <string name="appview_review_form_body_hint">ਦੂਜਿਆਂ ਨੂੰ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੀ ਸੋਚਦੇ ਹੋ</string>
   <string name="appview_review_form_counter_talkback">%2$d ਵਿੱਚੋਂ %1$d ਅੱਖਰ</string>
   <string name="appview_review_form_send_button">ਭੇਜੋ</string>
   <string name="appview_review_form_sent_message">ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਭੇਜ ਦਿੱਤੀ ਗਈ।</string>

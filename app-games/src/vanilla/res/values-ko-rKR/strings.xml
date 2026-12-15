@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">홈</string>
+  <string name="settings_send_feedback_body">Aptoide에 대해 어떻게 생각하시는지 알려주세요!\n\u2022 새로운 기능을 보고 싶으신가요?\n\u2022 우리가 어떻게 개선할 수 있다고 생각하십니까?</string>
   <string name="settings_clear_cache_title">Aptoide 저장 공간 삭제</string>
   <string name="error_install_permissions_body"><![CDATA[설정으로 이동하여 <1>Aptoide</1>에 앱 설치 권한을 부여하세요!]]></string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide란 무엇인가요?</string>
+  <string name="apkfy_install_body">Aptoide에서 좋아하는 게임과 더 많은 것을 즐기세요!</string>
   <string name="apkfy_aptoide_games_intro">Aptoide를 사용하여 \' %1$s\'를 설치하고 있습니다.</string>
   <string name="apkfy_aptoide_games_advantages_title">왜 Aptoide를 계속 사용해야 하나요?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide가 없나요? <1>Roblox 업데이트가 없습니다.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide를 계속 사용하세요 - 업데이트를 가장 먼저 받고, 가장 먼저 플레이하세요.</string>
   <string name="bonus_page_body_2"><![CDATA[특정 게임에서 Aptoide 전용 프로모션 코드를 사용하면 <1>%s%% 추가 보너스</1>를 받을 수 있습니다. 계속 지켜보시면 알림을 받아보실 수 있습니다!]]></string>
+  <string name="update_aptoide_games_body">최고의 게임 탐색 경험을 계속 즐기기 위해 Aptoide를 최신 버전으로 업데이트하세요.</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide가 업데이트를 위해 종료됩니다. 다시 열기만 하면 됩니다!</string>
   <string name="update_aptoide_games_update_notification">Aptoide의 새로운 버전이 있습니다.</string>
   <string name="promotional_now_available_body">이제 Aptoide에서 이용 가능합니다!</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide에서 가장 많이 플레이된 게임</string>
   <string name="notifications_context_body">최신 소식과 업데이트를 알려드리겠습니다!</string>
   <string name="play_and_earn_rewards_paused_info_body">각 게임은 Aptoide를 통한 설치를 확인하기 위해 추적 도구를 사용합니다. 이 캠페인의 보상은 설치가 확인되면 시작되며, 보통 게임을 처음 연 후 몇 분 정도 걸립니다.\n\n게임을 설치된 상태로 유지하고 평소처럼 플레이하세요. 기다리는 동안 게임에서 한 활동도 설치가 확인되면 반영됩니다.</string>
   <string name="play_and_earn_not_eligible_info_body">각 게임은 Aptoide를 통한 설치를 확인하기 위해 추적 도구를 사용하며, 어떤 설치가 대상인지 결정합니다. 에뮬레이터나 자동화 도구 등 보안 검사에서 감지된 설치는 캠페인에 포함되지 않습니다.\n\n다른 Play &amp; Earn 게임은 계속 이용할 수 있습니다.</string>

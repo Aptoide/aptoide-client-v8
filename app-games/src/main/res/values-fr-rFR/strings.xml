@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Votre avis n\'a pas pu être supprimé. Réessayez.</string>
   <string name="appview_review_form_title">Écrire un avis</string>
   <string name="appview_review_form_edit_title">Modifier votre avis</string>
-  <string name="appview_review_form_rating_label">Votre note</string>
-  <string name="appview_review_form_body_label">Votre avis</string>
-  <string name="appview_review_form_body_hint">Dites aux autres ce que vous en pensez (facultatif)</string>
+  <string name="appview_review_form_rating_label">Votre note (obligatoire)</string>
+  <string name="appview_review_form_body_label">Votre avis (facultatif)</string>
+  <string name="appview_review_form_body_hint">Dites aux autres ce que vous en pensez</string>
   <string name="appview_review_form_counter_talkback">%1$d sur %2$d caractères</string>
   <string name="appview_review_form_send_button">Envoyer</string>
   <string name="appview_review_form_sent_message">Votre avis a été envoyé.</string>

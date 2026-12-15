@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Arvostelun poistaminen ei onnistunut. Yritä uudelleen.</string>
   <string name="appview_review_form_title">Kirjoita arvostelu</string>
   <string name="appview_review_form_edit_title">Muokkaa arvosteluasi</string>
-  <string name="appview_review_form_rating_label">Arviosi</string>
-  <string name="appview_review_form_body_label">Arvostelusi</string>
-  <string name="appview_review_form_body_hint">Kerro muille mielipiteesi (valinnainen)</string>
+  <string name="appview_review_form_rating_label">Arviosi (pakollinen)</string>
+  <string name="appview_review_form_body_label">Arvostelusi (valinnainen)</string>
+  <string name="appview_review_form_body_hint">Kerro muille mielipiteesi</string>
   <string name="appview_review_form_counter_talkback">%1$d / %2$d merkkiä</string>
   <string name="appview_review_form_send_button">Lähetä</string>
   <string name="appview_review_form_sent_message">Arvostelusi lähetettiin.</string>

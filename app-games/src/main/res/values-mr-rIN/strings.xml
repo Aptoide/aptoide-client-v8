@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">तुमचे पुनरावलोकन हटवता आले नाही. कृपया पुन्हा प्रयत्न करा.</string>
   <string name="appview_review_form_title">पुनरावलोकन लिहा</string>
   <string name="appview_review_form_edit_title">तुमचे पुनरावलोकन संपादित करा</string>
-  <string name="appview_review_form_rating_label">तुमचे रेटिंग</string>
-  <string name="appview_review_form_body_label">तुमचे पुनरावलोकन</string>
-  <string name="appview_review_form_body_hint">तुम्हाला काय वाटते ते इतरांना सांगा (ऐच्छिक)</string>
+  <string name="appview_review_form_rating_label">तुमचे रेटिंग (आवश्यक)</string>
+  <string name="appview_review_form_body_label">तुमचे पुनरावलोकन (ऐच्छिक)</string>
+  <string name="appview_review_form_body_hint">तुम्हाला काय वाटते ते इतरांना सांगा</string>
   <string name="appview_review_form_counter_talkback">%2$d पैकी %1$d वर्ण</string>
   <string name="appview_review_form_send_button">पाठवा</string>
   <string name="appview_review_form_sent_message">तुमचे पुनरावलोकन पाठवले गेले.</string>

@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Nem sikerült törölni a véleményedet. Próbáld újra.</string>
   <string name="appview_review_form_title">Vélemény írása</string>
   <string name="appview_review_form_edit_title">Véleményed szerkesztése</string>
-  <string name="appview_review_form_rating_label">Az értékelésed</string>
-  <string name="appview_review_form_body_label">A véleményed</string>
-  <string name="appview_review_form_body_hint">Mondd el másoknak, mit gondolsz (nem kötelező)</string>
+  <string name="appview_review_form_rating_label">Az értékelésed (kötelező)</string>
+  <string name="appview_review_form_body_label">A véleményed (nem kötelező)</string>
+  <string name="appview_review_form_body_hint">Mondd el másoknak, mit gondolsz</string>
   <string name="appview_review_form_counter_talkback">%1$d / %2$d karakter</string>
   <string name="appview_review_form_send_button">Küldés</string>
   <string name="appview_review_form_sent_message">A véleményed elküldve.</string>

@@ -579,9 +579,9 @@
   <string name="appview_review_delete_failed_body">Vaša recenzija nije mogla da se izbriše. Pokušajte ponovo.</string>
   <string name="appview_review_form_title">Napiši recenziju</string>
   <string name="appview_review_form_edit_title">Izmenite svoju recenziju</string>
-  <string name="appview_review_form_rating_label">Vaša ocena</string>
-  <string name="appview_review_form_body_label">Vaša recenzija</string>
-  <string name="appview_review_form_body_hint">Recite drugima šta mislite (opciono)</string>
+  <string name="appview_review_form_rating_label">Vaša ocena (obavezno)</string>
+  <string name="appview_review_form_body_label">Vaša recenzija (opciono)</string>
+  <string name="appview_review_form_body_hint">Recite drugima šta mislite</string>
   <string name="appview_review_form_counter_talkback">%1$d od %2$d znakova</string>
   <string name="appview_review_form_send_button">Pošalji</string>
   <string name="appview_review_form_sent_message">Vaša recenzija je poslata.</string>

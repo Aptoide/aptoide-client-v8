@@ -594,9 +594,9 @@
   <string name="appview_review_delete_failed_body">Не удалось удалить отзыв. Попробуйте снова.</string>
   <string name="appview_review_form_title">Написать отзыв</string>
   <string name="appview_review_form_edit_title">Изменить отзыв</string>
-  <string name="appview_review_form_rating_label">Ваша оценка</string>
-  <string name="appview_review_form_body_label">Ваш отзыв</string>
-  <string name="appview_review_form_body_hint">Расскажите другим, что вы думаете (необязательно)</string>
+  <string name="appview_review_form_rating_label">Ваша оценка (обязательно)</string>
+  <string name="appview_review_form_body_label">Ваш отзыв (необязательно)</string>
+  <string name="appview_review_form_body_hint">Расскажите другим, что вы думаете</string>
   <string name="appview_review_form_counter_talkback">%1$d из %2$d символов</string>
   <string name="appview_review_form_send_button">Отправить</string>
   <string name="appview_review_form_sent_message">Ваш отзыв отправлен.</string>

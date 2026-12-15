@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Je recensie kon niet worden verwijderd. Probeer het opnieuw.</string>
   <string name="appview_review_form_title">Schrijf een recensie</string>
   <string name="appview_review_form_edit_title">Je recensie bewerken</string>
-  <string name="appview_review_form_rating_label">Je beoordeling</string>
-  <string name="appview_review_form_body_label">Je recensie</string>
-  <string name="appview_review_form_body_hint">Vertel anderen wat je ervan vindt (optioneel)</string>
+  <string name="appview_review_form_rating_label">Je beoordeling (verplicht)</string>
+  <string name="appview_review_form_body_label">Je recensie (optioneel)</string>
+  <string name="appview_review_form_body_hint">Vertel anderen wat je ervan vindt</string>
   <string name="appview_review_form_counter_talkback">%1$d van %2$d tekens</string>
   <string name="appview_review_form_send_button">Verzenden</string>
   <string name="appview_review_form_sent_message">Je recensie is verzonden.</string>

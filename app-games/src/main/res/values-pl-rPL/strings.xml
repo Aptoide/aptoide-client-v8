@@ -641,9 +641,9 @@
   <string name="appview_review_delete_failed_body">Nie udało się usunąć opinii. Spróbuj ponownie.</string>
   <string name="appview_review_form_title">Napisz opinię</string>
   <string name="appview_review_form_edit_title">Edytuj swoją opinię</string>
-  <string name="appview_review_form_rating_label">Twoja ocena</string>
-  <string name="appview_review_form_body_label">Twoja opinia</string>
-  <string name="appview_review_form_body_hint">Powiedz innym, co myślisz (opcjonalnie)</string>
+  <string name="appview_review_form_rating_label">Twoja ocena (wymagane)</string>
+  <string name="appview_review_form_body_label">Twoja opinia (opcjonalnie)</string>
+  <string name="appview_review_form_body_hint">Powiedz innym, co myślisz</string>
   <string name="appview_review_form_counter_talkback">%1$d z %2$d znaków</string>
   <string name="appview_review_form_send_button">Wyślij</string>
   <string name="appview_review_form_sent_message">Twoja opinia została wysłana.</string>

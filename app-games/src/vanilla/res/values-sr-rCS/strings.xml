@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Početna</string>
   <string name="settings_send_feedback_body">Recite nam šta mislite o Aptoide!\n\u2022 Da li postoje neke nove funkcije koje biste želeli da vidite?\n\u2022 Šta možemo unaprediti po vašem mišljenju?</string>
   <string name="settings_clear_cache_title">Obriši Aptoide skladište</string>
   <string name="error_install_permissions_body"><![CDATA[Idite u Podešavanja i dodelite dozvole za instaliranje aplikacija za <1>Aptoide</1>!]]></string>
