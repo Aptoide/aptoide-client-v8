@@ -378,6 +378,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Lisätietoja</string>
   <string name="play_and_earn_rewards_paused_info_title">Miksi palkkioni on keskeytetty?</string>
   <string name="play_and_earn_rewards_paused_info_body">Jokainen peli käyttää seurantatyökalua Aptoide Gamesin kautta tehtyjen asennusten vahvistamiseen. Tämän kampanjan palkkiot alkavat, kun se vahvistaa asennuksesi, yleensä muutaman minuutin kuluttua pelin ensimmäisestä avaamisesta.\n\nPidä peli asennettuna ja pelaa tavalliseen tapaan. Se, mitä teet pelissä odottaessasi, lasketaan, kun asennuksesi on vahvistettu.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Varmista, että:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Asensit pelin sen Play &amp; Earn -painikkeella tässä sovelluksessa. Toisesta kaupasta asennettuja tai puhelimessasi jo olleita pelejä ei voida vahvistaa.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Avasit pelin ja hyväksyit sen näyttämät suostumus- tai tietosuojapyynnöt. Ilman niitä peli ei voi vahvistaa asennustasi.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Olet verkossa ja peli on yhä asennettuna.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Yhä keskeytetty päivän jälkeen? Ota yhteyttä: Asetukset → Tuki.</string>
   <string name="play_and_earn_not_eligible_info_title">Miksi laitteeni ei ole kelvollinen?</string>
   <string name="play_and_earn_not_eligible_info_body">Jokainen peli käyttää seurantatyökalua Aptoide Gamesin kautta tehtyjen asennusten vahvistamiseen ja päättää, mitkä niistä hyväksytään. Asennukset, jotka sen turvatarkistukset merkitsevät, esimerkiksi emulaattoreista tai automatisoiduista työkaluista, eivät kelpaa kampanjaan.\n\nMuita Play &amp; Earn -pelejä voi silti olla saatavilla sinulle.</string>
   <string name="play_and_earn_waiting_title">Odotetaan...</string>

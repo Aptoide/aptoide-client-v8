@@ -378,6 +378,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">További információk</string>
   <string name="play_and_earn_rewards_paused_info_title">Miért szünetelnek a jutalmaim?</string>
   <string name="play_and_earn_rewards_paused_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoide Gamesen keresztüli telepítéseket. A kampány jutalmai akkor indulnak, amikor megerősíti a tiédet, általában néhány perccel a játék első megnyitása után.\n\nTartsd telepítve a játékot, és játssz a szokásos módon. Amit várakozás közben a játékban teszel, a telepítés megerősítése után beszámít.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Ellenőrizd a következőket:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">A játékot a saját Play &amp; Earn gombjával telepítetted ebben az alkalmazásban. A más áruházból telepített vagy a telefonodon már meglévő játékok nem erősíthetők meg.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Megnyitottad a játékot, és elfogadtad a megjelenő hozzájárulási vagy adatvédelmi kéréseket. Ezek nélkül a játék nem tudja megerősíteni a telepítésedet.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Online vagy, és a játék továbbra is telepítve van.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Egy nap után is szünetel? Írj nekünk: Beállítások → Támogatás.</string>
   <string name="play_and_earn_not_eligible_info_title">Miért nem jogosult az eszközöm?</string>
   <string name="play_and_earn_not_eligible_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoide Gamesen keresztüli telepítéseket, és ez dönti el, melyik jogosult. A biztonsági ellenőrzései által megjelölt telepítések, például emulátorokról vagy automatizált eszközökről, nem számítanak a kampányba.\n\nMás Play &amp; Earn játékok továbbra is elérhetők lehetnek számodra.</string>
   <string name="play_and_earn_waiting_title">Várakozás...</string>

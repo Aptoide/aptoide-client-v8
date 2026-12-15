@@ -378,6 +378,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Daha Fazla Bilgi Edinin</string>
   <string name="play_and_earn_rewards_paused_info_title">Ödüllerim neden duraklatıldı?</string>
   <string name="play_and_earn_rewards_paused_info_body">Her oyun, Aptoide Games üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır. Bu kampanyanın ödülleri, kurulumunuz onaylandığında başlar; bu genellikle oyunu ilk açtıktan birkaç dakika sonra olur.\n\nOyunu yüklü tutun ve her zamanki gibi oynayın. Beklerken oyunda yaptıklarınız, kurulumunuz onaylandığında sayılır.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Şunlardan emin olun:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Oyunu bu uygulamadaki Play &amp; Earn düğmesiyle kurdunuz. Başka bir mağazadan kurulan veya telefonunuzda zaten bulunan oyunlar onaylanamaz.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Oyunu açtınız ve gösterdiği izin veya gizlilik isteklerini kabul ettiniz. Bunlar olmadan oyun kurulumunuzu onaylayamaz.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Çevrimiçisiniz ve oyun hâlâ yüklü.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Bir gün sonra hâlâ duraklatılmış mı? Ayarlar → Destek bölümünden bize ulaşın.</string>
   <string name="play_and_earn_not_eligible_info_title">Cihazım neden uygun değil?</string>
   <string name="play_and_earn_not_eligible_info_body">Her oyun, Aptoide Games üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır ve hangilerinin uygun olduğuna karar verir. Güvenlik kontrollerinin işaretlediği kurulumlar, örneğin emülatörlerden veya otomatik araçlardan yapılanlar, kampanya için sayılmaz.\n\nDiğer Play &amp; Earn oyunları sizin için hâlâ kullanılabilir olabilir.</string>
   <string name="play_and_earn_waiting_title">Bekleniyor...</string>

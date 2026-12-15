@@ -368,6 +368,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">もっと知る</string>
   <string name="play_and_earn_rewards_paused_info_title">報酬が一時停止しているのはなぜですか？</string>
   <string name="play_and_earn_rewards_paused_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用しています。このキャンペーンの報酬は、インストールが確認されると始まります。通常、ゲームを初めて開いてから数分ほどです。\n\nゲームをインストールしたまま、いつもどおりプレイしてください。待っている間のゲーム内の進行も、インストールが確認されるとカウントされます。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">次の点をご確認ください。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">このアプリ内の Play &amp; Earn ボタンからゲームをインストールした。他のストアからインストールしたゲームや、すでに端末にあったゲームは確認できません。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">ゲームを開き、表示される同意またはプライバシーの確認を承認した。承認しないと、ゲームはインストールを確認できません。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">オンラインで、ゲームがインストールされたままになっている。</string>
+  <string name="play_and_earn_rewards_paused_info_support">1 日経っても一時停止のままですか？［設定］→［サポート］からお問い合わせください。</string>
   <string name="play_and_earn_not_eligible_info_title">このデバイスが対象外なのはなぜですか？</string>
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
   <string name="play_and_earn_waiting_title">待機中...</string>
