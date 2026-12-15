@@ -23,6 +23,7 @@ import com.aptoide.android.aptoidegames.firebase.FirebaseConstants
 import com.aptoide.android.aptoidegames.gamegenie.presentation.GameGenieOverlayService
 import com.aptoide.android.aptoidegames.gamegenie.presentation.buildGameGenieRoute
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.GamesFeedManager
+import com.aptoide.android.aptoidegames.gamesfeed.presentation.buildGamesFeedRoute
 import com.aptoide.android.aptoidegames.home.MainView
 import com.aptoide.android.aptoidegames.home.navigateTo
 import com.aptoide.android.aptoidegames.installer.analytics.InstallAnalytics
@@ -45,7 +46,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -93,6 +93,8 @@ class MainActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     intent.addSourceContext()
+    // Before Navigation reads the intent, as it does when the graph is set
+    intent.withoutNavigationIds()
 
     notificationsPermissionLauncher =
       registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
@@ -158,10 +160,13 @@ class MainActivity : AppCompatActivity() {
 
   private fun handleNotificationIntent(intent: Intent?) {
     intent.takeIf { it.isAhab }?.brandDeepLink.takeIf { it?.scheme == "promocode" }?.run {
+      // A link that names no game or no code holds no promo code
+      val packageName = host ?: return@run
+      val code = path ?: return@run
       promoCodeRepository.setPromoCode(
         PromoCode(
-          packageName = host!!,
-          code = path!!,
+          packageName = packageName,
+          code = code,
           value = getQueryParameter("value")?.toIntOrNull()?.takeIf { it in 1..100 }
         )
       )
@@ -211,12 +216,7 @@ class MainActivity : AppCompatActivity() {
     if (intent?.getStringExtra("from")
         ?.startsWith("/topics/${GamesFeedManager.TOPIC_PREFIX}") == true
     ) {
-      val packageName = intent.getStringExtra("package_name")
-      val route = if (packageName != null) {
-        "gamesFeed?package_name=${Uri.encode(packageName)}"
-      } else {
-        "gamesFeed"
-      }
+      val route = buildGamesFeedRoute(intent.getStringExtra("package_name"))
       fromOutside { navController?.navigateTo(route) }
     }
 
@@ -243,25 +243,8 @@ class MainActivity : AppCompatActivity() {
     handleGameGenieOverlayIntent(intent)
   }
 
-  private fun openLaunchRoute(route: String) {
-    if (isLaunchRoute(route)) {
-      fromOutside { navController?.navigateTo(route) }
-    } else {
-      Timber.w("A launch route to a screen that launches do not open was not followed")
-    }
-  }
-
-  /**
-   * What comes with the intent that started the app is not ours: where it leads to no screen
-   * of the app, it is passed over and the app stays where it was.
-   */
-  private inline fun fromOutside(navigate: () -> Unit) {
-    try {
-      navigate()
-    } catch (e: IllegalArgumentException) {
-      Timber.w(e, "A launch route or link that leads to no screen was not followed")
-    }
-  }
+  private fun openLaunchRoute(route: String) =
+    followLaunchRoute(route) { navController?.navigateTo(it) }
 
   private fun handleFirebaseNotificationAnalytics(intent: Intent?) {
     val messageId = intent?.extras?.getString(FirebaseConstants.FIREBASE_MESSAGE_ID)
@@ -290,7 +273,7 @@ class MainActivity : AppCompatActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     intent.addSourceContext()
-    navController?.handleDeepLink(intent)
+    navController?.handleDeepLink(intent.withoutNavigationIds())
     handleNotificationIntent(intent)
   }
 
