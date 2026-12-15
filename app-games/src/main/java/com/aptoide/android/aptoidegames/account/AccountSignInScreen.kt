@@ -258,6 +258,7 @@ private fun EmailStep(
     value = email,
     isError = step.failure == AccountSignInFailure.INVALID_EMAIL,
     onValueChange = onEmailChange,
+    label = stringResource(R.string.account_sign_in_email_label),
   )
   step.failure?.let { AccountFailureText(text = stringResource(it.text)) }
   if (step.busy) {
@@ -303,6 +304,7 @@ private fun CodeStep(
   )
   CodeTextField(
     value = code,
+    label = stringResource(R.string.account_sign_in_code_label),
     isError = failure == AccountSignInFailure.WRONG_OR_EXPIRED_CODE,
     onValueChange = { code = it },
     enabled = !step.busy,

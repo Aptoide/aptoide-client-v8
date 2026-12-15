@@ -138,6 +138,7 @@ internal fun AccountDeletionContent(
         )
         CodeTextField(
           value = code,
+          label = stringResource(R.string.account_sign_in_code_label),
           isError = failure == AccountDeletionFailure.WRONG_OR_EXPIRED_CODE,
           onValueChange = { code = it },
           enabled = !uiState.busy,

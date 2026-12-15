@@ -253,6 +253,7 @@ private fun CommentBoxContent(
         value = box.body,
         onValueChange = onWrite,
         enabled = !box.busy,
+        label = { Text(text = stringResource(R.string.editorial_comment_box_label)) },
         placeholder = {
           Text(
             text = stringResource(R.string.editorial_comment_box_hint),
@@ -267,6 +268,8 @@ private fun CommentBoxContent(
           cursorColor = Palette.White,
           focusedBorderColor = Palette.White,
           unfocusedBorderColor = Palette.White,
+          focusedLabelColor = Palette.White,
+          unfocusedLabelColor = Palette.GreyLight,
         ),
       )
       val written = box.body.codePointCount(0, box.body.length)

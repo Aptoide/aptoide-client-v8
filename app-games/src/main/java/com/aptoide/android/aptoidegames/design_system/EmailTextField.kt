@@ -18,19 +18,22 @@ import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
  * The field an email address is typed in: one line, the keyboard of addresses, and the
- * colours and mark of an error while [isError].
+ * colours and mark of an error while [isError]. With a [label] it is named by it, inside
+ * while empty and on its border once written in; a screen that names it above passes none.
  */
 @Composable
 fun EmailTextField(
   value: String,
   isError: Boolean,
   onValueChange: (String) -> Unit,
+  label: String? = null,
 ) {
   val contentColor = if (isError) Palette.Error else Palette.White
   OutlinedTextField(
     modifier = Modifier.fillMaxWidth(),
     value = value,
     onValueChange = onValueChange,
+    label = label?.let { { Text(text = it) } },
     singleLine = true,
     isError = isError,
     shape = RectangleShape,
@@ -59,6 +62,9 @@ fun EmailTextField(
       unfocusedBorderColor = Palette.White,
       errorBorderColor = Palette.Error,
       placeholderColor = Palette.White.copy(alpha = 0.5f),
+      focusedLabelColor = Palette.White,
+      unfocusedLabelColor = Palette.GreyLight,
+      errorLabelColor = Palette.Error,
     ),
   )
 }
