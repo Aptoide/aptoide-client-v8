@@ -126,7 +126,7 @@
   <string name="editorial_comment_failure_daily_limit_body">Du hast das heutige Limit für Kommentare erreicht. Bitte versuche es morgen erneut.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Kein Speicher mehr</string>
-  <string name="out_of_space_body">Du benötigst %s um die Installation abschliessen zu können.</string>
+  <string name="out_of_space_body">Du benötigst %s, um die Installation abschließen zu können.</string>
   <string name="out_of_space_enough_body">Du hast jetzt genug freien Speicher!</string>
   <!-- Talkback -->
   <string name="appview_status_outdated_talkback">Veraltet</string>
