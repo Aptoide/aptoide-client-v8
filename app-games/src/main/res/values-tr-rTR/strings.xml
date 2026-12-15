@@ -34,7 +34,7 @@
   <string name="notification_ready_install_body">%s yüklemek için buraya dokun.</string>
   <string name="notification_waiting_body">İndirme bekleniyor</string>
   <string name="notification_1_installed_title">Yüklü</string>
-  <string name="notification_downloading_body">İndiriliyor %1$s[%1$s] / %2$s</string>
+  <string name="notification_downloading_body">İndiriliyor %%%1$s / %2$s</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi bekleniyor</string>
   <string name="notifications_context_body">Oyun dünyasındaki en son tredler hakkında seni bilgilendireceğiz!</string>
   <!-- Talkback -->
@@ -76,7 +76,7 @@
   <string name="button_update_title">Güncelleme</string>
   <string name="button_open_app_title">Aç</string>
   <string name="install_waiting_download_message">İndirme bekleniyor</string>
-  <string name="downloading_percentage_body">%1$s[%1$s] / %2$s</string>
+  <string name="downloading_percentage_body">%%%1$s / %2$s</string>
   <string name="install_downloading_message">İndiriliyor</string>
   <!-- Common -->
   <string name="send_button">Gönder</string>
@@ -190,7 +190,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Güvenli ve doğrulanmış APK\'lar</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Giriş gerekmez</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Oyunları Yok mu? <1>Roblox güncellemeleri yok.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Games yok mu? <1>Roblox güncellemeleri de yok.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide Games\'i saklayın - güncellemeleri ilk siz alın, ilk siz oynayın.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Sadece 10 MB. Farkına bile varmayacaksınız.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Aptoide Wallet ile öde</string>
@@ -339,7 +339,7 @@
   <string name="genai_history_body">GameGenie Geçmişi</string>
   <string name="genai_new_chat_button">Yeni sohbet</string>
   <string name="gamegenie_companion_play">Oynat</string>
-  <string name="gamegenie_companion_play_smarter">Ya da GameGenie\'nin oyun içi arayüzünü kullanarak daha akıllı oynayın.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Ya da GameGenie\'nin <1>oyun içi arayüzünü</1> kullanarak daha akıllı oynayın.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[<1>Overlay iznini</1> açın ve GameGenie\'nin sizi zafere götürmesine izin verin!]]></string>
   <string name="gamegenie_overlay_permission_accept">Hadi yapalım!</string>
   <string name="gamegenie_overlay_tooltip">Oyun içi üst katman oynat</string>
@@ -379,7 +379,7 @@
   <string name="apkfy_multi_install_intro_1">Bu oyunu yüklemek ister misiniz?</string>
   <string name="apkfy_multi_install_intro_2">Roblox oyuncuları arasında popüler</string>
   <string name="apkfy_multi_install_intro_3">Roblox oynayan kişiler de bunları yüklüyor</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide\'de En Çok Oynanan Oyunlar</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Games\'te En Çok Oynananlar</string>
   <string name="apkfy_multi_install_highlighted_game_short">En Çok Oynananlar</string>
   <string name="apkfy_multi_install_auto_open">Kurulum tamamlandığında otomatik olarak açılır.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -417,7 +417,7 @@
   <string name="play_and_earn_everyones_favourites_title">Herkesin favorileri</string>
   <string name="play_and_earn_get_started_now_title">Hemen başlayın!</string>
   <string name="play_and_earn_grant_permissions_body">Oynarken inanılmaz ödüllere erişmek için oturum açın ve izinleri verin!</string>
-  <string name="play_and_earn_permissions"><![CDATA[Oyun içindeki <1>oyun</1> sürenize göre ilerlemenizi ve ödüllerinizi görüntülemek için <1>overlay ve oyun süresi izinlerini</1> verin.]]></string>
+  <string name="play_and_earn_permissions"><![CDATA[Oyun içindeki oyun sürenize göre ilerlemenizi ve ödüllerinizi görüntülemek için <1>overlay ve oyun süresi izinlerini</1> verin.]]></string>
   <string name="play_and_earn_lets_go_button">Hadi gidelim</string>
   <string name="play_and_earn_how_it_works_title">Nasıl çalışır</string>
   <string name="play_and_earn_pick_featured_game_body">Öne çıkan bir oyun seçin</string>
@@ -430,7 +430,7 @@
   <string name="play_and_earn_your_level_title">Seviye</string>
   <string name="play_and_earn_your_units_title">Birimleriniz</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Aptoide Dengesi</string>
+  <string name="play_and_earn_aptoide_balance_title">Aptoide Bakiyesi</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Yeni oyunlar oynayarak ödüller kazanın!</string>
   <string name="play_and_earn_earning_now_title">Şimdi Kazanın</string>
   <string name="play_and_earn_missions_title">Görevler</string>
@@ -448,20 +448,20 @@
   <string name="play_and_earn_notification_status_body">Oyun bir görevi onayladığında bildirim alacaksınız.</string>
   <string name="play_and_earn_mission_completed_notification_body">%2$s içinde %1$d UT kazandınız</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Takibi</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide, bu ayarı uygulama içi etkinliğinizi ölçmek ve oynadığınız süre ile ulaştığınız kilometre taşları için sizi ödüllendirmek amacıyla kullanır. Devre dışı bırakılırsa, ödüller Aptoide üzerinden bir oyunu tekrar başlatana kadar takip edilmez.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide, oynadığınız süreyi hesabınıza işlemek için uygulama içi etkinliğinizi ölçer. Kapalıyken, Aptoide üzerinden oynadığınızda yalnızca oyunun kendisinin onayladığı görevler takip edilir.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Başarılı! Ödül yolculuğunuz şimdi başlıyor 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Google mağazasının dışında para kazanmak zordur. <1>Oyun oynanışını doğrulayabilmemiz</1> ve <2>ödülleri cüzdanınıza gönderebilmemiz</2> için bu izinleri verin.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Birkaç Android ayarının kilidini açın, ödülleriniz gelmeye başlasın.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Kısıtlı Ayarlara İzin Ver</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google düğmeyi gizler. Bir sonraki ekranda:</string>
-  <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide Oyunları → ⋮ → Kısıtlı ayarlara izin ver</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android bunu bir menünün arkasına gizliyor. Sizi doğrudan oraya götüreceğiz.</string>
+  <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide Games → ⋮ → Kısıtlı ayarlara izin ver</string>
   <string name="play_and_earn_permissions_screenshot_description">Kısıtlı ayarların konumunu gösteren ekran görüntüsü</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Son İzinler</string>
-  <string name="play_and_earn_permissions_display_over_apps">\'Diğer uygulamaların üzerinde göster\' seçeneğini etkinleştirin</string>
-  <string name="play_and_earn_permissions_display_description">Oyunu duraklatmadan ödüllerinizin gerçek zamanlı olarak artmasını izleyin.</string>
-  <string name="play_and_earn_permissions_app_usage_data">\'Uygulama kullanım verilerini\' izin ver</string>
-  <string name="play_and_earn_permissions_usage_description">Bu, oynadığınızı kanıtlar ve böylece ödemenizi serbest bırakabiliriz.</string>
-  <string name="play_and_earn_permissions_go_button">Git!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Son izinleri verin</string>
+  <string name="play_and_earn_permissions_display_over_apps">Ödülleri oyununuzun üzerinde göster</string>
+  <string name="play_and_earn_permissions_display_description">Oyununuzdan çıkmadan ödüllerinizin gerçek zamanlı olarak arttığını görün.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Oyun sürenizi takip et</string>
+  <string name="play_and_earn_permissions_usage_description">Ödüllerin doğru cüzdana ulaşması için oturumlarınızı ölçmemizi sağlar.</string>
+  <string name="play_and_earn_permissions_go_button">Etkinleştir ve kazanmaya başla</string>
   <string name="play_and_earn_permissions_trusted_app">Güvenilir Uygulama</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Ödüller duraklatıldı ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Henüz oyun sürenizi hesaplayamıyoruz. Kazanmaya başlamak için bu ayarı etkinleştirin.</string>

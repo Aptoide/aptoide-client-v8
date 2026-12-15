@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Aptoide 遊戲</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">遊戲</string>
   <string name="categories">類別</string>
@@ -21,7 +21,7 @@
   <string name="settings_storage_title">儲存空間</string>
   <string name="settings_storage_clear_cache_title">清除缓存</string>
   <string name="settings_storage_cache_size_title">設定最大快取記憶體大小 (MB)</string>
-  <string name="settings_clear_cache_title">清除 Aptoide 遊戲儲存空間</string>
+  <string name="settings_clear_cache_title">清除 Aptoide Games 儲存空間</string>
   <string name="settings_clear_cache_body">您確定要刪除所有圖示、圖片、下載的 apk、obb、webservice 資料...</string>
   <!-- MyGames -->
   <string name="my_games_empty">我們無法找到您裝置上安裝的任何遊戲！</string>
@@ -189,7 +189,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">安全且经过验证的 APK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">無需登入</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[沒有 Aptoide 遊戲？<1>沒有 Roblox 更新。</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[沒有 Aptoide Games？<1>就沒有 Roblox 更新。</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">保留 Aptoide Games——抢先获取更新，抢先体验游戏。</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">僅 10MB。您甚至不會察覺。</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">使用 Aptoide 電子錢包付款</string>
@@ -310,7 +310,7 @@
     <item quantity="other">您有 %s 更新可用</item>
   </plurals>
   <string name="update_notification_body">點選此處進行安裝。</string>
-  <string name="update_aptoide_games_update_notification">有一個新版本的 Aptoide 遊戲</string>
+  <string name="update_aptoide_games_update_notification">Aptoide Games 有新版本了</string>
   <string name="update_available_vip_update_notification">%s ：提供新版本</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -327,7 +327,7 @@
   <string name="genai_history_body">GameGenie 歷史</string>
   <string name="genai_new_chat_button">新聊天</string>
   <string name="gamegenie_companion_play">遊玩</string>
-  <string name="gamegenie_companion_play_smarter">或透過GameGenie的遊戲內疊加功能，更聰明地遊玩。</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[或透過GameGenie的<1>遊戲內疊加功能</1>，更聰明地遊玩。]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[開啟<1>疊加權</1>限，讓GameGenie引領你邁向勝利！]]></string>
   <string name="gamegenie_overlay_permission_accept">我們開始吧！</string>
   <string name="gamegenie_overlay_tooltip">在遊戲中播放覆蓋層</string>
@@ -341,7 +341,7 @@
   <string name="promotional_new_notification_title">您期待已久的應用程式！</string>
   <string name="promotional_new_notification_body">%s 現已上市。</string>
   <string name="promotional_new_active">當可用時，您會收到通知。</string>
-  <string name="promotional_now_available_body">現在可在 Aptoide 遊戲中使用！</string>
+  <string name="promotional_now_available_body">現已在 Aptoide Games 上架！</string>
   <string name="promotional_now_available_tag">現已上市</string>
   <!-- Tags -->
   <string name="tag_for_you">給您</string>
@@ -367,7 +367,7 @@
   <string name="apkfy_multi_install_intro_1">您要安裝這款遊戲嗎？</string>
   <string name="apkfy_multi_install_intro_2">深受Roblox玩家歡迎</string>
   <string name="apkfy_multi_install_intro_3">玩 Roblox 的人也安裝了這些</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide遊戲平台熱門遊戲排行榜</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Games 熱門遊戲排行榜</string>
   <string name="apkfy_multi_install_highlighted_game_short">熱門播放</string>
   <string name="apkfy_multi_install_auto_open">安裝完成後自動開啟。</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -418,7 +418,7 @@
   <string name="play_and_earn_your_level_title">您的等級</string>
   <string name="play_and_earn_your_units_title">您的單位</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Aptoide 平衡</string>
+  <string name="play_and_earn_aptoide_balance_title">Aptoide 餘額</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">玩新遊戲賺取獎勵！</string>
   <string name="play_and_earn_earning_now_title">立即賺取</string>
   <string name="play_and_earn_missions_title">任務</string>
@@ -436,20 +436,20 @@
   <string name="play_and_earn_notification_status_body">遊戲確認任務後，您將收到通知。</string>
   <string name="play_and_earn_mission_completed_notification_body">您在 %2$s 中賺取了 %1$d UT</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 追蹤</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide 會使用此設定來衡量您的應用內活動，並根據您遊玩時間和達成的里程碑給予獎勵。如果停用，獎勵將不會被追蹤，直到您再次透過 Aptoide 啟動遊戲。</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide 會計算您的應用程式內活動，以便將遊玩時間計入獎勵。關閉後，透過 Aptoide 遊玩時只會記錄遊戲本身確認的任務。</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！您的獎勵之旅即刻啟程 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[在 Google 商店外賺取收益相當棘手。請授予這些權限，以便我們<1>驗證遊戲遊玩情況</1>並<2>將獎勵發送到您的錢包</2>。]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">只要開啟幾項 Android 設定，獎勵就會開始入帳。</string>
   <string name="play_and_earn_permissions_restricted_settings_title">允許受限設定</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google 隱藏了按鈕。在下一畫面：</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android 把這個選項藏在選單裡。我們會直接帶您前往。</string>
   <string name="play_and_earn_permissions_settings_path">設定 → 應用程式 → Aptoide Games → ⋮ → 允許受限設定</string>
   <string name="play_and_earn_permissions_screenshot_description">顯示受限設定位置的螢幕截圖</string>
-  <string name="play_and_earn_permissions_final_permissions_title">最終許可權</string>
-  <string name="play_and_earn_permissions_display_over_apps">允許「顯示於其他應用程式之上」</string>
-  <string name="play_and_earn_permissions_display_description">無需暫停遊戲，即可即時見證您的獎勵持續增長。</string>
-  <string name="play_and_earn_permissions_app_usage_data">允許「應用程式使用資料」</string>
-  <string name="play_and_earn_permissions_usage_description">這證明您正在進行遊戲，因此我們可以為您解鎖獎金。</string>
-  <string name="play_and_earn_permissions_go_button">走！</string>
+  <string name="play_and_earn_permissions_final_permissions_title">授予最後的權限</string>
+  <string name="play_and_earn_permissions_display_over_apps">在遊戲上方顯示獎勵</string>
+  <string name="play_and_earn_permissions_display_description">不必離開遊戲，即可即時查看獎勵增加。</string>
+  <string name="play_and_earn_permissions_app_usage_data">記錄您的遊玩時間</string>
+  <string name="play_and_earn_permissions_usage_description">讓我們能夠計算您的遊玩時段，確保獎勵進入正確的錢包。</string>
+  <string name="play_and_earn_permissions_go_button">開啟並開始賺取</string>
   <string name="play_and_earn_permissions_trusted_app">可信應用程式</string>
   <string name="play_and_earn_permissions_denied_dialog_title">獎勵已暫停 ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">我們目前無法計算您的遊戲時間。請啟用此設定以開始累積時間。</string>

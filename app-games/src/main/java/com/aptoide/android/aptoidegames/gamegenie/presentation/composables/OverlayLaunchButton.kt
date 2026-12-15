@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -43,10 +44,14 @@ fun OverlayLaunchButton(
   val density = LocalDensity.current
   val tooltipText = stringResource(R.string.gamegenie_companion_play_smarter)
   val textStyle = AGTypography.Chat
+  val boldColor = Palette.White
+  val styledText = remember(tooltipText, boldColor) {
+    tooltipText.toAnnotatedString(SpanStyle(fontWeight = FontWeight.Bold, color = boldColor))
+  }
   val horizontalPaddingPx = with(density) { 48.dp.roundToPx() }
 
   val boxWidthPx = rememberTwoLineTextWidthPx(
-    text = tooltipText,
+    text = styledText,
     style = textStyle,
     spacingPx = horizontalPaddingPx
   )
@@ -95,9 +100,6 @@ fun OverlayLaunchButton(
               .background(Palette.Secondary),
             contentAlignment = Alignment.Center
           ) {
-            val styledText = tooltipText.toAnnotatedString(
-              SpanStyle(fontWeight = FontWeight.Bold, color = Palette.White)
-            )
             Text(
               text = styledText,
               style = textStyle,
@@ -134,16 +136,14 @@ private fun OverlayLaunchButtonPreview() {
 
 @Composable
 private fun rememberTwoLineTextWidthPx(
-  text: String,
+  text: AnnotatedString,
   style: TextStyle,
   spacingPx: Int
 ): Int {
   val textMeasurer = rememberTextMeasurer()
 
+  // The text is measured as it is drawn, bold words included: they are wider than plain ones
   return remember(text, spacingPx) {
-    // Strip HTML-like tags (e.g., <1>, </1>, <b>, </b>) for accurate measurement
-    val cleanText = text.replace(Regex("</?\\d+>|</?[a-zA-Z]+>"), "")
-
     var low = 0
     var high = 2000
     var result = high
@@ -152,7 +152,7 @@ private fun rememberTwoLineTextWidthPx(
       val mid = (low + high) / 2
 
       val layoutResult = textMeasurer.measure(
-        text = cleanText,
+        text = text,
         style = style,
         constraints = Constraints(
           maxWidth = mid

@@ -192,7 +192,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Безпечні та перевірені APK-файли</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Не потрібно входити в систему</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Немає ігор Aptoide? <1>Немає оновлень Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Немає Aptoide Games? <1>Немає оновлень Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Збережіть Aptoide Games — отримуйте оновлення першими, грайте першими.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Лише 10 МБ. Ви навіть не помітите.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Оплачуйте за допомогою Aptoide Wallet</string>
@@ -363,7 +363,7 @@
   <string name="genai_history_body">Історія GameGenie</string>
   <string name="genai_new_chat_button">Новий чат</string>
   <string name="gamegenie_companion_play">Грати</string>
-  <string name="gamegenie_companion_play_smarter">Або грайте розумніше, використовуючи ігровий оверлей GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Або грайте розумніше, використовуючи <1>ігровий оверлей</1> GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Увімкніть <1>дозвіл на накладення</1> і дозвольте GameGenie привести вас до перемоги!]]></string>
   <string name="gamegenie_overlay_permission_accept">Давайте зробимо це!</string>
   <string name="gamegenie_overlay_tooltip">Відтворити ігровий оверлей</string>
@@ -472,20 +472,20 @@
   <string name="play_and_earn_notification_status_body">Ви отримаєте сповіщення, коли гра підтвердить місію.</string>
   <string name="play_and_earn_mission_completed_notification_body">Ви заробили %1$d UT у %2$s</string>
   <string name="settings_play_and_earn_tracking">Відстеження Play &amp; Earn </string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide використовує це налаштування, щоб вимірювати вашу активність у додатку та нараховувати винагороду за проведений у грі час і досягнуті етапи. Якщо вимкнути цю функцію, винагороди не відстежуватимуться, поки ви знову не запустите гру через Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide вимірює вашу активність у застосунках, щоб зараховувати вам час гри. Якщо вимкнено, під час гри через Aptoide відстежуються лише місії, які підтверджує сама гра.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Успіх! Ваша подорож до винагород починається зараз 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Заробляти гроші поза межами магазину Google непросто. Надайте ці дозволи, щоб ми могли <1>перевірити ігровий процес</1> і <2>надіслати винагороду на ваш гаманець</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Розблокуйте кілька налаштувань Android, і винагороди почнуть надходити.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Дозволити обмежені налаштування</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google приховує кнопку. На наступному екрані:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android ховає це в меню. Ми проведемо вас прямо туди.</string>
   <string name="play_and_earn_permissions_settings_path">Налаштування → Додатки → Aptoide Games → ⋮ → Дозволити обмежені налаштування</string>
   <string name="play_and_earn_permissions_screenshot_description">Знімок екрана, що показує розташування обмежених налаштувань</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Остаточні дозволи</string>
-  <string name="play_and_earn_permissions_display_over_apps">Дозволити «Відображати над іншими програмами»</string>
-  <string name="play_and_earn_permissions_display_description">Спостерігайте, як ваші винагороди зростають у реальному часі, не зупиняючи гру.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Дозволити «Дані про використання додатків»</string>
-  <string name="play_and_earn_permissions_usage_description">Це підтверджує, що ви граєте, тому ми можемо розблокувати вашу виплату.</string>
-  <string name="play_and_earn_permissions_go_button">Вперед!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Надайте останні дозволи</string>
+  <string name="play_and_earn_permissions_display_over_apps">Показувати винагороди поверх гри</string>
+  <string name="play_and_earn_permissions_display_description">Дивіться, як зростають ваші винагороди в реальному часі, не виходячи з гри.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Відстежувати час гри</string>
+  <string name="play_and_earn_permissions_usage_description">Дає нам змогу вимірювати ваші сеанси, щоб винагороди потрапляли в потрібний гаманець.</string>
+  <string name="play_and_earn_permissions_go_button">Увімкнути й почати заробляти</string>
   <string name="play_and_earn_permissions_trusted_app">Довірена програма</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Винагороди призупинені ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Ми ще не можемо підрахувати ваш ігровий час. Увімкніть це налаштування, щоб почати заробляти.</string>

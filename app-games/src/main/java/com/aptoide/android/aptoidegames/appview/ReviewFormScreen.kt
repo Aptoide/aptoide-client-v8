@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,11 +32,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
+import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_apps.domain.AppSource.Companion.appendIfRequired
 import cm.aptoide.pt.feature_apps.domain.OwnReviewDraft
+import cm.aptoide.pt.feature_apps.presentation.AppUiState
+import cm.aptoide.pt.feature_apps.presentation.rememberApp
+import com.aptoide.android.aptoidegames.AppIconImage
+import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.account.DisplayNameDialog
 import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
@@ -42,6 +52,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
+import com.aptoide.android.aptoidegames.design_system.ResizeForKeyboard
 import com.aptoide.android.aptoidegames.design_system.announced
 import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
 import com.aptoide.android.aptoidegames.theme.AGTypography
@@ -51,8 +62,24 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 private const val PACKAGE_NAME = "packageName"
 private const val reviewFormRoute = "appReviewForm/{$PACKAGE_NAME}"
+private val REVIEWED_APP_ICON_SIZE = 48.dp
+
+/** A read that failed may do better now; one that answered, or is on its way, is left alone. */
+internal fun AppUiState.isWorthAnotherRead() =
+  this !is AppUiState.Idle && this !is AppUiState.Loading
 
 fun buildReviewFormRoute(packageName: String) = "appReviewForm/$packageName"
+
+/**
+ * The key the form asks for its app under: the one an app view reads it under when it is
+ * opened by package name from a list, a link or a notification, so the app already loaded
+ * there is the one handed back. An app view opened another way (by a v7 id, by a link name,
+ * from an ad row or a rewarded one) has another key, and the form then reads the app once.
+ */
+internal fun reviewFormAppSource(
+  packageName: String,
+  marketName: String = BuildConfig.MARKET_NAME,
+) = "package_name=$packageName".appendIfRequired(marketName)
 
 /**
  * Where the reader writes a review of an app, or changes the one they wrote. It leaves when
@@ -66,6 +93,12 @@ fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
   val packageName = arguments?.getString(PACKAGE_NAME)!!
   val viewModel = rememberReviewForm(packageName)
   val uiState by viewModel.uiState.collectAsState()
+  val (appState, reloadApp) = rememberApp(source = reviewFormAppSource(packageName))
+  // What was read is kept for as long as the app runs, a failure included: an app that could
+  // not be read is asked for again each time the form is entered
+  LaunchedEffect(Unit) {
+    if (appState.isWorthAnotherRead()) reloadApp()
+  }
   val sent = stringResource(R.string.appview_review_form_sent_message)
 
   LaunchedEffect(uiState) {
@@ -81,6 +114,8 @@ fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
   }
 
   val editing = uiState as? ReviewFormUiState.Editing
+  // The form scrolls in the room above the keyboard, so Send is always within reach
+  ResizeForKeyboard()
   Column(modifier = Modifier.fillMaxSize()) {
     AppGamesTopBar(
       navigateBack = navigateBack,
@@ -91,6 +126,7 @@ fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
     )
     ReviewFormContent(
       uiState = uiState,
+      appState = appState,
       onRate = viewModel::rate,
       onWrite = viewModel::write,
       onSend = viewModel::send,
@@ -111,6 +147,7 @@ fun reviewFormScreen(showSnack: (String) -> Unit) = ScreenData.withAnalytics(
 @Composable
 internal fun ReviewFormContent(
   uiState: ReviewFormUiState,
+  appState: AppUiState,
   onRate: (Int) -> Unit,
   onWrite: (String) -> Unit,
   onSend: () -> Unit,
@@ -144,6 +181,7 @@ internal fun ReviewFormContent(
       .padding(all = 16.dp),
     verticalArrangement = Arrangement.spacedBy(16.dp),
   ) {
+    ReviewedApp(appState = appState)
     Text(
       text = stringResource(R.string.appview_review_form_rating_label),
       style = AGTypography.InputsL,
@@ -153,7 +191,7 @@ internal fun ReviewFormContent(
     OutlinedTextField(
       modifier = Modifier
         .fillMaxWidth()
-        .heightIn(min = 160.dp),
+        .heightIn(min = 144.dp),
       value = uiState.body,
       onValueChange = onWrite,
       enabled = !uiState.busy,
@@ -232,6 +270,39 @@ internal fun ReviewFormContent(
   }
 }
 
+/**
+ * The app the review is about. Its room is kept while it is read, so the form under it does
+ * not move when it comes; an app that could not be read is left out, and the form is whole
+ * without it.
+ */
+@Composable
+private fun ReviewedApp(appState: AppUiState) = when (appState) {
+  is AppUiState.Idle -> Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    // The name stands next to it
+    AppIconImage(
+      modifier = Modifier.size(REVIEWED_APP_ICON_SIZE),
+      data = appState.app.icon,
+      contentDescription = null,
+    )
+    Text(
+      modifier = Modifier.weight(1f),
+      text = appState.app.name,
+      style = AGTypography.DescriptionGames,
+      fontWeight = FontWeight.Bold,
+      color = Palette.White,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+    )
+  }
+
+  AppUiState.Loading -> Spacer(modifier = Modifier.height(REVIEWED_APP_ICON_SIZE))
+  else -> Unit
+}
+
 /** Five stars to tap, each a button of its own: the one tapped and those before it fill. */
 @Composable
 private fun StarPicker(
@@ -282,6 +353,7 @@ private fun ReviewFormPreview() {
         body = "Fun for a while, then the same levels again.",
         failure = ReviewFormFailure.DAILY_LIMIT,
       ),
+      appState = AppUiState.Idle(randomApp),
       onRate = {},
       onWrite = {},
       onSend = {},

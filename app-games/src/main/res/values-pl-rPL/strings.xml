@@ -187,13 +187,13 @@
   <string name="apkfy_install_button">Zainstaluj %1$s</string>
   <string name="apkfy_aptoide_games_intro">Używasz Aptoide Games do zainstalowania %1$s</string>
   <string name="apkfy_aptoide_games_intro_2">zawsze najnowsza wersja, szybsza i bezpieczniejsza</string>
-  <string name="apkfy_aptoide_games_advantages_title">Dlaczego warto zachować gry Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantages_title">Dlaczego warto zachować Aptoide Games?</string>
   <string name="apkfy_aptoide_games_advantage_updates"><![CDATA[Otrzymuj <1>%1$s</1> aktualizacje jako pierwszy]]></string>
   <string name="apkfy_aptoide_games_advantage_safety">Bezpieczne i zweryfikowane pliki APK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Nie trzeba się logować</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nie masz gier Aptoide? <1>Nie masz aktualizacji Roblox.</1>]]></string>
-  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Zachowaj gry Aptoide – otrzymuj aktualizacje jako pierwszy i graj jako pierwszy.</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nie masz Aptoide Games? <1>Nie masz aktualizacji Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Zachowaj Aptoide Games – otrzymuj aktualizacje jako pierwszy i graj jako pierwszy.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Tylko 10 MB. Nawet tego nie poczujesz.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Płać za pomocą portfela Aptoide</string>
   <string name="iap_appc_2_body" comment="it_ll_be_installed_automatically_and_you_ll_g">Zostanie ona zainstalowana automatycznie i otrzymasz bonus do wszystkich zakupów!</string>
@@ -363,7 +363,7 @@
   <string name="genai_history_body">Historia GameGenie</string>
   <string name="genai_new_chat_button">Nowy czat</string>
   <string name="gamegenie_companion_play">Zagraj</string>
-  <string name="gamegenie_companion_play_smarter">Albo graj mądrzej, korzystając z nakładki GameGenie w grze.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Albo graj mądrzej, korzystając z <1>nakładki w grze</1> GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Włącz <1>uprawnienia nakładki</1> i pozwól GameGenie poprowadzić Cię do zwycięstwa!]]></string>
   <string name="gamegenie_overlay_permission_accept">Zróbmy to!</string>
   <string name="gamegenie_overlay_tooltip">Odtwarzaj nakładkę w grze</string>
@@ -403,7 +403,7 @@
   <string name="apkfy_multi_install_intro_1">Czy chcesz zainstalować tę grę?</string>
   <string name="apkfy_multi_install_intro_2">Popularny wśród graczy Roblox</string>
   <string name="apkfy_multi_install_intro_3">Osoby grające w Roblox instalują również te gry</string>
-  <string name="apkfy_multi_install_highlighted_game">Najczęściej grane gry na Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">Najczęściej grane gry w Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">Najczęściej grane</string>
   <string name="apkfy_multi_install_auto_open">Otworzy się automatycznie po zakończeniu instalacji.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -454,7 +454,7 @@
   <string name="play_and_earn_your_level_title">Twój poziom</string>
   <string name="play_and_earn_your_units_title">Twoje jednostki</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Równowaga Aptoide</string>
+  <string name="play_and_earn_aptoide_balance_title">Saldo Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Zdobądź nagrody, grając w nowe gry!</string>
   <string name="play_and_earn_earning_now_title">Zarabiaj teraz</string>
   <string name="play_and_earn_missions_title">Misje</string>
@@ -472,20 +472,20 @@
   <string name="play_and_earn_notification_status_body">Otrzymasz powiadomienie, gdy gra potwierdzi misję.</string>
   <string name="play_and_earn_mission_completed_notification_body">Zdobyto %1$d UT w %2$s</string>
   <string name="settings_play_and_earn_tracking">Śledzenie Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide używa tego ustawienia do mierzenia Twojej aktywności w aplikacji oraz przyznawania nagród za czas gry i osiągnięte kamienie milowe. Gdy ta opcja jest wyłączona, nagrody nie będą naliczane, dopóki ponownie nie uruchomisz gry przez Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide mierzy Twoją aktywność w aplikacjach, aby naliczyć Ci nagrody za czas gry. Gdy ta opcja jest wyłączona, podczas gry przez Aptoide śledzone są tylko misje potwierdzone przez samą grę.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Sukces! Twoja podróż po nagrody zaczyna się teraz 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Zarabianie poza sklepem Google jest trudne. Przyznaj nam te uprawnienia, abyśmy mogli <1>zweryfikować rozgrywkę</1> i <2>wysłać nagrody do Twojego portfela</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Wystarczy odblokować kilka ustawień Androida, a nagrody zaczną napływać.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Zezwól na ograniczone ustawienia</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google ukrywa przycisk. Na następnym ekranie:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android ukrywa to w menu. Zaprowadzimy Cię prosto tam.</string>
   <string name="play_and_earn_permissions_settings_path">Ustawienia → Aplikacje → Aptoide Games → ⋮ → Zezwól na ustawienia z ograniczeniami</string>
   <string name="play_and_earn_permissions_screenshot_description">Zrzut ekranu pokazujący lokalizację ustawień z ograniczeniami</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Ostateczne uprawnienia</string>
-  <string name="play_and_earn_permissions_display_over_apps">Zezwól na „Wyświetlanie nad innymi aplikacjami”</string>
-  <string name="play_and_earn_permissions_display_description">Obserwuj, jak Twoje nagrody rosną w czasie rzeczywistym, bez konieczności przerywania gry.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Zezwól na „Dane dotyczące użytkowania aplikacji”</string>
-  <string name="play_and_earn_permissions_usage_description">To dowodzi, że grasz, więc możemy odblokować Twoją wypłatę.</string>
-  <string name="play_and_earn_permissions_go_button">Dalej!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Przyznaj ostatnie uprawnienia</string>
+  <string name="play_and_earn_permissions_display_over_apps">Pokazuj nagrody nad grą</string>
+  <string name="play_and_earn_permissions_display_description">Obserwuj, jak Twoje nagrody rosną w czasie rzeczywistym, bez wychodzenia z gry.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Śledź swój czas gry</string>
+  <string name="play_and_earn_permissions_usage_description">Pozwala nam mierzyć Twoje sesje, aby nagrody trafiały do właściwego portfela.</string>
+  <string name="play_and_earn_permissions_go_button">Włącz i zacznij zarabiać</string>
   <string name="play_and_earn_permissions_trusted_app">Zaufana aplikacja</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Nagrody są wstrzymane ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Nie możemy jeszcze policzyć Twojego czasu gry. Włącz to ustawienie, aby zacząć zarabiać.</string>

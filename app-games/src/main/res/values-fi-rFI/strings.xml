@@ -190,7 +190,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Turvalliset ja vahvistetut APK-tiedostot</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Kirjautumista ei tarvita</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Ei Aptoide-pelejä? <1>Ei Roblox-päivityksiä.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Ei Aptoide Gamesia? <1>Ei Roblox-päivityksiä.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Säilytä Aptoide Games - saat päivitykset ensimmäisenä, pelaa ensimmäisenä.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Vain 10 Mt. Et edes huomaa sitä.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Maksaminen Aptoide-lompakolla</string>
@@ -339,7 +339,7 @@
   <string name="genai_history_body">GameGenien historia</string>
   <string name="genai_new_chat_button">Uusi keskustelu</string>
   <string name="gamegenie_companion_play">Pelaa</string>
-  <string name="gamegenie_companion_play_smarter">Tai pelaa fiksummin GameGenien pelin sisäisen overlay-toiminnon avulla.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Tai pelaa fiksummin GameGenien <1>pelin sisäisen overlay-toiminnon</1> avulla.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Ota päälle <1>overlay-oikeudet</1> ja anna GameGenien johdattaa sinut voittoon!]]></string>
   <string name="gamegenie_overlay_permission_accept">Tehdään se!</string>
   <string name="gamegenie_overlay_tooltip">Pelaa pelin sisäisessä overlay-ikkunassa</string>
@@ -379,7 +379,7 @@
   <string name="apkfy_multi_install_intro_1">Haluatko asentaa tämän pelin?</string>
   <string name="apkfy_multi_install_intro_2">Suosittu Roblox-pelaajien keskuudessa</string>
   <string name="apkfy_multi_install_intro_3">Robloxia pelaavat ihmiset asentavat myös nämä</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide-pelien suosituimmat pelit</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Gamesissa pelatuimmat pelit</string>
   <string name="apkfy_multi_install_highlighted_game_short">Suosituimmat</string>
   <string name="apkfy_multi_install_auto_open">Avautuu automaattisesti, kun asennus on valmis.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -448,20 +448,20 @@
   <string name="play_and_earn_notification_status_body">Saat ilmoituksen, kun peli vahvistaa tehtävän.</string>
   <string name="play_and_earn_mission_completed_notification_body">Ansaitsit %1$d UT: %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn -seuranta</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide käyttää tätä asetusta mittaamaan sovelluksen sisäistä toimintaasi ja hyvittääksesi sinulle pelistä kertyneen ajan ja saavutetut virstanpylväät. Jos tämä on pois käytöstä, palkintoja ei seurata ennen kuin käynnistät pelin uudelleen Aptoiden kautta.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide mittaa toimintaasi sovelluksissa hyvittääkseen sinulle pelatun ajan. Kun asetus on pois päältä, Aptoiden kautta pelatessa seurataan vain tehtäviä, jotka peli itse vahvistaa.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Onnistui! Palkintomatkasi alkaa nyt 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Googlen kaupan ulkopuolella ansaitseminen on hankalaa. Myönnä nämä käyttöoikeudet, jotta voimme <1>tarkistaa pelin kulun</1> ja <2>lähettää palkkiot lompakkoosi</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Avaa pari Android-asetusta, niin palkintosi alkavat kertyä.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Salli rajoitetut asetukset</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google piilottaa painikkeen. Seuraavalla näytöllä:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android piilottaa tämän valikon taakse. Viemme sinut suoraan sinne.</string>
   <string name="play_and_earn_permissions_settings_path">Asetukset → Sovellukset → Aptoide Games → ⋮ → Salli rajoitetut asetukset</string>
   <string name="play_and_earn_permissions_screenshot_description">Kuvakaappaus, joka näyttää rajoitettujen asetusten sijainnin</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Lopulliset käyttöoikeudet</string>
-  <string name="play_and_earn_permissions_display_over_apps">Salli \"Näytä muiden sovellusten päällä\"</string>
-  <string name="play_and_earn_permissions_display_description">Katso palkintosi kasvavan reaaliajassa keskeyttämättä peliäsi.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Salli \'Sovellusten käyttötietoja\'</string>
-  <string name="play_and_earn_permissions_usage_description">Tämä todistaa, että pelaat, jotta voimme vapauttaa voittosi.</string>
-  <string name="play_and_earn_permissions_go_button">Mene!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Myönnä viimeiset käyttöoikeudet</string>
+  <string name="play_and_earn_permissions_display_over_apps">Näytä palkinnot pelisi päällä</string>
+  <string name="play_and_earn_permissions_display_description">Näe palkintojesi kasvavan reaaliajassa poistumatta pelistä.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Seuraa peliaikaasi</string>
+  <string name="play_and_earn_permissions_usage_description">Näin voimme mitata pelikertasi, jotta palkinnot päätyvät oikeaan lompakkoon.</string>
+  <string name="play_and_earn_permissions_go_button">Ota käyttöön ja ala ansaita</string>
   <string name="play_and_earn_permissions_trusted_app">Luotettava sovellus</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Palkkiot on keskeytetty ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Emme voi vielä laskea peliaikaasi. Ota tämä asetus käyttöön, jotta voit alkaa ansaita pisteitä.</string>

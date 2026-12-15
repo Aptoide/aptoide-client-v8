@@ -21,7 +21,7 @@
   <string name="settings_storage_title">Dọn Bộ Nhớ</string>
   <string name="settings_storage_clear_cache_title">Xóa bộ nhớ</string>
   <string name="settings_storage_cache_size_title">Đặt tối đa kích thước bộ nhớ cache (MB)</string>
-  <string name="settings_clear_cache_title">Xóa bộ nhớ trò chơi của Aptoide</string>
+  <string name="settings_clear_cache_title">Xóa bộ nhớ của Aptoide Games</string>
   <string name="settings_clear_cache_body">Bạn có chắc chắn muốn xóa tất cả biểu tượng, hình ảnh, tập tin tải xuống apk, obb, dữ liệu dịch vụ web...</string>
   <!-- MyGames -->
   <string name="my_games_empty">Chúng tôi không thể tìm thấy trò chơi nào được cài đặt trên thiết bị của bạn!</string>
@@ -176,8 +176,8 @@
   <string name="support_category_others_title">Khác</string>
   <string name="support_category_others_body">Bất kỳ chủ đề nào khác bạn muốn chia sẻ với chúng tôi</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Bạn có muốn cài đặt trò chơi này không?</string>
-  <string name="apkfy_whats_aptoide_games_title">Trò chơi Aptoide là gì?</string>
-  <string name="apkfy_install_body">Tải trò chơi yêu thích của bạn và nhiều hơn nữa tại Trò chơi Aptoide!</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games là gì?</string>
+  <string name="apkfy_install_body">Tải trò chơi yêu thích của bạn và nhiều hơn nữa tại Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 Trò chơi hàng đầu với sự tuyển chọn tuyệt vời.\n\u2022 Không cần đăng nhập!\n\u2022 Khuyến mãi và phần thưởng đặc biệt trong trò chơi yêu thích của bạn.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">Đang cài đặt</string>
@@ -189,7 +189,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK an toàn và đã được xác minh</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Không cần đăng nhập</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Không có trò chơi Aptoide? <1>Không có bản cập nhật Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Không có Aptoide Games? <1>Không có bản cập nhật Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Giữ Aptoide Games - nhận cập nhật trước, chơi trước.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Chỉ 10MB. Bạn sẽ không cảm thấy gì cả.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Thanh toán bằng Aptoide Wallet</string>
@@ -301,8 +301,8 @@
   <string name="update_auto_update_slider">Luôn tự động cập nhật trò chơi</string>
   <string name="update_update_all_button">Cập nhật toàn bộ</string>
   <string name="update_aptoide_games_title">Phiên bản mới khả dụng!</string>
-  <string name="update_aptoide_games_body">Cập nhật Trò chơi Aptoide lên phiên bản mới nhất để tiếp tục tận hưởng trải nghiệm khám phá trò chơi tuyệt vời nhất.</string>
-  <string name="update_aptoide_games_update_close_body">Trò chơi Aptoide sẽ đóng để cập nhật. Hãy mở lại!</string>
+  <string name="update_aptoide_games_body">Cập nhật Aptoide Games lên phiên bản mới nhất để tiếp tục tận hưởng trải nghiệm khám phá trò chơi tuyệt vời nhất.</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide Games sẽ đóng để cập nhật. Hãy mở lại!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%s trò chơi có thể được cập nhật</item>
   </plurals>
@@ -310,7 +310,7 @@
     <item quantity="other">Bạn có %s bản cập nhật khả dụng</item>
   </plurals>
   <string name="update_notification_body">Nhấn vào đây để cài đặt.</string>
-  <string name="update_aptoide_games_update_notification">Có phiên bản mới của Trò chơi Aptoide</string>
+  <string name="update_aptoide_games_update_notification">Có phiên bản mới của Aptoide Games</string>
   <string name="update_available_vip_update_notification">%s Phiên bản mới đã có sẵn</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -327,7 +327,7 @@
   <string name="genai_history_body">Lịch sử GameGenie</string>
   <string name="genai_new_chat_button">Trò chuyện mới</string>
   <string name="gamegenie_companion_play">Chơi</string>
-  <string name="gamegenie_companion_play_smarter">Hoặc chơi thông minh hơn bằng cách sử dụng giao diện trong trò chơi của GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Hoặc chơi thông minh hơn bằng cách sử dụng <1>giao diện trong trò chơi</1> của GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Bật <1>quyền truy cập lớp phủ</1> và để GameGenie dẫn dắt bạn đến chiến thắng!]]></string>
   <string name="gamegenie_overlay_permission_accept">Hãy làm đi!</string>
   <string name="gamegenie_overlay_tooltip">Chơi chế độ hiển thị trong trò chơi</string>
@@ -367,7 +367,7 @@
   <string name="apkfy_multi_install_intro_1">Bạn có muốn cài đặt trò chơi này không?</string>
   <string name="apkfy_multi_install_intro_2">Được ưa chuộng bởi người chơi Roblox</string>
   <string name="apkfy_multi_install_intro_3">Những người chơi Roblox cũng đang cài đặt những ứng dụng này.</string>
-  <string name="apkfy_multi_install_highlighted_game">Trò chơi được chơi nhiều nhất trên Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">Trò chơi được chơi nhiều nhất trên Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">Trò chơi được chơi nhiều nhất</string>
   <string name="apkfy_multi_install_auto_open">Tự động mở khi quá trình cài đặt hoàn tất.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -418,7 +418,7 @@
   <string name="play_and_earn_your_level_title">Cấp độ của bạn</string>
   <string name="play_and_earn_your_units_title">Các đơn vị của bạn</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Cân bằng Aptoide</string>
+  <string name="play_and_earn_aptoide_balance_title">Số dư Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Kiếm phần thưởng bằng cách chơi các trò chơi mới!</string>
   <string name="play_and_earn_earning_now_title">Kiếm tiền ngay</string>
   <string name="play_and_earn_missions_title">Nhiệm vụ</string>
@@ -436,20 +436,20 @@
   <string name="play_and_earn_notification_status_body">Bạn sẽ nhận được thông báo khi trò chơi xác nhận một nhiệm vụ.</string>
   <string name="play_and_earn_mission_completed_notification_body">Bạn đã kiếm được %1$d UT trong %2$s</string>
   <string name="settings_play_and_earn_tracking">Theo dõi Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide sử dụng cài đặt này để đo lường hoạt động trong ứng dụng của bạn và ghi nhận thời gian chơi cũng như các mốc bạn đạt được. Nếu tắt, phần thưởng sẽ không được ghi nhận cho đến khi bạn khởi động lại trò chơi qua Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide đo hoạt động trong ứng dụng của bạn để ghi nhận thời gian chơi cho bạn. Khi tắt, việc chơi qua Aptoide chỉ theo dõi những nhiệm vụ do chính trò chơi xác nhận.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Thành công! Hành trình nhận thưởng của bạn bắt đầu ngay bây giờ 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Kiếm tiền bên ngoài cửa hàng của Google là điều khá phức tạp. Hãy cấp các quyền này để chúng tôi có thể <1>xác minh hoạt động chơi game</1> và <2>gửi phần thưởng vào ví của bạn</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Chỉ cần mở khóa vài cài đặt Android là phần thưởng của bạn bắt đầu đổ về.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Cho phép cài đặt bị giới hạn</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google ẩn nút. Trên màn hình tiếp theo:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android giấu mục này sau một menu. Chúng tôi sẽ đưa bạn đến thẳng đó.</string>
   <string name="play_and_earn_permissions_settings_path">Cài đặt → Ứng dụng → Aptoide Games → ⋮ → Cho phép cài đặt bị hạn chế</string>
   <string name="play_and_earn_permissions_screenshot_description">Ảnh chụp màn hình hiển thị vị trí cài đặt bị giới hạn</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Quyền truy cập cuối cùng</string>
-  <string name="play_and_earn_permissions_display_over_apps">Cho phép \'Hiển thị trên các ứng dụng khác\'</string>
-  <string name="play_and_earn_permissions_display_description">Theo dõi phần thưởng của bạn tăng lên theo thời gian thực mà không cần phải tạm dừng trò chơi.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Cho phép \'Dữ liệu sử dụng ứng dụng\'</string>
-  <string name="play_and_earn_permissions_usage_description">Điều này chứng minh rằng bạn đang chơi, vì vậy chúng tôi có thể mở khóa khoản thanh toán của bạn.</string>
-  <string name="play_and_earn_permissions_go_button">Đi!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Cấp các quyền cuối cùng</string>
+  <string name="play_and_earn_permissions_display_over_apps">Hiển thị phần thưởng trên trò chơi của bạn</string>
+  <string name="play_and_earn_permissions_display_description">Xem phần thưởng của bạn tăng lên theo thời gian thực mà không cần rời trò chơi.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Theo dõi thời gian chơi của bạn</string>
+  <string name="play_and_earn_permissions_usage_description">Cho phép chúng tôi đo các phiên chơi của bạn để phần thưởng về đúng ví.</string>
+  <string name="play_and_earn_permissions_go_button">Bật và bắt đầu kiếm thưởng</string>
   <string name="play_and_earn_permissions_trusted_app">Ứng dụng đáng tin cậy</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Phần thưởng đã bị tạm dừng ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Chúng tôi chưa thể tính thời gian chơi của bạn. Bật cài đặt này để bắt đầu kiếm điểm.</string>
