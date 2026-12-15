@@ -19,11 +19,13 @@ import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
  * The field a code of [length] digits is typed in, as sent by email: one line, the keyboard
- * of numbers, nothing but digits and no more of them than the code has.
+ * of numbers, nothing but digits and no more of them than the code has. It is named by its
+ * [label], inside while empty and on its border once written in.
  */
 @Composable
 fun CodeTextField(
   value: String,
+  label: String,
   isError: Boolean,
   onValueChange: (String) -> Unit,
   modifier: Modifier = Modifier,
@@ -45,6 +47,7 @@ fun CodeTextField(
     value = value,
     // The ten digits a code is made of, and not those of other scripts
     onValueChange = { typed -> onValueChange(typed.filter { it in '0'..'9' }.take(length)) },
+    label = { Text(text = label) },
     enabled = enabled,
     singleLine = true,
     isError = isError,
@@ -67,6 +70,10 @@ fun CodeTextField(
       errorBorderColor = Palette.Error,
       disabledBorderColor = Palette.White.copy(alpha = 0.5f),
       disabledTextColor = Palette.White.copy(alpha = 0.5f),
+      focusedLabelColor = Palette.White,
+      unfocusedLabelColor = Palette.GreyLight,
+      errorLabelColor = Palette.Error,
+      disabledLabelColor = Palette.White.copy(alpha = 0.5f),
     ),
   )
 }

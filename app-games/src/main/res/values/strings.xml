@@ -123,6 +123,7 @@
   <string name="editorial_comment_edited">edited</string>
   <string name="editorial_comments_first_title">Be the first to comment</string>
   <string name="editorial_comment_sign_in_button">Sign in to comment</string>
+  <string name="editorial_comment_box_label">Your comment</string>
   <string name="editorial_comment_box_hint">Write a comment</string>
   <string name="editorial_comment_box_counter" translatable="false">%1$d/%2$d</string>
   <string name="editorial_comment_box_counter_talkback">%1$d of %2$d characters</string>
@@ -599,10 +600,12 @@
   <string name="account_sign_in_google_body">Google sign-in is for Play &amp; Earn rewards.</string>
   <string name="account_sign_in_email_title">What\'s your email?</string>
   <string name="account_sign_in_email_body">We\'ll email you a 6-digit code to sign in. No password needed.</string>
+  <string name="account_sign_in_email_label">Email</string>
   <string name="account_sign_in_email_send_button">Send code</string>
   <string name="account_sign_in_legal_body">By continuing, you agree to our %1$s and %2$s.</string>
   <string name="account_sign_in_code_title">Enter the code</string>
   <string name="account_sign_in_code_body">We sent a 6-digit code to %1$s. It expires in 10 minutes.</string>
+  <string name="account_sign_in_code_label">Code</string>
   <string name="account_sign_in_code_confirm_button">Sign in</string>
   <string name="account_sign_in_code_resend_button">Send a new code</string>
   <string name="account_sign_in_code_resend_wait_body">Send a new code in %1$d s</string>
@@ -626,6 +629,7 @@
   <string name="account_settings_delete_button">Delete account</string>
   <string name="account_display_name_title">Choose a display name</string>
   <string name="account_display_name_body">It\'s shown with your reviews and comments. Leave it empty to post anonymously.</string>
+  <string name="account_display_name_label">Display name</string>
   <string name="account_display_name_save_button">Save</string>
   <string name="account_delete_title">Delete account</string>
   <string name="account_delete_explain_title">Delete your Aptoide account?</string>
@@ -664,6 +668,7 @@
   <string name="appview_review_form_title">Write a review</string>
   <string name="appview_review_form_edit_title">Edit your review</string>
   <string name="appview_review_form_rating_label">Your rating</string>
+  <string name="appview_review_form_body_label">Your review</string>
   <string name="appview_review_form_body_hint">Tell others what you think (optional)</string>
   <string name="appview_review_form_counter" translatable="false">%1$d/%2$d</string>
   <string name="appview_review_form_counter_talkback">%1$d of %2$d characters</string>

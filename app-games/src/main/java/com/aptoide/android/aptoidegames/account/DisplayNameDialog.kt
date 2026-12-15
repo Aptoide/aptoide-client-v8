@@ -78,6 +78,7 @@ private fun DisplayNameDialogContent(
         name = if (characters <= DisplayName.MAX_LENGTH) typed
         else typed.substring(0, typed.offsetByCodePoints(0, DisplayName.MAX_LENGTH))
       },
+      label = { Text(text = stringResource(R.string.account_display_name_label)) },
       singleLine = true,
       shape = RectangleShape,
       textStyle = AGTypography.DescriptionGames.copy(color = Palette.White),
@@ -86,6 +87,8 @@ private fun DisplayNameDialogContent(
         cursorColor = Palette.White,
         focusedBorderColor = Palette.White,
         unfocusedBorderColor = Palette.White,
+        focusedLabelColor = Palette.White,
+        unfocusedLabelColor = Palette.GreyLight,
       ),
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

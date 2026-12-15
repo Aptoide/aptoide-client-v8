@@ -157,6 +157,7 @@ internal fun ReviewFormContent(
       value = uiState.body,
       onValueChange = onWrite,
       enabled = !uiState.busy,
+      label = { Text(text = stringResource(R.string.appview_review_form_body_label)) },
       placeholder = {
         Text(
           text = stringResource(R.string.appview_review_form_body_hint),
@@ -171,6 +172,8 @@ internal fun ReviewFormContent(
         cursorColor = Palette.White,
         focusedBorderColor = Palette.White,
         unfocusedBorderColor = Palette.White,
+        focusedLabelColor = Palette.White,
+        unfocusedLabelColor = Palette.GreyLight,
       ),
     )
     val written = uiState.body.codePointCount(0, uiState.body.length)
