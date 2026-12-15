@@ -126,7 +126,7 @@
   <string name="editorial_comment_failure_daily_limit_body">Du hast das heutige Limit für Kommentare erreicht. Bitte versuche es morgen erneut.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Kein Speicher mehr</string>
-  <string name="out_of_space_body">Du benötigst %s um die Installation abschliessen zu können.</string>
+  <string name="out_of_space_body">Du benötigst %s, um die Installation abschließen zu können.</string>
   <string name="out_of_space_enough_body">Du hast jetzt genug freien Speicher!</string>
   <!-- Talkback -->
   <string name="appview_status_outdated_talkback">Veraltet</string>
@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Sichere und verifizierte APKs</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Keine Anmeldung erforderlich</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Keine Aptoide-Spiele? <1>Keine Roblox-Updates.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Kein Aptoide Games? <1>Keine Roblox-Updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Behalte Aptoide Games – erhalte Updates als Erster und spiele als Erster.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Nur 10 MB. Das merkt man gar nicht.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Mit der Aptoide Wallet bezahlen</string>
@@ -329,7 +329,7 @@
   <string name="genai_history_body">GameGenie Historie</string>
   <string name="genai_new_chat_button">Neuer Chat</string>
   <string name="gamegenie_companion_play">Spielen</string>
-  <string name="gamegenie_companion_play_smarter">Oder spiele cleverer mit dem In-Game-Overlay von GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Oder spiele cleverer mit dem <1>In-Game-Overlay</1> von GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Aktiviere <1>die Overlay-Berechtigung</1> und lass dich von GameGenie zum Sieg führen!]]></string>
   <string name="gamegenie_overlay_permission_accept">Los geht\'s!</string>
   <string name="gamegenie_overlay_tooltip">Im Spiel Overlay spielen</string>
@@ -438,20 +438,20 @@
   <string name="play_and_earn_notification_status_body">Du erhältst eine Benachrichtigung, sobald das Spiel eine Mission bestätigt.</string>
   <string name="play_and_earn_mission_completed_notification_body">Du hast %1$d UT in %2$s verdient</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn-Verfolgung</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide verwendet diese Einstellung, um deine Aktivitäten in der App zu messen und dir Zeitgutschriften sowie erreichte Meilensteine zuzuweisen. Wenn sie deaktiviert ist, werden Belohnungen erst wieder nach dem erneuten Start eines Spiels über Aptoide erfasst.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide misst deine Aktivität in Apps, um dir die gespielte Zeit gutzuschreiben. Ist die Einstellung aus, werden beim Spielen über Aptoide nur die Missionen erfasst, die das Spiel selbst bestätigt.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Erfolg! Deine Belohnungsreise beginnt jetzt 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Außerhalb des Google-Stores Geld zu verdienen ist schwierig. Erteile diese Berechtigungen, damit wir <1>das Spielgeschehen überprüfen</1> und <2>Belohnungen an deine Wallet senden</2> können.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Nur ein paar Android-Einstellungen freischalten, und deine Belohnungen fließen.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Eingeschränkte Einstellungen zulassen</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google verbirgt die Schaltfläche. Auf dem nächsten Bildschirm:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android versteckt das hinter einem Menü. Wir bringen dich direkt dorthin.</string>
   <string name="play_and_earn_permissions_settings_path">Einstellungen → Apps → Aptoide Games → ⋮ → Eingeschränkte Einstellungen zulassen</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot mit dem Speicherort der eingeschränkten Einstellungen</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Endgültige Genehmigungen</string>
-  <string name="play_and_earn_permissions_display_over_apps">„Über anderen Apps anzeigen“ zulassen</string>
-  <string name="play_and_earn_permissions_display_description">Beobachte, wie deine Belohnungen in Echtzeit wachsen, ohne dein Spiel zu unterbrechen.</string>
-  <string name="play_and_earn_permissions_app_usage_data">„App-Nutzungsdaten“ zulassen</string>
-  <string name="play_and_earn_permissions_usage_description">Dies beweist, dass du spielst, sodass wir deine Auszahlung freigeben können.</string>
-  <string name="play_and_earn_permissions_go_button">Los!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Letzte Berechtigungen erteilen</string>
+  <string name="play_and_earn_permissions_display_over_apps">Belohnungen über deinem Spiel anzeigen</string>
+  <string name="play_and_earn_permissions_display_description">Sieh deine Belohnungen in Echtzeit wachsen, ohne dein Spiel zu verlassen.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Deine Spielzeit erfassen</string>
+  <string name="play_and_earn_permissions_usage_description">So können wir deine Sitzungen messen, damit die Belohnungen in der richtigen Wallet landen.</string>
+  <string name="play_and_earn_permissions_go_button">Aktivieren &amp; verdienen</string>
   <string name="play_and_earn_permissions_trusted_app">Vertrauenswürdige App</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Belohnungen sind pausiert ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Wir können deine Spielzeit noch nicht zählen. Aktiviere diese Einstellung, um mit dem Sammeln von Punkten zu beginnen.</string>

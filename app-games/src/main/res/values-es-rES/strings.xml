@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK seguros y verificados</string>
   <string name="apkfy_aptoide_games_advantage_no_login">No es necesario iniciar sesión.</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[¿No hay juegos de Aptoide? <1>No hay actualizaciones de Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[¿Sin Aptoide Games? <1>Sin actualizaciones de Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Conserva Aptoide Games: recibe las actualizaciones antes que nadie y juega antes que nadie.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Solo 10 MB. Ni siquiera lo notarás.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Pagar con la Aptoide Wallet</string>
@@ -329,7 +329,7 @@
   <string name="genai_history_body">Historial de GameGenie</string>
   <string name="genai_new_chat_button">Nuevo chat</string>
   <string name="gamegenie_companion_play">Jugar</string>
-  <string name="gamegenie_companion_play_smarter">O juega de forma más inteligente utilizando la superposición en el juego de GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[O juega de forma más inteligente utilizando la <1>superposición en el juego</1> de GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[¡Activa <1>el permiso de superposición</1> y deja que GameGenie te guíe hacia la victoria!]]></string>
   <string name="gamegenie_overlay_permission_accept">¡Hagámoslo!</string>
   <string name="gamegenie_overlay_tooltip">Reproducir superposición en el juego</string>
@@ -438,20 +438,20 @@
   <string name="play_and_earn_notification_status_body">Recibirás una notificación cuando el juego confirme una misión.</string>
   <string name="play_and_earn_mission_completed_notification_body">Has ganado %1$d UT en %2$s</string>
   <string name="settings_play_and_earn_tracking">Seguimiento de Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide utiliza este ajuste para medir tu actividad en la app y recompensarte por el tiempo jugado y los hitos alcanzados. Si lo desactivas, las recompensas no se registrarán hasta que vuelvas a iniciar un juego desde Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide mide tu actividad en las apps para acreditarte el tiempo jugado. Si está desactivado, al jugar a través de Aptoide solo se registran las misiones que confirma el propio juego.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">¡Éxito! Tu viaje hacia las recompensas comienza ahora 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Ganar dinero fuera de la tienda de Google es complicado. Concede estos permisos para que podamos <1>verificar el juego</1> y <2>enviar recompensas a tu monedero</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Desbloquea un par de ajustes de Android y tus recompensas empezarán a llegar.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Permitir configuración restringida</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google oculta el botón. En la siguiente pantalla:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android lo esconde tras un menú. Te llevamos directamente.</string>
   <string name="play_and_earn_permissions_settings_path">Configuración → Aplicaciones → Aptoide Games → ⋮ → Permitir configuración restringida</string>
   <string name="play_and_earn_permissions_screenshot_description">Captura de pantalla que muestra la ubicación de la configuración restringida.</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Permisos finales</string>
-  <string name="play_and_earn_permissions_display_over_apps">Permitir «Mostrar sobre otras aplicaciones»</string>
-  <string name="play_and_earn_permissions_display_description">Vea cómo aumentan sus recompensas en tiempo real sin detener el juego.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Permitir «Datos de uso de la aplicación»</string>
-  <string name="play_and_earn_permissions_usage_description">Esto demuestra que estás jugando, por lo que podemos desbloquear tu pago.</string>
-  <string name="play_and_earn_permissions_go_button">¡Vamos!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Concede los últimos permisos</string>
+  <string name="play_and_earn_permissions_display_over_apps">Mostrar recompensas sobre tu juego</string>
+  <string name="play_and_earn_permissions_display_description">Mira cómo crecen tus recompensas en tiempo real, sin salir del juego.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Registrar tu tiempo de juego</string>
+  <string name="play_and_earn_permissions_usage_description">Nos permite medir tus sesiones para que las recompensas lleguen al monedero correcto.</string>
+  <string name="play_and_earn_permissions_go_button">Activar y empezar a ganar</string>
   <string name="play_and_earn_permissions_trusted_app">Aplicación de confianza</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Las recompensas están en pausa ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Aún no podemos contabilizar tu tiempo de juego. Activa esta configuración para empezar a ganar.</string>

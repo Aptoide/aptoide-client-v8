@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Veilige en geverifieerde APK\'s</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Inloggen niet nodig</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Geen Aptoide-games? <1>Geen Roblox-updates.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Geen Aptoide Games? <1>Geen Roblox-updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Houd Aptoide Games - ontvang updates als eerste, speel als eerste.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Slechts 10 MB. Je merkt er niets van.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Betaal met de Aptoide Wallet</string>
@@ -329,7 +329,7 @@
   <string name="genai_history_body">Eerdere chats met GameGenie</string>
   <string name="genai_new_chat_button">Nieuwe chat</string>
   <string name="gamegenie_companion_play">Spelen</string>
-  <string name="gamegenie_companion_play_smarter">Of speel slimmer met behulp van GameGenie\'s in-game overlay.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Of speel slimmer met behulp van GameGenie\'s <1>in-game overlay</1>.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Schakel <1>overlay-toestemming</1> in en laat GameGenie je naar de overwinning leiden!]]></string>
   <string name="gamegenie_overlay_permission_accept">Laten we het doen!</string>
   <string name="gamegenie_overlay_tooltip">Speel in-game overlay</string>
@@ -438,20 +438,20 @@
   <string name="play_and_earn_notification_status_body">Je krijgt een melding zodra de game een missie bevestigt.</string>
   <string name="play_and_earn_mission_completed_notification_body">Je hebt %1$d UT verdiend in %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn-tracking</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide gebruikt deze instelling om je in-app-activiteit te meten en je te belonen voor speeltijd en behaalde mijlpalen. Als je dit uitschakelt, worden beloningen niet bijgehouden totdat je een spel opnieuw via Aptoide start.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide meet je activiteit in apps om je speeltijd bij te schrijven. Als dit uit staat, worden bij spelen via Aptoide alleen de missies bijgehouden die de game zelf bevestigt.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Geslaagd! Je beloningsreis begint nu 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Het is lastig om buiten de Google Store om geld te verdienen. Verleen deze toestemmingen zodat we <1>de gameplay kunnen verifiëren</1> en <2>beloningen naar je portemonnee kunnen sturen</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Een paar Android-instellingen ontgrendelen en je beloningen stromen binnen.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Beperkte instellingen toestaan</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google verbergt de knop. Op het volgende scherm:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android verstopt dit achter een menu. We brengen je er direct naartoe.</string>
   <string name="play_and_earn_permissions_settings_path">Instellingen → Apps → Aptoide Games → ⋮ → Beperkte instellingen toestaan</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot met de locatie van de beperkte instellingen</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Definitieve toestemmingen</string>
-  <string name="play_and_earn_permissions_display_over_apps">\'Weergeven boven andere apps\' toestaan</string>
-  <string name="play_and_earn_permissions_display_description">Zie je beloningen in realtime groeien zonder je spel te onderbreken.</string>
-  <string name="play_and_earn_permissions_app_usage_data">\'App-gebruiksgegevens\' toestaan</string>
-  <string name="play_and_earn_permissions_usage_description">Dit bewijst dat je speelt, zodat we je uitbetaling kunnen vrijgeven.</string>
-  <string name="play_and_earn_permissions_go_button">Ga!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Laatste toestemmingen verlenen</string>
+  <string name="play_and_earn_permissions_display_over_apps">Beloningen boven je game tonen</string>
+  <string name="play_and_earn_permissions_display_description">Zie je beloningen in realtime groeien, zonder je game te verlaten.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Je speeltijd bijhouden</string>
+  <string name="play_and_earn_permissions_usage_description">Hiermee meten we je sessies, zodat beloningen in de juiste portemonnee terechtkomen.</string>
+  <string name="play_and_earn_permissions_go_button">Inschakelen en gaan verdienen</string>
   <string name="play_and_earn_permissions_trusted_app">Betrouwbare app</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Beloningen zijn gepauzeerd ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">We kunnen je speeltijd nog niet tellen. Schakel deze instelling in om te beginnen met verdienen.</string>

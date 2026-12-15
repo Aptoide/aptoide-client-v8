@@ -24,7 +24,7 @@
   <string name="settings_storage_title">ストレージ</string>
   <string name="settings_storage_clear_cache_title">キャッシュを消去</string>
   <string name="settings_storage_cache_size_title">最大キャッシュサイズの設定 (MB)</string>
-  <string name="settings_clear_cache_title">Aptoideのストレージを消去</string>
+  <string name="settings_clear_cache_title">Aptoide Gamesのストレージを消去</string>
   <string name="settings_clear_cache_body">すべてのアイコン、画像、ダウンロードした apk、obb、webサービスのデータなどを削除してもよろしいですか…</string>
   <!-- MyGames -->
   <string name="my_games_empty">お使いのデバイスにインストールされているゲームが見つかりませんでした</string>
@@ -175,13 +175,13 @@
   <string name="apkfy_install_button">%1$s をインストール</string>
   <string name="apkfy_aptoide_games_intro">あなたはAptoide Gamesを使用して、 %1$sをインストールしています。</string>
   <string name="apkfy_aptoide_games_intro_2">常に最新のバージョン、より高速で安全です。</string>
-  <string name="apkfy_aptoide_games_advantages_title">なぜアプトイド ゲームズを続ける必要があるのでしょうか？</string>
+  <string name="apkfy_aptoide_games_advantages_title">Aptoide Gamesを残す理由は？</string>
   <string name="apkfy_aptoide_games_advantage_updates"><![CDATA[最新情報を入手 <1>%1$s</1>最新情報をいち早く入手]]></string>
   <string name="apkfy_aptoide_games_advantage_safety">安全で検証済みのAPK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">ログイン不要</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[アプトイドのゲームがない？<1>ロブロックスのアップデートもありません。</1>]]></string>
-  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">アプトイド ゲームを継続してご利用ください - 最新のアップデートを最速で入手し、いち早くプレイできます。</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Gamesがない？<1>Robloxのアップデートもありません。</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide Gamesを残しておけば、アップデートをいち早く入手して、いち早くプレイできます。</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">たった10MB。ほとんど気になりません。</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Aptoide Walletで支払い</string>
   <string name="iap_appc_2_body" comment="it_ll_be_installed_automatically_and_you_ll_g">自動的にインストールされ、すべての購入にボーナスがつきます</string>
@@ -292,7 +292,7 @@
   <string name="update_auto_update_slider">ゲームを自動的にアップデート</string>
   <string name="update_update_all_button">すべてアップデート</string>
   <string name="update_aptoide_games_title">新しいバージョンをご利用いただけます</string>
-  <string name="update_aptoide_games_body">Aptoide ゲームを最新バージョンに更新して、最高のゲーム体験をお楽しみください。</string>
+  <string name="update_aptoide_games_body">Aptoide Gamesを最新バージョンに更新して、最高のゲーム発見体験を引き続きお楽しみください。</string>
   <string name="update_aptoide_games_update_close_body">Aptoide Gamesはアップデートのために終了します。再度開いてください！</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%sのゲームのアップデートが可能です</item>
@@ -318,7 +318,7 @@
   <string name="genai_history_body">GameGenieのヒストリー</string>
   <string name="genai_new_chat_button">新しいチャット</string>
   <string name="gamegenie_companion_play">プレイ</string>
-  <string name="gamegenie_companion_play_smarter">あるいはGameGenieのゲーム内オーバーレイを使って、より賢くプレイしよう。</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[あるいはGameGenieの<1>ゲーム内オーバーレイ</1>を使って、より賢くプレイしよう。]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[<1>オーバーレイ許可を</1>有効にして、GameGenieが勝利へと導きます！]]></string>
   <string name="gamegenie_overlay_permission_accept">やろうぜ！</string>
   <string name="gamegenie_overlay_tooltip">ゲーム内オーバーレイを再生</string>
@@ -358,7 +358,7 @@
   <string name="apkfy_multi_install_intro_1">このゲームをインストールしますか？</string>
   <string name="apkfy_multi_install_intro_2">Robloxプレイヤーに人気</string>
   <string name="apkfy_multi_install_intro_3">Robloxをプレイしている人たちは、これらもインストールしています</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoideゲームで最もプレイされているゲーム</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Gamesで最もプレイされているゲーム</string>
   <string name="apkfy_multi_install_highlighted_game_short">トッププレイ</string>
   <string name="apkfy_multi_install_auto_open">インストールが完了すると自動的に開きます。</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -409,7 +409,7 @@
   <string name="play_and_earn_your_level_title">あなたのレベル</string>
   <string name="play_and_earn_your_units_title">あなたのユニット</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">アプトイド・バランス</string>
+  <string name="play_and_earn_aptoide_balance_title">Aptoide残高</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">新しいゲームをプレイして報酬を獲得しよう！</string>
   <string name="play_and_earn_earning_now_title">今すぐ稼ぐ</string>
   <string name="play_and_earn_missions_title">ミッション</string>
@@ -427,20 +427,20 @@
   <string name="play_and_earn_notification_status_body">ゲームがミッションを確認すると通知が届きます。</string>
   <string name="play_and_earn_mission_completed_notification_body">%2$s で %1$d UT を獲得しました</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn トラッキング</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoideはこの設定を使用して、アプリ内でのアクティビティを測定し、プレイ時間や達成したマイルストーンに対して報酬を付与します。無効にすると、Aptoide経由でゲームを再起動するまで報酬の追跡が行われません。</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoideはアプリ内でのアクティビティを計測し、プレイ時間に応じて報酬を付与します。オフの場合、Aptoide経由でのプレイでは、ゲーム自体が確認したミッションのみが記録されます。</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！あなたの報酬の旅が今始まります 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Googleストア外での収益化は複雑です。<1>ゲームプレイの確認と</1> <2>ウォレットへの報酬送金を</2>可能にするため、これらの権限を許可してください。]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Androidの設定をいくつか有効にするだけで、報酬の獲得が始まります。</string>
   <string name="play_and_earn_permissions_restricted_settings_title">制限付き設定を許可する</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Googleはボタンを非表示にします。次の画面では：</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">この項目はAndroidのメニューの奥にあります。直接ご案内します。</string>
   <string name="play_and_earn_permissions_settings_path">設定 → アプリ → Aptoide Games → ⋮ → 制限付き設定を許可</string>
   <string name="play_and_earn_permissions_screenshot_description">制限された設定の場所を示すスクリーンショット</string>
-  <string name="play_and_earn_permissions_final_permissions_title">最終許可</string>
-  <string name="play_and_earn_permissions_display_over_apps">「他のアプリの上に表示」を許可する</string>
-  <string name="play_and_earn_permissions_display_description">ゲームを中断せずに、報酬がリアルタイムで増える様子を確認できます。</string>
-  <string name="play_and_earn_permissions_app_usage_data">「アプリの使用状況データ」を許可する</string>
-  <string name="play_and_earn_permissions_usage_description">これはあなたがプレイしている証拠です。これにより、お支払いを受け取れるようになります。</string>
-  <string name="play_and_earn_permissions_go_button">行け！</string>
+  <string name="play_and_earn_permissions_final_permissions_title">最後の権限を許可</string>
+  <string name="play_and_earn_permissions_display_over_apps">ゲームの上に報酬を表示</string>
+  <string name="play_and_earn_permissions_display_description">ゲームを離れることなく、報酬が増えていく様子をリアルタイムで確認できます。</string>
+  <string name="play_and_earn_permissions_app_usage_data">プレイ時間を計測</string>
+  <string name="play_and_earn_permissions_usage_description">セッションを計測し、報酬が正しいウォレットに届くようにします。</string>
+  <string name="play_and_earn_permissions_go_button">オンにして獲得を開始</string>
   <string name="play_and_earn_permissions_trusted_app">信頼できるアプリ</string>
   <string name="play_and_earn_permissions_denied_dialog_title">報酬は一時停止中です ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">プレイ時間の計測はまだ開始できません。この設定を有効にして、獲得を開始してください。</string>

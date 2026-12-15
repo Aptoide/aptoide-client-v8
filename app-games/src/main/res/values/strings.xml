@@ -365,7 +365,7 @@
   <string name="genai_history_body">GameGenie History</string>
   <string name="genai_new_chat_button">New chat</string>
   <string name="gamegenie_companion_play">Play</string>
-  <string name="gamegenie_companion_play_smarter"><![CDATA[Or play smarter using GameGenie\'s <1>in-game overlay<1>.]]></string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Or play smarter using GameGenie\'s <1>in-game overlay</1>.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Turn on <1>overlay permission</1> and let GameGenie guide you to victory!]]></string>
   <string name="gamegenie_overlay_permission_accept">Let\'s do it!</string>
   <string name="gamegenie_overlay_tooltip">Play in-game overlay</string>

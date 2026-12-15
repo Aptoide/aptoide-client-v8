@@ -24,7 +24,7 @@
   <string name="settings_storage_title">Penyimpanan</string>
   <string name="settings_storage_clear_cache_title">Bersihkan cache</string>
   <string name="settings_storage_cache_size_title">Tentukan ukuran cache maksimal (MB)</string>
-  <string name="settings_clear_cache_title">Hapus penyimpanan Game Aptoide</string>
+  <string name="settings_clear_cache_title">Hapus penyimpanan Aptoide Games</string>
   <string name="settings_clear_cache_body">Apakah Anda yakin ingin menghapus semua ikon, gambar, unduhan apk, obb, data webservice…</string>
   <!-- MyGames -->
   <string name="my_games_empty">Kami tidak menemukan satu game pun yang terpasang di perangkat Anda!</string>
@@ -166,8 +166,8 @@
   <string name="contact_support_title" comment="contact_support">Hubungi Dukungan</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Harap sampaikan kepada kami semua detailnya:\n\u2022 Kapan masalahnya muncul\n\u2022 Di game mana Anda melakukan pembelian\n\nSetelah Anda mengetuk Kirim, aplikasi email Anda akan terbuka. Jangan ragu untuk melampirkan screenshot atau video terkait masalah ini!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Apakah Anda ingin memasang game ini?</string>
-  <string name="apkfy_whats_aptoide_games_title">Apa itu Game Aptoide?</string>
-  <string name="apkfy_install_body">Dapatkan game favorit Anda dan banyak lagi di Game Aptoide!</string>
+  <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide Games?</string>
+  <string name="apkfy_install_body">Dapatkan game favorit Anda dan banyak lagi di Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 Game teratas dengan kurasi luar biasa.\n\u2022 Tidak perlu masuk!\n\u2022 Promosi dan hadiah khusus di game favorit Anda.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">Memasang</string>
@@ -179,7 +179,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK yang aman dan terverifikasi</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Tidak perlu login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Tidak ada game Aptoide? <1>Tidak ada pembaruan Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Tidak ada Aptoide Games? <1>Tidak ada pembaruan Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Tetap gunakan Aptoide Games - dapatkan pembaruan pertama, mainkan lebih dulu.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Hanya 10MB. Anda bahkan tidak akan merasakannya.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Bayar dengan Aptoide Wallet</string>
@@ -317,7 +317,7 @@
   <string name="genai_history_body">Riwayat GameGenie</string>
   <string name="genai_new_chat_button">Obrolan baru</string>
   <string name="gamegenie_companion_play">Mainkan</string>
-  <string name="gamegenie_companion_play_smarter">Atau mainkan dengan lebih cerdas menggunakan overlay dalam game GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Atau mainkan dengan lebih cerdas menggunakan <1>overlay dalam game</1> GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Aktifkan <1>izin overlay</1> dan biarkan GameGenie membimbing Anda menuju kemenangan!]]></string>
   <string name="gamegenie_overlay_permission_accept">Ayo kita lakukan!</string>
   <string name="gamegenie_overlay_tooltip">Mainkan overlay dalam game</string>
@@ -357,7 +357,7 @@
   <string name="apkfy_multi_install_intro_1">Apakah Anda ingin menginstal game ini?</string>
   <string name="apkfy_multi_install_intro_2">Populer di kalangan pemain Roblox</string>
   <string name="apkfy_multi_install_intro_3">Orang yang bermain Roblox juga menginstal ini.</string>
-  <string name="apkfy_multi_install_highlighted_game">Permainan Terpopuler di Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">Game Terpopuler di Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">Permainan Terpopuler</string>
   <string name="apkfy_multi_install_auto_open">Akan terbuka secara otomatis setelah instalasi selesai.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -408,7 +408,7 @@
   <string name="play_and_earn_your_level_title">Level Anda</string>
   <string name="play_and_earn_your_units_title">Unit Anda</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Keseimbangan Aptoide</string>
+  <string name="play_and_earn_aptoide_balance_title">Saldo Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Dapatkan hadiah dengan memainkan game-game baru!</string>
   <string name="play_and_earn_earning_now_title">Dapatkan Penghasilan Sekarang</string>
   <string name="play_and_earn_missions_title">Misi</string>
@@ -426,20 +426,20 @@
   <string name="play_and_earn_notification_status_body">Anda akan menerima notifikasi saat game mengonfirmasi misi.</string>
   <string name="play_and_earn_mission_completed_notification_body">Anda mendapatkan %1$d UT di %2$s</string>
   <string name="settings_play_and_earn_tracking">Pelacakan Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide menggunakan pengaturan ini untuk mengukur aktivitas Anda di dalam aplikasi dan memberikan kredit atas waktu bermain serta pencapaian yang diraih. Jika dinonaktifkan, hadiah tidak akan dilacak sampai Anda membuka ulang game melalui Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide mengukur aktivitas Anda di dalam aplikasi untuk memberi kredit atas waktu bermain. Saat dinonaktifkan, bermain melalui Aptoide hanya melacak misi yang dikonfirmasi oleh game itu sendiri.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Selamat! Perjalanan Anda untuk mendapatkan hadiah dimulai sekarang 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Mendapatkan penghasilan di luar toko Google cukup rumit. Berikan izin ini agar kami dapat <1>memverifikasi permainan</1> dan <2>mengirimkan hadiah ke dompet Anda</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Buka beberapa pengaturan Android dan hadiah Anda mulai mengalir.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Izinkan Pengaturan Terbatas</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google menyembunyikan tombol. Pada layar berikutnya:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android menyembunyikannya di balik menu. Kami akan mengantar Anda langsung ke sana.</string>
   <string name="play_and_earn_permissions_settings_path">Pengaturan → Aplikasi → Aptoide Games → ⋮ → Izinkan pengaturan terbatas</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot yang menunjukkan lokasi pengaturan yang dibatasi</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Izin Akhir</string>
-  <string name="play_and_earn_permissions_display_over_apps">Izinkan \'Tampilkan di atas aplikasi lain\'</string>
-  <string name="play_and_earn_permissions_display_description">Lihat hadiah Anda bertambah secara real-time tanpa perlu menghentikan permainan Anda.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Izinkan \'Data penggunaan aplikasi\'</string>
-  <string name="play_and_earn_permissions_usage_description">Ini membuktikan bahwa Anda sedang bermain, sehingga kami dapat membuka pembayaran Anda.</string>
-  <string name="play_and_earn_permissions_go_button">Ayo!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Berikan Izin Terakhir</string>
+  <string name="play_and_earn_permissions_display_over_apps">Tampilkan hadiah di atas game Anda</string>
+  <string name="play_and_earn_permissions_display_description">Lihat hadiah Anda bertambah secara real time, tanpa meninggalkan game.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Lacak waktu bermain Anda</string>
+  <string name="play_and_earn_permissions_usage_description">Memungkinkan kami mengukur sesi Anda agar hadiah masuk ke dompet yang tepat.</string>
+  <string name="play_and_earn_permissions_go_button">Aktifkan &amp; mulai menghasilkan</string>
   <string name="play_and_earn_permissions_trusted_app">Aplikasi Terpercaya</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Hadiah ditunda ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Kami belum dapat menghitung waktu bermain Anda. Aktifkan pengaturan ini untuk mulai mendapatkan poin.</string>

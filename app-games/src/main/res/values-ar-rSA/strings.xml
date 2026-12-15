@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">ألعاب Aptoide</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">ألعاب</string>
   <string name="categories">الفئات</string>
@@ -179,13 +179,13 @@
   <string name="apkfy_install_button">تثبيت %1$s</string>
   <string name="apkfy_aptoide_games_intro">أنت تستخدم Aptoide Games لتثبيت %1$s</string>
   <string name="apkfy_aptoide_games_intro_2">دائماً أحدث إصدار، أسرع وأكثر أماناً</string>
-  <string name="apkfy_aptoide_games_advantages_title">لماذا تحتفظ بألعاب Aptoide؟</string>
+  <string name="apkfy_aptoide_games_advantages_title">لماذا تحتفظ بـ Aptoide Games؟</string>
   <string name="apkfy_aptoide_games_advantage_updates"><![CDATA[احصل على <1>%1$s</1> بالتحديثات أولاً]]></string>
   <string name="apkfy_aptoide_games_advantage_safety">ملفات APK آمنة وموثوقة</string>
   <string name="apkfy_aptoide_games_advantage_no_login">لا حاجة لتسجيل الدخول</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[لا توجد ألعاب Aptoide؟ <1>لا توجد تحديثات Roblox.</1>]]></string>
-  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">احتفظ بألعاب Aptoide - احصل على التحديثات أولاً، والعب أولاً.</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[لا يوجد Aptoide Games؟ <1>لا توجد تحديثات Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">احتفظ بـ Aptoide Games - احصل على التحديثات أولاً، والعب أولاً.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">10 ميغابايت فقط. لن تشعر بها حتى.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">ادفع باستخدام محفظة Aptoide</string>
   <string name="iap_appc_2_body" comment="it_ll_be_installed_automatically_and_you_ll_g">سيتم تثبيته تلقائيًا وستحصل على مكافأة على كل المشتريات!</string>
@@ -377,7 +377,7 @@
   <string name="genai_history_body">سِجِل GameGenie</string>
   <string name="genai_new_chat_button">محادثة جديدة</string>
   <string name="gamegenie_companion_play">العب</string>
-  <string name="gamegenie_companion_play_smarter">أو العب بذكاء أكبر باستخدام تراكب GameGenie داخل اللعبة.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[أو العب بذكاء أكبر باستخدام <1>التراكب داخل اللعبة</1> من GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[قم بتشغيل <1>إذن التراكب</1> ودع GameGenie يرشدك إلى النصر!]]></string>
   <string name="gamegenie_overlay_permission_accept">لنفعلها!</string>
   <string name="gamegenie_overlay_tooltip">اللعب في طبقة تراكب داخل اللعبة</string>
@@ -391,7 +391,7 @@
   <string name="promotional_new_notification_title">التطبيق الذي كنت تنتظره!</string>
   <string name="promotional_new_notification_body">%s متوفر الآن.</string>
   <string name="promotional_new_active">سنخبرك عندما يتوفر.</string>
-  <string name="promotional_now_available_body">متوفر الآن في ألعاب Aptoide!</string>
+  <string name="promotional_now_available_body">متوفر الآن في Aptoide Games!</string>
   <string name="promotional_now_available_tag">متوفر الآن</string>
   <!-- Tags -->
   <string name="tag_for_you">For You</string>
@@ -473,7 +473,7 @@
   <string name="play_and_earn_earning_now_title">اربح الآن</string>
   <string name="play_and_earn_missions_title">المهام</string>
   <string name="play_and_earn_checkpoints_title">نقاط التفتيش</string>
-  <string name="play_and_earn_bonus_percentage_label">%1$s[٪] مكافأة</string>
+  <string name="play_and_earn_bonus_percentage_label">%1$s%% مكافأة</string>
   <string name="play_and_earn_know_more_button">اعرف المزيد</string>
   <string name="play_and_earn_level_achieved_body">تم تحقيق مستوى %1$d !</string>
   <string name="play_and_earn_more_you_play_body">كلما لعبت أكثر، كلما ربحت أكثر! تحقق من مكافآتك وشاهد رصيدك ينمو.</string>
@@ -486,20 +486,20 @@
   <string name="play_and_earn_notification_status_body">ستصلك إشعارات عندما تؤكد اللعبة إحدى المهام.</string>
   <string name="play_and_earn_mission_completed_notification_body">لقد ربحت %1$d UT في %2$s</string>
   <string name="settings_play_and_earn_tracking">تتبع Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">تستخدم Aptoide هذا الإعداد لقياس نشاطك داخل التطبيق ومنحك رصيدًا مقابل الوقت الذي تلعب فيه والإنجازات التي تحققها. إذا تم التعطيل، لن يتم تتبع المكافآت حتى تعيد تشغيل اللعبة عبر Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">يقيس Aptoide نشاطك داخل التطبيقات ليحتسب لك وقت اللعب. عند الإيقاف، لا يتتبع اللعب عبر Aptoide سوى المهام التي تؤكدها اللعبة نفسها.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">نجاح! تبدأ رحلة مكافآتك الآن 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[يصعب تحقيق أرباح خارج متجر Google. امنحنا هذه الأذونات حتى نتمكن من <1>التحقق من اللعب</1> <2>وإرسال المكافآت إلى محفظتك</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">افتح بضعة إعدادات في Android وستبدأ مكافآتك بالتدفق.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">السماح بالإعدادات المقيدة</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">يخفي Google الزر. في الشاشة التالية:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">يخفي Android هذا الخيار داخل قائمة. سنأخذك إليه مباشرة.</string>
   <string name="play_and_earn_permissions_settings_path">الإعدادات → التطبيقات → Aptoide Games → ⋮ → السماح بالإعدادات المقيدة</string>
   <string name="play_and_earn_permissions_screenshot_description">لقطة شاشة تظهر موقع الإعدادات المقيدة</string>
-  <string name="play_and_earn_permissions_final_permissions_title">الأذونات النهائية</string>
-  <string name="play_and_earn_permissions_display_over_apps">السماح بـ \"العرض فوق التطبيقات الأخرى\"</string>
-  <string name="play_and_earn_permissions_display_description">شاهد مكافآتك تزداد في الوقت الفعلي دون توقف اللعبة.</string>
-  <string name="play_and_earn_permissions_app_usage_data">السماح بـ \"بيانات استخدام التطبيق\"</string>
-  <string name="play_and_earn_permissions_usage_description">هذا يثبت أنك تلعب حتى نتمكن من فتح رصيدك.</string>
-  <string name="play_and_earn_permissions_go_button">اذهب!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">امنح الأذونات الأخيرة</string>
+  <string name="play_and_earn_permissions_display_over_apps">عرض المكافآت فوق لعبتك</string>
+  <string name="play_and_earn_permissions_display_description">شاهد مكافآتك تزداد لحظة بلحظة، دون مغادرة لعبتك.</string>
+  <string name="play_and_earn_permissions_app_usage_data">تتبّع وقت لعبك</string>
+  <string name="play_and_earn_permissions_usage_description">يتيح لنا قياس جلساتك حتى تصل المكافآت إلى المحفظة الصحيحة.</string>
+  <string name="play_and_earn_permissions_go_button">فعّل وابدأ الكسب</string>
   <string name="play_and_earn_permissions_trusted_app">تطبيق موثوق</string>
   <string name="play_and_earn_permissions_denied_dialog_title">المكافآت متوقفة مؤقتًا ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">لا يمكننا حساب وقت اللعب الخاص بك بعد. قم بتمكين هذا الإعداد لبدء الكسب.</string>

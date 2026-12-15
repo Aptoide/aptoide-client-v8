@@ -19,7 +19,7 @@
   <string name="settings_feedback_button">피드백 보내기</string>
   <string name="settings_feedback_title">피드백 보내기</string>
   <string name="settings_legal_title">법규</string>
-  <string name="settings_send_feedback_body">Aptoide 게임에 대해 어떻게 생각하시는지 알려주세요!\n\u2022 새로운 기능을 보고 싶으신가요?\n\u2022년 우리가 어떻게 개선할 수 있다고 생각하십니까?</string>
+  <string name="settings_send_feedback_body">Aptoide Games에 대해 어떻게 생각하시는지 알려주세요!\n\u2022 새로운 기능을 보고 싶으신가요?\n\u2022 저희가 어떻게 개선할 수 있다고 생각하시나요?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">설명 (최소 50자 )</string>
   <string name="settings_storage_title">저장 공간</string>
   <string name="settings_storage_clear_cache_title">캐시 삭제</string>
@@ -166,8 +166,8 @@
   <string name="contact_support_title" comment="contact_support">지원 팀으로 연락하기</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">모든 세부 정보를 알려주세요:\n\u2022 언제부터 문제가 시작되었나요\n\u2022 어떤 게임에서 구매하시는지요\n\n 보내기를 누르면 메일 앱이 열립니다. 문제에 대한 스크린샷이나 비디오를 자유롭게 첨부하세요!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">이 게임을 설치하시겠습니까?</string>
-  <string name="apkfy_whats_aptoide_games_title">Aptoide 게임이란 무엇인가요?</string>
-  <string name="apkfy_install_body">Aptoide 게임에서 좋아하는 게임과 더 많은 것을 즐기세요!</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games란 무엇인가요?</string>
+  <string name="apkfy_install_body">Aptoide Games에서 좋아하는 게임과 더 많은 것을 즐기세요!</string>
   <string name="apkfy_install_bullet_points">\u2022 놀라운 큐레이션으로 최고의 게임들.\n\u2022 로그인할 필요 없어요!\n\u2022 좋아하는 게임의 특별 프로모션 및 보상.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">설치중</string>
@@ -179,7 +179,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">안전하고 검증된 APK 파일</string>
   <string name="apkfy_aptoide_games_advantage_no_login">로그인 필요 없음</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide 게임이 없나요? <1>Roblox 업데이트가 없습니다.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Games가 없나요? <1>Roblox 업데이트도 없습니다.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide Games를 계속 사용하세요 - 업데이트를 가장 먼저 받고, 가장 먼저 플레이하세요.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">단 10MB입니다. 전혀 느껴지지 않을 거예요.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Aptoide 지갑으로 결제</string>
@@ -291,8 +291,8 @@
   <string name="update_auto_update_slider">게임 자동 업데이트 유지</string>
   <string name="update_update_all_button">모두 업데이트</string>
   <string name="update_aptoide_games_title">새로운 버전이 출시되었습니다!</string>
-  <string name="update_aptoide_games_body">최고의 게임 탐색 경험을 계속 즐기기 위해 Aptoide를 최신 버전으로 업데이트하세요.</string>
-  <string name="update_aptoide_games_update_close_body">Aptoide 게임들이 업데이트를 위해 종료합니다. 다시 열기만 하면 됩니다!</string>
+  <string name="update_aptoide_games_body">최고의 게임 탐색 경험을 계속 즐기려면 Aptoide Games를 최신 버전으로 업데이트하세요.</string>
+  <string name="update_aptoide_games_update_close_body">업데이트를 위해 Aptoide Games가 종료됩니다. 다시 열기만 하면 됩니다!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%s 게임은 업데이트 할 수 있습니다</item>
   </plurals>
@@ -317,7 +317,7 @@
   <string name="genai_history_body">GameGenie 이력</string>
   <string name="genai_new_chat_button">새 채팅</string>
   <string name="gamegenie_companion_play">플레이</string>
-  <string name="gamegenie_companion_play_smarter">또는 GameGenie의 게임 내 오버레이를 활용해 더 스마트하게 플레이하세요.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[또는 GameGenie의 <1>게임 내 오버레이</1>를 활용해 더 스마트하게 플레이하세요.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[<1>오버레이 권한을</1> 켜고 GameGenie가 승리로 이끄는 길을 안내받으세요!]]></string>
   <string name="gamegenie_overlay_permission_accept">하자!</string>
   <string name="gamegenie_overlay_tooltip">게임 내 오버레이 재생</string>
@@ -357,7 +357,7 @@
   <string name="apkfy_multi_install_intro_1">이 게임을 설치하시겠습니까?</string>
   <string name="apkfy_multi_install_intro_2">로블록스 플레이어들에게 인기 있는</string>
   <string name="apkfy_multi_install_intro_3">Roblox를 플레이하는 사람들도 이들을 설치하고 있습니다</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide 게임에서 가장 많이 플레이된 게임</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Games에서 가장 많이 플레이된 게임</string>
   <string name="apkfy_multi_install_highlighted_game_short">가장 많이 플레이된</string>
   <string name="apkfy_multi_install_auto_open">설치가 완료되면 자동으로 열립니다.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -408,7 +408,7 @@
   <string name="play_and_earn_your_level_title">당신의 레벨</string>
   <string name="play_and_earn_your_units_title">당신의 유닛들</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">아프토이드 밸런스</string>
+  <string name="play_and_earn_aptoide_balance_title">Aptoide 잔액</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">새로운 게임을 플레이하며 보상을 획득하세요!</string>
   <string name="play_and_earn_earning_now_title">지금 수익 창출</string>
   <string name="play_and_earn_missions_title">미션</string>
@@ -426,20 +426,20 @@
   <string name="play_and_earn_notification_status_body">게임에서 미션을 확인하면 알림을 보내드립니다.</string>
   <string name="play_and_earn_mission_completed_notification_body">%2$s에서 %1$d UT를 획득했습니다</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 추적</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide는 이 설정을 사용하여 앱 내 활동을 측정하고, 플레이 시간과 도달한 마일스톤에 따라 보상을 제공합니다. 비활성화하면, Aptoide를 통해 게임을 다시 실행하기 전까지 보상이 추적되지 않습니다.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide는 앱 내 활동을 측정하여 플레이한 시간만큼 보상을 적립해 드립니다. 꺼져 있으면 Aptoide를 통해 플레이할 때 게임이 직접 확인한 미션만 기록됩니다.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">성공! 이제 보상의 여정이 시작됩니다 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Google 스토어 외부에서 수익을 창출하는 것은 까다롭습니다. <1>게임 플레이를 확인하고</1> <2>보상을 지갑으로 전송할</2> 수 있도록 해당 권한을 허용해 주세요.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Android 설정 몇 가지만 허용하면 보상이 쌓이기 시작합니다.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">제한된 설정 허용</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google은 버튼을 숨깁니다. 다음 화면에서:</string>
-  <string name="play_and_earn_permissions_settings_path">설정 → 앱 → Aptoide 게임 → ⋮ → 제한된 설정 허용</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android에서는 이 항목이 메뉴 안에 숨겨져 있습니다. 바로 그곳으로 안내해 드릴게요.</string>
+  <string name="play_and_earn_permissions_settings_path">설정 → 앱 → Aptoide Games → ⋮ → 제한된 설정 허용</string>
   <string name="play_and_earn_permissions_screenshot_description">제한된 설정 위치가 표시된 스크린샷</string>
-  <string name="play_and_earn_permissions_final_permissions_title">최종 권한</string>
-  <string name="play_and_earn_permissions_display_over_apps">\'다른 앱 위에 표시\' 허용</string>
-  <string name="play_and_earn_permissions_display_description">게임을 멈추지 않고도 실시간으로 보상이 늘어나는 모습을 확인하세요.</string>
-  <string name="play_and_earn_permissions_app_usage_data">\'앱 사용 데이터\' 허용</string>
-  <string name="play_and_earn_permissions_usage_description">이것은 당신이 게임을 하고 있음을 증명하므로, 당사는 당신의 지급금을 해제할 수 있습니다.</string>
-  <string name="play_and_earn_permissions_go_button">가!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">마지막 권한 허용</string>
+  <string name="play_and_earn_permissions_display_over_apps">게임 위에 보상 표시</string>
+  <string name="play_and_earn_permissions_display_description">게임에서 나가지 않고도 보상이 쌓이는 것을 실시간으로 확인하세요.</string>
+  <string name="play_and_earn_permissions_app_usage_data">플레이 시간 측정</string>
+  <string name="play_and_earn_permissions_usage_description">세션을 측정하여 보상이 올바른 지갑으로 들어가도록 합니다.</string>
+  <string name="play_and_earn_permissions_go_button">켜고 적립 시작하기</string>
   <string name="play_and_earn_permissions_trusted_app">신뢰할 수 있는 앱</string>
   <string name="play_and_earn_permissions_denied_dialog_title">보상이 일시 중지되었습니다 ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">아직 플레이 시간을 집계할 수 없습니다. 수익을 얻으려면 이 설정을 활성화하세요.</string>
