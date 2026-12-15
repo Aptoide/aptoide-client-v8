@@ -2,8 +2,6 @@ package com.aptoide.android.aptoidegames.gamegenie.presentation
 
 import ConversationsDrawer
 import android.net.Uri
-import android.view.WindowManager
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -30,6 +27,7 @@ import cm.aptoide.pt.extensions.ScreenData
 import com.aptoide.android.aptoidegames.BottomSheetContent
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
+import com.aptoide.android.aptoidegames.design_system.ResizeForKeyboard
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.gamegenie.analytics.rememberGameGenieAnalytics
@@ -123,17 +121,8 @@ fun gameGenieScreen(
   var deepLinkHandled by remember(companionPackage) { mutableStateOf(false) }
   var hasSentInitialQuery by rememberSaveable(initialQuery, companionPackage) { mutableStateOf(false) }
 
-  val activity = LocalActivity.current
-  DisposableEffect(activity) {
-    val window = activity?.window
-    val previous = window?.attributes?.softInputMode
-    val newMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or
-      ((previous ?: 0) and WindowManager.LayoutParams.SOFT_INPUT_MASK_STATE)
-    window?.setSoftInputMode(newMode)
-    onDispose {
-      if (window != null && previous != null) window.setSoftInputMode(previous)
-    }
-  }
+  // The bar to write in sits at the bottom, where the keyboard comes
+  ResizeForKeyboard()
 
   WithUTM(
     medium = "gamegenie",

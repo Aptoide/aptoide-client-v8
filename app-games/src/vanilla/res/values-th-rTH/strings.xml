@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">หน้าแรก</string>
+  <string name="settings_clear_cache_title">ล้างพื้นที่จัดเก็บของ Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[โปรดไปที่การตั้งค่าและให้สิทธิ์ <1>Aptoide</1> เพื่อติดตั้งแอป!]]></string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide คืออะไร</string>
+  <string name="apkfy_install_body">รับเกมส์โปรดของคุณและอีกมากมายใน Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">คุณกำลังใช้ Aptoide เพื่อติดตั้ง %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">ทำไมต้องเก็บ Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[ไม่มี Aptoide?<1>ไม่มีการอัปเดต Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">เก็บ Aptoide - รับอัปเดตก่อน เล่นก่อน</string>
   <string name="bonus_page_body_2"><![CDATA[คุณสามารถรับโบนัสพิเศษ <1>%s%% </1> ได้โดยใช้รหัสโปรโมชั่นพิเศษเฉพาะในเกมส์นี้ของ Aptoide คอยติดตามและรับการแจ้งเตือน!]]></string>
+  <string name="update_aptoide_games_body">อัปเดต Aptoide เป็นเวอร์ชันล่าสุดเพื่อเพลิดเพลินกับประสบการณ์การค้นพบเกมที่ดีที่สุดต่อไป</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide จะปิดเพื่ออัปเดต แค่เปิดอีกครั้ง!</string>
+  <string name="update_aptoide_games_update_notification">มี Aptoide เวอร์ชันใหม่แล้ว</string>
+  <string name="promotional_now_available_body">ตอนนี้มีที่ Aptoide!</string>
+  <string name="apkfy_multi_install_highlighted_game">เกมยอดนิยมบน Aptoide</string>
   <string name="play_and_earn_permissions_settings_path">การตั้งค่า → แอป → Aptoide → ⋮ → อนุญาตการตั้งค่าที่ถูกจำกัด</string>
   <string name="notifications_context_body">เราจะแจ้งให้คุณทราบข่าวสารและอัปเดตล่าสุด!</string>
   <string name="play_and_earn_rewards_paused_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide รางวัลของแคมเปญนี้จะเริ่มเมื่อยืนยันการติดตั้งของคุณแล้ว โดยปกติจะใช้เวลาไม่กี่นาทีหลังจากเปิดเกมครั้งแรก\n\nติดตั้งเกมไว้และเล่นตามปกติ สิ่งที่คุณทำในเกมระหว่างรอจะถูกนับเมื่อการติดตั้งของคุณได้รับการยืนยัน</string>
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
+  <string name="appview_about_title">เกี่ยวกับแอปนี้</string>
 </resources>

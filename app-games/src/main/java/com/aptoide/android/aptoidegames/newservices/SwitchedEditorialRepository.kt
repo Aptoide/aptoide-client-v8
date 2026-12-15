@@ -51,13 +51,6 @@ internal class SwitchedEditorialRepository @Inject constructor(
       v7.getArticlesMeta(editorialWidgetUrl, subtype)
     }
 
-  override suspend fun getLatestArticle(): List<ArticleMeta> =
-    if (readsV1()) {
-      editorial.articles().next()?.items.orEmpty().take(1)
-    } else {
-      v7.getLatestArticle()
-    }
-
   override suspend fun getRelatedArticlesMeta(packageName: String): List<ArticleMeta> =
     if (readsV1()) editorial.relatedTo(packageName) else v7.getRelatedArticlesMeta(packageName)
 

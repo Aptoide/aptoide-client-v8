@@ -17,7 +17,6 @@ import cm.aptoide.pt.feature_apps.domain.AppVersionsUseCase
 import cm.aptoide.pt.feature_apps.domain.AppsBySortUseCase
 import cm.aptoide.pt.feature_apps.domain.AppsByTagUseCase
 import cm.aptoide.pt.feature_apps.domain.CategoryAppsUseCase
-import cm.aptoide.pt.feature_apps.domain.ESkillsAppsUseCase
 import cm.aptoide.pt.feature_apps.domain.SimilarAppsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -28,7 +27,6 @@ class InjectionsProvider @Inject constructor(
   val appMetaUseCase: AppMetaUseCase,
   val appVersionsUseCase: AppVersionsUseCase,
   val appsByTagUseCase: AppsByTagUseCase,
-  val eSkillsAppsUseCase: ESkillsAppsUseCase,
   val categoryAppsUseCase: CategoryAppsUseCase,
   val appsBySortUseCase: AppsBySortUseCase,
   val similarAppsUseCase: SimilarAppsUseCase,
@@ -127,30 +125,6 @@ fun rememberAppsByTag(
     uiState to vm::reload
   }
 )
-
-@Suppress("unused")
-@Composable
-fun eSkillsApps(
-  tag: String,
-  salt: String? = null,
-): Pair<AppsListUiState, KFunction0<Unit>> {
-  val injectionsProvider = hiltViewModel<InjectionsProvider>()
-  val vm: AppsListViewModel = viewModel(
-    key = "eSkillsApps/$tag/$salt",
-    factory = object : ViewModelProvider.Factory {
-      override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        @Suppress("UNCHECKED_CAST")
-        return AppsListViewModel(
-          source = tag,
-          appsListUseCase = injectionsProvider.eSkillsAppsUseCase,
-        ) as T
-      }
-    }
-  )
-  val uiState by vm.uiState.collectAsState()
-
-  return uiState to vm::reload
-}
 
 /**
  * The apps of a category for a screen that shows them once. Over a backend that pages a

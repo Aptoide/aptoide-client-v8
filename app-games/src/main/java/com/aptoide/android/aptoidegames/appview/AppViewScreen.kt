@@ -90,6 +90,7 @@ import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.AptoideOutlinedText
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdSlot
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberAppDetailBottomNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberAppDetailNativeAd
@@ -728,6 +729,10 @@ fun DetailsView(
   // the tabs, untouched.
   val topNativeAd = rememberAppDetailNativeAd()
   val bottomNativeAd = rememberAppDetailBottomNativeAd()
+  // Null where this build has no reviews, or its config has them off: the tab is then what
+  // it was before there were any
+  val (reviews, loadMoreReviews) = rememberReviews(app.packageName)
+  val (ownReview, deleteOwnReview) = rememberOwnReview(app.packageName)
 
   Column(
     modifier = Modifier.padding(top = 16.dp)
@@ -743,18 +748,46 @@ fun DetailsView(
       WhatsNew(app = app)
     }
 
-    app.description?.let {
-      Text(
-        text = it,
-        modifier = Modifier.padding(top = 16.dp, bottom = 32.dp, start = 16.dp, end = 16.dp),
-        style = AGTypography.ArticleText,
-        color = Palette.White
-      )
+    if (reviews == null) {
+      app.description?.let {
+        Text(
+          text = it,
+          modifier = Modifier.padding(top = 16.dp, bottom = 32.dp, start = 16.dp, end = 16.dp),
+          style = AGTypography.ArticleText,
+          color = Palette.White
+        )
 
-      NativeAdSlot(
-        viewModel = bottomNativeAd,
-        contentLength = it.length,
+        NativeAdSlot(
+          viewModel = bottomNativeAd,
+          contentLength = it.length,
+        )
+      }
+    } else {
+      app.description?.let {
+        AboutSection(
+          description = it,
+          modifier = Modifier.padding(top = 16.dp),
+        )
+      }
+      RatingsAndReviewsSection(
+        rating = app.rating,
+        reviews = reviews,
+        onRetry = loadMoreReviews,
+        onSeeAll = { navigate(buildAppReviewsRoute(app.packageName)) },
+        own = ownReview,
+        // A review is signed with the Aptoide account, so that is the sign-in it leads to
+        onSignIn = { navigate(accountEmailSignInRoute) },
+        onWrite = { navigate(buildReviewFormRoute(app.packageName)) },
+        onDelete = deleteOwnReview,
+        modifier = Modifier.padding(top = 32.dp, bottom = 32.dp),
       )
+      // After the reviews, which stand between it and the ad at the top
+      app.description?.let {
+        NativeAdSlot(
+          viewModel = bottomNativeAd,
+          contentLength = it.length,
+        )
+      }
     }
     if (APPVIEW_SHOWS_RELATED_APPS) {
       RelatedAppsRow(app = app, navigate = navigate)

@@ -28,7 +28,6 @@ internal class AGEditorialRepositoryTest {
   )
 
   private class Listing(private val listed: List<ArticleMeta>) : EditorialRepository {
-    override suspend fun getLatestArticle() = listed
     override suspend fun getArticle(editorialUrl: String): Article = error("not asked")
     override suspend fun getArticlesMeta(editorialWidgetUrl: String, subtype: String?) = listed
     override suspend fun getRelatedArticlesMeta(packageName: String) = listed
@@ -51,11 +50,10 @@ internal class AGEditorialRepositoryTest {
       m When "each list is read"
       val lists = listOf(
         repository.getArticlesMeta("url", null),
-        repository.getLatestArticle(),
         repository.getRelatedArticlesMeta("a.game"),
       )
 
       m Then "the v7 article of App Arena is the only one left out"
-      assertEquals(List(3) { listOf("1", "by-slug") }, lists.map { list -> list.map { it.id } })
+      assertEquals(List(2) { listOf("1", "by-slug") }, lists.map { list -> list.map { it.id } })
     }
 }

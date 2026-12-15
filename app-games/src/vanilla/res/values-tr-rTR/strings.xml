@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Ana Sayfa</string>
   <string name="settings_clear_cache_title">Aptoide depolama alanını temizle</string>
   <string name="error_install_permissions_body"><![CDATA[Lütfen Ayarlar\'a git ve <1>Aptoide</1>\'e uygulama yükleme izni ver!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide nedir?</string>
   <string name="apkfy_install_body">Aptoide\'te en sevdiğin oyuna ve çok daha fazlasına eriş!</string>
   <string name="apkfy_aptoide_games_intro">%1$s\'i yüklemek için Aptoide kullanıyorsunuz.</string>
   <string name="apkfy_aptoide_games_advantages_title">Aptoide\'i neden saklamalıyım?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Yok mu? <1>Roblox güncellemeleri yok.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide\'i saklayın - güncellemeleri ilk siz alın, ilk siz oynayın.</string>
   <string name="bonus_page_body_2"><![CDATA[Belirli oyunlarda Aptoide\'e özel bir promosyon kodu kullanarak <1>%s%% bonus</1> kazanabilirsin. Bizi takip etmeye devam et, seni bilgilendireceğiz!]]></string>
   <string name="update_aptoide_games_body">En iyi oyun keşfetme deneyiminin tadını çıkarmaya devam etmek için Aptoide\'i son sürüme güncelle.</string>
   <string name="update_aptoide_games_update_close_body">Aptoide güncellenmek üzere kapanacak. Tek yapman gereken yeniden açmak!</string>
   <string name="update_aptoide_games_update_notification">Aptoide\'in yeni bir sürümü mevcut</string>
   <string name="promotional_now_available_body">Artık Aptoide\'te mevcut!</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide\'de En Çok Oynanan Oyunlar</string>
   <string name="notifications_context_body">En son haberler ve güncellemeler hakkında seni bilgilendireceğiz!</string>
   <string name="play_and_earn_rewards_paused_info_body">Her oyun, Aptoide üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır. Bu kampanyanın ödülleri, kurulumunuz onaylandığında başlar; bu genellikle oyunu ilk açtıktan birkaç dakika sonra olur.\n\nOyunu yüklü tutun ve her zamanki gibi oynayın. Beklerken oyunda yaptıklarınız, kurulumunuz onaylandığında sayılır.</string>
   <string name="play_and_earn_not_eligible_info_body">Her oyun, Aptoide üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır ve hangilerinin uygun olduğuna karar verir. Güvenlik kontrollerinin işaretlediği kurulumlar, örneğin emülatörlerden veya otomatik araçlardan yapılanlar, kampanya için sayılmaz.\n\nDiğer Play &amp; Earn oyunları sizin için hâlâ kullanılabilir olabilir.</string>
+  <string name="appview_about_title">Bu uygulama hakkında</string>
   <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide → ⋮ → Kısıtlı ayarlara izin ver</string>
 </resources>

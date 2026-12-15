@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Головна</string>
   <string name="settings_clear_cache_title">Очистити сховище Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Перейдіть до Налаштувань і надайте <1>Aptoide</1> дозвіл на встановлення додатків!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Що таке Aptoide?</string>
   <string name="apkfy_install_body">Знайдіть свою улюблену гру та багато іншого в Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">Ви використовуєте Aptoide для встановлення %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Навіщо зберігати Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Немає Aptoide? <1>Немає оновлень Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Збережіть Aptoide — отримуйте оновлення першими, грайте першими.</string>
   <string name="bonus_page_body_2"><![CDATA[Використавши ексклюзивний промокод Aptoide у певних іграх можна отримати додатковий <1>бонус %s%%</1>. Залишайтеся з нами та ви будете сповіщені!]]></string>
   <string name="update_aptoide_games_body">Оновіть Aptoide до останньої версії, щоб і надалі насолоджуватися найкращими ігровими можливостями.</string>
@@ -18,4 +20,5 @@
   <string name="notifications_context_body">Ми повідомлятимемо вас про останні новини та оновлення!</string>
   <string name="play_and_earn_rewards_paused_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide. Винагороди цієї кампанії почнуться, коли він підтвердить вашу інсталяцію, зазвичай за кілька хвилин після першого запуску гри.\n\nНе видаляйте гру та грайте як завжди. Усе, що ви робите в грі під час очікування, буде зараховано після підтвердження інсталяції.</string>
   <string name="play_and_earn_not_eligible_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide, і вирішує, які з них відповідають умовам. Інсталяції, позначені його перевірками безпеки, наприклад з емуляторів або автоматизованих інструментів, не зараховуються в кампанії.\n\nІнші ігри Play &amp; Earn можуть бути й надалі доступні вам.</string>
+  <string name="appview_about_title">Про цей застосунок</string>
 </resources>

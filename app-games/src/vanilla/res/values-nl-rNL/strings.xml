@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Home</string>
   <string name="settings_clear_cache_title">Aptoide-opslag wissen</string>
   <string name="error_install_permissions_body"><![CDATA[Ga naar Instellingen en geef <1>Aptoide</1> toestemming om apps te installeren!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Wat is Aptoide?</string>
   <string name="apkfy_install_body">Vind je favoriete game en nog veel meer in Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">Je gebruikt Aptoide om %1$ste installeren.</string>
   <string name="apkfy_aptoide_games_advantages_title">Waarom Aptoide behouden?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Geen Aptoide? <1>Geen Roblox-updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Houd Aptoide - ontvang updates als eerste, speel als eerste.</string>
   <string name="bonus_page_body_2"><![CDATA[Je kunt <1>%s%% extra bonus</1> krijgen door een exclusieve Aptoide-actiecode in specifieke games te gebruiken. We sturen je een melding om je op de hoogte te houden.]]></string>
   <string name="update_aptoide_games_body">Werk Aptoide bij naar de nieuwste versie om te blijven genieten van de beste ervaring en de beste games te ontdekken.</string>
@@ -18,4 +20,5 @@
   <string name="notifications_context_body">We houden je op de hoogte van het laatste nieuws en updates!</string>
   <string name="play_and_earn_rewards_paused_info_body">Elke game gebruikt een trackingtool om installaties via Aptoide te bevestigen. De beloningen van deze campagne starten zodra die jouw installatie bevestigt, meestal een paar minuten nadat je de game voor het eerst opent.\n\nHoud de game geïnstalleerd en speel zoals gewoonlijk. Wat je tijdens het wachten in de game doet, telt mee zodra je installatie is bevestigd.</string>
   <string name="play_and_earn_not_eligible_info_body">Elke game gebruikt een trackingtool om installaties via Aptoide te bevestigen en bepaalt welke in aanmerking komen. Installaties die door de beveiligingscontroles worden gemarkeerd, bijvoorbeeld van emulators of geautomatiseerde tools, tellen niet mee voor de campagne.\n\nAndere Play &amp; Earn-games zijn mogelijk nog steeds beschikbaar voor je.</string>
+  <string name="appview_about_title">Over deze app</string>
 </resources>

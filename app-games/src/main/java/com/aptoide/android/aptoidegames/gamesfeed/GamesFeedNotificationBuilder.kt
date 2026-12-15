@@ -14,6 +14,7 @@ import cm.aptoide.pt.extensions.isAllowed
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.MainActivity
 import com.aptoide.android.aptoidegames.firebase.FirebaseNotificationBuilder
+import com.aptoide.android.aptoidegames.gamesfeed.presentation.buildGamesFeedRoute
 import com.aptoide.android.aptoidegames.gamesfeed.repository.GamesFeedLocalRepository
 import com.aptoide.android.aptoidegames.notifications.getNotificationIcon
 import com.aptoide.android.aptoidegames.putNotificationSource
@@ -90,11 +91,7 @@ class GamesFeedNotificationBuilder @Inject constructor(
       }
     }
 
-    val route = if (packageName != null) {
-      "gamesFeed?package_name=$packageName"
-    } else {
-      "gamesFeed"
-    }
+    val route = buildGamesFeedRoute(packageName)
 
     val clickIntent = PendingIntent.getActivity(
       context,

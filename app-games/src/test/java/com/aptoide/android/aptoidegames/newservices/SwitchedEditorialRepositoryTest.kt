@@ -91,14 +91,12 @@ internal class SwitchedEditorialRepositoryTest {
       m Given "everything on the new services"
       val world = World(scope)
 
-      m When "a list is read by a v7 url, and the latest article is asked for"
+      m When "a list is read by a v7 url"
       val list = world.repository.getArticlesMeta("user/action/item/cards/get/x", "NEWS")
-      val latest = world.repository.getLatestArticle()
 
-      m Then "both are the new services', the list by its kind"
-      assertEquals(listOf("list:news", "list:null"), world.service.calls)
+      m Then "it is the new services', by its kind"
+      assertEquals(listOf("list:news"), world.service.calls)
       assertEquals(listOf("listed"), list.map { it.id })
-      assertEquals(listOf("listed"), latest.map { it.id })
       assertTrue(world.v7.calls.isEmpty())
     }
 
@@ -133,7 +131,6 @@ internal class SwitchedEditorialRepositoryTest {
       val pager = world.repository.articlesPager("NEWS")
       val comments = world.repository.commentsOf("app-of-the-week")
       val list = world.repository.getArticlesMeta("cards/get/x", "NEWS")
-      val latest = world.repository.getLatestArticle()
       val related = world.repository.getRelatedArticlesMeta("a.game")
 
       m Then "there is no reading by slug, no paging and no comments"
@@ -142,9 +139,8 @@ internal class SwitchedEditorialRepositoryTest {
       assertNull(comments)
       m And "v7 answers the rest as asked"
       assertSame(world.v7.list, list)
-      assertSame(world.v7.list, latest)
       assertSame(world.v7.list, related)
-      assertEquals(listOf("list:cards/get/x:NEWS", "latest", "related:a.game"), world.v7.calls)
+      assertEquals(listOf("list:cards/get/x:NEWS", "related:a.game"), world.v7.calls)
       assertTrue(world.service.calls.isEmpty())
     }
 
@@ -298,11 +294,6 @@ internal class SwitchedEditorialRepositoryTest {
       content = emptyList(),
     )
     val calls = mutableListOf<String>()
-
-    override suspend fun getLatestArticle(): List<ArticleMeta> {
-      calls += "latest"
-      return list
-    }
 
     override suspend fun getArticle(editorialUrl: String): Article {
       calls += "article:$editorialUrl"

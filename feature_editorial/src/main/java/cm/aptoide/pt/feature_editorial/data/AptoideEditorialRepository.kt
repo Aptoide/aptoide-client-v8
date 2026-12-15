@@ -27,10 +27,6 @@ internal class AptoideEditorialRepository @Inject constructor(
   private val storeName: String,
 ) : EditorialRepository {
 
-  override suspend fun getLatestArticle(): List<ArticleMeta> =
-    editorialRemoteDataSource.getLatestEditorial()
-      .datalist?.list?.map(EditorialJson::toDomainModel) ?: throw IllegalStateException()
-
   override suspend fun getArticle(editorialUrl: String): Article =
     editorialUrl.split("card/")[1]
       .let { editorialRemoteDataSource.getArticleDetail(it) }
@@ -57,9 +53,6 @@ internal class AptoideEditorialRepository @Inject constructor(
       ?: throw IllegalStateException()
 
   internal interface Retrofit {
-    @GET("cards/get/type=CURATION_1/limit=1")
-    suspend fun getLatestEditorial(): BaseV7DataListResponse<EditorialJson>
-
     @GET("cards/{widgetUrl}")
     suspend fun getArticlesMeta(
       @Path("widgetUrl", encoded = true) widgetUrl: String,

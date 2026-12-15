@@ -82,12 +82,6 @@ private class StubAppRepository : AppRepository {
 private class StubAppsListRepository : AppsListRepository {
   override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> = emptyList()
 
-  override suspend fun getAppsList(
-    storeId: Long,
-    groupId: Long,
-    bypassCache: Boolean,
-  ): List<App> = emptyList()
-
   override suspend fun getRecommended(path: String): List<App> = emptyList()
 
   override suspend fun getCategoryAppsList(categoryName: String): List<App> = emptyList()

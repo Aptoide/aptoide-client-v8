@@ -64,6 +64,8 @@ internal object DeviceApiNetworkModule {
     .addInterceptor(userAgentInterceptor)
     .addInterceptor(
       HttpLoggingInterceptor().apply {
+        // The writes carry the token of the session, which no log may hold
+        redactHeader("authorization")
         level = if (BuildConfig.DEBUG) {
           HttpLoggingInterceptor.Level.BODY
         } else {
@@ -139,6 +141,7 @@ internal object DeviceApiNetworkModule {
   @Singleton
   fun provideDeviceApiEditorialDataSource(
     @DeviceApiRetrofit retrofit: Retrofit,
+    @DeviceApiOkHttp okHttpClient: OkHttpClient,
     variant: CatalogVariant,
     @StoreName storeName: String,
     localeProvider: DeviceLocaleProvider,
@@ -148,6 +151,13 @@ internal object DeviceApiNetworkModule {
     storeName = storeName,
     locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
+    // A comment is posted once. Left to itself the client sends a request again when its
+    // connection fails, also after the service took it: two comments, and no way to delete
+    // one. Same pool and interceptors, so the token is kept out of the log here too
+    writes = retrofit.newBuilder()
+      .client(okHttpClient.newBuilder().retryOnConnectionFailure(false).build())
+      .build()
+      .create(EditorialsApi::class.java),
   )
 
   // The home of the catalog of this build, and its promo cards

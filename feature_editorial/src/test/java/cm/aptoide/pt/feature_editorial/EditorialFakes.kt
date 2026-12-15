@@ -75,8 +75,6 @@ internal open class UrlEditorialRepository(
   val articleUrls = mutableListOf<String>()
   val listUrls = mutableListOf<Pair<String, String?>>()
 
-  override suspend fun getLatestArticle(): List<ArticleMeta> = list().take(1)
-
   override suspend fun getArticle(editorialUrl: String): Article {
     articleUrls += editorialUrl
     return article(id = "from-url")
@@ -97,7 +95,7 @@ internal open class UrlEditorialRepository(
 internal class SlugEditorialRepository(
   private val articles: Pages<ArticleMeta>? = null,
   private val comments: Pages<ArticleComment>? = null,
-  private val commentsTotal: Int? = null,
+  var commentsTotal: Int? = null,
 ) : UrlEditorialRepository() {
   val slugs = mutableListOf<String>()
   val pagersAsked = mutableListOf<String?>()

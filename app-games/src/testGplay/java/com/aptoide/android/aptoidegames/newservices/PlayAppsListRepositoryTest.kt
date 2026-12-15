@@ -60,19 +60,6 @@ internal class PlayAppsListRepositoryTest {
   }
 
   @Test
-  fun `A store group is read from v7`() = coScenario { scope ->
-    m Given "a store and a group id, which only v7 knows"
-    val (repository, deviceApi, v7) = repository(scope)
-
-    m When "the apps of the group are read"
-    repository.getAppsList(storeId = 15, groupId = 14169744)
-
-    m Then "v7 is asked and the new services are not"
-    assertEquals(listOf("group:15:14169744:false"), v7.calls)
-    assertTrue(deviceApi.listings.isEmpty())
-  }
-
-  @Test
   fun `The apps of a category are read from the new services`() = coScenario { scope ->
     m Given "a category of the new services"
     val (repository, deviceApi, v7) = repository(scope)

@@ -165,17 +165,81 @@ internal class ProblemMapperTest {
   }
 
   @Test
-  fun `Any other status is generic and keeps its cause`() = scenario {
+  fun `A missing or refused token maps to unauthorized`() = scenario {
+    m Given "the 401 problem the dev service answers a write without a token"
+    val error = httpError(
+      401,
+      """{"type":"about:blank","title":"Unauthorized","status":401,"detail":"Unauthorized",""" +
+        """"instance":"/android/v1/apps/com.roblox.client/review"}""",
+    )
+
+    m When "it is mapped"
+    val failure = ProblemMapper.map(error)
+
+    m Then "it is an unauthorized failure, and keeps the original error"
+    assertInstanceOf(DeviceApiException.Unauthorized::class.java, failure)
+    assertEquals(401, failure.statusCode)
+    assertEquals("Unauthorized", failure.message)
+    assertSame(error, failure.cause)
+  }
+
+  @Test
+  fun `A limit that was reached maps to rate limited`() = scenario {
+    m Given "a 429 problem saying the limit of the day was reached"
+    val error = httpError(429, problem(429, detail = "Daily review limit reached"))
+
+    m When "it is mapped"
+    val failure = ProblemMapper.map(error)
+
+    m Then "it is a rate-limited failure carrying the detail"
+    assertInstanceOf(DeviceApiException.RateLimited::class.java, failure)
+    assertEquals(429, failure.statusCode)
+    assertEquals("Daily review limit reached", failure.message)
+  }
+
+  @Test
+  fun `A request the service cannot accept maps to invalid`() = scenario {
     m Given "a 422 problem"
     val error = httpError(422, problem(422, detail = "Provide at most one of 'q' or 'category'."))
 
     m When "it is mapped"
     val failure = ProblemMapper.map(error)
 
-    m Then "it is generic, with the status, the detail and the original error"
-    assertInstanceOf(DeviceApiException.Generic::class.java, failure)
+    m Then "it is an invalid-request failure, with the status a pager restarts on"
+    assertInstanceOf(DeviceApiException.Invalid::class.java, failure)
     assertEquals(422, failure.statusCode)
     assertEquals("Provide at most one of 'q' or 'category'.", failure.message)
+  }
+
+  @Test
+  fun `A validation error whose detail is a list still maps by status`() = scenario {
+    m Given "a 422 in the shape the framework of the services gives a body it rejects"
+    val error = httpError(
+      422,
+      """{"detail":[{"type":"string_too_long","loc":["body","body"],""" +
+        """"msg":"String should have at most 2000 characters"}]}""",
+    )
+
+    m When "it is mapped"
+    val failure = ProblemMapper.map(error)
+
+    m Then "the status decides the type and there is no reason to show"
+    assertInstanceOf(DeviceApiException.Invalid::class.java, failure)
+    assertNull(failure.message)
+  }
+
+  @Test
+  fun `Any other status is generic and keeps its cause`() = scenario {
+    m Given "a 500 problem"
+    val error = httpError(500, problem(500, detail = "Something went wrong."))
+
+    m When "it is mapped"
+    val failure = ProblemMapper.map(error)
+
+    m Then "it is generic, with the status, the detail and the original error"
+    assertInstanceOf(DeviceApiException.Generic::class.java, failure)
+    assertEquals(500, failure.statusCode)
+    assertEquals("Something went wrong.", failure.message)
     assertSame(error, failure.cause)
   }
 }
