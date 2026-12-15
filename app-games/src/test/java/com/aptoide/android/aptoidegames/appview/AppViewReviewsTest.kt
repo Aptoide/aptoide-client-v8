@@ -221,4 +221,27 @@ internal class AppViewReviewsTest {
       m Then "the first reads all for five stars, the second half for five and half for one"
       assertEquals(listOf(listOf(100, 0, 0, 0, 0), listOf(50, 0, 0, 0, 50)), parts)
     }
+
+  @Test
+  fun `Counts too large to add up and a part too small to show still read as parts`() =
+    scenario {
+      m Given "two kinds of stars with the largest count there is, and one star among many"
+      val largest = Rating(
+        avgRating = 4.5,
+        totalVotes = Long.MAX_VALUE,
+        votes = listOf(Votes(5, Int.MAX_VALUE), Votes(4, Int.MAX_VALUE)),
+      )
+      val lone = Rating(
+        avgRating = 5.0,
+        totalVotes = 100_001,
+        votes = listOf(Votes(5, 100_000), Votes(1, 1)),
+      )
+
+      m When "the bars are worked out"
+      val parts = listOf(largest, lone).map { rating -> ratingBars(rating)?.map { it.percent } }
+
+      // The lone star reads as none, as its bar shows none: both say the same
+      m Then "the largest are half each, and the lone star rounds to none"
+      assertEquals(listOf(listOf(50, 50, 0, 0, 0), listOf(100, 0, 0, 0, 0)), parts)
+    }
 }

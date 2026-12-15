@@ -15,7 +15,6 @@
   <string name="settings_copied_to_clipboard_message">Copied to clipboard</string>
   <string name="settings_general_title">General</string>
   <string name="settings_title">Settings</string>
-  <string name="toolbar_logo_talkback">Home</string>
   <string name="settings_support">Support</string>
   <string name="settings_feedback_button">Send feedback</string>
   <string name="settings_feedback_title">Send Feedback</string>
@@ -43,6 +42,7 @@
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
+  <string name="toolbar_logo_talkback">Home</string>
   <string name="app_view_image_description_body">Image of %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Icon of %1$s</string>

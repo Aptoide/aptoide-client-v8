@@ -42,7 +42,8 @@ internal fun ratingBars(rating: Rating): List<RatingBar>? {
     .filter { it.value in 1..5 }
     .associate { it.value to it.count.coerceAtLeast(0) }
   val longest = counts.values.maxOrNull()?.takeIf { it > 0 } ?: return null
-  val all = counts.values.sum()
+  // As a Long: each count may be the largest an Int holds, and five of those are no Int
+  val all = counts.values.sumOf { it.toLong() }
   return (5 downTo 1).map { stars ->
     val count = counts[stars] ?: 0
     RatingBar(
