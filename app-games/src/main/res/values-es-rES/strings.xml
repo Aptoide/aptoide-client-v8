@@ -611,9 +611,9 @@
   <string name="appview_review_delete_failed_body">No se ha podido eliminar tu reseña. Inténtalo de nuevo.</string>
   <string name="appview_review_form_title">Escribir una reseña</string>
   <string name="appview_review_form_edit_title">Editar tu reseña</string>
-  <string name="appview_review_form_rating_label">Tu valoración</string>
-  <string name="appview_review_form_body_label">Tu reseña</string>
-  <string name="appview_review_form_body_hint">Cuenta a los demás lo que piensas (opcional)</string>
+  <string name="appview_review_form_rating_label">Tu valoración (obligatoria)</string>
+  <string name="appview_review_form_body_label">Tu reseña (opcional)</string>
+  <string name="appview_review_form_body_hint">Cuenta a los demás lo que piensas</string>
   <string name="appview_review_form_counter_talkback">%1$d de %2$d caracteres</string>
   <string name="appview_review_form_send_button">Enviar</string>
   <string name="appview_review_form_sent_message">Tu reseña se ha enviado.</string>

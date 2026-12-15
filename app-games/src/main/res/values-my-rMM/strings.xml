@@ -549,9 +549,9 @@
   <string name="appview_review_delete_failed_body">သင့်သုံးသပ်ချက်ကို မဖျက်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
   <string name="appview_review_form_title">သုံးသပ်ချက်ရေးမည်</string>
   <string name="appview_review_form_edit_title">သင့်သုံးသပ်ချက်ကို တည်းဖြတ်မည်</string>
-  <string name="appview_review_form_rating_label">သင့်အဆင့်သတ်မှတ်ချက်</string>
-  <string name="appview_review_form_body_label">သင့်သုံးသပ်ချက်</string>
-  <string name="appview_review_form_body_hint">သင်ဘယ်လိုထင်သလဲ အခြားသူများကို ပြောပြပါ (မဖြစ်မနေမဟုတ်)</string>
+  <string name="appview_review_form_rating_label">သင့်အဆင့်သတ်မှတ်ချက် (လိုအပ်သည်)</string>
+  <string name="appview_review_form_body_label">သင့်သုံးသပ်ချက် (မဖြစ်မနေမဟုတ်)</string>
+  <string name="appview_review_form_body_hint">သင်ဘယ်လိုထင်သလဲ အခြားသူများကို ပြောပြပါ</string>
   <string name="appview_review_form_counter_talkback">စာလုံး %2$d လုံးအနက် %1$d လုံး</string>
   <string name="appview_review_form_send_button">ပို့မည်</string>
   <string name="appview_review_form_sent_message">သင့်သုံးသပ်ချက်ကို ပို့ပြီးပါပြီ။</string>

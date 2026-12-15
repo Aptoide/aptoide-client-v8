@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Değerlendirmeniz silinemedi. Lütfen tekrar deneyin.</string>
   <string name="appview_review_form_title">Değerlendirme yaz</string>
   <string name="appview_review_form_edit_title">Değerlendirmenizi düzenleyin</string>
-  <string name="appview_review_form_rating_label">Puanınız</string>
-  <string name="appview_review_form_body_label">Değerlendirmeniz</string>
-  <string name="appview_review_form_body_hint">Düşüncelerinizi başkalarıyla paylaşın (isteğe bağlı)</string>
+  <string name="appview_review_form_rating_label">Puanınız (zorunlu)</string>
+  <string name="appview_review_form_body_label">Değerlendirmeniz (isteğe bağlı)</string>
+  <string name="appview_review_form_body_hint">Düşüncelerinizi başkalarıyla paylaşın</string>
   <string name="appview_review_form_counter_talkback">%1$d / %2$d karakter</string>
   <string name="appview_review_form_send_button">Gönder</string>
   <string name="appview_review_form_sent_message">Değerlendirmeniz gönderildi.</string>

@@ -549,9 +549,9 @@
   <string name="appview_review_delete_failed_body">ลบรีวิวของคุณไม่ได้ โปรดลองอีกครั้ง</string>
   <string name="appview_review_form_title">เขียนรีวิว</string>
   <string name="appview_review_form_edit_title">แก้ไขรีวิวของคุณ</string>
-  <string name="appview_review_form_rating_label">คะแนนของคุณ</string>
-  <string name="appview_review_form_body_label">รีวิวของคุณ</string>
-  <string name="appview_review_form_body_hint">บอกให้คนอื่นรู้ว่าคุณคิดอย่างไร (ไม่บังคับ)</string>
+  <string name="appview_review_form_rating_label">คะแนนของคุณ (จำเป็น)</string>
+  <string name="appview_review_form_body_label">รีวิวของคุณ (ไม่บังคับ)</string>
+  <string name="appview_review_form_body_hint">บอกให้คนอื่นรู้ว่าคุณคิดอย่างไร</string>
   <string name="appview_review_form_counter_talkback">%1$d จาก %2$d อักขระ</string>
   <string name="appview_review_form_send_button">ส่ง</string>
   <string name="appview_review_form_sent_message">ส่งรีวิวของคุณแล้ว</string>

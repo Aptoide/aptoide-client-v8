@@ -549,9 +549,9 @@
   <string name="appview_review_delete_failed_body">Không thể xóa đánh giá của bạn. Vui lòng thử lại.</string>
   <string name="appview_review_form_title">Viết đánh giá</string>
   <string name="appview_review_form_edit_title">Chỉnh sửa đánh giá của bạn</string>
-  <string name="appview_review_form_rating_label">Xếp hạng của bạn</string>
-  <string name="appview_review_form_body_label">Đánh giá của bạn</string>
-  <string name="appview_review_form_body_hint">Cho mọi người biết suy nghĩ của bạn (không bắt buộc)</string>
+  <string name="appview_review_form_rating_label">Xếp hạng của bạn (bắt buộc)</string>
+  <string name="appview_review_form_body_label">Đánh giá của bạn (không bắt buộc)</string>
+  <string name="appview_review_form_body_hint">Cho mọi người biết suy nghĩ của bạn</string>
   <string name="appview_review_form_counter_talkback">%1$d trên %2$d ký tự</string>
   <string name="appview_review_form_send_button">Gửi</string>
   <string name="appview_review_form_sent_message">Đánh giá của bạn đã được gửi.</string>

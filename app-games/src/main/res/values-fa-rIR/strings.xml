@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">نقد شما حذف نشد. لطفاً دوباره تلاش کنید.</string>
   <string name="appview_review_form_title">نوشتن نقد</string>
   <string name="appview_review_form_edit_title">ویرایش نقد شما</string>
-  <string name="appview_review_form_rating_label">امتیاز شما</string>
-  <string name="appview_review_form_body_label">نقد شما</string>
-  <string name="appview_review_form_body_hint">نظر خود را به دیگران بگویید (اختیاری)</string>
+  <string name="appview_review_form_rating_label">امتیاز شما (الزامی)</string>
+  <string name="appview_review_form_body_label">نقد شما (اختیاری)</string>
+  <string name="appview_review_form_body_hint">نظر خود را به دیگران بگویید</string>
   <string name="appview_review_form_counter_talkback">%1$d از %2$d نویسه</string>
   <string name="appview_review_form_send_button">ارسال</string>
   <string name="appview_review_form_sent_message">نقد شما ارسال شد.</string>

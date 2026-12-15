@@ -596,9 +596,9 @@
   <string name="appview_review_delete_failed_body">리뷰를 삭제하지 못했습니다. 다시 시도해 주세요.</string>
   <string name="appview_review_form_title">리뷰 작성</string>
   <string name="appview_review_form_edit_title">리뷰 수정</string>
-  <string name="appview_review_form_rating_label">내 평점</string>
-  <string name="appview_review_form_body_label">내 리뷰</string>
-  <string name="appview_review_form_body_hint">다른 사람들에게 의견을 알려 주세요(선택사항)</string>
+  <string name="appview_review_form_rating_label">내 평점(필수)</string>
+  <string name="appview_review_form_body_label">내 리뷰(선택사항)</string>
+  <string name="appview_review_form_body_hint">다른 사람들에게 의견을 알려 주세요</string>
   <string name="appview_review_form_counter_talkback">%1$d/%2$d자</string>
   <string name="appview_review_form_send_button">보내기</string>
   <string name="appview_review_form_sent_message">리뷰를 보냈습니다.</string>

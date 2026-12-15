@@ -611,9 +611,9 @@
   <string name="appview_review_delete_failed_body">Deine Rezension konnte nicht gelöscht werden. Bitte versuche es erneut.</string>
   <string name="appview_review_form_title">Rezension schreiben</string>
   <string name="appview_review_form_edit_title">Deine Rezension bearbeiten</string>
-  <string name="appview_review_form_rating_label">Deine Bewertung</string>
-  <string name="appview_review_form_body_label">Deine Rezension</string>
-  <string name="appview_review_form_body_hint">Sag anderen, was du denkst (optional)</string>
+  <string name="appview_review_form_rating_label">Deine Bewertung (erforderlich)</string>
+  <string name="appview_review_form_body_label">Deine Rezension (optional)</string>
+  <string name="appview_review_form_body_hint">Sag anderen, was du denkst</string>
   <string name="appview_review_form_counter_talkback">%1$d von %2$d Zeichen</string>
   <string name="appview_review_form_send_button">Senden</string>
   <string name="appview_review_form_sent_message">Deine Rezension wurde gesendet.</string>

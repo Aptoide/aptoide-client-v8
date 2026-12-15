@@ -624,9 +624,9 @@
   <string name="appview_review_delete_failed_body">تعذّر حذف مراجعتك. يُرجى المحاولة مرة أخرى.</string>
   <string name="appview_review_form_title">كتابة مراجعة</string>
   <string name="appview_review_form_edit_title">تعديل مراجعتك</string>
-  <string name="appview_review_form_rating_label">تقييمك</string>
-  <string name="appview_review_form_body_label">مراجعتك</string>
-  <string name="appview_review_form_body_hint">أخبر الآخرين برأيك (اختياري)</string>
+  <string name="appview_review_form_rating_label">تقييمك (مطلوب)</string>
+  <string name="appview_review_form_body_label">مراجعتك (اختياري)</string>
+  <string name="appview_review_form_body_hint">أخبر الآخرين برأيك</string>
   <string name="appview_review_form_counter_talkback">%1$d من %2$d حرفًا</string>
   <string name="appview_review_form_send_button">إرسال</string>
   <string name="appview_review_form_sent_message">تم إرسال مراجعتك.</string>

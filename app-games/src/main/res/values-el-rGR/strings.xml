@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Δεν ήταν δυνατή η διαγραφή της κριτικής σας. Δοκιμάστε ξανά.</string>
   <string name="appview_review_form_title">Γράψτε μια κριτική</string>
   <string name="appview_review_form_edit_title">Επεξεργασία της κριτικής σας</string>
-  <string name="appview_review_form_rating_label">Η βαθμολογία σας</string>
-  <string name="appview_review_form_body_label">Η κριτική σας</string>
-  <string name="appview_review_form_body_hint">Πείτε στους άλλους τη γνώμη σας (προαιρετικό)</string>
+  <string name="appview_review_form_rating_label">Η βαθμολογία σας (υποχρεωτική)</string>
+  <string name="appview_review_form_body_label">Η κριτική σας (προαιρετική)</string>
+  <string name="appview_review_form_body_hint">Πείτε στους άλλους τη γνώμη σας</string>
   <string name="appview_review_form_counter_talkback">%1$d από %2$d χαρακτήρες</string>
   <string name="appview_review_form_send_button">Αποστολή</string>
   <string name="appview_review_form_sent_message">Η κριτική σας στάλθηκε.</string>

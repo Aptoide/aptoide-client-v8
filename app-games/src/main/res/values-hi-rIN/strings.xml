@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">आपकी समीक्षा मिटाई नहीं जा सकी। कृपया फिर कोशिश करें।</string>
   <string name="appview_review_form_title">समीक्षा लिखें</string>
   <string name="appview_review_form_edit_title">अपनी समीक्षा बदलें</string>
-  <string name="appview_review_form_rating_label">आपकी रेटिंग</string>
-  <string name="appview_review_form_body_label">आपकी समीक्षा</string>
-  <string name="appview_review_form_body_hint">दूसरों को बताएं कि आप क्या सोचते हैं (ज़रूरी नहीं)</string>
+  <string name="appview_review_form_rating_label">आपकी रेटिंग (ज़रूरी)</string>
+  <string name="appview_review_form_body_label">आपकी समीक्षा (ज़रूरी नहीं)</string>
+  <string name="appview_review_form_body_hint">दूसरों को बताएं कि आप क्या सोचते हैं</string>
   <string name="appview_review_form_counter_talkback">%2$d में से %1$d वर्ण</string>
   <string name="appview_review_form_send_button">भेजें</string>
   <string name="appview_review_form_sent_message">आपकी समीक्षा भेज दी गई।</string>

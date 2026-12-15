@@ -549,9 +549,9 @@
   <string name="appview_review_delete_failed_body">Ulasan Anda tidak dapat dihapus. Coba lagi.</string>
   <string name="appview_review_form_title">Tulis ulasan</string>
   <string name="appview_review_form_edit_title">Edit ulasan Anda</string>
-  <string name="appview_review_form_rating_label">Rating Anda</string>
-  <string name="appview_review_form_body_label">Ulasan Anda</string>
-  <string name="appview_review_form_body_hint">Beri tahu orang lain pendapat Anda (opsional)</string>
+  <string name="appview_review_form_rating_label">Rating Anda (wajib)</string>
+  <string name="appview_review_form_body_label">Ulasan Anda (opsional)</string>
+  <string name="appview_review_form_body_hint">Beri tahu orang lain pendapat Anda</string>
   <string name="appview_review_form_counter_talkback">%1$d dari %2$d karakter</string>
   <string name="appview_review_form_send_button">Kirim</string>
   <string name="appview_review_form_sent_message">Ulasan Anda telah dikirim.</string>

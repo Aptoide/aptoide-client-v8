@@ -594,9 +594,9 @@
   <string name="appview_review_delete_failed_body">Не вдалося видалити відгук. Спробуйте ще раз.</string>
   <string name="appview_review_form_title">Написати відгук</string>
   <string name="appview_review_form_edit_title">Змінити відгук</string>
-  <string name="appview_review_form_rating_label">Ваша оцінка</string>
-  <string name="appview_review_form_body_label">Ваш відгук</string>
-  <string name="appview_review_form_body_hint">Розкажіть іншим, що ви думаєте (необов\'язково)</string>
+  <string name="appview_review_form_rating_label">Ваша оцінка (обов\'язково)</string>
+  <string name="appview_review_form_body_label">Ваш відгук (необов\'язково)</string>
+  <string name="appview_review_form_body_hint">Розкажіть іншим, що ви думаєте</string>
   <string name="appview_review_form_counter_talkback">%1$d із %2$d символів</string>
   <string name="appview_review_form_send_button">Надіслати</string>
   <string name="appview_review_form_sent_message">Ваш відгук надіслано.</string>

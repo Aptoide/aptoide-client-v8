@@ -564,9 +564,9 @@
   <string name="appview_review_delete_failed_body">Não foi possível eliminar a sua avaliação. Tente novamente.</string>
   <string name="appview_review_form_title">Escrever uma avaliação</string>
   <string name="appview_review_form_edit_title">Editar a sua avaliação</string>
-  <string name="appview_review_form_rating_label">A sua classificação</string>
-  <string name="appview_review_form_body_label">A sua avaliação</string>
-  <string name="appview_review_form_body_hint">Diga aos outros o que pensa (opcional)</string>
+  <string name="appview_review_form_rating_label">A sua classificação (obrigatória)</string>
+  <string name="appview_review_form_body_label">A sua avaliação (opcional)</string>
+  <string name="appview_review_form_body_hint">Diga aos outros o que pensa</string>
   <string name="appview_review_form_counter_talkback">%1$d de %2$d caracteres</string>
   <string name="appview_review_form_send_button">Enviar</string>
   <string name="appview_review_form_sent_message">A sua avaliação foi enviada.</string>

@@ -611,9 +611,9 @@
   <string name="appview_review_delete_failed_body">Non è stato possibile eliminare la recensione. Riprova.</string>
   <string name="appview_review_form_title">Scrivi una recensione</string>
   <string name="appview_review_form_edit_title">Modifica la tua recensione</string>
-  <string name="appview_review_form_rating_label">La tua valutazione</string>
-  <string name="appview_review_form_body_label">La tua recensione</string>
-  <string name="appview_review_form_body_hint">Di\' agli altri cosa ne pensi (facoltativo)</string>
+  <string name="appview_review_form_rating_label">La tua valutazione (obbligatoria)</string>
+  <string name="appview_review_form_body_label">La tua recensione (facoltativa)</string>
+  <string name="appview_review_form_body_hint">Di\' agli altri cosa ne pensi</string>
   <string name="appview_review_form_counter_talkback">%1$d di %2$d caratteri</string>
   <string name="appview_review_form_send_button">Invia</string>
   <string name="appview_review_form_sent_message">La tua recensione è stata inviata.</string>

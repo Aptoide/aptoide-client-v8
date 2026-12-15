@@ -549,9 +549,9 @@
   <string name="appview_review_delete_failed_body">无法删除您的评价。请重试。</string>
   <string name="appview_review_form_title">写评价</string>
   <string name="appview_review_form_edit_title">编辑您的评价</string>
-  <string name="appview_review_form_rating_label">您的评分</string>
-  <string name="appview_review_form_body_label">您的评价</string>
-  <string name="appview_review_form_body_hint">告诉其他人您的想法（可选）</string>
+  <string name="appview_review_form_rating_label">您的评分（必填）</string>
+  <string name="appview_review_form_body_label">您的评价（可选）</string>
+  <string name="appview_review_form_body_hint">告诉其他人您的想法</string>
   <string name="appview_review_form_counter_talkback">%1$d/%2$d 个字符</string>
   <string name="appview_review_form_send_button">发送</string>
   <string name="appview_review_form_sent_message">您的评价已发送。</string>
