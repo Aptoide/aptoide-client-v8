@@ -9,13 +9,27 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -35,6 +49,7 @@ import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
+import kotlinx.coroutines.flow.collectLatest
 
 /**
  * Whether the comments of an article ask by themselves for the ones after those shown: as
@@ -73,11 +88,13 @@ internal fun commentsSection(
  * What readers wrote under an article, at the end of it: how many comments there are, and
  * each of them, and where the reader may write, the [box] to write one in. Nothing at all
  * where [commentsSection] says so: comments are an addition to the article, never a reason
- * to show it loading or failing.
+ * to show it loading or failing. [room] is the height the list has to show itself in, which
+ * the keyboard takes from.
  */
 internal fun LazyListScope.articleComments(
   comments: ArticleCommentsUiState?,
   onLoadMore: () -> Unit,
+  room: () -> Int,
   box: CommentBoxUiState = CommentBoxUiState(),
   onWrite: (String) -> Unit = {},
   onSend: () -> Unit = {},
@@ -111,6 +128,7 @@ internal fun LazyListScope.articleComments(
         onWrite = onWrite,
         onSend = onSend,
         onSignIn = onSignIn,
+        room = room,
         modifier = Modifier
           .fillMaxWidth()
           .background(color = Palette.Black)
@@ -144,10 +162,71 @@ private fun CommentBox(
   onWrite: (String) -> Unit,
   onSend: () -> Unit,
   onSignIn: () -> Unit,
+  room: () -> Int,
   modifier: Modifier = Modifier,
-) = Column(
-  modifier = modifier,
-  verticalArrangement = Arrangement.spacedBy(8.dp),
+) {
+  // The keyboard takes the room under the field being written in: the counter and the
+  // button are brought along as the list loses that room, and as the field grows with what
+  // is written, so that it can be sent from there.
+  val whole = remember { BringIntoViewRequester() }
+  var focused by remember { mutableStateOf(false) }
+  var own by remember { mutableIntStateOf(0) }
+  val roomNow by rememberUpdatedState(room)
+  LaunchedEffect(focused) {
+    if (!focused) return@LaunchedEffect
+    var roomBefore = Int.MAX_VALUE
+    var ownBefore = 0
+    // Read here and not while composing: the list tells of itself at every step of a scroll
+    snapshotFlow { roomNow() to own }.collectLatest { (room, own) ->
+      val comes = boxComesIntoView(room, own, roomBefore, ownBefore)
+      roomBefore = room
+      ownBefore = own
+      if (comes) {
+        // Asked a frame later: the list has to have been laid out in the room now left to it.
+        withFrameNanos {}
+        whole.bringIntoView()
+      }
+    }
+  }
+  Column(
+    // Before the padding it is given, so that the room under the button comes with it
+    modifier = Modifier
+      .bringIntoViewRequester(whole)
+      .onSizeChanged { own = it.height }
+      .then(modifier),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    CommentBoxContent(
+      box = box,
+      onWrite = onWrite,
+      onSend = onSend,
+      onSignIn = onSignIn,
+      onFocused = { focused = it },
+    )
+  }
+}
+
+/**
+ * Whether the box is called into view, now that the list has [room] to show itself in and the
+ * box is [own] tall. Only when it has less room to spare than it had: whoever closes the
+ * keyboard after scrolling away to read is not pulled back to it. And only when it fits: of
+ * a box taller than the room left the top would be shown, and the line being written hidden,
+ * which the field sees to by itself.
+ */
+internal fun boxComesIntoView(
+  room: Int,
+  own: Int,
+  roomBefore: Int,
+  ownBefore: Int,
+): Boolean = (room < roomBefore || own > ownBefore) && own <= room
+
+@Composable
+private fun CommentBoxContent(
+  box: CommentBoxUiState,
+  onWrite: (String) -> Unit,
+  onSend: () -> Unit,
+  onSignIn: () -> Unit,
+  onFocused: (Boolean) -> Unit,
 ) {
   when (box.writing) {
     CommentWriting.UNAVAILABLE -> Unit
@@ -159,10 +238,13 @@ private fun CommentBox(
     )
 
     CommentWriting.READY -> {
+      // A field taken away while written in does not say that it lost the focus
+      DisposableEffect(Unit) { onDispose { onFocused(false) } }
       OutlinedTextField(
         modifier = Modifier
           .fillMaxWidth()
-          .heightIn(min = 96.dp),
+          .heightIn(min = 96.dp, max = 160.dp)
+          .onFocusChanged { onFocused(it.isFocused) },
         value = box.body,
         onValueChange = onWrite,
         enabled = !box.busy,
