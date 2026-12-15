@@ -61,7 +61,7 @@ internal class AppViewReviewsTest {
     }
 
   @Test
-  fun `The stars are drawn as bars, five first, each as long as its share of the longest`() =
+  fun `The stars are bars, five first, as long as their share of the longest`() =
     scenario {
       m Given "an app whose stars the service counts, out of order and with one count missing"
       val rating = Rating(
@@ -76,11 +76,11 @@ internal class AppViewReviewsTest {
       m Then "there are five, from five stars to one, and three stars has an empty bar"
       assertEquals(
         listOf(
-          RatingBar(stars = 5, share = 1f),
-          RatingBar(stars = 4, share = 0.25f),
-          RatingBar(stars = 3, share = 0f),
-          RatingBar(stars = 2, share = 0.125f),
-          RatingBar(stars = 1, share = 0.125f),
+          RatingBar(stars = 5, share = 1f, percent = 67),
+          RatingBar(stars = 4, share = 0.25f, percent = 17),
+          RatingBar(stars = 3, share = 0f, percent = 0),
+          RatingBar(stars = 2, share = 0.125f, percent = 8),
+          RatingBar(stars = 1, share = 0.125f, percent = 8),
         ),
         bars,
       )
@@ -198,13 +198,27 @@ internal class AppViewReviewsTest {
     m Then "the one below zero is empty, the one counted twice takes its last count"
     assertEquals(
       listOf(
-        RatingBar(stars = 5, share = 0f),
-        RatingBar(stars = 4, share = 1f),
-        RatingBar(stars = 3, share = 0f),
-        RatingBar(stars = 2, share = 0f),
-        RatingBar(stars = 1, share = 0.5f),
+        RatingBar(stars = 5, share = 0f, percent = 0),
+        RatingBar(stars = 4, share = 1f, percent = 67),
+        RatingBar(stars = 3, share = 0f, percent = 0),
+        RatingBar(stars = 2, share = 0f, percent = 0),
+        RatingBar(stars = 1, share = 0.5f, percent = 33),
       ),
       bars,
     )
   }
+
+  @Test
+  fun `A bar says its part of all the stars given, and the only one says all of them`() =
+    scenario {
+      m Given "an app with one kind of stars only, and one with two kinds given as often"
+      val one = Rating(avgRating = 5.0, totalVotes = 3, votes = listOf(Votes(5, 3)))
+      val two = Rating(avgRating = 3.0, totalVotes = 2, votes = listOf(Votes(5, 1), Votes(1, 1)))
+
+      m When "the bars are worked out"
+      val parts = listOf(one, two).map { rating -> ratingBars(rating)?.map { it.percent } }
+
+      m Then "the first reads all for five stars, the second half for five and half for one"
+      assertEquals(listOf(listOf(100, 0, 0, 0, 0), listOf(50, 0, 0, 0, 50)), parts)
+    }
 }

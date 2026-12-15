@@ -45,6 +45,7 @@ import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoadi
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryTextButton
+import com.aptoide.android.aptoidegames.design_system.asHeading
 import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -72,6 +73,7 @@ internal fun AboutSection(
     verticalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     Text(
+      modifier = Modifier.asHeading(),
       text = stringResource(R.string.appview_about_title),
       style = AGTypography.InputsL,
       color = Palette.White,
@@ -118,6 +120,7 @@ internal fun RatingsAndReviewsSection(
     verticalArrangement = Arrangement.spacedBy(16.dp),
   ) {
     Text(
+      modifier = Modifier.asHeading(),
       text = stringResource(R.string.appview_reviews_title),
       style = AGTypography.InputsL,
       color = Palette.White,
@@ -207,28 +210,38 @@ private fun RatingSummary(rating: Rating) {
 }
 
 @Composable
-private fun RatingBarRow(bar: RatingBar) = Row(
-  verticalAlignment = Alignment.CenterVertically,
-  horizontalArrangement = Arrangement.spacedBy(8.dp),
-) {
-  Text(
-    text = bar.stars.toString(),
-    style = AGTypography.SmallGames,
-    color = Palette.GreyLight,
-    modifier = Modifier.width(8.dp),
+private fun RatingBarRow(bar: RatingBar) {
+  // Read out as one thing: a digit and a bar say nothing to who cannot see them
+  val description = pluralStringResource(
+    R.plurals.appview_reviews_bar_talkback,
+    bar.stars,
+    bar.stars,
+    bar.percent,
   )
-  Box(
-    modifier = Modifier
-      .weight(1f)
-      .height(6.dp)
-      .background(Palette.GreyDark),
+  Row(
+    modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
+    Text(
+      text = bar.stars.toString(),
+      style = AGTypography.SmallGames,
+      color = Palette.GreyLight,
+      modifier = Modifier.width(8.dp),
+    )
     Box(
       modifier = Modifier
-        .fillMaxWidth(bar.share)
-        .fillMaxHeight()
-        .background(Palette.Primary),
-    )
+        .weight(1f)
+        .height(6.dp)
+        .background(Palette.GreyDark),
+    ) {
+      Box(
+        modifier = Modifier
+          .fillMaxWidth(bar.share)
+          .fillMaxHeight()
+          .background(Palette.Primary),
+      )
+    }
   }
 }
 

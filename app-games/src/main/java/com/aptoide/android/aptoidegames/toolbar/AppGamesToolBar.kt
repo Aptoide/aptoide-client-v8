@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
@@ -116,7 +117,7 @@ private fun AppGamesToolBar(
       ) {
         Image(
           imageVector = BuildConfig.FLAVOR.getToolBarLogo(Palette.Primary),
-          contentDescription = null,
+          contentDescription = stringResource(R.string.toolbar_logo_talkback),
           modifier = Modifier
             .padding(vertical = 12.dp)
             .height(20.dp)
@@ -124,6 +125,7 @@ private fun AppGamesToolBar(
               // remove ripple effect
               interactionSource = remember { MutableInteractionSource() },
               indication = null,
+              role = Role.Button,
               onClick = onLogoClick,
             )
             .minimumInteractiveComponentSize(),
@@ -149,17 +151,19 @@ private fun AppGamesToolBar(
           }
           PlayAndEarnTopBarBadge(onClick = onPlayAndEarnClick)
           IconButton(onClick = onProfileClick) {
+            // It leads to the settings, whatever it shows
+            val settings = stringResource(R.string.settings_title)
             userInfo?.profilePicture?.let {
               AptoideAsyncImage(
                 data = it,
-                contentDescription = null,
+                contentDescription = settings,
                 modifier = Modifier
                   .size(24.dp)
                   .clip(CircleShape)
               )
             } ?: Icon(
               imageVector = getProfileNoAccountIcon(),
-              contentDescription = null,
+              contentDescription = settings,
               tint = Color.Unspecified
             )
           }
