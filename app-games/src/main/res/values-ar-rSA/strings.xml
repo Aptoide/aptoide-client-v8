@@ -473,7 +473,7 @@
   <string name="play_and_earn_earning_now_title">اربح الآن</string>
   <string name="play_and_earn_missions_title">المهام</string>
   <string name="play_and_earn_checkpoints_title">نقاط التفتيش</string>
-  <string name="play_and_earn_bonus_percentage_label">%1$s[٪] مكافأة</string>
+  <string name="play_and_earn_bonus_percentage_label">%1$s%% مكافأة</string>
   <string name="play_and_earn_know_more_button">اعرف المزيد</string>
   <string name="play_and_earn_level_achieved_body">تم تحقيق مستوى %1$d !</string>
   <string name="play_and_earn_more_you_play_body">كلما لعبت أكثر، كلما ربحت أكثر! تحقق من مكافآتك وشاهد رصيدك ينمو.</string>

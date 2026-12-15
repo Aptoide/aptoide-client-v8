@@ -169,7 +169,7 @@
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">आपणांस हा खेळ इंस्टॉल करायचा आहे का?</string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide Games काय आहे?</string>
   <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide Games मध्ये!</string>
-  <string name="apkfy_install_bullet_points">\u2022 उच्चीच्या खेळांसह अमेझिंग क्युरेशन.\u2022 लॉगइनची गरज नाही!\u2022 आपल्या आवडत्या खेळात विशेष प्रमोशन्स आणि बक्षिसे.</string>
+  <string name="apkfy_install_bullet_points">\u2022 उच्चीच्या खेळांसह अमेझिंग क्युरेशन.\n\u2022 लॉगइनची गरज नाही!\n\u2022 आपल्या आवडत्या खेळात विशेष प्रमोशन्स आणि बक्षिसे.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">इंस्टॉल करत आहे</string>
   <string name="apkfy_install_button">%1$s इन्स्टॉल करा</string>

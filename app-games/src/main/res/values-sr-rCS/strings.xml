@@ -293,7 +293,7 @@
   <string name="bonus_page_title_2">Želite više?</string>
   <string name="bonus_page_body_2"><![CDATA[Možete osvojiti dodatnih <1>%s%% bonusa</1> ako iskoristite Aptoide Games ekskluzivni promo kod u određenim igrama. Ostanite u toku i dobićete obaveštenje!]]></string>
   <!-- Promo Code -->
-  <string name="promo_code_install_wallet_banner_title">Do %s[% bonusa za svaku kupovinu</string>
+  <string name="promo_code_install_wallet_banner_title">Do %s%% bonusa za svaku kupovinu</string>
   <string name="promo_code_install_wallet_banner_body">Iskoristite Aptoide Wallet da biste obavili svoju kupovinu u aplikaciji i osvojite nagradu.</string>
   <string name="promo_code_extra_title">Želite više? Osvojite %s%% dodatnog bonusa!</string>
   <string name="promo_code_use_button">Iskoristite kod</string>

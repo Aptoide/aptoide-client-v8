@@ -444,7 +444,7 @@
   <string name="play_and_earn_your_level_title">Twój poziom</string>
   <string name="play_and_earn_your_units_title">Twoje jednostki</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Równowaga Aptoide</string>
+  <string name="play_and_earn_aptoide_balance_title">Saldo Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Zdobądź nagrody, grając w nowe gry!</string>
   <string name="play_and_earn_earning_now_title">Zarabiaj teraz</string>
   <string name="play_and_earn_missions_title">Misje</string>
