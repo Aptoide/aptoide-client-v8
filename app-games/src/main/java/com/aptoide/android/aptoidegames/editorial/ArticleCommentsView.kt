@@ -33,6 +33,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.feature_editorial.data.ArticleCommentWriter
@@ -44,6 +46,8 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
+import com.aptoide.android.aptoidegames.design_system.announced
+import com.aptoide.android.aptoidegames.design_system.asHeading
 import com.aptoide.android.aptoidegames.paging.asksForMore
 import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
@@ -119,6 +123,7 @@ internal fun LazyListScope.articleComments(
         .background(color = Palette.Black)
         .padding(top = 32.dp, bottom = 8.dp)
         .padding(horizontal = 16.dp)
+        .asHeading()
     )
   }
   if (section.showsBox) {
@@ -264,11 +269,19 @@ private fun CommentBoxContent(
           unfocusedBorderColor = Palette.White,
         ),
       )
+      val written = box.body.codePointCount(0, box.body.length)
+      val counter = stringResource(
+        R.string.editorial_comment_box_counter_talkback,
+        written,
+        ArticleCommentWriter.MAX_LENGTH,
+      )
       Text(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+          .fillMaxWidth()
+          .semantics { contentDescription = counter },
         text = stringResource(
           R.string.editorial_comment_box_counter,
-          box.body.codePointCount(0, box.body.length),
+          written,
           ArticleCommentWriter.MAX_LENGTH,
         ),
         style = AGTypography.Body,
@@ -277,6 +290,7 @@ private fun CommentBoxContent(
       )
       if (box.sent) {
         Text(
+          modifier = Modifier.announced(),
           text = stringResource(R.string.editorial_comment_box_sent_message),
           style = AGTypography.Body,
           color = Palette.GreyLight,
@@ -284,6 +298,7 @@ private fun CommentBoxContent(
       }
       box.failure?.let {
         Text(
+          modifier = Modifier.announced(),
           text = stringResource(
             when (it) {
               CommentFailure.DAILY_LIMIT -> R.string.editorial_comment_failure_daily_limit_body

@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -44,6 +45,8 @@ import com.aptoide.android.aptoidegames.design_system.EmailTextField
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryTextButton
+import com.aptoide.android.aptoidegames.design_system.announced
+import com.aptoide.android.aptoidegames.design_system.asHeading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInEventHandler
@@ -175,8 +178,8 @@ private fun AccountSignInChoice(
     ) {
       Image(
         painter = painterResource(R.drawable.google_sign_in_button),
-        contentDescription = null,
-        modifier = Modifier.clickable(onClick = onGoogleClick),
+        contentDescription = stringResource(R.string.account_sign_in_google_talkback),
+        modifier = Modifier.clickable(role = Role.Button, onClick = onGoogleClick),
         contentScale = ContentScale.Fit,
       )
       Text(
@@ -241,6 +244,7 @@ private fun EmailStep(
   onPrivacyClick: () -> Unit,
 ) {
   Text(
+    modifier = Modifier.asHeading(),
     text = stringResource(R.string.account_sign_in_email_title),
     style = AGTypography.Title,
     color = Palette.White,
@@ -287,6 +291,7 @@ private fun CodeStep(
   val failure = step.failure.takeIf { code == asked }
 
   Text(
+    modifier = Modifier.asHeading(),
     text = stringResource(R.string.account_sign_in_code_title),
     style = AGTypography.Title,
     color = Palette.White,
@@ -341,6 +346,7 @@ private fun CodeStep(
 
 @Composable
 internal fun AccountFailureText(text: String) = Text(
+  modifier = Modifier.announced(),
   text = text,
   style = AGTypography.Body,
   color = Palette.Error,

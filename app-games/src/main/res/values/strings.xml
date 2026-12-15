@@ -42,6 +42,7 @@
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
+  <string name="toolbar_logo_talkback">Home</string>
   <string name="app_view_image_description_body">Image of %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Icon of %1$s</string>
@@ -124,6 +125,7 @@
   <string name="editorial_comment_sign_in_button">Sign in to comment</string>
   <string name="editorial_comment_box_hint">Write a comment</string>
   <string name="editorial_comment_box_counter" translatable="false">%1$d/%2$d</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d of %2$d characters</string>
   <string name="editorial_comment_box_send_button">Send</string>
   <string name="editorial_comment_box_sent_message">Your comment was posted.</string>
   <string name="editorial_comment_failure_daily_limit_body">You\'ve reached today\'s limit of comments. Please try again tomorrow.</string>
@@ -593,6 +595,7 @@
   <string name="account_sign_in_title">Sign in</string>
   <string name="account_sign_in_play_and_earn_body">Sign in to write reviews and comments, or to earn rewards with Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Continue with email</string>
+  <string name="account_sign_in_google_talkback">Sign in with Google</string>
   <string name="account_sign_in_google_body">Google sign-in is for Play &amp; Earn rewards.</string>
   <string name="account_sign_in_email_title">What\'s your email?</string>
   <string name="account_sign_in_email_body">We\'ll email you a 6-digit code to sign in. No password needed.</string>
@@ -643,6 +646,10 @@
   <string name="appview_reviews_none_body">No reviews yet.</string>
   <string name="appview_reviews_see_all_button">See all reviews</string>
   <string name="appview_review_anonymous">Anonymous</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d star, %2$d%%</item>
+    <item quantity="other">%1$d stars, %2$d%%</item>
+  </plurals>
   <plurals name="appview_review_stars_talkback">
     <item quantity="one">%d star out of 5</item>
     <item quantity="other">%d stars out of 5</item>
@@ -659,6 +666,7 @@
   <string name="appview_review_form_rating_label">Your rating</string>
   <string name="appview_review_form_body_hint">Tell others what you think (optional)</string>
   <string name="appview_review_form_counter" translatable="false">%1$d/%2$d</string>
+  <string name="appview_review_form_counter_talkback">%1$d of %2$d characters</string>
   <string name="appview_review_form_send_button">Send</string>
   <string name="appview_review_form_sent_message">Your review was sent.</string>
   <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>

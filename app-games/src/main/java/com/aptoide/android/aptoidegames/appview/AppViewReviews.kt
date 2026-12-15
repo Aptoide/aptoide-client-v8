@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.appview
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Review
 import cm.aptoide.pt.feature_apps.presentation.ReviewsUiState
+import kotlin.math.roundToInt
 
 /**
  * The description of an app as its "About" section holds it: the [lead] it opens with and
@@ -26,8 +27,11 @@ internal fun aboutText(description: String): AboutText? {
 
 private val EMPTY_LINE = Regex("\\n[ \\t]*\\n")
 
-/** One row of the stars of an app: how long its bar is, as a [share] of the longest. */
-internal data class RatingBar(val stars: Int, val share: Float)
+/**
+ * One row of the stars of an app: how long its bar is, as a [share] of the longest, and
+ * what part of all the stars given it is, in [percent], for who cannot see the bar.
+ */
+internal data class RatingBar(val stars: Int, val share: Float, val percent: Int)
 
 /**
  * The stars of [rating] as bars, from five to one. Null where the service does not count
@@ -38,8 +42,15 @@ internal fun ratingBars(rating: Rating): List<RatingBar>? {
     .filter { it.value in 1..5 }
     .associate { it.value to it.count.coerceAtLeast(0) }
   val longest = counts.values.maxOrNull()?.takeIf { it > 0 } ?: return null
+  // As a Long: each count may be the largest an Int holds, and five of those are no Int
+  val all = counts.values.sumOf { it.toLong() }
   return (5 downTo 1).map { stars ->
-    RatingBar(stars = stars, share = (counts[stars] ?: 0).toFloat() / longest)
+    val count = counts[stars] ?: 0
+    RatingBar(
+      stars = stars,
+      share = count.toFloat() / longest,
+      percent = (count * 100.0 / all).roundToInt(),
+    )
   }
 }
 

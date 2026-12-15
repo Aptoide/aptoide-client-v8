@@ -42,6 +42,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
+import com.aptoide.android.aptoidegames.design_system.announced
 import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -172,11 +173,19 @@ internal fun ReviewFormContent(
         unfocusedBorderColor = Palette.White,
       ),
     )
+    val written = uiState.body.codePointCount(0, uiState.body.length)
+    val counter = stringResource(
+      R.string.appview_review_form_counter_talkback,
+      written,
+      OwnReviewDraft.MAX_BODY_LENGTH,
+    )
     Text(
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier
+        .fillMaxWidth()
+        .semantics { contentDescription = counter },
       text = stringResource(
         R.string.appview_review_form_counter,
-        uiState.body.codePointCount(0, uiState.body.length),
+        written,
         OwnReviewDraft.MAX_BODY_LENGTH,
       ),
       style = AGTypography.Body,
@@ -185,6 +194,7 @@ internal fun ReviewFormContent(
     )
     uiState.failure?.let {
       Text(
+        modifier = Modifier.announced(),
         text = stringResource(
           when (it) {
             ReviewFormFailure.DAILY_LIMIT ->

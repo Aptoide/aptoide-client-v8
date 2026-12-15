@@ -25,6 +25,7 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.CodeTextField
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
+import com.aptoide.android.aptoidegames.design_system.asHeading
 import com.aptoide.android.aptoidegames.play_and_earn.rememberShouldShowPlayAndEarn
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -90,6 +91,7 @@ internal fun AccountDeletionContent(
     when (uiState) {
       is AccountDeletionUiState.Explain -> {
         Text(
+          modifier = Modifier.asHeading(),
           text = stringResource(R.string.account_delete_explain_title),
           style = AGTypography.Title,
           color = Palette.White,
@@ -124,6 +126,7 @@ internal fun AccountDeletionContent(
         var asked by rememberSaveable { mutableStateOf("") }
         val failure = uiState.failure.takeIf { code == asked }
         Text(
+          modifier = Modifier.asHeading(),
           text = stringResource(R.string.account_sign_in_code_title),
           style = AGTypography.Title,
           color = Palette.White,
