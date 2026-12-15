@@ -23,6 +23,7 @@ import com.aptoide.android.aptoidegames.firebase.FirebaseConstants
 import com.aptoide.android.aptoidegames.gamegenie.presentation.GameGenieOverlayService
 import com.aptoide.android.aptoidegames.gamegenie.presentation.buildGameGenieRoute
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.GamesFeedManager
+import com.aptoide.android.aptoidegames.gamesfeed.presentation.buildGamesFeedRoute
 import com.aptoide.android.aptoidegames.home.MainView
 import com.aptoide.android.aptoidegames.home.navigateTo
 import com.aptoide.android.aptoidegames.installer.analytics.InstallAnalytics
@@ -92,6 +93,8 @@ class MainActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     intent.addSourceContext()
+    // Before Navigation reads the intent, as it does when the graph is set
+    intent.withoutNavigationIds()
 
     notificationsPermissionLauncher =
       registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
@@ -157,10 +160,13 @@ class MainActivity : AppCompatActivity() {
 
   private fun handleNotificationIntent(intent: Intent?) {
     intent.takeIf { it.isAhab }?.brandDeepLink.takeIf { it?.scheme == "promocode" }?.run {
+      // A link that names no game or no code holds no promo code
+      val packageName = host ?: return@run
+      val code = path ?: return@run
       promoCodeRepository.setPromoCode(
         PromoCode(
-          packageName = host!!,
-          code = path!!,
+          packageName = packageName,
+          code = code,
           value = getQueryParameter("value")?.toIntOrNull()?.takeIf { it in 1..100 }
         )
       )
@@ -195,18 +201,14 @@ class MainActivity : AppCompatActivity() {
         ?.allowDownloadOnMetered()
     }
     intent.brandDeepLink?.takeIf { isBrandDeepLinkScheme(it.scheme) }?.let {
-      navController?.navigate(it)
+      fromOutside { navController?.navigate(it) }
     }
 
     intent?.getStringExtra(
       com.aptoide.android.aptoidegames.gamesfeed.GamesFeedNotificationBuilder.GAMESFEED_ROUTE_KEY
-    )?.let { route ->
-      navController?.navigateTo(route)
-    }
+    )?.let(::openLaunchRoute)
 
-    intent.consumeNotificationRoute()?.let { route ->
-      navController?.navigateTo(route)
-    }
+    intent.consumeNotificationRoute()?.let(::openLaunchRoute)
 
     // Handle gamesfeed notifications auto-displayed by Firebase when app is in background.
     // When the app is backgrounded, onMessageReceived is NOT called for notification messages,
@@ -214,13 +216,8 @@ class MainActivity : AppCompatActivity() {
     if (intent?.getStringExtra("from")
         ?.startsWith("/topics/${GamesFeedManager.TOPIC_PREFIX}") == true
     ) {
-      val packageName = intent.getStringExtra("package_name")
-      val route = if (packageName != null) {
-        "gamesFeed?package_name=$packageName"
-      } else {
-        "gamesFeed"
-      }
-      navController?.navigateTo(route)
+      val route = buildGamesFeedRoute(intent.getStringExtra("package_name"))
+      fromOutside { navController?.navigateTo(route) }
     }
 
     if (intent?.getBooleanExtra(PaEForegroundService.NAVIGATE_TO_SETTINGS, false) == true) {
@@ -245,6 +242,9 @@ class MainActivity : AppCompatActivity() {
     handleFirebaseNotificationAnalytics(intent)
     handleGameGenieOverlayIntent(intent)
   }
+
+  private fun openLaunchRoute(route: String) =
+    followLaunchRoute(route) { navController?.navigateTo(it) }
 
   private fun handleFirebaseNotificationAnalytics(intent: Intent?) {
     val messageId = intent?.extras?.getString(FirebaseConstants.FIREBASE_MESSAGE_ID)
@@ -273,7 +273,7 @@ class MainActivity : AppCompatActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     intent.addSourceContext()
-    navController?.handleDeepLink(intent)
+    navController?.handleDeepLink(intent.withoutNavigationIds())
     handleNotificationIntent(intent)
   }
 
