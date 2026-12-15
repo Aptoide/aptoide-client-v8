@@ -626,7 +626,7 @@
   <string name="account_display_name_save_button">Save</string>
   <string name="account_delete_title">Delete account</string>
   <string name="account_delete_explain_title">Delete your Aptoide account?</string>
-  <string name="account_delete_explain_body">Your reviews will be removed and your comments will no longer show your name. This can\'t be undone.</string>
+  <string name="account_delete_explain_body">Within a day, your reviews will be removed and your comments will no longer show your name. This can\'t be undone.</string>
   <string name="account_delete_explain_wallet_body">Your Play &amp; Earn sign-in with Google is not affected.</string>
   <string name="account_delete_send_code_button">Email me a code</string>
   <string name="account_delete_code_body">We sent a 6-digit code to your account\'s email. Enter it to delete your account for good.</string>
