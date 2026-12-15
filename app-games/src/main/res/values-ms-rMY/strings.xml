@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Permainan Aptoide</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">Permainan</string>
   <string name="categories">Kategori</string>
@@ -96,7 +96,7 @@
   <string name="waiting_for_connection">Menunggu sambungan</string>
   <string name="wait_for_wifi_button">Tunggu Wi-Fi</string>
   <string name="continue_button">Teruskan</string>
-  <string name="error_install_permissions_body"><![CDATA[Sila pergi ke Tetapan dan izinkan <1>Permainan Aptoide</1> untuk pasang aplikasi!]]></string>
+  <string name="error_install_permissions_body"><![CDATA[Sila pergi ke Tetapan dan izinkan <1>Aptoide Games</1> untuk pasang aplikasi!]]></string>
   <string name="latest_title">Terkini</string>
   <string name="whats_new_title">Terbaru</string>
   <string name="not_now_button">Bukan sekarang</string>
@@ -272,7 +272,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="bonus_page_title_1">Bonus bagi Setiap Pembelian</string>
   <string name="bonus_page_body_1">Cari permainan yang dilabel dengan %1$s, pasang Aptoide Wallet dan terima bonus sehingga %2$s%% untuk semua pembelian. Anda boleh guna bonus ini untuk buat pembelian seterusnya dalam permainan kegemaran anda!</string>
   <string name="bonus_page_title_2">Nak Lagi?</string>
-  <string name="bonus_page_body_2"><![CDATA[Anda boleh dapat bonus <1>%s%% ekstra</1> dengan gunakan kod promo istimewa Permainan Aptoide dlm permainan terpilih. Terus ikuti perkembangan kami!]]></string>
+  <string name="bonus_page_body_2"><![CDATA[Anda boleh dapat bonus <1>%s%% ekstra</1> dengan gunakan kod promo istimewa Aptoide Games dlm permainan terpilih. Terus ikuti perkembangan kami!]]></string>
   <!-- Promo Code -->
   <string name="promo_code_install_wallet_banner_title">Bonus sehingga %s%% dalam Setiap Pembelian</string>
   <string name="promo_code_install_wallet_banner_body">Guna Aptoide Wallet untuk membeli dalam aplikasi dan dapat ganjaran.</string>
@@ -292,7 +292,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="update_auto_update_slider">Pastikan permainan dikemas kini secara automatik</string>
   <string name="update_update_all_button">Kemaskini semua</string>
   <string name="update_aptoide_games_title">Versi Baharu Tersedia!</string>
-  <string name="update_aptoide_games_body">Kemas kini Permainan Aptoide ke versi terkini untuk terus nikmati keseronokan mencuba permainan baru.</string>
+  <string name="update_aptoide_games_body">Kemas kini Aptoide Games ke versi terkini untuk terus menikmati pengalaman penemuan permainan terbaik.</string>
   <string name="update_aptoide_games_update_close_body">Aptoide Games akan ditutup untuk kemas kini. Buka semula nanti!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%s permainan boleh dikemas kini</item>
@@ -332,7 +332,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="promotional_new_notification_title">Aplikasi yang anda nantikan!</string>
   <string name="promotional_new_notification_body">%s kini tersedia.</string>
   <string name="promotional_new_active">Anda akan dimaklumkan apabila tersedia.</string>
-  <string name="promotional_now_available_body">Kini tersedia di Permainan Aptoide!</string>
+  <string name="promotional_now_available_body">Kini tersedia di Aptoide Games!</string>
   <string name="promotional_now_available_tag">Kini Tersedia</string>
   <!-- Tags -->
   <string name="tag_for_you">Untuk Anda</string>

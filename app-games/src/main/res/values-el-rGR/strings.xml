@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Ασφαλή και επαληθευμένα APK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Δεν απαιτείται σύνδεση</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Δεν υπάρχουν παιχνίδια Aptoide; <1>Δεν υπάρχουν ενημερώσεις Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Χωρίς Aptoide Games; <1>Χωρίς ενημερώσεις Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Κρατήστε το Aptoide Games - λάβετε πρώτοι τις ενημερώσεις, παίξτε πρώτοι.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Μόνο 10 MB. Δεν θα το καταλάβετε καν.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Πληρώστε με το Aptoide Wallet</string>

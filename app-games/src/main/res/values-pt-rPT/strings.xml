@@ -167,7 +167,7 @@
   <string name="contact_support_title" comment="contact_support">Contacta a Equipa Apoio</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Por favor, dá-nos todos os detalhes:\n\u2022 Quando é que o problema começou\n\u2022 Em que jogo estás a fazer uma compra\n\nDepois de tocares em Enviar, a tua app de e-mail será aberta. Estás à vontade para anexar um screenshot ou um vídeo sobre o problema!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Queres instalar este jogo?</string>
-  <string name="apkfy_whats_aptoide_games_title">O que são os Jogos Aptoide?</string>
+  <string name="apkfy_whats_aptoide_games_title">O que é o Aptoide Games?</string>
   <string name="apkfy_install_body">Recebe o teu jogo favorito e muito mais em Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 Os melhores jogos com uma curadoria fantástica.\n\u2022 Não é necessário iniciar sessão!\n\u2022 Promoções especiais e prémios nos teus jogos favoritos.</string>
   <!-- APKFY full screen-->
@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APKs seguros e verificados</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Não é necessário fazer login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Sem jogos Aptoide? <1>Sem atualizações do Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Sem Aptoide Games? <1>Sem atualizações do Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Mantenha o Aptoide Games - receba atualizações em primeira mão e jogue antes de todos.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Apenas 10 MB. Nem vai notar.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Pagar com a Aptoide Wallet</string>
@@ -281,7 +281,7 @@
   <string name="bonus_page_title_1">Um Bónus em Cada Compra</string>
   <string name="bonus_page_body_1">Procura os jogos identificados com %1$s, instala a Aptoide Wallet e recebe até %2$s%% de bónus em todas as compras. Depois podes utilizar este bónus para fazeres as tuas próximas compras nos teus jogos favoritos!</string>
   <string name="bonus_page_title_2">Queres Mais?</string>
-  <string name="bonus_page_body_2"><![CDATA[Podes receber <1>%s%% de bónus</1> extra utilizando um código promocional exclusivo dos Jogos Aptoide em jogos específicos. Fica atento e serás notificado!]]></string>
+  <string name="bonus_page_body_2"><![CDATA[Podes receber <1>%s%% de bónus</1> extra utilizando um código promocional exclusivo do Aptoide Games em jogos específicos. Fica atento e serás notificado!]]></string>
   <!-- Promo Code -->
   <string name="promo_code_install_wallet_banner_title">Até %s%% de Bónus em Cada Compra</string>
   <string name="promo_code_install_wallet_banner_body">Utiliza a Aptoide Wallet para fazeres as tuas compras na app e receberes uma recompensa.</string>
@@ -301,8 +301,8 @@
   <string name="update_auto_update_slider">Mantém os jogos atualizados automaticamente</string>
   <string name="update_update_all_button">Atualizar tudo</string>
   <string name="update_aptoide_games_title">Nova Versão Disponível!</string>
-  <string name="update_aptoide_games_body">Atualiza a os Jogos Aptoide para a versão mais recente para continuares a aproveitar a melhor experiência de descoberta de jogos.</string>
-  <string name="update_aptoide_games_update_close_body">Os Jogos Aptoide serão fechados para atualização. Basta abri-los novamente!</string>
+  <string name="update_aptoide_games_body">Atualiza o Aptoide Games para a versão mais recente para continuares a aproveitar a melhor experiência de descoberta de jogos.</string>
+  <string name="update_aptoide_games_update_close_body">O Aptoide Games vai fechar para atualizar. Basta abri-lo novamente!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="one">%s jogo pode ser atualizado</item>
     <item quantity="other">%s jogos podem ser atualizados</item>
@@ -312,7 +312,7 @@
     <item quantity="other">Tem %s atualizações disponíveis</item>
   </plurals>
   <string name="update_notification_body">Toca aqui para instalar.</string>
-  <string name="update_aptoide_games_update_notification">Há uma nova versão dos Jogos Aptoide</string>
+  <string name="update_aptoide_games_update_notification">Há uma nova versão do Aptoide Games</string>
   <string name="update_available_vip_update_notification">%s : Nova versão disponível</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -343,7 +343,7 @@
   <string name="promotional_new_notification_title">A app de que estavas à espera!</string>
   <string name="promotional_new_notification_body">%s já está disponível.</string>
   <string name="promotional_new_active">Serás notificado quando estiver disponível.</string>
-  <string name="promotional_now_available_body">Agora disponível nos Jogos Aptoide!</string>
+  <string name="promotional_now_available_body">Agora disponível no Aptoide Games!</string>
   <string name="promotional_now_available_tag">Já Disponível</string>
   <!-- Tags -->
   <string name="tag_for_you">Para Ti</string>

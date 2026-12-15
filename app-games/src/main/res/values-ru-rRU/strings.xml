@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Игры Aptoide</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">Игры</string>
   <string name="categories">Категории</string>
@@ -182,7 +182,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Безопасные и проверенные APK-файлы</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Вход не требуется</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Нет игр Aptoide? <1>Нет обновлений Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Нет Aptoide Games? <1>Нет обновлений Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Сохраните Aptoide Games — получайте обновления первыми, играйте первыми.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Всего 10 МБ. Вы даже не заметите.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Оплатить с Aptoide Wallet</string>

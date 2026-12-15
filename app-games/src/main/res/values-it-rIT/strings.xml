@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK sicuri e verificati</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Non è necessario effettuare il login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nessun gioco Aptoide? <1>Nessun aggiornamento Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Niente Aptoide Games? <1>Niente aggiornamenti di Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Conserva Aptoide Games: ricevi gli aggiornamenti per primo e gioca per primo.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Solo 10 MB. Non te ne accorgerai nemmeno.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Paga con l\'Aptoide Wallet</string>
@@ -343,7 +343,7 @@
   <string name="promotional_new_notification_title">L\'app che stavi aspettando!</string>
   <string name="promotional_new_notification_body">%s è ora disponibile.</string>
   <string name="promotional_new_active">Riceverai una notifica quando sarà disponibile.</string>
-  <string name="promotional_now_available_body">Ora disponibile nei giochi Aptoide!</string>
+  <string name="promotional_now_available_body">Ora disponibile su Aptoide Games!</string>
   <string name="promotional_now_available_tag">Ora disponibile</string>
   <!-- Tags -->
   <string name="tag_for_you">Per te</string>
@@ -369,7 +369,7 @@
   <string name="apkfy_multi_install_intro_1">Vuoi installare questo gioco?</string>
   <string name="apkfy_multi_install_intro_2">Popolare tra i giocatori di Roblox</string>
   <string name="apkfy_multi_install_intro_3">Le persone che giocano a Roblox stanno installando anche questi</string>
-  <string name="apkfy_multi_install_highlighted_game">I giochi più giocati su Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">I giochi più giocati su Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">I più giocati</string>
   <string name="apkfy_multi_install_auto_open">Si apre automaticamente al termine dell\'installazione.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->

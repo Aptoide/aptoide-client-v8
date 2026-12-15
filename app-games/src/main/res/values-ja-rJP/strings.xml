@@ -24,7 +24,7 @@
   <string name="settings_storage_title">ストレージ</string>
   <string name="settings_storage_clear_cache_title">キャッシュを消去</string>
   <string name="settings_storage_cache_size_title">最大キャッシュサイズの設定 (MB)</string>
-  <string name="settings_clear_cache_title">Aptoideのストレージを消去</string>
+  <string name="settings_clear_cache_title">Aptoide Gamesのストレージを消去</string>
   <string name="settings_clear_cache_body">すべてのアイコン、画像、ダウンロードした apk、obb、webサービスのデータなどを削除してもよろしいですか…</string>
   <!-- MyGames -->
   <string name="my_games_empty">お使いのデバイスにインストールされているゲームが見つかりませんでした</string>
@@ -175,13 +175,13 @@
   <string name="apkfy_install_button">%1$s をインストール</string>
   <string name="apkfy_aptoide_games_intro">あなたはAptoide Gamesを使用して、 %1$sをインストールしています。</string>
   <string name="apkfy_aptoide_games_intro_2">常に最新のバージョン、より高速で安全です。</string>
-  <string name="apkfy_aptoide_games_advantages_title">なぜアプトイド ゲームズを続ける必要があるのでしょうか？</string>
+  <string name="apkfy_aptoide_games_advantages_title">Aptoide Gamesを残す理由は？</string>
   <string name="apkfy_aptoide_games_advantage_updates"><![CDATA[最新情報を入手 <1>%1$s</1>最新情報をいち早く入手]]></string>
   <string name="apkfy_aptoide_games_advantage_safety">安全で検証済みのAPK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">ログイン不要</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[アプトイドのゲームがない？<1>ロブロックスのアップデートもありません。</1>]]></string>
-  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">アプトイド ゲームを継続してご利用ください - 最新のアップデートを最速で入手し、いち早くプレイできます。</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Gamesがない？<1>Robloxのアップデートもありません。</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide Gamesを残しておけば、アップデートをいち早く入手して、いち早くプレイできます。</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">たった10MB。ほとんど気になりません。</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Aptoide Walletで支払い</string>
   <string name="iap_appc_2_body" comment="it_ll_be_installed_automatically_and_you_ll_g">自動的にインストールされ、すべての購入にボーナスがつきます</string>
@@ -292,7 +292,7 @@
   <string name="update_auto_update_slider">ゲームを自動的にアップデート</string>
   <string name="update_update_all_button">すべてアップデート</string>
   <string name="update_aptoide_games_title">新しいバージョンをご利用いただけます</string>
-  <string name="update_aptoide_games_body">Aptoide ゲームを最新バージョンに更新して、最高のゲーム体験をお楽しみください。</string>
+  <string name="update_aptoide_games_body">Aptoide Gamesを最新バージョンに更新して、最高のゲーム発見体験を引き続きお楽しみください。</string>
   <string name="update_aptoide_games_update_close_body">Aptoide Gamesはアップデートのために終了します。再度開いてください！</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%sのゲームのアップデートが可能です</item>
@@ -358,7 +358,7 @@
   <string name="apkfy_multi_install_intro_1">このゲームをインストールしますか？</string>
   <string name="apkfy_multi_install_intro_2">Robloxプレイヤーに人気</string>
   <string name="apkfy_multi_install_intro_3">Robloxをプレイしている人たちは、これらもインストールしています</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoideゲームで最もプレイされているゲーム</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Gamesで最もプレイされているゲーム</string>
   <string name="apkfy_multi_install_highlighted_game_short">トッププレイ</string>
   <string name="apkfy_multi_install_auto_open">インストールが完了すると自動的に開きます。</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -409,7 +409,7 @@
   <string name="play_and_earn_your_level_title">あなたのレベル</string>
   <string name="play_and_earn_your_units_title">あなたのユニット</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">アプトイド・バランス</string>
+  <string name="play_and_earn_aptoide_balance_title">Aptoide残高</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">新しいゲームをプレイして報酬を獲得しよう！</string>
   <string name="play_and_earn_earning_now_title">今すぐ稼ぐ</string>
   <string name="play_and_earn_missions_title">ミッション</string>

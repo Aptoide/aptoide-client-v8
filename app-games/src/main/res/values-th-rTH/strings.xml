@@ -19,12 +19,12 @@
   <string name="settings_feedback_button">ส่งฟี๊ดแบ็ค</string>
   <string name="settings_feedback_title">ส่งฟี๊ดแบ็ค</string>
   <string name="settings_legal_title">กฎหมาย</string>
-  <string name="settings_send_feedback_body">โปรดแจ้งให้เราทราบว่าคุณคิดอย่างไรเกี่ยวกับเกมส์ของ Aptoide!\n\u2022 ฟีเจอร์ใหม่ใดที่คุณอยากเห็น\n\u2022 คุณคิดว่าเราจะปรับปรุงได้อย่างไร</string>
+  <string name="settings_send_feedback_body">โปรดแจ้งให้เราทราบว่าคุณคิดอย่างไรเกี่ยวกับ Aptoide Games!\n\u2022 ฟีเจอร์ใหม่ใดที่คุณอยากเห็น\n\u2022 คุณคิดว่าเราจะปรับปรุงได้อย่างไร</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">คำบรรยาย(อย่างน้อย 50 อักขระ)</string>
   <string name="settings_storage_title">ล้างหน่วยความจำ</string>
   <string name="settings_storage_clear_cache_title">ล้างแคช</string>
   <string name="settings_storage_cache_size_title">ตั้งขนาดแคชสูงสุด (MB)</string>
-  <string name="settings_clear_cache_title">เคลียร์คลังเกมส์ใน Aptoide</string>
+  <string name="settings_clear_cache_title">ล้างพื้นที่จัดเก็บของ Aptoide Games</string>
   <string name="settings_clear_cache_body">คุณแน่ใจว่าคุณต้องการลบไอคอน รูปภาพ apk ดาวน์โหลด obb เว็ปเซอร์วิส ดาต้า ทั้งหมด…</string>
   <!-- MyGames -->
   <string name="my_games_empty">เราไม่พบเกมส์ใดๆ ที่ติดตั้งบนอุปกรณ์ของคุณ!</string>
@@ -166,8 +166,8 @@
   <string name="contact_support_title" comment="contact_support">ติดต่อฝ่ายสนับสนุน</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">โปรดให้รายละเอียดทั้งหมดแก่เรา:\n\u2022 ปัญหาเริ่มต้นเมื่อใด\n\u2022 คุณกำลังทำการซื้อเกมใด\n\nเมื่อคุณแตะส่ง แอปอีเมลของคุณจะเปิดขึ้น คุณสามารถแนบภาพหน้าจอหรือวิดีโอเกี่ยวกับปัญหานี้ได้เลย!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">คุณต้องการติดตั้งเกมส์นี้ไหม</string>
-  <string name="apkfy_whats_aptoide_games_title">เกมส์ Aptoide คืออะไร</string>
-  <string name="apkfy_install_body">รับเกมส์โปรดของคุณและอีกมากมายในแอปเกมส์ของแอป!</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games คืออะไร</string>
+  <string name="apkfy_install_body">รับเกมโปรดของคุณและอีกมากมายใน Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 เกมส์ยอดนิยมพร้อมการดูแลจัดการที่น่าทึ่ง\n\u2022 ไม่จำเป็นต้องเข้าสู่ระบบ!\n\u2022 โปรโมชั่นและรางวัลพิเศษในเกมส์ที่คุณชื่นชอบ</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">กำลังติดตั้ง</string>
@@ -179,7 +179,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">แอปที่ปลอดภัยและได้รับการตรวจสอบแล้ว</string>
   <string name="apkfy_aptoide_games_advantage_no_login">ไม่ต้องเข้าสู่ระบบ</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[ไม่มีเกม Aptoide?<1>ไม่มีการอัปเดต Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[ไม่มี Aptoide Games?<1>ไม่มีการอัปเดต Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">เก็บ Aptoide Games - รับอัปเดตก่อน เล่นก่อน</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">เพียง 10MB. คุณแทบไม่รู้สึกเลย.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">ชำระด้วย Aptoide Wallet</string>
@@ -291,8 +291,8 @@
   <string name="update_auto_update_slider">อัปเดตเกมโดยอัตโนมัติ</string>
   <string name="update_update_all_button">อัปเดตทั้งหมด</string>
   <string name="update_aptoide_games_title">เวอร์ชั่นใหม่มาแล้ว!</string>
-  <string name="update_aptoide_games_body">อัปเดตเกม Aptoide เป็นเวอร์ชันล่าสุดเพื่อเพลิดเพลินกับประสบการณ์การค้นพบเกมที่ดีที่สุดต่อไป</string>
-  <string name="update_aptoide_games_update_close_body">เกมส์ Aptoide จะปิดปรับปรุง แค่เปิดอีกครั้ง!</string>
+  <string name="update_aptoide_games_body">อัปเดต Aptoide Games เป็นเวอร์ชันล่าสุดเพื่อเพลิดเพลินกับประสบการณ์การค้นพบเกมที่ดีที่สุดต่อไป</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide Games จะปิดเพื่ออัปเดต แค่เปิดอีกครั้ง!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%s เกมสามารถอัปเดตได้</item>
   </plurals>
@@ -300,7 +300,7 @@
     <item quantity="other">คุณมีการอัปเดต %s ที่พร้อมใช้งาน</item>
   </plurals>
   <string name="update_notification_body">แตะที่นี่เพื่อติดตั้ง</string>
-  <string name="update_aptoide_games_update_notification">มีเกมส์ Aptoide เวอร์ชันใหม่แล้ว</string>
+  <string name="update_aptoide_games_update_notification">มี Aptoide Games เวอร์ชันใหม่แล้ว</string>
   <string name="update_available_vip_update_notification">%s : มีเวอร์ชันใหม่พร้อมใช้งาน</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -331,7 +331,7 @@
   <string name="promotional_new_notification_title">แอปที่คุณรอคอย!</string>
   <string name="promotional_new_notification_body">%sมีตอนนี้</string>
   <string name="promotional_new_active">คุณจะถูกแจ้งเมื่อมีพร้อม</string>
-  <string name="promotional_now_available_body">ตอนนี้มีที่ Apptoide!</string>
+  <string name="promotional_now_available_body">พร้อมให้ใช้งานแล้วใน Aptoide Games!</string>
   <string name="promotional_now_available_tag">มีในตอนนี้</string>
   <!-- Tags -->
   <string name="tag_for_you">สำหรับคุณ</string>
@@ -357,7 +357,7 @@
   <string name="apkfy_multi_install_intro_1">คุณต้องการติดตั้งเกมนี้หรือไม่</string>
   <string name="apkfy_multi_install_intro_2">ได้รับความนิยมในหมู่ผู้เล่น Roblox</string>
   <string name="apkfy_multi_install_intro_3">ผู้ที่เล่น Roblox ก็กำลังติดตั้งสิ่งเหล่านี้เช่นกัน</string>
-  <string name="apkfy_multi_install_highlighted_game">เกมยอดนิยมบน Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">เกมยอดนิยมบน Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">เล่นมากที่สุด</string>
   <string name="apkfy_multi_install_auto_open">เปิดโดยอัตโนมัติเมื่อการติดตั้งเสร็จสมบูรณ์</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">بازی‌های Aptoide</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">بازی‌ها</string>
   <string name="categories">دسته‌ها</string>
@@ -19,7 +19,7 @@
   <string name="settings_feedback_button">تجربه شما از اپ‌توید</string>
   <string name="settings_feedback_title">ارسال بازخورد</string>
   <string name="settings_legal_title">قانونی</string>
-  <string name="settings_send_feedback_body">به ما بگویید که درباره بازی‌های Aptoide چه فکر می‌کنید!\n\u2022 آیا می‌خواهید ویژگی جدیدی ببینید؟\n\u2022 چگونه می‌توانیم خود را تقویت کنیم؟</string>
+  <string name="settings_send_feedback_body">به ما بگویید که درباره Aptoide Games چه فکر می‌کنید!\n\u2022 آیا می‌خواهید ویژگی جدیدی ببینید؟\n\u2022 چگونه می‌توانیم بهتر شویم؟</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">توضیحات (حداقل ۵۰ حرف)</string>
   <string name="settings_storage_title">حافظه</string>
   <string name="settings_storage_clear_cache_title">پاک کردن حافظه موقت</string>

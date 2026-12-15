@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Turvalliset ja vahvistetut APK-tiedostot</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Kirjautumista ei tarvita</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Ei Aptoide-pelejä? <1>Ei Roblox-päivityksiä.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Ei Aptoide Gamesia? <1>Ei Roblox-päivityksiä.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Säilytä Aptoide Games - saat päivitykset ensimmäisenä, pelaa ensimmäisenä.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Vain 10 Mt. Et edes huomaa sitä.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Maksaminen Aptoide-lompakolla</string>
@@ -369,7 +369,7 @@
   <string name="apkfy_multi_install_intro_1">Haluatko asentaa tämän pelin?</string>
   <string name="apkfy_multi_install_intro_2">Suosittu Roblox-pelaajien keskuudessa</string>
   <string name="apkfy_multi_install_intro_3">Robloxia pelaavat ihmiset asentavat myös nämä</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide-pelien suosituimmat pelit</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Gamesissa pelatuimmat pelit</string>
   <string name="apkfy_multi_install_highlighted_game_short">Suosituimmat</string>
   <string name="apkfy_multi_install_auto_open">Avautuu automaattisesti, kun asennus on valmis.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->

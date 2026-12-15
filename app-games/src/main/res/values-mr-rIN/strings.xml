@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Aptoide खेळ</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">खेळ</string>
   <string name="categories">श्रेणी</string>
@@ -19,12 +19,12 @@
   <string name="settings_feedback_button">प्रतिसाद पाठवा</string>
   <string name="settings_feedback_title">प्रतिसाद पाठवा</string>
   <string name="settings_legal_title">कायदेशीर</string>
-  <string name="settings_send_feedback_body">आपणांस Aptoide गेम्सबद्दल काय वाटते ते आम्हांस सांगा!\n\u2022 नविन काही वैशिष्ट्ये हवीत का?\n\u2022 आम्ही काय सुधारणा कराव्यात?</string>
+  <string name="settings_send_feedback_body">आपणांस Aptoide Games बद्दल काय वाटते ते आम्हांस सांगा!\n\u2022 नविन काही वैशिष्ट्ये हवीत का?\n\u2022 आम्ही काय सुधारणा कराव्यात?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">विवरण (किमान ५० अक्षरे)</string>
   <string name="settings_storage_title">साठवण</string>
   <string name="settings_storage_clear_cache_title">कॅश साफ करा</string>
   <string name="settings_storage_cache_size_title">कॅशचे कमाल माप (एमबी) ठरवा</string>
-  <string name="settings_clear_cache_title">Aptoide खेळांची साठवण साफ करा</string>
+  <string name="settings_clear_cache_title">Aptoide Games ची साठवण साफ करा</string>
   <string name="settings_clear_cache_body">सगळी आयकॉन्स, चित्र, एपीके डाऊनलोडस्, ओबीबी, वेबसेवेचा डेटा नक्की मिटवायचाय...</string>
   <!-- MyGames -->
   <string name="my_games_empty">आपल्या डिव्हाईसवर आम्हांस कोणतेही इंस्टॉल केलेले खेळ सापडले नाहीत!</string>
@@ -96,7 +96,7 @@
   <string name="waiting_for_connection">कनेक्शनसाठी थांबलो आहे</string>
   <string name="wait_for_wifi_button">वायफायसाठी थांबलो आहे</string>
   <string name="continue_button">चालू ठेवा</string>
-  <string name="error_install_permissions_body"><![CDATA[अॅप्स इंस्टॉल करण्यासाठी कृपया सेटिंग्जमधुन <1>Aptoide खेळांना</1> परवानगी द्या!]]></string>
+  <string name="error_install_permissions_body"><![CDATA[अॅप्स इंस्टॉल करण्यासाठी कृपया सेटिंग्जमधुन <1>Aptoide Games</1> ला परवानगी द्या!]]></string>
   <string name="latest_title">नविनोत्तम</string>
   <string name="whats_new_title">नव काय आहे</string>
   <string name="not_now_button">आता नाही</string>
@@ -167,8 +167,8 @@
   <string name="contact_support_title" comment="contact_support">समर्थनाशी संपर्क साधा</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">कृपया आम्हांस सर्व तपशील द्या:\n\u2022 समस्या केव्हा सुरु झाली\n\u2022 आपण कोणत्या खेळात खरेदी करत होतात\n\nएकदा का आपण \'सेंड\' वर टॅप केलेत कि आपली ईमेल उघडेल. नंतर समस्येचा व्हिडीयो वा स्क्रीनशॉट जोडुन पाठवु शकता!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">आपणांस हा खेळ इंस्टॉल करायचा आहे का?</string>
-  <string name="apkfy_whats_aptoide_games_title">Aptoide खेळ काय आहेत?</string>
-  <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide खेळांमध्ये!</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games काय आहे?</string>
+  <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide Games मध्ये!</string>
   <string name="apkfy_install_bullet_points">\u2022 उच्चीच्या खेळांसह अमेझिंग क्युरेशन.\u2022 लॉगइनची गरज नाही!\u2022 आपल्या आवडत्या खेळात विशेष प्रमोशन्स आणि बक्षिसे.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">इंस्टॉल करत आहे</string>
@@ -281,7 +281,7 @@
   <string name="bonus_page_title_1">प्रत्येक खरेदीवर बोनस</string>
   <string name="bonus_page_body_1">%1$s ने चिन्हाकिंत खेळ शोधा, Aptoide वॉलेट इंस्टॉल करा आणि सर्व खरेदीवर %2$s%% पर्यंत बोनस मिळवा. नंतर मग आपण ह्या बोनसचा वापर करुन आपल्या आवडत्या खेळातील पुढील खरेदी करु शकता!</string>
   <string name="bonus_page_title_2">अधिक हवय?</string>
-  <string name="bonus_page_body_2"><![CDATA[Aptoide खेळांचे एक्स्क्लुझिव्ह प्रोमो कोड ठराविक खेळात वापरुन आपणांस अतिरिक्त <1>%s%% बोनस</1> मिळू शकतो. येत रहा आणि आपणांस\सूचना पाठविली जाईल!]]></string>
+  <string name="bonus_page_body_2"><![CDATA[Aptoide Games चा एक्स्क्लुझिव्ह प्रोमो कोड ठराविक खेळात वापरुन आपणांस अतिरिक्त <1>%s%% बोनस</1> मिळू शकतो. येत रहा आणि आपणांस सूचना पाठविली जाईल!]]></string>
   <!-- Promo Code -->
   <string name="promo_code_install_wallet_banner_title">प्रत्येक खरेदीवर %s%% पर्यंत बोनस</string>
   <string name="promo_code_install_wallet_banner_body">Aptoide वॉलेट वापरुन अॅपमधील खरेदी करा आणि बक्षिस मिळवा.</string>
@@ -301,8 +301,8 @@
   <string name="update_auto_update_slider">खेळ आपोआप अद्यतनित होऊ द्यात</string>
   <string name="update_update_all_button">सर्व अपडेट करा</string>
   <string name="update_aptoide_games_title">नविन आवृत्ती उपलब्ध आहे!</string>
-  <string name="update_aptoide_games_body">सर्वोत्कृष्ट खेळ शोधानुभवासाठी Aptoide खेळांना नविनोत्तम आवृत्तीत अद्यतनित करा.</string>
-  <string name="update_aptoide_games_update_close_body">अद्यतन Aptoide खेळ बंद करेल. फक्त पुन्हा चालू करा!</string>
+  <string name="update_aptoide_games_body">सर्वोत्कृष्ट खेळ शोधानुभवासाठी Aptoide Games नविनोत्तम आवृत्तीत अद्यतनित करा.</string>
+  <string name="update_aptoide_games_update_close_body">अद्यतनासाठी Aptoide Games बंद होईल. फक्त पुन्हा चालू करा!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="one">%s game can be updated</item>
     <item quantity="other">%s खेळ अद्यतनित केले जाऊ शकतात</item>
@@ -312,7 +312,7 @@
     <item quantity="other">%s अद्यतन उपलब्ध आहेत</item>
   </plurals>
   <string name="update_notification_body">इंस्टॉल करण्यासाठी इथे टॅप करा .</string>
-  <string name="update_aptoide_games_update_notification">Aptoide खेळांची नविन आवृत्ती आली आहे.</string>
+  <string name="update_aptoide_games_update_notification">Aptoide Games ची नविन आवृत्ती आली आहे.</string>
   <string name="update_available_vip_update_notification">%s : New version available</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -343,7 +343,7 @@
   <string name="promotional_new_notification_title">आपण ज्यासाठी थांबलायत ते अॅप!</string>
   <string name="promotional_new_notification_body">%s आता उपलब्ध आहे.</string>
   <string name="promotional_new_active">जेव्हा उपलब्ध असेल तेव्हा आपल्याला सूचना मिळेल.</string>
-  <string name="promotional_now_available_body">आता Aptoide खेळांमध्येही उपलब्ध!</string>
+  <string name="promotional_now_available_body">आता Aptoide Games मध्ये उपलब्ध!</string>
   <string name="promotional_now_available_tag">आता उपलब्ध</string>
   <!-- Tags -->
   <string name="tag_for_you">आपल्याचसाठी</string>

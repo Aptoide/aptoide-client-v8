@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APKs seguros e verificados</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Não é necessário fazer login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Sem jogos Aptoide? <1>Sem atualizações do Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Sem Aptoide Games? <1>Sem atualizações do Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Mantenha o Aptoide Games - receba atualizações em primeira mão e jogue antes de todo mundo.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Apenas 10 MB. Você nem vai perceber.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Pagar com a Aptoide Wallet</string>

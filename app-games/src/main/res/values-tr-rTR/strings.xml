@@ -180,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Güvenli ve doğrulanmış APK\'lar</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Giriş gerekmez</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Oyunları Yok mu? <1>Roblox güncellemeleri yok.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoide Games yok mu? <1>Roblox güncellemeleri de yok.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoide Games\'i saklayın - güncellemeleri ilk siz alın, ilk siz oynayın.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Sadece 10 MB. Farkına bile varmayacaksınız.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Aptoide Wallet ile öde</string>
@@ -369,7 +369,7 @@
   <string name="apkfy_multi_install_intro_1">Bu oyunu yüklemek ister misiniz?</string>
   <string name="apkfy_multi_install_intro_2">Roblox oyuncuları arasında popüler</string>
   <string name="apkfy_multi_install_intro_3">Roblox oynayan kişiler de bunları yüklüyor</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide\'de En Çok Oynanan Oyunlar</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Games\'te En Çok Oynananlar</string>
   <string name="apkfy_multi_install_highlighted_game_short">En Çok Oynananlar</string>
   <string name="apkfy_multi_install_auto_open">Kurulum tamamlandığında otomatik olarak açılır.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -444,7 +444,7 @@
   <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Google mağazasının dışında para kazanmak zordur. <1>Oyun oynanışını doğrulayabilmemiz</1> ve <2>ödülleri cüzdanınıza gönderebilmemiz</2> için bu izinleri verin.]]></string>
   <string name="play_and_earn_permissions_restricted_settings_title">Kısıtlı Ayarlara İzin Ver</string>
   <string name="play_and_earn_permissions_restricted_settings_body">Google düğmeyi gizler. Bir sonraki ekranda:</string>
-  <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide Oyunları → ⋮ → Kısıtlı ayarlara izin ver</string>
+  <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide Games → ⋮ → Kısıtlı ayarlara izin ver</string>
   <string name="play_and_earn_permissions_screenshot_description">Kısıtlı ayarların konumunu gösteren ekran görüntüsü</string>
   <string name="play_and_earn_permissions_final_permissions_title">Son İzinler</string>
   <string name="play_and_earn_permissions_display_over_apps">\'Diğer uygulamaların üzerinde göster\' seçeneğini etkinleştirin</string>

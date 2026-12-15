@@ -181,7 +181,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK-uri sigure și verificate</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Nu este necesară autentificarea</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nu ai jocuri Aptoide? <1>Nu ai actualizări Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nu ai Aptoide Games? <1>Nu ai actualizări Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Păstrați Aptoide Games - primiți actualizări în premieră, jucați în premieră.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Doar 10 MB. Nici nu o să simți.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Plătește cu Aptoide Wallet</string>

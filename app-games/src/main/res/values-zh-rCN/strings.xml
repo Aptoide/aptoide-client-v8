@@ -24,7 +24,7 @@
   <string name="settings_storage_title">存储空间</string>
   <string name="settings_storage_clear_cache_title">清除缓存</string>
   <string name="settings_storage_cache_size_title">设置最大缓存大小 (MB)</string>
-  <string name="settings_clear_cache_title">清除 Aptoide 游戏存储空间</string>
+  <string name="settings_clear_cache_title">清除 Aptoide Games 存储空间</string>
   <string name="settings_clear_cache_body">您是否确定要删除所有图标、图像、已下载 apk、obb文件、Web服务数据……</string>
   <!-- MyGames -->
   <string name="my_games_empty">我们在您的设备上找不到任何安装的游戏！</string>
@@ -179,7 +179,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">安全且经过验证的APK文件</string>
   <string name="apkfy_aptoide_games_advantage_no_login">无需登录</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[没有Aptoide游戏？<1>没有Roblox更新。</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[没有 Aptoide Games？<1>就没有 Roblox 更新。</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">保留Aptoide Games - 优先获取更新，抢先体验。</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">仅需10MB。您几乎感觉不到。</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">使用 Aptoide Wallet 付款</string>
@@ -357,7 +357,7 @@
   <string name="apkfy_multi_install_intro_1">您要安装这款游戏吗？</string>
   <string name="apkfy_multi_install_intro_2">深受Roblox玩家欢迎</string>
   <string name="apkfy_multi_install_intro_3">玩Roblox的人也在安装这些</string>
-  <string name="apkfy_multi_install_highlighted_game">Aptoide游戏平台热门榜单</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoide Games 热门游戏榜</string>
   <string name="apkfy_multi_install_highlighted_game_short">热门播放</string>
   <string name="apkfy_multi_install_auto_open">安装完成后自动打开。</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -432,7 +432,7 @@
   <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[在谷歌商店外获取收益存在风险。请授予这些权限，以便我们<1>验证游戏进度</1>并将<2>奖励发送至您的钱包</2>。]]></string>
   <string name="play_and_earn_permissions_restricted_settings_title">允许受限设置</string>
   <string name="play_and_earn_permissions_restricted_settings_body">谷歌隐藏了按钮。在下一屏幕：</string>
-  <string name="play_and_earn_permissions_settings_path">设置 → 应用 → Aptoide 游戏 → ⋮ → 允许受限设置</string>
+  <string name="play_and_earn_permissions_settings_path">设置 → 应用 → Aptoide Games → ⋮ → 允许受限设置</string>
   <string name="play_and_earn_permissions_screenshot_description">显示受限设置位置的屏幕截图</string>
   <string name="play_and_earn_permissions_final_permissions_title">最终权限</string>
   <string name="play_and_earn_permissions_display_over_apps">允许“显示在其他应用之上”</string>
