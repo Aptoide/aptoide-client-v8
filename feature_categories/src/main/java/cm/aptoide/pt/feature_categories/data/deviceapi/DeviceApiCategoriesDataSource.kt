@@ -56,7 +56,7 @@ fun CategoryResponse.toCategory(): Category? {
     id = slug.hashCode().toLong(),
     name = slug,
     title = title?.takeIf { it.isNotBlank() } ?: slug,
-    parent = parent?.takeIf { it.isNotBlank() },
+    parent = parent?.takeIf { SLUG.matches(it) },
     appCount = appCount,
   )
 }

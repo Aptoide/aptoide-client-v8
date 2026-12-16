@@ -235,6 +235,23 @@ internal class DeviceApiCategoriesDataSourceTest {
   }
 
   @Test
+  fun `A parent that is no plain name reads as unknown`() = coScenario { scope ->
+    m Given "a catalog whose categories name parents that could not be browsed by"
+    val service = FakeCategoriesService(
+      listOf("", " ", "Games", "a/b").mapIndexed { index, parent ->
+        CategoryResponse(slug = "game_$index", title = "Game", parent = parent, appCount = 1)
+      }
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each is kept, without a parent"
+    assertEquals(listOf<String?>(null, null, null, null), categories.map { it.parent })
+  }
+
+  @Test
   fun `An answer without categories reads as none`() = coScenario { scope ->
     m Given "a service answering with no list at all"
     val dataSource = dataSource(FakeCategoriesService(categories = null), scope)

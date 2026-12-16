@@ -30,9 +30,9 @@ import java.time.format.DateTimeFormatter
  * is addressed by its package; no store flags; no campaigns. Null when there is no package
  * name, as nothing could be done with such an app.
  *
- * Size and version name are those of the newest published build, which the details of the
- * app may differ from; where the service does not have them (search results and some
- * listings today) they stay unknown: no size and no version name, as before.
+ * Size and version name are those of the newest published build; the details may report
+ * another build, the one resolved for the device. Where the service does not have them
+ * (search results and some listings today) they stay unknown: no size and no version name.
  *
  * [storeName] is the store this build reads, which is what install analytics report.
  */
@@ -85,7 +85,7 @@ fun deviceApiSummaryApp(
     pRating = rating,
     downloads = downloads,
     pDownloads = downloads,
-    versionName = versionName.orEmpty(),
+    versionName = versionName?.takeIf { it.isNotBlank() }.orEmpty(),
     versionCode = 0,
     featureGraphic = featureGraphic.orEmpty(),
     isAppCoins = isAppCoins,
@@ -107,8 +107,9 @@ fun deviceApiSummaryApp(
     email = null,
     privacyPolicy = null,
     permissions = null,
-    // No size reads as unknown, which rows and the app view hide; it is no file to install
-    file = File(md5 = "", size = sizeBytes ?: 0L, path = "", path_alt = ""),
+    // The size of the newest build, for what reads App.appSize; it is no file to install.
+    // None, or one that is zero or less, reads as unknown, which the app view hides
+    file = File(md5 = "", size = sizeBytes?.takeIf { it > 0 } ?: 0L, path = "", path_alt = ""),
     aab = null,
     obb = null,
     bdsFlags = null,
@@ -188,14 +189,15 @@ fun AppResponse.toApp(storeName: String): App? {
 /**
  * The category an app is listed under, named by its slug as categories are browsed by it.
  * Null when the slug is not a plain identifier, as nothing could be browsed by it; a blank
- * title gives way to the slug, and the parent stays unknown when the service does not say.
+ * title gives way to the slug, and the parent stays unknown when the service does not say or
+ * says what is no plain identifier either.
  */
 internal fun AppCategoryResponse.toCatalogCategory(): AppCatalogCategory? {
   val slug = slug?.takeIf { it.matches(A_SLUG) } ?: return null
   return AppCatalogCategory(
     name = slug,
     title = title?.takeIf { it.isNotBlank() } ?: slug,
-    parent = parent?.takeIf { it.isNotBlank() },
+    parent = parent?.takeIf { it.matches(A_SLUG) },
   )
 }
 
