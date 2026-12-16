@@ -1,0 +1,347 @@
+package com.aptoide.android.aptoidegames.search.presentation
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
+import cm.aptoide.pt.extensions.PreviewAll
+import cm.aptoide.pt.extensions.formatDownloads
+import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_search.presentation.SearchUiState
+import com.aptoide.android.aptoidegames.AptoideAsyncImage
+import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
+import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
+import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
+import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
+import com.aptoide.android.aptoidegames.feature_rtb.data.randomRTBApp
+import com.aptoide.android.aptoidegames.installer.presentation.AppIconWProgress
+import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
+import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
+import com.aptoide.android.aptoidegames.paging.moreRow
+import com.aptoide.android.aptoidegames.paging.moreRowItem
+import com.aptoide.android.aptoidegames.theme.AGTypography
+import com.aptoide.android.aptoidegames.theme.AptoideTheme
+import com.aptoide.android.aptoidegames.theme.FixedColors
+import com.aptoide.android.aptoidegames.theme.Palette
+import com.aptoide.android.aptoidegames.theme.SponsoredResultShape
+import java.util.Locale
+
+/**
+ * The results of the match_first arm of [searchTop]: the dominant match on top as a card, the
+ * sponsored result right below it as a compact row, then the other results as today. With no
+ * dominant match, the sponsored row comes first and the results follow as the server sent
+ * them.
+ *
+ * Only the first page of results decides the match: a page read later never moves the list
+ * under the user's finger.
+ *
+ * @param onItemClick a result was clicked: its position on screen among the results (the
+ *   match is the first), the result, and whether there is a dominant match on top.
+ */
+@Composable
+internal fun MatchFirstSearchResultsView(
+  results: SearchUiState.Results,
+  searchValue: String,
+  onItemClick: (Int, App, Boolean) -> Unit,
+  onItemInstallStarted: (App) -> Unit,
+  sponsoredApp: RTBApp?,
+  onLoadMore: () -> Unit,
+  navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val searchResults = results.searchResults
+  val firstPage by rememberSaveable(searchValue) { mutableIntStateOf(searchResults.size) }
+  val top = remember(searchResults, searchValue, firstPage) {
+    searchResults.searchTop(searchValue, firstPage) { it.asSearchCandidate() }
+  }
+  val dominant = top.dominant
+  val below = if (dominant != null) 1 else 0
+
+  LazyColumn(
+    state = rememberSearchResultsListState(results, onLoadMore),
+    modifier = modifier.padding(start = 16.dp, end = 16.dp),
+    contentPadding = PaddingValues(bottom = 72.dp),
+  ) {
+    if (dominant != null) {
+      item(key = "dominant_match") {
+        DominantMatchCard(
+          app = dominant,
+          onClick = { onItemClick(0, dominant, true) },
+          onInstallStarted = { onItemInstallStarted(dominant) },
+        )
+      }
+    }
+    if (sponsoredApp != null) {
+      item(key = "sponsored") {
+        SponsoredSearchResult(sponsoredApp = sponsoredApp, navigate = navigate) { onClick ->
+          SearchSponsoredRow(
+            rtbApp = sponsoredApp,
+            onClick = onClick,
+          )
+        }
+      }
+    }
+    itemsIndexed(items = top.rest) { index, app ->
+      SearchResultItem(
+        app = app,
+        large = false,
+        onClick = { onItemClick(index + below, app, dominant != null) },
+        onInstallStarted = { onItemInstallStarted(app) },
+      )
+    }
+    moreRowItem(
+      row = moreRow(results.loadingMore, results.loadMoreFailed),
+      onRetry = onLoadMore,
+    )
+  }
+}
+
+/**
+ * The result the user was looking for, as a card: its icon, its name, what is known of it,
+ * and an install button as wide as the card, the one the rows below have.
+ */
+@Composable
+internal fun DominantMatchCard(
+  app: App,
+  onClick: () -> Unit,
+  onInstallStarted: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  Column(
+    modifier = modifier
+      .clickable(onClick = onClick)
+      .fillMaxWidth()
+      .padding(top = 16.dp, bottom = 16.dp),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Box(contentAlignment = Alignment.TopEnd) {
+        AppIconWProgress(
+          app = app,
+          contentDescription = null,
+          modifier = Modifier.size(80.dp),
+        )
+        if (app.isAppCoins) {
+          Image(
+            imageVector = getBonusIconRight(
+              iconColor = Palette.Primary,
+              outlineColor = FixedColors.Dark,
+              backgroundColor = Palette.Secondary
+            ),
+            contentDescription = null,
+            modifier = Modifier.size(32.dp),
+          )
+        }
+      }
+      Column(
+        modifier = Modifier
+          .padding(start = 16.dp)
+          .weight(1f),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Text(
+          text = app.name,
+          style = AGTypography.InputsL,
+          color = Palette.White,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+        )
+        MatchCardFactsLine(facts = app.matchCardFacts())
+      }
+    }
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(top = 16.dp),
+    ) {
+      InstallViewShort(
+        app = app,
+        onInstallStarted = onInstallStarted,
+        onNavigateToAppView = onClick.reportingCampaignClick(app),
+        modifier = Modifier.fillMaxWidth(),
+      )
+    }
+  }
+}
+
+@Composable
+private fun MatchCardFactsLine(facts: MatchCardFacts) {
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    facts.rating?.let {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Image(
+          imageVector = getRatingStar(Palette.GreyLight),
+          contentDescription = null,
+          modifier = Modifier
+            .padding(end = 2.dp)
+            .size(12.dp),
+        )
+        Text(
+          text = String.format(Locale.US, "%.1f", it),
+          style = AGTypography.InputsXS,
+          color = Palette.GreyLight,
+          maxLines = 1,
+        )
+      }
+    }
+    facts.downloads?.let {
+      Text(
+        text = stringResource(R.string.downloads_number_title, it.formatDownloads()),
+        style = AGTypography.InputsXS,
+        color = Palette.GreyLight,
+        maxLines = 1,
+      )
+    }
+    facts.size?.let {
+      Text(
+        text = TextFormatter.formatBytes(it),
+        style = AGTypography.InputsXS,
+        color = Palette.GreyLight,
+        maxLines = 1,
+      )
+    }
+    if (facts.bonus) {
+      Text(
+        text = stringResource(R.string.tag_bonus),
+        style = AGTypography.InputsXS,
+        color = Palette.Primary,
+        maxLines = 1,
+      )
+    }
+  }
+}
+
+/**
+ * The sponsored result as a row of the list: 64 dp, outlined, labelled as sponsored. Its
+ * button is a label, as on today's banner: it installs nothing, and the whole row opens what
+ * the banner opens.
+ */
+@Composable
+internal fun SearchSponsoredRow(
+  rtbApp: RTBApp,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val app = rtbApp.app
+  val sponsored = stringResource(R.string.search_sponsored_label)
+  val opens = stringResource(R.string.search_sponsored_install)
+  Box(
+    modifier = modifier
+      .fillMaxWidth()
+      .height(64.dp)
+      .clip(SponsoredResultShape)
+      .border(width = 1.dp, color = Palette.GreyDark, shape = SponsoredResultShape)
+      .clearAndSetSemantics {
+        contentDescription = "$sponsored, ${app.name}"
+        role = Role.Button
+        onClick(label = opens) {
+          onClick()
+          true
+        }
+      },
+  ) {
+    Row(
+      modifier = Modifier
+        .matchParentSize()
+        .padding(horizontal = 12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Box(contentAlignment = Alignment.TopEnd) {
+        AptoideAsyncImage(
+          modifier = Modifier.size(40.dp),
+          data = app.icon,
+          contentDescription = null,
+        )
+        if (app.isAppCoins) {
+          Image(
+            imageVector = getBonusIconRight(
+              iconColor = Palette.Primary,
+              outlineColor = FixedColors.Dark,
+              backgroundColor = Palette.Secondary
+            ),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+          )
+        }
+      }
+      Column(
+        modifier = Modifier
+          .padding(horizontal = 12.dp)
+          .weight(1f),
+      ) {
+        Text(
+          text = sponsored,
+          style = AGTypography.InputsXXS,
+          color = Palette.GreyLight,
+          maxLines = 1,
+        )
+        Text(
+          text = app.name,
+          style = AGTypography.DescriptionGames,
+          color = Palette.White,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
+      PrimarySmallButton(onClick = onClick, title = opens)
+    }
+    // The whole row is the one thing to tap, its button included
+    Box(
+      modifier = Modifier
+        .matchParentSize()
+        .clickable(onClick = onClick)
+    )
+  }
+}
+
+@PreviewAll
+@Composable
+private fun DominantMatchCardPreview() {
+  AptoideTheme(darkTheme = isSystemInDarkTheme()) {
+    DominantMatchCard(app = randomApp, onClick = {}, onInstallStarted = {})
+  }
+}
+
+@PreviewAll
+@Composable
+private fun SearchSponsoredRowPreview() {
+  AptoideTheme(darkTheme = isSystemInDarkTheme()) {
+    SearchSponsoredRow(rtbApp = randomRTBApp, onClick = {})
+  }
+}

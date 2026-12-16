@@ -61,10 +61,21 @@ internal data class Assignment(
 }
 
 /**
+ * The top of the search results: today's sponsored banner above the results (banner), or the
+ * result the user was looking for first, as a card, with the sponsored result as a compact
+ * row below it (match_first).
+ */
+internal val searchTop = Experiment(
+  key = "search_top",
+  arms = listOf("banner", "match_first"),
+  control = "banner",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = emptyList()
+internal val declaredExperiments: List<Experiment> = listOf(searchTop)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per

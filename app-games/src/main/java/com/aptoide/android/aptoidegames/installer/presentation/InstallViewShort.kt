@@ -58,6 +58,7 @@ fun InstallViewShort(
   cancelable: Boolean = true,
   prefetchPlayCatalog: Boolean = false,
   onNavigateToAppView: (() -> Unit)? = null,
+  modifier: Modifier = Modifier,
 ) {
   val installViewState = installViewStates(
     app = app,
@@ -68,6 +69,7 @@ fun InstallViewShort(
 
   InstallViewShortContent(
     installViewState = installViewState,
+    modifier = modifier,
     onOpen = onOpen,
     cancelable = cancelable,
     onNavigateToAppView = onNavigateToAppView,

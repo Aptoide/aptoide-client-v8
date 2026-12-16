@@ -14,3 +14,6 @@ internal val RewardBadgeShape: Shape = RectangleShape
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RectangleShape
+
+/** Outline of the compact sponsored result of a search, like the banner it stands for. */
+internal val SponsoredResultShape: Shape = RectangleShape

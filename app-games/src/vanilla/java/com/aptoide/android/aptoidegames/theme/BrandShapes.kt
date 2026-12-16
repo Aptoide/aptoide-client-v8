@@ -15,3 +15,6 @@ internal val RewardBadgeShape: Shape = RoundedCornerShape(8.dp)
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RoundedCornerShape(percent = 50)
+
+/** Outline of the compact sponsored result of a search, like the banner it stands for. */
+internal val SponsoredResultShape: Shape = RoundedCornerShape(16.dp)

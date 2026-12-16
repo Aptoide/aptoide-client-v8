@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
@@ -94,6 +95,8 @@ import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.drawables.icons.getSearch
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.searchTop
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsGridBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
@@ -267,7 +270,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               )
             }
           },
-          onItemClick = { index, app ->
+          onItemClick = { index, app, dominantMatch ->
             bundleAnalytics.sendAppPromoClick(
               app = app,
               analyticsContext = analyticsContext
@@ -276,9 +279,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               app = app,
               position = index,
               searchMeta = searchMeta,
-            )
-            navigateTo(
-              buildAppViewRoute(app).withItemPosition(index)
+              dominantMatch = dominantMatch,
             )
           },
           onItemInstallStarted = {},
@@ -323,7 +324,7 @@ fun SearchView(
   onRemoveSuggestion: (String) -> Unit,
   onSearchValueChanged: (String) -> Unit,
   onSearchQueryClick: () -> Unit,
-  onItemClick: (Int, App) -> Unit,
+  onItemClick: (position: Int, app: App, dominantMatch: Boolean?) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   onEmptyView: () -> Unit,
   onRetry: () -> Unit,
@@ -385,15 +386,44 @@ fun SearchView(
             onAskGameGenie = onAskGameGenie?.let { { it(GameGenieEntryPoint.SEARCH_EMPTY) } },
           )
         } else {
-          SearchResultsView(
-            results = uiState,
-            searchValue = searchValue,
-            onItemClick = onItemClick,
-            onItemInstallStarted = onItemInstallStarted,
-            sponsoredApp = sponsoredApp,
-            onLoadMore = onLoadMore,
+          // Until the arm is known, which only a first launch has to wait for, the screen
+          // goes on loading rather than show one arm and then the other
+          ExperimentSlot(
+            experiment = searchTop,
+            surface = "search_results",
             navigate = navigate,
-          )
+            placeholder = { LoadingView() },
+          ) { arm, navigateTo, seen ->
+            // A click is reported by the screen and opens the app through the slot, so that
+            // what is installed from there names the arm
+            val openResult = { position: Int, app: App, dominantMatch: Boolean? ->
+              onItemClick(position, app, dominantMatch)
+              navigateTo(buildAppViewRoute(app).withItemPosition(position))
+            }
+            when (arm) {
+              "match_first" -> MatchFirstSearchResultsView(
+                results = uiState,
+                searchValue = searchValue,
+                onItemClick = openResult,
+                onItemInstallStarted = onItemInstallStarted,
+                sponsoredApp = sponsoredApp,
+                onLoadMore = onLoadMore,
+                navigate = navigateTo,
+                modifier = seen,
+              )
+
+              else -> SearchResultsView(
+                results = uiState,
+                searchValue = searchValue,
+                onItemClick = { position, app -> openResult(position, app, null) },
+                onItemInstallStarted = onItemInstallStarted,
+                sponsoredApp = sponsoredApp,
+                onLoadMore = onLoadMore,
+                navigate = navigateTo,
+                modifier = seen,
+              )
+            }
+          }
         }
       }
     }
@@ -817,62 +847,19 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
   sponsoredApp: RTBApp? = null,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val searchResults = results.searchResults
-  val listState = rememberLazyListState()
-  val nearsItsEnd by rememberNearsItsEnd(listState)
-  // Run again whenever the results change, so that a page that landed with the end still
-  // near, having brought few results or a list started over, is followed by the next
-  LaunchedEffect(nearsItsEnd, results) {
-    if (results.asksForMore(nearsItsEnd)) onLoadMore()
-  }
 
   LazyColumn(
-    state = rememberBottomBarMenuScrollState(state = listState, route = searchRoute),
-    modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+    state = rememberSearchResultsListState(results, onLoadMore),
+    modifier = modifier.padding(start = 16.dp, end = 16.dp),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
     if (sponsoredApp != null) {
       item(key = "sponsored") {
-        OverrideAnalyticsBundleMeta(
-          bundleMeta = BundleMeta(
-            tag = "rtb-search-banner",
-            bundleSource = BundleSource.MANUAL.name
-          ),
-          navigate = navigate,
-        ) { rtbNavigate ->
-          WithUTM(
-            medium = "rtb",
-            campaign = "regular",
-            content = "search",
-            navigate = rtbNavigate,
-            shouldSendClickEvents = true
-          ) { utmNavigate ->
-            val clickHandler = rememberRTBAdClickHandler(
-              rtbAppsList = listOf(sponsoredApp),
-              navigate = utmNavigate,
-            )
-
-            val utmInfo = UTMContext.current
-            var hasSentImpression by rememberSaveable(sponsoredApp.app.packageName) {
-              mutableStateOf(false)
-            }
-            LaunchedEffect(sponsoredApp.app.packageName) {
-              if (!hasSentImpression) {
-                sponsoredApp.app.campaigns?.toAptoideMMPCampaign()
-                  ?.sendImpressionEvent(utmInfo, sponsoredApp.app.packageName)
-                hasSentImpression = true
-              }
-            }
-
-            SearchSponsoredBannerView(
-              rtbApp = sponsoredApp,
-              onClick = {
-                sponsoredApp.app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo)
-                clickHandler(sponsoredApp.app.packageName, 0)
-              },
-            )
-          }
+        SponsoredSearchResult(sponsoredApp = sponsoredApp, navigate = navigate) { onClick ->
+          SearchSponsoredBannerView(rtbApp = sponsoredApp, onClick = onClick)
         }
       }
     }
@@ -880,34 +867,117 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
     itemsIndexed(
       items = searchResults,
     ) { index, app ->
-      val openAppView = { onItemClick(index, app) }
-      val installViewShort: @Composable () -> Unit = {
-        InstallViewShort(
-          app,
-          onInstallStarted = { onItemInstallStarted(app) },
-          onNavigateToAppView = openAppView.reportingCampaignClick(app),
-        )
-      }
-      if (index == 0 && app.name.lowercase() == searchValue.lowercase()) {
-        LargeAppItem(
-          app = app,
-          onClick = openAppView
-        ) {
-          installViewShort()
-        }
-      } else {
-        AppItem(
-          app = app,
-          onClick = openAppView,
-        ) {
-          installViewShort()
-        }
-      }
+      SearchResultItem(
+        app = app,
+        large = index == 0 && app.name.lowercase() == searchValue.lowercase(),
+        onClick = { onItemClick(index, app) },
+        onInstallStarted = { onItemInstallStarted(app) },
+      )
     }
 
     moreRowItem(
       row = moreRow(results.loadingMore, results.loadMoreFailed),
       onRetry = onLoadMore,
     )
+  }
+}
+
+/**
+ * The state of a list of [results] that asks for the page after them as it nears its end.
+ */
+@Composable
+internal fun rememberSearchResultsListState(
+  results: SearchUiState.Results,
+  onLoadMore: () -> Unit,
+): LazyListState {
+  val listState = rememberLazyListState()
+  val nearsItsEnd by rememberNearsItsEnd(listState)
+  // Run again whenever the results change, so that a page that landed with the end still
+  // near, having brought few results or a list started over, is followed by the next
+  LaunchedEffect(nearsItsEnd, results) {
+    if (results.asksForMore(nearsItsEnd)) onLoadMore()
+  }
+  return rememberBottomBarMenuScrollState(state = listState, route = searchRoute)
+}
+
+/**
+ * The sponsored result of a search, drawn by [content] whatever its look: it is reported as
+ * the search banner, with its impression sent once and its click sent and handled, and the
+ * click opens what the ad says. [content] is given that click.
+ */
+@Composable
+internal fun SponsoredSearchResult(
+  sponsoredApp: RTBApp,
+  navigate: (String) -> Unit,
+  content: @Composable (onClick: () -> Unit) -> Unit,
+) {
+  OverrideAnalyticsBundleMeta(
+    bundleMeta = BundleMeta(
+      tag = "rtb-search-banner",
+      bundleSource = BundleSource.MANUAL.name
+    ),
+    navigate = navigate,
+  ) { rtbNavigate ->
+    WithUTM(
+      medium = "rtb",
+      campaign = "regular",
+      content = "search",
+      navigate = rtbNavigate,
+      shouldSendClickEvents = true
+    ) { utmNavigate ->
+      val clickHandler = rememberRTBAdClickHandler(
+        rtbAppsList = listOf(sponsoredApp),
+        navigate = utmNavigate,
+      )
+
+      val utmInfo = UTMContext.current
+      var hasSentImpression by rememberSaveable(sponsoredApp.app.packageName) {
+        mutableStateOf(false)
+      }
+      LaunchedEffect(sponsoredApp.app.packageName) {
+        if (!hasSentImpression) {
+          sponsoredApp.app.campaigns?.toAptoideMMPCampaign()
+            ?.sendImpressionEvent(utmInfo, sponsoredApp.app.packageName)
+          hasSentImpression = true
+        }
+      }
+
+      content {
+        sponsoredApp.app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo)
+        clickHandler(sponsoredApp.app.packageName, 0)
+      }
+    }
+  }
+}
+
+/** A result of the search as a row, or as a large card when [large], with its install. */
+@Composable
+internal fun SearchResultItem(
+  app: App,
+  large: Boolean,
+  onClick: () -> Unit,
+  onInstallStarted: () -> Unit,
+) {
+  val installViewShort: @Composable () -> Unit = {
+    InstallViewShort(
+      app,
+      onInstallStarted = onInstallStarted,
+      onNavigateToAppView = onClick.reportingCampaignClick(app),
+    )
+  }
+  if (large) {
+    LargeAppItem(
+      app = app,
+      onClick = onClick
+    ) {
+      installViewShort()
+    }
+  } else {
+    AppItem(
+      app = app,
+      onClick = onClick,
+    ) {
+      installViewShort()
+    }
   }
 }
