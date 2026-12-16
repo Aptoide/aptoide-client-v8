@@ -71,9 +71,9 @@ internal fun RTBSuggestedSectionContent(
   bundle: Bundle,
   look: HomeSuggestedLook,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
   onShowLoading: (Boolean) -> Unit = {},
-  modifier: Modifier = Modifier,
 ) {
   // The same view model as today's row: one request, whichever arm draws it
   val (uiState, _) = rememberRTBApps("home-bundle", bundle.timestamp)

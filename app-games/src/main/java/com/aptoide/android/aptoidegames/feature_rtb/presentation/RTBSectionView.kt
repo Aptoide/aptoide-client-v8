@@ -67,9 +67,9 @@ fun RTBSectionView(
 private fun RTBSectionViewContent(
   bundle: Bundle,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
   onShowLoading: (Boolean) -> Unit = {},
-  modifier: Modifier = Modifier,
 ) {
   val (uiState, _) = rememberRTBApps("home-bundle", bundle.timestamp)
 
