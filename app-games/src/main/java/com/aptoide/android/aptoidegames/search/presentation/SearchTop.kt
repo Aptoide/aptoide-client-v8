@@ -149,23 +149,39 @@ internal fun App.asSearchCandidate(): SearchCandidate = SearchCandidate(
   downloads = pDownloads.takeIf { showsDownloads && it > 0 }?.toLong(),
 )
 
-/** What the card of the dominant match says of it: each fact only when the result has it. */
+/**
+ * What the card of the dominant match says of it: each fact only when the result has it.
+ *
+ * @param art the address of the result's art, when the card shows art and the result has some.
+ */
 internal data class MatchCardFacts(
   val rating: Double?,
   val downloads: Int?,
   val size: Long?,
   val bonus: Boolean,
+  val developer: String?,
+  val art: String?,
 )
 
-/** The facts of this result's card. One it does not carry is null: never shown as a zero. */
-internal fun App.matchCardFacts(): MatchCardFacts = MatchCardFacts(
-  rating = pRating.avgRating.takeIf { showsRating && it > 0.0 },
-  downloads = pDownloads.takeIf { showsDownloads && it > 0 },
-  size = appSize.takeIf { showsSize && it > 0 },
-  bonus = isAppCoins,
-)
+/**
+ * The facts of this result's card. One it does not carry is null: never shown as a zero, an
+ * empty name or a broken picture.
+ *
+ * @param showsArt whether the card shows art at all: [MATCH_CARD_SHOWS_ART], by brand.
+ */
+internal fun App.matchCardFacts(showsArt: Boolean = MATCH_CARD_SHOWS_ART): MatchCardFacts =
+  MatchCardFacts(
+    rating = pRating.avgRating.takeIf { showsRating && it > 0.0 },
+    downloads = pDownloads.takeIf { showsDownloads && it > 0 },
+    size = appSize.takeIf { showsSize && it > 0 },
+    bonus = isAppCoins,
+    developer = developerName?.trim()?.takeIf { it.isNotEmpty() },
+    // A v7 result with no art carries the text "null" for its address
+    art = featureGraphic.trim().takeIf { showsArt && it.isNotEmpty() && it != NO_ART },
+  )
 
 private const val DOWNLOADS_FACTOR = 10
+private const val NO_ART = "null"
 private val LATIN_ACCENTS = '\u0300'..'\u036F'
 private val TRADE_MARKS = Regex("[™®©℠]")
 private val SPACES = Regex("\\s+")

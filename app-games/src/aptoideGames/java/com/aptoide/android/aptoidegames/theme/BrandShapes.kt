@@ -17,3 +17,6 @@ internal val ProgressBarShape: Shape = RectangleShape
 
 /** Outline of the compact sponsored result of a search, like the banner it stands for. */
 internal val SponsoredResultShape: Shape = RectangleShape
+
+/** Shape of the card of a search's dominant match, like the sponsored result below it. */
+internal val MatchCardShape: Shape = RectangleShape

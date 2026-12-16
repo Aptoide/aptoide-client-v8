@@ -397,12 +397,12 @@ internal class SearchTopTest {
     val bare = emptyApp.copy(origin = AppOrigin.DEVICE_API)
 
     m When "the facts of each card are read"
-    val fullFacts = full.matchCardFacts()
-    val bareFacts = bare.matchCardFacts()
+    val fullFacts = full.matchCardFacts(showsArt = true)
+    val bareFacts = bare.matchCardFacts(showsArt = true)
 
     m Then "the full one states each, the bare one none: never a zero"
-    assertEquals(MatchCardFacts(4.5, 1_000_000, 2_000_000L, true), fullFacts)
-    assertEquals(MatchCardFacts(null, null, null, false), bareFacts)
+    assertEquals(MatchCardFacts(4.5, 1_000_000, 2_000_000L, true, null, null), fullFacts)
+    assertEquals(MatchCardFacts(null, null, null, false, null, null), bareFacts)
   }
 
   @Test
@@ -411,9 +411,50 @@ internal class SearchTopTest {
     val app = emptyApp.copy(pDownloads = 10)
 
     m When "the facts of its card are read"
-    val facts = app.matchCardFacts()
+    val facts = app.matchCardFacts(showsArt = true)
 
     m Then "the rating and the size are left out"
-    assertEquals(MatchCardFacts(null, 10, null, false), facts)
+    assertEquals(MatchCardFacts(null, 10, null, false, null, null), facts)
+  }
+
+  @Test
+  fun `The card names the developer only when the result has one`() = scenario {
+    m Given "a result with a developer, one whose developer is spaces, and one with none"
+    val named = emptyApp.copy(developerName = " Moonton ")
+    val spaces = emptyApp.copy(developerName = "  ")
+    val none = emptyApp.copy(developerName = null)
+
+    m When "the facts of each card are read"
+    val developers = listOf(named, spaces, none)
+      .map { it.matchCardFacts(showsArt = true).developer }
+
+    m Then "only the first names one, without the spaces around it"
+    assertEquals(listOf("Moonton", null, null), developers)
+  }
+
+  @Test
+  fun `The card shows art only when the result has some`() = scenario {
+    m Given "results with art, with none, and a v7 result whose missing art reads null"
+    val art = "https://pool.img.aptoide.com/store/art_fgraphic.jpg"
+    val results = listOf(art, " $art ", "", " ", "null")
+      .map { emptyApp.copy(featureGraphic = it) }
+
+    m When "the facts of each card are read where the card shows art"
+    val arts = results.map { it.matchCardFacts(showsArt = true).art }
+
+    m Then "only those with an address have art to show, without the spaces around it"
+    assertEquals(listOf(art, art, null, null, null), arts)
+  }
+
+  @Test
+  fun `The card shows no art where the brand's card has none`() = scenario {
+    m Given "a result with art"
+    val app = emptyApp.copy(featureGraphic = "https://pool.img.aptoide.com/store/art_fgraphic.jpg")
+
+    m When "the facts of its card are read where the card shows no art"
+    val facts = app.matchCardFacts(showsArt = false)
+
+    m Then "there is no art to show"
+    assertEquals(null, facts.art)
   }
 }

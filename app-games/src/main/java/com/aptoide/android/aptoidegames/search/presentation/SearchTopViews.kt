@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.search.presentation
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,6 +42,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.feature_search.presentation.SearchUiState
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
+import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
@@ -55,9 +58,13 @@ import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
+import com.aptoide.android.aptoidegames.theme.MatchCardShape
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.theme.SponsoredResultShape
 import java.util.Locale
+
+// A third of the card's width or so: the art is a strip above the name, not a second screen
+private val MATCH_CARD_ART_HEIGHT = 120.dp
 
 /**
  * The results of the match_first arm of [searchTop]: the dominant match on top as a card, the
@@ -138,8 +145,11 @@ internal fun rememberSearchTop(results: List<App>, searchedText: String): Search
 }
 
 /**
- * The result the user was looking for, as a card: its icon, its name, what is known of it,
- * and an install button as wide as the card, the one the rows below have.
+ * The result the user was looking for, as a card: its art where the brand shows it and the
+ * result has some, its icon, its name, who makes it, what is known of it, and across the
+ * card the install button that the rows below have.
+ *
+ * @param facts what the card says of [app]: the result's own, except in a preview.
  */
 @Composable
 internal fun DominantMatchCard(
@@ -147,59 +157,83 @@ internal fun DominantMatchCard(
   onClick: () -> Unit,
   onInstallStarted: () -> Unit,
   modifier: Modifier = Modifier,
+  facts: MatchCardFacts = app.matchCardFacts(),
 ) {
   Column(
     modifier = modifier
-      .clickable(onClick = onClick)
+      .padding(top = 16.dp, bottom = 16.dp)
       .fillMaxWidth()
-      .padding(top = 16.dp, bottom = 16.dp),
+      .clip(MatchCardShape)
+      .background(Palette.GreyDark)
+      .clickable(onClick = onClick),
   ) {
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Box(contentAlignment = Alignment.TopEnd) {
-        AppIconWProgress(
-          app = app,
-          contentDescription = null,
-          modifier = Modifier.size(80.dp),
-        )
-        if (app.isAppCoins) {
-          Image(
-            imageVector = getBonusIconRight(
-              iconColor = Palette.Primary,
-              outlineColor = FixedColors.Dark,
-              backgroundColor = Palette.Secondary
-            ),
+    facts.art?.let {
+      AptoideFeatureGraphicImage(
+        modifier = Modifier
+          .fillMaxWidth()
+          .height(MATCH_CARD_ART_HEIGHT),
+        data = it,
+        contentDescription = null,
+      )
+    }
+    // The card keeps its margins when a download leaves it with no button to draw
+    Column(modifier = Modifier.padding(12.dp)) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Box(contentAlignment = Alignment.TopEnd) {
+          AppIconWProgress(
+            app = app,
             contentDescription = null,
-            modifier = Modifier.size(32.dp),
+            modifier = Modifier.size(64.dp),
           )
+          if (app.isAppCoins) {
+            Image(
+              imageVector = getBonusIconRight(
+                iconColor = Palette.Primary,
+                outlineColor = FixedColors.Dark,
+                backgroundColor = Palette.Secondary
+              ),
+              contentDescription = null,
+              modifier = Modifier.size(32.dp),
+            )
+          }
+        }
+        Column(
+          modifier = Modifier
+            .padding(start = 12.dp)
+            .weight(1f),
+          verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+          Text(
+            text = app.name,
+            style = AGTypography.InputsL,
+            color = Palette.White,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+          )
+          facts.developer?.let {
+            Text(
+              text = it,
+              style = AGTypography.InputsXS,
+              color = Palette.GreyLight,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+          MatchCardFactsLine(facts = facts)
         }
       }
-      Column(
+      InstallViewShort(
+        app = app,
+        onInstallStarted = onInstallStarted,
+        onNavigateToAppView = onClick.reportingCampaignClick(app),
         modifier = Modifier
-          .padding(start = 16.dp)
-          .weight(1f),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        Text(
-          text = app.name,
-          style = AGTypography.InputsL,
-          color = Palette.White,
-          maxLines = 2,
-          overflow = TextOverflow.Ellipsis,
-        )
-        MatchCardFactsLine(facts = app.matchCardFacts())
-      }
+          .padding(top = 12.dp)
+          .fillMaxWidth(),
+      )
     }
-    InstallViewShort(
-      app = app,
-      onInstallStarted = onInstallStarted,
-      onNavigateToAppView = onClick.reportingCampaignClick(app),
-      modifier = Modifier
-        .padding(top = 16.dp)
-        .fillMaxWidth(),
-    )
   }
 }
 
@@ -347,6 +381,19 @@ internal fun SearchSponsoredRow(
 private fun DominantMatchCardPreview() {
   AptoideTheme(darkTheme = isSystemInDarkTheme()) {
     DominantMatchCard(app = randomApp, onClick = {}, onInstallStarted = {})
+  }
+}
+
+@PreviewAll
+@Composable
+private fun DominantMatchCardBarePreview() {
+  AptoideTheme(darkTheme = isSystemInDarkTheme()) {
+    DominantMatchCard(
+      app = randomApp,
+      onClick = {},
+      onInstallStarted = {},
+      facts = MatchCardFacts(null, null, null, false, null, null),
+    )
   }
 }
 
