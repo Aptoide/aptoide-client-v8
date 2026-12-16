@@ -340,6 +340,7 @@
   <string name="tag_editorial">编辑精选</string>
   <string name="tag_categories">类别</string>
   <string name="tag_bonus">奖金</string>
+  <string name="bonus_tag_percentage">+%1$s%% 奖励</string>
   <string name="tag_rewards">奖励</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">喜欢玩Roblox吗？ 🔥</string>

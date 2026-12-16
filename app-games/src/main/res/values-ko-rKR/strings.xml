@@ -340,6 +340,7 @@
   <string name="tag_editorial">사설</string>
   <string name="tag_categories">카테고리</string>
   <string name="tag_bonus">보너스</string>
+  <string name="bonus_tag_percentage">+%1$s%% 보너스</string>
   <string name="tag_rewards">보상</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">로블록스 즐기고 계신가요? 🔥</string>

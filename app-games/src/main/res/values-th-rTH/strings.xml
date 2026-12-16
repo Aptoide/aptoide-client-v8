@@ -340,6 +340,7 @@
   <string name="tag_editorial">บรรณาธิการ</string>
   <string name="tag_categories">หมวดหมู่</string>
   <string name="tag_bonus">โบนัส</string>
+  <string name="bonus_tag_percentage">+%1$s%% โบนัส</string>
   <string name="tag_rewards">รางวัล</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">สนุกกับ Roblox ไหม? 🔥</string>

@@ -398,6 +398,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Categories</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Rewards</string>
 
   <!-- AB Test for roblox companion apps -->

@@ -340,6 +340,7 @@
   <string name="tag_editorial">အယ္ဒီတာ့အာေဘာ္</string>
   <string name="tag_categories">ကဏ္ဍများ</string>
   <string name="tag_bonus">ေဘာနပ္စ္</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">ဆုမ်ား</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
