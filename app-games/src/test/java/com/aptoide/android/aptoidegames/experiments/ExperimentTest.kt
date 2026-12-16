@@ -131,4 +131,46 @@ internal class ExperimentTest {
     m Then "it fails, so that a typo does not pass as control"
     assertThrows(IllegalArgumentException::class.java) { read() }
   }
+
+  @Test
+  fun `Two tests on one path fit in what Firebase keeps of a value`() = scenario {
+    m Given "two experiments with the longest key and arm an experiment may have"
+    val longest = "a".repeat(24)
+    val outer = Experiment(longest, listOf(longest, "control"), "control").tag(longest)
+    val inner = Experiment("b".repeat(24), listOf(longest, "control"), "control").tag(longest)
+
+    m When "both are reported on one event"
+    val reported = outer.withExperimentTag(inner)
+
+    m Then "the value is within the 100 characters Firebase keeps, and a longer name is refused"
+    assertTrue(reported.length <= 100)
+    assertThrows(IllegalArgumentException::class.java) {
+      Experiment("a".repeat(25), listOf("control", "columns"), "control")
+    }
+  }
+
+  @Test
+  fun `An arm that came with a route is kept only if this build declares it`() = scenario {
+    m Given "what a route may carry: the app's own arms, and what was written from outside"
+    val declared = listOf(suggested)
+    val own = "home_suggested:columns"
+    val forged = listOf(
+      "home_suggested:carousel",
+      "home_order:columns",
+      "home_suggested",
+      "anything at all",
+      "x".repeat(5_000),
+      "",
+    )
+
+    m When "each is read as the arms a screen reports"
+    val kept = own.knownExperimentTags(declared)
+    val dropped = forged.map { it.knownExperimentTags(declared) }
+    val mixed = "home_order:columns,$own,$own,nonsense".knownExperimentTags(declared)
+
+    m Then "the app's own arm stays, once, and nothing else is reported"
+    assertEquals(own, kept)
+    assertEquals(forged.map { null }, dropped)
+    assertEquals(own, mixed)
+  }
 }

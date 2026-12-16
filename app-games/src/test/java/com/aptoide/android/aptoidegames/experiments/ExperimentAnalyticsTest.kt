@@ -8,6 +8,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.presentation.withExperiment
+import com.aptoide.android.aptoidegames.analytics.presentation.withoutExperiment
 import com.aptoide.android.aptoidegames.analytics.toBiParameters
 import com.aptoide.android.aptoidegames.analytics.toGenericParameters
 import com.aptoide.android.aptoidegames.installer.analytics.AnalyticsInstallPackageInfoMapper
@@ -96,6 +97,45 @@ internal class ExperimentAnalyticsTest {
     assertEquals("home_order:new_order,home_suggested:columns", arrived)
     assertEquals(both, both.withExperimentTag("home_suggested:columns"))
     assertEquals("home_suggested:columns", null.withExperimentTag("home_suggested:columns"))
+  }
+
+  @Test
+  fun `A route that already names its arms is not given them again`() = scenario {
+    m Given "a route a tested row already added its arm to"
+    val route = "app/com.spotify.music".withExperiment("home_suggested:columns")
+
+    m When "the screen the row is on adds its own, as it does to every route it opens"
+    val sent = route.withExperiment("home_order:new_order")
+
+    m Then "the route is as the row left it: one argument, encoded once"
+    assertEquals("app/com.spotify.music?abTest=home_suggested%3Acolumns", sent)
+  }
+
+  @Test
+  fun `A route from outside loses the arms it claims and nothing else`() = scenario {
+    m Given "routes that came with a launch, claiming an arm first, last, alone and not at all"
+    val routes = listOf(
+      "app/com.spotify.music?abTest=home_suggested%3Acolumns&previousScreen=home",
+      "app/com.spotify.music?previousScreen=home&abTest=home_suggested%3Acolumns",
+      "gamesFeed?abTest=home_suggested%3Acolumns",
+      "gamesFeed?package_name=com.example.game",
+      "gamesFeed",
+    )
+
+    m When "the claimed arms are taken off"
+    val clean = routes.map { it.withoutExperiment() }
+
+    m Then "each route keeps its screen and its other arguments"
+    assertEquals(
+      listOf(
+        "app/com.spotify.music?previousScreen=home",
+        "app/com.spotify.music?previousScreen=home",
+        "gamesFeed",
+        "gamesFeed?package_name=com.example.game",
+        "gamesFeed",
+      ),
+      clean
+    )
   }
 
   @Test

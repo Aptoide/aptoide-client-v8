@@ -7,7 +7,9 @@ package com.aptoide.android.aptoidegames.experiments
  *
  * The [key] and the arms are written in the config service, kept on the device, sent through
  * routes and reported to the BI, so they are held to lowercase letters, digits and
- * underscores, and renaming one orphans what was written under the old name.
+ * underscores, and renaming one orphans what was written under the old name. Each is at most
+ * 24 characters: two tests on one path are reported in one value, and Firebase keeps 100
+ * characters of a value.
  *
  * @property key names the experiment: in its config key, [configKey], and in every report.
  * @property arms what the slot can show, the control among them.
@@ -47,8 +49,8 @@ internal data class Assignment(
   val arm: String,
   val enrolled: Boolean,
 ) {
-  /** How the arm is reported, or null for a user who is not in the test. */
-  val tag: String? get() = experiment.tag(arm).takeIf { enrolled }
+  /** The arm as it is reported, `key:arm`, or null for a user who is not in the test. */
+  val reportedTag: String? get() = experiment.tag(arm).takeIf { enrolled }
 }
 
 /**
@@ -96,7 +98,20 @@ internal fun String?.withExperimentTag(tag: String): String {
   return (tags + tag).distinct().joinToString(TAGS_SEPARATOR)
 }
 
-private val NAME = Regex("[a-z][a-z0-9_]{0,29}")
+/**
+ * Of this list of reported arms, the ones the app could have written: an experiment
+ * [declared] by this build with one of its arms. Null when there is none. A route can come
+ * from outside the app, and what it claims is not reported as the result of a test.
+ */
+internal fun String.knownExperimentTags(
+  declared: List<Experiment> = declaredExperiments,
+): String? {
+  val known = declared.flatMap { experiment -> experiment.arms.map(experiment::tag) }
+  return split(TAGS_SEPARATOR).filter { it in known }.distinct()
+    .joinToString(TAGS_SEPARATOR).takeIf { it.isNotEmpty() }
+}
+
+private val NAME = Regex("[a-z][a-z0-9_]{0,23}")
 private val COMMANDS = setOf("off", "ship")
 private const val CONFIG_PREFIX = "exp_"
 private const val TAG_SEPARATOR = ":"

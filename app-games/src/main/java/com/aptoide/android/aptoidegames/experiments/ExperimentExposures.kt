@@ -11,6 +11,9 @@ import javax.inject.Singleton
  * when an enrolled user first has the tested slot on screen. The slot sends it, not the arm
  * it shows, so every arm is counted by the same rule. A user who is not in the test is not
  * counted.
+ *
+ * The event names the arm as every download from the slot does, `experiment = key:arm`, so
+ * that the two are joined on one value, and the arm again on its own, to group by.
  */
 @Singleton
 internal class ExperimentExposures @Inject constructor(
@@ -22,10 +25,10 @@ internal class ExperimentExposures @Inject constructor(
 
   /** The slot of [assignment]'s experiment is on screen, on [surface]. */
   fun seen(assignment: Assignment, surface: String) {
-    if (!assignment.enrolled) return
+    val tag = assignment.reportedTag ?: return
     if (!sent.add(assignment.experiment.key)) return
     val params = mapOf<String, Any>(
-      P_EXPERIMENT to assignment.experiment.key,
+      P_EXPERIMENT to tag,
       P_ARM to assignment.arm,
       P_SURFACE to surface
     )

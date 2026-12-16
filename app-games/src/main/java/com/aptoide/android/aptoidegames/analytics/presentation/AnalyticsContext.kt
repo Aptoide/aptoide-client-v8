@@ -16,6 +16,7 @@ import cm.aptoide.pt.feature_campaigns.UTMInfo
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.dto.SearchMeta
+import com.aptoide.android.aptoidegames.experiments.knownExperimentTags
 import com.aptoide.android.aptoidegames.experiments.withExperimentTag
 import com.aptoide.android.aptoidegames.mmp.LocalUTMInfo
 import com.aptoide.android.aptoidegames.mmp.UTMContext
@@ -107,7 +108,8 @@ fun ScreenData.Companion.withAnalytics(
       val homeTab = args?.getString(HOME_TAB_PARAM, null)
       val utmInfo = args?.getString(UTM_INFO_PARAM)?.let(UTMInfo::fromString)
       val isPlayAndEarn = args?.getBoolean(IS_PLAY_AND_EARN_PARAM, false) ?: false
-      val experiment = args?.getString(EXPERIMENT_PARAM)
+      // A route can come from outside the app: only arms the app could have written count
+      val experiment = args?.getString(EXPERIMENT_PARAM)?.knownExperimentTags()
 
       val utmContext = UTMContext.current
 
@@ -250,18 +252,18 @@ fun OverrideAnalyticsSearchMeta(
 }
 
 /**
- * Reports [experiment] (an arm, as `key:arm`) with everything installed from [content] and
- * from the screens opened through the navigation it is given. Inside another test's content
- * both are reported.
+ * Reports [tag] (an arm of an experiment, as `key:arm`) with everything installed from
+ * [content] and from the screens opened through the navigation it is given. Inside another
+ * test's content both are reported.
  */
 @Composable
 fun OverrideAnalyticsExperiment(
-  experiment: String,
+  tag: String,
   navigate: (String) -> Unit,
   content: @Composable ((String) -> Unit) -> Unit,
 ) {
   val current = LocalAnalyticsContext.current
-  val experiments = current.experiment.withExperimentTag(experiment)
+  val experiments = current.experiment.withExperimentTag(tag)
   CompositionLocalProvider(
     LocalAnalyticsContext provides current.copy(experiment = experiments)
   ) {
@@ -311,7 +313,8 @@ fun OverrideAnalyticsAPKFY(
       searchMeta = null,
       itemPosition = null,
       isApkfy = true,
-      homeTab = null
+      homeTab = null,
+      experiment = current.experiment
     )
   ) {
     content {
@@ -335,7 +338,8 @@ fun OverrideAnalyticsPlayAndEarn(
       itemPosition = null,
       isApkfy = false,
       homeTab = null,
-      isPlayAndEarn = true
+      isPlayAndEarn = true,
+      experiment = current.experiment
     )
   ) {
     content {
@@ -382,6 +386,14 @@ private fun String.withUtmInfo(utmInfo: String?) =
 
 fun String.withExperiment(experiment: String?) =
   withParameter(EXPERIMENT_PARAM, experiment?.percentEncoded())
+
+/** This route without the arms it names: for a route that did not come from the app. */
+fun String.withoutExperiment(): String {
+  if ('?' !in this) return this
+  val arguments = substringAfter('?').split('&')
+    .filterNot { it.substringBefore('=') == EXPERIMENT_PARAM }
+  return substringBefore('?') + if (arguments.isEmpty()) "" else arguments.joinToString("&", "?")
+}
 
 fun String.withParameter(
   name: String,

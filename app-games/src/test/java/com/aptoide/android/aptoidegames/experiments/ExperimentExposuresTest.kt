@@ -46,9 +46,9 @@ internal class ExperimentExposuresTest {
     m When "the tested row is drawn on the home"
     exposures.seen(assignment, surface = "home")
 
-    m Then "one exposure names the experiment, the arm and the surface, in the BI and in Firebase"
+    m Then "one exposure names the arm, as a download does, and the surface, in both streams"
     val expected = "experiment_exposure" to mapOf<String, Any?>(
-      "experiment" to "home_suggested",
+      "experiment" to "home_suggested:columns",
       "arm" to "columns",
       "surface" to "home"
     )
@@ -65,7 +65,7 @@ internal class ExperimentExposuresTest {
     exposures.seen(assignment, surface = "home")
 
     m Then "an exposure is sent for control"
-    assertEquals("control", bi.events.single().second?.get("arm"))
+    assertEquals("home_suggested:control", bi.events.single().second?.get("experiment"))
   }
 
   @Test
@@ -95,7 +95,7 @@ internal class ExperimentExposuresTest {
 
     m Then "each sent its exposure"
     assertEquals(
-      listOf("home_suggested", "browse_categories"),
+      listOf("home_suggested:columns", "browse_categories:two_columns"),
       bi.events.map { it.second?.get("experiment") }
     )
   }

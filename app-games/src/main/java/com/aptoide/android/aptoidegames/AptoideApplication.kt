@@ -139,7 +139,8 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   @Inject
   lateinit var deviceInfoAnalytics: DeviceInfoAnalytics
 
-  // Built with the app, so that a local build told an arm that does not exist stops here
+  // Built with the app, so that a local build told an arm that does not exist stops here,
+  // and decided while it starts
   @Inject
   internal lateinit var experimentAssignments: ExperimentAssignments
 
@@ -155,6 +156,7 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     super.onCreate()
     initTimber()
     initFeatureFlags()
+    initExperiments()
     startInstallManager()
     initIndicative()
     setUserProperties()
@@ -227,6 +229,14 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   private fun initCompanionGamesCachePreloader() {
     CoroutineScope(Dispatchers.IO).launch {
       companionGamesCachePreloader.initialize()
+    }
+  }
+
+  // While the app starts, so that a screen with a tested slot has the arm when it is drawn
+  private fun initExperiments() {
+    CoroutineScope(Dispatchers.IO).launch {
+      runCatching { experimentAssignments.decideAhead() }
+        .onFailure { throwable -> Timber.e(throwable, "Failed to decide the experiments.") }
     }
   }
 
