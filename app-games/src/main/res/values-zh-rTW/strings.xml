@@ -341,6 +341,7 @@
   <string name="tag_editorial">編輯</string>
   <string name="tag_categories">類別</string>
   <string name="tag_bonus">獎勵</string>
+  <string name="bonus_tag_percentage">+%1$s%% 獎勵</string>
   <string name="tag_rewards">獎勵</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">喜歡 Roblox 嗎？🔥</string>

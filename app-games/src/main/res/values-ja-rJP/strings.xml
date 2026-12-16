@@ -342,6 +342,7 @@
   <string name="tag_editorial">エディトリアル</string>
   <string name="tag_categories">カテゴリー</string>
   <string name="tag_bonus">ボーナス</string>
+  <string name="bonus_tag_percentage">+%1$s%% ボーナス</string>
   <string name="tag_rewards">報酬</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Robloxを楽しんでいますか？ 🔥</string>

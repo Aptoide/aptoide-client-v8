@@ -353,6 +353,7 @@
   <string name="tag_editorial">Pääkirjoitus</string>
   <string name="tag_categories">Kategoriat</string>
   <string name="tag_bonus">bonusta</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Palkkiot</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Nautitko Robloxista? 🔥</string>

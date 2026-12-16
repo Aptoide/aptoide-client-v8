@@ -401,6 +401,7 @@
   <string name="tag_editorial">الكلمة الافتتاحية</string>
   <string name="tag_categories">الفئات</string>
   <string name="tag_bonus">المكافآت</string>
+  <string name="bonus_tag_percentage">+%1$s%% مكافأة</string>
   <string name="tag_rewards">المكافآت</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">هل تستمتع بلعبة Roblox؟ 🔥</string>

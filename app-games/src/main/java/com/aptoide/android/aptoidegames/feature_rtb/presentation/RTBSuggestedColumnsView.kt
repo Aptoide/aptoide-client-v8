@@ -52,6 +52,7 @@ import com.aptoide.android.aptoidegames.appview.showsRating
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
+import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_PERCENT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBAppsListUiState
@@ -318,7 +319,7 @@ private fun SuggestedAppData(app: App) {
           .size(14.dp),
       )
       Text(
-        text = stringResource(R.string.tag_bonus),
+        text = stringResource(R.string.bonus_tag_percentage, BONUS_PERCENT),
         style = AGTypography.InputsXS,
         color = Palette.Primary,
         maxLines = 1,

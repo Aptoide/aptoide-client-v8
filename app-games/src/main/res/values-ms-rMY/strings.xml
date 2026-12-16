@@ -342,6 +342,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Kategori</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ganjaran</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>

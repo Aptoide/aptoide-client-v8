@@ -365,6 +365,7 @@
   <string name="tag_editorial">Editorijal</string>
   <string name="tag_categories">Kategorije</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Nagrade</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>

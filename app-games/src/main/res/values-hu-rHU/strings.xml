@@ -353,6 +353,7 @@
   <string name="tag_editorial">Szerkesztőség</string>
   <string name="tag_categories">Kategóriák</string>
   <string name="tag_bonus">Bónusz</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bónusz</string>
   <string name="tag_rewards">Jutalmak</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Élvezed a Robloxot? 🔥</string>

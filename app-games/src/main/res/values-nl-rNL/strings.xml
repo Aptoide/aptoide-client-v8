@@ -353,6 +353,7 @@
   <string name="tag_editorial">Nieuws</string>
   <string name="tag_categories">Categorieën</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Beloningen</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Geniet u van Roblox? 🔥</string>
