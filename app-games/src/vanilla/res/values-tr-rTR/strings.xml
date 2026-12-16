@@ -22,4 +22,5 @@
   <string name="play_and_earn_not_eligible_info_body">Her oyun, Aptoide üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır ve hangilerinin uygun olduğuna karar verir. Güvenlik kontrollerinin işaretlediği kurulumlar, örneğin emülatörlerden veya otomatik araçlardan yapılanlar, kampanya için sayılmaz.\n\nDiğer Play &amp; Earn oyunları sizin için hâlâ kullanılabilir olabilir.</string>
   <string name="appview_about_title">Bu uygulama hakkında</string>
   <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide → ⋮ → Kısıtlı ayarlara izin ver</string>
+  <string name="search_bar_label">Uygulama ve oyun ara</string>
 </resources>
