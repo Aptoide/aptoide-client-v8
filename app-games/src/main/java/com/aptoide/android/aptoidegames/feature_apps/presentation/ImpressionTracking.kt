@@ -1,6 +1,8 @@
 package com.aptoide.android.aptoidegames.feature_apps.presentation
 
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.lazy.LazyListItemInfo
+import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -45,6 +47,20 @@ class ImpressionTracking internal constructor(
 @Composable
 fun rememberImpressionTracking(
   onItemVisible: (Int) -> Unit = {},
+): ImpressionTracking = rememberImpressionTracking(
+  itemCounts = { _, _ -> true },
+  onItemVisible = onItemVisible,
+)
+
+/**
+ * The same, for a list whose visible items do not all count: an item is reported only when
+ * [itemCounts] says so of it in the list's layout (a column of several ads that only peeks at
+ * the end, for one).
+ */
+@Composable
+internal fun rememberImpressionTracking(
+  itemCounts: (layout: LazyListLayoutInfo, item: LazyListItemInfo) -> Boolean,
+  onItemVisible: (Int) -> Unit,
 ): ImpressionTracking {
   val lazyListState = rememberLazyListState()
   val impressionsSent = rememberSaveable(
@@ -54,10 +70,12 @@ fun rememberImpressionTracking(
     )
   ) { mutableSetOf<Int>() }
   val report by rememberUpdatedState(onItemVisible)
+  val counts by rememberUpdatedState(itemCounts)
   var listOnScreen by remember { mutableStateOf(false) }
   LaunchedEffect(lazyListState) {
     snapshotFlow {
-      listOnScreen to lazyListState.layoutInfo.visibleItemsInfo.map { it.index }
+      val layout = lazyListState.layoutInfo
+      listOnScreen to layout.visibleItemsInfo.filter { counts(layout, it) }.map { it.index }
     }.collect { (onScreen, visibleIndices) ->
       itemsToReport(onScreen, visibleIndices, impressionsSent).forEach { index ->
         impressionsSent.add(index)

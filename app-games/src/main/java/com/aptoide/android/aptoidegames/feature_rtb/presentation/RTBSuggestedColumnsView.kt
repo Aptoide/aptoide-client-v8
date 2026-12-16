@@ -16,16 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.listSaver
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -54,6 +49,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.getBonusIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_PERCENT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTracking
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBAppsListUiState
 import com.aptoide.android.aptoidegames.feature_rtb.data.randomRTBApp
@@ -145,7 +141,8 @@ private fun RTBSuggestedSection(
 /**
  * The ads in columns of three rows that scroll sideways. A row opens its ad as an item of
  * today's row does ([RTBAppsRowView] through AppsRowView), and reports its impression, once,
- * when at least half of its column is inside the list ([showsEnough]).
+ * when at least half of its column is inside the list ([showsEnough]) and the list itself is
+ * on screen, as today's row asks of itself ([rememberImpressionTracking]).
  */
 @Composable
 private fun RTBSuggestedColumns(
@@ -169,28 +166,19 @@ private fun RTBSuggestedColumns(
       app.campaigns?.toAptoideMMPCampaign()?.sendImpressionEvent(utmContext, app.packageName)
     }
   }
-  // Each column once, kept as today's row keeps its items: across redraws and coming back
-  val columnsSeen = rememberSaveable(
-    saver = listSaver(save = { it.toList() }, restore = { it.toMutableSet() })
-  ) { mutableSetOf<Int>() }
-  val lazyListState = rememberLazyListState()
-  LaunchedEffect(lazyListState) {
-    snapshotFlow {
-      val layout = lazyListState.layoutInfo
-      layout.visibleItemsInfo
-        .filter {
-          showsEnough(
-            start = it.offset,
-            size = it.size,
-            viewportStart = layout.viewportStartOffset,
-            viewportEnd = layout.viewportEndOffset
-          )
-        }
-        .map { it.index }
-    }.collect { columnsOnScreen ->
-      columnsOnScreen.forEach { column -> if (columnsSeen.add(column)) onColumnSeen(column) }
-    }
-  }
+  // Each column once, by the rule of today's row: across redraws and coming back
+  val impressions = rememberImpressionTracking(
+    itemCounts = { layout, column ->
+      showsEnough(
+        start = column.offset,
+        size = column.size,
+        viewportStart = layout.viewportStartOffset,
+        viewportEnd = layout.viewportEndOffset
+      )
+    },
+    onItemVisible = { column -> onColumnSeen(column) },
+  )
+  val lazyListState = impressions.listState
 
   // The same click as an item of today's row (AppsRowView)
   val onRowClick = { app: App, index: Int ->
@@ -223,7 +211,8 @@ private fun RTBSuggestedColumns(
             columnCount = columns.size
           )
         }
-        .fillMaxWidth(),
+        .fillMaxWidth()
+        .then(impressions.modifier),
       state = lazyListState,
       contentPadding = PaddingValues(horizontal = SUGGESTED_SIDE_PADDING),
       horizontalArrangement = Arrangement.spacedBy(SUGGESTED_COLUMN_GAP),
