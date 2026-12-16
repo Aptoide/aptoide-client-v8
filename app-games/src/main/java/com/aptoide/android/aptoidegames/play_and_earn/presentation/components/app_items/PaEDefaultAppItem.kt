@@ -37,6 +37,7 @@ fun PaEDefaultAppItem(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   navigate: ((String) -> Unit)? = null,
+  position: Int? = null,
 ) {
   val state = rememberDownloadState(app.asNormalApp())
   val colorFilter = rememberDownloadGraphicFilter(state)
@@ -101,6 +102,7 @@ fun PaEDefaultAppItem(
         app = app,
         navigate = navigate,
         onNavigateToAppView = onClick,
+        position = position,
       )
     }
   }

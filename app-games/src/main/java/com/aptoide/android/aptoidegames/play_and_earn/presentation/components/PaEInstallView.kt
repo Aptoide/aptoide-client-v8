@@ -44,6 +44,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import java.math.BigDecimal
 import com.aptoide.android.aptoidegames.R.string
+import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.design_system.SecondaryOutlinedButton
@@ -96,7 +97,11 @@ fun PaEInstallView(
   navigate: ((String) -> Unit)? = null,
   showUninstall: Boolean = false,
 ) {
-  val mmpInstallClick = rememberPaEMmpInstallClick(packageName = app.packageName)
+  val mmpInstallClick = rememberPaEMmpInstallClick(
+    packageName = app.packageName,
+    // The card the user opened this game from, when they came from a list.
+    position = AnalyticsContext.current.itemPosition,
+  )
   val installViewState = installViewStates(
     app = app,
     onInstallStarted = mmpInstallClick.onInstallStarted(onInstallStarted),

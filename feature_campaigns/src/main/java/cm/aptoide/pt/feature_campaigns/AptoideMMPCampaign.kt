@@ -13,6 +13,10 @@ class AptoideMMPCampaign(
   companion object {
     lateinit var oemid: String
     var guestUID: String? = null
+
+    // Sent on every Aptoide-MMP event (AND-985): the MMP matches a click to its install by it.
+    // Set once at start, off the main thread; events sent before that go without it.
+    var advertisingId: String? = null
     fun init(oemid: String) {
       this.oemid = oemid
     }
@@ -95,6 +99,7 @@ class AptoideMMPCampaign(
       map["utm_campaign"] = campaign
     }
     guestUID?.takeIf { it.isNotEmpty() }?.let { map["guest_uid"] = it }
+    advertisingId.usableAdvertisingId()?.let { map["advertising_id"] = it }
     return map
   }
 
