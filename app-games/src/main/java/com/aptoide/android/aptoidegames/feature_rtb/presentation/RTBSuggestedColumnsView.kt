@@ -45,7 +45,6 @@ import com.aptoide.android.aptoidegames.appview.AppRatingAndDownloads
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.appview.showsRating
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
-import com.aptoide.android.aptoidegames.drawables.icons.getBonusIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_PERCENT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
@@ -300,18 +299,14 @@ private fun SuggestedAppData(app: App) {
       AppRatingAndDownloads(rating = app.pRating)
     }
     if (app.isAppCoins) {
-      Image(
-        imageVector = getBonusIcon(outlineColor = FixedColors.Dark, giftColor = Palette.Primary),
-        contentDescription = null,
-        modifier = Modifier
-          .padding(end = 2.dp)
-          .size(14.dp),
-      )
+      // The gift on the icon already marks the bonus. The text takes the colour of what a
+      // user earns, not of the install button, and reads in every theme
       Text(
         text = stringResource(R.string.bonus_tag_percentage, BONUS_PERCENT),
         style = AGTypography.InputsXS,
-        color = Palette.Primary,
+        color = Palette.SecondaryAccentText,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
       )
     }
   }

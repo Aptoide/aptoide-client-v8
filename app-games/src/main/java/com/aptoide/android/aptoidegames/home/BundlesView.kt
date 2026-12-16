@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -521,25 +522,26 @@ fun BundleHeader(
           contentDescription = null,
         )
       }
-      Text(
-        text = title.translateOrKeep(LocalContext.current),
-        maxLines = 2,
-        modifier = Modifier
-          .run { if (tag == null) this else weight(1f, fill = false) }
-          .clearAndSetSemantics { },
-        style = AGTypography.Title,
-        color = titleColor,
-        overflow = TextOverflow.Ellipsis
-      )
-      tag?.let {
-        // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
-        Text(
-          text = it,
-          maxLines = 1,
-          modifier = Modifier.padding(start = 8.dp),
-          style = AGTypography.InputsS,
-          color = Palette.GreyLight,
-        )
+      if (tag == null) {
+        BundleTitle(title = title, color = titleColor)
+      } else {
+        // A label that does not fit beside the title goes under it, whole: it is a disclosure
+        FlowRow(
+          modifier = Modifier.weight(1f, fill = false),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(2.dp),
+          itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+          BundleTitle(title = title, color = titleColor)
+          // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
+          Text(
+            text = tag,
+            maxLines = 1,
+            softWrap = false,
+            style = AGTypography.InputsS,
+            color = Palette.GreyLight,
+          )
+        }
       }
     }
     if (hasMoreAction) {
@@ -549,6 +551,21 @@ fun BundleHeader(
       )
     }
   }
+}
+
+@Composable
+private fun BundleTitle(
+  title: String,
+  color: Color,
+) {
+  Text(
+    text = title.translateOrKeep(LocalContext.current),
+    maxLines = 2,
+    modifier = Modifier.clearAndSetSemantics { },
+    style = AGTypography.Title,
+    color = color,
+    overflow = TextOverflow.Ellipsis
+  )
 }
 
 @Composable
