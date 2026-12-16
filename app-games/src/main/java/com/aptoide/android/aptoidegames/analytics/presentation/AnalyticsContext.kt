@@ -273,6 +273,23 @@ fun OverrideAnalyticsExperiment(
   }
 }
 
+/**
+ * Draws [content] as a screen of its own inside this one: what is installed from it reports
+ * [context], and the screens opened from it name [context]'s screen as the one before.
+ */
+@Composable
+fun OverrideAnalyticsContext(
+  context: AnalyticsUIContext,
+  navigate: (String) -> Unit,
+  content: @Composable ((String) -> Unit) -> Unit,
+) {
+  CompositionLocalProvider(LocalAnalyticsContext provides context) {
+    content {
+      navigate(it.withPrevScreen(context.currentScreen))
+    }
+  }
+}
+
 @Composable
 fun InitialAnalyticsMeta(
   screenAnalyticsName: String,

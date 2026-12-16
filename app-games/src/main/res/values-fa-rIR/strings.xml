@@ -30,6 +30,10 @@
   <string name="my_games_empty">هیچ بازی نصب‌شده‌ای روی دستگاه شما یافت نکردیم!</string>
   <string name="my_games_progress_message">مرتب کردن بازی‌های شما</string>
   <string name="empty_category_body">هیچ اپلیکیشنی در این دسته وجود ندارد... هنوز!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s بازی</item>
+    <item quantity="other">%s بازی</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">باخبر شوید!</string>
   <string name="notification_preparing_title">درحال آماده‌سازی</string>

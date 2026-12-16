@@ -15,8 +15,13 @@ import cm.aptoide.pt.feature_categories.presentation.rememberAllCategories
 import com.aptoide.android.aptoidegames.analytics.presentation.InitialAnalyticsMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsHomeTab
 import com.aptoide.android.aptoidegames.categories.presentation.AllCategoriesView
+import com.aptoide.android.aptoidegames.categories.presentation.CATEGORIES_SURFACE
+import com.aptoide.android.aptoidegames.categories.presentation.TWO_COLUMNS
+import com.aptoide.android.aptoidegames.categories.presentation.TwoColumnsCategoriesView
 import com.aptoide.android.aptoidegames.editorial.SeeMoreEditorialsContent
 import com.aptoide.android.aptoidegames.editorial.rememberEditorialListState
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.browseCategories
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_SORT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MoreBonusBundleView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
@@ -172,9 +177,27 @@ private fun EditorialTabView(navigate: (String) -> Unit) {
 private fun CategoriesTabView(navigate: (String) -> Unit) {
   val (uiState, reload) = rememberAllCategories()
 
-  AllCategoriesView(
-    uiState = uiState,
+  ExperimentSlot(
+    experiment = browseCategories,
+    surface = CATEGORIES_SURFACE,
     navigate = navigate,
-    onError = reload
-  )
+    placeholder = { LoadingView() },
+  ) { arm, navigateTo, seen ->
+    when (arm) {
+      TWO_COLUMNS -> TwoColumnsCategoriesView(
+        uiState = uiState,
+        openedWith = null,
+        onError = reload,
+        navigate = navigateTo,
+        modifier = seen,
+      )
+
+      else -> AllCategoriesView(
+        uiState = uiState,
+        navigate = navigateTo,
+        onError = reload,
+        modifier = seen,
+      )
+    }
+  }
 }

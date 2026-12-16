@@ -30,6 +30,10 @@
   <string name="my_games_empty">आपल्या डिव्हाईसवर आम्हांस कोणतेही इंस्टॉल केलेले खेळ सापडले नाहीत!</string>
   <string name="my_games_progress_message">आपले खेळ ऑर्गनाईझ करत आहोत</string>
   <string name="empty_category_body">ह्या श्रेणीत कोणतेही अॅप्स नाहीत... सध्यातरी!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s गेम</item>
+    <item quantity="other">%s गेम</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">सूचना मिळवा!</string>
   <string name="notification_preparing_title">तयार करताहोत</string>

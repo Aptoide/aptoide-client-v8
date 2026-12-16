@@ -61,10 +61,21 @@ internal data class Assignment(
 }
 
 /**
+ * The categories screen: today's grid of genres (`grid`), or the genres in a rail beside the
+ * games of the one picked (`two_columns`). Declared above [declaredExperiments]: a file's
+ * values are set in the order they are written.
+ */
+internal val browseCategories = Experiment(
+  key = "browse_categories",
+  arms = listOf("grid", "two_columns"),
+  control = "grid",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = emptyList()
+internal val declaredExperiments: List<Experiment> = listOf(browseCategories)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per

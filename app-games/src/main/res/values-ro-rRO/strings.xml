@@ -30,6 +30,11 @@
   <string name="my_games_empty">Nu am putut găsi jocuri instalate pe dispozitivul tău!</string>
   <string name="my_games_progress_message">Îți organizăm jocurile</string>
   <string name="empty_category_body">Nu există aplicații în această categorie...încă!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s joc</item>
+    <item quantity="few">%s jocuri</item>
+    <item quantity="other">%s de jocuri</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Primește notificări!</string>
   <string name="notification_preparing_title">În pregătire</string>

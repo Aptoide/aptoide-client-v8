@@ -116,7 +116,8 @@ private fun CategoriesRow(
       loading = loading,
       categories = categories,
       navigate = navigate,
-      spaceBy = spaceBy
+      spaceBy = spaceBy,
+      title = bundle.title,
     )
   }
 }
@@ -126,11 +127,14 @@ fun CategoriesListView(
   loading: Boolean,
   categories: List<Category>,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  spaceBy: Int = 0,
+  title: String? = null,
 ) {
   val analyticsContext = AnalyticsContext.current
   val categoriesAnalytics = rememberCategoriesAnalytics()
   val lazyListState = rememberLazyListState()
+  // Decides where a genre leads; the screen it opens counts the exposure
+  val browseArm = rememberBrowseCategoriesArm()
 
   if (loading) {
     LoadingBundleView(height = 132.dp)
@@ -159,10 +163,12 @@ fun CategoriesListView(
               categoryName = category.name,
               analyticsContext = analyticsContext.copy(itemPosition = index)
             )
-            navigate(
-              buildCategoryDetailRoute(category.title, category.name)
-                .withItemPosition(index)
+            val entry = CategoriesEntry.One(
+              title = category.title,
+              name = category.name,
+              rowTitle = title
             )
+            navigate(entry.route(browseArm).withItemPosition(index))
           }
         )
       }

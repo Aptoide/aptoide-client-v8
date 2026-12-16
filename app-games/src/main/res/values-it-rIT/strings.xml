@@ -30,6 +30,10 @@
   <string name="my_games_empty">Non abbiamo trovato giochi installati sul tuo dispositivo!</string>
   <string name="my_games_progress_message">Organizzazione giochi in corso</string>
   <string name="empty_category_body">Non ci sono ancora applicazioni in questa categoria... al momento!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s gioco</item>
+    <item quantity="other">%s giochi</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Ricevi le notifiche!</string>
   <string name="notification_preparing_title">Preparazione</string>

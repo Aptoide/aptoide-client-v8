@@ -100,15 +100,6 @@ fun CategoryDetailView(
 ) {
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
-  val bundleAnalytics = rememberBundleAnalytics()
-
-  val navigateToApp = { app: App, index: Int ->
-    navigate(
-      buildAppViewRoute(app)
-        .withItemPosition(index)
-        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categoryName))
-    )
-  }
 
   CategoryDetailViewContent {
     AppGamesTopBar(
@@ -120,87 +111,120 @@ fun CategoryDetailView(
       },
       title = title
     )
-    val categoryNativeAd = rememberCategoryListNativeAd()
-    val categoryNativeAdState by categoryNativeAd.uiState.collectAsState()
-    val categoryListState = rememberLazyListState()
-    NativeAdListSlotEffect(
-      viewModel = categoryNativeAd,
-      itemCount = (uiState as? AppsListUiState.Idle)?.apps?.size ?: 0,
-      listState = categoryListState,
+    CategoryAppsView(
+      categoryName = categoryName,
+      uiState = uiState,
+      onError = onError,
+      onLoadMore = onLoadMore,
+      navigate = navigate,
     )
-    // A category that pages reads on as its end comes near. Run again whenever the list
-    // changes, so that a page that landed with the end still near is followed by the next
-    val nearsItsEnd by rememberNearsItsEnd(categoryListState)
-    LaunchedEffect(nearsItsEnd, uiState) {
-      if ((uiState as? AppsListUiState.Idle)?.asksForMore(nearsItsEnd) == true) onLoadMore()
-    }
-    when (uiState) {
-      is AppsListUiState.Loading -> LoadingView()
-      is AppsListUiState.Empty -> EmptyView(text = stringResource(R.string.empty_category_body))
-      is AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = onError)
-      is AppsListUiState.Error -> GenericErrorView(onError)
-      is AppsListUiState.Idle -> {
-        // Pages are read at different moments, and a list can come back with the same app
-        // on two of them: every row still needs a key of its own
-        val keys = remember(uiState.apps) {
-          NativeAdListPlan.uniqueKeys(uiState.apps.map { it.packageName })
-        }
-        CategoryAppsList(
-          size = uiState.apps.size,
-          state = categoryListState,
-        ) {
-          // One native card after the first organic rows (browse_native_category_position);
-          // the apps keep their original index on both sides of it.
-          itemsWithNativeAd(
-            items = uiState.apps,
-            nativeAd = categoryNativeAdState,
-            placement = categoryNativeAd.placement,
-            key = { index, _ -> keys[index] },
-            adContent = { loaded ->
-              NativeAdListCard(
-                ad = loaded.ad,
-                template = categoryNativeAd.placement.template,
-                onRender = categoryNativeAd::render,
-                modifier = Modifier.padding(vertical = 16.dp),
-              )
-            },
-          ) { index, app ->
+  }
+}
 
-            val openAppView = {
-              bundleAnalytics.sendAppPromoClick(
-                app = app,
-                analyticsContext = analyticsContext.copy(itemPosition = index)
-              )
-              navigateToApp(app, index)
+/**
+ * The games of the category called [categoryName] as its screen lists them, under whatever is
+ * above: the list read on as it is scrolled, a native ad among the rows, and the loading,
+ * empty, error and no connection states in its place.
+ */
+@Composable
+fun CategoryAppsView(
+  categoryName: String,
+  uiState: AppsListUiState,
+  onError: () -> Unit,
+  onLoadMore: () -> Unit,
+  navigate: (String) -> Unit,
+) {
+  val analyticsContext = AnalyticsContext.current
+  val bundleAnalytics = rememberBundleAnalytics()
+
+  val navigateToApp = { app: App, index: Int ->
+    navigate(
+      buildAppViewRoute(app)
+        .withItemPosition(index)
+        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categoryName))
+    )
+  }
+
+  val categoryNativeAd = rememberCategoryListNativeAd()
+  val categoryNativeAdState by categoryNativeAd.uiState.collectAsState()
+  val categoryListState = rememberLazyListState()
+  NativeAdListSlotEffect(
+    viewModel = categoryNativeAd,
+    itemCount = (uiState as? AppsListUiState.Idle)?.apps?.size ?: 0,
+    listState = categoryListState,
+  )
+  // A category that pages reads on as its end comes near. Run again whenever the list
+  // changes, so that a page that landed with the end still near is followed by the next
+  val nearsItsEnd by rememberNearsItsEnd(categoryListState)
+  LaunchedEffect(nearsItsEnd, uiState) {
+    if ((uiState as? AppsListUiState.Idle)?.asksForMore(nearsItsEnd) == true) onLoadMore()
+  }
+  when (uiState) {
+    is AppsListUiState.Loading -> LoadingView()
+    is AppsListUiState.Empty -> EmptyView(text = stringResource(R.string.empty_category_body))
+    is AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = onError)
+    is AppsListUiState.Error -> GenericErrorView(onError)
+    is AppsListUiState.Idle -> {
+      // Pages are read at different moments, and a list can come back with the same app
+      // on two of them: every row still needs a key of its own
+      val keys = remember(uiState.apps) {
+        NativeAdListPlan.uniqueKeys(uiState.apps.map { it.packageName })
+      }
+      CategoryAppsList(
+        size = uiState.apps.size,
+        state = categoryListState,
+      ) {
+        // One native card after the first organic rows (browse_native_category_position);
+        // the apps keep their original index on both sides of it.
+        itemsWithNativeAd(
+          items = uiState.apps,
+          nativeAd = categoryNativeAdState,
+          placement = categoryNativeAd.placement,
+          key = { index, _ -> keys[index] },
+          adContent = { loaded ->
+            NativeAdListCard(
+              ad = loaded.ad,
+              template = categoryNativeAd.placement.template,
+              onRender = categoryNativeAd::render,
+              modifier = Modifier.padding(vertical = 16.dp),
+            )
+          },
+        ) { index, app ->
+
+          val openAppView = {
+            bundleAnalytics.sendAppPromoClick(
+              app = app,
+              analyticsContext = analyticsContext.copy(itemPosition = index)
+            )
+            navigateToApp(app, index)
+          }
+          val installViewShort: @Composable () -> Unit = {
+            InstallViewShort(
+              app = app,
+              onInstallStarted = {},
+              onNavigateToAppView = openAppView.reportingCampaignClick(app),
+            )
+          }
+          if (index == 0) {
+            LargeAppItem(
+              app = app,
+              onClick = openAppView
+            ) {
+              installViewShort()
             }
-            val installViewShort: @Composable () -> Unit = {
-              InstallViewShort(
-                app = app,
-                onInstallStarted = {},
-                onNavigateToAppView = openAppView.reportingCampaignClick(app),
-              )
-            }
-            if (index == 0) {
-              LargeAppItem(
-                app = app,
-                onClick = openAppView
-              ) {
-                installViewShort()
-              }
-            } else {
-              AppItem(
-                app = app,
-                onClick = openAppView,
-              ) {
-                installViewShort()
-              }
+          } else {
+            AppItem(
+              app = app,
+              onClick = openAppView,
+            ) {
+              installViewShort()
             }
           }
-          moreRowItem(
-            row = moreRow(uiState.loadingMore, uiState.loadMoreFailed),
-            onRetry = onLoadMore,
-          )
         }
+        moreRowItem(
+          row = moreRow(uiState.loadingMore, uiState.loadMoreFailed),
+          onRetry = onLoadMore,
+        )
       }
     }
   }

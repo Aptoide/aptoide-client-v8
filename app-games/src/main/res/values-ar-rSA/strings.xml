@@ -30,6 +30,14 @@
   <string name="my_games_empty">لم نتمكن من إيجاد أي ألعاب مثبتة على جهازك!</string>
   <string name="my_games_progress_message">تنظيم ألعابك</string>
   <string name="empty_category_body">لا توجد ألعاب في هذه الفئة... حتى الآن!</string>
+  <plurals name="categories_games_count">
+    <item quantity="zero">%s لعبة</item>
+    <item quantity="one">%s لعبة</item>
+    <item quantity="two">%s لعبة</item>
+    <item quantity="few">%s ألعاب</item>
+    <item quantity="many">%s لعبة</item>
+    <item quantity="other">%s لعبة</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">احصل على إشعار!</string>
   <string name="notification_preparing_title">جاري التحضير</string>
