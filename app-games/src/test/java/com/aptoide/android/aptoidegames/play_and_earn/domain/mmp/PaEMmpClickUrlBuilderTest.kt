@@ -27,7 +27,7 @@ internal class PaEMmpClickUrlBuilderTest {
   private val withoutOptionals = "https://aptoide-mmp.aptoide.com/api/v1/download" +
     "?package_name=com.game&oemid=oem-1" +
     "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
-    "&aclid=click-1&af_c_id=23"
+    "&aclid=click-1&pae_campaign_id=23"
 
   @Test
   fun `Builds Aptoide-MMP's download call with every value`() = scenario {
@@ -41,7 +41,7 @@ internal class PaEMmpClickUrlBuilderTest {
         "?package_name=com.game&oemid=oem-1&guest_uid=guest-1" +
         "&utm_source=aptoide&utm_medium=play-earn&utm_content=home-rewards" +
         "&utm_campaign=Autumn%20launch&utm_term=2" +
-        "&aclid=click-1&af_c_id=23" +
+        "&aclid=click-1&pae_campaign_id=23" +
         "&advertising_id=38400000-8cf0-11bd-b23e-10b96e40000d",
       url
     )

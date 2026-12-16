@@ -7,5 +7,6 @@ interface AttributionRepository {
     timestamp: Long,
     vercode: Long,
     installerPackageName: String?,
+    advertisingId: String? = null,
   ): AttributionModel
 }

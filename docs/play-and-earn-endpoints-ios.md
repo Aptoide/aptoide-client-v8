@@ -690,7 +690,7 @@ click id. The campaign's `mmp_click_url` (3.3) is no longer called by the app.
 | `utm_campaign` | `campaign_name`; left out when the campaign has none |
 | `utm_term` | position of the game in the list the install started on (0-based); left out when unknown |
 | `aclid` | the install's click id, a UUID: the same one `POST /api/v1/installs/click` carries (3.9) |
-| `af_c_id` | `campaign_id` |
+| `pae_campaign_id` | `campaign_id` |
 | `advertising_id` | Google Advertising ID; left out when missing/zeros |
 
 Rules: the host must be `https://`; every value is URL-encoded (a space as `%20`); a value that is

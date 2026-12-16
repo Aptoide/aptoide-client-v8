@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.domain.mmp
 
+import cm.aptoide.pt.feature_campaigns.usableAdvertisingId
 import java.net.URLEncoder
 
 /** What a Play & Earn install tells Aptoide-MMP (AND-985). */
@@ -48,8 +49,8 @@ object PaEMmpClickUrlBuilder {
       "utm_campaign" to params.campaignName,
       "utm_term" to params.position?.takeIf { it >= 0 }?.toString(),
       "aclid" to params.clickId,
-      "af_c_id" to params.campaignId,
-      "advertising_id" to params.advertisingId?.takeUnless { it.isMissingAdvertisingId() },
+      "pae_campaign_id" to params.campaignId,
+      "advertising_id" to params.advertisingId.usableAdvertisingId(),
     ).mapNotNull { (name, value) ->
       value?.takeUnless { it.isBlank() }?.let { "$name=${it.encoded()}" }
     }
@@ -60,7 +61,4 @@ object PaEMmpClickUrlBuilder {
   // %20, not the form encoding's "+": every decoder reads it as a space, and so does the MMP
   // the value is forwarded to.
   private fun String.encoded(): String = URLEncoder.encode(this, "UTF-8").replace("+", "%20")
-
-  // Users who reset or delete the advertising id get all zeros.
-  private fun String.isMissingAdvertisingId() = isBlank() || all { it == '0' || it == '-' }
 }
