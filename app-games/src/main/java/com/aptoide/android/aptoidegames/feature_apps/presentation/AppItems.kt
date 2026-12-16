@@ -90,6 +90,64 @@ fun AppItem(
   }
 }
 
+/**
+ * A row of a list that has less than the screen's width: a smaller icon than [AppItem]'s,
+ * and a name that takes a second line before it is cut. Written apart from [AppItem] rather
+ * than as an option of it, so that no list drawn with [AppItem] can change with this one.
+ */
+@Composable
+fun CompactAppItem(
+  modifier: Modifier = Modifier,
+  app: App,
+  onClick: () -> Unit,
+  installButton: @Composable RowScope.() -> Unit,
+) {
+  Row(
+    modifier = modifier
+      .clickable(onClick = onClick)
+      .fillMaxWidth()
+      .defaultMinSize(minHeight = 72.dp)
+      .padding(top = 12.dp, bottom = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(
+      contentAlignment = Alignment.TopEnd
+    ) {
+      AppIconWProgress(
+        app = app,
+        contentDescription = null,
+        modifier = Modifier.size(48.dp),
+      )
+      if (app.isAppCoins) {
+        Image(
+          imageVector = getBonusIconRight(
+            iconColor = Palette.Primary,
+            outlineColor = FixedColors.Dark,
+            backgroundColor = Palette.Secondary
+          ),
+          contentDescription = null,
+          modifier = Modifier.size(24.dp),
+        )
+      }
+    }
+    Column(
+      modifier = Modifier
+        .padding(start = 12.dp, end = 12.dp)
+        .weight(1f),
+    ) {
+      Text(
+        text = app.name,
+        style = AGTypography.DescriptionGames,
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 2,
+        color = Palette.White
+      )
+      ProgressText(app = app)
+    }
+    installButton()
+  }
+}
+
 @Composable
 fun AppItemUpdates(
   modifier: Modifier = Modifier,
@@ -216,6 +274,21 @@ fun AppItemPreview() {
   AptoideTheme {
     randomApp.let {
       AppItem(
+        app = it,
+        onClick = {}
+      ) {
+        InstallViewShort(app = it)
+      }
+    }
+  }
+}
+
+@PreviewDark
+@Composable
+fun CompactAppItemPreview() {
+  AptoideTheme {
+    randomApp.let {
+      CompactAppItem(
         app = it,
         onClick = {}
       ) {

@@ -245,9 +245,9 @@ private fun GenreRailItem(
 }
 
 /**
- * The picked genre's header and its games, as its category screen lists them and reporting
- * as that screen opened from the grid's tile at [selectedIndex], so that a download from here
- * reads as one from there.
+ * The picked genre's header and its games, in the rows of a narrow list: read, paged and
+ * given an ad as its category screen does, and reporting as that screen opened from the
+ * grid's tile at [selectedIndex], so that a download from here reads as one from there.
  */
 @Composable
 private fun GenreGames(
@@ -275,6 +275,8 @@ private fun GenreGames(
             navigate = navigateTo,
             // An ad of its own per genre, as each category screen has one of its own
             nativeAdKey = "categoryListAd/${genre.name}",
+            // Beside the rail a row is narrower than the screen: small rows, whole names
+            compact = true,
           )
         }
       )
@@ -292,7 +294,8 @@ private fun GenreHeader(
   Column(
     modifier = Modifier
       .fillMaxWidth()
-      .padding(start = 16.dp, end = 16.dp, top = 16.dp)
+      // In line with the rows of the compact list below
+      .padding(start = 12.dp, end = 12.dp, top = 16.dp)
       .semantics(mergeDescendants = true) { heading() }
   ) {
     Text(

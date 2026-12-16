@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
@@ -45,6 +46,7 @@ import com.aptoide.android.aptoidegames.error_views.EmptyView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
+import com.aptoide.android.aptoidegames.feature_apps.presentation.CompactAppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.home.LoadingView
@@ -125,7 +127,9 @@ fun CategoryDetailView(
  * The games of the category called [categoryName] as its screen lists them, under whatever is
  * above: the list read on as it is scrolled, a native ad among the rows, and the loading,
  * empty, error and no connection states in its place. A screen that draws more than one such
- * list gives each a [nativeAdKey], so that each has an ad of its own.
+ * list gives each a [nativeAdKey], so that each has an ad of its own. A list that has less
+ * than the screen's width is [compact]: every game a small row, the first as the others,
+ * where the screen's own list draws its first game large.
  */
 @Composable
 internal fun CategoryAppsView(
@@ -135,6 +139,7 @@ internal fun CategoryAppsView(
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
   nativeAdKey: String? = null,
+  compact: Boolean = false,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -175,6 +180,7 @@ internal fun CategoryAppsView(
       CategoryAppsList(
         size = uiState.apps.size,
         state = categoryListState,
+        sidePadding = if (compact) 12.dp else 16.dp,
       ) {
         // One native card after the first organic rows (browse_native_category_position);
         // the apps keep their original index on both sides of it.
@@ -207,7 +213,14 @@ internal fun CategoryAppsView(
               onNavigateToAppView = openAppView.reportingCampaignClick(app),
             )
           }
-          if (index == 0) {
+          if (compact) {
+            CompactAppItem(
+              app = app,
+              onClick = openAppView,
+            ) {
+              installViewShort()
+            }
+          } else if (index == 0) {
             LargeAppItem(
               app = app,
               onClick = openAppView
@@ -248,13 +261,14 @@ fun CategoryDetailViewContent(content: @Composable ColumnScope.() -> Unit) {
 fun CategoryAppsList(
   size: Int,
   state: LazyListState = rememberLazyListState(),
+  sidePadding: Dp = 16.dp,
   content: LazyListScope.() -> Unit,
 ) {
   LazyColumn(
     state = state,
     modifier = Modifier
       .semantics { collectionInfo = CollectionInfo(size, 1) }
-      .padding(start = 16.dp, end = 16.dp)
+      .padding(start = sidePadding, end = sidePadding)
       .wrapContentSize(Alignment.TopCenter)
   ) {
     content()
