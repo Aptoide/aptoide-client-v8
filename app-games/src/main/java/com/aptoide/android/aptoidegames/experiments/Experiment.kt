@@ -34,6 +34,13 @@ internal data class Experiment(
 
   /** The experiment and one of its arms as they are reported: `key:arm`. */
   fun tag(arm: String): String = "$key$TAG_SEPARATOR$arm"
+
+  // Held by the class and not by the file: an experiment declared in this file is built
+  // while the file is read, top to bottom, before any value written below it exists.
+  private companion object {
+    val NAME = Regex("[a-z][a-z0-9_]{0,23}")
+    val COMMANDS = setOf("off", "ship")
+  }
 }
 
 /**
@@ -111,8 +118,6 @@ internal fun String.knownExperimentTags(
     .joinToString(TAGS_SEPARATOR).takeIf { it.isNotEmpty() }
 }
 
-private val NAME = Regex("[a-z][a-z0-9_]{0,23}")
-private val COMMANDS = setOf("off", "ship")
 private const val CONFIG_PREFIX = "exp_"
 private const val TAG_SEPARATOR = ":"
 private const val TAGS_SEPARATOR = ","
