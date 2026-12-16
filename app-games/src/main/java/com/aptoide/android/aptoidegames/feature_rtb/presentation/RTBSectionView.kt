@@ -37,8 +37,6 @@ fun RTBSectionView(
       experiment = homeSuggested,
       surface = "home",
       navigate = navigate,
-      // Only on a first launch, until the config answers: today's loading block
-      placeholder = { RTBSectionLoading(spaceBy = spaceBy) },
     ) { arm, navigateTo, seen ->
       val look = homeSuggestedLook(arm)
       if (look.columns) {
@@ -100,14 +98,11 @@ private fun RTBSectionViewContent(
     RTBAppsListUiState.NoConnection,
       -> Unit
 
-    RTBAppsListUiState.Loading -> RTBSectionLoading(spaceBy = spaceBy)
+    RTBAppsListUiState.Loading -> {
+      LoadingBundleView(height = 184.dp)
+      Spacer(Modifier.size(spaceBy.dp))
+    }
   }
-}
-
-@Composable
-private fun RTBSectionLoading(spaceBy: Int) {
-  LoadingBundleView(height = 184.dp)
-  Spacer(Modifier.size(spaceBy.dp))
 }
 
 @Composable

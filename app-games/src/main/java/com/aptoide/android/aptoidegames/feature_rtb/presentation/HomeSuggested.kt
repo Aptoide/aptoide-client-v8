@@ -3,7 +3,6 @@ package com.aptoide.android.aptoidegames.feature_rtb.presentation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
-import cm.aptoide.pt.feature_apps.data.App
 
 // The rules of the home_suggested test (APT-314): the sponsored row of the home drawn as
 // today's row, or as columns of three rows with an install label, with or without a
@@ -30,8 +29,8 @@ internal fun homeSuggestedLook(arm: String): HomeSuggestedLook = when (arm) {
 
 /**
  * The ads received, cut into columns of [SUGGESTED_ROWS_PER_COLUMN] from top to bottom, at
- * most [SUGGESTED_MAX_ADS] of them. Each keeps its place in the list received, which is the
- * position its click and its impression report.
+ * most [SUGGESTED_MAX_ADS] of them: the one place that limits them. Each keeps its place in
+ * the list received, which is the position its click and its impression report.
  */
 internal fun <T> suggestedColumns(ads: List<T>): List<List<IndexedValue<T>>> =
   ads.take(SUGGESTED_MAX_ADS).withIndex().chunked(SUGGESTED_ROWS_PER_COLUMN)
@@ -40,8 +39,16 @@ internal fun <T> suggestedColumns(ads: List<T>): List<List<IndexedValue<T>>> =
 internal fun <T> List<List<IndexedValue<T>>>.adsIn(column: Int): List<Int> =
   getOrNull(column).orEmpty().map { it.index }
 
-/** The rating a row shows for [app]: none when the ad carries no rating. */
-internal fun suggestedRating(app: App): Double? = app.pRating.avgRating.takeIf { it > 0.0 }
+/**
+ * Whether a column laid out from [start] and [size] wide counts as seen in a list that shows
+ * what lies between [viewportStart] and [viewportEnd]: at least half of it is inside. A
+ * column holds three ads, and the one that only peeks at the end shows none of them to read;
+ * today's row counts an icon as soon as any of it shows, and an icon is one ad.
+ */
+internal fun showsEnough(start: Int, size: Int, viewportStart: Int, viewportEnd: Int): Boolean {
+  val inside = minOf(start + size, viewportEnd) - maxOf(start, viewportStart)
+  return size > 0 && inside * 2 >= size
+}
 
 /**
  * How wide a column is in a list [viewport] wide: narrower than the list by the start padding,

@@ -1,13 +1,11 @@
 package com.aptoide.android.aptoidegames.feature_rtb.presentation
 
 import androidx.compose.ui.unit.dp
-import cm.aptoide.pt.feature_apps.data.emptyApp
-import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.experiments.declaredExperiments
 import com.aptoide.android.aptoidegames.experiments.homeSuggested
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -112,19 +110,47 @@ internal class HomeSuggestedTest {
   }
 
   @Test
-  fun `A row shows the rating only when the ad carries one`() = scenario {
-    m Given "an ad rated 4.5 and an ad with no rating"
-    val rated = emptyApp.copy(pRating = Rating(4.5, 0, emptyList()))
-    val unrated = emptyApp.copy(pRating = Rating(0.0, 0, emptyList()))
+  fun `A column counts as seen when at least half of it is inside the list`() = scenario {
+    m Given "a list 720 px wide and columns 576 px wide at different places in it"
+    val places = listOf(
+      "whole, at the start" to 0,
+      "whole, pushed to the end" to 144,
+      "half off the end" to 432,
+      "a little more than half off the end" to 433,
+      "peeking at the end" to 672,
+      "just past the end" to 720,
+      "half off the start" to -288,
+      "a little more than half off the start" to -289,
+      "wholly before the start" to -576,
+    )
 
-    m When "the rating each row shows is asked"
-    val shown = suggestedRating(rated)
-    val hidden = suggestedRating(unrated)
+    m When "each is asked whether its rows count as seen"
+    val seen = places.map { (_, start) ->
+      showsEnough(start = start, size = 576, viewportStart = 0, viewportEnd = 720)
+    }
 
-    m Then "the rated ad shows its rating"
-    assertEquals(4.5, shown)
-    m And "the ad with no rating shows none, instead of a dash"
-    assertNull(hidden)
+    m Then "the whole ones and the ones half inside count, the others do not"
+    assertEquals(
+      listOf(true, true, true, false, false, false, true, false, false),
+      seen,
+      places.joinToString { it.first }
+    )
+  }
+
+  @Test
+  fun `A column is measured against what the list shows, its padding included`() = scenario {
+    m Given "a list whose first 28 px are padding that still shows what scrolls under it"
+    val viewportStart = -28
+    val viewportEnd = 692
+
+    m When "a column mostly under the start padding and one of no width are asked"
+    val underPadding = showsEnough(-300, 576, viewportStart, viewportEnd)
+    val noWidth = showsEnough(0, 0, viewportStart, viewportEnd)
+
+    m Then "the first counts by what shows of it, 304 of 576 px"
+    assertTrue(underPadding)
+    m And "a column that has no width yet does not count"
+    assertFalse(noWidth)
   }
 
   @Test

@@ -10,17 +10,22 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -43,11 +48,11 @@ import com.aptoide.android.aptoidegames.analytics.presentation.SwipeListener
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.AppRatingAndDownloads
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
+import com.aptoide.android.aptoidegames.appview.showsRating
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
-import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTrackingListState
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBAppsListUiState
 import com.aptoide.android.aptoidegames.feature_rtb.data.randomRTBApp
@@ -139,7 +144,7 @@ private fun RTBSuggestedSection(
 /**
  * The ads in columns of three rows that scroll sideways. A row opens its ad as an item of
  * today's row does ([RTBAppsRowView] through AppsRowView), and reports its impression, once,
- * when its column is laid out on screen, as an item of today's row does.
+ * when at least half of its column is inside the list ([showsEnough]).
  */
 @Composable
 private fun RTBSuggestedColumns(
@@ -147,10 +152,9 @@ private fun RTBSuggestedColumns(
   navigate: (String) -> Unit,
   onShowLoading: (Boolean) -> Unit,
 ) {
-  val shown = remember(rtbApps) { rtbApps.take(SUGGESTED_MAX_ADS) }
-  val columns = remember(shown) { suggestedColumns(shown) }
+  val columns = remember(rtbApps) { suggestedColumns(rtbApps) }
   val handleRTBAdClick = rememberRTBAdClickHandler(
-    rtbAppsList = shown,
+    rtbAppsList = rtbApps,
     navigate = navigate,
     onLoadingChange = onShowLoading
   )
@@ -158,13 +162,34 @@ private fun RTBSuggestedColumns(
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
 
-  val onColumnVisible by rememberUpdatedState { column: Int ->
+  val onColumnSeen by rememberUpdatedState { column: Int ->
     columns.adsIn(column).forEach { index ->
-      val app = shown[index].app
+      val app = rtbApps[index].app
       app.campaigns?.toAptoideMMPCampaign()?.sendImpressionEvent(utmContext, app.packageName)
     }
   }
-  val lazyListState = rememberImpressionTrackingListState { onColumnVisible(it) }
+  // Each column once, kept as today's row keeps its items: across redraws and coming back
+  val columnsSeen = rememberSaveable(
+    saver = listSaver(save = { it.toList() }, restore = { it.toMutableSet() })
+  ) { mutableSetOf<Int>() }
+  val lazyListState = rememberLazyListState()
+  LaunchedEffect(lazyListState) {
+    snapshotFlow {
+      val layout = lazyListState.layoutInfo
+      layout.visibleItemsInfo
+        .filter {
+          showsEnough(
+            start = it.offset,
+            size = it.size,
+            viewportStart = layout.viewportStartOffset,
+            viewportEnd = layout.viewportEndOffset
+          )
+        }
+        .map { it.index }
+    }.collect { columnsOnScreen ->
+      columnsOnScreen.forEach { column -> if (columnsSeen.add(column)) onColumnSeen(column) }
+    }
+  }
 
   // The same click as an item of today's row (AppsRowView)
   val onRowClick = { app: App, index: Int ->
@@ -202,7 +227,7 @@ private fun RTBSuggestedColumns(
       contentPadding = PaddingValues(horizontal = SUGGESTED_SIDE_PADDING),
       horizontalArrangement = Arrangement.spacedBy(SUGGESTED_COLUMN_GAP),
     ) {
-      items(columns) { column ->
+      items(items = columns, key = { column -> column.first().index }) { column ->
         Column(modifier = Modifier.width(columnWidth)) {
           column.forEach { (index, rtbApp) ->
             SuggestedAppRow(
@@ -229,9 +254,9 @@ private fun SuggestedAppRow(
   Row(
     modifier = Modifier
       .semantics(mergeDescendants = true) { }
-      .clickable(onClickLabel = install, onClick = onClick)
+      .clickable(onClick = onClick)
       .fillMaxWidth()
-      .height(SUGGESTED_ROW_HEIGHT),
+      .heightIn(min = SUGGESTED_ROW_HEIGHT),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Box(contentAlignment = Alignment.TopEnd) {
@@ -248,7 +273,7 @@ private fun SuggestedAppRow(
             backgroundColor = Palette.Secondary
           ),
           contentDescription = null,
-          modifier = Modifier.size(28.dp),
+          modifier = Modifier.size(24.dp),
         )
       }
     }
@@ -276,13 +301,12 @@ private fun SuggestedAppRow(
   }
 }
 
-/** The rating, when the ad carries one, and the bonus marker, when the app has the bonus. */
+/** The rating, by the rule of today's row, and the bonus marker when the app has the bonus. */
 @Composable
 private fun SuggestedAppData(app: App) {
-  val rating = suggestedRating(app)
-  if (rating == null && !app.isAppCoins) return
+  if (!app.showsRating && !app.isAppCoins) return
   Row(verticalAlignment = Alignment.CenterVertically) {
-    if (rating != null) {
+    if (app.showsRating) {
       AppRatingAndDownloads(rating = app.pRating)
     }
     if (app.isAppCoins) {
@@ -303,13 +327,14 @@ private fun SuggestedAppData(app: App) {
   }
 }
 
-/** How tall a row is: the 56 dp icon with 8 dp above and below. */
+/** How tall a row is at least: the 56 dp icon with 8 dp above and below. */
 private val SUGGESTED_ROW_HEIGHT = 72.dp
 private val SUGGESTED_ICON_SIZE = 56.dp
 
 /**
  * The loading block of the columns arms, as tall as the block it waits for: the header (a
- * 26 sp title and 16 dp below it) and three rows of 72 dp, so the home does not jump.
+ * title line 26 sp high and 16 dp below it) and three rows of 72 dp, so the home does not
+ * jump.
  */
 private val SUGGESTED_LOADING_HEIGHT = 258.dp
 
