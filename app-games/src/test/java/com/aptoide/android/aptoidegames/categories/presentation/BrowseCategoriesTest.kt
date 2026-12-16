@@ -9,11 +9,10 @@ import com.aptoide.android.aptoidegames.experiments.declaredExperiments
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import java.net.URLDecoder
 import java.util.Locale
 
-// The categories screen in two columns: which genre it shows, the count over its games, the
-// route that opens it on a genre, where each entry leads per arm, and what a download reports
+// The categories screen in two columns: which genre it shows, the count over its games, and
+// what a download from its list reports
 internal class BrowseCategoriesTest {
 
   private val action = Category(id = 1, name = "action", title = "Action")
@@ -36,53 +35,40 @@ internal class BrowseCategoriesTest {
   }
 
   @Test
-  fun `The screen opened from the tab shows the first genre`() = scenario {
-    m Given "a list of genres, nothing picked and no genre in the route"
+  fun `The screen shows the first genre until one is picked`() = scenario {
+    m Given "a list of genres and nothing picked"
 
     m When "the genre to show is chosen"
-    val selected = genres.selectedGenre(saved = null, openedWith = null)
+    val selected = genres.selectedGenre(picked = null)
 
     m Then "it is the first"
     assertEquals(action, selected)
   }
 
   @Test
-  fun `The screen opened on a genre shows that genre`() = scenario {
-    m Given "a route naming the third genre"
+  fun `The genre the user picked is the one shown, after rotation or a trip away`() = scenario {
+    m Given "the third genre, picked before the screen was drawn again"
 
     m When "the genre to show is chosen"
-    val selected = genres.selectedGenre(saved = null, openedWith = "racing")
+    val selected = genres.selectedGenre(picked = "racing")
 
-    m Then "it is the one named"
+    m Then "it is the one picked"
     assertEquals(racing, selected)
   }
 
   @Test
-  fun `A genre the user picked wins over the route, after rotation or a trip away`() =
+  fun `A picked genre that is gone falls back to the first, and no genre shows none`() =
     scenario {
-      m Given "a screen opened on racing where the user then picked puzzle"
+      m Given "a pick the list read again no longer has, and a list with no genre"
 
-      m When "the genre to show is chosen again"
-      val selected = genres.selectedGenre(saved = "puzzle", openedWith = "racing")
+      m When "the genre to show is chosen"
+      val gone = genres.selectedGenre(picked = "sports")
+      val none = emptyList<Category>().selectedGenre(picked = "racing")
 
-      m Then "it is the one picked"
-      assertEquals(puzzle, selected)
+      m Then "the first is shown, and nothing where there is nothing"
+      assertEquals(action, gone)
+      assertNull(none)
     }
-
-  @Test
-  fun `A genre that does not exist falls back to the first`() = scenario {
-    m Given "a route and a saved pick naming genres the list does not have"
-
-    m When "the genre to show is chosen"
-    val fromRoute = genres.selectedGenre(saved = null, openedWith = "strategy")
-    val fromBoth = genres.selectedGenre(saved = "gone", openedWith = "strategy")
-
-    m Then "the first genre is shown"
-    assertEquals(action, fromRoute)
-    assertEquals(action, fromBoth)
-    m And "an empty list has no genre to show"
-    assertNull(emptyList<Category>().selectedGenre(saved = null, openedWith = "action"))
-  }
 
   @Test
   fun `An unknown or empty count shows nothing`() = scenario {
@@ -122,56 +108,16 @@ internal class BrowseCategoriesTest {
   }
 
   @Test
-  fun `The categories screen opened on a genre names it in its route`() = scenario {
-    m Given "a genre slug, and one with characters a route gives a meaning to"
+  fun `The categories screen is opened by the route it has today`() = scenario {
+    m Given "the entries that open the categories screen: the bottom bar and a row's See all"
 
-    m When "the route of the categories screen is built with each"
-    val plain = buildAllCategoriesRoute(genre = "role-playing")
-    val titled = buildAllCategoriesRoute(categoriesBundleTitle = "Categories", genre = "action")
-    val odd = buildAllCategoriesRoute(categoriesBundleTitle = "Fun & Games", genre = "a&b=c?d")
+    m When "their routes are built"
+    val bottomBar = buildAllCategoriesRoute()
+    val seeAll = buildAllCategoriesRoute("Categories")
 
-    m Then "the genre travels as one argument and reads back whole"
-    assertEquals("allCategories?genre=role-playing", plain)
-    assertEquals("allCategories?title=Categories&genre=action", titled)
-    val arguments = odd.substringAfter("?").split("&").associate {
-      it.substringBefore("=") to URLDecoder.decode(it.substringAfter("="), "UTF-8")
-    }
-    assertEquals(mapOf("title" to "Fun & Games", "genre" to "a&b=c?d"), arguments)
-    m And "without a genre the route is today's"
-    assertEquals("allCategories", buildAllCategoriesRoute())
-    assertEquals("allCategories?title=Categories", buildAllCategoriesRoute("Categories"))
-  }
-
-  @Test
-  fun `In control every entry opens what it opens today`() = scenario {
-    m Given "the entries of the home and of the grid"
-    val all = CategoriesEntry.All(title = "Categories")
-    val one = CategoriesEntry.One(title = "Action", name = "action", rowTitle = "Categories")
-
-    m When "a user in control, or one whose arm is not decided yet, follows them"
-    val routes = listOf("grid", null).map { arm -> all.route(arm) to one.route(arm) }
-
-    m Then "See all opens the categories screen and a genre opens its own screen"
-    routes.forEach { (allRoute, oneRoute) ->
-      assertEquals("allCategories?title=Categories", allRoute)
-      assertEquals("category/Action/action", oneRoute)
-    }
-  }
-
-  @Test
-  fun `In two columns a genre opens the categories screen with it picked`() = scenario {
-    m Given "the entries of the home and of the grid"
-    val all = CategoriesEntry.All(title = "Categories")
-    val one = CategoriesEntry.One(title = "Action", name = "action", rowTitle = "Categories")
-
-    m When "a user in two columns follows them"
-    val allRoute = all.route(TWO_COLUMNS)
-    val oneRoute = one.route(TWO_COLUMNS)
-
-    m Then "See all opens the categories screen as in control"
-    assertEquals("allCategories?title=Categories", allRoute)
-    m And "a genre opens the categories screen on that genre, under the row's title"
-    assertEquals("allCategories?title=Categories&genre=action", oneRoute)
+    m Then "they are today's, whatever the arm: the screen draws its own arm"
+    assertEquals("allCategories", bottomBar)
+    assertEquals("allCategories?title=Categories", seeAll)
   }
 
   private val categoriesTab = AnalyticsUIContext(
@@ -190,7 +136,7 @@ internal class BrowseCategoriesTest {
       m Given "the categories screen as the bottom bar opens it"
 
       m When "the third genre is picked and its list reports a download"
-      val list = categoriesTab.forGenreList(selectedIndex = 2, openedWith = false)
+      val list = categoriesTab.forGenreList(selectedIndex = 2)
 
       m Then "it reports what a tap on the third tile of the grid led to"
       assertEquals(
@@ -207,20 +153,18 @@ internal class BrowseCategoriesTest {
     }
 
   @Test
-  fun `The genre a home tile opened reports as the category screen the tile opened`() =
+  fun `The genre shown before any is picked reports as the first tile of the grid`() =
     scenario {
-      m Given "the categories screen opened from the fourth tile of a home row"
-      val fromHome = categoriesTab.copy(
-        previousScreen = "Home",
-        bundleMeta = BundleMeta("categories-row", "v7"),
-        itemPosition = 3,
-        homeTab = "ForYou"
+      m Given "the categories tab of the home, where the screen before is the home"
+      val homeTab = categoriesTab.copy(currentScreen = "Home", homeTab = "Categories")
+
+      m When "the list of the first genre reports a download"
+      val list = homeTab.forGenreList(selectedIndex = 0)
+
+      m Then "it reports the category screen the first tile of that grid opens"
+      assertEquals(
+        homeTab.copy(currentScreen = "CategoryView", previousScreen = "Home", itemPosition = 0),
+        list
       )
-
-      m When "the list of that genre, ninth in the rail, reports a download"
-      val list = fromHome.forGenreList(selectedIndex = 8, openedWith = true)
-
-      m Then "it reports what the tile's own category screen reported"
-      assertEquals(fromHome.copy(currentScreen = "CategoryView"), list)
     }
 }

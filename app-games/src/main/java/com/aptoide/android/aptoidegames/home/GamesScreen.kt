@@ -186,7 +186,6 @@ private fun CategoriesTabView(navigate: (String) -> Unit) {
     when (arm) {
       TWO_COLUMNS -> TwoColumnsCategoriesView(
         uiState = uiState,
-        openedWith = null,
         onError = reload,
         navigate = navigateTo,
         modifier = seen,

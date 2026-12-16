@@ -23,7 +23,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -41,7 +40,6 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.PreviewLight
 import cm.aptoide.pt.extensions.runPreviewable
@@ -50,14 +48,11 @@ import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.feature_categories.presentation.AllCategoriesUiState
 import cm.aptoide.pt.feature_categories.presentation.AllCategoriesUiStateProvider
 import com.aptoide.android.aptoidegames.R
-import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
-import com.aptoide.android.aptoidegames.experiments.ExperimentsProvider
-import com.aptoide.android.aptoidegames.experiments.browseCategories
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -68,28 +63,10 @@ import kotlinx.coroutines.flow.first
 private val RAIL_WIDTH = 92.dp
 private val RAIL_ITEM_MIN_HEIGHT = 48.dp
 
-/**
- * The arm of [browseCategories] this user sees, for an entry point outside the categories
- * screen: it only decides where the entry leads, and counts no exposure (the screen it opens
- * does). Null until the arm is decided, which entries treat as control.
- */
-@Composable
-internal fun rememberBrowseCategoriesArm(): String? = runPreviewable(
-  preview = { browseCategories.control },
-  real = {
-    val provider = hiltViewModel<ExperimentsProvider>()
-    val assignment by produceState(provider.assignments.decided(browseCategories)) {
-      value = provider.assignments.of(browseCategories)
-    }
-    assignment?.arm
-  }
-)
-
 /** The categories screen in two columns, under the title of the row that opened it, if any. */
 @Composable
 internal fun TwoColumnsCategoriesScreen(
   title: String?,
-  openedWith: String?,
   uiState: AllCategoriesUiState,
   onError: () -> Unit,
   navigateBack: () -> Unit,
@@ -109,7 +86,6 @@ internal fun TwoColumnsCategoriesScreen(
     )
     TwoColumnsCategoriesView(
       uiState = uiState,
-      openedWith = openedWith,
       onError = onError,
       navigate = navigate,
     )
@@ -117,13 +93,12 @@ internal fun TwoColumnsCategoriesScreen(
 }
 
 /**
- * Every genre in a rail on the left, and on the right the games of the one picked: the genre
- * [openedWith] names, else the first. Without the genres, the screen's own states.
+ * Every genre in a rail on the left, and on the right the games of the one picked: the first
+ * until the user picks. Without the genres, the screen's own states.
  */
 @Composable
 internal fun TwoColumnsCategoriesView(
   uiState: AllCategoriesUiState,
-  openedWith: String?,
   onError: () -> Unit,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
@@ -142,7 +117,6 @@ internal fun TwoColumnsCategoriesView(
     } else {
       GenresAndGames(
         genres = uiState.categories,
-        openedWith = openedWith,
         navigate = navigate,
         modifier = modifier,
       )
@@ -153,7 +127,6 @@ internal fun TwoColumnsCategoriesView(
 @Composable
 private fun GenresAndGames(
   genres: List<Category>,
-  openedWith: String?,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
@@ -161,7 +134,7 @@ private fun GenresAndGames(
   val categoriesAnalytics = rememberCategoriesAnalytics()
   // The name the user picked, kept through rotation and a trip to an app's page
   var picked by rememberSaveable { mutableStateOf<String?>(null) }
-  val selected = genres.selectedGenre(saved = picked, openedWith = openedWith) ?: return
+  val selected = genres.selectedGenre(picked = picked) ?: return
   val selectedIndex = genres.indexOf(selected)
 
   Row(modifier = modifier.fillMaxSize()) {
@@ -184,15 +157,12 @@ private fun GenresAndGames(
         .fillMaxHeight()
         .background(Palette.GreyDark)
     )
-    // A genre's list starts at its top each time it is picked; its pages are kept by its own
-    // ViewModel, keyed by the genre, for as long as the screen lives
+    // A genre's list starts at its top each time it is picked; its pages and its native ad
+    // are kept by ViewModels of its own, keyed by the genre, for as long as the screen lives
     key(selected.name) {
       GenreGames(
         genre = selected,
-        listContext = analyticsContext.forGenreList(
-          selectedIndex = selectedIndex,
-          openedWith = selected.name == openedWith
-        ),
+        selectedIndex = selectedIndex,
         navigate = navigate,
         modifier = Modifier.weight(1f),
       )
@@ -276,16 +246,20 @@ private fun GenreRailItem(
 
 /**
  * The picked genre's header and its games, as its category screen lists them and reporting
- * as that screen ([listContext]), so that a download from here reads as one from there.
+ * as that screen opened from the grid's tile at [selectedIndex], so that a download from here
+ * reads as one from there.
  */
 @Composable
 private fun GenreGames(
   genre: Category,
-  listContext: AnalyticsUIContext,
+  selectedIndex: Int,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  OverrideAnalyticsContext(context = listContext, navigate = navigate) { navigateTo ->
+  OverrideAnalyticsContext(
+    transform = { it.forGenreList(selectedIndex) },
+    navigate = navigate
+  ) { navigateTo ->
     Column(modifier = modifier.fillMaxHeight()) {
       GenreHeader(title = genre.title, appCount = genre.appCount)
       // The list, its paging and its native ad need Hilt: a preview shows it loading
@@ -299,6 +273,8 @@ private fun GenreGames(
             onError = apps.reload,
             onLoadMore = apps.loadMore,
             navigate = navigateTo,
+            // An ad of its own per genre, as each category screen has one of its own
+            nativeAdKey = "categoryListAd/${genre.name}",
           )
         }
       )
@@ -345,7 +321,6 @@ private fun TwoColumnsCategoriesDarkPreview(
   AptoideTheme {
     TwoColumnsCategoriesScreen(
       title = "Categories",
-      openedWith = null,
       uiState = uiState,
       onError = {},
       navigateBack = {},
@@ -362,7 +337,6 @@ private fun TwoColumnsCategoriesLightPreview(
   AptoideTheme(darkTheme = false) {
     TwoColumnsCategoriesScreen(
       title = "Categories",
-      openedWith = null,
       uiState = uiState,
       onError = {},
       navigateBack = {},

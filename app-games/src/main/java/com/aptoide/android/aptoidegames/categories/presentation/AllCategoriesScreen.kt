@@ -56,34 +56,26 @@ import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.browseCategories
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.home.rememberBottomBarMenuScrollState
-import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 private const val titleArg = "title"
-private const val genreArg = "genre"
 private const val allCategoriesRoute = "allCategories"
 private val allCategoriesArguments = listOf(
   navArgument(titleArg) {
     type = NavType.StringType
     nullable = true
   },
-  navArgument(genreArg) {
-    type = NavType.StringType
-    nullable = true
-  },
 )
 
 fun allCategoriesScreen() = ScreenData.withAnalytics(
-  route = "$allCategoriesRoute?$titleArg={$titleArg}&$genreArg={$genreArg}",
+  route = "$allCategoriesRoute?$titleArg={$titleArg}",
   screenAnalyticsName = "SeeAll",
   arguments = allCategoriesArguments
 ) { arguments, navigate, navigateBack ->
   val categoriesBundleTitle = arguments?.getString(titleArg)
-  // The genre a "See all" or a genre of the home opened this screen on: two columns only
-  val genre = arguments?.getString(genreArg)
   val (uiState, reload) = rememberAllCategories()
 
   ExperimentSlot(
@@ -95,7 +87,6 @@ fun allCategoriesScreen() = ScreenData.withAnalytics(
     when (arm) {
       TWO_COLUMNS -> TwoColumnsCategoriesScreen(
         title = categoriesBundleTitle,
-        openedWith = genre,
         uiState = uiState,
         onError = reload,
         navigateBack = navigateBack,
@@ -115,25 +106,9 @@ fun allCategoriesScreen() = ScreenData.withAnalytics(
   }
 }
 
-/**
- * The route of the categories screen: under [categoriesBundleTitle] when the row that opens it
- * has one, and on [genre] (a category's slug) when it is opened on one. Both travel
- * percent-encoded, so that a title with a "&" cannot end the argument it is in.
- */
-fun buildAllCategoriesRoute(
-  categoriesBundleTitle: String? = null,
-  genre: String? = null,
-): String {
-  val arguments = listOfNotNull(
-    categoriesBundleTitle?.takeIf { it.isNotEmpty() }
-      ?.let { "$titleArg=${it.percentEncoded()}" },
-    genre?.takeIf { it.isNotEmpty() }
-      ?.let { "$genreArg=${it.percentEncoded()}" },
-  )
-  return when {
-    arguments.isEmpty() -> allCategoriesRoute
-    else -> "$allCategoriesRoute?${arguments.joinToString("&")}"
-  }
+fun buildAllCategoriesRoute(categoriesBundleTitle: String? = null) = when {
+  categoriesBundleTitle.isNullOrEmpty() -> allCategoriesRoute
+  else -> "$allCategoriesRoute?$titleArg=$categoriesBundleTitle"
 }
 
 @Composable

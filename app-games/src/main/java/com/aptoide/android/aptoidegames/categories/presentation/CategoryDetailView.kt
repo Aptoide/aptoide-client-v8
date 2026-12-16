@@ -61,7 +61,7 @@ const val categoryDetailRoute = "category/{title}/{name}"
 
 fun categoryDetailScreen() = ScreenData.withAnalytics(
   route = categoryDetailRoute,
-  screenAnalyticsName = "CategoryView"
+  screenAnalyticsName = CATEGORY_SCREEN
 ) { arguments, navigate, navigateBack ->
   val categoryTitle = arguments?.getString("title")!!
   val categoryName = arguments.getString("name")!!
@@ -124,15 +124,17 @@ fun CategoryDetailView(
 /**
  * The games of the category called [categoryName] as its screen lists them, under whatever is
  * above: the list read on as it is scrolled, a native ad among the rows, and the loading,
- * empty, error and no connection states in its place.
+ * empty, error and no connection states in its place. A screen that draws more than one such
+ * list gives each a [nativeAdKey], so that each has an ad of its own.
  */
 @Composable
-fun CategoryAppsView(
+internal fun CategoryAppsView(
   categoryName: String,
   uiState: AppsListUiState,
   onError: () -> Unit,
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
+  nativeAdKey: String? = null,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -145,7 +147,7 @@ fun CategoryAppsView(
     )
   }
 
-  val categoryNativeAd = rememberCategoryListNativeAd()
+  val categoryNativeAd = rememberCategoryListNativeAd(key = nativeAdKey)
   val categoryNativeAdState by categoryNativeAd.uiState.collectAsState()
   val categoryListState = rememberLazyListState()
   NativeAdListSlotEffect(
