@@ -23,7 +23,11 @@ class AutoOpenAfterInstallExperiment @Inject constructor(
   @Volatile
   private var activationEventSent = false
 
-  suspend fun isDefaultOn(): Boolean = resolve() ?: false
+  /**
+   * What the config answered for this user: on, off, or null when it gave no answer (key absent,
+   * value not a boolean, or not fetched within [FETCH_TIMEOUT_MS]). Only an answer is cached.
+   */
+  suspend fun answer(): Boolean? = resolve()
 
   fun sendActivationEvent() {
     if (activationEventSent) return
