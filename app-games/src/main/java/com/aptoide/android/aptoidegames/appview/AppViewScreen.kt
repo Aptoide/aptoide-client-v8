@@ -123,7 +123,7 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.buildSeeMoreBo
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBonusBundle
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.isRTB
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.rememberRTBCampaigns
-import com.aptoide.android.aptoidegames.installer.autoopen.autoOpenCohort
+import com.aptoide.android.aptoidegames.installer.autoopen.autoOpenUtmMedium
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallAnswer
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallController
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallExperiment
@@ -534,14 +534,12 @@ fun AppViewContent(
         )
       } else {
         // No answer, no tag: the medium is left as it is, as for apps outside the test
-        val cohort = autoOpenCohort(autoOpenAnswer).takeIf { autoOpenBillingEligible }
-        val autoOpenUTMMedium = if (cohort != null) {
-          val baseMedium = utmsMap[UTM_MEDIUM]?.takeIf { it.isNotEmpty() }
-            ?: LocalUTMInfo.current.utmMedium
-          "$baseMedium-$cohort"
-        } else {
-          null
-        }
+        val autoOpenUTMMedium = autoOpenUtmMedium(
+          medium = utmsMap[UTM_MEDIUM]?.takeIf { it.isNotEmpty() }
+            ?: LocalUTMInfo.current.utmMedium,
+          answer = autoOpenAnswer,
+          eligible = autoOpenBillingEligible
+        )
         WithUTM(medium = autoOpenUTMMedium, navigate = navigate) { _ ->
           InstallView(
             modifier = Modifier.padding(top = 24.dp, start = 16.dp, end = 16.dp),
