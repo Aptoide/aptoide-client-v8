@@ -52,13 +52,13 @@ fun InstallViewShortPreview() {
 @Composable
 fun InstallViewShort(
   app: App,
+  modifier: Modifier = Modifier,
   onInstallStarted: () -> Unit = {},
   onCancel: () -> Unit = {},
   onOpen: () -> Unit = {},
   cancelable: Boolean = true,
   prefetchPlayCatalog: Boolean = false,
   onNavigateToAppView: (() -> Unit)? = null,
-  modifier: Modifier = Modifier,
 ) {
   val installViewState = installViewStates(
     app = app,

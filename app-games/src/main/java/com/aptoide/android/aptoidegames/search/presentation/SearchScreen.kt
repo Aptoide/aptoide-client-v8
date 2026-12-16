@@ -844,10 +844,10 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
   searchValue: String,
   onItemClick: (Int, App) -> Unit,
   onItemInstallStarted: (App) -> Unit,
+  modifier: Modifier = Modifier,
   sponsoredApp: RTBApp? = null,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
-  modifier: Modifier = Modifier,
 ) {
   val searchResults = results.searchResults
 
