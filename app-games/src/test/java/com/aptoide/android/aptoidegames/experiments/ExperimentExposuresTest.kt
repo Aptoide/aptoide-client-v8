@@ -3,7 +3,7 @@ package com.aptoide.android.aptoidegames.experiments
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics
-import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
+import com.aptoide.android.aptoidegames.analytics.MultipleAnalyticsSender
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -20,11 +20,11 @@ internal class ExperimentExposuresTest {
     }
   }
 
-  private val bi = Sent()
+  // Wired as the app wires it: the BI stream writes to Firebase and to Indicative
   private val firebase = Sent()
+  private val indicative = Sent()
   private val exposures = ExperimentExposures(
-    biAnalytics = BIAnalytics(bi),
-    genericAnalytics = GenericAnalytics(firebase)
+    biAnalytics = BIAnalytics(MultipleAnalyticsSender(listOf(firebase, indicative)))
   )
 
   private val suggested = Experiment(
@@ -39,21 +39,21 @@ internal class ExperimentExposuresTest {
   )
 
   @Test
-  fun `An enrolled user who sees the tested screen is counted in both streams`() = scenario {
+  fun `An enrolled user who sees the tested screen is counted once in each store`() = scenario {
     m Given "a user enrolled in an arm"
     val assignment = Assignment(suggested, arm = "columns", enrolled = true)
 
     m When "the tested row is drawn on the home"
     exposures.seen(assignment, surface = "home")
 
-    m Then "one exposure names the arm, as a download does, and the surface, in both streams"
+    m Then "one exposure names the arm, as a download does, and the surface, in each store"
     val expected = "experiment_exposure" to mapOf<String, Any?>(
       "experiment" to "home_suggested:columns",
       "arm" to "columns",
       "surface" to "home"
     )
-    assertEquals(listOf(expected), bi.events)
     assertEquals(listOf(expected), firebase.events)
+    assertEquals(listOf(expected), indicative.events)
   }
 
   @Test
@@ -65,7 +65,7 @@ internal class ExperimentExposuresTest {
     exposures.seen(assignment, surface = "home")
 
     m Then "an exposure is sent for control"
-    assertEquals("home_suggested:control", bi.events.single().second?.get("experiment"))
+    assertEquals("home_suggested:control", firebase.events.single().second?.get("experiment"))
   }
 
   @Test
@@ -78,9 +78,9 @@ internal class ExperimentExposuresTest {
     exposures.seen(assignment, surface = "see_all")
 
     m Then "one exposure was sent, for where it was first seen"
-    assertEquals(1, bi.events.size)
     assertEquals(1, firebase.events.size)
-    assertEquals("home", bi.events.single().second?.get("surface"))
+    assertEquals(1, indicative.events.size)
+    assertEquals("home", firebase.events.single().second?.get("surface"))
   }
 
   @Test
@@ -96,7 +96,7 @@ internal class ExperimentExposuresTest {
     m Then "each sent its exposure"
     assertEquals(
       listOf("home_suggested:columns", "browse_categories:two_columns"),
-      bi.events.map { it.second?.get("experiment") }
+      indicative.events.map { it.second?.get("experiment") }
     )
   }
 
@@ -111,7 +111,7 @@ internal class ExperimentExposuresTest {
     exposures.seen(shipped, surface = "categories")
 
     m Then "no exposure is sent"
-    assertTrue(bi.events.isEmpty())
     assertTrue(firebase.events.isEmpty())
+    assertTrue(indicative.events.isEmpty())
   }
 }

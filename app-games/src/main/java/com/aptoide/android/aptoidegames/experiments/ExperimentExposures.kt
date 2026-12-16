@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.experiments
 
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics
-import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -14,11 +13,13 @@ import javax.inject.Singleton
  *
  * The event names the arm as every download from the slot does, `experiment = key:arm`, so
  * that the two are joined on one value, and the arm again on its own, to group by.
+ *
+ * It is sent through the BI stream alone: that stream writes to Firebase and to Indicative,
+ * so a second send through the Firebase stream would count every user twice there.
  */
 @Singleton
 internal class ExperimentExposures @Inject constructor(
   private val biAnalytics: BIAnalytics,
-  private val genericAnalytics: GenericAnalytics,
 ) {
 
   private val sent = ConcurrentHashMap.newKeySet<String>()
@@ -33,7 +34,6 @@ internal class ExperimentExposures @Inject constructor(
       P_SURFACE to surface
     )
     biAnalytics.logEvent(name = EXPOSURE, params = params)
-    genericAnalytics.logEvent(name = EXPOSURE, params = params)
   }
 
   private companion object {
