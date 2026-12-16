@@ -32,6 +32,7 @@
   <string name="empty_category_body">Il n\'y a pas d\'application dans cette catégorie... pour l\'instant !</string>
   <plurals name="categories_games_count">
     <item quantity="one">%s jeu</item>
+    <item quantity="many">%s de jeux</item>
     <item quantity="other">%s jeux</item>
   </plurals>
   <!-- Notifications -->
