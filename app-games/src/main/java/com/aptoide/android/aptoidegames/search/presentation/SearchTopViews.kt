@@ -7,10 +7,11 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -63,30 +64,21 @@ import java.util.Locale
  * dominant match, the sponsored row comes first and the results follow as the server sent
  * them.
  *
- * Only the first page of results decides the match: a page read later never moves the list
- * under the user's finger.
- *
- * @param onItemClick a result was clicked: its position on screen among the results (the
- *   match is the first), the result, and whether there is a dominant match on top.
+ * @param top the results with their match taken out: [rememberSearchTop].
+ * @param onItemClick a result was clicked: the result and where it was.
  */
 @Composable
 internal fun MatchFirstSearchResultsView(
   results: SearchUiState.Results,
-  searchValue: String,
-  onItemClick: (Int, App, Boolean) -> Unit,
+  top: SearchTop<App>,
+  onItemClick: (App, SearchResultPlace) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   sponsoredApp: RTBApp?,
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val searchResults = results.searchResults
-  val firstPage by rememberSaveable(searchValue) { mutableIntStateOf(searchResults.size) }
-  val top = remember(searchResults, searchValue, firstPage) {
-    searchResults.searchTop(searchValue, firstPage) { it.asSearchCandidate() }
-  }
   val dominant = top.dominant
-  val below = if (dominant != null) 1 else 0
 
   LazyColumn(
     state = rememberSearchResultsListState(results, onLoadMore),
@@ -97,7 +89,7 @@ internal fun MatchFirstSearchResultsView(
       item(key = "dominant_match") {
         DominantMatchCard(
           app = dominant,
-          onClick = { onItemClick(0, dominant, true) },
+          onClick = { onItemClick(dominant, top.placeOfDominant()) },
           onInstallStarted = { onItemInstallStarted(dominant) },
         )
       }
@@ -116,7 +108,7 @@ internal fun MatchFirstSearchResultsView(
       SearchResultItem(
         app = app,
         large = false,
-        onClick = { onItemClick(index + below, app, dominant != null) },
+        onClick = { onItemClick(app, top.placeOfRest(index)) },
         onInstallStarted = { onItemInstallStarted(app) },
       )
     }
@@ -124,6 +116,23 @@ internal fun MatchFirstSearchResultsView(
       row = moreRow(results.loadingMore, results.loadMoreFailed),
       onRetry = onLoadMore,
     )
+  }
+}
+
+/**
+ * These results with their dominant match taken out, for the text that was searched. Only
+ * the first page of results decides the match: a page read later never moves the list under
+ * the user's finger. The size of that page is kept for as long as these results are on
+ * screen, and across going to an app and back; a new search starts anew, since the loading
+ * in between takes this out of the screen.
+ *
+ * @param searchedText the text these results answer, not what is being typed over them.
+ */
+@Composable
+internal fun rememberSearchTop(results: List<App>, searchedText: String): SearchTop<App> {
+  val firstPage by rememberSaveable(searchedText) { mutableIntStateOf(results.size) }
+  return remember(results, searchedText, firstPage) {
+    results.searchTop(searchedText, firstPage) { it.asSearchCandidate() }
   }
 }
 
@@ -182,26 +191,24 @@ internal fun DominantMatchCard(
         MatchCardFactsLine(facts = app.matchCardFacts())
       }
     }
-    Box(
+    InstallViewShort(
+      app = app,
+      onInstallStarted = onInstallStarted,
+      onNavigateToAppView = onClick.reportingCampaignClick(app),
       modifier = Modifier
-        .fillMaxWidth()
-        .padding(top = 16.dp),
-    ) {
-      InstallViewShort(
-        app = app,
-        onInstallStarted = onInstallStarted,
-        onNavigateToAppView = onClick.reportingCampaignClick(app),
-        modifier = Modifier.fillMaxWidth(),
-      )
-    }
+        .padding(top = 16.dp)
+        .fillMaxWidth(),
+    )
   }
 }
 
+// A fact that does not fit beside the others goes to the next line: large fonts, long words
 @Composable
 private fun MatchCardFactsLine(facts: MatchCardFacts) {
-  Row(
-    verticalAlignment = Alignment.CenterVertically,
+  FlowRow(
     horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp),
+    itemVerticalAlignment = Alignment.CenterVertically,
   ) {
     facts.rating?.let {
       Row(verticalAlignment = Alignment.CenterVertically) {
@@ -248,9 +255,10 @@ private fun MatchCardFactsLine(facts: MatchCardFacts) {
 }
 
 /**
- * The sponsored result as a row of the list: 64 dp, outlined, labelled as sponsored. Its
- * button is a label, as on today's banner: it installs nothing, and the whole row opens what
- * the banner opens.
+ * The sponsored result as a row of the list: 64 dp or what its text needs, outlined, labelled
+ * as sponsored. Its button is a label, as on today's banner: it installs nothing, and the
+ * whole row opens what the banner opens. A screen reader hears one button, "Sponsored" and
+ * the name, with no promise of an install.
  */
 @Composable
 internal fun SearchSponsoredRow(
@@ -260,26 +268,26 @@ internal fun SearchSponsoredRow(
 ) {
   val app = rtbApp.app
   val sponsored = stringResource(R.string.search_sponsored_label)
-  val opens = stringResource(R.string.search_sponsored_install)
   Box(
     modifier = modifier
       .fillMaxWidth()
-      .height(64.dp)
+      .heightIn(min = 64.dp)
       .clip(SponsoredResultShape)
       .border(width = 1.dp, color = Palette.GreyDark, shape = SponsoredResultShape)
       .clearAndSetSemantics {
         contentDescription = "$sponsored, ${app.name}"
         role = Role.Button
-        onClick(label = opens) {
+        onClick(label = null) {
           onClick()
           true
         }
       },
+    contentAlignment = Alignment.Center,
   ) {
     Row(
       modifier = Modifier
-        .matchParentSize()
-        .padding(horizontal = 12.dp),
+        .fillMaxWidth()
+        .padding(horizontal = 12.dp, vertical = 8.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Box(contentAlignment = Alignment.TopEnd) {
@@ -319,7 +327,10 @@ internal fun SearchSponsoredRow(
           overflow = TextOverflow.Ellipsis,
         )
       }
-      PrimarySmallButton(onClick = onClick, title = opens)
+      PrimarySmallButton(
+        onClick = onClick,
+        title = stringResource(R.string.search_sponsored_install),
+      )
     }
     // The whole row is the one thing to tap, its button included
     Box(

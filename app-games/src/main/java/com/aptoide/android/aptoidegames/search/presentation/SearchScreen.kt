@@ -95,6 +95,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.drawables.icons.getSearch
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.EXPERIMENTS_RUN
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.searchTop
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
@@ -119,6 +120,7 @@ import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
 import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.search.SearchType
+import com.aptoide.android.aptoidegames.search.analytics.resultPlaceParameters
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 
@@ -228,6 +230,7 @@ fun searchScreen() = ScreenData.withAnalytics(
         SearchView(
           uiState = uiState,
           searchValue = searchValue,
+          searchedValue = queryValue ?: searchValue,
           sponsoredApp = sponsoredApp,
           onSelectSearchSuggestion = { suggestion, searchType, index ->
             focusManager.clearFocus()
@@ -270,16 +273,23 @@ fun searchScreen() = ScreenData.withAnalytics(
               )
             }
           },
-          onItemClick = { index, app, dominantMatch ->
+          onItemClick = { index, app, place, experiment ->
+            // What this click always said, and now also its place and the arm of the test
+            // the results are in
             bundleAnalytics.sendAppPromoClick(
               app = app,
-              analyticsContext = analyticsContext
+              analyticsContext = analyticsContext.copy(
+                itemPosition = index,
+                experiment = experiment,
+              ),
+              extra = resultPlaceParameters(place?.dominantMatch, place?.serverPosition),
             )
             searchAnalytics.sendSearchResultClickEvent(
               app = app,
               position = index,
               searchMeta = searchMeta,
-              dominantMatch = dominantMatch,
+              dominantMatch = place?.dominantMatch,
+              serverPosition = place?.serverPosition,
             )
           },
           onItemInstallStarted = {},
@@ -319,12 +329,18 @@ fun searchScreen() = ScreenData.withAnalytics(
 fun SearchView(
   uiState: SearchUiState,
   searchValue: String,
+  searchedValue: String = searchValue,
   sponsoredApp: RTBApp? = null,
   onSelectSearchSuggestion: (String, SearchType, Int) -> Unit,
   onRemoveSuggestion: (String) -> Unit,
   onSearchValueChanged: (String) -> Unit,
   onSearchQueryClick: () -> Unit,
-  onItemClick: (position: Int, app: App, dominantMatch: Boolean?) -> Unit,
+  onItemClick: (
+    position: Int,
+    app: App,
+    place: SearchResultPlace?,
+    experiment: String?,
+  ) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   onEmptyView: () -> Unit,
   onRetry: () -> Unit,
@@ -396,15 +412,23 @@ fun SearchView(
           ) { arm, navigateTo, seen ->
             // A click is reported by the screen and opens the app through the slot, so that
             // what is installed from there names the arm
-            val openResult = { position: Int, app: App, dominantMatch: Boolean? ->
-              onItemClick(position, app, dominantMatch)
+            val experiment = AnalyticsContext.current.experiment
+            val openResult = { position: Int, app: App, place: SearchResultPlace? ->
+              onItemClick(position, app, place, experiment)
               navigateTo(buildAppViewRoute(app).withItemPosition(position))
             }
-            when (arm) {
-              "match_first" -> MatchFirstSearchResultsView(
+            // Where no experiment runs, the Play build, nobody looks for a match and a
+            // click says what it says today
+            val top = if (EXPERIMENTS_RUN) {
+              rememberSearchTop(results = uiState.searchResults, searchedText = searchedValue)
+            } else {
+              null
+            }
+            when {
+              arm == "match_first" && top != null -> MatchFirstSearchResultsView(
                 results = uiState,
-                searchValue = searchValue,
-                onItemClick = openResult,
+                top = top,
+                onItemClick = { app, place -> openResult(place.position, app, place) },
                 onItemInstallStarted = onItemInstallStarted,
                 sponsoredApp = sponsoredApp,
                 onLoadMore = onLoadMore,
@@ -415,7 +439,9 @@ fun SearchView(
               else -> SearchResultsView(
                 results = uiState,
                 searchValue = searchValue,
-                onItemClick = { position, app -> openResult(position, app, null) },
+                onItemClick = { position, app ->
+                  openResult(position, app, top?.placeInServerOrder(position))
+                },
                 onItemInstallStarted = onItemInstallStarted,
                 sponsoredApp = sponsoredApp,
                 onLoadMore = onLoadMore,

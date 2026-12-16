@@ -64,14 +64,14 @@ internal class SearchTopTest {
     }
 
   @Test
-  fun `A subtitle may follow a colon or a dash, with or without spaces`() = scenario {
+  fun `A subtitle may follow a colon, or a dash set apart by spaces`() = scenario {
     m Given "first results that carry a subtitle in each way it is written"
     val names = listOf(
       "Asphalt: Legends",
       "Asphalt:Legends",
       "Asphalt - Legends",
-      "Asphalt-Legends",
       "Asphalt – Legends",
+      "Asphalt — Legends",
     )
 
     m When "each is searched as asphalt"
@@ -80,6 +80,111 @@ internal class SearchTopTest {
     m Then "each is the match"
     assertEquals(names.map { 0 }, matches)
   }
+
+  @Test
+  fun `A hyphen inside a name is part of the name, not a subtitle`() = scenario {
+    m Given "searches that are the first half of a hyphenated name"
+    val searches = listOf(
+      "spider" to "Spider-Man",
+      "mini" to "Mini-Games",
+      "tic" to "Tic-Tac-Toe",
+      "asphalt" to "Asphalt-Legends",
+      "asphalt" to "Asphalt -Legends",
+    )
+
+    m When "each is searched"
+    val matches = searches.map { (search, name) ->
+      dominantMatchIndex(search, named(name, "Other"))
+    }
+
+    m Then "none is the match: who searches spider did not ask for Spider-Man by name"
+    assertEquals(searches.map { null }, matches)
+  }
+
+  @Test
+  fun `Only the accents of Latin letters are dropped, the marks of other scripts are letters`() =
+    scenario {
+      m Given "names that differ by a mark that changes the word in their script"
+      val pairs = listOf(
+        "ガンダム" to "カンダム",
+        "कुल" to "कल",
+        "йога" to "иога",
+      )
+
+      m When "both sides are normalised, and one is searched with the other as first result"
+      val same = pairs.map { (name, search) ->
+        normalisedAppName(name) == normalisedAppName(search)
+      }
+      val matches = pairs.map { (name, search) ->
+        dominantMatchIndex(search, named(name, "Other"))
+      }
+
+      m Then "they stay different names, and none is a match for the other"
+      assertEquals(pairs.map { false }, same)
+      assertEquals(pairs.map { null }, matches)
+      m And "a name is still found by its own spelling, however its marks are stored"
+      assertEquals(0, dominantMatchIndex("ガンダム", named("ガンダム", "Other")))
+      assertEquals(0, dominantMatchIndex("pokemon go", named("Pokémon GO", "Other")))
+    }
+
+  @Test
+  fun `A click says where the result is on screen and where the server had put it`() =
+    scenario {
+      m Given "eight results whose seventh is the match, shown with the match on top"
+      val results = listOf("a", "b", "c", "d", "e", "f", "free fire max", "h")
+      val top = results.searchTop("Free Fire MAX", firstPage = 8) { SearchCandidate(it, null) }
+
+      m When "the match, a result that was above it and one that was below it are clicked"
+      val match = top.placeOfDominant()
+      val firstBelow = top.placeOfRest(0)
+      val lastAbove = top.placeOfRest(5)
+      val after = top.placeOfRest(6)
+
+      m Then "the match is first on screen and seventh for the server"
+      assertEquals(6, top.dominantIndex)
+      assertEquals(SearchResultPlace(position = 0, serverPosition = 6, dominantMatch = true), match)
+      m And "those the server had above it are one lower on screen"
+      assertEquals(SearchResultPlace(1, 0, true), firstBelow)
+      assertEquals(SearchResultPlace(6, 5, true), lastAbove)
+      m And "those the server had below it are where they were"
+      assertEquals(SearchResultPlace(7, 7, true), after)
+    }
+
+  @Test
+  fun `With no match a click is where the server put the result`() = scenario {
+    m Given "three results with no match"
+    val top = listOf("a", "b", "c").searchTop("roblox", firstPage = 3) {
+      SearchCandidate(it, null)
+    }
+
+    m When "the third is clicked"
+    val place = top.placeOfRest(2)
+
+    m Then "it is third on screen and for the server, and says there was no match"
+    assertNull(top.dominantIndex)
+    assertEquals(SearchResultPlace(2, 2, false), place)
+  }
+
+  @Test
+  fun `In today's list a click keeps its place and still says whether there was a match`() =
+    scenario {
+      m Given "results with a match in the seventh place and results with none"
+      val withMatch = listOf("a", "b", "c", "d", "e", "f", "roblox", "h")
+        .searchTop("roblox", firstPage = 8) { SearchCandidate(it, null) }
+      val without = listOf("a", "b").searchTop("roblox", firstPage = 2) {
+        SearchCandidate(it, null)
+      }
+
+      m When "results of today's list, which moves nothing, are clicked"
+      val match = withMatch.placeInServerOrder(6)
+      val first = withMatch.placeInServerOrder(0)
+      val other = without.placeInServerOrder(1)
+
+      m Then "each is where the server put it, and says whether the search had a match"
+      assertEquals(SearchResultPlace(6, 6, true), match)
+      assertEquals(SearchResultPlace(0, 0, true), first)
+      assertEquals(SearchResultPlace(1, 1, false), other)
+    }
 
   @Test
   fun `A name that only begins with the search, or ends on a bare colon, is no match`() =
