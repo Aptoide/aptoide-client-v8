@@ -462,6 +462,7 @@
   <string name="search_sponsored_install">インストール</string>
   <string name="search_sponsored_suggested">おすすめ 🔥</string>
   <string name="search_sponsored_label">スポンサー提供</string>
+  <string name="search_best_match_label">ベストマッチ</string>
   <string name="game_genie_chat_name">ゲームジーニー ✨</string>
   <string name="game_genie_more_installed">"インストールされたゲームが増えれば増えるほど、進める方法も増える。"</string>
   <string name="gamegenie_companion_game_choice_title">インストール済みのゲーム</string>

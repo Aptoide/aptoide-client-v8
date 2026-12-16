@@ -473,6 +473,7 @@
   <string name="search_sponsored_install">Εγκατάσταση</string>
   <string name="search_sponsored_suggested">Προτεινόμενα για εσάς 🔥</string>
   <string name="search_sponsored_label">Χορηγία</string>
+  <string name="search_best_match_label">Καλύτερο αποτέλεσμα</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Περισσότερα εγκατεστημένα παιχνίδια σημαίνουν περισσότερες δυνατότητες προόδου."</string>
   <string name="gamegenie_companion_game_choice_title">Τα εγκατεστημένα παιχνίδια σας</string>

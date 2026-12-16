@@ -60,6 +60,7 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.MatchCardShape
 import com.aptoide.android.aptoidegames.theme.Palette
+import com.aptoide.android.aptoidegames.theme.RewardBadgeShape
 import com.aptoide.android.aptoidegames.theme.SponsoredResultShape
 import java.util.Locale
 
@@ -145,9 +146,9 @@ internal fun rememberSearchTop(results: List<App>, searchedText: String): Search
 }
 
 /**
- * The result the user was looking for, as a card: its art where the brand shows it and the
- * result has some, its icon, its name, who makes it, what is known of it, and across the
- * card the install button that the rows below have.
+ * The result the user was looking for, as a card: a tag that says so, its art where the
+ * brand shows it and the result has some, its icon, its name, who makes it, what is known of
+ * it, and across the card the install button that the rows below have.
  *
  * @param facts what the card says of [app]: the result's own, except in a preview.
  */
@@ -168,13 +169,16 @@ internal fun DominantMatchCard(
       .clickable(onClick = onClick),
   ) {
     facts.art?.let {
-      AptoideFeatureGraphicImage(
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(MATCH_CARD_ART_HEIGHT),
-        data = it,
-        contentDescription = null,
-      )
+      Box {
+        AptoideFeatureGraphicImage(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(MATCH_CARD_ART_HEIGHT),
+          data = it,
+          contentDescription = null,
+        )
+        BestMatchTag(modifier = Modifier.padding(8.dp))
+      }
     }
     // The card keeps its margins when a download leaves it with no button to draw
     Column(modifier = Modifier.padding(12.dp)) {
@@ -206,6 +210,8 @@ internal fun DominantMatchCard(
             .weight(1f),
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+          // On the art when there is art, else above the name: said before the name either way
+          if (facts.art == null) BestMatchTag()
           Text(
             text = app.name,
             style = AGTypography.InputsL,
@@ -235,6 +241,25 @@ internal fun DominantMatchCard(
       )
     }
   }
+}
+
+/**
+ * Says that the card is what was searched for. Its colours are the same in every theme and
+ * over any art: it must read on a picture as on the card.
+ */
+@Composable
+private fun BestMatchTag(modifier: Modifier = Modifier) {
+  Text(
+    text = stringResource(R.string.search_best_match_label),
+    modifier = modifier
+      .clip(RewardBadgeShape)
+      .background(FixedColors.Dark)
+      .padding(horizontal = 8.dp, vertical = 4.dp),
+    style = AGTypography.InputsXS,
+    color = FixedColors.White,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+  )
 }
 
 // A fact that does not fit beside the others goes to the next line: large fonts, long words
@@ -282,7 +307,8 @@ private fun MatchCardFactsLine(facts: MatchCardFacts) {
       Text(
         text = stringResource(R.string.bonus_tag_percentage, BONUS_PERCENT),
         style = AGTypography.InputsXS,
-        color = Palette.Primary,
+        // The colour of what a user earns, not of the install button: readable in every theme
+        color = Palette.SecondaryAccentText,
         maxLines = 1,
       )
     }

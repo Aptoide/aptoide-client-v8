@@ -485,6 +485,7 @@
   <string name="search_sponsored_install">Instalați</string>
   <string name="search_sponsored_suggested">Sugestii pentru tine 🔥</string>
   <string name="search_sponsored_label">Sponsorizat</string>
+  <string name="search_best_match_label">Cel mai bun rezultat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Mai multe jocuri instalate înseamnă mai multe modalități de a progresa."</string>
   <string name="gamegenie_companion_game_choice_title">Jocurile instalate</string>

@@ -552,6 +552,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Best match</string>
 
   <!-- Play & Earn — Units Exchange Flow -->
   <string name="play_and_earn_exchange_units_to_go">%1$d units to go</string>

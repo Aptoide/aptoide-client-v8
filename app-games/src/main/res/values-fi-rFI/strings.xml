@@ -473,6 +473,7 @@
   <string name="search_sponsored_install">Asenna</string>
   <string name="search_sponsored_suggested">Suositellaan sinulle 🔥</string>
   <string name="search_sponsored_label">Sponsoroitu</string>
+  <string name="search_best_match_label">Paras osuma</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Enemmän asennettuja pelejä tarkoittaa enemmän etenemismahdollisuuksia."</string>
   <string name="gamegenie_companion_game_choice_title">Asennetut pelisi</string>
