@@ -1,0 +1,103 @@
+package com.aptoide.android.aptoidegames.experiments
+
+/**
+ * An A/B test: a slot of the app that shows one of several [arms], with [control] being the
+ * screen as it is without the test. A user outside the test sees control as well, and is in
+ * no arm.
+ *
+ * The [key] and the arms are written in the config service, kept on the device, sent through
+ * routes and reported to the BI, so they are held to lowercase letters, digits and
+ * underscores, and renaming one orphans what was written under the old name.
+ *
+ * @property key names the experiment: in its config key, [configKey], and in every report.
+ * @property arms what the slot can show, the control among them.
+ * @property control the arm that is today's screen.
+ */
+internal data class Experiment(
+  val key: String,
+  val arms: List<String>,
+  val control: String,
+) {
+  init {
+    require(NAME.matches(key)) { "'$key' is no experiment key: $NAME" }
+    require(arms.size >= 2) { "'$key' needs a control and at least one other arm" }
+    arms.forEach { require(NAME.matches(it)) { "'$it' is no arm name: $NAME" } }
+    require(arms.none { it in COMMANDS }) { "'$key' has an arm named as a command: $COMMANDS" }
+    require(arms.distinct() == arms) { "'$key' names an arm twice: $arms" }
+    require(control in arms) { "'$key' has no arm called '$control': $arms" }
+  }
+
+  /** The key of the config service that answers this experiment's arm for a user. */
+  val configKey: String get() = CONFIG_PREFIX + key
+
+  /** The experiment and one of its arms as they are reported: `key:arm`. */
+  fun tag(arm: String): String = "$key$TAG_SEPARATOR$arm"
+}
+
+/**
+ * What an [experiment]'s slot shows to this user: [arm].
+ *
+ * @property enrolled whether the user is in the test, in that arm. Only then is the user
+ *   counted as exposed and the arm reported with what is installed from the slot. A user the
+ *   test does not reach sees the control, and one shown an arm that was shipped to everyone
+ *   sees that arm: neither is in the test.
+ */
+internal data class Assignment(
+  val experiment: Experiment,
+  val arm: String,
+  val enrolled: Boolean,
+) {
+  /** How the arm is reported, or null for a user who is not in the test. */
+  val tag: String? get() = experiment.tag(arm).takeIf { enrolled }
+}
+
+/**
+ * The experiments this build can run. One is added here by the change that builds its arms,
+ * and removed by the release that makes the winner the only screen.
+ */
+internal val declaredExperiments: List<Experiment> = emptyList()
+
+/**
+ * The arms a build was told to show: null when it was told nothing, else an arm per
+ * experiment named, as `key:arm,key:arm`. A name that is no declared experiment or none of
+ * its arms fails, so that a typo does not pass as the control.
+ */
+internal fun forcedExperiments(
+  told: String,
+  declared: List<Experiment>,
+): Map<Experiment, String>? {
+  val names = told.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+  if (names.isEmpty()) return null
+  val known = declared.associateBy { it.key }
+  val forced = names.map { name ->
+    val parts = name.split(TAG_SEPARATOR)
+    require(parts.size == 2) { "'$name' does not read as key${TAG_SEPARATOR}arm" }
+    val (key, arm) = parts
+    val experiment = requireNotNull(known[key]) {
+      "No experiment is called '$key': there are ${known.keys}"
+    }
+    require(arm in experiment.arms) {
+      "'$key' has no arm called '$arm': there are ${experiment.arms}"
+    }
+    experiment to arm
+  }
+  require(forced.map { it.first }.distinct().size == forced.size) {
+    "An experiment is told two arms: $told"
+  }
+  return forced.toMap()
+}
+
+/**
+ * This list of reported arms with [tag] in it. A screen inside two tests reports both, the
+ * outer first, as `key:arm,key:arm`.
+ */
+internal fun String?.withExperimentTag(tag: String): String {
+  val tags = this?.split(TAGS_SEPARATOR).orEmpty().filter { it.isNotEmpty() }
+  return (tags + tag).distinct().joinToString(TAGS_SEPARATOR)
+}
+
+private val NAME = Regex("[a-z][a-z0-9_]{0,29}")
+private val COMMANDS = setOf("off", "ship")
+private const val CONFIG_PREFIX = "exp_"
+private const val TAG_SEPARATOR = ":"
+private const val TAGS_SEPARATOR = ","
