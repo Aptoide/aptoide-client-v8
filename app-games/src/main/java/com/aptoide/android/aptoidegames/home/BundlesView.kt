@@ -488,13 +488,14 @@ fun BundleHeader(
   onClick: () -> Unit = {},
   titleColor: Color = Color.Unspecified,
   iconColor: Color? = null,
+  tag: String? = null,
 ) {
   val label = stringResource(R.string.button_see_all_title)
   Row(
     modifier = Modifier
       .clearAndSetSemantics {
         heading()
-        contentDescription = "$title bundle"
+        contentDescription = if (tag == null) "$title bundle" else "$title, $tag bundle"
         if (hasMoreAction) {
           onClick(label = label) {
             onClick()
@@ -524,11 +525,22 @@ fun BundleHeader(
         text = title.translateOrKeep(LocalContext.current),
         maxLines = 2,
         modifier = Modifier
+          .run { if (tag == null) this else weight(1f, fill = false) }
           .clearAndSetSemantics { },
         style = AGTypography.Title,
         color = titleColor,
         overflow = TextOverflow.Ellipsis
       )
+      tag?.let {
+        // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
+        Text(
+          text = it,
+          maxLines = 1,
+          modifier = Modifier.padding(start = 8.dp),
+          style = AGTypography.InputsS,
+          color = Palette.GreyLight,
+        )
+      }
     }
     if (hasMoreAction) {
       SeeMoreView(

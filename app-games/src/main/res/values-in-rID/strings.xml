@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Sedang Tren</string>
   <string name="fixed_bundle_highlighted">Sorotan</string>
+  <string name="home_suggested_title">Disarankan untuk Anda</string>
   <string name="retry_button" comment="button_retry_title">Coba lagi</string>
   <string name="install_waiting_installation_message">Menunggu pemasangan</string>
   <string name="install_installing_message">Memasang</string>
