@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.appview.postinstall
 
 import androidx.compose.foundation.background
-import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTrackingListState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +26,7 @@ import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTracking
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBAppsListUiState
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.rememberRTBAdClickHandler
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.rememberRTBApps
@@ -83,7 +83,7 @@ private fun PostInstallRecommendsContent(
         )
 
         val utmContext = UTMContext.current
-        val lazyListState = rememberImpressionTrackingListState { index ->
+        val impressions = rememberImpressionTracking { index ->
           apps.getOrNull(index)?.app?.let { app ->
             app.campaigns?.toAptoideMMPCampaign()
               ?.sendImpressionEvent(utmContext, app.packageName)
@@ -125,8 +125,9 @@ private fun PostInstallRecommendsContent(
                 collectionInfo = CollectionInfo(1, apps.size)
               }
               .fillMaxWidth()
-              .padding(top = 20.dp, bottom = 16.dp),
-            state = lazyListState,
+              .padding(top = 20.dp, bottom = 16.dp)
+              .then(impressions.modifier),
+            state = impressions.listState,
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
           ) {
