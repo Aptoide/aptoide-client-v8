@@ -48,6 +48,7 @@ class AnalyticsInstallPackageInfoMapper(
           userClicks = isForUI.toInt() +
             silentInstallChecker.canInstallSilently(app.packageName).not().toInt(),
           catalogSource = app.origin.catalogSource,
+          experiment = context.experiment,
         ).let<AnalyticsPayload, String?>(Gson()::toJson)
       )
     }

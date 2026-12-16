@@ -16,8 +16,10 @@ import cm.aptoide.pt.feature_campaigns.UTMInfo
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.dto.SearchMeta
+import com.aptoide.android.aptoidegames.experiments.withExperimentTag
 import com.aptoide.android.aptoidegames.mmp.LocalUTMInfo
 import com.aptoide.android.aptoidegames.mmp.UTMContext
+import com.aptoide.android.aptoidegames.percentEncoded
 
 object AnalyticsContext {
   val current: AnalyticsUIContext
@@ -37,6 +39,10 @@ private const val IS_PLAY_AND_EARN_PARAM = "isPlayAndEarn"
 private const val HOME_TAB_PARAM = "HomeTab"
 private const val UTM_INFO_PARAM = "utmInfo"
 
+// Not "experiment": a parameter is added only to a route that does not hold its name
+// already, and this one is no word a route or a search would contain
+private const val EXPERIMENT_PARAM = "abTest"
+
 fun ScreenData.Companion.withAnalytics(
   route: String,
   screenAnalyticsName: String,
@@ -53,7 +59,8 @@ fun ScreenData.Companion.withAnalytics(
       .withApkfy("{$IS_APKFY_PARAM}")
       .withHomeTab("{$HOME_TAB_PARAM}")
       .withUtmInfo("{$UTM_INFO_PARAM}")
-      .withPlayAndEarn("{$IS_PLAY_AND_EARN_PARAM}"),
+      .withPlayAndEarn("{$IS_PLAY_AND_EARN_PARAM}")
+      .withParameter(EXPERIMENT_PARAM, "{$EXPERIMENT_PARAM}"),
     arguments = arguments + listOf(
       navArgument(PREV_SCREEN_PARAM) {
         type = NavType.StringType
@@ -82,6 +89,10 @@ fun ScreenData.Companion.withAnalytics(
       navArgument(IS_PLAY_AND_EARN_PARAM) {
         type = NavType.BoolType
         defaultValue = false
+      },
+      navArgument(EXPERIMENT_PARAM) {
+        type = NavType.StringType
+        nullable = true
       }
     ),
     deepLinks = deepLinks.map {
@@ -96,6 +107,7 @@ fun ScreenData.Companion.withAnalytics(
       val homeTab = args?.getString(HOME_TAB_PARAM, null)
       val utmInfo = args?.getString(UTM_INFO_PARAM)?.let(UTMInfo::fromString)
       val isPlayAndEarn = args?.getBoolean(IS_PLAY_AND_EARN_PARAM, false) ?: false
+      val experiment = args?.getString(EXPERIMENT_PARAM)
 
       val utmContext = UTMContext.current
 
@@ -111,7 +123,8 @@ fun ScreenData.Companion.withAnalytics(
           itemPosition = itemPosition,
           isApkfy = isApkfy,
           homeTab = homeTab,
-          isPlayAndEarn = isPlayAndEarn
+          isPlayAndEarn = isPlayAndEarn,
+          experiment = experiment
         ),
         LocalUTMInfo provides (utmInfo ?: utmContext)
       ) {
@@ -126,6 +139,7 @@ fun ScreenData.Companion.withAnalytics(
               .withHomeTab(homeTab)
               .withUtmInfo(utmInfo)
               .withPlayAndEarn(isPlayAndEarn)
+              .withExperiment(experiment)
               .also(navigate)
           },
           goBack
@@ -150,7 +164,8 @@ fun OverrideAnalyticsBundleMeta(
       searchMeta = current.searchMeta,
       itemPosition = current.itemPosition,
       isApkfy = false,
-      homeTab = current.homeTab
+      homeTab = current.homeTab,
+      experiment = current.experiment
     )
   ) {
     content {
@@ -174,7 +189,8 @@ fun OverrideAnalyticsScreen(
       searchMeta = current.searchMeta,
       itemPosition = current.itemPosition,
       isApkfy = false,
-      homeTab = null
+      homeTab = null,
+      experiment = current.experiment
     )
   ) {
     content {
@@ -198,7 +214,8 @@ fun OverrideAnalyticsHomeTab(
       searchMeta = current.searchMeta,
       itemPosition = current.itemPosition,
       isApkfy = false,
-      homeTab = homeTab
+      homeTab = homeTab,
+      experiment = current.experiment
     )
   ) {
     content {
@@ -222,11 +239,34 @@ fun OverrideAnalyticsSearchMeta(
       searchMeta = searchMeta,
       itemPosition = current.itemPosition,
       isApkfy = false,
-      homeTab = null
+      homeTab = null,
+      experiment = current.experiment
     )
   ) {
     content {
       navigate(it.withSearchMeta(searchMeta))
+    }
+  }
+}
+
+/**
+ * Reports [experiment] (an arm, as `key:arm`) with everything installed from [content] and
+ * from the screens opened through the navigation it is given. Inside another test's content
+ * both are reported.
+ */
+@Composable
+fun OverrideAnalyticsExperiment(
+  experiment: String,
+  navigate: (String) -> Unit,
+  content: @Composable ((String) -> Unit) -> Unit,
+) {
+  val current = LocalAnalyticsContext.current
+  val experiments = current.experiment.withExperimentTag(experiment)
+  CompositionLocalProvider(
+    LocalAnalyticsContext provides current.copy(experiment = experiments)
+  ) {
+    content {
+      navigate(it.withExperiment(experiments))
     }
   }
 }
@@ -339,6 +379,9 @@ fun String.withUtmInfo(utmInfo: UTMInfo?) = withUtmInfo(utmInfo?.toString())
 
 private fun String.withUtmInfo(utmInfo: String?) =
   withParameter(UTM_INFO_PARAM, utmInfo)
+
+fun String.withExperiment(experiment: String?) =
+  withParameter(EXPERIMENT_PARAM, experiment?.percentEncoded())
 
 fun String.withParameter(
   name: String,
