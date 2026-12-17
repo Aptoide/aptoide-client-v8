@@ -35,6 +35,9 @@
     <item quantity="few">%s jocuri</item>
     <item quantity="other">%s de jocuri</item>
   </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Noi</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Primește notificări!</string>
   <string name="notification_preparing_title">În pregătire</string>

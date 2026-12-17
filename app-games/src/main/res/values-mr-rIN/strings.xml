@@ -34,6 +34,9 @@
     <item quantity="one">%s गेम</item>
     <item quantity="other">%s गेम</item>
   </plurals>
+  <string name="category_sort_top">टॉप</string>
+  <string name="category_sort_new">नवीन</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">सूचना मिळवा!</string>
   <string name="notification_preparing_title">तयार करताहोत</string>

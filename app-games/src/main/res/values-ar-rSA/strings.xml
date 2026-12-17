@@ -38,6 +38,9 @@
     <item quantity="many">%s لعبة</item>
     <item quantity="other">%s لعبة</item>
   </plurals>
+  <string name="category_sort_top">الأفضل</string>
+  <string name="category_sort_new">جديدة</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">احصل على إشعار!</string>
   <string name="notification_preparing_title">جاري التحضير</string>

@@ -84,10 +84,23 @@ internal val topCharts = Experiment(
 )
 
 /**
+ * A category's list: in today's fixed order (`fixed`), or under chips that sort it by Top, New
+ * or A to Z (`chips`), on the category screen and beside the genres of the two columns.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val categorySort = Experiment(
+  key = "category_sort",
+  arms = listOf("fixed", "chips"),
+  control = "fixed",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = listOf(browseCategories, topCharts)
+internal val declaredExperiments: List<Experiment> =
+  listOf(browseCategories, topCharts, categorySort)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per

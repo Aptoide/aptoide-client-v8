@@ -35,6 +35,9 @@
     <item quantity="one">%s ਗੇਮ</item>
     <item quantity="other">%s ਗੇਮਾਂ</item>
   </plurals>
+  <string name="category_sort_top">ਟੌਪ</string>
+  <string name="category_sort_new">ਨਵੀਆਂ</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>

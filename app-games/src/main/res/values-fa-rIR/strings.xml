@@ -34,6 +34,9 @@
     <item quantity="one">%s بازی</item>
     <item quantity="other">%s بازی</item>
   </plurals>
+  <string name="category_sort_top">برتر</string>
+  <string name="category_sort_new">جدید</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">باخبر شوید!</string>
   <string name="notification_preparing_title">درحال آماده‌سازی</string>

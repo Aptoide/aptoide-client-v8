@@ -35,6 +35,9 @@
     <item quantity="many">%s de jeux</item>
     <item quantity="other">%s jeux</item>
   </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Nouveautés</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Soyez notifiés !</string>
   <string name="notification_preparing_title">Préparation</string>

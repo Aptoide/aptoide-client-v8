@@ -36,6 +36,9 @@
     <item quantity="many">%s игр</item>
     <item quantity="other">%s игры</item>
   </plurals>
+  <string name="category_sort_top">Топ</string>
+  <string name="category_sort_new">Новые</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Получайте уведомления!</string>
   <string name="notification_preparing_title">Подготовка</string>

@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s เกม</item>
   </plurals>
+  <string name="category_sort_top">ยอดนิยม</string>
+  <string name="category_sort_new">ใหม่</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">รับการแจ้งเตือน!</string>
   <string name="notification_preparing_title">กำลังเตรียม</string>
