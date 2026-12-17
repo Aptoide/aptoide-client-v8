@@ -172,9 +172,9 @@ internal fun CategoryAppsView(
   onError: () -> Unit,
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   nativeAdKey: String? = null,
   compact: Boolean = false,
-  modifier: Modifier = Modifier,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -300,9 +300,9 @@ fun CategoryDetailViewContent(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 fun CategoryAppsList(
   size: Int,
+  modifier: Modifier = Modifier,
   state: LazyListState = rememberLazyListState(),
   sidePadding: Dp = 16.dp,
-  modifier: Modifier = Modifier,
   content: LazyListScope.() -> Unit,
 ) {
   LazyColumn(

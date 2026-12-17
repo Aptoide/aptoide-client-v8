@@ -24,8 +24,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
 @Composable
 fun EmptyView(
   text: String,
-  subtext: String? = null,
   modifier: Modifier = Modifier,
+  subtext: String? = null,
 ) {
   Column(
     modifier = modifier
