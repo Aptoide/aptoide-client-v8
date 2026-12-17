@@ -39,7 +39,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -63,7 +62,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
 import cm.aptoide.pt.download_view.presentation.DownloadUiState
 import cm.aptoide.pt.download_view.presentation.rememberDownloadState
@@ -115,12 +116,12 @@ fun EditorsChoiceHighlightBundle(
   spaceBy: Int = 0,
 ) {
   val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
-  // The arm's own state, kept across a rotation of the phone and a trip to another screen
-  var shown by rememberSaveable(bundle.tag) { mutableIntStateOf(0) }
-  var stopped by rememberSaveable(bundle.tag) { mutableStateOf(false) }
+  val state = viewModel<EditorsChoiceHighlightState>(key = "editorsChoiceHighlight/${bundle.tag}")
+  val shown = state.shown
+  val stopped = state.stopped
   // Stable, so that what listens for touches is not restarted by every recomposition
-  val onShown = remember { { pick: Int -> shown = pick } }
-  val onStop = remember { { stopped = true } }
+  val onShown = remember(state) { { pick: Int -> state.shown = pick } }
+  val onStop = remember(state) { { state.stopped = true } }
 
   Column(modifier = modifier) {
     when (uiState) {
@@ -154,6 +155,17 @@ fun EditorsChoiceHighlightBundle(
       }
     }
   }
+}
+
+/**
+ * The pick shown and whether a touch stopped the turning, for as long as the home is kept:
+ * through a rotation of the phone, another tab and a trip to an app's page. The home is drawn
+ * anew after a rotation and what its rows saved with Compose is not given back to them, so
+ * the two are kept here, as the row's list is.
+ */
+internal class EditorsChoiceHighlightState : ViewModel() {
+  var shown by mutableIntStateOf(0)
+  var stopped by mutableStateOf(false)
 }
 
 @Composable

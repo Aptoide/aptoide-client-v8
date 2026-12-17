@@ -10,6 +10,12 @@ import com.aptoide.android.aptoidegames.appview.showsSize
 /** The arm of home_editors_choice that draws one highlighted pick with a strip of icons. */
 internal const val EDITORS_CHOICE_HIGHLIGHT_ARM = "highlight"
 
+/** The tag of the row of the editors' picks, in whichever layout a store's home gives it. */
+internal const val EDITORS_CHOICE_TAG = "apps-group-editors-choice"
+
+/** Whether the row tagged [tag] is the Editor's Choice row, the one the test is on. */
+internal fun isEditorsChoiceRow(tag: String): Boolean = tag == EDITORS_CHOICE_TAG
+
 /** How long a pick stays highlighted before the next one takes its place by itself. */
 internal const val EDITORS_CHOICE_ROTATION_MILLIS = 8_000L
 

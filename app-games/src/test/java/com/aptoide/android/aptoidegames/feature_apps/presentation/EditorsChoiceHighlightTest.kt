@@ -59,6 +59,19 @@ internal class EditorsChoiceHighlightTest {
   }
 
   @Test
+  fun `The test is on the row of the editors' picks, whatever layout the store gives it`() =
+    scenario {
+      m Given "the tags of three rows of a home"
+      val tags = listOf("apps-group-editors-choice", "apps-group-trending", "editorial")
+
+      m When "which of them is the Editor's Choice row is asked"
+      val rows = tags.filter(::isEditorsChoiceRow)
+
+      m Then "only the editors' picks are: the layout is not asked"
+      assertEquals(listOf("apps-group-editors-choice"), rows)
+    }
+
+  @Test
   fun `The highlight advances by one pick`() = scenario {
     m Given "the second of five picks highlighted, and nobody has touched the row"
     val shown = 1
