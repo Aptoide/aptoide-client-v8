@@ -141,6 +141,8 @@
   <string name="search_suggested_title">Búsquedas sugeridas</string>
   <string name="search_recent_title">Búsquedas recientes</string>
   <string name="search_popular_title">Búsquedas populares</string>
+  <string name="search_popular_now_title">Popular ahora</string>
+  <string name="search_browse_title">Explorar por género</string>
   <string name="search_bar_label">Buscar juegos...</string>
   <string name="search_empty_body">Ups, no hay resultados para \"%s\".\n¡Prueba con otras palabras!</string>
   <!-- Install -->

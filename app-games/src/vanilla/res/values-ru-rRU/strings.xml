@@ -37,4 +37,5 @@
   </plurals>
   <string name="top_charts_filter_apps">Приложения</string>
   <string name="top_charts_filter_games">Игры</string>
+  <string name="search_browse_title">Обзор по категориям</string>
 </resources>

@@ -143,6 +143,8 @@
   <string name="search_suggested_title">Рекомендовані запити</string>
   <string name="search_recent_title">Нещодавні запити</string>
   <string name="search_popular_title">Популярні запити</string>
+  <string name="search_popular_now_title">Популярне зараз</string>
+  <string name="search_browse_title">Огляд за жанрами</string>
   <string name="search_bar_label">Пошук ігор...</string>
   <string name="search_empty_body">На жаль, немає результатів для \"%s\".\nСпробуйте використати інші слова!</string>
   <!-- Install -->

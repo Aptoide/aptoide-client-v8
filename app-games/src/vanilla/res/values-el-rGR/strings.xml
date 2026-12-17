@@ -33,4 +33,5 @@
   </plurals>
   <string name="top_charts_filter_apps">Εφαρμογές</string>
   <string name="top_charts_filter_games">Παιχνίδια</string>
+  <string name="search_browse_title">Περιήγηση ανά κατηγορία</string>
 </resources>

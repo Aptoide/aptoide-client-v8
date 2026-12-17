@@ -94,6 +94,8 @@ import com.aptoide.android.aptoidegames.drawables.icons.getGenericError
 import com.aptoide.android.aptoidegames.drawables.icons.getSearch
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.searchStart
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsGridBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
@@ -220,13 +222,13 @@ fun searchScreen() = ScreenData.withAnalytics(
       navigate = navigate
     ) {
       OverrideAnalyticsSearchMeta(searchMeta = searchMeta, navigate = it) { navigateTo ->
-        val askGameGenie = rememberAskGameGenie(navigateTo)
+        val askGameGenie = rememberAskGameGenie()
 
         SearchView(
           uiState = uiState,
           searchValue = searchValue,
           sponsoredApp = sponsoredApp,
-          onSelectSearchSuggestion = { suggestion, searchType, index ->
+          onSelectSearchSuggestion = { suggestion, searchType, index, navigateThrough ->
             focusManager.clearFocus()
             keyboardController?.hide()
             searchMeta = SearchMeta(
@@ -241,7 +243,7 @@ fun searchScreen() = ScreenData.withAnalytics(
                 )
               }
             searchValue = suggestion
-            navigateTo(
+            navigateThrough(
               buildSearchRoute(query = suggestion).withSearchMeta(searchMeta)
             )
           },
@@ -302,10 +304,10 @@ fun searchScreen() = ScreenData.withAnalytics(
           onLoadMore = searchViewModel::loadMore,
           navigate = navigateTo,
           onAskGameGenie = askGameGenie?.let { ask ->
-            { entryPoint ->
+            { entryPoint, navigateThrough ->
               focusManager.clearFocus()
               keyboardController?.hide()
-              ask(entryPoint, searchValue)
+              ask(entryPoint, searchValue, navigateThrough)
             }
           },
         )
@@ -314,12 +316,17 @@ fun searchScreen() = ScreenData.withAnalytics(
   }
 }
 
+/**
+ * @param onSelectSearchSuggestion a term picked, with the navigation to search it through: the
+ *   experiment slot's for a term picked inside the slot.
+ * @param onAskGameGenie the same for the chat with GameGenie.
+ */
 @Composable
 fun SearchView(
   uiState: SearchUiState,
   searchValue: String,
   sponsoredApp: RTBApp? = null,
-  onSelectSearchSuggestion: (String, SearchType, Int) -> Unit,
+  onSelectSearchSuggestion: (String, SearchType, Int, navigate: (String) -> Unit) -> Unit,
   onRemoveSuggestion: (String) -> Unit,
   onSearchValueChanged: (String) -> Unit,
   onSearchQueryClick: () -> Unit,
@@ -329,7 +336,7 @@ fun SearchView(
   onRetry: () -> Unit,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
-  onAskGameGenie: ((GameGenieEntryPoint) -> Unit)? = null,
+  onAskGameGenie: ((GameGenieEntryPoint, navigate: (String) -> Unit) -> Unit)? = null,
 ) {
   Column {
     SearchAppBar(
@@ -343,27 +350,66 @@ fun SearchView(
       is SearchUiState.Error -> GenericErrorView(onRetryClick = onRetry)
       is SearchUiState.FirstLoading, SearchUiState.ResultsLoading -> LoadingView()
       is SearchUiState.Suggestions -> {
-        onAskGameGenie?.let {
-          AskGameGenieEntry(
-            onClick = { it(GameGenieEntryPoint.SEARCH_SUGGESTIONS) },
-            modifier = Modifier.padding(bottom = 8.dp),
-          )
-        }
         // TODO buzz implementation after migration
         if (uiState.searchSuggestions.suggestionType == SearchSuggestionType.AUTO_COMPLETE) {
+          onAskGameGenie?.let {
+            AskGameGenieEntry(
+              onClick = { it(GameGenieEntryPoint.SEARCH_SUGGESTIONS, navigate) },
+              modifier = Modifier.padding(bottom = 8.dp),
+            )
+          }
           AutoCompleteSearchSuggestions(
             suggestions = uiState.searchSuggestions.suggestionsList,
             popularSearch = uiState.searchSuggestions.popularSearchList,
-            onSelectSearchSuggestion = onSelectSearchSuggestion
+            onSelectSearchSuggestion = { suggestion, searchType, index ->
+              onSelectSearchSuggestion(suggestion, searchType, index, navigate)
+            }
           )
         } else {
-          SearchSuggestions(
-            searchHistory = uiState.searchSuggestions.suggestionsList,
-            popularSearch = uiState.searchSuggestions.popularSearchList,
-            onSelectSearchSuggestion = onSelectSearchSuggestion,
-            onRemoveSuggestion = onRemoveSuggestion,
-            searchAdSlot = rememberSearchAdSlot(),
-          )
+          val searchAdSlot = rememberSearchAdSlot()
+          // Until the arm is known, which only a first launch has to wait for, the screen
+          // goes on loading rather than show one arm and then the other
+          ExperimentSlot(
+            experiment = searchStart,
+            surface = SEARCH_START_SURFACE,
+            navigate = navigate,
+            placeholder = { LoadingView() },
+          ) { arm, navigateTo, seen ->
+            // A term or the chat opened from here goes through the slot, so that what is
+            // installed from there names the arm
+            val selectSuggestion = { suggestion: String, searchType: SearchType, index: Int ->
+              onSelectSearchSuggestion(suggestion, searchType, index, navigateTo)
+            }
+            val askGameGenie = onAskGameGenie?.let { ask ->
+              { ask(GameGenieEntryPoint.SEARCH_SUGGESTIONS, navigateTo) }
+            }
+            if (showsApps(arm)) {
+              SearchStartView(
+                searchHistory = uiState.searchSuggestions.suggestionsList,
+                onSelectSearchSuggestion = selectSuggestion,
+                onRemoveSuggestion = onRemoveSuggestion,
+                navigate = navigateTo,
+                modifier = seen,
+                onAskGameGenie = askGameGenie,
+                searchAdSlot = searchAdSlot,
+              )
+            } else {
+              askGameGenie?.let {
+                AskGameGenieEntry(
+                  onClick = it,
+                  modifier = Modifier.padding(bottom = 8.dp),
+                )
+              }
+              SearchSuggestions(
+                searchHistory = uiState.searchSuggestions.suggestionsList,
+                popularSearch = uiState.searchSuggestions.popularSearchList,
+                onSelectSearchSuggestion = selectSuggestion,
+                onRemoveSuggestion = onRemoveSuggestion,
+                searchAdSlot = searchAdSlot,
+                modifier = seen,
+              )
+            }
+          }
         }
       }
 
@@ -382,7 +428,9 @@ fun SearchView(
           EmptySearchView(
             searchValue = searchValue,
             navigate = navigate,
-            onAskGameGenie = onAskGameGenie?.let { { it(GameGenieEntryPoint.SEARCH_EMPTY) } },
+            onAskGameGenie = onAskGameGenie?.let {
+              { it(GameGenieEntryPoint.SEARCH_EMPTY, navigate) }
+            },
           )
         } else {
           SearchResultsView(
@@ -511,6 +559,7 @@ fun SearchSuggestions(
   popularSearch: List<String>,
   onSelectSearchSuggestion: (String, SearchType, Int) -> Unit,
   onRemoveSuggestion: (String) -> Unit,
+  modifier: Modifier = Modifier,
   searchAdSlot: SearchAdSlotViewModel? = null,
 ) {
   // One shared ad opportunity item below the shortcuts. The assigned format alone is composed
@@ -520,7 +569,7 @@ fun SearchSuggestions(
   val decision = searchAdSlot?.decision?.collectAsState()?.value
 
   LazyColumn(
-    modifier = Modifier.fillMaxSize(),
+    modifier = modifier.fillMaxSize(),
   ) {
     if (searchHistory.isNotEmpty()) {
       item {

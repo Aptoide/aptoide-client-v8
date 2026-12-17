@@ -142,6 +142,8 @@
   <string name="search_suggested_title">Predložena pretraga</string>
   <string name="search_recent_title">Nedavna pretraga</string>
   <string name="search_popular_title">Popularna pretraga</string>
+  <string name="search_popular_now_title">Popularno sada</string>
+  <string name="search_browse_title">Pregledaj po žanru</string>
   <string name="search_bar_label">Pretraga igara...</string>
   <string name="search_empty_body">Ups, nema rezultata za \"%s\".\nPokušajte sa drugim rečima!</string>
   <!-- Install -->

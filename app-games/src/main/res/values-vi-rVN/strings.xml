@@ -140,6 +140,8 @@
   <string name="search_suggested_title">Tìm kiếm được đề xuất</string>
   <string name="search_recent_title">Tìm kiếm gần đây</string>
   <string name="search_popular_title">Tìm kiếm phổ biến</string>
+  <string name="search_popular_now_title">Phổ biến hiện nay</string>
+  <string name="search_browse_title">Duyệt theo thể loại</string>
   <string name="search_bar_label">Tìm kiếm trò chơi...</string>
   <string name="search_empty_body">Rất tiếc, không có kết quả nào cho \"%s\".\nHãy thử bằng từ khóa khác!</string>
   <!-- Install -->

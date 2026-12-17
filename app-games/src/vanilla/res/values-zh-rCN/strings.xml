@@ -31,4 +31,5 @@
   </plurals>
   <string name="top_charts_filter_apps">应用</string>
   <string name="top_charts_filter_games">游戏</string>
+  <string name="search_browse_title">按分类浏览</string>
 </resources>

@@ -140,6 +140,8 @@
   <string name="search_suggested_title">Cadangan Carian</string>
   <string name="search_recent_title">Carian Terkini</string>
   <string name="search_popular_title">Carian Popular</string>
+  <string name="search_popular_now_title">Popular sekarang</string>
+  <string name="search_browse_title">Layari mengikut genre</string>
   <string name="search_bar_label">Cari permainan...</string>
   <string name="search_empty_body">Oops, tak ada hasil carian untuk \"%s\".\nCari guna kata kunci lain!</string>
   <!-- Install -->

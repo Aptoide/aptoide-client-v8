@@ -141,6 +141,8 @@
   <string name="search_suggested_title">Önerilen Aramalar</string>
   <string name="search_recent_title">Son Aramalar</string>
   <string name="search_popular_title">Popüler Aramalar</string>
+  <string name="search_popular_now_title">Şu an popüler</string>
+  <string name="search_browse_title">Türe göre göz at</string>
   <string name="search_bar_label">Oyunları ara...</string>
   <string name="search_empty_body">Hay aksi, \"%s\" için sonuç yok.\nBaşka kelimelerle dene!</string>
   <!-- Install -->
