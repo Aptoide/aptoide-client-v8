@@ -74,10 +74,11 @@ fun EditorsChoiceBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
+  modifier: Modifier = Modifier,
 ) {
   val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
 
-  Column {
+  Column(modifier = modifier) {
     when (uiState) {
       is AppsListUiState.Idle -> {
         BundleHeader(

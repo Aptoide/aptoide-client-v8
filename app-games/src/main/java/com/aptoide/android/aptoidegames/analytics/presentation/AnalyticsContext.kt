@@ -273,6 +273,26 @@ fun OverrideAnalyticsExperiment(
   }
 }
 
+/**
+ * Draws [content] as a screen of its own inside this one: what is installed from it reports
+ * the context it is drawn in as changed by [transform], and the screens opened from it name
+ * that context's screen as the one before. The context is changed, never replaced, so that
+ * what it carries from above (the bundle, the experiment arm) is kept.
+ */
+@Composable
+fun OverrideAnalyticsContext(
+  transform: (AnalyticsUIContext) -> AnalyticsUIContext,
+  navigate: (String) -> Unit,
+  content: @Composable ((String) -> Unit) -> Unit,
+) {
+  val context = transform(AnalyticsContext.current)
+  CompositionLocalProvider(LocalAnalyticsContext provides context) {
+    content {
+      navigate(it.withPrevScreen(context.currentScreen))
+    }
+  }
+}
+
 @Composable
 fun InitialAnalyticsMeta(
   screenAnalyticsName: String,

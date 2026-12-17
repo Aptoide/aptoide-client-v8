@@ -94,7 +94,6 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.BonusSectionVi
 import com.aptoide.android.aptoidegames.feature_apps.presentation.CarouselBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.CarouselLargeBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.DEFAULT_AUTO_SCROLL_SPEED
-import com.aptoide.android.aptoidegames.feature_apps.presentation.EditorsChoiceBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MyGamesBundleView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.PublisherTakeOverBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.buildSeeMoreRoute
@@ -366,11 +365,7 @@ fun BundlesView(
 
               Type.CAROUSEL -> {
                 if (bundle.tag == "apps-group-editors-choice") {
-                  EditorsChoiceBundle(
-                    bundle = bundle,
-                    navigate = navigateTo,
-                    spaceBy = 32
-                  )
+                  EditorsChoiceSlot(bundle = bundle, navigate = navigateTo)
                 } else {
                   CarouselBundle(
                     bundle = bundle,
