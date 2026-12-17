@@ -31,6 +31,7 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
 import cm.aptoide.pt.download_view.presentation.DownloadUiState
 import cm.aptoide.pt.download_view.presentation.rememberDownloadState
@@ -71,7 +74,6 @@ import cm.aptoide.pt.feature_apps.presentation.rememberAppsByTag
 import cm.aptoide.pt.feature_home.domain.Bundle
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.R
-import com.aptoide.android.aptoidegames.ads.native_ads.rememberHostResumed
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.SwipeListener
@@ -183,7 +185,8 @@ private fun EditorsChoiceHighlightList(
 
   // One step at a time, restarted by every change of pick, and only while the home is on
   // screen and nobody holds the pager
-  val resumed = rememberHostResumed()
+  val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+  val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
   val settled = pagerState.settledPage
   LaunchedEffect(settled, count, stopped, resumed, dragged) {
     if (!resumed || dragged) return@LaunchedEffect

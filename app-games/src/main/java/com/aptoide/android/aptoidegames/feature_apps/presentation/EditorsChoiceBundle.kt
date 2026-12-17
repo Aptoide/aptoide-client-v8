@@ -73,8 +73,8 @@ import kotlin.math.sign
 fun EditorsChoiceBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
 
