@@ -30,6 +30,9 @@
   <string name="my_games_empty">เราไม่พบเกมส์ใดๆ ที่ติดตั้งบนอุปกรณ์ของคุณ!</string>
   <string name="my_games_progress_message">การจัดระเบียบเกมส์ของคุณ</string>
   <string name="empty_category_body">ยังไม่มีแอปในหมวดหมู่นี้... !</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s เกม</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">รับการแจ้งเตือน!</string>
   <string name="notification_preparing_title">กำลังเตรียม</string>

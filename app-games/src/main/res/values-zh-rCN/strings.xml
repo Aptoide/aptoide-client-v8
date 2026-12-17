@@ -30,6 +30,9 @@
   <string name="my_games_empty">我们在您的设备上找不到任何安装的游戏！</string>
   <string name="my_games_progress_message">整理您的游戏</string>
   <string name="empty_category_body">这个类别中还没有应用！</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款游戏</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">获得通知！</string>
   <string name="notification_preparing_title">准备中</string>

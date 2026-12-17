@@ -33,4 +33,8 @@
   </plurals>
   <string name="top_charts_filter_apps">Uygulamalar</string>
   <string name="top_charts_filter_games">Oyunlar</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s uygulama</item>
+    <item quantity="other">%s uygulama</item>
+  </plurals>
 </resources>

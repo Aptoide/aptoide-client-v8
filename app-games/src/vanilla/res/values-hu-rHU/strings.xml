@@ -33,4 +33,8 @@
   </plurals>
   <string name="top_charts_filter_apps">Alkalmazások</string>
   <string name="top_charts_filter_games">Játékok</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s alkalmazás</item>
+    <item quantity="other">%s alkalmazás</item>
+  </plurals>
 </resources>

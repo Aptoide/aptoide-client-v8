@@ -31,4 +31,7 @@
   </plurals>
   <string name="top_charts_filter_apps">앱</string>
   <string name="top_charts_filter_games">게임</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">앱 %s개</item>
+  </plurals>
 </resources>

@@ -2,6 +2,7 @@ package cm.aptoide.pt.feature_apps.data
 
 import cm.aptoide.pt.aptoide_network.data.network.model.Screenshot
 import cm.aptoide.pt.extensions.getRandomString
+import cm.aptoide.pt.feature_apps.domain.AppCatalogCategory
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.AppSource
 import cm.aptoide.pt.feature_apps.domain.Rating
@@ -58,6 +59,8 @@ data class App(
   val installsThroughAptoideOnly: Boolean = false,
   /** The oldest Android the release runs on, when the backend says. Only the device API does. */
   val minSdk: Int? = null,
+  /** The category the app is listed under, when the backend says. Only the device API does. */
+  val category: AppCatalogCategory? = null,
 ) : AppSource {
   val appSize: Long by lazy {
     file.size + (obb?.size ?: 0) + (aab?.size ?: 0)

@@ -30,6 +30,9 @@
   <string name="my_games_empty">Kami tidak menemukan satu game pun yang terpasang di perangkat Anda!</string>
   <string name="my_games_progress_message">Mengatur game-game Anda</string>
   <string name="empty_category_body">Belum ada aplikasi dalam kategori ini... Sama sekali belum!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s game</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Dapatkan pemberitahuan!</string>
   <string name="notification_preparing_title">Mempersiapkan</string>

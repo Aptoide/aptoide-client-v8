@@ -31,4 +31,7 @@
   </plurals>
   <string name="top_charts_filter_apps">應用程式</string>
   <string name="top_charts_filter_games">遊戲</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款應用程式</item>
+  </plurals>
 </resources>

@@ -52,6 +52,8 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.categories.presentation.CategoriesGridConstants.GRID_COLUMNS
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.browseCategories
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.home.rememberBottomBarMenuScrollState
 import com.aptoide.android.aptoidegames.theme.AGTypography
@@ -76,13 +78,32 @@ fun allCategoriesScreen() = ScreenData.withAnalytics(
   val categoriesBundleTitle = arguments?.getString(titleArg)
   val (uiState, reload) = rememberAllCategories()
 
-  AllCategoriesScreen(
-    title = categoriesBundleTitle,
-    uiState = uiState,
-    onError = reload,
-    navigateBack = navigateBack,
+  ExperimentSlot(
+    experiment = browseCategories,
+    surface = CATEGORIES_SURFACE,
     navigate = navigate,
-  )
+    placeholder = { LoadingView() },
+  ) { arm, navigateTo, seen ->
+    when (arm) {
+      TWO_COLUMNS -> TwoColumnsCategoriesScreen(
+        title = categoriesBundleTitle,
+        uiState = uiState,
+        onError = reload,
+        navigateBack = navigateBack,
+        navigate = navigateTo,
+        modifier = seen,
+      )
+
+      else -> AllCategoriesScreen(
+        title = categoriesBundleTitle,
+        uiState = uiState,
+        onError = reload,
+        navigateBack = navigateBack,
+        navigate = navigateTo,
+        modifier = seen,
+      )
+    }
+  }
 }
 
 fun buildAllCategoriesRoute(categoriesBundleTitle: String? = null) = when {
@@ -97,11 +118,12 @@ fun AllCategoriesScreen(
   onError: () -> Unit,
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
 
-  AllCategoriesViewContent {
+  AllCategoriesViewContent(modifier = modifier) {
     AppGamesTopBar(
       navigateBack = {
         generalAnalytics.sendBackButtonClick(analyticsContext)
@@ -121,17 +143,23 @@ fun AllCategoriesScreen(
 fun AllCategoriesView(
   uiState: AllCategoriesUiState,
   navigate: (String) -> Unit,
-  onError: () -> Unit
+  onError: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val analyticsContext = AnalyticsContext.current
   val categoriesAnalytics = rememberCategoriesAnalytics()
 
   when (uiState) {
-    is AllCategoriesUiState.Loading -> LoadingView()
-    is AllCategoriesUiState.NoConnection -> NoConnectionView(onRetryClick = onError)
-    is AllCategoriesUiState.Error -> GenericErrorView(onError)
+    is AllCategoriesUiState.Loading -> LoadingView(modifier = modifier)
+    is AllCategoriesUiState.NoConnection -> NoConnectionView(
+      onRetryClick = onError,
+      modifier = modifier
+    )
+
+    is AllCategoriesUiState.Error -> GenericErrorView(onError, modifier = modifier)
     is AllCategoriesUiState.Idle -> CategoryList(
       size = uiState.categories.size,
+      modifier = modifier,
     ) {
       itemsIndexed(
         uiState.categories,
@@ -155,10 +183,11 @@ fun AllCategoriesView(
 
 @Composable
 fun AllCategoriesViewContent(
+  modifier: Modifier = Modifier,
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .fillMaxHeight(),
     horizontalAlignment = Alignment.CenterHorizontally
@@ -170,6 +199,7 @@ fun AllCategoriesViewContent(
 @Composable
 fun CategoryList(
   size: Int,
+  modifier: Modifier = Modifier,
   content: LazyGridScope.() -> Unit,
 ) {
   LazyVerticalGrid(
@@ -177,7 +207,7 @@ fun CategoryList(
       state = rememberLazyGridState(),
       route = allCategoriesRoute
     ),
-    modifier = Modifier
+    modifier = modifier
       .semantics { collectionInfo = CollectionInfo(size, GRID_COLUMNS) }
       .wrapContentSize(Alignment.TopCenter),
     columns = GridCells.Fixed(2),

@@ -30,6 +30,10 @@
   <string name="my_games_empty">Δεν μπορέσαμε να βρούμε κανένα εγκατεστημένο παιχνίδι στη συσκευή σας!</string>
   <string name="my_games_progress_message">Οργανώνουμε τα παιχνίδια σας</string>
   <string name="empty_category_body">Δεν υπάρχουν εφαρμογές σ\' αυτήν την κατηγορία... ακόμα!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s παιχνίδι</item>
+    <item quantity="other">%s παιχνίδια</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Λάβετε ειδοποίηση!</string>
   <string name="notification_preparing_title">Γίνεται προετοιμασία</string>

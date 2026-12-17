@@ -30,6 +30,9 @@
   <string name="my_games_empty">장치에 설치된 게임을 찾을 수 없습니다!</string>
   <string name="my_games_progress_message">게임 구성하기</string>
   <string name="empty_category_body">이 카테고리에는 앱이 없어요... 하지만!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">게임 %s개</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">알림을 받으세요!</string>
   <string name="notification_preparing_title">준비 중</string>

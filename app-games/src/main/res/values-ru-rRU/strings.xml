@@ -30,6 +30,12 @@
   <string name="my_games_empty">Нам не удалось найти игры, установленные на вашем устройстве!</string>
   <string name="my_games_progress_message">Организуйте ваши игры</string>
   <string name="empty_category_body">В этой категории нет приложений... пока что!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s игра</item>
+    <item quantity="few">%s игры</item>
+    <item quantity="many">%s игр</item>
+    <item quantity="other">%s игры</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Получайте уведомления!</string>
   <string name="notification_preparing_title">Подготовка</string>

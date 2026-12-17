@@ -37,4 +37,10 @@
   </plurals>
   <string name="top_charts_filter_apps">Застосунки</string>
   <string name="top_charts_filter_games">Ігри</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s застосунок</item>
+    <item quantity="few">%s застосунки</item>
+    <item quantity="many">%s застосунків</item>
+    <item quantity="other">%s застосунку</item>
+  </plurals>
 </resources>

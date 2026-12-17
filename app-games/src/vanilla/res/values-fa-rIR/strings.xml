@@ -33,4 +33,8 @@
   </plurals>
   <string name="top_charts_filter_apps">برنامه‌ها</string>
   <string name="top_charts_filter_games">بازی‌ها</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s برنامه</item>
+    <item quantity="other">%s برنامه</item>
+  </plurals>
 </resources>

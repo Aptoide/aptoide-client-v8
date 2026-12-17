@@ -30,6 +30,10 @@
   <string name="my_games_empty">Cihazında yüklü herhangi bir oyun bulamadık!</string>
   <string name="my_games_progress_message">Oyunlarını düzenlemek</string>
   <string name="empty_category_body">Bu kategoride hiç uygulama yok... Henüz yok!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s oyun</item>
+    <item quantity="other">%s oyun</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Haberdar ol!</string>
   <string name="notification_preparing_title">Hazırlanıyor</string>

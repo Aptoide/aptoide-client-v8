@@ -30,6 +30,12 @@
   <string name="my_games_empty">Ми не знайшли жодної гри на вашому пристрої!</string>
   <string name="my_games_progress_message">Організація ваших ігор</string>
   <string name="empty_category_body">У цій категорії немає додатків... Поки що!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s гра</item>
+    <item quantity="few">%s гри</item>
+    <item quantity="many">%s ігор</item>
+    <item quantity="other">%s гри</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Отримувати сповіщення!</string>
   <string name="notification_preparing_title">Підготовка</string>

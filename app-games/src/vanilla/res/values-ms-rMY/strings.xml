@@ -31,4 +31,7 @@
   </plurals>
   <string name="top_charts_filter_apps">Aplikasi</string>
   <string name="top_charts_filter_games">Permainan</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s aplikasi</item>
+  </plurals>
 </resources>

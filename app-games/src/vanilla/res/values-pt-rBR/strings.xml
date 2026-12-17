@@ -35,4 +35,9 @@
   </plurals>
   <string name="top_charts_filter_apps">Aplicativos</string>
   <string name="top_charts_filter_games">Jogos</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s aplicativo</item>
+    <item quantity="many">%s de aplicativos</item>
+    <item quantity="other">%s aplicativos</item>
+  </plurals>
 </resources>
