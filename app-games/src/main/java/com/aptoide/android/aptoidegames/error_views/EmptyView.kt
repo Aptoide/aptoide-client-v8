@@ -25,9 +25,10 @@ import com.aptoide.android.aptoidegames.theme.Palette
 fun EmptyView(
   text: String,
   subtext: String? = null,
+  modifier: Modifier = Modifier,
 ) {
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxSize()
       .semantics(mergeDescendants = true) { },
     horizontalAlignment = Alignment.CenterHorizontally

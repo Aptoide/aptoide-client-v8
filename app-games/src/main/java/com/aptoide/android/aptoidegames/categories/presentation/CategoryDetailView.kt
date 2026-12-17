@@ -45,6 +45,8 @@ import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.error_views.EmptyView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.categorySort
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.CompactAppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
@@ -67,17 +69,36 @@ fun categoryDetailScreen() = ScreenData.withAnalytics(
 ) { arguments, navigate, navigateBack ->
   val categoryTitle = arguments?.getString("title")!!
   val categoryName = arguments.getString("name")!!
-  val apps = pagedCategoryApps(categoryName)
 
-  CategoryDetailView(
-    title = categoryTitle,
-    categoryName = categoryName,
-    uiState = apps.uiState,
-    onError = apps.reload,
-    onLoadMore = apps.loadMore,
-    navigateBack = navigateBack,
-    navigate = navigate,
-  )
+  CategoryDetailFrame(title = categoryTitle, navigateBack = navigateBack) {
+    // Under the top bar, so that the bar stays while the arm is decided on a first launch
+    ExperimentSlot(
+      experiment = categorySort,
+      surface = CATEGORY_LIST_SURFACE,
+      navigate = navigate,
+      placeholder = { LoadingView() },
+    ) { arm, navigateTo, seen ->
+      when (arm) {
+        SORT_CHIPS -> SortedCategoryAppsView(
+          categoryName = categoryName,
+          navigate = navigateTo,
+          modifier = seen,
+        )
+
+        else -> {
+          val apps = pagedCategoryApps(categoryName)
+          CategoryAppsView(
+            categoryName = categoryName,
+            uiState = apps.uiState,
+            onError = apps.reload,
+            onLoadMore = apps.loadMore,
+            navigate = navigateTo,
+            modifier = seen,
+          )
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -100,6 +121,24 @@ fun CategoryDetailView(
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
 ) {
+  CategoryDetailFrame(title = title, navigateBack = navigateBack) {
+    CategoryAppsView(
+      categoryName = categoryName,
+      uiState = uiState,
+      onError = onError,
+      onLoadMore = onLoadMore,
+      navigate = navigate,
+    )
+  }
+}
+
+/** The category screen around its list: the top bar with the category's [title], then [content]. */
+@Composable
+private fun CategoryDetailFrame(
+  title: String,
+  navigateBack: () -> Unit,
+  content: @Composable ColumnScope.() -> Unit,
+) {
   val analyticsContext = AnalyticsContext.current
   val generalAnalytics = rememberGeneralAnalytics()
 
@@ -113,13 +152,7 @@ fun CategoryDetailView(
       },
       title = title
     )
-    CategoryAppsView(
-      categoryName = categoryName,
-      uiState = uiState,
-      onError = onError,
-      onLoadMore = onLoadMore,
-      navigate = navigate,
-    )
+    content()
   }
 }
 
@@ -129,7 +162,8 @@ fun CategoryDetailView(
  * empty, error and no connection states in its place. A screen that draws more than one such
  * list gives each a [nativeAdKey], so that each has an ad of its own. A list that has less
  * than the screen's width is [compact]: every game a small row, the first as the others,
- * where the screen's own list draws its first game large.
+ * where the screen's own list draws its first game large. [modifier] goes on whichever state
+ * is drawn.
  */
 @Composable
 internal fun CategoryAppsView(
@@ -140,6 +174,7 @@ internal fun CategoryAppsView(
   navigate: (String) -> Unit,
   nativeAdKey: String? = null,
   compact: Boolean = false,
+  modifier: Modifier = Modifier,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -167,10 +202,14 @@ internal fun CategoryAppsView(
     if ((uiState as? AppsListUiState.Idle)?.asksForMore(nearsItsEnd) == true) onLoadMore()
   }
   when (uiState) {
-    is AppsListUiState.Loading -> LoadingView()
-    is AppsListUiState.Empty -> EmptyView(text = stringResource(R.string.empty_category_body))
-    is AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = onError)
-    is AppsListUiState.Error -> GenericErrorView(onError)
+    is AppsListUiState.Loading -> LoadingView(modifier = modifier)
+    is AppsListUiState.Empty -> EmptyView(
+      text = stringResource(R.string.empty_category_body),
+      modifier = modifier,
+    )
+
+    is AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = onError, modifier = modifier)
+    is AppsListUiState.Error -> GenericErrorView(onError, modifier = modifier)
     is AppsListUiState.Idle -> {
       // Pages are read at different moments, and a list can come back with the same app
       // on two of them: every row still needs a key of its own
@@ -181,6 +220,7 @@ internal fun CategoryAppsView(
         size = uiState.apps.size,
         state = categoryListState,
         sidePadding = if (compact) 12.dp else 16.dp,
+        modifier = modifier,
       ) {
         // One native card after the first organic rows (browse_native_category_position);
         // the apps keep their original index on both sides of it.
@@ -262,11 +302,12 @@ fun CategoryAppsList(
   size: Int,
   state: LazyListState = rememberLazyListState(),
   sidePadding: Dp = 16.dp,
+  modifier: Modifier = Modifier,
   content: LazyListScope.() -> Unit,
 ) {
   LazyColumn(
     state = state,
-    modifier = Modifier
+    modifier = modifier
       .semantics { collectionInfo = CollectionInfo(size, 1) }
       .padding(start = sidePadding, end = sidePadding)
       .wrapContentSize(Alignment.TopCenter)

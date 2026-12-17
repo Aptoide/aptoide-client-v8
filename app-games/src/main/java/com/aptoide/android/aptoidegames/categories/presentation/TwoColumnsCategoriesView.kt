@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,6 +54,8 @@ import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.categorySort
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -266,18 +269,43 @@ private fun GenreGames(
       runPreviewable(
         preview = { LoadingView() },
         real = {
-          val apps = pagedCategoryApps(genre.name)
-          CategoryAppsView(
-            categoryName = genre.name,
-            uiState = apps.uiState,
-            onError = apps.reload,
-            onLoadMore = apps.loadMore,
+          // An ad of its own per genre, as each category screen has one of its own, whichever
+          // order its list is in
+          val adKey = "categoryListAd/${genre.name}"
+          ExperimentSlot(
+            experiment = categorySort,
+            surface = CATEGORY_LIST_SURFACE,
             navigate = navigateTo,
-            // An ad of its own per genre, as each category screen has one of its own
-            nativeAdKey = "categoryListAd/${genre.name}",
-            // Beside the rail a row is narrower than the screen: small rows, whole names
-            compact = true,
-          )
+            placeholder = { LoadingView() },
+          ) { arm, slotNavigate, seen ->
+            when (arm) {
+              // The order picked is kept per genre: another genre starts at Top
+              SORT_CHIPS -> SortedCategoryAppsView(
+                categoryName = genre.name,
+                navigate = slotNavigate,
+                modifier = seen,
+                // In line with the header above and the rows below
+                chipsPadding = PaddingValues(horizontal = 12.dp),
+                nativeAdKey = adKey,
+                compact = true,
+              )
+
+              else -> {
+                val apps = pagedCategoryApps(genre.name)
+                CategoryAppsView(
+                  categoryName = genre.name,
+                  uiState = apps.uiState,
+                  onError = apps.reload,
+                  onLoadMore = apps.loadMore,
+                  navigate = slotNavigate,
+                  nativeAdKey = adKey,
+                  // Beside the rail a row is narrower than the screen: small rows, whole names
+                  compact = true,
+                  modifier = seen,
+                )
+              }
+            }
+          }
         }
       )
     }
