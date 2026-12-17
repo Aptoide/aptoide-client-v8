@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">Ana Sayfa</string>
-  <string name="settings_send_feedback_body">Aptoide hakkında ne düşündüğünüzü bize bildirin!\n\u2022 Görmek istediğiniz yeni bir özellik var mı?\n\u2022 Nasıl geliştirebiliriz?</string>
   <string name="settings_clear_cache_title">Aptoide depolama alanını temizle</string>
   <string name="error_install_permissions_body"><![CDATA[Lütfen Ayarlar\'a git ve <1>Aptoide</1>\'e uygulama yükleme izni ver!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide nedir?</string>

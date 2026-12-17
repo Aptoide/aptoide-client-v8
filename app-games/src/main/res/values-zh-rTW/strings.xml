@@ -16,10 +16,7 @@
   <string name="settings_general_title">一般選項</string>
   <string name="settings_title">設定</string>
   <string name="settings_support">支援</string>
-  <string name="settings_feedback_button">發送回饋</string>
-  <string name="settings_feedback_title">发送反馈</string>
   <string name="settings_legal_title">法律條款</string>
-  <string name="settings_send_feedback_body">讓我們知道您對 Aptoide Games 的看法！\n\u2022 有任何您想看到的新功能嗎？\n\u2022 您認為我們可以如何改進？</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">說明 (最少 50 個字元)</string>
   <string name="settings_storage_title">儲存空間</string>
   <string name="settings_storage_clear_cache_title">清除缓存</string>
@@ -164,7 +161,20 @@
   <string name="settings_auto_update_button">自動更新遊戲</string>
   <string name="powered_by_title" comment="powered_by">Powered by</string>
   <string name="contact_support_title" comment="contact_support">聯繫支援</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">請提供所有詳細資訊：\n\u2022 問題從何時開始\n\u2022 您要在哪個遊戲上進行購買\n\n點選「傳送」後，您的郵件應用程式就會開啟。請隨意附上有關問題的截圖或影片！</string>
+  <string name="support_field_body">請告訴我們發生了什麼事：\n\u2022 與哪個應用程式或遊戲有關？\n\u2022 您預期的結果是什麼，實際發生了什麼？\n\n點選「傳送」後，您的郵件應用程式就會開啟。請隨意附上有關問題的截圖或影片！</string>
+  <string name="support_category_title">類別*</string>
+  <string name="support_category_placeholder">選擇類別</string>
+  <string name="support_category_app_request_title">應用程式請求</string>
+  <string name="support_category_app_request_body">請求 %1$s 上沒有或版本過舊的應用程式</string>
+  <string name="support_category_aptoide_app_title">%1$s 應用程式</string>
+  <string name="support_category_aptoide_app_body">%1$s Android 應用程式的問題</string>
+  <string name="support_category_apps_support_title">應用程式支援</string>
+  <string name="support_category_apps_support_body">%1$s 商店中發佈的應用程式的問題</string>
+  <string name="support_category_account_delete_title">刪除帳戶</string>
+  <string name="support_category_account_delete_body">帳戶刪除請求</string>
+  <string name="support_category_play_and_earn_body">Play &amp; Earn 功能的問題</string>
+  <string name="support_category_others_title">其他</string>
+  <string name="support_category_others_body">您想告訴我們的任何其他事項</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">您想安裝這個遊戲嗎？</string>
   <string name="apkfy_whats_aptoide_games_title">什麼是 Aptoide Games？</string>
   <string name="apkfy_install_body">在 Aptoide Games 獲得您喜愛的遊戲和更多！</string>

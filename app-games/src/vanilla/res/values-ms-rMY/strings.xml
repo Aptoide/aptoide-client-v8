@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">Laman Utama</string>
-  <string name="settings_send_feedback_body">Kongsikan pandangan anda tentang Aptoide dengan kami\n\u2022 Sebarang ciri baru yang anda mahu lihat?\n\u2022 Apa cadangan anda untuk kami tambah baik?</string>
   <string name="settings_clear_cache_title">Bersihkan storan Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Sila pergi ke Tetapan dan izinkan <1>Aptoide</1> untuk pasang aplikasi!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide?</string>

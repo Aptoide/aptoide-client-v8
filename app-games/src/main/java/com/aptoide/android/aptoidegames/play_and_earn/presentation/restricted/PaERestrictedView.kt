@@ -98,8 +98,8 @@ private fun RestrictedContent(modifier: Modifier = Modifier) {
       color = Palette.White,
       textAlign = TextAlign.Center,
     )
-    // No button (decided 2026-11-30): the text sends the user to Settings, whose "send
-    // feedback" entry opens the appeal form for a restricted account (see settingsSupportType).
+    // No button (decided 2026-11-30): the text sends the user to Settings, whose "contact
+    // support" entry opens the form that marks a restricted account's e-mail (AND-984).
   }
 }
 
