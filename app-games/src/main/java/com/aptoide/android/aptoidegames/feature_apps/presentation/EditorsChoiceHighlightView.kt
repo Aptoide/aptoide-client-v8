@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.feature_apps.presentation
 
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.Role
@@ -93,6 +95,7 @@ import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -187,13 +190,35 @@ private fun EditorsChoiceHighlightList(
   // screen and nobody holds the pager
   val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
   val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+  // Who has the screen read to them picks by themselves: nothing changes under their finger
+  val context = LocalContext.current
+  val screenRead = remember(context, resumed) {
+    context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+  }
   val settled = pagerState.settledPage
-  LaunchedEffect(settled, count, stopped, resumed, dragged) {
+  LaunchedEffect(settled, count, stopped, resumed, dragged, screenRead) {
     if (!resumed || dragged) return@LaunchedEffect
-    val next = nextEditorsChoicePick(shown = settled, count = count, stopped = stopped)
+    val next = nextEditorsChoicePick(
+      shown = settled,
+      count = count,
+      stopped = stopped || screenRead,
+    )
     if (next == settled) return@LaunchedEffect
     delay(EDITORS_CHOICE_ROTATION_MILLIS)
-    pagerState.animateScrollToPage(page = next, animationSpec = tween(durationMillis = 500))
+    // In the row's scope, not this effect's: a touch during the change stops the next change
+    // and lets this one end on its pick
+    scope.launch {
+      pagerState.animateScrollToPage(page = next, animationSpec = tween(durationMillis = 500))
+    }
+  }
+  // A change cut short, by leaving the home half-way through it, ends on a pick and never
+  // between two
+  LaunchedEffect(pagerState) {
+    snapshotFlow { pagerState.isScrollInProgress }.collect { scrolling ->
+      if (!scrolling && abs(pagerState.currentPageOffsetFraction) > SETTLED_FRACTION) {
+        pagerState.animateScrollToPage(pagerState.currentPage)
+      }
+    }
   }
 
   SwipeListener(interactionSource = pagerState.interactionSource)
@@ -234,7 +259,8 @@ private fun EditorsChoiceHighlightList(
       selected = pagerState.currentPage,
       onPick = { index ->
         onStop()
-        if (index != pagerState.currentPage) {
+        // The pick a change is on its way to counts as picked: a second tap on it is no pick
+        if (index != pagerState.targetPage) {
           homeAnalytics.sendEditorsChoiceStripClick(
             position = index,
             analyticsContext = analyticsContext,
@@ -463,6 +489,9 @@ private fun Modifier.touchedBy(onTouched: () -> Unit): Modifier = pointerInput(o
 }
 
 private const val STAR_ID = "star"
+
+// How far from a pick the pager may rest and still be on it
+private const val SETTLED_FRACTION = 0.001f
 private const val FACTS_SEPARATOR = " · "
 
 @PreviewDark

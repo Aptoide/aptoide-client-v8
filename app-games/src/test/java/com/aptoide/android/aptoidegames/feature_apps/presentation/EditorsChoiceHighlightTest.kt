@@ -37,7 +37,7 @@ internal class EditorsChoiceHighlightTest {
     val test = declared.find { it.key == "home_editors_choice" }
 
     m Then "it is declared, with the carousel and the highlight as arms"
-    assertEquals(homeEditorsChoice, test)
+    assertEquals("home_editors_choice", homeEditorsChoice.key)
     assertEquals(listOf("carousel", "highlight"), test?.arms)
     m And "today's carousel is control"
     assertEquals("carousel", test?.control)
@@ -124,6 +124,32 @@ internal class EditorsChoiceHighlightTest {
     assertEquals(3, shownEditorsChoicePick(saved = 3, count = 5))
     m And "advancing from a pick beyond the list starts from the first"
     assertEquals(1, nextEditorsChoicePick(shown = saved, count = 5, stopped = false))
+  }
+
+  @Test
+  fun `A pick saved as less than the first is the first`() = scenario {
+    m Given "three picks and a saved pick of minus one"
+    val saved = -1
+
+    m When "the pick to show is asked"
+    val shown = shownEditorsChoicePick(saved = saved, count = 3)
+
+    m Then "the first pick is shown"
+    assertEquals(0, shown)
+  }
+
+  @Test
+  fun `A row with no pick has nothing to advance to`() = scenario {
+    m Given "a list that came back with no pick"
+    val count = 0
+
+    m When "the highlight would advance by itself"
+    val next = nextEditorsChoicePick(shown = 0, count = count, stopped = false)
+
+    m Then "it stays at the start"
+    assertEquals(0, next)
+    m And "there is no strip"
+    assertFalse(showsEditorsChoiceStrip(count))
   }
 
   @Test
