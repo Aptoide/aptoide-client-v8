@@ -44,6 +44,9 @@ private const val UTM_INFO_PARAM = "utmInfo"
 // already, and this one is no word a route or a search would contain
 private const val EXPERIMENT_PARAM = "abTest"
 
+// What a route carries for "no search": not the three parts of one, so it is read as none
+private const val NO_SEARCH_META = "none"
+
 fun ScreenData.Companion.withAnalytics(
   route: String,
   screenAnalyticsName: String,
@@ -273,6 +276,26 @@ fun OverrideAnalyticsExperiment(
   }
 }
 
+/**
+ * Draws [content] as a screen of its own inside this one: what is installed from it reports
+ * the context it is drawn in as changed by [transform], and the screens opened from it name
+ * that context's screen as the one before. The context is changed, never replaced, so that
+ * what it carries from above (the bundle, the experiment arm) is kept.
+ */
+@Composable
+fun OverrideAnalyticsContext(
+  transform: (AnalyticsUIContext) -> AnalyticsUIContext,
+  navigate: (String) -> Unit,
+  content: @Composable ((String) -> Unit) -> Unit,
+) {
+  val context = transform(AnalyticsContext.current)
+  CompositionLocalProvider(LocalAnalyticsContext provides context) {
+    content {
+      navigate(it.withPrevScreen(context.currentScreen))
+    }
+  }
+}
+
 @Composable
 fun InitialAnalyticsMeta(
   screenAnalyticsName: String,
@@ -351,6 +374,12 @@ fun OverrideAnalyticsPlayAndEarn(
 fun String.withBundleMeta(bundleMeta: BundleMeta?) = withBundleMeta(bundleMeta?.toString())
 
 fun String.withSearchMeta(searchMeta: SearchMeta?) = withSearchMeta(searchMeta?.toString())
+
+/**
+ * This route as opened from a place that is no search, inside a screen that holds one: the
+ * screen's search is not added to it on the way, and the screen it opens reads none.
+ */
+fun String.withNoSearchMeta() = withSearchMeta(NO_SEARCH_META)
 
 fun String.withItemPosition(itemPosition: Int?) = withItemPosition(itemPosition?.toString())
 
