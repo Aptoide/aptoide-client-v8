@@ -61,10 +61,22 @@ internal data class Assignment(
 }
 
 /**
+ * Top Charts: today's list against one that leaves out the apps already on the phone, crowns
+ * the first three on a podium and filters by chips.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val topCharts = Experiment(
+  key = "top_charts",
+  arms = listOf("list", "podium"),
+  control = "list",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = emptyList()
+internal val declaredExperiments: List<Experiment> = listOf(topCharts)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per

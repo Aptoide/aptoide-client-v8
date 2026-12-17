@@ -121,7 +121,9 @@ internal class TopChartsPlacementTest {
     m And "the section is put on the navigation that carries the UTM content"
     assertTrue("OverrideAnalyticsBundleMeta(" in tab && "bundleMeta = TOP_CHARTS_META" in tab)
     assertTrue("navigate = navigateWithUtm" in tab)
-    m And "the chart navigates with both"
-    assertTrue("navigate = navigateTo" in tab)
+    m And "the experiment is given the navigation that carries both"
+    assertTrue("navigate = navigateNamed" in tab)
+    m And "each arm navigates with what the experiment hands it"
+    assertEquals(2, Regex("navigate = navigateTo\\b").findAll(tab).count())
   }
 }

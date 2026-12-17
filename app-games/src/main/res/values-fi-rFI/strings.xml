@@ -619,4 +619,16 @@
   <string name="play_and_earn_rewards_install_play_title">Asenna pelejä. Pelaa suosikkiasi.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Kirjaudu sisään, jotta tiedämme minne lähettää <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Napauta kerätäksesi</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Piilotettu: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Piilotettu: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Näytetään: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Näytetään: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Näytä</string>
+  <string name="top_charts_installed_hide">Piilota</string>
+  <string name="top_charts_filter_all">Kaikki</string>
+  <string name="top_charts_all_installed_body">Kaikki tämän listan sisältö on jo puhelimessasi</string>
 </resources>

@@ -165,4 +165,74 @@ internal class NativeAdListPlanTest {
     assertFalse(farPast)
     assertFalse(emptyPast)
   }
+
+  @Test
+  fun `With a podium above the list, the ad after three apps goes before the first row`() =
+    scenario {
+      m Given "a podium of 3 apps above a list of 7 rows, and position 3"
+
+      m When "the plan is computed with a loaded ad"
+      val index = NativeAdListPlan.adIndex(
+        itemCount = 7,
+        position = 3,
+        hasAd = true,
+        organicBefore = 3,
+      )
+      val lazyIndex = NativeAdListPlan.slotIndex(
+        configuredPosition = null,
+        defaultPosition = 3,
+        organicBefore = 3,
+        itemsBefore = 2,
+      )
+
+      m Then "no row precedes the ad, and in the list it comes after the two things above the rows"
+      assertEquals(0, index)
+      assertEquals(2, lazyIndex)
+    }
+
+  @Test
+  fun `A position inside the podium falls right under it, a later one counts the podium`() =
+    scenario {
+      m Given "a podium of 3 apps above a list of 7 rows"
+      fun planFor(position: Int) = NativeAdListPlan.adIndex(
+        itemCount = 7,
+        position = position,
+        hasAd = true,
+        organicBefore = 3,
+      )
+
+      m When "the plan is computed for position 2 and for position 5"
+      val inside = planFor(position = 2)
+      val later = planFor(position = 5)
+      val laterLazyIndex = NativeAdListPlan.slotIndex(
+        configuredPosition = 5,
+        defaultPosition = 3,
+        organicBefore = 3,
+        itemsBefore = 1,
+      )
+
+      m Then "the first is before the first row and the second after two rows"
+      assertEquals(0, inside)
+      assertEquals(2, later)
+      assertEquals(3, laterLazyIndex)
+    }
+
+  @Test
+  fun `The podium counts towards a list long enough for the ad`() = scenario {
+    m Given "position 5 and a podium of 3 apps"
+    fun planFor(rows: Int) = NativeAdListPlan.adIndex(
+      itemCount = rows,
+      position = 5,
+      hasAd = true,
+      organicBefore = 3,
+    )
+
+    m When "a podium with one row under it and a podium with two are planned"
+    val tooShort = planFor(rows = 1)
+    val exact = planFor(rows = 2)
+
+    m Then "four apps get no ad and five get it after the last row"
+    assertNull(tooShort)
+    assertEquals(2, exact)
+  }
 }
