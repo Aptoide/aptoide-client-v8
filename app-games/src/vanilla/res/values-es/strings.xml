@@ -2,4 +2,10 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="notifications_context_body">Te informaremos de las últimas novedades y actualizaciones.</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s aplicación</item>
+    <item quantity="many">%s de aplicaciones</item>
+    <item quantity="other">%s aplicaciones</item>
+  </plurals>
 </resources>

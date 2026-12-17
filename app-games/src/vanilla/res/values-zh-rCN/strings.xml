@@ -22,4 +22,8 @@
   <string name="play_and_earn_not_eligible_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide 完成的安装，并决定哪些安装符合条件。被其安全检查标记的安装（例如来自模拟器或自动化工具的安装）不计入该活动。\n\n其他 Play &amp; Earn 游戏可能仍对您开放。</string>
   <string name="appview_about_title">关于此应用</string>
   <string name="play_and_earn_permissions_settings_path">设置 → 应用 → Aptoide → ⋮ → 允许受限设置</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款应用</item>
+  </plurals>
 </resources>
