@@ -303,6 +303,7 @@ class PaEAnalytics @Inject constructor(
       name = "pae_install_confirmed",
       params = mapOfNonNull(
         P_PACKAGE_NAME to packageName,
+        P_STATE to shown.state,
         P_ENTRY to shown.entry,
         P_MMP_CLICK to shown.mmpClick,
         P_WAIT to shown.wait,

@@ -141,14 +141,15 @@ internal class PaEFunnelAnalyticsTest {
     m When "an install is seen confirmed"
     analytics.sendPaEInstallConfirmed(
       "com.game",
-      PaERewardsShown("missions", null, "pae_view", "ok", "lt_10m"),
+      PaERewardsShown("after_paused", null, "pae_view", "ok", "lt_10m"),
     )
 
-    m Then "it is logged with its entry, its click and its wait"
+    m Then "it is logged with how it came, its entry, its click and its wait"
     assertEquals(
       listOf(
         "pae_install_confirmed" to mapOf(
           "package_name" to "com.game",
+          "state" to "after_paused",
           "entry" to "pae_view",
           "mmp_click" to "ok",
           "wait" to "lt_10m",

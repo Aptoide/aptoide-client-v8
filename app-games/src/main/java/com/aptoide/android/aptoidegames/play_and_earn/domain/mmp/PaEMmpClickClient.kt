@@ -1,6 +1,10 @@
 package com.aptoide.android.aptoidegames.play_and_earn.domain.mmp
 
+import androidx.annotation.Keep
+
 /** What became of the developer's MMP click of an install (AND-1000). */
+// Kept by name: PaEInstallFacts stores it.
+@Keep
 enum class PaEMmpClickOutcome {
   /** The MMP answered the click (2xx, or a redirect). */
   OK,

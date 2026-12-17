@@ -94,6 +94,19 @@ internal class PaERewardsShownTest {
     }
 
   @Test
+  fun `A Play and Earn view install whose click has not answered is not told as not sent`() =
+    scenario {
+      m Given "an install from a Play & Earn view with no click outcome yet"
+      val fact = fact(entry = Entry.PAE_VIEW, mmpClick = null)
+
+      m When "the tab is shown"
+      val shown = paeRewardsShown(null, true, null, fact, now)
+
+      m Then "its click is unknown: one was tried"
+      assertEquals("unknown", shown.mmpClick)
+    }
+
+  @Test
   fun `A paused game this app never installed says so`() = scenario {
     m Given "a game on the phone that this app has no install of, e.g. from another store"
     val attribution = PaEAttribution(PaEAttributionStatus.NOT_STARTED)

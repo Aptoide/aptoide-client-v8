@@ -16,9 +16,9 @@ import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.home.LoadingView
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.theme.Palette
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay

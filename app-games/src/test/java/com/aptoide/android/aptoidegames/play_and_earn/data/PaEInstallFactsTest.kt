@@ -188,4 +188,46 @@ internal class PaEInstallFactsTest {
   private companion object {
     const val OWNER = "0xOwner"
   }
+  @Test
+  fun `The account's open installs are the ones never told finished`() = coScenario {
+    m Given "a finished install, an open one, and another account's open one"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.done", "0xWallet", fromPaEView = true)
+    facts.finished("com.done", "0xWallet")
+    facts.started("com.open", "0xWallet", fromPaEView = false)
+    facts.started("com.theirs", "0xOther", fromPaEView = false)
+
+    m When "the account's open installs are read"
+    val open = facts.open("0xWallet")
+
+    m Then "only its open one is there"
+    assertEquals(listOf("com.open"), open.map { it.packageName })
+  }
+
+  @Test
+  fun `Clearing keeps nothing`() = coScenario {
+    m Given "an install on record"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.game", "0xWallet", fromPaEView = true)
+
+    m When "the account changes"
+    facts.clearAll()
+
+    m Then "nothing is kept"
+    assertEquals(null, facts.get("com.game", "0xWallet"))
+  }
+
+  @Test
+  fun `An install shown paused remembers it`() = coScenario {
+    m Given "an install on record"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.game", "0xWallet", fromPaEView = true)
+
+    m When "it is shown paused, and then told confirmed"
+    facts.seenPaused("com.game", "0xWallet")
+    val confirmed = facts.confirmed("com.game", "0xWallet")
+
+    m Then "the confirmed install says it was paused"
+    assertEquals(true, confirmed?.seenPaused)
+  }
 }

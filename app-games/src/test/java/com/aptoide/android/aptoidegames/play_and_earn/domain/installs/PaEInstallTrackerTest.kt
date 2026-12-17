@@ -86,6 +86,7 @@ internal class PaEInstallTrackerTest {
     newClickId = { "click-${++nextId}" },
   )
   private val facts = PaEInstallFacts(dataStore = dataStore, nowMillis = { 1_000_000L })
+  private var trackerNow = 1_000_000L
   private val events = mutableListOf<String>()
   private var eventsFailure: Exception? = null
   private val installEvents = object : PaEInstallEvents {
@@ -140,6 +141,7 @@ internal class PaEInstallTrackerTest {
     deviceReport = deviceReport,
     facts = facts,
     events = installEvents,
+    nowMillis = { trackerNow },
   )
 
   // AND-954 (decided 2026-11-30): the user's "Play & Earn tracking" switch stops the calls.
@@ -960,6 +962,55 @@ internal class PaEInstallTrackerTest {
       m Then "that install started from another screen"
       assertEquals(listOf("started com.game OTHER"), events)
     }
+
+  @Test
+  fun `A tap whose install never started says nothing of a later install`() = coScenario {
+    m Given "a tap on a Play & Earn view whose install never started, two minutes ago"
+    val tracker = tracker()
+    tracker.paeViewTapped("com.game")
+    trackerNow += 120_000L
+
+    m When "the game's install starts from search"
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "it started from another screen"
+    assertEquals(listOf("started com.game OTHER"), events)
+  }
+
+  @Test
+  fun `With tracking switched off a finished install is still told finished, once`() =
+    coScenario {
+      m Given "tracking switched off, and an install from a Play & Earn view"
+      trackingAllowed = false
+      val tracker = tracker()
+      tracker.start("com.game", fromPaEView = true)
+      events.clear()
+
+      m When "the game is on the phone, and the app hears of it twice and starts again"
+      installedGames.installed["com.game"] = evidence
+      tracker.tellFinished("com.game")
+      tracker.tellFinished("com.game")
+      tracker().tellFinished()
+
+      m Then "it is told finished once, and our backend heard nothing"
+      assertEquals(listOf("finished com.game PAE_VIEW OK"), events)
+      assertEquals(emptyList<String>(), repository.calls)
+    }
+
+  @Test
+  fun `An install that is not on the phone is not told finished`() = coScenario {
+    m Given "an install that started and is still downloading"
+    val tracker = tracker()
+    tracker.start("com.game", fromPaEView = false)
+    events.clear()
+
+    m When "the app starts again, and another game finishes installing"
+    tracker.tellFinished()
+    tracker.tellFinished("com.other")
+
+    m Then "nothing is told"
+    assertEquals(emptyList<String>(), events)
+  }
 
   @ParameterizedTest(name = "{0}")
   @EnumSource(PaEMmpClickOutcome::class)

@@ -24,6 +24,7 @@ import javax.inject.Singleton
  * @param startedAt when the install started, in the phone's milliseconds.
  * @param finishedAt when the game was first seen on the phone; null until then.
  * @param confirmed whether the app has seen the MMP confirm this install.
+ * @param seenPaused whether the Rewards tab ever showed this install as paused.
  */
 @Keep
 data class PaEInstallFact(
@@ -34,6 +35,7 @@ data class PaEInstallFact(
   @SerializedName("started_at") val startedAt: Long,
   @SerializedName("finished_at") val finishedAt: Long?,
   @SerializedName("confirmed") val confirmed: Boolean,
+  @SerializedName("seen_paused") val seenPaused: Boolean = false,
 ) {
   /** Where the install started. */
   @Keep
@@ -122,6 +124,20 @@ class PaEInstallFacts internal constructor(
   /** @return the install, the first time it is told confirmed; null after that, or unknown. */
   suspend fun confirmed(packageName: String, owner: String): PaEInstallFact? =
     update(packageName, owner) { fact -> fact.takeIf { !it.confirmed }?.copy(confirmed = true) }
+
+  /** The Rewards tab showed the install as paused; nothing when that install is not known. */
+  suspend fun seenPaused(packageName: String, owner: String) {
+    update(packageName, owner) { fact -> fact.takeIf { !it.seenPaused }?.copy(seenPaused = true) }
+  }
+
+  /** [owner]'s installs that were never told finished. */
+  suspend fun open(owner: String): List<PaEInstallFact> =
+    dataStore.data.first().read().filter { it.owner == owner && it.finishedAt == null }
+
+  /** The account changed: its installs, and its wallet address, are not kept. */
+  suspend fun clearAll() {
+    dataStore.edit { it.remove(FACTS) }
+  }
 
   /** [owner]'s install of [packageName], read without writing anything. */
   suspend fun get(packageName: String, owner: String): PaEInstallFact? =

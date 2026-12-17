@@ -67,9 +67,51 @@ internal class PaERewardsFunnelTest {
 
     m Then "it is told confirmed the first time only, with how long it waited"
     val shown = PaERewardsShown("missions", null, "pae_view", "ok", "lt_24h")
+    val confirmed = shown.copy(state = "direct")
     assertEquals(
-      listOf("shown com.game $shown", "confirmed com.game $shown", "shown com.game $shown"),
+      listOf("shown com.game $shown", "confirmed com.game $confirmed", "shown com.game $shown"),
       told,
+    )
+  }
+
+  @Test
+  fun `An install confirmed after it was shown paused says so`() = coScenario {
+    m Given "an install the Rewards tab showed as paused"
+    finishedInstall()
+    val funnel = funnel()
+    funnel.shown("com.game", PaEAttribution(PaEAttributionStatus.NOT_STARTED), true, null)
+    told.clear()
+
+    m When "the MMP confirms it, and the tab shows its missions"
+    funnel.shown("com.game", PaEAttribution(PaEAttributionStatus.ACTIVE), true, null)
+
+    m Then "it is told confirmed after paused"
+    val shown = PaERewardsShown("missions", null, "pae_view", "ok", "lt_10m")
+    assertEquals(
+      listOf(
+        "shown com.game $shown",
+        "confirmed com.game " + shown.copy(state = "after_paused"),
+      ),
+      told,
+    )
+  }
+
+  @Test
+  fun `The same state is told once per visit`() = coScenario {
+    m Given "a paused install the tab already told"
+    finishedInstall()
+    val funnel = funnel()
+    val paused = PaEAttribution(PaEAttributionStatus.NOT_STARTED)
+    funnel.shown("com.game", paused, true, null)
+
+    m When "the tab shows it again, after a rotation or a reload, and then another game"
+    funnel.shown("com.game", paused, true, null)
+    funnel.shown("com.other", paused, true, null)
+
+    m Then "the first game is told once, and the other game too"
+    assertEquals(
+      listOf("shown com.game", "shown com.other"),
+      told.map { it.split(" ").take(2).joinToString(" ") },
     )
   }
 

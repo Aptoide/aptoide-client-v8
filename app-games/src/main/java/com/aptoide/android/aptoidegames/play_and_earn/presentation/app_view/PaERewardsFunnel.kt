@@ -11,12 +11,19 @@ import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 /**
  * Tells the analytics what the game's Rewards tab shows (AND-1000), with what this app knows of
  * the game's install, and the first time it sees that install confirmed by the MMP. Analytics
  * only: it decides nothing of what the tab shows.
+ *
+ * The same state of the same game is told once per visit: the tab comes back to it after a
+ * rotation or a reload. A confirmed install says whether the tab ever showed it paused
+ * (`after_paused`) or not (`direct`): a game installed again after an older confirmation is
+ * `direct` at once, which is no new confirmation. Its `wait` is the time since the install
+ * finished when the tab first showed it confirmed, not the time the MMP took.
  */
 class PaERewardsFunnel internal constructor(
   private val facts: PaEInstallFacts,
@@ -48,13 +55,22 @@ class PaERewardsFunnel internal constructor(
     val owner = walletAddress()?.takeUnless { it.isBlank() }
     val fact = owner?.let { facts.get(packageName, it) }
     val shown = paeRewardsShown(attribution, isInstalled, refusal, fact, nowMillis())
-    stateShown(packageName, shown)
-    if (owner != null && isInstalled && attribution?.status in CONFIRMED) {
-      facts.confirmed(packageName, owner)?.let { installConfirmed(packageName, shown) }
+    if (lastShown.put(packageName, shown) != shown) stateShown(packageName, shown)
+    if (owner == null || fact == null || !isInstalled) return
+    if (shown.state == STATE_PAUSED) facts.seenPaused(packageName, owner)
+    if (attribution?.status in CONFIRMED) {
+      facts.confirmed(packageName, owner)?.let { confirmed ->
+        val how = if (confirmed.seenPaused) CONFIRMED_AFTER_PAUSED else CONFIRMED_DIRECT
+        installConfirmed(packageName, shown.copy(state = how))
+      }
     }
   }
 
+  private val lastShown = ConcurrentHashMap<String, PaERewardsShown>()
+
   private companion object {
+    const val CONFIRMED_AFTER_PAUSED = "after_paused"
+    const val CONFIRMED_DIRECT = "direct"
     val CONFIRMED = setOf(PaEAttributionStatus.ACTIVE, PaEAttributionStatus.COMPLETED)
   }
 }

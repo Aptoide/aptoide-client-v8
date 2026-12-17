@@ -77,6 +77,7 @@ class PaEInstallTracker internal constructor(
   private val deviceReport: PaEDeviceReport,
   private val facts: PaEInstallFacts,
   private val events: PaEInstallEvents,
+  private val nowMillis: () -> Long = { System.currentTimeMillis() },
 ) {
 
   @Inject
@@ -134,9 +135,10 @@ class PaEInstallTracker internal constructor(
   /**
    * The games whose install a Play & Earn view just started (AND-1000). The install manager
    * tells the same start, and may run first: this is how its start knows where the install
-   * came from. Spent by that start.
+   * came from. Spent by that start, and good for [TAP_MILLIS] only: a tap whose install never
+   * started (the user backed out of it) says nothing of a later one.
    */
-  private val paeViewTaps = ConcurrentHashMap.newKeySet<String>()
+  private val paeViewTaps = ConcurrentHashMap<String, Long>()
 
   /** An install started from a Play & Earn install view: the MMP click goes too. */
   fun onPaEViewInstallStarted(packageName: String) {
@@ -157,10 +159,12 @@ class PaEInstallTracker internal constructor(
   suspend fun initialize(packagesInstalled: Flow<String>) = coroutineScope {
     // Alongside, not before: a game installed meanwhile is not missed.
     launch { contained("pending reports") { reportPending() } }
+    launch { contained("install finished events") { tellFinished() } }
     packagesInstalled
       .buffer(Channel.UNLIMITED)
       .catch { Timber.w(it, "Play & Earn install reports stopped listening") }
       .collect { packageName ->
+        contained("install finished event") { tellFinished(packageName) }
         contained("report") {
           // Most packages are not Play & Earn installs: a read, and nothing else.
           if (pendingInstalls.isPending(packageName)) reportPending(packageName)
@@ -174,13 +178,14 @@ class PaEInstallTracker internal constructor(
   private val failedReports = mutableSetOf<String>()
 
   internal fun paeViewTapped(packageName: String) {
-    paeViewTaps += packageName
+    paeViewTaps[packageName] = nowMillis()
   }
 
   internal suspend fun start(packageName: String, fromPaEView: Boolean) {
     // The install manager's start spends the view's tap, whatever comes of this start: the
     // next install of this game, from another screen, is not the view's.
-    val tapped = !fromPaEView && paeViewTaps.remove(packageName)
+    val tapped = !fromPaEView &&
+      paeViewTaps.remove(packageName)?.let { nowMillis() - it in 0..TAP_MILLIS } == true
     val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return
     if (!isPaEAvailable()) return
     // An update, a migration or a retry of an installed game: not a new install.
@@ -224,6 +229,21 @@ class PaEInstallTracker internal constructor(
   private suspend fun tellStart(packageName: String, owner: String, fromPaEView: Boolean) {
     val start = facts.started(packageName, owner, fromPaEView)
     if (start.isNew) events.installStarted(packageName, start.fact.entry)
+  }
+
+  /**
+   * Tells the analytics of the installs that finished: every one, or [packageName]'s only. Apart
+   * from the reports, which a user with tracking switched off has none of.
+   */
+  internal suspend fun tellFinished(packageName: String? = null) {
+    val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return
+    val open = when (packageName) {
+      null -> facts.open(owner)
+      else -> listOfNotNull(facts.get(packageName, owner)?.takeIf { it.finishedAt == null })
+    }
+    open.filter { installedGames.isInstalled(it.packageName) }.forEach { fact ->
+      facts.finished(fact.packageName, owner)?.let { events.installFinished(it) }
+    }
   }
 
   private suspend fun sendMmpClick(packageName: String, owner: String, clickId: String) {
@@ -338,6 +358,9 @@ class PaEInstallTracker internal constructor(
     }
   }
 }
+
+/** How long a tap on a Play & Earn install view waits for the install manager's start. */
+private const val TAP_MILLIS = 60_000L
 
 /** The reason told for a click the backend rejected with no refusal code. */
 private const val REFUSED_OTHER = "other"

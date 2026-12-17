@@ -18,10 +18,15 @@ internal fun PaEMmpClickOutcome.toParam(): String = name.lowercase()
 /** Where the install started; unknown without one. */
 internal fun PaEInstallFact?.entryParam(): String = this?.entry?.toParam() ?: FUNNEL_UNKNOWN
 
-/** What became of the install's MMP click; unknown without an install. */
+/**
+ * What became of the install's MMP click; unknown without an install, and for one from a Play &
+ * Earn view whose click has not answered yet (or never did: the app was closed meanwhile).
+ */
 internal fun PaEInstallFact?.mmpClickParam(): String = when {
   this == null -> FUNNEL_UNKNOWN
-  else -> mmpClick?.toParam() ?: MMP_CLICK_NOT_SENT
+  mmpClick != null -> mmpClick.toParam()
+  entry == PaEInstallFact.Entry.PAE_VIEW -> FUNNEL_UNKNOWN
+  else -> MMP_CLICK_NOT_SENT
 }
 
 /** The install tracker's events, as analytics (AND-1000). */
