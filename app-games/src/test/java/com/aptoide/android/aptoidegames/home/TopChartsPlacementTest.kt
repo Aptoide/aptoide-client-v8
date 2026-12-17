@@ -97,22 +97,31 @@ internal class TopChartsPlacementTest {
   }
 
   // The tab is given its placement by two wrappers in a composable, which no unit test draws.
-  // This reads the source, so that taking either away fails here and not in a report weeks on.
+  // This reads the source, so that taking either away, or passing the wrong navigation on,
+  // fails here and not in a report weeks on.
   @Test
   fun `The Top Charts tab is drawn under its placement name`() = scenario {
-    m Given "the source of the home's tabs"
+    m Given "the source of the home's tabs, without its comments"
     val source = File(
       System.getProperty("user.dir"),
       "src/main/java/com/aptoide/android/aptoidegames/home/GamesScreen.kt"
     ).readText()
+      .replace(Regex("/\\*[\\s\\S]*?\\*/"), "")
+      .replace(Regex("//.*"), "")
 
     m When "the way the Top Charts tab is drawn is read"
     val tab = source.substringAfter("private fun TopChartsTabView(", missingDelimiterValue = "")
-      .substringBefore("\n@Composable")
+      .substringBefore("\n}\n")
 
-    m Then "the tab is the one the home draws, with the UTM content and the section around it"
+    m Then "the home draws the tab through it"
     assertTrue("is HomeTab.TopCharts -> TopChartsTabView(" in source)
+    m And "the UTM content is put on the navigation the tab was given"
     assertTrue("WithUTM(" in tab && "content = TOP_CHARTS_UTM_CONTENT" in tab)
+    assertEquals(1, Regex("navigate = navigate\\b").findAll(tab).count())
+    m And "the section is put on the navigation that carries the UTM content"
     assertTrue("OverrideAnalyticsBundleMeta(" in tab && "bundleMeta = TOP_CHARTS_META" in tab)
+    assertTrue("navigate = navigateWithUtm" in tab)
+    m And "the chart navigates with both"
+    assertTrue("navigate = navigateTo" in tab)
   }
 }
