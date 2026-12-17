@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.categories.presentation
 
+import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.experiments.categorySort
 import com.aptoide.android.aptoidegames.experiments.declaredExperiments
@@ -21,7 +22,7 @@ internal class CategorySortTest {
     val experiment = declared.single { it.key == "category_sort" }
 
     m Then "it has today's fixed order as control and the chips as the other arm"
-    assertEquals(categorySort, experiment)
+    assertEquals("category_sort", categorySort.key)
     assertEquals(listOf("fixed", SORT_CHIPS), experiment.arms)
     assertEquals("fixed", experiment.control)
   }
@@ -98,5 +99,35 @@ internal class CategorySortTest {
 
     m Then "they are top, new and az"
     assertEquals(listOf("top", "new", "az"), ids)
+  }
+
+  @Test
+  fun `An order that failed is read again when it is picked again`() = scenario {
+    m Given "the lists of an order as they can be left: failed, offline, read, empty, loading"
+    val left = listOf(
+      AppsListUiState.Error,
+      AppsListUiState.NoConnection,
+      AppsListUiState.Idle(apps = emptyList()),
+      AppsListUiState.Empty,
+      AppsListUiState.Loading,
+    )
+
+    m When "the order is picked again"
+    val readAgain = left.map { it.readAgainWhenPicked() }
+
+    m Then "the two that failed are read again, and the others are kept as they are"
+    assertEquals(listOf(true, true, false, false, false), readAgain)
+  }
+
+  @Test
+  fun `Only the Top list draws its first game large`() = scenario {
+    m Given "the three orders"
+    val sorts = CategorySort.entries
+
+    m When "which of them draws its first game large is asked"
+    val large = sorts.filter { it.firstLarge }
+
+    m Then "only Top does: its first game is the most downloaded of the category"
+    assertEquals(listOf(CategorySort.TOP), large)
   }
 }

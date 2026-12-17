@@ -279,7 +279,7 @@ private fun GenreGames(
             placeholder = { LoadingView() },
           ) { arm, slotNavigate, seen ->
             when (arm) {
-              // The order picked is kept per genre: another genre starts at Top
+              // The order picked lasts while its genre is shown: a genre picked starts at Top
               SORT_CHIPS -> SortedCategoryAppsView(
                 categoryName = genre.name,
                 navigate = slotNavigate,

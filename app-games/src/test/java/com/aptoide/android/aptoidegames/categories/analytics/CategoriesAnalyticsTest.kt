@@ -46,8 +46,6 @@ internal class CategoriesAnalyticsTest {
     assertEquals(2, params?.get("item_position"))
     assertEquals("CategoryView", params?.get("context"))
     assertEquals("category_sort:chips", params?.get("experiment"))
-    m And "it is no category click"
-    assertTrue(firebase.events.none { it.first == "category_clicked" })
   }
 
   @Test

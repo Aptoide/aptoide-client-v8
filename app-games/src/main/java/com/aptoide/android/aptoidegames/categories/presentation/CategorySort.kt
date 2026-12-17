@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.categories.presentation
 
 import androidx.annotation.StringRes
+import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import com.aptoide.android.aptoidegames.R
 
 /** The arm of [categorySort] that puts the sort chips above a category's list. */
@@ -33,6 +34,13 @@ internal enum class CategorySort(
    */
   val request: String? get() = sort.takeUnless { this == DEFAULT }
 
+  /**
+   * Whether a list in this order draws its first game large, with its art: only [TOP], where
+   * the first is the category's most downloaded. The first by date or by name is whichever
+   * game it happens to be, and gets a row as the others.
+   */
+  val firstLarge: Boolean get() = this == TOP
+
   companion object {
     /** The order a list starts in: today's. */
     val DEFAULT = TOP
@@ -47,3 +55,10 @@ internal enum class CategorySort(
  * null when it is the order already shown, which a tap leaves as it is.
  */
 internal fun CategorySort.change(tapped: CategorySort): CategorySort? = tapped.takeIf { it != this }
+
+/**
+ * Whether a list left in this state is read again when its order is picked again: one that
+ * failed, which has nothing to show. A list that was read, or is being read, is kept.
+ */
+internal fun AppsListUiState.readAgainWhenPicked(): Boolean =
+  this is AppsListUiState.Error || this is AppsListUiState.NoConnection

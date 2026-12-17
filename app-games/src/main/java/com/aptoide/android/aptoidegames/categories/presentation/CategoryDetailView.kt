@@ -162,8 +162,8 @@ private fun CategoryDetailFrame(
  * empty, error and no connection states in its place. A screen that draws more than one such
  * list gives each a [nativeAdKey], so that each has an ad of its own. A list that has less
  * than the screen's width is [compact]: every game a small row, the first as the others,
- * where the screen's own list draws its first game large. [modifier] goes on whichever state
- * is drawn.
+ * where the screen's own list draws its first game large unless it is told not to with
+ * [firstLarge]. [modifier] goes on whichever state is drawn.
  */
 @Composable
 internal fun CategoryAppsView(
@@ -175,6 +175,7 @@ internal fun CategoryAppsView(
   modifier: Modifier = Modifier,
   nativeAdKey: String? = null,
   compact: Boolean = false,
+  firstLarge: Boolean = true,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -260,7 +261,7 @@ internal fun CategoryAppsView(
             ) {
               installViewShort()
             }
-          } else if (index == 0) {
+          } else if (index == 0 && firstLarge) {
             LargeAppItem(
               app = app,
               onClick = openAppView

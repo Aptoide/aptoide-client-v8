@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -55,7 +56,9 @@ internal fun SortedCategoryAppsView(
       key = { it.name },
       title = { stringResource(it.title) },
       onSelect = { index, tapped ->
-        sort.change(tapped = tapped)?.let { changed ->
+        // Against the order kept now, not the one this was drawn with: two taps before the
+        // next frame are one change
+        CategorySort.saved(saved).change(tapped = tapped)?.let { changed ->
           categoriesAnalytics.sendCategorySortClick(
             categoryName = categoryName,
             sort = changed.eventId,
@@ -75,6 +78,11 @@ internal fun SortedCategoryAppsView(
         preview = { LoadingView() },
         real = {
           val apps = pagedCategoryApps(categoryName, sort = sort.request)
+          // An order that failed when it was last shown is read again when it is picked
+          // again, as one picked for the first time is
+          LaunchedEffect(Unit) {
+            if (apps.uiState.readAgainWhenPicked()) apps.reload()
+          }
           CategoryAppsView(
             categoryName = categoryName,
             uiState = apps.uiState,
@@ -83,6 +91,7 @@ internal fun SortedCategoryAppsView(
             navigate = navigate,
             nativeAdKey = nativeAdKey,
             compact = compact,
+            firstLarge = sort.firstLarge,
           )
         }
       )
