@@ -6,9 +6,11 @@ import cm.aptoide.pt.campaigns.domain.GetAvailablePaEPackagesUseCase
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEInstallsRepository
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall.Click
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
+import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutcome
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickSender
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import dagger.Lazy
@@ -34,6 +36,7 @@ import retrofit2.HttpException
 import timber.log.Timber
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -55,6 +58,10 @@ data class PaEInstallLimit(val retryAt: Instant?)
  * and a Play & Earn game. The report goes out when the game is on the phone: as its install
  * finishes, or at the next app start, and only for the account that started it. Its click goes
  * again first when it never reached the backend, as the backend stores no report without one.
+ *
+ * Each install is also told to the analytics (AND-1000): where it started, what became of its
+ * MMP click, and when it finished, kept in [PaEInstallFacts]. That changes nothing above, and
+ * goes whatever the user's tracking switch says, as the install analytics always did.
  */
 @Singleton
 class PaEInstallTracker internal constructor(
@@ -65,9 +72,11 @@ class PaEInstallTracker internal constructor(
   private val isTrackingAllowed: suspend () -> Boolean,
   private val isPaEGame: suspend (packageName: String) -> Boolean,
   private val installedGames: PaEInstalledGames,
-  private val mmpClick: suspend (packageName: String, clickId: String) -> Unit,
+  private val mmpClick: suspend (packageName: String, clickId: String) -> PaEMmpClickOutcome,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
+  private val facts: PaEInstallFacts,
+  private val events: PaEInstallEvents,
 ) {
 
   @Inject
@@ -80,6 +89,8 @@ class PaEInstallTracker internal constructor(
     installedGames: AndroidPaEInstalledGames,
     mmpClickSender: PaEMmpClickSender,
     deviceReport: PaEDeviceReport,
+    facts: PaEInstallFacts,
+    events: PaEInstallEvents,
   ) : this(
     repository = repository,
     pendingInstalls = pendingInstalls,
@@ -101,6 +112,8 @@ class PaEInstallTracker internal constructor(
       }
     ),
     deviceReport = deviceReport,
+    facts = facts,
+    events = events,
   )
 
   private val _installLimitReached = MutableSharedFlow<PaEInstallLimit>(
@@ -118,8 +131,16 @@ class PaEInstallTracker internal constructor(
   /** One reporting pass at a time: a report is never sent twice at once. */
   private val reportMutex = Mutex()
 
+  /**
+   * The games whose install a Play & Earn view just started (AND-1000). The install manager
+   * tells the same start, and may run first: this is how its start knows where the install
+   * came from. Spent by that start.
+   */
+  private val paeViewTaps = ConcurrentHashMap.newKeySet<String>()
+
   /** An install started from a Play & Earn install view: the MMP click goes too. */
   fun onPaEViewInstallStarted(packageName: String) {
+    paeViewTapped(packageName)
     scope.launch { contained("install start") { start(packageName, fromPaEView = true) } }
   }
 
@@ -152,19 +173,29 @@ class PaEInstallTracker internal constructor(
   /** The installs whose report failed since the app started. Only touched under [reportMutex]. */
   private val failedReports = mutableSetOf<String>()
 
+  internal fun paeViewTapped(packageName: String) {
+    paeViewTaps += packageName
+  }
+
   internal suspend fun start(packageName: String, fromPaEView: Boolean) {
+    // The install manager's start spends the view's tap, whatever comes of this start: the
+    // next install of this game, from another screen, is not the view's.
+    val tapped = !fromPaEView && paeViewTaps.remove(packageName)
     val owner = walletAddress()?.takeUnless { it.isBlank() } ?: return
     if (!isPaEAvailable()) return
     // An update, a migration or a retry of an installed game: not a new install.
     if (installedGames.isInstalled(packageName)) return
     // The install views only show Play & Earn games.
     if (!fromPaEView && !isPaEGame(packageName)) return
+    contained("install start event") { tellStart(packageName, owner, fromPaEView || tapped) }
     if (!isTrackingAllowed()) {
       // The user switched Play & Earn tracking off (AND-954): our backend is told nothing of
       // their installs. The MMP's click still goes, with an id of its own: without it a game
       // whose missions the MMP confirms could never pay this user, and those missions do not
       // need tracking.
-      if (fromPaEView) contained("MMP click") { mmpClick(packageName, newUntrackedClickId()) }
+      if (fromPaEView) {
+        contained("MMP click") { sendMmpClick(packageName, owner, newUntrackedClickId()) }
+      }
       return
     }
 
@@ -174,7 +205,7 @@ class PaEInstallTracker internal constructor(
     }
     coroutineScope {
       if (fromPaEView) {
-        launch { contained("MMP click") { mmpClick(packageName, install.clickId) } }
+        launch { contained("MMP click") { sendMmpClick(packageName, owner, install.clickId) } }
       }
       if (sendClick) {
         launch {
@@ -187,6 +218,19 @@ class PaEInstallTracker internal constructor(
           }
         }
       }
+    }
+  }
+
+  private suspend fun tellStart(packageName: String, owner: String, fromPaEView: Boolean) {
+    val start = facts.started(packageName, owner, fromPaEView)
+    if (start.isNew) events.installStarted(packageName, start.fact.entry)
+  }
+
+  private suspend fun sendMmpClick(packageName: String, owner: String, clickId: String) {
+    val outcome = mmpClick(packageName, clickId)
+    contained("MMP click event") {
+      facts.setMmpClick(packageName, owner, outcome)
+      events.mmpClick(packageName, outcome)
     }
   }
 
@@ -215,6 +259,9 @@ class PaEInstallTracker internal constructor(
 
   private suspend fun report(install: PaEPendingInstall) {
     val evidence = installedGames.evidence(install.packageName) ?: return
+    contained("install finished event") {
+      facts.finished(install.packageName, install.owner)?.let { events.installFinished(it) }
+    }
     when (install.click) {
       // Not on record: a report would only be flagged. Its install is over.
       Click.REFUSED -> return pendingInstalls.remove(install.clickId)
@@ -261,6 +308,12 @@ class PaEInstallTracker internal constructor(
       error.isFinal() -> {
         pendingInstalls.setClick(install.clickId, Click.REFUSED)
         val refusal = error.toPaERefusal()
+        contained("install refused event") {
+          events.installRefused(
+            packageName = install.packageName,
+            reason = refusal?.code?.name?.lowercase() ?: REFUSED_OTHER,
+          )
+        }
         if (tellLimit && refusal?.code == PaERefusalCode.INSTALL_LIMIT) {
           _installLimitReached.tryEmit(PaEInstallLimit(refusal.retryAt))
         }
@@ -285,6 +338,9 @@ class PaEInstallTracker internal constructor(
     }
   }
 }
+
+/** The reason told for a click the backend rejected with no refusal code. */
+private const val REFUSED_OTHER = "other"
 
 /** A refusal, or a request the backend rejected as malformed: sending it again changes nothing. */
 private fun Throwable.isFinal(): Boolean =

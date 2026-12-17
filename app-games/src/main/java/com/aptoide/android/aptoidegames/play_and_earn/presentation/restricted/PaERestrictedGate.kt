@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.home.LoadingView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -162,11 +163,16 @@ fun PaERestrictedGate(
   val gateState = rememberPaERestrictedGateState()
   when {
     gateState.showsContent(holdWhileLoading) -> content()
-    gateState == PaERestrictedGateState.RESTRICTED -> PaERestrictedView(
-      fullBleed = fullBleed,
-      scrollable = scrollable,
-      navigateBack = navigateBack,
-    )
+    gateState == PaERestrictedGateState.RESTRICTED -> {
+      // AND-1000: tell the analytics, once per time the restricted screen comes up.
+      val paeAnalytics = rememberPaEAnalytics()
+      LaunchedEffect(Unit) { paeAnalytics.sendPaERestrictedShown() }
+      PaERestrictedView(
+        fullBleed = fullBleed,
+        scrollable = scrollable,
+        navigateBack = navigateBack,
+      )
+    }
 
     else -> Box(modifier = Modifier.fillMaxSize().background(Palette.Black)) { LoadingView() }
   }

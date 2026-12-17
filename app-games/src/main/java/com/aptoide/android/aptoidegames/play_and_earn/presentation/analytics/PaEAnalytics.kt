@@ -5,6 +5,7 @@ import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_P
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.mapOfNonNull
 import com.aptoide.android.aptoidegames.analytics.toGenericParameters
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.PaERewardsShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import javax.inject.Inject
 
@@ -249,6 +250,77 @@ class PaEAnalytics @Inject constructor(
     genericAnalytics.logEvent(name = "pae_device_risk", params = deviceRiskParams(firedChecks))
   }
 
+  // --- Where users get stuck (AND-1000) ---
+
+  fun sendPaEInstallStarted(packageName: String, entry: String) {
+    genericAnalytics.logEvent(
+      name = "pae_install_started",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_ENTRY to entry)
+    )
+  }
+
+  fun sendPaEMmpClick(packageName: String, mmpClick: String) {
+    genericAnalytics.logEvent(
+      name = "pae_mmp_click",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_MMP_CLICK to mmpClick)
+    )
+  }
+
+  fun sendPaEInstallRefused(packageName: String, reason: String) {
+    genericAnalytics.logEvent(
+      name = "pae_install_refused",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_REASON to reason)
+    )
+  }
+
+  fun sendPaEInstallFinished(packageName: String, entry: String, mmpClick: String) {
+    genericAnalytics.logEvent(
+      name = "pae_install_finished",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_ENTRY to entry,
+        P_MMP_CLICK to mmpClick,
+      )
+    )
+  }
+
+  fun sendPaERewardsStateShown(packageName: String, shown: PaERewardsShown) {
+    genericAnalytics.logEvent(
+      name = "pae_rewards_state_shown",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_STATE to shown.state,
+        P_REASON to shown.reason,
+        P_ENTRY to shown.entry,
+        P_MMP_CLICK to shown.mmpClick,
+        P_WAIT to shown.wait,
+      )
+    )
+  }
+
+  fun sendPaEInstallConfirmed(packageName: String, shown: PaERewardsShown) {
+    genericAnalytics.logEvent(
+      name = "pae_install_confirmed",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_ENTRY to shown.entry,
+        P_MMP_CLICK to shown.mmpClick,
+        P_WAIT to shown.wait,
+      )
+    )
+  }
+
+  fun sendPaERewardsBlockedLearnMoreClick(packageName: String, state: String) {
+    genericAnalytics.logEvent(
+      name = "pae_rewards_blocked_click_learnmore",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_STATE to state)
+    )
+  }
+
+  fun sendPaERestrictedShown() {
+    genericAnalytics.logEvent(name = "pae_restricted_shown", params = null)
+  }
+
   companion object {
     const val SOURCE_APKFY = "apkfy"
     const val SOURCE_GAMES_FEED = "games_feed"
@@ -260,6 +332,11 @@ class PaEAnalytics @Inject constructor(
     private const val P_REWARD_TYPE = "reward_type"
     private const val P_UNITS = "units"
     private const val P_STATUS = "status"
+    private const val P_ENTRY = "entry"
+    private const val P_MMP_CLICK = "mmp_click"
+    private const val P_STATE = "state"
+    private const val P_REASON = "reason"
+    private const val P_WAIT = "wait"
   }
 }
 
