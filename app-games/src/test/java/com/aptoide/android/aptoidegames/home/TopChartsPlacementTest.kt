@@ -7,9 +7,11 @@ import com.aptoide.android.aptoidegames.analytics.toBiParameters
 import com.aptoide.android.aptoidegames.analytics.toGenericParameters
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.isRTB
 import com.aptoide.android.aptoidegames.mmp.getBundleHomeUTMInfo
+import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 // Where a download that starts in the Top Charts tab is told to come from.
@@ -78,6 +80,48 @@ internal class TopChartsPlacementTest {
     m Then "neither is the Top Charts tab"
     assertNotEquals(TOP_CHARTS_UTM_CONTENT, ofV7)
     assertNotEquals(TOP_CHARTS_UTM_CONTENT, ofV1)
-    assertEquals("home-tab-top-charts", TOP_CHARTS_UTM_CONTENT)
+  }
+
+  @Test
+  fun `The names the reports are read by are the ones agreed`() = scenario {
+    m Given "the placement of Top Charts"
+    m When "its names are read"
+    val tag = TOP_CHARTS_META.tag
+    val section = TOP_CHARTS_META.bundleSource
+    val content = TOP_CHARTS_UTM_CONTENT
+
+    m Then "they are the ones the reports use: a rename here orphans the data gathered so far"
+    assertEquals("top-charts", tag)
+    assertEquals("app", section)
+    assertEquals("home-tab-top-charts", content)
+  }
+
+  // The tab is given its placement by two wrappers in a composable, which no unit test draws.
+  // This reads the source, so that taking either away, or passing the wrong navigation on,
+  // fails here and not in a report weeks on.
+  @Test
+  fun `The Top Charts tab is drawn under its placement name`() = scenario {
+    m Given "the source of the home's tabs, without its comments"
+    val source = File(
+      System.getProperty("user.dir"),
+      "src/main/java/com/aptoide/android/aptoidegames/home/GamesScreen.kt"
+    ).readText()
+      .replace(Regex("/\\*[\\s\\S]*?\\*/"), "")
+      .replace(Regex("//.*"), "")
+
+    m When "the way the Top Charts tab is drawn is read"
+    val tab = source.substringAfter("private fun TopChartsTabView(", missingDelimiterValue = "")
+      .substringBefore("\n}\n")
+
+    m Then "the home draws the tab through it"
+    assertTrue("is HomeTab.TopCharts -> TopChartsTabView(" in source)
+    m And "the UTM content is put on the navigation the tab was given"
+    assertTrue("WithUTM(" in tab && "content = TOP_CHARTS_UTM_CONTENT" in tab)
+    assertEquals(1, Regex("navigate = navigate\\b").findAll(tab).count())
+    m And "the section is put on the navigation that carries the UTM content"
+    assertTrue("OverrideAnalyticsBundleMeta(" in tab && "bundleMeta = TOP_CHARTS_META" in tab)
+    assertTrue("navigate = navigateWithUtm" in tab)
+    m And "the chart navigates with both"
+    assertTrue("navigate = navigateTo" in tab)
   }
 }
