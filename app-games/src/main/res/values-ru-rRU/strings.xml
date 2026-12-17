@@ -376,6 +376,7 @@
   <string name="tag_editorial">От редакции</string>
   <string name="tag_categories">Категории</string>
   <string name="tag_bonus">Бонус</string>
+  <string name="bonus_tag_percentage">+%1$s%% Бонус</string>
   <string name="tag_rewards">Награды</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Нравится Roblox? 🔥</string>
