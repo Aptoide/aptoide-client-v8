@@ -68,6 +68,12 @@ internal class SwitchedSearchRepository @Inject constructor(
     )
   }
 
+  // The apps themselves, to be installed where they are shown; none when they cannot be read
+  override fun getPopularApps(): Flow<List<App>> = flow {
+    if (!readsV1()) return@flow emitAll(v7.getPopularApps())
+    emit(answered({ emptyList() }) { collections.apps(slug = TOP_SEARCHED) })
+  }
+
   override fun getSearchHistory(): Flow<List<String>> = v7.getSearchHistory()
 
   override suspend fun addAppToSearchHistory(appName: String) =

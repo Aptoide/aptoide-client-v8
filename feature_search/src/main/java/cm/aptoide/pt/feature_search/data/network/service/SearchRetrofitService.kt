@@ -40,6 +40,9 @@ class SearchRetrofitService @Inject constructor(
     )
   }
 
+  override suspend fun getPopularApps(): Response<BaseV7DataListResponse<AppJSON>> =
+    searchAppRetrofitService.getPopularSearch(searchStoreManager.getStore())
+
   interface SearchAppRetrofitService {
     @GET("listSearchApps")
     suspend fun searchApp(
