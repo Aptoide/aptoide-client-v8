@@ -14,6 +14,7 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import cm.aptoide.pt.wallet.authorization.domain.UserWalletData
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
@@ -86,6 +87,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     newRequestId = { "id-${++idCount}" },
   )
   private var idCount = 0
+  private val installFacts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 0L })
   private val pendingInstalls = PaEPendingInstalls(
     dataStore = InMemoryPreferencesDataStore(),
     nowMillis = { 0L },
@@ -132,6 +134,19 @@ internal class GoogleSignInViewModelRefusalsTest {
 
     m Then "the same redeem by the next account is a new one (AND-952)"
     assertEquals("id-2", pendingRedeems.idFor(EMAIL, PaERewardType.ROBUX))
+  }
+
+  @Test
+  fun `Signing out forgets what the analytics kept of the installs`() = coScenario { scope ->
+    m Given "an install the analytics keep, with the account's wallet address"
+    installFacts.started(GAME, owner = "0xWallet", fromPaEView = true)
+    val viewModel = scope.viewModel()
+
+    m When "the user signs out"
+    viewModel.signOut()
+
+    m Then "nothing of it is kept (AND-1000)"
+    assertEquals(null, installFacts.get(GAME, "0xWallet"))
   }
 
   @Test
@@ -285,6 +300,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     paESessionRefusals = refusals,
     pendingRedeems = pendingRedeems,
     pendingInstalls = pendingInstalls,
+    installFacts = installFacts,
     signInRewardRepository = rewards,
     accountRestriction = restriction,
     integrityDays = integrityDays,
