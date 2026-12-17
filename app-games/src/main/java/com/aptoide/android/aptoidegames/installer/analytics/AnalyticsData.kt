@@ -28,6 +28,8 @@ data class AnalyticsPayload(
   val userClicks: Int,
   // Absent from payloads stored before it existed, which read as null
   val catalogSource: String? = null,
+  // The arms of the tests the install was started in, as key:arm. Absent likewise
+  val experiment: String? = null,
 )
 
 fun AnalyticsPayload.toAnalyticsUiContext(): AnalyticsUIContext = AnalyticsUIContext(
@@ -38,7 +40,8 @@ fun AnalyticsPayload.toAnalyticsUiContext(): AnalyticsUIContext = AnalyticsUICon
   bundleMeta = bundleMeta,
   searchMeta = searchMeta,
   itemPosition = itemPosition,
-  installAction = action
+  installAction = action,
+  experiment = experiment
 )
 
 /** The catalog an app was read from, as the install analytics report it. */

@@ -604,4 +604,14 @@
   <string name="play_and_earn_rewards_install_play_title">安装游戏。畅玩您的最爱。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[请登录，以便我们知道将您的 <1>%1$s</1> 发送到哪里。]]></string>
   <string name="play_and_earn_tap_to_collect">点击领取</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">已隐藏您手机上已有的 %s 款游戏</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">正在显示您手机上已有的 %s 款游戏</item>
+  </plurals>
+  <string name="top_charts_installed_show">显示</string>
+  <string name="top_charts_installed_hide">隐藏</string>
+  <string name="top_charts_filter_all">全部</string>
+  <string name="top_charts_all_installed_body">此榜单中的内容已全部在您的手机上</string>
 </resources>

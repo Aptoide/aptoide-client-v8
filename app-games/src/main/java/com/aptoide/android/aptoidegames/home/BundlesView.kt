@@ -671,9 +671,9 @@ fun HorizontalPagerView(
 }
 
 @Composable
-fun LoadingView() {
+fun LoadingView(modifier: Modifier = Modifier) {
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .fillMaxHeight(),
     horizontalAlignment = Alignment.CenterHorizontally,

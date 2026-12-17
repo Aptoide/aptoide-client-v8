@@ -1,0 +1,86 @@
+package com.aptoide.android.aptoidegames.home.analytics
+
+import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
+import com.aptoide.android.aptoidegames.analytics.BIAnalytics
+import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
+import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
+import com.aptoide.android.aptoidegames.home.TOP_CHARTS_META
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+// What the Top Charts arm with a podium tells Firebase about its chips and its line.
+internal class HomeAnalyticsTest {
+
+  private class Sent : AnalyticsSender {
+    val events = mutableListOf<Pair<String, Map<String, Any?>?>>()
+    override fun logEvent(name: String, params: Map<String, Any?>?) {
+      events += name to params
+    }
+  }
+
+  private val firebase = Sent()
+  private val bi = Sent()
+  private val analytics = HomeAnalytics(GenericAnalytics(firebase), BIAnalytics(bi))
+
+  private val onTopCharts = AnalyticsUIContext.Empty.copy(
+    currentScreen = "Home",
+    homeTab = "TopCharts",
+    bundleMeta = TOP_CHARTS_META,
+    experiment = "top_charts:podium",
+  )
+
+  @Test
+  fun `A chip picked is told with its name, its place and the arm`() = scenario {
+    m Given "a user in the podium arm on Top Charts"
+    m When "the third chip, Action, is picked"
+    analytics.sendTopChartsFilterClick(
+      filter = "action",
+      position = 2,
+      analyticsContext = onTopCharts,
+    )
+
+    m Then "Firebase gets one event with the chip, its place, the placement and the arm"
+    val (name, params) = firebase.events.single()
+    assertEquals("top_charts_filter_clicked", name)
+    assertEquals("action", params?.get("category"))
+    assertEquals(2, params?.get("item_position"))
+    assertEquals("top-charts", params?.get("section_id"))
+    assertEquals("Home", params?.get("context"))
+    assertEquals("top_charts:podium", params?.get("experiment"))
+    assertTrue(bi.events.isEmpty())
+  }
+
+  @Test
+  fun `Bringing the installed apps back and leaving them out again are told apart`() = scenario {
+    m Given "a chart with nine apps that are already on the phone"
+    m When "the user asks to see them, then to hide them"
+    analytics.sendTopChartsInstalledToggle(shown = true, count = 9, analyticsContext = onTopCharts)
+    analytics.sendTopChartsInstalledToggle(shown = false, count = 9, analyticsContext = onTopCharts)
+
+    m Then "Firebase gets a show and a hide, each with the count and the arm"
+    assertEquals(
+      listOf("top_charts_installed_toggled", "top_charts_installed_toggled"),
+      firebase.events.map { it.first }
+    )
+    assertEquals(listOf("show", "hide"), firebase.events.map { it.second?.get("action") })
+    assertTrue(firebase.events.all { it.second?.get("count") == 9 })
+    assertTrue(firebase.events.all { it.second?.get("experiment") == "top_charts:podium" })
+  }
+
+  @Test
+  fun `The names of the events fit what Firebase takes`() = scenario {
+    m Given "both events sent once"
+    analytics.sendTopChartsFilterClick("action", 0, onTopCharts)
+    analytics.sendTopChartsInstalledToggle(true, 1, onTopCharts)
+
+    m When "their names and parameter names are measured"
+    val names = firebase.events.map { it.first }
+    val keys = firebase.events.flatMap { it.second.orEmpty().keys }
+
+    m Then "none is longer than 40 characters"
+    assertTrue(names.all { it.length <= 40 })
+    assertTrue(keys.all { it.length <= 40 })
+  }
+}

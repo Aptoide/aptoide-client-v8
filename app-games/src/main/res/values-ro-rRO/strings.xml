@@ -634,4 +634,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instalează jocuri. Joacă-ți preferatul.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Conectează-te ca să știm unde să-ți trimitem <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Atinge pentru a colecta</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ascuns: %s joc (deja pe telefon)</item>
+    <item quantity="few">Ascuns: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Ascuns: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Afișat: %s joc (deja pe telefon)</item>
+    <item quantity="few">Afișat: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Afișat: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Afișează</string>
+  <string name="top_charts_installed_hide">Ascunde</string>
+  <string name="top_charts_filter_all">Toate</string>
+  <string name="top_charts_all_installed_body">Tot ce este în această listă se află deja pe telefon</string>
 </resources>

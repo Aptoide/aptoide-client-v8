@@ -619,4 +619,16 @@
   <string name="play_and_earn_rewards_install_play_title">Telepíts játékokat. Játssz a kedvenceddel.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Jelentkezz be, hogy tudjuk, hová küldjük a(z) <1>%1$s</1> jutalmadat.]]></string>
   <string name="play_and_earn_tap_to_collect">Koppints a begyűjtéshez</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Megjelenítés</string>
+  <string name="top_charts_installed_hide">Elrejtés</string>
+  <string name="top_charts_filter_all">Összes</string>
+  <string name="top_charts_all_installed_body">A lista minden eleme már a telefonodon van</string>
 </resources>
