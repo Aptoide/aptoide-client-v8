@@ -1,8 +1,8 @@
 package com.aptoide.android.aptoidegames.analytics.dto
 
-import android.net.Uri.encode
 import androidx.annotation.Keep
-import java.nio.charset.StandardCharsets
+import com.aptoide.android.aptoidegames.percentEncoded
+import java.net.URLDecoder
 
 @Keep
 @Suppress("unused")
@@ -65,18 +65,36 @@ data class SearchMeta(
   val searchTerm get() = searchKeyword
   val searchTermSource get() = searchType
 
-  override fun toString(): String = encode(
-    "$insertedKeyword~$searchKeyword~$searchType",
-    StandardCharsets.UTF_8.toString()
-  )
+  /**
+   * The search as a route carries it: its three parts, each percent-encoded so that a "~"
+   * typed in a search is not taken for the one that parts them, and the whole encoded once
+   * more, which is the encoding the navigation takes off before [fromString] reads it.
+   */
+  override fun toString(): String =
+    listOf(insertedKeyword, searchKeyword, searchType)
+      .joinToString(PARTS_SEPARATOR) { it.percentEncoded() }
+      .percentEncoded()
 
   companion object {
-    fun fromString(source: String) = source.split("~").let {
-      SearchMeta(
-        insertedKeyword = it[0],
-        searchKeyword = it[1],
-        searchType = it[2]
-      )
-    }
+    private const val PARTS_SEPARATOR = "~"
+
+    /**
+     * Reads what [toString] wrote, once the navigation has decoded the argument: the input
+     * is not the output of [toString] itself, which is encoded once more. What does not
+     * have the three parts of a search is none.
+     */
+    fun fromString(source: String): SearchMeta? = source.split(PARTS_SEPARATOR)
+      .takeIf { it.size == 3 }
+      ?.let { (inserted, searched, type) ->
+        SearchMeta(
+          insertedKeyword = inserted.percentDecoded(),
+          searchKeyword = searched.percentDecoded(),
+          searchType = type.percentDecoded()
+        )
+      }
+
+    // A part that is not what toString writes is kept as it came
+    private fun String.percentDecoded(): String =
+      runCatching { URLDecoder.decode(this, Charsets.UTF_8.name()) }.getOrDefault(this)
   }
 }
