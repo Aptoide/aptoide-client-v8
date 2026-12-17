@@ -15,12 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -69,6 +65,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
+import com.aptoide.android.aptoidegames.design_system.SelectableChips
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.error_views.EmptyView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
@@ -81,7 +78,6 @@ import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.CardShape
-import com.aptoide.android.aptoidegames.theme.ChipShape
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 import java.text.NumberFormat
@@ -90,14 +86,11 @@ import java.util.UUID
 // Keeps a category's list under a chip apart from the same category's list on its own screen
 private const val TOP_CHARTS_SALT = "topCharts"
 
-private val CHIP_TOUCH_HEIGHT = 48.dp
 private val PODIUM_BUTTON_HEIGHT = 32.dp
 private val PODIUM_ICON_SIZE = 64.dp
 private val PODIUM_FIRST_ICON_SIZE = 72.dp
-private val CHIP_HEIGHT = 32.dp
 // The line is a button: it takes the height a finger needs
 private val INSTALLED_LINE_HEIGHT = 48.dp
-private val CHIP_MIN_WIDTH = 48.dp
 // Two lines of the name and one of the rating, in the type they are set in
 private val PODIUM_TEXT_LINES = 42.sp
 
@@ -128,9 +121,11 @@ internal fun PodiumTopChartsView(
   Column(modifier = modifier.fillMaxSize()) {
     // The whole chart alone is no choice: the chips wait for something to choose from
     if (filters.size > 1) {
-      FilterChips(
-        filters = filters,
+      SelectableChips(
+        options = filters,
         selected = selected,
+        key = { it.id },
+        title = { it.title ?: it.titleRes?.let { res -> stringResource(res) } ?: it.id },
         onSelect = { index, filter ->
           if (filter.id != selected.id) {
             homeAnalytics.sendTopChartsFilterClick(
@@ -333,68 +328,6 @@ private fun PodiumChart(
       ) {
         InstallViewShort(ranked.app, onNavigateToAppView = { open(ranked) })
       }
-    }
-  }
-}
-
-@Composable
-private fun FilterChips(
-  filters: List<ChartFilter>,
-  selected: ChartFilter,
-  onSelect: (Int, ChartFilter) -> Unit,
-) {
-  LazyRow(
-    modifier = Modifier
-      .fillMaxWidth()
-      .semantics { collectionInfo = CollectionInfo(1, filters.size) },
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-    contentPadding = PaddingValues(horizontal = 16.dp),
-  ) {
-    itemsIndexed(filters, key = { _, filter -> filter.id }) { index, filter ->
-      FilterChip(
-        title = filter.title ?: filter.titleRes?.let { stringResource(it) } ?: filter.id,
-        selected = filter.id == selected.id,
-        onClick = { onSelect(index, filter) },
-      )
-    }
-  }
-}
-
-@Composable
-private fun FilterChip(
-  title: String,
-  selected: Boolean,
-  onClick: () -> Unit,
-) {
-  // The whole height is the touch target; the chip is drawn inside it
-  Box(
-    modifier = Modifier
-      .heightIn(min = CHIP_TOUCH_HEIGHT)
-      .selectable(selected = selected, role = Role.Tab, onClick = onClick),
-    contentAlignment = Alignment.Center,
-  ) {
-    Box(
-      modifier = Modifier
-        .heightIn(min = CHIP_HEIGHT)
-        .widthIn(min = CHIP_MIN_WIDTH)
-        .clip(ChipShape)
-        .then(
-          if (selected) {
-            Modifier.background(Palette.Primary)
-          } else {
-            Modifier.border(width = 1.dp, color = Palette.Grey, shape = ChipShape)
-          }
-        )
-        .padding(horizontal = 16.dp),
-      contentAlignment = Alignment.Center,
-    ) {
-      Text(
-        text = title,
-        style = AGTypography.InputsS,
-        // On the brand colour the text is the buttons' own; elsewhere it follows the theme
-        color = if (selected) FixedColors.Dark else Palette.White,
-        maxLines = 1,
-      )
     }
   }
 }
