@@ -12,6 +12,13 @@ enum class PaEMmpClickOutcome {
   /** The MMP answered with an error (4xx, 5xx). */
   HTTP_ERROR,
 
+  /**
+   * The link answered with a redirect, and where it led answered with an error. An MMP counts
+   * the click before it redirects (to the store page, or to the game's file), so this is
+   * mostly a click that counted and a landing page that is gone; not known for sure.
+   */
+  REDIRECT_ERROR,
+
   /** The call never got an answer (offline, timeout). */
   NETWORK_ERROR,
 

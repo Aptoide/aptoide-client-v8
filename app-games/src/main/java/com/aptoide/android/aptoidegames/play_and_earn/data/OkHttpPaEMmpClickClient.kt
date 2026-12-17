@@ -33,10 +33,11 @@ class OkHttpPaEMmpClickClient(private val client: OkHttpClient) : PaEMmpClickCli
         }
 
         override fun onResponse(call: Call, response: Response) {
-          val outcome = if (response.code in 200..399) {
-            PaEMmpClickOutcome.OK
-          } else {
-            PaEMmpClickOutcome.HTTP_ERROR
+          val outcome = when {
+            response.code in 200..399 -> PaEMmpClickOutcome.OK
+            // The link itself answered with a redirect: the error is of where it led.
+            response.priorResponse != null -> PaEMmpClickOutcome.REDIRECT_ERROR
+            else -> PaEMmpClickOutcome.HTTP_ERROR
           }
           response.close()
           if (continuation.isActive) continuation.resume(outcome)

@@ -59,6 +59,26 @@ internal class OkHttpPaEMmpClickClientTest {
     }
 
   @Test
+  fun `An error where the link redirected to is not the link's own error`() = coScenario {
+    m Given "an MMP that redirects the click to a page that is gone"
+    val client = client { chain ->
+      val redirect = Response.Builder()
+        .request(chain.request())
+        .protocol(Protocol.HTTP_1_1)
+        .code(301)
+        .message("")
+        .build()
+      chain.answer(404).newBuilder().priorResponse(redirect).build()
+    }
+
+    m When "the click link is called"
+    val outcome = client.call("https://app.appsflyer.com/x?clickid=click-1")
+
+    m Then "the outcome is a redirect error: the MMP itself took the click"
+    assertEquals(PaEMmpClickOutcome.REDIRECT_ERROR, outcome)
+  }
+
+  @Test
   fun `A call that never gets an answer is a network error`() = coScenario {
     m Given "no connection to the MMP"
     val client = client { throw IOException("offline") }

@@ -140,6 +140,7 @@ internal class PaERewardsShownTest {
   @CsvSource(
     "OK, ok",
     "HTTP_ERROR, http_error",
+    "REDIRECT_ERROR, redirect_error",
     "NETWORK_ERROR, network_error",
     "NO_LINK, no_link",
     "BAD_LINK, bad_link",
