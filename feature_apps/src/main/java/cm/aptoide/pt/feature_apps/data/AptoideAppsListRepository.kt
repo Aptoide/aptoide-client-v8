@@ -65,6 +65,17 @@ internal class AptoideAppsListRepository @Inject constructor(
         ?: throw IllegalStateException()
     }
 
+  override suspend fun getCategoryAppsList(categoryName: String, sort: String): List<App> =
+    withContext(scope.coroutineContext) {
+      appsRemoteDataSource.getAppsList(
+        path = "group_name=$categoryName/sort=$sort",
+        storeName = storeName,
+        bypassCache = null
+      )
+        .datalist?.list?.let(mapper::map)
+        ?: throw IllegalStateException()
+    }
+
   override suspend fun getAppVersions(packageName: String): List<App> =
     withContext(scope.coroutineContext) {
       appsRemoteDataSource.getAppVersionsList(

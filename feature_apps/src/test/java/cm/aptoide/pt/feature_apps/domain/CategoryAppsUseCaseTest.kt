@@ -49,6 +49,24 @@ internal class CategoryAppsUseCaseTest {
   }
 
   @Test
+  fun `A category sorted by the user is read in that order, in pages and all at once`() =
+    coScenario {
+      m Given "a backend that pages the apps of a category"
+      val pager = Pager { _ -> Page(listOf(randomApp), nextCursor = null) }
+      val backend = Backend(pager)
+
+      m When "the newest apps of a category are asked for, in pages and then all at once"
+      val useCase = CategoryAppsUseCase(backend).sortedBy("latest")
+      val served = useCase.pager("action")
+      val apps = useCase.getAppsList("action")
+
+      m Then "the backend is asked for that category in that order, both ways"
+      assertSame(pager, served)
+      assertSame(backend.apps, apps)
+      assertEquals(listOf("pager:action:latest", "category:action:latest"), backend.calls)
+    }
+
+  @Test
   fun `A list that never paged still does not`() = coScenario {
     // Every other list of apps, written before pages existed
     m Given "a use case that says nothing about pages"
@@ -74,6 +92,16 @@ internal class CategoryAppsUseCaseTest {
 
     override suspend fun categoryAppsPager(categoryName: String): Pager<App>? {
       calls += "pager:$categoryName"
+      return pager
+    }
+
+    override suspend fun getCategoryAppsList(categoryName: String, sort: String): List<App> {
+      calls += "category:$categoryName:$sort"
+      return apps
+    }
+
+    override suspend fun categoryAppsPager(categoryName: String, sort: String): Pager<App>? {
+      calls += "pager:$categoryName:$sort"
       return pager
     }
   }
