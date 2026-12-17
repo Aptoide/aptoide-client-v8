@@ -95,7 +95,8 @@ private val PODIUM_BUTTON_HEIGHT = 32.dp
 private val PODIUM_ICON_SIZE = 64.dp
 private val PODIUM_FIRST_ICON_SIZE = 72.dp
 private val CHIP_HEIGHT = 32.dp
-private val INSTALLED_LINE_HEIGHT = 32.dp
+// The line is a button: it takes the height a finger needs
+private val INSTALLED_LINE_HEIGHT = 48.dp
 private val CHIP_MIN_WIDTH = 48.dp
 // Two lines of the name and one of the rating, in the type they are set in
 private val PODIUM_TEXT_LINES = 42.sp
@@ -179,7 +180,8 @@ internal fun PodiumTopChartsView(
 
 /**
  * The packages on the phone as they were when this visit to the tab began, or null while they
- * are read. Rotation and a trip to an app's page are the same visit; leaving the tab ends it.
+ * are read. Rotation, a trip to an app's page and a trip along the bottom bar are the same
+ * visit, since the home keeps its place through them; picking another tab of the home ends it.
  */
 @Composable
 private fun rememberInstalledPackages(): Set<String>? = runPreviewable(
@@ -245,13 +247,14 @@ private fun PodiumChart(
   val listState = rememberLazyListState()
   val showsLine = chart.installedCount > 0
   val showsPodium = chart.podium.isNotEmpty()
+  val showsHead = showsLine || showsPodium
   if (nativeAd != null) {
     NativeAdListSlotEffect(
       viewModel = nativeAd,
       itemCount = chart.size,
       listState = listState,
       organicBefore = chart.podium.size,
-      itemsBefore = if (showsLine || showsPodium) 1 else 0,
+      itemsBefore = if (showsHead) 1 else 0,
     )
   }
   val rowKeys = remember(chart.rows) {
@@ -270,14 +273,17 @@ private fun PodiumChart(
     state = listState,
     modifier = Modifier
       .fillMaxSize()
-      .semantics { collectionInfo = CollectionInfo(chart.size, 1) },
+      // What a screen reader counts is what the list holds: the podium is one of its items
+      .semantics {
+        collectionInfo = CollectionInfo(chart.rows.size + if (showsHead) 1 else 0, 1)
+      },
     verticalArrangement = Arrangement.spacedBy(32.dp),
     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp)
   ) {
-    if (showsLine || showsPodium) {
+    if (showsHead) {
       // One item, so that the line sits close to the podium it speaks of
       item(key = "chart_head", contentType = "chart_head") {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column {
           if (showsLine) {
             InstalledLine(
               count = chart.installedCount,
@@ -403,35 +409,38 @@ private fun InstalledLine(
   val formatted = remember(count, locale) { NumberFormat.getIntegerInstance(locale).format(count) }
   // The sentence and its action are one button: the word alone is too small to aim at
   Box(modifier = Modifier.fillMaxWidth()) {
-    Row(
+    Box(
       modifier = Modifier
         .heightIn(min = INSTALLED_LINE_HEIGHT)
         .clickable(role = Role.Button, onClick = onToggle),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      contentAlignment = Alignment.CenterStart,
     ) {
-      Text(
-        text = pluralStringResource(
-          if (hiding) R.plurals.top_charts_installed_hidden
-          else R.plurals.top_charts_installed_shown,
-          count,
-          formatted,
-        ),
-        modifier = Modifier
-          .weight(1f, fill = false)
-          .alignByBaseline(),
-        style = AGTypography.InputsXSRegular,
-        color = Palette.GreyLight,
-      )
-      Text(
-        text = stringResource(
-          if (hiding) R.string.top_charts_installed_show else R.string.top_charts_installed_hide
-        ),
-        modifier = Modifier.alignByBaseline(),
-        style = AGTypography.InputsXS,
-        color = Palette.Primary,
-        maxLines = 1,
-      )
+      // The two sizes of type share a baseline; the pair is centred in the button's height
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+          text = pluralStringResource(
+            if (hiding) R.plurals.top_charts_installed_hidden
+            else R.plurals.top_charts_installed_shown,
+            count,
+            formatted,
+          ),
+          modifier = Modifier
+            .weight(1f, fill = false)
+            .alignByBaseline(),
+          style = AGTypography.InputsXSRegular,
+          color = Palette.GreyLight,
+        )
+        Text(
+          text = stringResource(
+            if (hiding) R.string.top_charts_installed_show
+            else R.string.top_charts_installed_hide
+          ),
+          modifier = Modifier.alignByBaseline(),
+          style = AGTypography.InputsXS,
+          color = Palette.Primary,
+          maxLines = 1,
+        )
+      }
     }
   }
 }

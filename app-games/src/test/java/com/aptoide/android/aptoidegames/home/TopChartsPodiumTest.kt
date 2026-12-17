@@ -174,6 +174,19 @@ internal class TopChartsPodiumTest {
   }
 
   @Test
+  fun `An installed app the chart lists twice is counted once`() = scenario {
+    m Given "a chart that lists the same app twice, with that app on the phone"
+    val apps = chart("a", "b", "a", "c")
+
+    m When "the chart to show is worked out"
+    val shown = apps.visibleChart(installed = setOf("a"), showInstalled = false)
+
+    m Then "the line speaks of one app, and neither of its two entries is shown"
+    assertEquals(1, shown.installedCount)
+    assertEquals(listOf("b", "c"), (shown.podium + shown.rows).map { it.app.packageName })
+  }
+
+  @Test
   fun `All asks for the tab's sort, a genre for its category`() = scenario {
     m Given "the chip for the whole chart and the chip of a genre, on a tab sorted by downloads"
     m When "what each asks for is worked out"

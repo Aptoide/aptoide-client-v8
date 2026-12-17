@@ -79,7 +79,8 @@ internal data class RankedApp(val rank: Int, val app: App) {
  *
  * @param podium the first three apps shown, in rank order, or none when there is no podium.
  * @param rows the apps shown under it.
- * @param installedCount how many apps of the chart are on the phone, shown or not.
+ * @param installedCount how many apps of the chart are on the phone, shown or not. An app the
+ * chart lists twice is one app.
  * @param hiding whether those apps are left out of [podium] and [rows].
  */
 internal data class VisibleChart(
@@ -102,7 +103,7 @@ internal fun List<App>.visibleChart(
   showInstalled: Boolean,
   podiumFits: Boolean = true,
 ): VisibleChart {
-  val installedCount = count { it.packageName in installed }
+  val installedCount = mapTo(HashSet()) { it.packageName }.count { it in installed }
   val shown = if (showInstalled) this else filterNot { it.packageName in installed }
   val ranked = shown.mapIndexed { index, app -> RankedApp(rank = index + 1, app = app) }
   val crowned = if (podiumFits && ranked.size >= PODIUM_SIZE) PODIUM_SIZE else 0
