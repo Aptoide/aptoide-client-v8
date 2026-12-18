@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -32,7 +33,6 @@ import com.aptoide.android.aptoidegames.experiments.homeTrending
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsRowView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleApps
-import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTrackingListState
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -129,7 +129,7 @@ private fun RankedColumnsView(
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
-  val lazyListState = rememberImpressionTrackingListState()
+  val lazyListState = rememberLazyListState()
 
   SwipeListener(interactionSource = lazyListState.interactionSource)
   BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {

@@ -72,14 +72,14 @@ internal class SwitchedAppsListRepository @Inject constructor(
     }
 
   override suspend fun getCategoryAppsList(categoryName: String, sort: String): List<App> =
-    if (readsCategoriesFromV1()) {
+    if (surfaces.readsV1(Surface.CATEGORIES)) {
       apps.browse(category = categoryName, sort = sort.toNewServicesSort(), limit = CATEGORY_PAGE)
     } else {
       v7.getCategoryAppsList(categoryName, sort)
     }
 
   override suspend fun categoryAppsPager(categoryName: String, sort: String): Pager<App>? =
-    if (readsCategoriesFromV1()) {
+    if (surfaces.readsV1(Surface.CATEGORIES)) {
       val newServicesSort = sort.toNewServicesSort()
       Pager { cursor ->
         apps.browsePage(
