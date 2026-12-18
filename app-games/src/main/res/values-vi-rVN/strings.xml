@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">Đang tải xuống %1$s%% trên %2$s</string>
   <string name="notification_waiting_for_wifi_title">Đang chờ Wi-Fi</string>
   <string name="notifications_context_body">Chúng tôi sẽ cho bạn biết về những xu hướng mới nhất trong thế giới trò chơi!</string>
+  <string name="home_genres_title">Duyệt theo thể loại</string>
+  <string name="home_genre_simulation">Mô phỏng</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Hành động</string>
+  <string name="home_genre_card_and_board">Thẻ bài &amp; Bàn cờ</string>
+  <string name="home_genre_fantasy">Giả tưởng</string>
+  <string name="home_genre_strategy">Chiến thuật</string>
+  <string name="home_genre_horror">Kinh dị</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Tùy chọn</string>
   <string name="toolbar_logo_talkback">Trang chủ</string>

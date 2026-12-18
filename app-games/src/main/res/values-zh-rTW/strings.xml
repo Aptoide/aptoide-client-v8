@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">下載 %1$s%% 的 %2$s</string>
   <string name="notification_waiting_for_wifi_title">等待 Wi-Fi</string>
   <string name="notifications_context_body">我們會讓您了解遊戲世界的最新趨勢！</string>
+  <string name="home_genres_title">依類型瀏覽</string>
+  <string name="home_genre_simulation">模擬</string>
+  <string name="home_genre_idle_and_clicker">放置與點擊</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">動作</string>
+  <string name="home_genre_card_and_board">卡牌與桌遊</string>
+  <string name="home_genre_fantasy">奇幻</string>
+  <string name="home_genre_strategy">策略</string>
+  <string name="home_genre_horror">恐怖</string>
+  <string name="home_genre_anime_inspired">動漫</string>
+  <string name="home_genre_casual">休閒</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">大逃殺</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">選項</string>
   <string name="toolbar_logo_talkback">首頁</string>

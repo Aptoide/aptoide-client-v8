@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">กำหลังโหลด%1$s%% ของ %2$s</string>
   <string name="notification_waiting_for_wifi_title">รอ Wi-Fi</string>
   <string name="notifications_context_body">เราจะแจ้งให้คุณทราบเกี่ยวกับเทรนด์ล่าสุดในโลกของเกม!</string>
+  <string name="home_genres_title">เลือกดูตามประเภท</string>
+  <string name="home_genre_simulation">จำลองสถานการณ์</string>
+  <string name="home_genre_idle_and_clicker">Idle และ Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">แอ็กชัน</string>
+  <string name="home_genre_card_and_board">การ์ดและกระดาน</string>
+  <string name="home_genre_fantasy">แฟนตาซี</string>
+  <string name="home_genre_strategy">วางแผน</string>
+  <string name="home_genre_horror">สยองขวัญ</string>
+  <string name="home_genre_anime_inspired">อนิเมะ</string>
+  <string name="home_genre_casual">แคชชวล</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">แบทเทิลรอยัล</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">ตัวเลือก</string>
   <string name="toolbar_logo_talkback">หน้าแรก</string>

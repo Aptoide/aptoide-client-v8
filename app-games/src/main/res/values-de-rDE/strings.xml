@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">Download läuft %1$s%% von %2$s</string>
   <string name="notification_waiting_for_wifi_title">Warte auf WLAN</string>
   <string name="notifications_context_body">Wir informieren dich über die neuesten Trends in der Spielewelt!</string>
+  <string name="home_genres_title">Nach Genre stöbern</string>
+  <string name="home_genre_simulation">Simulation</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Action</string>
+  <string name="home_genre_card_and_board">Karten &amp; Brett</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Optionen</string>
   <string name="toolbar_logo_talkback">Startseite</string>

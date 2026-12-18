@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">Mengunduh %1$s%% dari %2$s</string>
   <string name="notification_waiting_for_wifi_title">Menunggu Wi-Fi</string>
   <string name="notifications_context_body">Kami akan memberi tahu Anda tentang tren terbaru di dunia game!</string>
+  <string name="home_genres_title">Jelajahi menurut genre</string>
+  <string name="home_genre_simulation">Simulasi</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Aksi</string>
+  <string name="home_genre_card_and_board">Kartu &amp; Papan</string>
+  <string name="home_genre_fantasy">Fantasi</string>
+  <string name="home_genre_strategy">Strategi</string>
+  <string name="home_genre_horror">Horor</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Kasual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opsi</string>
   <string name="toolbar_logo_talkback">Beranda</string>

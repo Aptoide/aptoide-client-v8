@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">جاري تنزيل %1$s%% من %2$s</string>
   <string name="notification_waiting_for_wifi_title">بانتظار الوايفاي</string>
   <string name="notifications_context_body">سنخبرك عن أحدث الترندات في عال الألعاب!</string>
+  <string name="home_genres_title">تصفح حسب النوع</string>
+  <string name="home_genre_simulation">محاكاة</string>
+  <string name="home_genre_idle_and_clicker">الخمول والنقر</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">أكشن</string>
+  <string name="home_genre_card_and_board">الورق واللوحية</string>
+  <string name="home_genre_fantasy">خيال</string>
+  <string name="home_genre_strategy">استراتيجية</string>
+  <string name="home_genre_horror">رعب</string>
+  <string name="home_genre_anime_inspired">أنمي</string>
+  <string name="home_genre_casual">كاجوال</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">باتل رويال</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
   <string name="toolbar_logo_talkback">الرئيسية</string>

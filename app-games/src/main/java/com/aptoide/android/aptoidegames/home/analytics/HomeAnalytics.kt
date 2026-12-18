@@ -6,6 +6,7 @@ import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_C
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_NAME
 import com.aptoide.android.aptoidegames.analytics.UserProperty
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.toGenericParameters
 
 class HomeAnalytics(
@@ -49,8 +50,24 @@ class HomeAnalytics(
     )
   )
 
+  /**
+   * A chip of the genre module was chosen by the user: its [genre], the genre row it stands
+   * for ([row], told as the section, as a tap on that row is) and its place among the chips.
+   */
+  fun sendGenreChipClick(
+    genre: String,
+    row: BundleMeta,
+    position: Int,
+    analyticsContext: AnalyticsUIContext,
+  ) = genericAnalytics.logEvent(
+    name = "genre_chip_clicked",
+    params = analyticsContext.copy(bundleMeta = row, itemPosition = position)
+      .toGenericParameters(P_GENRE to genre)
+  )
+
   companion object {
     internal const val P_ACTION = "action"
     internal const val P_COUNT = "count"
+    internal const val P_GENRE = "genre"
   }
 }

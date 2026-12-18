@@ -1,0 +1,121 @@
+package com.aptoide.android.aptoidegames.home
+
+import androidx.annotation.StringRes
+import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
+import cm.aptoide.pt.feature_home.domain.Type
+import com.aptoide.android.aptoidegames.R
+
+/** The arm of [homeGenres] that puts every genre row in one module. */
+internal const val GENRES_SELECTOR = "selector"
+
+/** Where the genres are, as their exposure reports it. */
+internal const val GENRES_SURFACE = "home"
+
+/** The tag of the module that stands in the list where the first genre row was. */
+internal const val GENRES_TAG = "home-genres"
+
+/** How many apps of the chosen genre the module shows. */
+internal const val GENRE_APPS = 3
+
+// A home with fewer genre rows than this keeps them as rows, with no experiment
+private const val MIN_GENRE_ROWS = 3
+
+// The rows that show a list of apps read by their tag: what a genre row is
+private val GENRE_ROW_TYPES = setOf(Type.APP_GRID, Type.CAROUSEL, Type.CAROUSEL_LARGE)
+
+// apps-group-<genre>-games, the genre in lowercase words joined by hyphens
+private val GENRE_TAG = Regex("apps-group-([a-z0-9]+(?:-[a-z0-9]+)*)-games")
+
+/**
+ * The genre of this row, as its tag names it (`apps-group-<genre>-games`), or null for a row
+ * that is no genre: one with another tag, one that is no list of apps, or a card of a home
+ * answered whole.
+ */
+internal fun Bundle.genreKey(): String? = GENRE_TAG.matchEntire(tag)
+  ?.takeIf { type in GENRE_ROW_TYPES && content !is BundleContent.Promo }
+  ?.groupValues?.get(1)
+
+/**
+ * The genre rows of a home, in its order, and the home the selector arm draws: the first genre
+ * row replaced by the module and the others left out.
+ */
+internal data class GenreHome(
+  val genres: List<Bundle>,
+  val selectorBundles: List<Bundle>,
+)
+
+/**
+ * This home's genres, or null for a home with too few for a module of its own: such a home is
+ * drawn as it is, with no experiment.
+ */
+internal fun List<Bundle>.groupGenres(): GenreHome? {
+  val genres = filter { it.genreKey() != null }
+  if (genres.size < MIN_GENRE_ROWS) return null
+  val first = genres.first()
+  val selectorBundles = mapNotNull { bundle ->
+    when {
+      bundle === first -> genresBundle(first)
+      bundle.genreKey() != null -> null
+      else -> bundle
+    }
+  }
+  return GenreHome(genres = genres, selectorBundles = selectorBundles)
+}
+
+// Stands in the list for the module. A list of apps to the ads, which keep clear of sponsored
+// rows only; it is drawn by its tag and never as a grid.
+private fun genresBundle(first: Bundle) = Bundle(
+  title = "",
+  actions = emptyList(),
+  type = Type.APP_GRID,
+  tag = GENRES_TAG,
+  timestamp = first.timestamp,
+)
+
+/** How a chip names a genre: by a string of the app, or by its key made readable. */
+internal sealed interface GenreName {
+  data class Known(@StringRes val res: Int) : GenreName
+  data class Made(val name: String) : GenreName
+}
+
+/**
+ * The name of the genre [key]: the app's word for it, or else the key with its words in
+ * capitals (`tower-defense` is "Tower Defense").
+ */
+internal fun genreName(key: String): GenreName = GENRE_NAMES[key]
+  ?.let { GenreName.Known(it) }
+  ?: GenreName.Made(
+    key.split('-').filter { it.isNotEmpty() }
+      .joinToString(" ") { word -> word.replaceFirstChar { it.uppercaseChar() } }
+  )
+
+private val GENRE_NAMES = mapOf(
+  "simulation" to R.string.home_genre_simulation,
+  "idle-and-clicker" to R.string.home_genre_idle_and_clicker,
+  "mmorpgs" to R.string.home_genre_mmorpgs,
+  "action" to R.string.home_genre_action,
+  "card-and-board" to R.string.home_genre_card_and_board,
+  "fantasy" to R.string.home_genre_fantasy,
+  "strategy" to R.string.home_genre_strategy,
+  "horror" to R.string.home_genre_horror,
+  "anime-inspired" to R.string.home_genre_anime_inspired,
+  "casual" to R.string.home_genre_casual,
+  "rpg" to R.string.home_genre_rpg,
+  "battle-royale" to R.string.home_genre_battle_royale,
+)
+
+/** Of these genre rows, the one with the genre [key], or the first when none has it. */
+internal fun List<Bundle>.selectedGenre(key: String?): Bundle =
+  firstOrNull { key != null && it.genreKey() == key } ?: first()
+
+/**
+ * How far a row of chips scrolls so that the chip from [start] to [end] is whole between the
+ * row's edges, [visibleStart] and [visibleEnd]: 0 when it already is.
+ */
+internal fun chipScrollDelta(start: Int, end: Int, visibleStart: Int, visibleEnd: Int): Int =
+  when {
+    start < visibleStart -> start - visibleStart
+    end > visibleEnd -> end - visibleEnd
+    else -> 0
+  }
