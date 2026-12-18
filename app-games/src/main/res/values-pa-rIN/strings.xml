@@ -145,6 +145,7 @@
   <string name="search_popular_title">Popular Searches</string>
   <string name="search_popular_now_title">ਹੁਣ ਮਸ਼ਹੂਰ</string>
   <string name="search_browse_title">ਸ਼ੈਲੀ ਅਨੁਸਾਰ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
+  <string name="search_typing_apps_title">ਗੇਮਾਂ</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->

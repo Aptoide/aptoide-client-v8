@@ -143,6 +143,7 @@
   <string name="search_popular_title">Suosittuja hakuja</string>
   <string name="search_popular_now_title">Suosittua nyt</string>
   <string name="search_browse_title">Selaa lajityypeittäin</string>
+  <string name="search_typing_apps_title">Pelit</string>
   <string name="search_bar_label">Etsi pelejä...</string>
   <string name="search_empty_body">Hups, hakusanalla \"%s\" ei ole tuloksia.\nKokeile eri sanoilla!</string>
   <!-- Install -->

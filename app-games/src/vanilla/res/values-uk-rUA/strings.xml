@@ -38,4 +38,5 @@
   <string name="top_charts_filter_apps">Застосунки</string>
   <string name="top_charts_filter_games">Ігри</string>
   <string name="search_browse_title">Огляд за категоріями</string>
+  <string name="search_typing_apps_title">Застосунки</string>
 </resources>

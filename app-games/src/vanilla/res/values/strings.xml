@@ -35,4 +35,5 @@
   <string name="top_charts_filter_games">Games</string>
   <!-- Aptoide browses apps as well as games: by category -->
   <string name="search_browse_title">Browse by category</string>
+  <string name="search_typing_apps_title">Apps</string>
 </resources>

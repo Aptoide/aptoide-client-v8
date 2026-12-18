@@ -147,6 +147,7 @@
   <string name="search_popular_title">البحث الأكثر شيوعًا</string>
   <string name="search_popular_now_title">الأكثر رواجًا الآن</string>
   <string name="search_browse_title">تصفح حسب النوع</string>
+  <string name="search_typing_apps_title">ألعاب</string>
   <string name="search_bar_label">ابحث عن الألعاب...</string>
   <string name="search_empty_body">ييي، لا توجد نتائج للبحث \"%s\".\nحاول بكلمات مختلفة!</string>
   <!-- Install -->

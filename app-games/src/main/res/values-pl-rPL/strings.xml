@@ -145,6 +145,7 @@
   <string name="search_popular_title">Popularne wyszukiwania</string>
   <string name="search_popular_now_title">Popularne teraz</string>
   <string name="search_browse_title">Przeglądaj według gatunku</string>
+  <string name="search_typing_apps_title">Gry</string>
   <string name="search_bar_label">Wyszukiwanie gier...</string>
   <string name="search_empty_body">Ups, nie ma żadnych wyników dla \"%s\".\nSpróbuj z innymi słowami!</string>
   <!-- Install -->

@@ -143,6 +143,7 @@
   <string name="search_popular_title">Δημοφιλείς Αναζητήσεις</string>
   <string name="search_popular_now_title">Δημοφιλή τώρα</string>
   <string name="search_browse_title">Περιήγηση ανά είδος</string>
+  <string name="search_typing_apps_title">Παιχνίδια</string>
   <string name="search_bar_label">Αναζήτηση για παιχνίδια...</string>
   <string name="search_empty_body">Ωχ, δεν υπάρχουν αποτελέσματα για «%s».\nΔοκιμάστε με διαφορετικές λέξεις!</string>
   <!-- Install -->

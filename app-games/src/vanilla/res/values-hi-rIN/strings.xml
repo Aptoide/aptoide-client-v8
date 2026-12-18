@@ -34,4 +34,5 @@
   <string name="top_charts_filter_apps">ऐप्स</string>
   <string name="top_charts_filter_games">गेम्स</string>
   <string name="search_browse_title">श्रेणी के अनुसार ब्राउज़ करें</string>
+  <string name="search_typing_apps_title">ऐप्स</string>
 </resources>

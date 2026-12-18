@@ -143,6 +143,7 @@
   <string name="search_popular_title">Populaire zoekopdrachten</string>
   <string name="search_popular_now_title">Nu populair</string>
   <string name="search_browse_title">Bladeren op genre</string>
+  <string name="search_typing_apps_title">Games</string>
   <string name="search_bar_label">Zoeken naar games...</string>
   <string name="search_empty_body">Oeps, er zijn geen resultaten voor \'%s\'.\nProbeer andere zoektermen!</string>
   <!-- Install -->

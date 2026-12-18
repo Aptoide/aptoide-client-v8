@@ -143,6 +143,7 @@
   <string name="search_popular_title">Popüler Aramalar</string>
   <string name="search_popular_now_title">Şu an popüler</string>
   <string name="search_browse_title">Türe göre göz at</string>
+  <string name="search_typing_apps_title">Oyunlar</string>
   <string name="search_bar_label">Oyunları ara...</string>
   <string name="search_empty_body">Hay aksi, \"%s\" için sonuç yok.\nBaşka kelimelerle dene!</string>
   <!-- Install -->

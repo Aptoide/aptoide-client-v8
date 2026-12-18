@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
@@ -96,6 +97,7 @@ import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.searchStart
+import com.aptoide.android.aptoidegames.experiments.searchTyping
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsGridBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
@@ -352,19 +354,52 @@ fun SearchView(
       is SearchUiState.Suggestions -> {
         // TODO buzz implementation after migration
         if (uiState.searchSuggestions.suggestionType == SearchSuggestionType.AUTO_COMPLETE) {
-          onAskGameGenie?.let {
-            AskGameGenieEntry(
-              onClick = { it(GameGenieEntryPoint.SEARCH_SUGGESTIONS, navigate) },
-              modifier = Modifier.padding(bottom = 8.dp),
+          val suggestions = uiState.searchSuggestions.suggestionsList
+          val popularSearch = uiState.searchSuggestions.popularSearchList
+          // Today's screen while typing, with everything opened from it going through
+          // [navigateTo]: the slot's, so that what is installed from there names the arm
+          val typingTerms = @Composable { navigateTo: (String) -> Unit, seen: Modifier ->
+            onAskGameGenie?.let {
+              AskGameGenieEntry(
+                onClick = { it(GameGenieEntryPoint.SEARCH_SUGGESTIONS, navigateTo) },
+                modifier = Modifier.padding(bottom = 8.dp),
+              )
+            }
+            AutoCompleteSearchSuggestions(
+              suggestions = suggestions,
+              popularSearch = popularSearch,
+              onSelectSearchSuggestion = { suggestion, searchType, index ->
+                onSelectSearchSuggestion(suggestion, searchType, index, navigateTo)
+              },
+              modifier = seen,
             )
           }
-          AutoCompleteSearchSuggestions(
-            suggestions = uiState.searchSuggestions.suggestionsList,
-            popularSearch = uiState.searchSuggestions.popularSearchList,
-            onSelectSearchSuggestion = { suggestion, searchType, index ->
-              onSelectSearchSuggestion(suggestion, searchType, index, navigate)
+          // Until the arm is known, which only a first launch has to wait for, today's screen
+          // stands in: the user is typing, and a spinner would take the suggestions away
+          ExperimentSlot(
+            experiment = searchTyping,
+            surface = SEARCH_TYPING_SURFACE,
+            navigate = navigate,
+            placeholder = { typingTerms(navigate, Modifier) },
+          ) { arm, navigateTo, seen ->
+            if (showsTypedApps(arm)) {
+              SearchTypingView(
+                typed = searchValue,
+                suggestions = suggestions,
+                popularSearch = popularSearch,
+                onSelectSearchSuggestion = { suggestion, searchType, index ->
+                  onSelectSearchSuggestion(suggestion, searchType, index, navigateTo)
+                },
+                navigate = navigateTo,
+                modifier = seen,
+                onAskGameGenie = onAskGameGenie?.let { ask ->
+                  { ask(GameGenieEntryPoint.SEARCH_SUGGESTIONS, navigateTo) }
+                },
+              )
+            } else {
+              typingTerms(navigateTo, seen)
             }
-          )
+          }
         } else {
           val searchAdSlot = rememberSearchAdSlot()
           // Until the arm is known, which only a first launch has to wait for, the screen
@@ -616,40 +651,57 @@ fun AutoCompleteSearchSuggestions(
   suggestions: List<String>,
   popularSearch: List<String>,
   onSelectSearchSuggestion: (String, SearchType, Int) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   LazyColumn(
-    modifier = Modifier.fillMaxSize()
+    modifier = modifier.fillMaxSize()
   ) {
-    if (suggestions.isNotEmpty()) {
-      item {
-        SearchSuggestionHeader(stringResource(id = R.string.search_suggested_title))
-      }
-      itemsIndexed(suggestions) { index, suggestion ->
-        AutoCompleteSearchSuggestionItem(
-          item = suggestion,
-          onSelectSearchSuggestion = onSelectSearchSuggestion,
-          index = index
-        )
-      }
+    autoCompleteSuggestionItems(
+      suggestions = suggestions,
+      popularSearch = popularSearch,
+      onSelectSearchSuggestion = onSelectSearchSuggestion,
+    )
+  }
+}
+
+/**
+ * The search terms suggested for what is typed, then the popular ones, each under its header:
+ * the items of [AutoCompleteSearchSuggestions], for a list that shows more than them.
+ */
+internal fun LazyListScope.autoCompleteSuggestionItems(
+  suggestions: List<String>,
+  popularSearch: List<String>,
+  onSelectSearchSuggestion: (String, SearchType, Int) -> Unit,
+) {
+  if (suggestions.isNotEmpty()) {
+    item {
+      SearchSuggestionHeader(stringResource(id = R.string.search_suggested_title))
     }
-    if (popularSearch.isNotEmpty()) {
-      item {
-        SearchSuggestionHeader(
-          title = stringResource(id = R.string.search_popular_title),
-          modifier = if (suggestions.isNotEmpty()) {
-            Modifier.padding(top = 8.dp)
-          } else {
-            Modifier
-          }
-        )
-      }
-      itemsIndexed(popularSearch) { index, suggestion ->
-        PopularSearchItem(
-          item = suggestion,
-          onSelectSearchSuggestion = onSelectSearchSuggestion,
-          index
-        )
-      }
+    itemsIndexed(suggestions) { index, suggestion ->
+      AutoCompleteSearchSuggestionItem(
+        item = suggestion,
+        onSelectSearchSuggestion = onSelectSearchSuggestion,
+        index = index
+      )
+    }
+  }
+  if (popularSearch.isNotEmpty()) {
+    item {
+      SearchSuggestionHeader(
+        title = stringResource(id = R.string.search_popular_title),
+        modifier = if (suggestions.isNotEmpty()) {
+          Modifier.padding(top = 8.dp)
+        } else {
+          Modifier
+        }
+      )
+    }
+    itemsIndexed(popularSearch) { index, suggestion ->
+      PopularSearchItem(
+        item = suggestion,
+        onSelectSearchSuggestion = onSelectSearchSuggestion,
+        index
+      )
     }
   }
 }

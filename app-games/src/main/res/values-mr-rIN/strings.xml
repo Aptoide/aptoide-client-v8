@@ -143,6 +143,7 @@
   <string name="search_popular_title">लोकप्रिय शोध</string>
   <string name="search_popular_now_title">आता लोकप्रिय</string>
   <string name="search_browse_title">प्रकारानुसार ब्राउझ करा</string>
+  <string name="search_typing_apps_title">खेळ</string>
   <string name="search_bar_label">खेळ शोधा...</string>
   <string name="search_empty_body">अरेरे, \"%s\" साठी काहीही सापडले नाही.\nवेगळे शब्द वापरुन पहा!</string>
   <!-- Install -->

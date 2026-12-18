@@ -34,4 +34,5 @@
   <string name="top_charts_filter_apps">Apps</string>
   <string name="top_charts_filter_games">Games</string>
   <string name="search_browse_title">Bladeren op categorie</string>
+  <string name="search_typing_apps_title">Apps</string>
 </resources>

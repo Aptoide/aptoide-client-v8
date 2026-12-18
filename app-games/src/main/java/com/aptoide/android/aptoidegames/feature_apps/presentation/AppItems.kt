@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
@@ -36,11 +37,16 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
+/**
+ * @param title the app's name as it is drawn, when part of it is marked: the name as it is
+ *   otherwise.
+ */
 @Composable
 fun AppItem(
   modifier: Modifier = Modifier,
   app: App,
   onClick: () -> Unit,
+  title: AnnotatedString? = null,
   installButton: @Composable RowScope.() -> Unit,
 ) {
   Row(
@@ -77,13 +83,23 @@ fun AppItem(
         .weight(1f),
       verticalArrangement = Arrangement.SpaceEvenly
     ) {
-      Text(
-        text = app.name,
-        style = AGTypography.DescriptionGames,
-        overflow = TextOverflow.Ellipsis,
-        maxLines = 1,
-        color = Palette.White
-      )
+      if (title == null) {
+        Text(
+          text = app.name,
+          style = AGTypography.DescriptionGames,
+          overflow = TextOverflow.Ellipsis,
+          maxLines = 1,
+          color = Palette.White
+        )
+      } else {
+        Text(
+          text = title,
+          style = AGTypography.DescriptionGames,
+          overflow = TextOverflow.Ellipsis,
+          maxLines = 1,
+          color = Palette.White
+        )
+      }
       ProgressText(app = app)
     }
     installButton()

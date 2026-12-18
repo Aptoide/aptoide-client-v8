@@ -144,6 +144,7 @@
   <string name="search_popular_title">Căutări populare</string>
   <string name="search_popular_now_title">Populare acum</string>
   <string name="search_browse_title">Răsfoiește după gen</string>
+  <string name="search_typing_apps_title">Jocuri</string>
   <string name="search_bar_label">Se caută jocuri...</string>
   <string name="search_empty_body">Ups, nu există rezultate pentru %s.\nFolosește alte cuvinte!</string>
   <!-- Install -->
