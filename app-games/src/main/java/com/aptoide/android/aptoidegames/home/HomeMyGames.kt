@@ -22,16 +22,23 @@ internal const val MY_GAMES_STRIP_HEADER_DP = 24
 internal const val MY_GAMES_STRIP_GAP_DP = 8
 
 /** The side of a game's icon in the strip, and its touch target. */
-internal const val MY_GAMES_STRIP_ICON_DP = 56
+internal const val MY_GAMES_STRIP_ICON_DP = 48
+
+/** The space under the icons, where no GameGenie line follows them. */
+internal const val MY_GAMES_STRIP_BOTTOM_DP = 8
 
 /** The space between two icons of the strip. */
 internal const val MY_GAMES_STRIP_ICON_SPACING_DP = 12
 
 /**
- * The strip's height without the GameGenie line: its top space, title line, gap and icons.
- * It is the height the strip holds while the games are read.
+ * The strip's height without the GameGenie line: its top space, title line, gap, icons and
+ * the space under them. It is the height the strip holds while the games are read.
  */
-internal const val MY_GAMES_STRIP_HEIGHT_DP = 96
+internal const val MY_GAMES_STRIP_HEIGHT_DP = MY_GAMES_STRIP_TOP_DP +
+  MY_GAMES_STRIP_HEADER_DP +
+  MY_GAMES_STRIP_GAP_DP +
+  MY_GAMES_STRIP_ICON_DP +
+  MY_GAMES_STRIP_BOTTOM_DP
 
 /**
  * Whether this is the My Games row: a row of the My Games type that is not a card of a home
@@ -50,12 +57,12 @@ internal sealed interface StripContent {
   data object Placeholder : StripContent
 
   /** Nothing to see: no game is installed. */
-  data object Nothing : StripContent
+  data object Hidden : StripContent
 }
 
 /** What the strip draws for the installed games in [state]. */
 internal fun stripShows(state: MyGamesBundleUiState): StripContent = when (state) {
   is MyGamesBundleUiState.AppsList -> StripContent.Band(state.installedAppsList)
   MyGamesBundleUiState.Loading -> StripContent.Placeholder
-  MyGamesBundleUiState.Empty -> StripContent.Nothing
+  MyGamesBundleUiState.Empty -> StripContent.Hidden
 }

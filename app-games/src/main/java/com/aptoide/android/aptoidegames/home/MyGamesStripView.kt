@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -124,13 +125,14 @@ internal fun MyGamesStripContent(
     // A user with no game is in the test in both arms: today's block shows them a 208 dp box,
     // the strip nothing. This node, one pixel high and with no colour, is what lets the strip
     // count them as seen where today's block does. No spacer: the rows around close up.
-    StripContent.Nothing -> Spacer(
+    StripContent.Hidden -> Spacer(
       modifier = modifier
         .fillMaxWidth()
         .height(with(LocalDensity.current) { 1.toDp() })
     )
 
-    // The band's place is held, empty, so the rows below do not jump when the games arrive
+    // The band's place is held, empty, so the rows below do not jump when the games arrive.
+    // Where the build has the GameGenie line, the band grows by it then, as today's block does
     StripContent.Placeholder -> Column(modifier = modifier) {
       StripBand {
         Spacer(modifier = Modifier.height(MY_GAMES_STRIP_HEIGHT_DP.dp))
@@ -144,11 +146,13 @@ internal fun MyGamesStripContent(
         StripHeader(title = title, icon = icon, onSeeAllClick = onSeeAllClick)
         Spacer(modifier = Modifier.height(MY_GAMES_STRIP_GAP_DP.dp))
         StripIcons(games = shows.games, onAppClick = onAppClick)
-        gameGenieEntry?.let { entry ->
+        if (gameGenieEntry == null) {
+          Spacer(modifier = Modifier.height(MY_GAMES_STRIP_BOTTOM_DP.dp))
+        } else {
           // Today's block gives the line 12 dp above and 12 dp below
-          Spacer(modifier = Modifier.height(12.dp))
-          entry()
-          Spacer(modifier = Modifier.height(12.dp))
+          Spacer(modifier = Modifier.height(GAME_GENIE_LINE_SPACE))
+          gameGenieEntry()
+          Spacer(modifier = Modifier.height(GAME_GENIE_LINE_SPACE))
         }
       }
       Spacer(modifier = Modifier.size(spaceBy.dp))
@@ -172,7 +176,8 @@ private fun StripBand(content: @Composable () -> Unit) {
 /**
  * The title and "See All" of today's header in a line 24 dp high. The texts are measured
  * whatever their height and centred on the line, so a large font overflows it rather than
- * being cut, and "See All" takes touches 48 dp high, over the band's spacing above and below.
+ * being cut, and "See All" takes touches over the band's spacing above and below the line: a
+ * node 48 dp high, of which the lowest 4 dp are over the icons and go to them.
  */
 @Composable
 private fun StripHeader(
@@ -205,7 +210,7 @@ private fun StripHeader(
         )
       }
       Text(
-        text = title.translateOrKeep(LocalContext.current),
+        text = title,
         maxLines = 1,
         style = AGTypography.InputsL,
         color = Palette.White,
@@ -223,7 +228,7 @@ private fun StripHeader(
   }
 }
 
-// Today's list, its swipe events and its size for accessibility, with 56 dp icons and no names
+// Today's list, its swipe events and its size for accessibility, with small icons and no names
 @Composable
 private fun StripIcons(
   games: List<MyGamesApp>,
@@ -245,13 +250,16 @@ private fun StripIcons(
       AptoideAsyncImage(
         modifier = Modifier
           .size(MY_GAMES_STRIP_ICON_DP.dp)
-          .clickable { onAppClick(game.packageName) },
+          .clickable(role = Role.Button) { onAppClick(game.packageName) },
         data = rememberAppIconDrawable(packageName = game.packageName, localContext),
         contentDescription = game.name,
       )
     }
   }
 }
+
+// The space today's block gives the GameGenie line, above and below it
+private val GAME_GENIE_LINE_SPACE = 12.dp
 
 @PreviewAll
 @Composable
@@ -263,7 +271,7 @@ private fun MyGamesStripPreview() {
           List(8) { MyGamesApp(name = "Game $it", packageName = "game.$it", versionName = null) }
         ),
         StripContent.Placeholder,
-        StripContent.Nothing,
+        StripContent.Hidden,
       ).forEach { shows ->
         MyGamesStripContent(
           title = "My Games",

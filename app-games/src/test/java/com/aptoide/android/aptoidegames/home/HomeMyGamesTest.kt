@@ -123,17 +123,18 @@ internal class HomeMyGamesTest {
     val shows = stripShows(state)
 
     m Then "it draws nothing"
-    assertEquals(StripContent.Nothing, shows)
+    assertEquals(StripContent.Hidden, shows)
   }
 
   @Test
   fun `The parts of the band add up to its height`() = scenario {
-    m Given "the band's top space, title line, gap and icons"
+    m Given "the band's top space, title line, gap, icons and the space under them"
     val parts = listOf(
       MY_GAMES_STRIP_TOP_DP,
       MY_GAMES_STRIP_HEADER_DP,
       MY_GAMES_STRIP_GAP_DP,
       MY_GAMES_STRIP_ICON_DP,
+      MY_GAMES_STRIP_BOTTOM_DP,
     )
 
     m When "they are added up"
@@ -142,8 +143,9 @@ internal class HomeMyGamesTest {
     m Then "they make the band's 96 dp"
     assertEquals(96, MY_GAMES_STRIP_HEIGHT_DP)
     assertEquals(MY_GAMES_STRIP_HEIGHT_DP, total)
-    m And "the title line is 24 dp and the icons are 56 dp"
+    m And "the title line is 24 dp, the icons are a finger's 48 dp and do not touch the edge"
     assertEquals(24, MY_GAMES_STRIP_HEADER_DP)
-    assertEquals(56, MY_GAMES_STRIP_ICON_DP)
+    assertEquals(48, MY_GAMES_STRIP_ICON_DP)
+    assertEquals(MY_GAMES_STRIP_TOP_DP, MY_GAMES_STRIP_BOTTOM_DP)
   }
 }
