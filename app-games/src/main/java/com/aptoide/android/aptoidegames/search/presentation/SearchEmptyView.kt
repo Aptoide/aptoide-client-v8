@@ -1,0 +1,231 @@
+package com.aptoide.android.aptoidegames.search.presentation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import cm.aptoide.pt.extensions.PreviewAll
+import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
+import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.randomBundle
+import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
+import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsContext
+import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
+import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleApps
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberTrendingBundle
+import com.aptoide.android.aptoidegames.home.BundleHeader
+import com.aptoide.android.aptoidegames.home.LoadingBundleView
+import com.aptoide.android.aptoidegames.home.getSeeMoreRouteNavigation
+import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
+import com.aptoide.android.aptoidegames.mmp.UTMContext
+import com.aptoide.android.aptoidegames.mmp.WithUTM
+import com.aptoide.android.aptoidegames.theme.AGTypography
+import com.aptoide.android.aptoidegames.theme.AptoideTheme
+import com.aptoide.android.aptoidegames.theme.Palette
+
+// The least height of a line of apps, as [AppItem] draws it
+private val APP_LINE_HEIGHT = 96.dp
+
+// The space between the message, or GameGenie, and the Trending apps
+private val TRENDING_TOP_SPACE = 24.dp
+
+/**
+ * The screen of a search that found nothing, in the arm with apps: the message in a block,
+ * GameGenie, then the Trending apps that today's screen shows in a sideways row, as lines to
+ * install from. With no Trending app to show it is today's screen, [EmptySearchView].
+ *
+ * @param navigate the navigation of the slot it is drawn in: everything opened from here goes
+ *   through it.
+ * @param modifier goes on the root of what is drawn, whichever of the two it is.
+ */
+@Composable
+internal fun SearchEmptyAppsView(
+  searchValue: String,
+  navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+  onAskGameGenie: (() -> Unit)? = null,
+) {
+  val bundle = rememberTrendingBundle()
+  val trending = bundle?.let { rememberBundleApps(it) }
+  val shown = searchEmptyShown(trending)
+  if (shown == SearchEmptyShown.TodaysScreen) {
+    EmptySearchView(
+      searchValue = searchValue,
+      navigate = navigate,
+      onAskGameGenie = onAskGameGenie,
+      modifier = modifier,
+    )
+  } else {
+    SearchEmptyAppsList(
+      searchValue = searchValue,
+      bundle = bundle,
+      shown = shown,
+      navigate = navigate,
+      modifier = modifier,
+      onAskGameGenie = onAskGameGenie,
+    )
+  }
+}
+
+@Composable
+private fun SearchEmptyAppsList(
+  searchValue: String,
+  bundle: Bundle?,
+  shown: SearchEmptyShown,
+  navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+  onAskGameGenie: (() -> Unit)? = null,
+) {
+  // No keys: the lines take the place kept for them, and the list stays where it is
+  LazyColumn(
+    modifier = modifier.fillMaxSize(),
+    contentPadding = PaddingValues(bottom = 72.dp),
+  ) {
+    item { SearchEmptyMessage(searchValue = searchValue) }
+    onAskGameGenie?.let {
+      item {
+        PrimarySmallOutlinedButton(
+          onClick = it,
+          modifier = Modifier.padding(start = 16.dp, top = 16.dp),
+          title = stringResource(R.string.gamegenie_search_entry_title),
+        )
+      }
+    }
+    item { Spacer(Modifier.height(TRENDING_TOP_SPACE)) }
+    if (shown is SearchEmptyShown.Apps && bundle != null) {
+      trendingLines(bundle = bundle, apps = shown.apps, navigate = navigate)
+    } else {
+      // Until the apps land, the space of a few lines is kept for them: what is above does
+      // not move, and the lines do not push the bottom of the screen down when they come
+      item {
+        LoadingBundleView(height = APP_LINE_HEIGHT * SEARCH_EMPTY_LOADING_LINES)
+      }
+    }
+  }
+}
+
+/** The message of a search that found nothing, in a block the width of the screen. */
+@Composable
+private fun SearchEmptyMessage(searchValue: String) {
+  Text(
+    modifier = Modifier
+      .padding(horizontal = 16.dp)
+      .fillMaxWidth()
+      .background(Palette.GreyDark)
+      .padding(16.dp),
+    text = stringResource(R.string.search_empty_body, searchValue),
+    style = AGTypography.InputsL,
+    // Adaptive foreground: light on the dark themes, dark on Vanilla's light theme.
+    color = Palette.White,
+    textAlign = TextAlign.Start,
+  )
+}
+
+/**
+ * The Trending apps under their header, a line each, as the search results draw an ordinary
+ * result. A tap and an install report what today's row of Trending apps reports: the screen's
+ * placement and search, with the app's place; the install carries the app's campaign, as its
+ * page opened from that row does.
+ */
+private fun LazyListScope.trendingLines(
+  bundle: Bundle,
+  apps: List<App>,
+  navigate: (String) -> Unit,
+) {
+  item {
+    BundleHeader(
+      title = bundle.title,
+      icon = bundle.bundleIcon,
+      hasMoreAction = bundle.hasAppsListMoreAction,
+      onClick = getSeeMoreRouteNavigation(bundle = bundle, navigate = navigate),
+    )
+  }
+  itemsIndexed(apps) { index, app ->
+    TrendingLine(app = app, index = index, navigate = navigate)
+  }
+}
+
+@Composable
+private fun TrendingLine(
+  app: App,
+  index: Int,
+  navigate: (String) -> Unit,
+) {
+  val analyticsContext = AnalyticsContext.current
+  val utmContext = UTMContext.current
+  val bundleAnalytics = rememberBundleAnalytics()
+  // Through the screen's own navigation and UTM, as today's row opens the app's page
+  val openAppView = {
+    openTrendingApp(
+      app = app,
+      index = index,
+      analyticsContext = analyticsContext,
+      bundleAnalytics = bundleAnalytics,
+      reportCampaignClick = {
+        app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmContext)
+      },
+      navigate = navigate,
+    )
+  }
+  // An install from the button reports the app's place, with the app's campaign
+  WithUTM(campaign = trendingAppUtmCampaign(app), navigate = navigate) { navigateWithUtm ->
+    OverrideAnalyticsContext(
+      transform = { it.forTrendingApp(index) },
+      navigate = navigateWithUtm,
+    ) {
+      AppItem(
+        modifier = Modifier.padding(horizontal = 16.dp),
+        app = app,
+        onClick = openAppView,
+      ) {
+        // The tap already reports the campaign click: the line hands it over as it is
+        InstallViewShort(app, onNavigateToAppView = openAppView)
+      }
+    }
+  }
+}
+
+@PreviewAll
+@Composable
+private fun SearchEmptyAppsListPreview() {
+  AptoideTheme {
+    SearchEmptyAppsList(
+      searchValue = "gta 5",
+      bundle = randomBundle,
+      shown = SearchEmptyShown.Apps(List(4) { randomApp }),
+      navigate = {},
+      onAskGameGenie = {},
+    )
+  }
+}
+
+@PreviewAll
+@Composable
+private fun SearchEmptyAppsLoadingPreview() {
+  AptoideTheme {
+    SearchEmptyAppsList(
+      searchValue = "gta 5",
+      bundle = null,
+      shown = SearchEmptyShown.Loading,
+      navigate = {},
+      onAskGameGenie = {},
+    )
+  }
+}
