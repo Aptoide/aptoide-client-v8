@@ -34,6 +34,9 @@
     <item quantity="one">%s peli</item>
     <item quantity="other">%s peliä</item>
   </plurals>
+  <string name="category_sort_top">Suosituimmat</string>
+  <string name="category_sort_new">Uudet</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Saat ilmoituksen!</string>
   <string name="notification_preparing_title">Valmistelu</string>

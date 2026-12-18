@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s 款游戏</item>
   </plurals>
+  <string name="category_sort_top">热门</string>
+  <string name="category_sort_new">最新</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">获得通知！</string>
   <string name="notification_preparing_title">准备中</string>

@@ -34,6 +34,9 @@
     <item quantity="one">%s παιχνίδι</item>
     <item quantity="other">%s παιχνίδια</item>
   </plurals>
+  <string name="category_sort_top">Κορυφαία</string>
+  <string name="category_sort_new">Νέα</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Λάβετε ειδοποίηση!</string>
   <string name="notification_preparing_title">Γίνεται προετοιμασία</string>

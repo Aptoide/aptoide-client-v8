@@ -24,10 +24,11 @@ import com.aptoide.android.aptoidegames.theme.Palette
 @Composable
 fun EmptyView(
   text: String,
+  modifier: Modifier = Modifier,
   subtext: String? = null,
 ) {
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxSize()
       .semantics(mergeDescendants = true) { },
     horizontalAlignment = Alignment.CenterHorizontally

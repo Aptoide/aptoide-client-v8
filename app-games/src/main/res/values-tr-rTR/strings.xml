@@ -34,6 +34,9 @@
     <item quantity="one">%s oyun</item>
     <item quantity="other">%s oyun</item>
   </plurals>
+  <string name="category_sort_top">En iyi</string>
+  <string name="category_sort_new">Yeni</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Haberdar ol!</string>
   <string name="notification_preparing_title">Hazırlanıyor</string>

@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s game</item>
   </plurals>
+  <string name="category_sort_top">Teratas</string>
+  <string name="category_sort_new">Baru</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Dapatkan pemberitahuan!</string>
   <string name="notification_preparing_title">Mempersiapkan</string>

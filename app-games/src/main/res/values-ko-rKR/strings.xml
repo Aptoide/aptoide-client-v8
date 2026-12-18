@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">게임 %s개</item>
   </plurals>
+  <string name="category_sort_top">인기</string>
+  <string name="category_sort_new">신규</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">알림을 받으세요!</string>
   <string name="notification_preparing_title">준비 중</string>

@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s件のゲーム</item>
   </plurals>
+  <string name="category_sort_top">人気</string>
+  <string name="category_sort_new">新着</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">通知を受け取る</string>
   <string name="notification_preparing_title">準備中</string>

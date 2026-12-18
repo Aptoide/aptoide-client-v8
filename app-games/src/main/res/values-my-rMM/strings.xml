@@ -33,6 +33,9 @@
   <plurals name="categories_games_count">
     <item quantity="other">ဂိမ်း %s ခု</item>
   </plurals>
+  <string name="category_sort_top">ထိပ်တန်း</string>
+  <string name="category_sort_new">အသစ်</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>

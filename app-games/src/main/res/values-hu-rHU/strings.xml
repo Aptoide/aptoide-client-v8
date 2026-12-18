@@ -34,6 +34,9 @@
     <item quantity="one">%s játék</item>
     <item quantity="other">%s játék</item>
   </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Új</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Kapj értesítéseket!</string>
   <string name="notification_preparing_title">Előkészítés</string>
