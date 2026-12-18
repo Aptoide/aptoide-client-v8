@@ -81,7 +81,6 @@ import com.aptoide.android.aptoidegames.ads.native_ads.rememberHomeDeepNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberHomeNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberHostResumed
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
-import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.SwipeListener
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.categories.presentation.CategoriesBundle
@@ -349,17 +348,31 @@ internal fun BundlesView(
           utmInfo = getBundleHomeUTMInfo(bundle.tag, bundle.type),
           navigate = navigate
         ) { navigate ->
-          OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateMeta ->
-            SeasonalRow(bundle = bundle, seasons = seasons, navigate = navigateMeta) { navigateTo ->
-              when {
-                genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
-                  genres = genreHome.genres,
-                  navigate = navigateTo,
-                )
+          HomeRowMeta(bundle = bundle, seasons = seasons, navigate = navigate) { navigateTo ->
+            when {
+              genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
+                genres = genreHome.genres,
+                navigate = navigateTo,
+              )
 
-                genreHome != null && bundle.genreKey() != null -> GenreRowSlot(
-                  navigate = navigateTo,
-                ) { navigateRow, modifier ->
+              genreHome != null && bundle.genreKey() != null -> GenreRowSlot(
+                navigate = navigateTo,
+              ) { navigateRow, modifier ->
+                HomeBundleView(
+                  bundle = bundle,
+                  navigate = navigateRow,
+                  installedTrackedPackages = installedTrackedPackages,
+                  onShowLoading = onShowLoading,
+                  modifier = modifier,
+                )
+              }
+
+              bundle.isJustArrivedRow() -> JustArrivedSlot(
+                navigate = navigateTo,
+              ) { dated, navigateRow, modifier ->
+                if (dated) {
+                  JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                } else {
                   HomeBundleView(
                     bundle = bundle,
                     navigate = navigateRow,
@@ -368,30 +381,14 @@ internal fun BundlesView(
                     modifier = modifier,
                   )
                 }
-
-                bundle.isJustArrivedRow() -> JustArrivedSlot(
-                  navigate = navigateTo,
-                ) { dated, navigateRow, modifier ->
-                  if (dated) {
-                    JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
-                  } else {
-                    HomeBundleView(
-                      bundle = bundle,
-                      navigate = navigateRow,
-                      installedTrackedPackages = installedTrackedPackages,
-                      onShowLoading = onShowLoading,
-                      modifier = modifier,
-                    )
-                  }
-                }
-
-                else -> HomeBundleView(
-                  bundle = bundle,
-                  navigate = navigateTo,
-                  installedTrackedPackages = installedTrackedPackages,
-                  onShowLoading = onShowLoading,
-                )
               }
+
+              else -> HomeBundleView(
+                bundle = bundle,
+                navigate = navigateTo,
+                installedTrackedPackages = installedTrackedPackages,
+                onShowLoading = onShowLoading,
+              )
             }
           }
         }

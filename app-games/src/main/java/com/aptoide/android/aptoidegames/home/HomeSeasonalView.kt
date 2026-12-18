@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.home
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,8 +26,10 @@ import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.feature_home.domain.Bundle
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.homeSeasonal
+import com.aptoide.android.aptoidegames.home.analytics.meta
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -84,14 +85,25 @@ internal fun rememberHomeSeasons(): HomeSeasons {
 }
 
 /**
+ * A row of the home under its analytics meta, then under its season (see [SeasonalRow]):
+ * [content] draws the row with the navigation that carries both.
+ */
+@Composable
+internal fun HomeRowMeta(
+  bundle: Bundle,
+  seasons: HomeSeasons,
+  navigate: (String) -> Unit,
+  content: @Composable (navigate: (String) -> Unit) -> Unit,
+) = OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateMeta ->
+  SeasonalRow(bundle = bundle, seasons = seasons, navigate = navigateMeta, content = content)
+}
+
+/**
  * A row of the home, drawn by [content] with the navigation it is to use. A row with no last
- * day is drawn as it always was. One with a last day is in the slot of [homeSeasonal]: control
- * draws it as it always was; the dated arm says under its title when it ends, once it is
- * [SEASONAL_LINE_FOR_DAYS] days or fewer away, and does not draw it after its last day.
- *
- * The row is one instance wherever it is drawn: the last days arrive after the home, and a
- * row that gets one then is moved into the slot, not drawn anew, so it keeps its scroll and
- * does not report its impressions again.
+ * day is drawn as it always was, with nothing around it. One with a last day is in the slot
+ * of [homeSeasonal]: control draws it as it always was; the dated arm says under its title
+ * when it ends, once it is [SEASONAL_LINE_FOR_DAYS] days or fewer away, and does not draw it
+ * after its last day.
  */
 @Composable
 internal fun SeasonalRow(
@@ -100,40 +112,56 @@ internal fun SeasonalRow(
   navigate: (String) -> Unit,
   content: @Composable (navigate: (String) -> Unit) -> Unit,
 ) {
+  val end = bundle.seasonalEnd(seasons.ends)
+  if (end == null) {
+    content(navigate)
+  } else {
+    DatedRow(end = end, today = seasons.today, navigate = navigate, content = content)
+  }
+}
+
+/**
+ * A row with a last day, in the slot of [homeSeasonal]. The row is one instance while the arm
+ * is read and once it is known: it is moved from the slot's placeholder into its content, not
+ * drawn anew, so it keeps its scroll and what it has read.
+ */
+@Composable
+private fun DatedRow(
+  end: LocalDate,
+  today: LocalDate,
+  navigate: (String) -> Unit,
+  content: @Composable (navigate: (String) -> Unit) -> Unit,
+) {
   val draw by rememberUpdatedState(content)
-  val row = remember(bundle) {
+  val row = remember {
     movableContentOf<(String) -> Unit, String?> { navigateRow, deadline ->
       CompositionLocalProvider(LocalRowDeadline provides deadline) { draw(navigateRow) }
     }
   }
-  val end = bundle.seasonalEnd(seasons.ends)
-  if (end == null) {
-    row(navigate, null)
-  } else {
-    ExperimentSlot(
-      experiment = homeSeasonal,
-      surface = SEASONAL_SURFACE,
-      navigate = navigate,
-      placeholder = { row(navigate, null) },
-    ) { arm, navigateTo, seen ->
-      val state = seasonalState(end, seasons.today)
-      val dated = arm == SEASONAL_DATED
-      if (dated && state == SeasonalState.Ended) {
-        SeasonalRowGone(modifier = seen)
-      } else {
-        val deadline = seasonalLine(state).takeIf { dated }?.let { seasonalLineText(it) }
-        Box(modifier = seen) { row(navigateTo, deadline) }
-      }
+  ExperimentSlot(
+    experiment = homeSeasonal,
+    surface = SEASONAL_SURFACE,
+    navigate = navigate,
+    placeholder = { row(navigate, null) },
+  ) { arm, navigateTo, seen ->
+    val state = seasonalState(end, today)
+    val dated = arm == SEASONAL_DATED
+    if (dated && state == SeasonalState.Ended) {
+      SeasonalRowGone(modifier = seen)
+    } else {
+      val deadline = seasonalLine(state).takeIf { dated }?.let { seasonalLineText(it) }
+      // A column, as the list itself stacks what a row draws
+      Column(modifier = seen) { row(navigateTo, deadline) }
     }
   }
 }
 
 /**
  * Where a row past its last day was, in the dated arm: nothing to see, and nothing of the row
- * is drawn or read. It is one pixel high and as wide as the list, carrying [modifier] (the slot's `seen`), so that it
- * counts as seen: a
- * user who reaches this place is exposed in both arms, seeing the row in control and nothing
- * here, and that difference is what the test measures.
+ * is drawn or read. It is one pixel high and as wide as the list, carrying [modifier] (the
+ * slot's `seen`), so that it counts as seen: a user who reaches this place is exposed in both
+ * arms, seeing the row in control and nothing here, and that difference is what the test
+ * measures.
  */
 @Composable
 private fun SeasonalRowGone(modifier: Modifier) {
