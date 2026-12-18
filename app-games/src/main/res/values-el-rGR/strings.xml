@@ -352,6 +352,7 @@
   <string name="tag_editorial">Άρθρα</string>
   <string name="tag_categories">Κατηγορίες</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Μπόνους</string>
   <string name="tag_rewards">Ανταμοιβές</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Σας αρέσει το Roblox; 🔥</string>

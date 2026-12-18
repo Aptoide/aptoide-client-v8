@@ -98,6 +98,7 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.EditorsChoiceB
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MyGamesBundleView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.PublisherTakeOverBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.buildSeeMoreRoute
+import com.aptoide.android.aptoidegames.feature_apps.presentation.isEditorsChoiceRow
 import com.aptoide.android.aptoidegames.feature_apps.presentation.perCarouselViewModel
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_promotional.AppComingSoonPromotionalView
@@ -365,12 +366,15 @@ fun BundlesView(
               )
 
               Type.CAROUSEL -> {
-                if (bundle.tag == "apps-group-editors-choice") {
-                  EditorsChoiceBundle(
-                    bundle = bundle,
-                    navigate = navigateTo,
-                    spaceBy = 32
-                  )
+                if (isEditorsChoiceRow(bundle.tag)) {
+                  EditorsChoiceSlot(bundle = bundle, navigate = navigateTo) { slotNavigate, seen ->
+                    EditorsChoiceBundle(
+                      bundle = bundle,
+                      navigate = slotNavigate,
+                      modifier = seen,
+                      spaceBy = 32,
+                    )
+                  }
                 } else {
                   CarouselBundle(
                     bundle = bundle,
@@ -380,11 +384,23 @@ fun BundlesView(
                 }
               }
 
-              Type.CAROUSEL_LARGE -> CarouselLargeBundle(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
+              // Aptoide's home gives the Editor's Choice row this layout: the same test
+              Type.CAROUSEL_LARGE -> if (isEditorsChoiceRow(bundle.tag)) {
+                EditorsChoiceSlot(bundle = bundle, navigate = navigateTo) { slotNavigate, seen ->
+                  CarouselLargeBundle(
+                    bundle = bundle,
+                    navigate = slotNavigate,
+                    modifier = seen,
+                    spaceBy = 32,
+                  )
+                }
+              } else {
+                CarouselLargeBundle(
+                  bundle = bundle,
+                  navigate = navigateTo,
+                  spaceBy = 32
+                )
+              }
 
               Type.CATEGORIES -> CategoriesBundle(
                 bundle = bundle,
