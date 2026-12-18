@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -171,6 +173,8 @@ private fun rememberInstallButtonWidth(): Dp {
     stringResource(R.string.appview_action_cancel_talkback),
     stringResource(R.string.retry_button),
     stringResource(R.string.resume_button),
+    // Shown in place of Retry on an install the service refused
+    stringResource(R.string.appview_details_tab_title),
   )
   val measurer = rememberTextMeasurer()
   val density = LocalDensity.current
@@ -187,6 +191,7 @@ private fun CollectionLines(
   navigate: (String) -> Unit,
 ) {
   val open = rememberCollectionAppTap(navigate)
+  val nameHeight = rememberNameHeight()
   Column(
     modifier = Modifier
       .semantics {
@@ -202,10 +207,11 @@ private fun CollectionLines(
         horizontalArrangement = Arrangement.spacedBy(COLLECTION_CELL_GAP),
       ) {
         apps.forEachIndexed { column, app ->
-          val index = line * columns + column
+          val index = collectionPosition(line, column, columns)
           val onClick = { open(app, index) }
           CollectionCell(
             app = app,
+            nameHeight = nameHeight,
             onClick = onClick,
             modifier = Modifier.weight(1f),
           )
@@ -216,12 +222,28 @@ private fun CollectionLines(
 }
 
 /**
+ * The height of two lines of a name in the grid's type. A name with a character the type
+ * lacks (a "・", say) is drawn in another font and comes out a little taller: the cell gives
+ * every name this height, so that the buttons of a line stand level whatever the names say.
+ */
+@Composable
+private fun rememberNameHeight(): Dp {
+  val measurer = rememberTextMeasurer()
+  val density = LocalDensity.current
+  return remember(density) {
+    val twoLines = measurer.measure("A\nA", AGTypography.DescriptionGames).size.height
+    with(density) { twoLines.toDp() }
+  }
+}
+
+/**
  * An app of the grid: its icon and name, one tap target, and its install button under them.
- * The name keeps two lines whatever it says, so that the buttons of a line stand level.
+ * The name has the height of two lines whatever it says ([nameHeight]).
  */
 @Composable
 private fun CollectionCell(
   app: App,
+  nameHeight: Dp,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
@@ -260,18 +282,26 @@ private fun CollectionCell(
           )
         }
       }
-      Text(
-        text = app.name,
-        color = Palette.White,
-        minLines = 2,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        textAlign = TextAlign.Center,
+      Box(
         modifier = Modifier
+          .padding(top = 8.dp)
           .fillMaxWidth()
-          .padding(top = 8.dp),
-        style = AGTypography.DescriptionGames
-      )
+          .height(nameHeight),
+        contentAlignment = Alignment.TopCenter,
+      ) {
+        // A taller name runs a few pixels into the space above the button, and moves nothing
+        Text(
+          text = app.name,
+          color = Palette.White,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+          textAlign = TextAlign.Center,
+          modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight(align = Alignment.Top, unbounded = true),
+          style = AGTypography.DescriptionGames
+        )
+      }
     }
     // The button's own height while the app installs and it draws none: the line keeps still
     Box(

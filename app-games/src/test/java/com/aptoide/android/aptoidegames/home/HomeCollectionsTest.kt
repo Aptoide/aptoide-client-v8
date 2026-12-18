@@ -243,6 +243,28 @@ internal class HomeCollectionsTest {
     assertEquals(list.take(lines * COLLECTION_COLUMNS), grid.flatten())
   }
 
+  @ParameterizedTest
+  @CsvSource(
+    "0, 0, 4, 0", "0, 3, 4, 3", "1, 0, 4, 4", "1, 3, 4, 7",
+    "0, 2, 3, 2", "1, 0, 3, 3", "1, 2, 3, 5",
+  )
+  fun `An app of the grid has the place it has in today's row`(
+    line: Int,
+    column: Int,
+    columns: Int,
+    place: Int,
+  ) = scenario {
+    m Given "the app at column $column of line $line of a grid of $columns"
+    m When "its place in the row is asked for"
+    val position = collectionPosition(line, column, columns)
+
+    m Then "it is $place, as the lines are cut from the row in order"
+    assertEquals(place, position)
+    m And "it is where the grid put that app"
+    val grid = collectionGrid(apps(12), hasSeeAll = false, columns = columns)
+    assertEquals(apps(12)[place], grid?.get(line)?.get(column))
+  }
+
   @Test
   fun `A tap on an app opens its page with its place in the row and its campaign`() =
     scenario {

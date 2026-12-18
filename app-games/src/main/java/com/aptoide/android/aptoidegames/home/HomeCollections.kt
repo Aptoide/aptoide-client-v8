@@ -71,6 +71,13 @@ internal fun collectionGrid(
     .take(lines)
 }
 
+/**
+ * The place in the row of the app at [column] of [line] of a grid of [columns], all counted
+ * from 0: the place it has in today's row, which the grid's lines are cut from in order.
+ */
+internal fun collectionPosition(line: Int, column: Int, columns: Int): Int =
+  line * columns + column
+
 /** The page of [app], opened from its place [index] in the row, with its campaign. */
 internal fun collectionAppRoute(app: App, index: Int): String =
   buildAppViewRoute(appSource = app, utmCampaign = app.campaigns?.campaignId)
