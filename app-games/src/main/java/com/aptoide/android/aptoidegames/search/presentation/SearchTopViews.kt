@@ -70,6 +70,8 @@ private val MATCH_CARD_ART_HEIGHT = 120.dp
  *
  * @param top the results with their match taken out: [rememberSearchTop].
  * @param onItemClick a result was clicked: the result and where it was.
+ * @param showsFacts whether the rows below the card state what is known of each result, as
+ *   the facts arm of [searchRows] does: the card and the sponsored row are the same either way.
  */
 @Composable
 internal fun MatchFirstSearchResultsView(
@@ -81,6 +83,7 @@ internal fun MatchFirstSearchResultsView(
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
+  showsFacts: Boolean = false,
 ) {
   val dominant = top.dominant
 
@@ -114,6 +117,7 @@ internal fun MatchFirstSearchResultsView(
         large = false,
         onClick = { onItemClick(app, top.placeOfRest(index)) },
         onInstallStarted = { onItemInstallStarted(app) },
+        showsFacts = showsFacts,
       )
     }
     moreRowItem(
@@ -370,5 +374,19 @@ private fun DominantMatchCardBarePreview() {
 private fun SearchSponsoredRowPreview() {
   AptoideTheme(darkTheme = isSystemInDarkTheme()) {
     SearchSponsoredRow(rtbApp = randomRTBApp, onClick = {})
+  }
+}
+
+@PreviewAll
+@Composable
+private fun SearchResultItemFactsPreview() {
+  AptoideTheme(darkTheme = isSystemInDarkTheme()) {
+    SearchResultItem(
+      app = randomApp,
+      large = false,
+      onClick = {},
+      onInstallStarted = {},
+      showsFacts = true,
+    )
   }
 }

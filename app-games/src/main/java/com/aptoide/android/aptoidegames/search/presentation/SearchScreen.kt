@@ -97,7 +97,9 @@ import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.experiments.EXPERIMENTS_RUN
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.searchRows
 import com.aptoide.android.aptoidegames.experiments.searchTop
+import com.aptoide.android.aptoidegames.feature_apps.presentation.AppFactsLine
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsGridBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.LargeAppItem
@@ -402,52 +404,65 @@ fun SearchView(
             onAskGameGenie = onAskGameGenie?.let { { it(GameGenieEntryPoint.SEARCH_EMPTY) } },
           )
         } else {
-          // Until the arm is known, which only a first launch has to wait for, the screen
-          // goes on loading rather than show one arm and then the other
+          // Until the arms are known, which only a first launch has to wait for, the screen
+          // goes on loading rather than show one arm and then the other. Two tests share these
+          // results: the line under the rows' names outside, the top of the list inside. Each
+          // counts its own exposure, and a click or an install from them names both, the
+          // rows' first
           ExperimentSlot(
-            experiment = searchTop,
+            experiment = searchRows,
             surface = "search_results",
             navigate = navigate,
             placeholder = { LoadingView() },
-          ) { arm, navigateTo, seen ->
-            // A click is reported by the screen and opens the app through the slot, so that
-            // what is installed from there names the arm
-            val experiment = AnalyticsContext.current.experiment
-            val openResult = { position: Int, app: App, place: SearchResultPlace? ->
-              onItemClick(position, app, place, experiment)
-              navigateTo(buildAppViewRoute(app).withItemPosition(position))
-            }
-            // Where no experiment runs, the Play build, nobody looks for a match and a
-            // click says what it says today
-            val top = if (EXPERIMENTS_RUN) {
-              rememberSearchTop(results = uiState.searchResults, searchedText = searchedValue)
-            } else {
-              null
-            }
-            when {
-              arm == "match_first" && top != null -> MatchFirstSearchResultsView(
-                results = uiState,
-                top = top,
-                onItemClick = { app, place -> openResult(place.position, app, place) },
-                onItemInstallStarted = onItemInstallStarted,
-                sponsoredApp = sponsoredApp,
-                onLoadMore = onLoadMore,
-                navigate = navigateTo,
-                modifier = seen,
-              )
+          ) { rowsArm, rowsNavigate, rowsSeen ->
+            val showsFacts = rowsArm == "facts"
+            ExperimentSlot(
+              experiment = searchTop,
+              surface = "search_results",
+              navigate = rowsNavigate,
+              placeholder = { LoadingView() },
+            ) { arm, navigateTo, seen ->
+              // A click is reported by the screen and opens the app through the slots, so
+              // that what is installed from there names the arms
+              val experiment = AnalyticsContext.current.experiment
+              val openResult = { position: Int, app: App, place: SearchResultPlace? ->
+                onItemClick(position, app, place, experiment)
+                navigateTo(buildAppViewRoute(app).withItemPosition(position))
+              }
+              // Where no experiment runs, the Play build, nobody looks for a match and a
+              // click says what it says today
+              val top = if (EXPERIMENTS_RUN) {
+                rememberSearchTop(results = uiState.searchResults, searchedText = searchedValue)
+              } else {
+                null
+              }
+              when {
+                arm == "match_first" && top != null -> MatchFirstSearchResultsView(
+                  results = uiState,
+                  top = top,
+                  onItemClick = { app, place -> openResult(place.position, app, place) },
+                  onItemInstallStarted = onItemInstallStarted,
+                  sponsoredApp = sponsoredApp,
+                  onLoadMore = onLoadMore,
+                  navigate = navigateTo,
+                  modifier = rowsSeen.then(seen),
+                  showsFacts = showsFacts,
+                )
 
-              else -> SearchResultsView(
-                results = uiState,
-                searchValue = searchValue,
-                onItemClick = { position, app ->
-                  openResult(position, app, top?.placeInServerOrder(position))
-                },
-                onItemInstallStarted = onItemInstallStarted,
-                sponsoredApp = sponsoredApp,
-                onLoadMore = onLoadMore,
-                navigate = navigateTo,
-                modifier = seen,
-              )
+                else -> SearchResultsView(
+                  results = uiState,
+                  searchValue = searchValue,
+                  onItemClick = { position, app ->
+                    openResult(position, app, top?.placeInServerOrder(position))
+                  },
+                  onItemInstallStarted = onItemInstallStarted,
+                  sponsoredApp = sponsoredApp,
+                  onLoadMore = onLoadMore,
+                  navigate = navigateTo,
+                  modifier = rowsSeen.then(seen),
+                  showsFacts = showsFacts,
+                )
+              }
             }
           }
         }
@@ -874,6 +889,7 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
   sponsoredApp: RTBApp? = null,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
+  showsFacts: Boolean = false,
 ) {
   val searchResults = results.searchResults
 
@@ -898,6 +914,7 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
         large = index == 0 && app.name.lowercase() == searchValue.lowercase(),
         onClick = { onItemClick(index, app) },
         onInstallStarted = { onItemInstallStarted(app) },
+        showsFacts = showsFacts,
       )
     }
 
@@ -976,13 +993,19 @@ internal fun SponsoredSearchResult(
   }
 }
 
-/** A result of the search as a row, or as a large card when [large], with its install. */
+/**
+ * A result of the search as a row, or as a large card when [large], with its install.
+ *
+ * @param showsFacts whether the line under the name states what is known of the result, as
+ *   the facts arm of [searchRows] does, in place of its rating.
+ */
 @Composable
 internal fun SearchResultItem(
   app: App,
   large: Boolean,
   onClick: () -> Unit,
   onInstallStarted: () -> Unit,
+  showsFacts: Boolean = false,
 ) {
   val installViewShort: @Composable () -> Unit = {
     InstallViewShort(
@@ -991,10 +1014,16 @@ internal fun SearchResultItem(
       onNavigateToAppView = onClick.reportingCampaignClick(app),
     )
   }
+  val idle: (@Composable () -> Unit)? = if (showsFacts) {
+    { AppFactsLine(facts = app.searchRowFacts(), keepsLineWhenEmpty = true) }
+  } else {
+    null
+  }
   if (large) {
     LargeAppItem(
       app = app,
-      onClick = onClick
+      onClick = onClick,
+      idle = idle,
     ) {
       installViewShort()
     }
@@ -1002,6 +1031,7 @@ internal fun SearchResultItem(
     AppItem(
       app = app,
       onClick = onClick,
+      idle = idle,
     ) {
       installViewShort()
     }
