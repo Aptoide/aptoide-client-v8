@@ -877,8 +877,8 @@ fun AutoCompleteSearchSuggestionItem(
 fun EmptySearchView(
   searchValue: String,
   navigate: (String) -> Unit,
-  onAskGameGenie: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
+  onAskGameGenie: (() -> Unit)? = null,
 ) {
   val trendingBundle = rememberTrendingBundle()
   Column(
