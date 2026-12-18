@@ -32,8 +32,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -352,7 +354,8 @@ fun SearchView(
   navigate: (String) -> Unit,
   onAskGameGenie: ((GameGenieEntryPoint, navigate: (String) -> Unit) -> Unit)? = null,
 ) {
-  // Asked for once a search is made, so that the genre it means is known when its results land
+  // Asked for when a search is made, once for the life of this screen, so that the genre it
+  // means is known when its results land
   val searched = uiState == SearchUiState.ResultsLoading || uiState is SearchUiState.Results
   val categories = if (searched) {
     rememberSearchCategories()
@@ -514,11 +517,7 @@ fun SearchView(
           val term = searchedTerm ?: searchValue
           val category = remember(term, categories) { categoryFor(term, categories) }
           // Today's results, with everything opened from them going through [navigateTo]
-          val results: @Composable (
-            navigateTo: (String) -> Unit,
-            seen: Modifier,
-            header: (LazyListScope.() -> Unit)?,
-          ) -> Unit = { navigateTo, seen, header ->
+          val drawResults by rememberUpdatedState<ResultsContent> { navigateTo, seen, header ->
             SearchResultsView(
               results = uiState,
               searchValue = searchValue,
@@ -531,6 +530,16 @@ fun SearchView(
               listState = listState,
               header = header,
             )
+          }
+          // The results are drawn from three places: with no genre, as the slot's placeholder
+          // and in the slot. They move from one to the other as they are, when the genres or
+          // the arm arrive after them: drawn anew, the list would lose what its items hold,
+          // and the sponsored app would send its impression a second time
+          val results = remember {
+            movableContentOf<(String) -> Unit, Modifier, (LazyListScope.() -> Unit)?> {
+                navigateTo, seen, header ->
+              drawResults(navigateTo, seen, header)
+            }
           }
           if (category == null) {
             results(navigate, Modifier, null)
@@ -1100,6 +1109,13 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
     )
   }
 }
+
+/** The results of a search, drawn with a navigation, a modifier and lines above them. */
+private typealias ResultsContent = @Composable (
+  navigateTo: (String) -> Unit,
+  seen: Modifier,
+  header: (LazyListScope.() -> Unit)?,
+) -> Unit
 
 /** All the genres the app lists, in its order: none while they load or when they failed to. */
 @Composable

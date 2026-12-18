@@ -279,6 +279,52 @@ internal class SearchCategoryTest {
     }
 
   @Test
+  fun `A genre whose title is two characters long is matched`() = scenario {
+    m Given "the genres as a phone in Chinese lists them, Racing being two characters"
+    val listed = listOf(
+      Category(id = 1, name = "action", title = "\u52a8\u4f5c"),
+      Category(id = 2, name = "racing", title = "\u8d5b\u8f66"),
+    )
+
+    m When "those two characters are searched"
+    val found = categoryFor("\u8d5b\u8f66", listed)
+
+    m Then "the search means Racing"
+    assertEquals("racing", found?.name)
+  }
+
+  @Test
+  fun `Marks that are not seen and spaces of other kinds do not hide a genre`() = scenario {
+    m Given "searches with a right-to-left mark, a left-to-right mark, a zero-width space, " +
+      "a no-break space and an ideographic space"
+    val terms = arrayOf(
+      "racing\u200f",
+      "\u200eracing",
+      "rac\u200bing",
+      "racing\u00a0games",
+      "cards\u3000casino",
+    )
+
+    m When "the genre each means is looked up"
+    val names = namesFor(*terms)
+
+    m Then "each means its genre"
+    assertEquals(listOf("racing", "racing", "racing", "racing", "cards-casino"), names)
+  }
+
+  @Test
+  fun `A search of nothing but marks and separators means no genre`() = scenario {
+    m Given "searches that are empty once read"
+    val terms = arrayOf("\u200f", " - ", "&", "\u00a0")
+
+    m When "the genre each means is looked up"
+    val names = namesFor(*terms)
+
+    m Then "none means a genre"
+    assertEquals(List(terms.size) { null }, names)
+  }
+
+  @Test
   fun `Only a whole search equal to a genre means it`() = scenario {
     m Given "searches that hold a genre, are part of one, are too short or are empty"
     val terms = arrayOf("racing rivals", "car racing", "rac", "ra", "", "   ", "minecraft")

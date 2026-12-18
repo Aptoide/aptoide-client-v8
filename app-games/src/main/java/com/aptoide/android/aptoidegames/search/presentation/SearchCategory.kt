@@ -27,12 +27,13 @@ internal const val SEARCH_CATEGORY_UTM_CONTENT = "search-category"
 /** The place the shortcut reports: it is the first line of the results. */
 private const val SHORTCUT_POSITION = 0
 
-/** A search shorter than this, once normalised, means no genre. */
-private const val TERM_MIN_LENGTH = 3
+// Set before the tables below, which are normalised as the file is read, top to bottom.
+// Accents, once split from their letters, and the marks that are not seen (the direction
+// marks a right-to-left keyboard adds, zero-width spaces)
+private val MARKS = Regex("[\\p{Mn}\\p{Cf}]+")
 
-// Set before the tables below, which are normalised as the file is read, top to bottom
-private val COMBINING_MARKS = Regex("\\p{Mn}+")
-private val SEPARATORS = Regex("[-_&\\s]+")
+// Spaces of every kind (a no-break or an ideographic one too), hyphens, underscores, ampersands
+private val SEPARATORS = Regex("[-_&\\s\\p{Z}]+")
 
 /** The generic words for "games" left out at the end of a search, before a space. */
 private val GENERIC_ENDINGS = listOf("games", "game", "apps", "app")
@@ -50,7 +51,9 @@ private val GENERIC_STARTS = listOf(
 
 /**
  * Words people search for a genre by that are none of its names, from the benchmark's search
- * data: the word, normalised, and the name of the genre it means.
+ * data: the word, normalised, and the name of the genre it means, as the services name it. A
+ * word whose genre the app does not list means nothing. The table is the experiment's: it
+ * goes when the experiment goes, or to the services if it stays.
  */
 private val GENRE_WORDS = mapOf(
   "chess" to "board",
@@ -71,13 +74,13 @@ private val GENRE_WORDS = mapOf(
 internal fun showsCategoryShortcut(arm: String): Boolean = arm == SEARCH_CATEGORY_SHORTCUT
 
 /**
- * [text] as it is compared: trimmed, lowercase, without accents, and with hyphens,
- * underscores, ampersands and runs of spaces as one space. "Cards & Casino", "cards-casino"
- * and "Cárds  casino" all read "cards casino".
+ * [text] as it is compared: trimmed, lowercase, without accents or marks that are not seen,
+ * and with hyphens, underscores, ampersands and runs of spaces of any kind as one space.
+ * "Cards & Casino", "cards-casino" and "Cárds  casino" all read "cards casino".
  */
 internal fun normalisedTerm(text: String): String =
   Normalizer.normalize(text.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)
-    .replace(COMBINING_MARKS, "")
+    .replace(MARKS, "")
     .replace(SEPARATORS, " ")
     .trim()
 
@@ -91,7 +94,7 @@ private fun termForms(term: String): List<String> {
     ?.let { text.removeSuffix(" $it").trim() }
     ?: GENERIC_STARTS.firstOrNull { text.startsWith("$it ") }
       ?.let { text.removePrefix("$it ").trim() }
-  return listOfNotNull(text, withoutGeneric).filter { it.length >= TERM_MIN_LENGTH }
+  return listOfNotNull(text, withoutGeneric).filter { it.isNotEmpty() }
 }
 
 /**
