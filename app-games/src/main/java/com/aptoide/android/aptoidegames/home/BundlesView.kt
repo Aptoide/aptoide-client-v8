@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -275,6 +276,7 @@ internal fun BundlesView(
   }
   val deepAdIndex = deepIndex.takeIf { deepAd != null }
   val lazyListState = rememberLazyListState()
+  val seasons = rememberHomeSeasons()
 
   // Activity of both home slots follows the host lifecycle and the live visible range.
   val resumed = rememberHostResumed()
@@ -347,31 +349,17 @@ internal fun BundlesView(
           utmInfo = getBundleHomeUTMInfo(bundle.tag, bundle.type),
           navigate = navigate
         ) { navigate ->
-          OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateTo ->
-            when {
-              genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
-                genres = genreHome.genres,
-                navigate = navigateTo,
-              )
-
-              genreHome != null && bundle.genreKey() != null -> GenreRowSlot(
-                navigate = navigateTo,
-              ) { navigateRow, modifier ->
-                HomeBundleView(
-                  bundle = bundle,
-                  navigate = navigateRow,
-                  installedTrackedPackages = installedTrackedPackages,
-                  onShowLoading = onShowLoading,
-                  modifier = modifier,
+          OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateMeta ->
+            SeasonalRow(bundle = bundle, seasons = seasons, navigate = navigateMeta) { navigateTo ->
+              when {
+                genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
+                  genres = genreHome.genres,
+                  navigate = navigateTo,
                 )
-              }
 
-              bundle.isJustArrivedRow() -> JustArrivedSlot(
-                navigate = navigateTo,
-              ) { dated, navigateRow, modifier ->
-                if (dated) {
-                  JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
-                } else {
+                genreHome != null && bundle.genreKey() != null -> GenreRowSlot(
+                  navigate = navigateTo,
+                ) { navigateRow, modifier ->
                   HomeBundleView(
                     bundle = bundle,
                     navigate = navigateRow,
@@ -380,14 +368,30 @@ internal fun BundlesView(
                     modifier = modifier,
                   )
                 }
-              }
 
-              else -> HomeBundleView(
-                bundle = bundle,
-                navigate = navigateTo,
-                installedTrackedPackages = installedTrackedPackages,
-                onShowLoading = onShowLoading,
-              )
+                bundle.isJustArrivedRow() -> JustArrivedSlot(
+                  navigate = navigateTo,
+                ) { dated, navigateRow, modifier ->
+                  if (dated) {
+                    JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                  } else {
+                    HomeBundleView(
+                      bundle = bundle,
+                      navigate = navigateRow,
+                      installedTrackedPackages = installedTrackedPackages,
+                      onShowLoading = onShowLoading,
+                      modifier = modifier,
+                    )
+                  }
+                }
+
+                else -> HomeBundleView(
+                  bundle = bundle,
+                  navigate = navigateTo,
+                  installedTrackedPackages = installedTrackedPackages,
+                  onShowLoading = onShowLoading,
+                )
+              }
             }
           }
         }
@@ -562,52 +566,98 @@ fun BundleHeader(
   iconColor: Color? = null,
 ) {
   val label = stringResource(R.string.button_see_all_title)
-  Row(
-    modifier = Modifier
-      .clearAndSetSemantics {
-        heading()
-        contentDescription = "$title bundle"
-        if (hasMoreAction) {
-          onClick(label = label) {
-            onClick()
-            true
-          }
-        }
-      }
-      .fillMaxWidth()
-      .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
-    horizontalArrangement = Arrangement.SpaceBetween,
-    verticalAlignment = Alignment.CenterVertically
-  ) {
+  val deadline = LocalRowDeadline.current
+  if (deadline == null) {
     Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier.weight(1f, fill = false)
+      modifier = Modifier
+        .bundleHeaderSemantics("$title bundle", hasMoreAction, label, onClick)
+        .fillMaxWidth()
+        .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically
     ) {
-      icon?.let {
-        AptoideAsyncImage(
-          modifier = Modifier
-            .padding(end = 8.dp)
-            .size(24.dp),
-          data = icon,
-          contentDescription = null,
-        )
+      BundleHeaderTitle(title, icon, hasMoreAction, onClick, titleColor, iconColor)
+    }
+  } else {
+    // A seasonal row says when it ends, under its title
+    Column(
+      modifier = Modifier
+        .bundleHeaderSemantics("$title bundle, $deadline", hasMoreAction, label, onClick)
+        .fillMaxWidth()
+        .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        BundleHeaderTitle(title, icon, hasMoreAction, onClick, titleColor, iconColor)
       }
       Text(
-        text = title.translateOrKeep(LocalContext.current),
-        maxLines = 2,
+        text = deadline,
+        modifier = Modifier.padding(top = 4.dp),
+        style = AGTypography.InputsXS,
+        color = Palette.Primary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+  }
+}
+
+private fun Modifier.bundleHeaderSemantics(
+  description: String,
+  hasMoreAction: Boolean,
+  label: String,
+  onClick: () -> Unit,
+): Modifier = clearAndSetSemantics {
+  heading()
+  contentDescription = description
+  if (hasMoreAction) {
+    onClick(label = label) {
+      onClick()
+      true
+    }
+  }
+}
+
+@Composable
+private fun RowScope.BundleHeaderTitle(
+  title: String,
+  icon: String?,
+  hasMoreAction: Boolean,
+  onClick: () -> Unit,
+  titleColor: Color,
+  iconColor: Color?,
+) {
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    modifier = Modifier.weight(1f, fill = false)
+  ) {
+    icon?.let {
+      AptoideAsyncImage(
         modifier = Modifier
-          .clearAndSetSemantics { },
-        style = AGTypography.Title,
-        color = titleColor,
-        overflow = TextOverflow.Ellipsis
+          .padding(end = 8.dp)
+          .size(24.dp),
+        data = icon,
+        contentDescription = null,
       )
     }
-    if (hasMoreAction) {
-      SeeMoreView(
-        onClick = onClick,
-        iconColor = iconColor,
-      )
-    }
+    Text(
+      text = title.translateOrKeep(LocalContext.current),
+      maxLines = 2,
+      modifier = Modifier
+        .clearAndSetSemantics { },
+      style = AGTypography.Title,
+      color = titleColor,
+      overflow = TextOverflow.Ellipsis
+    )
+  }
+  if (hasMoreAction) {
+    SeeMoreView(
+      onClick = onClick,
+      iconColor = iconColor,
+    )
   }
 }
 
