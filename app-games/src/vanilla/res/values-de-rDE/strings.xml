@@ -22,4 +22,5 @@
   <string name="play_and_earn_rewards_paused_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen. Die Belohnungen dieser Kampagne beginnen, sobald es deine bestätigt, meist wenige Minuten nach dem ersten Öffnen des Spiels.\n\nLass das Spiel installiert und spiele wie gewohnt. Was du in der Wartezeit im Spiel erreichst, zählt nach der Bestätigung deiner Installation.</string>
   <string name="play_and_earn_not_eligible_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen, und entscheidet, welche berechtigt sind. Installationen, die von seinen Sicherheitsprüfungen markiert werden, zum Beispiel von Emulatoren oder automatisierten Tools, zählen nicht für die Kampagne.\n\nAndere Play &amp; Earn-Spiele sind möglicherweise weiterhin für dich verfügbar.</string>
   <string name="appview_about_title">Über diese App</string>
+  <string name="search_bar_label">Apps &amp; Spiele suchen</string>
 </resources>

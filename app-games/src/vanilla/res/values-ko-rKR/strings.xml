@@ -22,4 +22,5 @@
   <string name="play_and_earn_not_eligible_info_body">각 게임은 Aptoide를 통한 설치를 확인하기 위해 추적 도구를 사용하며, 어떤 설치가 대상인지 결정합니다. 에뮬레이터나 자동화 도구 등 보안 검사에서 감지된 설치는 캠페인에 포함되지 않습니다.\n\n다른 Play &amp; Earn 게임은 계속 이용할 수 있습니다.</string>
   <string name="appview_about_title">이 앱 정보</string>
   <string name="play_and_earn_permissions_settings_path">설정 → 앱 → Aptoide → ⋮ → 제한된 설정 허용</string>
+  <string name="search_bar_label">앱 및 게임 검색</string>
 </resources>
