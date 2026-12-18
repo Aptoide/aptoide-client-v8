@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">%2$sの%1$s%%をダウンロードしています。</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi待ち</string>
   <string name="notifications_context_body">ゲーム界の最新トレンドをお伝えします！</string>
+  <string name="home_genres_title">ジャンルから探す</string>
+  <string name="home_genre_simulation">シミュレーション</string>
+  <string name="home_genre_idle_and_clicker">放置・クリッカー</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">アクション</string>
+  <string name="home_genre_card_and_board">カード・ボード</string>
+  <string name="home_genre_fantasy">ファンタジー</string>
+  <string name="home_genre_strategy">ストラテジー</string>
+  <string name="home_genre_horror">ホラー</string>
+  <string name="home_genre_anime_inspired">アニメ</string>
+  <string name="home_genre_casual">カジュアル</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">バトルロイヤル</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">オプション</string>
   <string name="toolbar_logo_talkback">ホーム</string>
@@ -605,4 +618,14 @@
   <string name="play_and_earn_rewards_install_play_title">ゲームをインストール。お気に入りをプレイ。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> の送信先を確認するためサインインしてください。]]></string>
   <string name="play_and_earn_tap_to_collect">タップして受け取る</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">スマホにインストール済みの%s件のゲームを非表示中</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">スマホにインストール済みの%s件のゲームを表示中</item>
+  </plurals>
+  <string name="top_charts_installed_show">表示</string>
+  <string name="top_charts_installed_hide">非表示</string>
+  <string name="top_charts_filter_all">すべて</string>
+  <string name="top_charts_all_installed_body">このランキングにあるものは、すべてスマホにインストール済みです</string>
 </resources>

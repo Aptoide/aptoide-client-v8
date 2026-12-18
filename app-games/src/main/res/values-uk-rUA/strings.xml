@@ -40,6 +40,19 @@
   <string name="notification_downloading_body">Завантаження %1$s%% з %2$s</string>
   <string name="notification_waiting_for_wifi_title">Очікування Wi-Fi</string>
   <string name="notifications_context_body">Ми розкажемо вам про останні тренди в ігровому світі!</string>
+  <string name="home_genres_title">Огляд за жанрами</string>
+  <string name="home_genre_simulation">Симулятори</string>
+  <string name="home_genre_idle_and_clicker">Idle і клікери</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Екшн</string>
+  <string name="home_genre_card_and_board">Карткові й настільні</string>
+  <string name="home_genre_fantasy">Фентезі</string>
+  <string name="home_genre_strategy">Стратегії</string>
+  <string name="home_genre_horror">Горор</string>
+  <string name="home_genre_anime_inspired">Аніме</string>
+  <string name="home_genre_casual">Казуальні</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Королівська битва</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опції</string>
   <string name="toolbar_logo_talkback">Головна</string>
@@ -649,4 +662,20 @@
   <string name="play_and_earn_rewards_install_play_title">Встановлюйте ігри. Грайте в улюблену.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Увійдіть, щоб ми знали, куди надіслати ваші <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Натисніть, щоб зібрати</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Приховано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Приховано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Приховано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Приховано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Показано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Показано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Показано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Показати</string>
+  <string name="top_charts_installed_hide">Сховати</string>
+  <string name="top_charts_filter_all">Усі</string>
+  <string name="top_charts_all_installed_body">Усе з цього списку вже є на телефоні</string>
 </resources>
