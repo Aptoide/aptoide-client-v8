@@ -140,6 +140,9 @@
   <string name="search_suggested_title">Cadangan Carian</string>
   <string name="search_recent_title">Carian Terkini</string>
   <string name="search_popular_title">Carian Popular</string>
+  <string name="search_popular_now_title">Popular sekarang</string>
+  <string name="search_browse_title">Layari mengikut genre</string>
+  <string name="search_typing_apps_title">Permainan</string>
   <string name="search_bar_label">Cari permainan...</string>
   <string name="search_empty_body">Oops, tak ada hasil carian untuk \"%s\".\nCari guna kata kunci lain!</string>
   <!-- Install -->
@@ -605,4 +608,14 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_rewards_install_play_title">Pasang Permainan. Main kegemaran anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log masuk supaya kami tahu ke mana untuk menghantar <1>%1$s</1> anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketik untuk Kutip</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Menyembunyikan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Memaparkan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tunjukkan</string>
+  <string name="top_charts_installed_hide">Sembunyikan</string>
+  <string name="top_charts_filter_all">Semua</string>
+  <string name="top_charts_all_installed_body">Semua dalam carta ini sudah ada pada telefon anda</string>
 </resources>

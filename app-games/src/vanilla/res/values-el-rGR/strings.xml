@@ -22,4 +22,17 @@
   <string name="play_and_earn_rewards_paused_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide. Οι ανταμοιβές αυτής της καμπάνιας ξεκινούν μόλις επιβεβαιώσει τη δική σας, συνήθως λίγα λεπτά αφού ανοίξετε το παιχνίδι για πρώτη φορά.\n\nΚρατήστε το παιχνίδι εγκατεστημένο και παίξτε κανονικά. Ό,τι κάνετε στο παιχνίδι όσο περιμένετε μετράει μόλις επιβεβαιωθεί η εγκατάστασή σας.</string>
   <string name="play_and_earn_not_eligible_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide και αποφασίζει ποιες πληρούν τις προϋποθέσεις. Οι εγκαταστάσεις που επισημαίνουν οι έλεγχοι ασφαλείας του, για παράδειγμα από εξομοιωτές ή αυτοματοποιημένα εργαλεία, δεν μετράνε για την καμπάνια.\n\nΆλλα παιχνίδια Play &amp; Earn μπορεί να είναι ακόμα διαθέσιμα για εσάς.</string>
   <string name="appview_about_title">Σχετικά με αυτή την εφαρμογή</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Απόκρυψη: %s εφαρμογή (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Απόκρυψη: %s εφαρμογές (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Εμφάνιση: %s εφαρμογή (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Εμφάνιση: %s εφαρμογές (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Εφαρμογές</string>
+  <string name="top_charts_filter_games">Παιχνίδια</string>
+  <string name="search_browse_title">Περιήγηση ανά κατηγορία</string>
+  <string name="search_typing_apps_title">Εφαρμογές</string>
 </resources>

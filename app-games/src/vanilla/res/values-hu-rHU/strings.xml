@@ -22,4 +22,17 @@
   <string name="play_and_earn_rewards_paused_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoideen keresztüli telepítéseket. A kampány jutalmai akkor indulnak, amikor megerősíti a tiédet, általában néhány perccel a játék első megnyitása után.\n\nTartsd telepítve a játékot, és játssz a szokásos módon. Amit várakozás közben a játékban teszel, a telepítés megerősítése után beszámít.</string>
   <string name="play_and_earn_not_eligible_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoideen keresztüli telepítéseket, és ez dönti el, melyik jogosult. A biztonsági ellenőrzései által megjelölt telepítések, például emulátorokról vagy automatizált eszközökről, nem számítanak a kampányba.\n\nMás Play &amp; Earn játékok továbbra is elérhetők lehetnek számodra.</string>
   <string name="appview_about_title">Az alkalmazásról</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s alkalmazás (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s alkalmazás (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s alkalmazás (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s alkalmazás (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Alkalmazások</string>
+  <string name="top_charts_filter_games">Játékok</string>
+  <string name="search_browse_title">Böngészés kategória szerint</string>
+  <string name="search_typing_apps_title">Alkalmazások</string>
 </resources>

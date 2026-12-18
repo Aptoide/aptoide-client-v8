@@ -22,4 +22,17 @@
   <string name="play_and_earn_rewards_paused_info_body">Elke game gebruikt een trackingtool om installaties via Aptoide te bevestigen. De beloningen van deze campagne starten zodra die jouw installatie bevestigt, meestal een paar minuten nadat je de game voor het eerst opent.\n\nHoud de game geïnstalleerd en speel zoals gewoonlijk. Wat je tijdens het wachten in de game doet, telt mee zodra je installatie is bevestigd.</string>
   <string name="play_and_earn_not_eligible_info_body">Elke game gebruikt een trackingtool om installaties via Aptoide te bevestigen en bepaalt welke in aanmerking komen. Installaties die door de beveiligingscontroles worden gemarkeerd, bijvoorbeeld van emulators of geautomatiseerde tools, tellen niet mee voor de campagne.\n\nAndere Play &amp; Earn-games zijn mogelijk nog steeds beschikbaar voor je.</string>
   <string name="appview_about_title">Over deze app</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Verborgen: %s app (al op je telefoon)</item>
+    <item quantity="other">Verborgen: %s apps (al op je telefoon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Getoond: %s app (al op je telefoon)</item>
+    <item quantity="other">Getoond: %s apps (al op je telefoon)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Apps</string>
+  <string name="top_charts_filter_games">Games</string>
+  <string name="search_browse_title">Bladeren op categorie</string>
+  <string name="search_typing_apps_title">Apps</string>
 </resources>

@@ -22,4 +22,19 @@
   <string name="play_and_earn_rewards_paused_info_body">Ogni gioco usa uno strumento di tracciamento per confermare le installazioni effettuate tramite Aptoide. I premi di questa campagna iniziano quando conferma la tua, di solito pochi minuti dopo la prima apertura del gioco.\n\nTieni il gioco installato e gioca come sempre. Ciò che fai nel gioco durante l\'attesa conta una volta confermata l\'installazione.</string>
   <string name="play_and_earn_not_eligible_info_body">Ogni gioco usa uno strumento di tracciamento per confermare le installazioni effettuate tramite Aptoide e decide quali sono idonee. Le installazioni segnalate dai suoi controlli di sicurezza, ad esempio da emulatori o strumenti automatizzati, non contano per la campagna.\n\nAltri giochi Play &amp; Earn potrebbero essere ancora disponibili per te.</string>
   <string name="appview_about_title">Informazioni su questa app</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">%s app già sul tuo telefono è nascosta</item>
+    <item quantity="many">%s di app già sul tuo telefono sono nascoste</item>
+    <item quantity="other">%s app già sul tuo telefono sono nascoste</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">%s app già sul tuo telefono è mostrata</item>
+    <item quantity="many">%s di app già sul tuo telefono sono mostrate</item>
+    <item quantity="other">%s app già sul tuo telefono sono mostrate</item>
+  </plurals>
+  <string name="top_charts_filter_apps">App</string>
+  <string name="top_charts_filter_games">Giochi</string>
+  <string name="search_browse_title">Sfoglia per categoria</string>
+  <string name="search_typing_apps_title">App</string>
 </resources>

@@ -143,6 +143,9 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">ਹੁਣ ਮਸ਼ਹੂਰ</string>
+  <string name="search_browse_title">ਸ਼ੈਲੀ ਅਨੁਸਾਰ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
+  <string name="search_typing_apps_title">ਗੇਮਾਂ</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->
@@ -621,4 +624,16 @@
   <string name="play_and_earn_rewards_install_play_title">ਗੇਮਾਂ ਇੰਸਟਾਲ ਕਰੋ। ਆਪਣੀ ਮਨਪਸੰਦ ਖੇਡੋ।</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[ਸਾਈਨ ਇਨ ਕਰੋ ਤਾਂ ਜੋ ਸਾਨੂੰ ਪਤਾ ਹੋਵੇ ਕਿ ਤੁਹਾਡੇ <1>%1$s</1> ਕਿੱਥੇ ਭੇਜਣੇ ਹਨ।]]></string>
   <string name="play_and_earn_tap_to_collect">ਇਕੱਠਾ ਕਰਨ ਲਈ ਦੱਬੋ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">ਲੁਕਾਏ ਗਏ: %s ਗੇਮ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+    <item quantity="other">ਲੁਕਾਏ ਗਏ: %s ਗੇਮਾਂ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">ਦਿਖਾਏ ਗਏ: %s ਗੇਮ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+    <item quantity="other">ਦਿਖਾਏ ਗਏ: %s ਗੇਮਾਂ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+  </plurals>
+  <string name="top_charts_installed_show">ਦਿਖਾਓ</string>
+  <string name="top_charts_installed_hide">ਲੁਕਾਓ</string>
+  <string name="top_charts_filter_all">ਸਾਰੇ</string>
+  <string name="top_charts_all_installed_body">ਇਸ ਸੂਚੀ ਵਿੱਚ ਸਭ ਕੁਝ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੈ</string>
 </resources>

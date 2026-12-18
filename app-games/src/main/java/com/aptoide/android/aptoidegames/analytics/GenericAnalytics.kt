@@ -10,6 +10,7 @@ import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_APPC_BILLING
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_APP_SIZE
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_CONTEXT
+import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_EXPERIMENT
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_ITEM_POSITION
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_PACKAGE_NAME
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
@@ -66,6 +67,7 @@ class GenericAnalytics(private val analyticsSender: AnalyticsSender) {
     internal const val P_APPC_BILLING = "appc_billing"
     internal const val P_SERVICE = "service"
     internal const val P_NAME = "name"
+    internal const val P_EXPERIMENT = "experiment"
   }
 }
 
@@ -79,7 +81,8 @@ fun AnalyticsUIContext?.toGenericParameters(vararg pairs: Pair<String, Any?>): M
       bundleMeta.toGenericParameters(
         *pairs,
         P_CONTEXT to currentScreen,
-        P_ITEM_POSITION to itemPosition
+        P_ITEM_POSITION to itemPosition,
+        P_EXPERIMENT to experiment
       )
   } ?: mapOfNonNull(*pairs)
 

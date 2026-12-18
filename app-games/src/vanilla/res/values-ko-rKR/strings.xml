@@ -22,4 +22,15 @@
   <string name="play_and_earn_not_eligible_info_body">각 게임은 Aptoide를 통한 설치를 확인하기 위해 추적 도구를 사용하며, 어떤 설치가 대상인지 결정합니다. 에뮬레이터나 자동화 도구 등 보안 검사에서 감지된 설치는 캠페인에 포함되지 않습니다.\n\n다른 Play &amp; Earn 게임은 계속 이용할 수 있습니다.</string>
   <string name="appview_about_title">이 앱 정보</string>
   <string name="play_and_earn_permissions_settings_path">설정 → 앱 → Aptoide → ⋮ → 제한된 설정 허용</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">이미 휴대폰에 있는 앱 %s개 숨김</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">이미 휴대폰에 있는 앱 %s개 표시 중</item>
+  </plurals>
+  <string name="top_charts_filter_apps">앱</string>
+  <string name="top_charts_filter_games">게임</string>
+  <string name="search_browse_title">카테고리별 둘러보기</string>
+  <string name="search_typing_apps_title">앱</string>
 </resources>
