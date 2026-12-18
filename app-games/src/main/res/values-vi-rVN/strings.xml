@@ -462,6 +462,7 @@
   <string name="search_sponsored_install">Cài đặt</string>
   <string name="search_sponsored_suggested">Đề xuất cho bạn 🔥</string>
   <string name="search_sponsored_label">Được tài trợ</string>
+  <string name="search_best_match_label">Phù hợp nhất</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Càng nhiều trò chơi được cài đặt, càng có nhiều cách để tiến bộ."</string>
   <string name="gamegenie_companion_game_choice_title">Các trò chơi đã cài đặt của bạn</string>

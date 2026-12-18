@@ -498,6 +498,7 @@
   <string name="search_sponsored_install">Zainstaluj</string>
   <string name="search_sponsored_suggested">Sugerowane dla Ciebie 🔥</string>
   <string name="search_sponsored_label">Sponsorowane</string>
+  <string name="search_best_match_label">Najlepsze dopasowanie</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Więcej zainstalowanych gier oznacza więcej możliwości rozwoju."</string>
   <string name="gamegenie_companion_game_choice_title">Twoje zainstalowane gry</string>

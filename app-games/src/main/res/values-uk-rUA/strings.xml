@@ -498,6 +498,7 @@
   <string name="search_sponsored_install">Встановити</string>
   <string name="search_sponsored_suggested">Рекомендовано для вас 🔥</string>
   <string name="search_sponsored_label">Спонсорований</string>
+  <string name="search_best_match_label">Найкращий збіг</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Більше встановлених ігор означає більше можливостей для прогресу."</string>
   <string name="gamegenie_companion_game_choice_title">Ваші встановлені ігри</string>

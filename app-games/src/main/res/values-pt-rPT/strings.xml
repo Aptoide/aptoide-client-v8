@@ -474,6 +474,7 @@
   <string name="search_sponsored_install">Instalar</string>
   <string name="search_sponsored_suggested">Sugestões para si 🔥</string>
   <string name="search_sponsored_label">Patrocinado</string>
+  <string name="search_best_match_label">Melhor resultado</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Mais jogos instalados significam mais maneiras de progredir."</string>
   <string name="gamegenie_companion_game_choice_title">Os seus jogos instalados</string>
