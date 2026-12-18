@@ -1,0 +1,232 @@
+package com.aptoide.android.aptoidegames.home
+
+import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_apps.data.emptyApp
+import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_campaigns.CampaignImpl
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
+import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
+import cm.aptoide.pt.feature_home.domain.PromoDestination
+import cm.aptoide.pt.feature_home.domain.Type
+import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.experiments.declaredExperiments
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
+import org.junit.jupiter.params.provider.EnumSource
+import org.junit.jupiter.params.provider.EnumSource.Mode.EXCLUDE
+import org.junit.jupiter.params.provider.ValueSource
+
+// The themed rows of the home: which rows they are, which apps the grid arm lays out on how
+// many lines, and where a tap on one of them leads.
+internal class HomeCollectionsTest {
+
+  private fun row(tag: String, type: Type = Type.APP_GRID) =
+    Bundle(title = "A row", actions = emptyList(), type = type, tag = tag)
+
+  private fun apps(count: Int): List<App> =
+    List(count) { emptyApp.copy(appId = it + 1L, packageName = "com.example.app$it") }
+
+  private fun campaign(id: String?) = CampaignImpl(
+    impressions = emptyList(),
+    clicks = emptyList(),
+    downloads = emptyList(),
+    campaignId = id,
+    repository = object : CampaignRepository {
+      override suspend fun knock(url: String) = Unit
+    },
+  )
+
+  @Test
+  fun `The experiment has today's row as control and the grid as the other arm`() = scenario {
+    m Given "the experiments this build can run"
+    m When "the themed rows one is looked up"
+    val experiment = declaredExperiments.firstOrNull { it.key == "home_collections" }
+
+    m Then "it has two arms and today's row is the control"
+    assertEquals(listOf("row", COLLECTIONS_GRID), experiment?.arms)
+    assertEquals("row", experiment?.control)
+    assertEquals("exp_home_collections", experiment?.configKey)
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+    strings = [
+      // Aptoide Games, with no See All
+      "apps-group-featured-appcoins",
+      // Aptoide, each with See All
+      "apps-group-looking-for-this", "apps-group-get-rewarded", "apps-group-idle-and-clicker",
+      "apps-group-mmorpgs",
+    ]
+  )
+  fun `A themed grid of the production home is a collection row`(tag: String) = scenario {
+    m Given "a grid of the production home with the tag $tag"
+    val bundle = row(tag)
+
+    m When "it is asked whether it is a themed row"
+    val isRow = bundle.isCollectionRow()
+
+    m Then "it is"
+    assertTrue(isRow)
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+    strings = [
+      "apps-group-trending", "apps-group-top-apps", "apps-group-top-games",
+      "apps-group-editors-choice",
+    ]
+  )
+  fun `A grid of a chart or of the editors' choice is not a collection row`(tag: String) =
+    scenario {
+      m Given "a grid with the tag $tag"
+      val bundle = row(tag)
+
+      m When "it is asked whether it is a themed row"
+      val isRow = bundle.isCollectionRow()
+
+      m Then "it is not"
+      assertFalse(isRow)
+    }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["apps-group-action-games", "apps-group-idle-and-clicker-games"])
+  fun `A genre row is not a collection row`(tag: String) = scenario {
+    m Given "a genre grid of the Aptoide Games home, $tag"
+    val bundle = row(tag)
+
+    m When "it is asked whether it is a themed row"
+    val isRow = bundle.isCollectionRow()
+
+    m Then "it is not: the genre selector knows it"
+    assertFalse(isRow)
+  }
+
+  @ParameterizedTest
+  @EnumSource(Type::class, names = ["APP_GRID"], mode = EXCLUDE)
+  fun `A themed tag drawn another way is not a collection row`(type: Type) = scenario {
+    m Given "a row with the tag apps-group-looking-for-this drawn as $type"
+    val bundle = row("apps-group-looking-for-this", type)
+
+    m When "it is asked whether it is a themed row"
+    val isRow = bundle.isCollectionRow()
+
+    m Then "it is not"
+    assertFalse(isRow)
+  }
+
+  @Test
+  fun `The bonus row is not a collection row`() = scenario {
+    m Given "the bonus row of the Aptoide Games home, typed as v7 types it"
+    val bundle = row("apps-group-appcoins-group-for-banner", Type.APPC_BANNER)
+
+    m When "it is asked whether it is a themed row"
+    val isRow = bundle.isCollectionRow()
+
+    m Then "it is not"
+    assertFalse(isRow)
+  }
+
+  @Test
+  fun `A promo card is not a collection row`() = scenario {
+    m Given "a card of a home answered whole, drawn as a grid"
+    val card = row("apps-group-looking-for-this").copy(
+      content = BundleContent.Promo(
+        headline = "Play now",
+        subtitle = null,
+        image = null,
+        leadsTo = PromoDestination.ToApp(randomApp),
+      )
+    )
+
+    m When "it is asked whether it is a themed row"
+    val isRow = card.isCollectionRow()
+
+    m Then "it is not"
+    assertFalse(isRow)
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    "0, true", "3, true", "0, false", "3, false",
+  )
+  fun `A row of fewer than four apps has no grid`(count: Int, hasSeeAll: Boolean) = scenario {
+    m Given "a row of $count apps, with See All: $hasSeeAll"
+    val list = apps(count)
+
+    m When "its grid is laid out"
+    val grid = collectionGrid(list, hasSeeAll)
+
+    m Then "there is none: today's row is drawn"
+    assertNull(grid)
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = [4, 5, 7, 8, 9, 12])
+  fun `A row with See All shows its first four apps on one line`(count: Int) = scenario {
+    m Given "a row of $count apps with See All"
+    val list = apps(count)
+
+    m When "its grid is laid out"
+    val grid = collectionGrid(list, hasSeeAll = true)
+
+    m Then "it is one line of the first four apps, in order"
+    assertEquals(listOf(list.take(4)), grid)
+  }
+
+  @ParameterizedTest
+  @CsvSource("4, 1", "5, 1", "7, 1", "8, 2", "9, 2", "12, 2")
+  fun `A row without See All shows two lines only when the second is full`(
+    count: Int,
+    lines: Int,
+  ) = scenario {
+    m Given "a row of $count apps with no See All"
+    val list = apps(count)
+
+    m When "its grid is laid out"
+    val grid = collectionGrid(list, hasSeeAll = false)
+
+    m Then "it has $lines full lines of four"
+    assertEquals(lines, grid?.size)
+    assertTrue(grid!!.all { it.size == COLLECTION_COLUMNS })
+    m And "they are the row's first apps in order"
+    assertEquals(list.take(lines * COLLECTION_COLUMNS), grid.flatten())
+  }
+
+  @Test
+  fun `A tap on an app opens its page with its place in the row and its campaign`() =
+    scenario {
+      m Given "the sixth app of a row, with a campaign"
+      val app = emptyApp.copy(appId = 42, packageName = "com.example.game")
+        .copy(campaigns = campaign("summer"))
+
+      m When "the route of a tap on it is built"
+      val route = collectionAppRoute(app, index = 5)
+
+      m Then "it opens the app's page"
+      assertTrue(route.startsWith("app/app_id=42?"), route)
+      m And "it carries the campaign"
+      assertTrue(route.contains("utm_campaign=summer"), route)
+      m And "it carries the app's place in the row"
+      assertTrue(route.contains("itemPosition=5"), route)
+    }
+
+  @Test
+  fun `A tap on an app with no campaign carries none`() = scenario {
+    m Given "the first app of a row, with no campaign"
+    val app = emptyApp.copy(appId = 7, packageName = "com.example.other")
+
+    m When "the route of a tap on it is built"
+    val route = collectionAppRoute(app, index = 0)
+
+    m Then "it opens the app's page at the first place, with no campaign"
+    assertTrue(route.startsWith("app/app_id=7?"), route)
+    assertTrue(route.contains("itemPosition=0"), route)
+    assertFalse(route.contains("utm_campaign"), route)
+  }
+}

@@ -97,10 +97,27 @@ internal val homeJustArrived = Experiment(
 )
 
 /**
+ * The themed rows of the home: today's sideways row against lines of four apps, each with its
+ * name and an install button.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeCollections = Experiment(
+  key = "home_collections",
+  arms = listOf("row", "grid"),
+  control = "row",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = listOf(topCharts, homeGenres, homeJustArrived)
+internal val declaredExperiments: List<Experiment> = listOf(
+  topCharts,
+  homeGenres,
+  homeJustArrived,
+  homeCollections,
+)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per
