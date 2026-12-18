@@ -36,6 +36,7 @@ fun ProgressText(
   modifier: Modifier = Modifier,
   app: App,
   showVersionName: Boolean = false,
+  idleContent: (@Composable () -> Unit)? = null,
 ) {
   val state = rememberDownloadState(app = app)
 
@@ -43,7 +44,8 @@ fun ProgressText(
     modifier = modifier,
     app = app,
     state = state,
-    showVersionName = showVersionName
+    showVersionName = showVersionName,
+    idleContent = idleContent,
   )
 }
 
@@ -70,6 +72,8 @@ private fun ProgressTextContent(
   state: DownloadUiState?,
   showVersionName: Boolean,
   showDownloads: Boolean = false,
+  // What an app that is not downloading tells in place of its rating: the rating when null
+  idleContent: (@Composable () -> Unit)? = null,
 ) {
   val text = when (state) {
     is Install,
@@ -103,6 +107,8 @@ private fun ProgressTextContent(
         overflow = TextOverflow.Ellipsis,
         maxLines = 1
       )
+    } else if (idleContent != null) {
+      idleContent()
     } else {
       AppRatingAndDownloads(
         rating = app.pRating,
