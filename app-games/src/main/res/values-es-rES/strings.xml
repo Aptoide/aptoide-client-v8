@@ -56,6 +56,7 @@
   <string name="home_just_arrived_new_today">Nuevo · hoy</string>
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="one">Nuevo · hace %d día</item>
+    <item quantity="many">Nuevo · hace %d días</item>
     <item quantity="other">Nuevo · hace %d días</item>
   </plurals>
   <!-- Talkback -->
