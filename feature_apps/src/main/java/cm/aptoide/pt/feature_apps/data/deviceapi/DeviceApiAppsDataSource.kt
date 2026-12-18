@@ -65,18 +65,19 @@ class DeviceApiAppsDataSource(
 
   /**
    * The first apps of the catalog as [sort] orders them, whatever their category: its chart,
-   * when the sort is by downloads.
+   * when the sort is by downloads. [refresh] is as in [browsePage].
    */
   suspend fun chart(
     sort: String = SORT_DOWNLOADS,
     limit: Int? = null,
+    refresh: Boolean = false,
   ): List<App> = getApps(
     q = null,
     category = null,
     sort = sort,
     cursor = null,
     limit = limit,
-    refresh = false,
+    refresh = refresh,
   ).items
 
   /**

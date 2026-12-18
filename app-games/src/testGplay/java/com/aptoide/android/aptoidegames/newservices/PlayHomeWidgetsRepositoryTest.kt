@@ -228,8 +228,8 @@ internal class PlayHomeWidgetsRepositoryTest {
     val api = object : CategoriesApi {
       override suspend fun listCategories(
         locale: String?,
-        refresh: Int?,
         variant: String?,
+        refresh: Int?,
       ): CategoriesResponse {
         failure?.let { throw it }
         return CategoriesResponse(categories)

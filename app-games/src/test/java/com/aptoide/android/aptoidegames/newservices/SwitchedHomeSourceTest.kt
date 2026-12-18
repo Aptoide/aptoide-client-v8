@@ -81,7 +81,7 @@ internal class SwitchedHomeSourceTest {
   }
 
   @Test
-  fun `A catalog browsed by category shows the categories its section lists`() =
+  fun `The whole catalog shows the categories its section lists`() =
     coScenario { scope ->
       m Given "the whole catalog, whose categories read the new services"
       val world = World(scope, catalog = CatalogVariant.Whole)
@@ -96,10 +96,10 @@ internal class SwitchedHomeSourceTest {
     }
 
   @Test
-  fun `A catalog not browsed by category keeps the place and reads its categories from v7`() =
+  fun `The catalog curated for Aptoide Games shows the categories its section lists`() =
     coScenario { scope ->
-      // Inside Aptoide Games a category of the new services cannot be opened: v7's can
-      m Given "the Aptoide Games catalog"
+      // A category of the curated catalog opens in the new services, as one of any other
+      m Given "the Aptoide Games catalog, whose categories read the new services"
       val world = World(scope, catalog = CatalogVariant.AptoideGames)
 
       m When "the home is read"
@@ -109,7 +109,26 @@ internal class SwitchedHomeSourceTest {
       assertEquals(listOf(Type.APP_GRID, Type.CATEGORIES), rows.map { it.type })
       val row = rows.last()
       assertEquals("Browse", row.title)
-      m And "it holds nothing, and is to read the categories of its store from v7"
+      m And "it holds what the section lists, and asks v7 for nothing"
+      val listed = (row.content as BundleContent.Categories).categories
+      assertEquals(listOf("action"), listed.map { it.name })
+      assertNull(row.view)
+    }
+
+  @Test
+  fun `With its categories sent back to v7, Aptoide Games reads them from v7 in the home too`() =
+    coScenario { scope ->
+      m Given "the Aptoide Games catalog, with the categories sent back to v7"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        flags = mapOf("v1_categories" to false),
+      )
+
+      m When "the home is read"
+      val row = world.source.bundles(refresh = false)!!.single { it.type == Type.CATEGORIES }
+
+      m Then "the row keeps its place, holds nothing, and reads the categories of its store"
       assertNull(row.content)
       assertEquals(
         "store/groups/get/store_name=aptoide-games/groups_depth=1/group_name=games" +
@@ -134,9 +153,14 @@ internal class SwitchedHomeSourceTest {
   @Test
   fun `A grid that lists nothing still marks the place of the categories read from v7`() =
     coScenario { scope ->
-      // Aptoide Games takes only the place from the section: what it lists does not matter
-      m Given "the Aptoide Games catalog, whose grid of categories lists none"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames, categories = emptyList())
+      // Only the place is taken from the section then: what it lists does not matter
+      m Given "categories sent back to v7, and a grid of categories that lists none"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        flags = mapOf("v1_categories" to false),
+        categories = emptyList(),
+      )
 
       m When "the home is read"
       val rows = world.source.bundles(refresh = false)!!
@@ -147,18 +171,21 @@ internal class SwitchedHomeSourceTest {
       assertEquals(true, rows.last().view?.startsWith("store/groups/get/"))
     }
 
-  @Test
-  fun `A grid that lists nothing is no row where its categories are what is shown`() =
-    coScenario { scope ->
-      m Given "the whole catalog, whose grid of categories lists none"
-      val world = World(scope, catalog = CatalogVariant.Whole, categories = emptyList())
+  @ParameterizedTest(name = "in the {0} catalog")
+  @ValueSource(strings = ["whole", "aptoide-games"])
+  fun `A grid that lists nothing is no row where its categories are what is shown`(
+    catalog: String,
+  ) = coScenario { scope ->
+    m Given "a catalog whose categories read the new services, and a grid that lists none"
+    val variant = if (catalog == "whole") CatalogVariant.Whole else CatalogVariant.AptoideGames
+    val world = World(scope, catalog = variant, categories = emptyList())
 
-      m When "the home is read"
-      val rows = world.source.bundles(refresh = false)!!
+    m When "the home is read"
+    val rows = world.source.bundles(refresh = false)!!
 
-      m Then "there is no categories row"
-      assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
-    }
+    m Then "there is no categories row"
+    assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
+  }
 
   private class World(
     scope: TestScope,
@@ -181,7 +208,6 @@ internal class SwitchedHomeSourceTest {
           dispatcher = StandardTestDispatcher(scope.testScheduler),
         )
       },
-      catalog = catalog,
       surfaces = SurfaceBackend(
         object : FeatureFlags {
           override suspend fun getFlag(key: String, default: Boolean): Boolean =
