@@ -340,6 +340,7 @@
   <string name="tag_editorial">Bài viết biên tập</string>
   <string name="tag_categories">Danh mục</string>
   <string name="tag_bonus">Tiền thưởng</string>
+  <string name="bonus_tag_percentage">+%1$s%% Phần thưởng</string>
   <string name="tag_rewards">Phần thưởng</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Bạn đang thích Roblox? 🔥</string>
@@ -460,6 +461,7 @@
   <string name="search_sponsored_install">Cài đặt</string>
   <string name="search_sponsored_suggested">Đề xuất cho bạn 🔥</string>
   <string name="search_sponsored_label">Được tài trợ</string>
+  <string name="search_best_match_label">Phù hợp nhất</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Càng nhiều trò chơi được cài đặt, càng có nhiều cách để tiến bộ."</string>
   <string name="gamegenie_companion_game_choice_title">Các trò chơi đã cài đặt của bạn</string>

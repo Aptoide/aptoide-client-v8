@@ -340,6 +340,7 @@
   <string name="tag_editorial">บรรณาธิการ</string>
   <string name="tag_categories">หมวดหมู่</string>
   <string name="tag_bonus">โบนัส</string>
+  <string name="bonus_tag_percentage">+%1$s%% โบนัส</string>
   <string name="tag_rewards">รางวัล</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">สนุกกับ Roblox ไหม? 🔥</string>
@@ -460,6 +461,7 @@
   <string name="search_sponsored_install">ติดตั้ง</string>
   <string name="search_sponsored_suggested">แนะนำสำหรับคุณ 🔥</string>
   <string name="search_sponsored_label">ได้รับการสนับสนุน</string>
+  <string name="search_best_match_label">ตรงที่สุด</string>
   <string name="game_genie_chat_name">เกมเจนี ✨</string>
   <string name="game_genie_more_installed">"เกมติดตั้งมากขึ้นหมายถึงวิธีมากขึ้นในการก้าวหน้า"</string>
   <string name="gamegenie_companion_game_choice_title">เกมที่คุณติดตั้งไว้</string>

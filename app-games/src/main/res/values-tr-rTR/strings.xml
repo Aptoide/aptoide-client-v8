@@ -352,6 +352,7 @@
   <string name="tag_editorial">Makaleler</string>
   <string name="tag_categories">Kategoriler</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ödüller</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Roblox\'u seviyor musun? 🔥</string>
@@ -472,6 +473,7 @@
   <string name="search_sponsored_install">Yükle</string>
   <string name="search_sponsored_suggested">Sizin için öneriler 🔥</string>
   <string name="search_sponsored_label">Sponsorlu</string>
+  <string name="search_best_match_label">En iyi eşleşme</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Daha fazla yüklü oyun, daha fazla ilerleme yolu anlamına gelir."</string>
   <string name="gamegenie_companion_game_choice_title">Yüklediğiniz oyunlar</string>

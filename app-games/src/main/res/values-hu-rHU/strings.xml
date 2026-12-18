@@ -352,6 +352,7 @@
   <string name="tag_editorial">Szerkesztőség</string>
   <string name="tag_categories">Kategóriák</string>
   <string name="tag_bonus">Bónusz</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bónusz</string>
   <string name="tag_rewards">Jutalmak</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Élvezed a Robloxot? 🔥</string>
@@ -472,6 +473,7 @@
   <string name="search_sponsored_install">Telepítés</string>
   <string name="search_sponsored_suggested">Neked ajánlott 🔥</string>
   <string name="search_sponsored_label">Szponzorált</string>
+  <string name="search_best_match_label">Legjobb találat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Több telepített játék több lehetőséget jelent a fejlődésre."</string>
   <string name="gamegenie_companion_game_choice_title">A telepített játékok</string>

@@ -1,0 +1,145 @@
+package com.aptoide.android.aptoidegames.experiments
+
+/**
+ * An A/B test: a slot of the app that shows one of several [arms], with [control] being the
+ * screen as it is without the test. A user outside the test sees control as well, and is in
+ * no arm.
+ *
+ * The [key] and the arms are written in the config service, kept on the device, sent through
+ * routes and reported to the BI, so they are held to lowercase letters, digits and
+ * underscores, and renaming one orphans what was written under the old name. Each is at most
+ * 24 characters: two tests on one path are reported in one value, and Firebase keeps 100
+ * characters of a value.
+ *
+ * @property key names the experiment: in its config key, [configKey], and in every report.
+ * @property arms what the slot can show, the control among them.
+ * @property control the arm that is today's screen.
+ */
+internal data class Experiment(
+  val key: String,
+  val arms: List<String>,
+  val control: String,
+) {
+  init {
+    require(NAME.matches(key)) { "'$key' is no experiment key: $NAME" }
+    require(arms.size >= 2) { "'$key' needs a control and at least one other arm" }
+    arms.forEach { require(NAME.matches(it)) { "'$it' is no arm name: $NAME" } }
+    require(arms.none { it in COMMANDS }) { "'$key' has an arm named as a command: $COMMANDS" }
+    require(arms.distinct() == arms) { "'$key' names an arm twice: $arms" }
+    require(control in arms) { "'$key' has no arm called '$control': $arms" }
+  }
+
+  /** The key of the config service that answers this experiment's arm for a user. */
+  val configKey: String get() = CONFIG_PREFIX + key
+
+  /** The experiment and one of its arms as they are reported: `key:arm`. */
+  fun tag(arm: String): String = "$key$TAG_SEPARATOR$arm"
+
+  // Held by the class and not by the file: an experiment declared in this file is built
+  // while the file is read, top to bottom, before any value written below it exists.
+  private companion object {
+    val NAME = Regex("[a-z][a-z0-9_]{0,23}")
+    val COMMANDS = setOf("off", "ship")
+  }
+}
+
+/**
+ * What an [experiment]'s slot shows to this user: [arm].
+ *
+ * @property enrolled whether the user is in the test, in that arm. Only then is the user
+ *   counted as exposed and the arm reported with what is installed from the slot. A user the
+ *   test does not reach sees the control, and one shown an arm that was shipped to everyone
+ *   sees that arm: neither is in the test.
+ */
+internal data class Assignment(
+  val experiment: Experiment,
+  val arm: String,
+  val enrolled: Boolean,
+) {
+  /** The arm as it is reported, `key:arm`, or null for a user who is not in the test. */
+  val reportedTag: String? get() = experiment.tag(arm).takeIf { enrolled }
+}
+
+/**
+ * The top of the search results: today's sponsored banner above the results (banner), or the
+ * result the user was looking for first, as a card, with the sponsored result as a compact
+ * row below it (match_first).
+ */
+internal val searchTop = Experiment(
+  key = "search_top",
+  arms = listOf("banner", "match_first"),
+  control = "banner",
+)
+
+/**
+ * The line under the name of an ordinary search result: today's rating (rating), or what is
+ * known of the result in one line, its rating, size, bonus and, on Aptoide, whether it is
+ * trusted (facts).
+ */
+internal val searchRows = Experiment(
+  key = "search_rows",
+  arms = listOf("rating", "facts"),
+  control = "rating",
+)
+
+/**
+ * The experiments this build can run. One is added here by the change that builds its arms,
+ * and removed by the release that makes the winner the only screen.
+ */
+internal val declaredExperiments: List<Experiment> = listOf(searchTop, searchRows)
+
+/**
+ * The arms a build was told to show: null when it was told nothing, else an arm per
+ * experiment named, as `key:arm,key:arm`. A name that is no declared experiment or none of
+ * its arms fails, so that a typo does not pass as the control.
+ */
+internal fun forcedExperiments(
+  told: String,
+  declared: List<Experiment>,
+): Map<Experiment, String>? {
+  val names = told.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+  if (names.isEmpty()) return null
+  val known = declared.associateBy { it.key }
+  val forced = names.map { name ->
+    val parts = name.split(TAG_SEPARATOR)
+    require(parts.size == 2) { "'$name' does not read as key${TAG_SEPARATOR}arm" }
+    val (key, arm) = parts
+    val experiment = requireNotNull(known[key]) {
+      "No experiment is called '$key': there are ${known.keys}"
+    }
+    require(arm in experiment.arms) {
+      "'$key' has no arm called '$arm': there are ${experiment.arms}"
+    }
+    experiment to arm
+  }
+  require(forced.map { it.first }.distinct().size == forced.size) {
+    "An experiment is told two arms: $told"
+  }
+  return forced.toMap()
+}
+
+/**
+ * This list of reported arms with [tag] in it. A screen inside two tests reports both, the
+ * outer first, as `key:arm,key:arm`.
+ */
+internal fun String?.withExperimentTag(tag: String): String {
+  val tags = this?.split(TAGS_SEPARATOR).orEmpty().filter { it.isNotEmpty() }
+  return (tags + tag).distinct().joinToString(TAGS_SEPARATOR)
+}
+
+/**
+ * Of this list of reported arms, the ones the app could have written: an experiment
+ * [declared] by this build with one of its arms. Null when there is none. A route can come
+ * from outside the app, and what it claims is not reported as the result of a test.
+ */
+internal fun String.knownExperimentTags(
+  declared: List<Experiment> = declaredExperiments,
+): String? {
+  val known = declared.flatMap { experiment -> experiment.arms.map(experiment::tag) }
+  return split(TAGS_SEPARATOR).filter { it in known }.distinct()
+    .joinToString(TAGS_SEPARATOR).takeIf { it.isNotEmpty() }
+}
+
+private const val CONFIG_PREFIX = "exp_"
+private const val TAG_SEPARATOR = ":"
+private const val TAGS_SEPARATOR = ","
