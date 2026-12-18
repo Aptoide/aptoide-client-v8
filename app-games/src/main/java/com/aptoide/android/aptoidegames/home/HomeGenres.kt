@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.home
 
 import androidx.annotation.StringRes
+import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
@@ -120,3 +121,12 @@ internal fun chipScrollDelta(start: Int, end: Int, visibleStart: Int, visibleEnd
     end > visibleEnd -> end - visibleEnd
     else -> 0
   }
+
+/**
+ * Whether the module counts as seen while the chosen genre's apps are in this state. A genre
+ * row of today's home counts while it reads its apps and once it shows them, and draws nothing
+ * when it has none or cannot read them: the module counts in the same states, so both arms
+ * count the same users.
+ */
+internal fun AppsListUiState.countsAsSeen(): Boolean =
+  this is AppsListUiState.Idle || this == AppsListUiState.Loading

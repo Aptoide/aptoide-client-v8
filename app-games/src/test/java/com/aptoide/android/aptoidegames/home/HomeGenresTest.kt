@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.home
 
 import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.PromoDestination
@@ -10,6 +11,7 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.experiments.declaredExperiments
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
@@ -357,4 +359,31 @@ internal class HomeGenresTest {
     assertEquals(-30, left)
     assertEquals(0, whole)
   }
+
+  @Test
+  fun `The module counts as seen while its apps are read and once they show, as a row does`() =
+    scenario {
+      m Given "the module on screen, as a genre row of today's home would be"
+      m When "the chosen genre's apps are being read, and when they show"
+      val whileRead = AppsListUiState.Loading.countsAsSeen()
+      val whenShown = AppsListUiState.Idle(listOf(randomApp)).countsAsSeen()
+
+      m Then "both count, as the row counts under its spinner and with its apps"
+      assertTrue(whileRead)
+      assertTrue(whenShown)
+    }
+
+  @Test
+  fun `The module does not count as seen when its genre has no apps or cannot be read`() =
+    scenario {
+      m Given "the states in which a genre row of today's home draws nothing"
+      val drawsNothing =
+        listOf(AppsListUiState.Empty, AppsListUiState.Error, AppsListUiState.NoConnection)
+
+      m When "the module is on screen in each of them"
+      val counted = drawsNothing.filter { it.countsAsSeen() }
+
+      m Then "none counts"
+      assertEquals(emptyList<AppsListUiState>(), counted)
+    }
 }

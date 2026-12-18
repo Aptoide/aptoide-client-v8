@@ -108,8 +108,8 @@ internal fun GenreSelectorSlot(
  * one. All that is tapped or installed from it is told as coming from the chosen genre's row,
  * with its tag and its UTM, as a tap on that row is.
  *
- * @param seen goes on the apps and only on them: the module counts as seen when it shows apps,
- *   as a genre row does, which draws nothing when its apps cannot be read.
+ * @param seen goes on the module while it reads the chosen genre's apps and once it shows them,
+ *   and not when it has none or cannot read them: the states in which a genre row counts.
  */
 @Composable
 internal fun GenreSelectorView(
@@ -168,7 +168,7 @@ private fun GenreSelectorContent(
   seen: Modifier = Modifier,
   onRetry: () -> Unit = {},
 ) {
-  Column(modifier = modifier) {
+  Column(modifier = if (apps.countsAsSeen()) modifier.then(seen) else modifier) {
     val selectedName = genreTitle(selected)
     BundleHeader(
       title = stringResource(R.string.home_genres_title),
@@ -191,7 +191,6 @@ private fun GenreSelectorContent(
         is AppsListUiState.Idle -> GenreApps(
           apps = apps.apps.take(GENRE_APPS),
           navigate = navigate,
-          modifier = seen,
         )
 
         AppsListUiState.Loading -> LoadingBundleView(height = GENRE_APPS_HEIGHT)
