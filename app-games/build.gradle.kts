@@ -460,6 +460,21 @@ androidComponents {
         comment = "Surfaces a local build reads from the new services"
       )
     )
+    // Empty for CI and the releases, which leave each experiment to the remote config. A local
+    // debug build passes -Pexperiments=home_suggested:columns (key:arm, comma-separated) to
+    // show those arms whatever the config says, so that an arm can be checked on a device.
+    // A release build never takes it: there the remote config must stay the one switch
+    val experiments = project.findProperty("experiments")?.toString().orEmpty()
+      .takeIf { variant.buildType == "debug" }
+      .orEmpty()
+    variant.buildConfigFields?.put(
+      "EXPERIMENTS",
+      com.android.build.api.variant.BuildConfigField(
+        type = "String",
+        value = "\"$experiments\"",
+        comment = "Arms a local build shows, whatever the remote config says"
+      )
+    )
   }
 }
 

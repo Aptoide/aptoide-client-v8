@@ -89,6 +89,8 @@ import com.aptoide.android.aptoidegames.drawables.icons.getForward
 import com.aptoide.android.aptoidegames.editorial.EditorialBundle
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
+import com.aptoide.android.aptoidegames.experiments.homeGenres
+import com.aptoide.android.aptoidegames.experiments.rememberAssignment
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsGridBundle
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BonusSectionView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.CarouselBundle
@@ -188,9 +190,20 @@ fun BundlesScreen(
               .bundles
           }
 
+          val prepared = viewState.copy(bundles = filteredBundles).injectPaEBundle()
+          // A home with its genre rows is in the genres experiment, and the arm decides the
+          // list: until it is read, on a first launch, the list is today's
+          val genreHome = remember(prepared.bundles) { prepared.bundles.groupGenres() }
+          val genresArm = genreHome?.let { rememberAssignment(homeGenres)?.arm }
+
           BundlesView(
-            viewState = viewState.copy(bundles = filteredBundles).injectPaEBundle(),
+            viewState = if (genreHome != null && genresArm == GENRES_SELECTOR) {
+              prepared.copy(bundles = genreHome.selectorBundles)
+            } else {
+              prepared
+            },
             navigate = navigate,
+            genreHome = genreHome,
             installedTrackedPackages = gamesFeedVisibility?.installedTrackedPackages.orEmpty(),
             homeNativeAd = homeNativeAd,
             homeDeepNativeAd = homeDeepNativeAd,
@@ -218,12 +231,13 @@ fun BundlesScreen(
 }
 
 @Composable
-fun BundlesView(
+internal fun BundlesView(
   viewState: BundlesViewUiState,
   navigate: (String) -> Unit,
   installedTrackedPackages: List<String> = emptyList(),
   homeNativeAd: HomeNativeAdViewModel? = null,
   homeDeepNativeAd: HomeDeepNativeAdViewModel? = null,
+  genreHome: GenreHome? = null,
   onShowLoading: (Boolean) -> Unit
 ) {
   val bundleTypes = remember(viewState.bundles) { viewState.bundles.map { bundle -> bundle.type } }
@@ -334,137 +348,211 @@ fun BundlesView(
           navigate = navigate
         ) { navigate ->
           OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateTo ->
-            // A card of a home answered whole says itself what it shows and where it leads
-            val promo = bundle.content as? BundleContent.Promo
-            if (promo != null) {
-              PromoCardView(
-                bundle = bundle,
-                promo = promo,
+            when {
+              genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
+                genres = genreHome.genres,
                 navigate = navigateTo,
-                spaceBy = 32,
-              )
-            } else when (bundle.type) {
-              Type.FEATURE_GRAPHIC -> FeaturedBannerView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32,
               )
 
-              Type.APP_GRID -> AppsGridBundle(
-                bundle = bundle,
+              genreHome != null && bundle.genreKey() != null -> GenreRowSlot(
                 navigate = navigateTo,
-                spaceBy = 32
-              )
+              ) { navigateRow, modifier ->
+                HomeBundleView(
+                  bundle = bundle,
+                  navigate = navigateRow,
+                  installedTrackedPackages = installedTrackedPackages,
+                  onShowLoading = onShowLoading,
+                  modifier = modifier,
+                )
+              }
 
-              // A row this home places is v7's, as the home is
-              Type.EDITORIAL -> EditorialBundle(
-                bundle = bundle.hideActionItemCurationTitleForVanilla(),
+              bundle.isJustArrivedRow() -> JustArrivedSlot(
                 navigate = navigateTo,
-                spaceBy = 32,
-                readsV7 = true,
-              )
-
-              Type.CAROUSEL -> {
-                if (bundle.tag == "apps-group-editors-choice") {
-                  EditorsChoiceBundle(
-                    bundle = bundle,
-                    navigate = navigateTo,
-                    spaceBy = 32
-                  )
+              ) { dated, navigateRow, modifier ->
+                if (dated) {
+                  JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
                 } else {
-                  CarouselBundle(
+                  HomeBundleView(
                     bundle = bundle,
-                    navigate = navigateTo,
-                    spaceBy = 32
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
                   )
                 }
               }
 
-              Type.CAROUSEL_LARGE -> CarouselLargeBundle(
-                bundle = bundle,
+              bundle.isCollectionRow() -> CollectionSlot(
                 navigate = navigateTo,
-                spaceBy = 32
-              )
+              ) { grid, navigateRow, modifier ->
+                if (grid) {
+                  CollectionGridBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
 
-              Type.CATEGORIES -> CategoriesBundle(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.MY_GAMES -> MyGamesBundleView(
-                title = bundle.title.translateOrKeep(LocalContext.current),
-                icon = bundle.bundleIcon,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.PUBLISHER_TAKEOVER -> PublisherTakeOverBundle(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.GAMES_FEED -> GamesFeedBundle(
+              else -> HomeBundleView(
                 bundle = bundle,
                 navigate = navigateTo,
                 installedTrackedPackages = installedTrackedPackages,
-                spaceBy = 32
+                onShowLoading = onShowLoading,
               )
-
-              Type.APPC_BANNER -> BonusSectionView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.NEW_APP -> NewAppPromotionalView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.NEW_APP_VERSION -> NewAppVersionPromotionalView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.NEWS_ITEM -> NewsPromotionalView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.IN_GAME_EVENT -> EventPromotionalView(
-                bundle = bundle,
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              Type.APP_COMING_SOON -> AppComingSoonPromotionalView(
-                bundle = bundle,
-                spaceBy = 32
-              )
-
-              Type.RTB_PROMO -> RTBSectionView(
-                bundle = bundle.copy(title = "Highlighted".translateOrKeep(LocalContext.current)),
-                navigate = navigateTo,
-                spaceBy = 32,
-                onShowLoading = onShowLoading
-              )
-
-              Type.PLAY_AND_EARN -> PaEBundleView(
-                navigate = navigateTo,
-                spaceBy = 32
-              )
-
-              else -> Unit
             }
           }
         }
       }
     }
+  }
+}
+
+/**
+ * One row of the home, as its type draws it. [modifier] goes on the rows that show a list of
+ * apps read by their tag, the ones a genre row or the Just Arrived row can be.
+ */
+@Composable
+private fun HomeBundleView(
+  bundle: Bundle,
+  navigate: (String) -> Unit,
+  installedTrackedPackages: List<String>,
+  onShowLoading: (Boolean) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  // A card of a home answered whole says itself what it shows and where it leads
+  val promo = bundle.content as? BundleContent.Promo
+  if (promo != null) {
+    PromoCardView(
+      bundle = bundle,
+      promo = promo,
+      navigate = navigate,
+      spaceBy = 32,
+    )
+  } else when (bundle.type) {
+    Type.FEATURE_GRAPHIC -> FeaturedBannerView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32,
+    )
+
+    Type.APP_GRID -> AppsGridBundle(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32,
+      modifier = modifier,
+    )
+
+    // A row this home places is v7's, as the home is
+    Type.EDITORIAL -> EditorialBundle(
+      bundle = bundle.hideActionItemCurationTitleForVanilla(),
+      navigate = navigate,
+      spaceBy = 32,
+      readsV7 = true,
+    )
+
+    Type.CAROUSEL -> {
+      if (bundle.tag == "apps-group-editors-choice") {
+        EditorsChoiceBundle(
+          bundle = bundle,
+          navigate = navigate,
+          spaceBy = 32
+        )
+      } else {
+        CarouselBundle(
+          bundle = bundle,
+          navigate = navigate,
+          spaceBy = 32,
+          modifier = modifier,
+        )
+      }
+    }
+
+    Type.CAROUSEL_LARGE -> CarouselLargeBundle(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32,
+      modifier = modifier,
+    )
+
+    Type.CATEGORIES -> CategoriesBundle(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.MY_GAMES -> MyGamesBundleView(
+      title = bundle.title.translateOrKeep(LocalContext.current),
+      icon = bundle.bundleIcon,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.PUBLISHER_TAKEOVER -> PublisherTakeOverBundle(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.GAMES_FEED -> GamesFeedBundle(
+      bundle = bundle,
+      navigate = navigate,
+      installedTrackedPackages = installedTrackedPackages,
+      spaceBy = 32
+    )
+
+    Type.APPC_BANNER -> BonusSectionView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.NEW_APP -> NewAppPromotionalView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.NEW_APP_VERSION -> NewAppVersionPromotionalView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.NEWS_ITEM -> NewsPromotionalView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.IN_GAME_EVENT -> EventPromotionalView(
+      bundle = bundle,
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    Type.APP_COMING_SOON -> AppComingSoonPromotionalView(
+      bundle = bundle,
+      spaceBy = 32
+    )
+
+    Type.RTB_PROMO -> RTBSectionView(
+      bundle = bundle.copy(title = "Highlighted".translateOrKeep(LocalContext.current)),
+      navigate = navigate,
+      spaceBy = 32,
+      onShowLoading = onShowLoading
+    )
+
+    Type.PLAY_AND_EARN -> PaEBundleView(
+      navigate = navigate,
+      spaceBy = 32
+    )
+
+    else -> Unit
   }
 }
 
@@ -671,9 +759,9 @@ fun HorizontalPagerView(
 }
 
 @Composable
-fun LoadingView() {
+fun LoadingView(modifier: Modifier = Modifier) {
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .fillMaxHeight(),
     horizontalAlignment = Alignment.CenterHorizontally,
