@@ -185,6 +185,16 @@ internal val homeJustArrived = Experiment(
 )
 
 /**
+ * The screen of a search that found nothing: today's message over a sideways row of Trending
+ * apps against the message in a block, then the same Trending apps as lines to install from.
+ */
+internal val searchEmpty = Experiment(
+  key = "search_empty",
+  arms = listOf("message", "apps"),
+  control = "message",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -200,6 +210,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   searchTyping,
   searchRows,
   homeJustArrived,
+  searchEmpty,
 )
 
 /**

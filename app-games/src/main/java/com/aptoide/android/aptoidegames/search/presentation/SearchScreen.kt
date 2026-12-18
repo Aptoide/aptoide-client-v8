@@ -98,6 +98,7 @@ import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.experiments.EXPERIMENTS_RUN
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.searchEmpty
 import com.aptoide.android.aptoidegames.experiments.searchRows
 import com.aptoide.android.aptoidegames.experiments.searchStart
 import com.aptoide.android.aptoidegames.experiments.searchTop
@@ -478,13 +479,35 @@ fun SearchView(
               onEmptyView()
             }
           }
-          EmptySearchView(
-            searchValue = searchValue,
+          // Until the arm is known, which only a first launch has to wait for, the screen
+          // goes on loading rather than show one arm and then the other
+          ExperimentSlot(
+            experiment = searchEmpty,
+            surface = SEARCH_EMPTY_SURFACE,
             navigate = navigate,
-            onAskGameGenie = onAskGameGenie?.let {
-              { it(GameGenieEntryPoint.SEARCH_EMPTY, navigate) }
-            },
-          )
+            placeholder = { LoadingView() },
+          ) { arm, navigateTo, seen ->
+            // The chat opened from here goes through the slot, so that what is installed from
+            // there names the arm
+            val askGameGenie = onAskGameGenie?.let {
+              { it(GameGenieEntryPoint.SEARCH_EMPTY, navigateTo) }
+            }
+            if (showsEmptyApps(arm)) {
+              SearchEmptyAppsView(
+                searchValue = searchValue,
+                navigate = navigateTo,
+                modifier = seen,
+                onAskGameGenie = askGameGenie,
+              )
+            } else {
+              EmptySearchView(
+                searchValue = searchValue,
+                navigate = navigateTo,
+                onAskGameGenie = askGameGenie,
+                modifier = seen,
+              )
+            }
+          }
         } else {
           // Until the arms are known, which only a first launch has to wait for, the screen
           // goes on loading rather than show one arm and then the other. Two tests share these
@@ -924,11 +947,12 @@ fun AutoCompleteSearchSuggestionItem(
 fun EmptySearchView(
   searchValue: String,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   onAskGameGenie: (() -> Unit)? = null,
 ) {
   val trendingBundle = rememberTrendingBundle()
   Column(
-    modifier = Modifier.fillMaxSize(),
+    modifier = modifier.fillMaxSize(),
     verticalArrangement = Arrangement.SpaceBetween
   ) {
     Column(
