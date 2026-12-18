@@ -145,7 +145,9 @@ private fun rememberTrendingListState(landed: Boolean): LazyListState {
   var keptOffset by rememberSaveable { mutableIntStateOf(0) }
   LaunchedEffect(landed) {
     if (landed) {
-      state.scrollToItem(keptIndex, keptOffset)
+      // Nothing kept, nothing to give back: a list its user already moved, while the lines
+      // were on their way, is left alone
+      if (keptIndex != 0 || keptOffset != 0) state.scrollToItem(keptIndex, keptOffset)
       snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
         .collect { (index, offset) ->
           keptIndex = index
