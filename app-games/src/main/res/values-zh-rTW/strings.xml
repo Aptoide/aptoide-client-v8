@@ -140,6 +140,9 @@
   <string name="search_suggested_title">建議搜尋</string>
   <string name="search_recent_title">最近搜尋</string>
   <string name="search_popular_title">熱門搜尋</string>
+  <string name="search_popular_now_title">目前熱門</string>
+  <string name="search_browse_title">依類型瀏覽</string>
+  <string name="search_typing_apps_title">遊戲</string>
   <string name="search_bar_label">搜尋遊戲...</string>
   <string name="search_empty_body">哎呀，沒有 \"%s\" 的結果。\n請嘗試使用不同的字詞！</string>
   <!-- Install -->
@@ -604,4 +607,14 @@
   <string name="play_and_earn_rewards_install_play_title">安裝遊戲。玩您最愛的遊戲。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[登入，讓我們知道要將您的 <1>%1$s</1> 發送至何處。]]></string>
   <string name="play_and_earn_tap_to_collect">點擊領取</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">已隱藏您手機上已有的 %s 款遊戲</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">正在顯示您手機上已有的 %s 款遊戲</item>
+  </plurals>
+  <string name="top_charts_installed_show">顯示</string>
+  <string name="top_charts_installed_hide">隱藏</string>
+  <string name="top_charts_filter_all">全部</string>
+  <string name="top_charts_all_installed_body">此排行榜中的內容已全部在您的手機上</string>
 </resources>

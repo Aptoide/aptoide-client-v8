@@ -140,6 +140,9 @@
   <string name="search_suggested_title">Pencarian yang Disarankan</string>
   <string name="search_recent_title">Pencarian Terakhir</string>
   <string name="search_popular_title">Pencarian Populer</string>
+  <string name="search_popular_now_title">Populer sekarang</string>
+  <string name="search_browse_title">Jelajahi menurut genre</string>
+  <string name="search_typing_apps_title">Game</string>
   <string name="search_bar_label">Cari game...</string>
   <string name="search_empty_body">Ups, tidak ditemukan hasil untuk \"%s\".\nCoba dengan kata lain!</string>
   <!-- Install -->
@@ -604,4 +607,14 @@
   <string name="play_and_earn_rewards_install_play_title">Pasang Game. Mainkan favorit Anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Masuk agar kami tahu ke mana harus mengirim <1>%1$s</1> Anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketuk untuk Mengumpulkan</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Menyembunyikan %s game yang sudah ada di ponsel Anda</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Menampilkan %s game yang sudah ada di ponsel Anda</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tampilkan</string>
+  <string name="top_charts_installed_hide">Sembunyikan</string>
+  <string name="top_charts_filter_all">Semua</string>
+  <string name="top_charts_all_installed_body">Semua yang ada di daftar ini sudah ada di ponsel Anda</string>
 </resources>

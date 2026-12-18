@@ -141,6 +141,9 @@
   <string name="search_suggested_title">Önerilen Aramalar</string>
   <string name="search_recent_title">Son Aramalar</string>
   <string name="search_popular_title">Popüler Aramalar</string>
+  <string name="search_popular_now_title">Şu an popüler</string>
+  <string name="search_browse_title">Türe göre göz at</string>
+  <string name="search_typing_apps_title">Oyunlar</string>
   <string name="search_bar_label">Oyunları ara...</string>
   <string name="search_empty_body">Hay aksi, \"%s\" için sonuç yok.\nBaşka kelimelerle dene!</string>
   <!-- Install -->
@@ -619,4 +622,16 @@
   <string name="play_and_earn_rewards_install_play_title">Oyunları yükleyin. Favorinizi oynayın.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> ödülünüzü nereye göndereceğimizi bilmemiz için giriş yapın.]]></string>
   <string name="play_and_earn_tap_to_collect">Toplamak için dokun</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Gizlendi: %s oyun (zaten telefonunda)</item>
+    <item quantity="other">Gizlendi: %s oyun (zaten telefonunda)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Gösteriliyor: %s oyun (zaten telefonunda)</item>
+    <item quantity="other">Gösteriliyor: %s oyun (zaten telefonunda)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Göster</string>
+  <string name="top_charts_installed_hide">Gizle</string>
+  <string name="top_charts_filter_all">Tümü</string>
+  <string name="top_charts_all_installed_body">Bu listedeki her şey zaten telefonunda</string>
 </resources>
