@@ -1,0 +1,495 @@
+{
+  "variant": "aptoide",
+  "sections": [
+    {
+      "type": "top_chart",
+      "title": "Top apps",
+      "apps": [
+        {
+          "package_name": "com.epicgames.fortnite",
+          "uname": "fortnite-app",
+          "name": "Fortnite",
+          "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+          "downloads": 10000000,
+          "rating": {
+            "average": 3.82,
+            "count": 6727,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+          "updated_at": "2026-12-15T14:02:02Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "40.41.0-54326946-Android",
+          "size_bytes": 368116089,
+          "publisher_name": "Epic Games, Inc",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "original.holy.bible.kjv",
+          "uname": "1611-kjv",
+          "name": "1611 KJV Bible",
+          "icon_url": "https://pool.img.aptoide.com/appupdater/325582eb056a5060f62caf217d189e59_icon.png",
+          "downloads": 10000,
+          "rating": null,
+          "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/6b7481f7b59d83b529fb7f4926502163_fgraphic.png",
+          "updated_at": "2026-05-01T04:46:20Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "books-and-reference",
+            "title": "Books & Reference",
+            "parent": "applications"
+          },
+          "version_name": "13.4",
+          "size_bytes": 63899888,
+          "publisher_name": "Daily Bible Apps",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": "2017-09-05"
+        }
+      ],
+      "section_slug": "daab1635-d769-40f0-85dc-9925fb4eb6d2",
+      "listing": {
+        "sort": "trending",
+        "category": null
+      },
+      "has_more": false
+    },
+    {
+      "type": "app_collection",
+      "title": "Best Suggested Battle Royale Games",
+      "apps": [
+        {
+          "package_name": "com.mayankverma.myGames",
+          "uname": "tips-pubgmobile-codmobile",
+          "name": "Tips for Battlegrounds India PUBG, FreeFlRE(2021)",
+          "icon_url": "https://pool.img.aptoide.com/appupdater/5398fba93349ae433cf06c5a88ac6bcd_icon.png",
+          "downloads": 1000,
+          "rating": null,
+          "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/4259eecb5f043fdce0e4b1c838c516f1_fgraphic.png",
+          "updated_at": "2022-12-17T13:22:21Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "entertainment",
+            "title": "Entertainment",
+            "parent": "applications"
+          },
+          "version_name": "1.0.0",
+          "size_bytes": 19765115,
+          "publisher_name": "Valhalla Inc",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.epicgames.fortnite",
+          "uname": "fortnite-app",
+          "name": "Fortnite",
+          "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+          "downloads": 10000000,
+          "rating": {
+            "average": 3.82,
+            "count": 6727,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+          "updated_at": "2026-12-15T14:02:02Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "40.41.0-54326946-Android",
+          "size_bytes": 368116089,
+          "publisher_name": "Epic Games, Inc",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.fighterstudiogames.games.action.shootinggames.callof.counter.duty.strike.igi",
+          "uname": "call-of-special-warzone-duty",
+          "name": "Call of Special Warzone CS Ops",
+          "icon_url": "https://pool.img.aptoide.com/appupdater/85f508c67261a6b4c23f2e908ceaa81f_icon.png",
+          "downloads": 50000,
+          "rating": null,
+          "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/c561510133efc09b27d2bfbaa6a3b288_fgraphic.png",
+          "updated_at": "2024-06-12T15:05:21Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "adventure",
+            "title": "Adventure",
+            "parent": "games"
+          },
+          "version_name": "11",
+          "size_bytes": 44427953,
+          "publisher_name": "Fighter Studio Games",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.romerock.apps.utilities.apexstats",
+          "uname": "apex-stats",
+          "name": "Stats & Tools for APEX Legends",
+          "icon_url": "https://pool.img.aptoide.com/appupdater/226b2ac8b96d108655750bd5daca27a0_icon.png",
+          "downloads": 100000,
+          "rating": null,
+          "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/05f4e41b1cc982f7308279927de19dda_fgraphic.png",
+          "updated_at": "2026-02-23T20:30:48Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "tools",
+            "title": "Tools",
+            "parent": "applications"
+          },
+          "version_name": "2.4.14",
+          "size_bytes": 52537968,
+          "publisher_name": "Rome Rock App Studio",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": "2019-06-14"
+        },
+        {
+          "package_name": "com.dts.freefireth",
+          "uname": "freefire-111dots-studio",
+          "name": "Free Fire: Winterlands",
+          "icon_url": "https://pool.img.aptoide.com/6ab340c61c5ef3dba8991ee32d3b7cba.png",
+          "downloads": 2197583672,
+          "rating": {
+            "average": 4.36,
+            "count": 130689795,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/3074264799a7deda30772b4d473de9b7.jpg",
+          "updated_at": "2026-11-28T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "1.135.1",
+          "size_bytes": 524249308,
+          "publisher_name": "GARENA INTERNATIONAL I",
+          "summary": "10-minute Survival Shooter!",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.tencent.ig",
+          "uname": "pubg-mobile-tencent-games",
+          "name": "PUBG MOBILE",
+          "icon_url": "https://pool.img.aptoide.com/0c1b802dbf58e04cf330d4631741e980.png",
+          "downloads": 1124978901,
+          "rating": {
+            "average": 4.32,
+            "count": 48745808,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/0e49072cc28bd614f65842b64b7a61db.jpg",
+          "updated_at": "2026-11-03T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "4.7.0",
+          "size_bytes": 1588663222,
+          "publisher_name": "Level Infinite",
+          "summary": "Choice of Over 1 Billion Players! Ultimate Battle Royale On Mobile!",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.dts.freefiremax",
+          "uname": "free-fire-max",
+          "name": "Free Fire MAX",
+          "icon_url": "https://pool.img.aptoide.com/46b6bcab0c72c354447c65a5fba120aa.png",
+          "downloads": 989343597,
+          "rating": {
+            "average": 4.48,
+            "count": 32485974,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/997e1d6e250ce2b834dccfb4b10aef9e.jpg",
+          "updated_at": "2026-11-30T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "2.135.1",
+          "size_bytes": 547065277,
+          "publisher_name": "GARENA INTERNATIONAL I",
+          "summary": "MAX Battle Royale Experience",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        }
+      ],
+      "section_slug": "e2fd3f84-dcb6-40ba-bd54-f37de04685ea",
+      "collection_slug": "top-royale",
+      "has_more": false
+    },
+    {
+      "type": "app_collection",
+      "title": "Best BR games",
+      "apps": [
+        {
+          "package_name": "com.pubg.imobile",
+          "uname": "battlegrounds-india",
+          "name": "BGMI: Online Multiplayer Game",
+          "icon_url": "https://pool.img.aptoide.com/edbb21f1ae4839d2f89159113c243680.png",
+          "downloads": 278174263,
+          "rating": {
+            "average": 4.38,
+            "count": 7708224,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/356aa4d4ff589f3efe44e35e55c1599d.png",
+          "updated_at": "2026-11-09T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "4.7.0",
+          "size_bytes": 1521590900,
+          "publisher_name": "KRAFTON, Inc.",
+          "summary": "Step into the Arctic Chronicles update in BGMI, India's online multiplayer game.",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.tw.gun.strike.of.duty",
+          "uname": "gun-strike-of-duty",
+          "name": "Call Of Gun Shooting Game",
+          "icon_url": "https://pool.img.aptoide.com/appupdater/6af35c0218bae498173e80aef311be5b_icon.png",
+          "downloads": 500000,
+          "rating": {
+            "average": 1.0,
+            "count": 1,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/appupdater/a26d2cee015a90325afb794f801343b0_fgraphic.jpg",
+          "updated_at": "2024-06-09T09:50:48Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "1.32",
+          "size_bytes": 46032869,
+          "publisher_name": "TWGames",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.epicgames.fortnite",
+          "uname": "fortnite-app",
+          "name": "Fortnite",
+          "icon_url": "https://pool.img.aptoide.com/jeuxvideo131/7c5ea4497947ffb35f931d066565f0fb_icon.png",
+          "downloads": 10000000,
+          "rating": {
+            "average": 3.82,
+            "count": 6727,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/jeuxvideo131/3a15a6578376172d342734da4e7febc5_fgraphic.jpg",
+          "updated_at": "2026-12-15T14:02:02Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "40.41.0-54326946-Android",
+          "size_bytes": 368116089,
+          "publisher_name": "Epic Games, Inc",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.anddoes.launcher",
+          "uname": "apex-launcher",
+          "name": "Apex Launcher - Customize,Secure,and Efficient",
+          "icon_url": "https://pool.img.aptoide.com/mohammedshehata/441ae0328fd66d6765885e0f83554c28_icon.png",
+          "downloads": 10000000,
+          "rating": {
+            "average": 4.06,
+            "count": 149,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/mohammedshehata/35c800a6b394ab43e455677e99792e2c_fgraphic.png",
+          "updated_at": "2026-05-07T23:05:48Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "personalization",
+            "title": "Personalization",
+            "parent": "applications"
+          },
+          "version_name": "4.9.36",
+          "size_bytes": 17850770,
+          "publisher_name": "Android Does",
+          "summary": null,
+          "trust": {
+            "scan_verdict": "trusted"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.dts.freefireth",
+          "uname": "freefire-111dots-studio",
+          "name": "Free Fire: Winterlands",
+          "icon_url": "https://pool.img.aptoide.com/6ab340c61c5ef3dba8991ee32d3b7cba.png",
+          "downloads": 2197583672,
+          "rating": {
+            "average": 4.36,
+            "count": 130689795,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/3074264799a7deda30772b4d473de9b7.jpg",
+          "updated_at": "2026-11-28T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "1.135.1",
+          "size_bytes": 524249308,
+          "publisher_name": "GARENA INTERNATIONAL I",
+          "summary": "10-minute Survival Shooter!",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.dts.freefiremax",
+          "uname": "free-fire-max",
+          "name": "Free Fire MAX",
+          "icon_url": "https://pool.img.aptoide.com/46b6bcab0c72c354447c65a5fba120aa.png",
+          "downloads": 989343597,
+          "rating": {
+            "average": 4.48,
+            "count": 32485974,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/997e1d6e250ce2b834dccfb4b10aef9e.jpg",
+          "updated_at": "2026-11-30T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "2.135.1",
+          "size_bytes": 547065277,
+          "publisher_name": "GARENA INTERNATIONAL I",
+          "summary": "MAX Battle Royale Experience",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.tencent.ig",
+          "uname": "pubg-mobile-tencent-games",
+          "name": "PUBG MOBILE",
+          "icon_url": "https://pool.img.aptoide.com/0c1b802dbf58e04cf330d4631741e980.png",
+          "downloads": 1124978901,
+          "rating": {
+            "average": 4.32,
+            "count": 48745808,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/0e49072cc28bd614f65842b64b7a61db.jpg",
+          "updated_at": "2026-11-03T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "4.7.0",
+          "size_bytes": 1588663222,
+          "publisher_name": "Level Infinite",
+          "summary": "Choice of Over 1 Billion Players! Ultimate Battle Royale On Mobile!",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        },
+        {
+          "package_name": "com.activision.callofduty.shooter",
+          "uname": "com-activision-callofduty-shooter-app",
+          "name": "Call of Duty®: Mobile",
+          "icon_url": "https://pool.img.aptoide.com/16f7fe08ffe93be49bf9acddc27a1450.jpg",
+          "downloads": 431565547,
+          "rating": {
+            "average": 4.26,
+            "count": 16581021,
+            "distribution": []
+          },
+          "feature_graphic_url": "https://pool.img.aptoide.com/54a589f3dcef0efd96a5d8704948d974.jpg",
+          "updated_at": "2026-11-09T00:00:00Z",
+          "aptoide_billing": false,
+          "category": {
+            "slug": "action",
+            "title": "Action",
+            "parent": "games"
+          },
+          "version_name": "1.0.60",
+          "size_bytes": 2569617118,
+          "publisher_name": "Activision Publishing, Inc.",
+          "summary": "Online multiplayer PvP FPS shooter with Battle Royale and Ranked Action!",
+          "trust": {
+            "scan_verdict": "unknown"
+          },
+          "first_released_at": null
+        }
+      ],
+      "section_slug": "341a0d93-1ce3-4fe9-8f07-ea42434410a5",
+      "collection_slug": "battle-royale-test1",
+      "has_more": false
+    }
+  ]
+}
