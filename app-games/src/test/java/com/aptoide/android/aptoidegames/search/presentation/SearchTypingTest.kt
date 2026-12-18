@@ -218,6 +218,21 @@ internal class SearchTypingTest {
   }
 
   @Test
+  fun `An app's page opened while a newer text is typed carries the search that found it`() =
+    scenario {
+      m Given "the route of the page of an app found for 'mob', opened while 'mobi' is typed"
+      val route = typedAppRoute(randomApp.copy(packageName = "com.mobile"), 0, "mobi", "mob")
+
+      m When "its search is read"
+      val search = SearchMeta.fromString(
+        URLDecoder.decode(route.substringAfter("searchMeta=").substringBefore('&'), "UTF-8")
+      )
+
+      m Then "it is 'mobi' as typed and 'mob' as searched, as a suggestion"
+      assertEquals(SearchMeta("mobi", "mob", "suggested"), search)
+    }
+
+  @Test
   fun `A tap on an app found while typing sends only the promo click, with its place and text`() =
     scenario {
       m Given "the screen showing the apps of 'mob' while 'mobi' is typed"

@@ -81,22 +81,26 @@ internal class TypedAppsViewModel @Inject constructor(
 
   /**
    * What is typed now, as the search field holds it. The screen says it whenever it is shown,
-   * so the same text comes again when the screen is turned or come back to: it is then looked
-   * for only when it has no apps and none on their way, as after a search that failed.
+   * so the same text comes again when the screen is turned or come back to, and a space after
+   * it is the same search: it is then looked for only when it has no apps and none on their
+   * way, as after a search that failed.
    */
   fun onTyped(text: String) {
     val term = text.trim()
-    if (text == lastTyped && (term == _shown.value.foundFor || term == asking)) return
+    val saidAgain = term == lastTyped?.trim()
     lastTyped = text
+    if (saidAgain && (term == _shown.value.foundFor || term == asking)) return
     typed.tryEmit(text)
   }
 
   /**
-   * The apps shown, when the screen is shown again holding another text than it last said: as
-   * after a search made from it and changed on the results. They belong to that other text,
-   * and the screen keeps them out until they are replaced ([shownFor]). Null when the screen
-   * is shown for the first time or with the text it had.
+   * The apps shown, when the screen is shown again holding another text than it last said and
+   * than the one they were found for: as after a search made from it and changed on the
+   * results. They belong to that other text, and the screen keeps them out until they are
+   * replaced ([shownFor]). Null when the screen is shown for the first time, with the text it
+   * had, or with the text of its apps.
    */
-  fun carriedOver(typed: String): TypedApps? =
-    _shown.value.takeIf { lastTyped != null && lastTyped != typed }
+  fun carriedOver(typed: String): TypedApps? = _shown.value.takeIf {
+    lastTyped != null && lastTyped != typed && it.foundFor != typed.trim()
+  }
 }

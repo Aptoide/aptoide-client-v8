@@ -27,8 +27,9 @@ import org.junit.jupiter.api.Test
 import java.io.IOException
 
 // The apps shown while a search is typed: looked for once the typing pauses on three
-// characters or more, only ever those of the text on screen, kept while the next ones are on
-// their way, and none when there are none to show.
+// characters or more, never those of a text typed after the one on screen, kept while the
+// next ones are on their way, saying the text they were found for, and none when there are
+// none to show.
 @ExperimentalCoroutinesApi
 internal class TypedAppsViewModelTest {
 
@@ -341,12 +342,42 @@ internal class TypedAppsViewModelTest {
       viewModel.onTyped("mobi")
       scope.advanceTimeBy(1_000)
       scope.runCurrent()
+      m And "then with a space after it, which is the same search"
+      viewModel.onTyped("mobi ")
+      scope.advanceTimeBy(1_000)
+      scope.runCurrent()
       slow.complete(apps("b"))
       scope.runCurrent()
 
       m Then "it was looked for once, and its app is shown"
       assertEquals(listOf("mobi:3@300"), search.asked)
       assertEquals(listOf("b"), viewModel.shown.value.apps.map { it.packageName })
+    }
+
+  @Test
+  fun `Apps are the screen's own when it is shown again with the text they are for`() =
+    coScenario { scope ->
+      m Given "a search that finds an app for 'mob' and is slow for 'mobi'"
+      val slow = CompletableDeferred<List<App>>()
+      val search =
+        Search(scope, answers = mapOf("mob" to apps("a")), pending = mapOf("mobi" to slow))
+      val viewModel = search.viewModel()
+
+      m When "'mob' is answered and the screen is shown again with a space after it"
+      viewModel.onTyped("mob")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      val carriedWithSpace = viewModel.carriedOver("mob ")
+      m And "'mobi' is on its way when the phone is turned"
+      viewModel.onTyped("mobi")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      val carriedWhenTurned = viewModel.carriedOver("mobi")
+
+      m Then "the apps of 'mob' were carried over neither time: they stay on screen"
+      assertEquals(null, carriedWithSpace)
+      assertEquals(null, carriedWhenTurned)
+      assertEquals(listOf("a"), viewModel.shown.value.apps.map { it.packageName })
     }
 
   private fun apps(vararg packages: String) = packages.map { randomApp.copy(packageName = it) }
