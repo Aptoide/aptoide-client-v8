@@ -8,7 +8,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,9 +34,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import cm.aptoide.pt.aptoide_ui.textformatter.TextFormatter
 import cm.aptoide.pt.extensions.PreviewAll
-import cm.aptoide.pt.extensions.formatDownloads
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.feature_search.presentation.SearchUiState
@@ -46,8 +43,7 @@ import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
-import com.aptoide.android.aptoidegames.drawables.icons.getRatingStar
-import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_PERCENT
+import com.aptoide.android.aptoidegames.feature_apps.presentation.AppFactsLine
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
 import com.aptoide.android.aptoidegames.feature_rtb.data.randomRTBApp
 import com.aptoide.android.aptoidegames.installer.presentation.AppIconWProgress
@@ -62,7 +58,6 @@ import com.aptoide.android.aptoidegames.theme.MatchCardShape
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.theme.RewardBadgeShape
 import com.aptoide.android.aptoidegames.theme.SponsoredResultShape
-import java.util.Locale
 
 // A third of the card's width or so: the art is a strip above the name, not a second screen
 private val MATCH_CARD_ART_HEIGHT = 120.dp
@@ -75,6 +70,8 @@ private val MATCH_CARD_ART_HEIGHT = 120.dp
  *
  * @param top the results with their match taken out: [rememberSearchTop].
  * @param onItemClick a result was clicked: the result and where it was.
+ * @param showsFacts whether the rows below the card state what is known of each result, as
+ *   the facts arm of [searchRows] does: the card and the sponsored row are the same either way.
  */
 @Composable
 internal fun MatchFirstSearchResultsView(
@@ -86,6 +83,7 @@ internal fun MatchFirstSearchResultsView(
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
+  showsFacts: Boolean = false,
 ) {
   val dominant = top.dominant
 
@@ -119,6 +117,7 @@ internal fun MatchFirstSearchResultsView(
         large = false,
         onClick = { onItemClick(app, top.placeOfRest(index)) },
         onInstallStarted = { onItemInstallStarted(app) },
+        showsFacts = showsFacts,
       )
     }
     moreRowItem(
@@ -228,7 +227,7 @@ internal fun DominantMatchCard(
               overflow = TextOverflow.Ellipsis,
             )
           }
-          MatchCardFactsLine(facts = facts)
+          AppFactsLine(facts = facts.line)
         }
       }
       InstallViewShort(
@@ -260,59 +259,6 @@ private fun BestMatchTag(modifier: Modifier = Modifier) {
     maxLines = 1,
     overflow = TextOverflow.Ellipsis,
   )
-}
-
-// A fact that does not fit beside the others goes to the next line: large fonts, long words
-@Composable
-private fun MatchCardFactsLine(facts: MatchCardFacts) {
-  FlowRow(
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-    verticalArrangement = Arrangement.spacedBy(4.dp),
-    itemVerticalAlignment = Alignment.CenterVertically,
-  ) {
-    facts.rating?.let {
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        Image(
-          imageVector = getRatingStar(Palette.GreyLight),
-          contentDescription = null,
-          modifier = Modifier
-            .padding(end = 2.dp)
-            .size(12.dp),
-        )
-        Text(
-          text = String.format(Locale.US, "%.1f", it),
-          style = AGTypography.InputsXS,
-          color = Palette.GreyLight,
-          maxLines = 1,
-        )
-      }
-    }
-    facts.downloads?.let {
-      Text(
-        text = stringResource(R.string.downloads_number_title, it.formatDownloads()),
-        style = AGTypography.InputsXS,
-        color = Palette.GreyLight,
-        maxLines = 1,
-      )
-    }
-    facts.size?.let {
-      Text(
-        text = TextFormatter.formatBytes(it),
-        style = AGTypography.InputsXS,
-        color = Palette.GreyLight,
-        maxLines = 1,
-      )
-    }
-    if (facts.bonus) {
-      Text(
-        text = stringResource(R.string.bonus_tag_percentage, BONUS_PERCENT),
-        style = AGTypography.InputsXS,
-        // The colour of what a user earns, not of the install button: readable in every theme
-        color = Palette.SecondaryAccentText,
-        maxLines = 1,
-      )
-    }
-  }
 }
 
 /**
@@ -428,5 +374,19 @@ private fun DominantMatchCardBarePreview() {
 private fun SearchSponsoredRowPreview() {
   AptoideTheme(darkTheme = isSystemInDarkTheme()) {
     SearchSponsoredRow(rtbApp = randomRTBApp, onClick = {})
+  }
+}
+
+@PreviewAll
+@Composable
+private fun SearchResultItemFactsPreview() {
+  AptoideTheme(darkTheme = isSystemInDarkTheme()) {
+    SearchResultItem(
+      app = randomApp,
+      large = false,
+      onClick = {},
+      onInstallStarted = {},
+      showsFacts = true,
+    )
   }
 }

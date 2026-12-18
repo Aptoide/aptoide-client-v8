@@ -2,8 +2,8 @@ package com.aptoide.android.aptoidegames.search.presentation
 
 import cm.aptoide.pt.feature_apps.data.App
 import com.aptoide.android.aptoidegames.appview.showsDownloads
-import com.aptoide.android.aptoidegames.appview.showsRating
-import com.aptoide.android.aptoidegames.appview.showsSize
+import com.aptoide.android.aptoidegames.feature_apps.presentation.AppFacts
+import com.aptoide.android.aptoidegames.feature_apps.presentation.facts
 import java.text.Normalizer
 
 /** What the top of the results needs to know of a result: its name and its downloads. */
@@ -169,16 +169,22 @@ internal data class MatchCardFacts(
  *
  * @param showsArt whether the card shows art at all: [MATCH_CARD_SHOWS_ART], by brand.
  */
-internal fun App.matchCardFacts(showsArt: Boolean = MATCH_CARD_SHOWS_ART): MatchCardFacts =
-  MatchCardFacts(
-    rating = pRating.avgRating.takeIf { showsRating && it > 0.0 },
-    downloads = pDownloads.takeIf { showsDownloads && it > 0 },
-    size = appSize.takeIf { showsSize && it > 0 },
-    bonus = isAppCoins,
+internal fun App.matchCardFacts(showsArt: Boolean = MATCH_CARD_SHOWS_ART): MatchCardFacts {
+  val facts = facts(withDownloads = true, showsTrusted = false)
+  return MatchCardFacts(
+    rating = facts.rating,
+    downloads = facts.downloads,
+    size = facts.size,
+    bonus = facts.bonus,
     developer = developerName?.trim()?.takeIf { it.isNotEmpty() },
     // A v7 result with no art carries the text "null" for its address
     art = featureGraphic.trim().takeIf { showsArt && it.isNotEmpty() && it != NO_ART },
   )
+}
+
+/** What the card's line under the name states: never the trusted mark. */
+internal val MatchCardFacts.line: AppFacts
+  get() = AppFacts(rating = rating, downloads = downloads, size = size, bonus = bonus)
 
 private const val DOWNLOADS_FACTOR = 10
 private const val NO_ART = "null"

@@ -162,6 +162,17 @@ internal val searchTyping = Experiment(
 )
 
 /**
+ * The line under the name of an ordinary search result: today's rating (rating), or what is
+ * known of the result in one line, its rating, size, bonus and, on Aptoide, whether it is
+ * trusted (facts).
+ */
+internal val searchRows = Experiment(
+  key = "search_rows",
+  arms = listOf("rating", "facts"),
+  control = "rating",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -175,6 +186,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   categorySort,
   homeGenres,
   searchTyping,
+  searchRows,
 )
 
 /**

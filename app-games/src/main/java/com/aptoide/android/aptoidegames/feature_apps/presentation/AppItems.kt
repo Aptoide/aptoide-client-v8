@@ -36,11 +36,18 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
+/**
+ * An app as a row: its icon, its name, the line under it and [installButton].
+ *
+ * @param idle the line under the name while the app is not being downloaded or installed:
+ *   null for its rating, as [ProgressText] says it.
+ */
 @Composable
 fun AppItem(
   modifier: Modifier = Modifier,
   app: App,
   onClick: () -> Unit,
+  idle: (@Composable () -> Unit)? = null,
   installButton: @Composable RowScope.() -> Unit,
 ) {
   Row(
@@ -84,7 +91,7 @@ fun AppItem(
         maxLines = 1,
         color = Palette.White
       )
-      ProgressText(app = app)
+      ProgressText(app = app, idle = idle)
     }
     installButton()
   }
@@ -202,10 +209,18 @@ fun AppItemUpdates(
   }
 }
 
+/**
+ * An app as a large card: its art, then a row of its icon, its name, the line under it and
+ * [installButton].
+ *
+ * @param idle the line under the name while the app is not being downloaded or installed:
+ *   null for its rating, as [ProgressText] says it.
+ */
 @Composable
 fun LargeAppItem(
   app: App,
   onClick: () -> Unit,
+  idle: (@Composable () -> Unit)? = null,
   installButton: @Composable RowScope.() -> Unit,
 ) {
   Column(
@@ -261,7 +276,7 @@ fun LargeAppItem(
           style = AGTypography.DescriptionGames,
           color = Palette.White
         )
-        ProgressText(app = app)
+        ProgressText(app = app, idle = idle)
       }
       installButton()
     }
