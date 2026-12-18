@@ -352,6 +352,7 @@
   <string name="tag_editorial">Éditorial</string>
   <string name="tag_categories">Catégories</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Récompenses</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Vous aimez Roblox ? 🔥</string>
@@ -472,6 +473,7 @@
   <string name="search_sponsored_install">Installer</string>
   <string name="search_sponsored_suggested">Suggestions pour vous 🔥</string>
   <string name="search_sponsored_label">Sponsorisé</string>
+  <string name="search_best_match_label">Meilleur résultat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Plus de jeux installés signifie plus de façons de progresser."</string>
   <string name="gamegenie_companion_game_choice_title">Vos jeux installés</string>

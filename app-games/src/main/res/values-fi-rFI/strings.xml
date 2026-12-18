@@ -352,6 +352,7 @@
   <string name="tag_editorial">Pääkirjoitus</string>
   <string name="tag_categories">Kategoriat</string>
   <string name="tag_bonus">bonusta</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Palkkiot</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Nautitko Robloxista? 🔥</string>
@@ -472,6 +473,7 @@
   <string name="search_sponsored_install">Asenna</string>
   <string name="search_sponsored_suggested">Suositellaan sinulle 🔥</string>
   <string name="search_sponsored_label">Sponsoroitu</string>
+  <string name="search_best_match_label">Paras osuma</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Enemmän asennettuja pelejä tarkoittaa enemmän etenemismahdollisuuksia."</string>
   <string name="gamegenie_companion_game_choice_title">Asennetut pelisi</string>

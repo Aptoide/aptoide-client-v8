@@ -352,6 +352,7 @@
   <string name="tag_editorial">Άρθρα</string>
   <string name="tag_categories">Κατηγορίες</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Μπόνους</string>
   <string name="tag_rewards">Ανταμοιβές</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Σας αρέσει το Roblox; 🔥</string>
@@ -472,6 +473,7 @@
   <string name="search_sponsored_install">Εγκατάσταση</string>
   <string name="search_sponsored_suggested">Προτεινόμενα για εσάς 🔥</string>
   <string name="search_sponsored_label">Χορηγία</string>
+  <string name="search_best_match_label">Καλύτερο αποτέλεσμα</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Περισσότερα εγκατεστημένα παιχνίδια σημαίνουν περισσότερες δυνατότητες προόδου."</string>
   <string name="gamegenie_companion_game_choice_title">Τα εγκατεστημένα παιχνίδια σας</string>

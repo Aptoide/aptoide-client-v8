@@ -341,6 +341,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Kategori</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ganjaran</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -461,6 +462,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Padanan terbaik</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
