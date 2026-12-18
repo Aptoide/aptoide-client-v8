@@ -126,6 +126,7 @@ internal class JustArrivedTest {
     "2026-12-17 12:00:00, 1",
     "2026-12-15 11:00:00, 3",
     "2026-11-18 12:00:00, 30",
+    "2026-11-17 12:00:01, 30",
     "2026-11-17 12:00:00, 31",
     "2025-12-18 12:00:00, 365",
   )
@@ -179,6 +180,18 @@ internal class JustArrivedTest {
     assertEquals(0L, age)
   }
 
+  @Test
+  fun `A date exactly an hour ahead of the phone's clock is still today`() = scenario {
+    m Given "a phone whose clock is a whole hour behind the store's"
+    val added = "2026-12-18 13:00:00"
+
+    m When "the age of an app added just now, by the store, is read"
+    val age = addedDaysAgo(added, now)
+
+    m Then "it is 0 days: the hour is allowed in full"
+    assertEquals(0L, age)
+  }
+
   @ParameterizedTest
   @ValueSource(strings = ["2026-12-18 13:00:01", "2026-12-25 12:00:00"])
   fun `A date in the future has no age`(added: String) = scenario {
@@ -192,7 +205,11 @@ internal class JustArrivedTest {
 
   @ParameterizedTest
   @ValueSource(
-    strings = ["", " ", "yesterday", "2026-12-18", "2026-13-40 00:00:00", "18/12/2026 10:00:00"]
+    strings = [
+      "", " ", "yesterday", "2026-12-18", "2026-13-40 00:00:00", "18/12/2026 10:00:00",
+      // Days no month has: a lenient reader would roll them into a real date
+      "2026-02-30 10:00:00", "2026-04-31 10:00:00",
+    ]
   )
   fun `An unreadable date has no age`(added: String) = scenario {
     m Given "an app with the date '$added'"
