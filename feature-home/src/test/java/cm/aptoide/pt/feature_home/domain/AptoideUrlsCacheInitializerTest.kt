@@ -5,8 +5,10 @@ import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_home.data.WidgetsRepository
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
@@ -93,16 +95,50 @@ internal class AptoideUrlsCacheInitializerTest {
     assertNull(urls["home-top-royale-more"])
   }
 
+  @Test
+  fun `A home that cannot be read leaves the urls of v7 as they are`() = coScenario {
+    // Other screens find their urls of v7 here: what the new services fail is not theirs
+    m Given "a source whose home cannot be read"
+    val source = Source(served = null, failure = IllegalStateException("the service is down"))
+    val initializer = AptoideUrlsCacheInitializer(Widgets(v7Row), notFaked(), source)
+
+    m When "the urls are read"
+    val urls = runCatching { initializer.initialise() }
+
+    m Then "they are those of v7, and nothing failed"
+    assertEquals(
+      "listApps/group=trending/limit=50",
+      urls.getOrNull()?.get("apps-group-trending-more"),
+    )
+  }
+
+  @Test
+  fun `A read that is given up is given up`() = coScenario {
+    m Given "a source whose read is cancelled"
+    val source = Source(served = null, failure = CancellationException("left the screen"))
+    val initializer = AptoideUrlsCacheInitializer(Widgets(v7Row), notFaked(), source)
+
+    m When "the urls are read"
+    val given = runCatching { initializer.initialise() }.exceptionOrNull()
+
+    m Then "the cancellation goes on, instead of passing for a home with nothing to offer"
+    assertInstanceOf(CancellationException::class.java, given)
+  }
+
   private class Widgets(private vararg val widgets: Widget) : WidgetsRepository {
     override suspend fun getStoreWidgets(context: String?, bypassCache: Boolean): List<Widget> =
       widgets.toList()
   }
 
-  private class Source(private val served: List<Bundle>?) : HomeSource {
+  private class Source(
+    private val served: List<Bundle>?,
+    private val failure: Throwable? = null,
+  ) : HomeSource {
     val refreshes = mutableListOf<Boolean>()
 
     override suspend fun bundles(refresh: Boolean): List<Bundle>? {
       refreshes += refresh
+      failure?.let { throw it }
       return served
     }
   }

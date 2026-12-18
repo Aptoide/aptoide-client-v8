@@ -38,9 +38,9 @@ object DeviceApiListUrl {
   private const val CATEGORY = "category"
   private const val LIMIT = "limit"
 
-  // What the service names a collection or a category by: it becomes part of an url here
-  // and of a path there, so nothing else is let through
-  private val SLUG = Regex("[a-z0-9_-]+")
+  // What the service names a collection or a category by, no longer than it lets a name be:
+  // it becomes part of an url here and of a path there, so nothing else is let through
+  private val SLUG = Regex("[a-z0-9_-]{1,64}")
 
   /** The url [list] is kept as, or null when a name in it is not a plain identifier. */
   fun build(list: DeviceApiList): String? = when (list) {

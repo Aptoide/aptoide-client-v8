@@ -71,6 +71,21 @@ internal class DeviceApiCollectionsDataSourceWireTest {
     }
 
   @Test
+  fun `A collection read anew asks the service for a fresh one`() = coScenario { scope ->
+    m Given "a service that holds the collection"
+    server.enqueue(collection("com.a"))
+    server.enqueue(collection("com.a"))
+
+    m When "it is read, and then read anew"
+    dataSource(scope).apps(slug = "top-searched")
+    dataSource(scope).apps(slug = "top-searched", refresh = true)
+
+    m Then "only the second read asks the service to answer past what it keeps ready"
+    val asked = List(2) { server.takeRequest().requestUrl!!.queryParameter("refresh") }
+    assertEquals(listOf(null, "1"), asked)
+  }
+
+  @Test
   fun `A size is passed on when one is asked for`() = coScenario { scope ->
     m Given "a service that holds the collection"
     server.enqueue(collection("com.a"))

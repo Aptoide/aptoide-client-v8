@@ -28,8 +28,15 @@ class DeviceApiCollectionsDataSource(
    * The first apps of the collection [slug], in the curator's order. A collection exists
    * once a curator saves it, so one the catalog does not hold yet reads as empty, like one
    * saved with nothing in it.
+   *
+   * [refresh] is for what the person asked to see again: it makes the service answer past
+   * what it keeps ready.
    */
-  suspend fun apps(slug: String, limit: Int? = null): List<App> = withContext(dispatcher) {
+  suspend fun apps(
+    slug: String,
+    limit: Int? = null,
+    refresh: Boolean = false,
+  ): List<App> = withContext(dispatcher) {
     try {
       deviceApiCall {
         api.getCollection(
@@ -37,6 +44,7 @@ class DeviceApiCollectionsDataSource(
           limit = limit?.coerceIn(1, MAX_PAGE),
           locale = locale(),
           variant = variant.slug,
+          refresh = if (refresh) REFRESH else null,
         )
       }.items.orEmpty().mapNotNull { it.toApp(storeName) }
     } catch (_: DeviceApiException.NotInVariant) {
@@ -47,5 +55,7 @@ class DeviceApiCollectionsDataSource(
   private companion object {
     // The largest page of a collection the service accepts
     const val MAX_PAGE = 100
+
+    const val REFRESH = 1
   }
 }

@@ -37,7 +37,8 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
  * counting every section; so is the second of two sections with one name.
  *
  * A row of apps the service says has more than it shows offers the rest, when the section
- * says where it is: the collection the row is the head of, or the listing a chart is.
+ * says where it is: the collection the row is the head of, or the listing a chart is. The
+ * rest is shown on a screen titled as the row, so a row with no title offers none.
  */
 internal fun List<HomeSection?>.toSectionBundles(storeName: String): List<Bundle> {
   val names = RowNames()
@@ -146,7 +147,7 @@ private fun PromoCardResponse.toBundle(place: Int, storeName: String): Bundle? {
   val leadsTo = target?.toDestination(storeName) ?: return null
   val headline = headline.said().orEmpty()
   return row(
-    name = "card-${kind.value}-$place",
+    name = "$CARD_PREFIX${kind.value}-$place",
     type = kind.toType(),
     title = headline,
     content = BundleContent.Promo(
@@ -186,9 +187,15 @@ private class RowNames {
   fun of(slug: String?, kind: String, place: Int): String =
     slug?.takeIf { it.isARowName() && given.add(it) } ?: "$kind-$place"
 
-  // The app tells a row of ads by the letters "rtb" in its name, and opens no app view from
-  // one: a section must not be taken for such a row because of how a curator named it
-  private fun String.isARowName() = length <= MAX_NAME && matches(NAME) && AD_ROW_MARK !in this
+  // A section must not be taken for something else because of how a curator named it. The
+  // app tells a row of ads by the letters "rtb" in its name, and opens no app view from one;
+  // it tells the offer to see all of a row by the end of its name, and takes that end off to
+  // say where an install came from; and the promo cards are named "card-", by kind and place
+  private fun String.isARowName() = length <= MAX_NAME &&
+    matches(NAME) &&
+    AD_ROW_MARK !in this &&
+    !endsWith(MORE_SUFFIX) &&
+    !startsWith(CARD_PREFIX)
 
   private companion object {
     const val MAX_NAME = 64
@@ -200,7 +207,7 @@ private class RowNames {
 /**
  * A row named [name]. [rest] is the list the row is the head of when it offers to show all
  * of it: the offer is made the way a row of v7 makes it, with the url the list is kept as,
- * and is not made for a list that has no url.
+ * and is not made for a list that has no url, nor by a row with no title.
  */
 private fun row(
   name: String,
@@ -211,7 +218,7 @@ private fun row(
 ) = Bundle(
   title = title.said().orEmpty(),
   actions = listOfNotNull(
-    rest?.let(DeviceApiListUrl::build)?.let { url ->
+    rest?.takeIf { title.said() != null }?.let(DeviceApiListUrl::build)?.let { url ->
       WidgetAction(
         type = WidgetActionType.BUTTON,
         tag = "$WHOLE_HOME_TAG_PREFIX$name$MORE_SUFFIX",
@@ -231,3 +238,6 @@ private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 // What the tag of an offer to see all of a row ends with, which is how a row is found to
 // make one
 private const val MORE_SUFFIX = "-more"
+
+// What the name of every promo card starts with
+private const val CARD_PREFIX = "card-"

@@ -37,7 +37,8 @@ internal class SwitchedAppsListRepository @Inject constructor(
   override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> {
     val addressed = DeviceApiListUrl.parse(url) ?: return v7.getAppsList(url, bypassCache)
     return when (val list = addressed.list) {
-      is DeviceApiList.Collection -> collections.apps(list.slug, addressed.limit)
+      is DeviceApiList.Collection ->
+        collections.apps(list.slug, addressed.limit, refresh = bypassCache)
       is DeviceApiList.Listing -> list.category
         ?.let { category ->
           apps.browse(
@@ -47,7 +48,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
             refresh = bypassCache,
           )
         }
-        ?: apps.chart(sort = list.sort, limit = addressed.limit)
+        ?: apps.chart(sort = list.sort, limit = addressed.limit, refresh = bypassCache)
     }
   }
 

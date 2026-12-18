@@ -83,6 +83,7 @@ internal class DeviceApiListUrlTest {
       "newservices/listApps/sort=trending/category=../admin",
       "newservices/listApps/collection=Top Royale",
       "newservices/listApps/collection=",
+      "newservices/listApps/collection=$TOO_LONG",
       "",
     ]
   )
@@ -96,7 +97,7 @@ internal class DeviceApiListUrlTest {
   }
 
   @ParameterizedTest(name = "a collection named \"{0}\"")
-  @ValueSource(strings = ["", "Top Royale", "a/b", "a=b", "../admin", "top?x=1"])
+  @ValueSource(strings = ["", "Top Royale", "a/b", "a=b", "../admin", "top?x=1", TOO_LONG])
   fun `A collection whose name is more than an identifier has no url`(slug: String) = scenario {
     m Given "a collection named with what could change the meaning of an url or a path"
     m When "its url is written"
@@ -121,3 +122,7 @@ internal class DeviceApiListUrlTest {
       assertNull(oddCategory)
     }
 }
+
+// One letter more than the services let a name have
+private const val SIXTEEN = "aaaaaaaaaaaaaaaa"
+private const val TOO_LONG = SIXTEEN + SIXTEEN + SIXTEEN + SIXTEEN + "a"

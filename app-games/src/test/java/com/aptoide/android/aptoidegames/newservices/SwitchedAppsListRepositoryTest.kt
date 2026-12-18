@@ -375,14 +375,14 @@ internal class SwitchedAppsListRepositoryTest {
       m Given "new services charting an app"
       val world = World(scope, listing = listOf("a.first"))
 
-      m When "the url of a chart of the catalog is read, and then one of a category, anew"
+      m When "the url of a chart of the catalog is read, and then one of a category"
       val ofCatalog = world.repository.getAppsList(
         url = "newservices/listApps/sort=trending/limit=50",
         bypassCache = false,
       )
       world.repository.getAppsList(
         url = "newservices/listApps/sort=downloads/category=action/limit=50",
-        bypassCache = true,
+        bypassCache = false,
       )
 
       m Then "each was asked for by its sort, and the second within its category"
@@ -394,11 +394,29 @@ internal class SwitchedAppsListRepositoryTest {
         ),
         world.catalog.listings,
       )
-      m And "only the one read anew asked the service for a fresh answer"
-      assertEquals(listOf(null, 1), world.catalog.refreshes)
+      m And "neither asked the service for a fresh answer"
+      assertEquals(listOf<Int?>(null, null), world.catalog.refreshes)
       m And "v7 is not asked"
       assertTrue(world.v7.calls.isEmpty())
     }
+
+  @Test
+  fun `The rest of a row read anew asks the service for a fresh answer`() = coScenario { scope ->
+    // After the person asks for the home anew, what its rows offer is read anew once too
+    m Given "new services with a collection and a chart"
+    val world = World(scope, listing = listOf("a.first"), collection = listOf("a.first"))
+
+    m When "the rest of a collection, of a chart and of a chart of a category are read anew"
+    listOf(
+      "newservices/listApps/collection=top-royale/limit=50",
+      "newservices/listApps/sort=trending/limit=50",
+      "newservices/listApps/sort=downloads/category=action/limit=50",
+    ).forEach { world.repository.getAppsList(url = it, bypassCache = true) }
+
+    m Then "each asked the service to answer past what it keeps ready"
+    assertEquals(listOf<Int?>(1), world.collections.refreshes)
+    assertEquals(listOf<Int?>(1, 1), world.catalog.refreshes)
+  }
 
   @Test
   fun `The rest of a row is the new services' whatever the lists' own switches say`() =
@@ -571,6 +589,7 @@ internal class SwitchedAppsListRepositoryTest {
 
   private class Collections(private val held: List<String>) : CollectionsApi {
     val asked = mutableListOf<Asked>()
+    val refreshes = mutableListOf<Int?>()
 
     override suspend fun getCollection(
       slug: String,
@@ -582,6 +601,7 @@ internal class SwitchedAppsListRepositoryTest {
       refresh: Int?,
     ): CollectionResponse {
       asked += Asked(slug, limit, variant)
+      refreshes += refresh
       return CollectionResponse(
         slug = slug,
         items = held.map { AppSummaryResponse(packageName = it, name = it) },

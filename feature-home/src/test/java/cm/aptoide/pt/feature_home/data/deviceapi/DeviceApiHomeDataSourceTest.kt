@@ -333,6 +333,10 @@ internal class DeviceApiHomeDataSourceTest {
       "top/royale",
       // The app tells its ad rows by these three letters in a name
       "heartbeat",
+      // What an offer to see all of a row ends with: the row "best" offers "best-more"
+      "best-more",
+      // What the promo cards are named by
+      "card-news-1",
       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     ]
   )
@@ -459,6 +463,10 @@ internal class DeviceApiHomeDataSourceTest {
           HomeSection.AppCollection(collection.copy(collectionSlug = "top")),
           HomeSection.AppCollection(collection.copy(hasMore = true)),
           HomeSection.AppCollection(collection.copy(collectionSlug = "Top 10", hasMore = true)),
+          // To see all of a row is a screen titled as the row: one with no title has none
+          HomeSection.AppCollection(
+            collection.copy(title = "  ", collectionSlug = "top", hasMore = true)
+          ),
           HomeSection.TopChart(chart.copy(hasMore = true)),
           HomeSection.TopChart(chart.copy(listing = ChartListingResponse(), hasMore = true)),
           HomeSection.TopChart(
@@ -477,7 +485,7 @@ internal class DeviceApiHomeDataSourceTest {
       val rows = dataSource(service, scope).home(refresh = false)
 
       m Then "every row is there, and none offers to see all"
-      assertEquals(8, rows.size)
+      assertEquals(9, rows.size)
       assertTrue(rows.all { it.actions.isEmpty() && !it.hasAppsListMoreAction })
     }
 

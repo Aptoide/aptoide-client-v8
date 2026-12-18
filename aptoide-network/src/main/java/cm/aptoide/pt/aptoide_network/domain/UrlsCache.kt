@@ -2,6 +2,7 @@ package cm.aptoide.pt.aptoide_network.domain
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -13,8 +14,9 @@ class UrlsCache @Inject constructor(
   private val cached = mutableMapOf<String, String>()
 
   // Urls another source than the initializer's gave. They are kept apart, so that holding
-  // them does not pass for the cache having read the initializer's
-  private val added = mutableMapOf<String, String>()
+  // them does not pass for the cache having read the initializer's. They are added at every
+  // read of a home, while [invalidate] may be going through them on another thread
+  private val added = ConcurrentHashMap<String, String>()
   private val mutex = Mutex()
 
   fun isInvalid(id: String): Boolean = invalidated.remove(id)
