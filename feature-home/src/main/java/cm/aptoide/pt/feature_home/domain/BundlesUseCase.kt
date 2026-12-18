@@ -18,11 +18,17 @@ class BundlesUseCase @Inject constructor(
    * The rows of the home, or of the part of it [context] names. A build with a
    * [source][HomeSource] of whole homes is answered by it when it serves the home, and by
    * the rows of v7 otherwise. [refresh] is true when the person asked for the home anew.
+   *
+   * What a row offers more of is kept in the urls cache under the tag of the offer, where
+   * the screen that shows it looks for it.
    */
   suspend fun getHomeBundles(context: String? = null, refresh: Boolean = false): List<Bundle> {
     // A part of a home is something only v7 has
     if (context == null) {
-      homeSource.orElse(null)?.bundles(refresh)?.let { return it }
+      homeSource.orElse(null)?.bundles(refresh)?.let { rows ->
+        urlsCache.add(rows.actionsUrls)
+        return rows
+      }
     }
     return widgetsRepository.getStoreWidgets(
       context = context,
@@ -126,6 +132,10 @@ class BundlesUseCase @Inject constructor(
     const val WIDGETS_TAG = "widgets"
   }
 }
+
+/** What these rows offer more of: the url of each offer, by its tag. */
+val List<Bundle>.actionsUrls: Map<String, String>
+  get() = flatMap { it.actions.tagsUrls }.toMap()
 
 val List<Widget>.tagsUrls: Map<String, String>
   get() = map { widget ->

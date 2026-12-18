@@ -144,6 +144,20 @@ internal class DeviceApiAppsDataSourceTest {
   }
 
   @Test
+  fun `A chart read anew asks the service for a fresh one`() = coScenario { scope ->
+    m Given "a data source"
+    val service = FakeAppsService()
+    val dataSource = dataSource(service, scope)
+
+    m When "the chart is read, and then read anew"
+    dataSource.chart(sort = "trending")
+    dataSource.chart(sort = "trending", refresh = true)
+
+    m Then "only the second read sends the refresh flag"
+    assertEquals(listOf<Int?>(null, 1), service.listingCalls.map { it.refresh })
+  }
+
+  @Test
   fun `A page size above what the service accepts is capped`() = coScenario { scope ->
     m Given "a data source"
     val service = FakeAppsService()

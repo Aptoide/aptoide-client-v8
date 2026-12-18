@@ -5,6 +5,9 @@ import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiList
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -13,6 +16,10 @@ import javax.inject.Singleton
  * on every read. Two lists have an address in the new services: the chart of the catalog,
  * and the apps of a category, which come a page at a time to a screen that asks for pages.
  * Each has its own switch.
+ *
+ * A third is theirs without a switch: the rest of a row of their home, which the row offers
+ * by an [url of theirs][DeviceApiListUrl]. Such an url exists only where their home was
+ * shown, and what it names is read where the row said or nowhere.
  *
  * Everything else is addressed the v7 way - an url of the v7 home, a list of packages, the
  * AppCoins charts - and is v7's until what addresses it moves.
@@ -23,11 +30,27 @@ import javax.inject.Singleton
 internal class SwitchedAppsListRepository @Inject constructor(
   @V7Backend private val v7: AppsListRepository,
   private val apps: DeviceApiAppsDataSource,
+  private val collections: DeviceApiCollectionsDataSource,
   private val surfaces: SurfaceBackend,
 ) : AppsListRepository {
 
-  override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> =
-    v7.getAppsList(url, bypassCache)
+  override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> {
+    val addressed = DeviceApiListUrl.parse(url) ?: return v7.getAppsList(url, bypassCache)
+    return when (val list = addressed.list) {
+      is DeviceApiList.Collection ->
+        collections.apps(list.slug, addressed.limit, refresh = bypassCache)
+      is DeviceApiList.Listing -> list.category
+        ?.let { category ->
+          apps.browse(
+            category = category,
+            sort = list.sort,
+            limit = addressed.limit,
+            refresh = bypassCache,
+          )
+        }
+        ?: apps.chart(sort = list.sort, limit = addressed.limit, refresh = bypassCache)
+    }
+  }
 
   override suspend fun getRecommended(path: String): List<App> = v7.getRecommended(path)
 
