@@ -25,7 +25,6 @@ import com.aptoide.android.aptoidegames.drawables.icons.getTrustedIcon
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
-import java.util.Locale
 
 // The icons of the line are as tall as its text, so that a line is as tall with them as without
 private val LINE_ICON_SIZE = 12.dp
@@ -64,7 +63,8 @@ internal fun AppFactsLine(
             .size(LINE_ICON_SIZE),
         )
         Text(
-          text = String.format(Locale.US, "%.1f", it),
+          // As every rating line of the app writes it: one decimal, in the phone's language
+          text = TextFormatter.formatDecimal(it),
           style = AGTypography.InputsXS,
           color = Palette.GreyLight,
           maxLines = 1,
@@ -123,7 +123,8 @@ fun TrustedMark(
     Text(
       text = stringResource(R.string.trusted_badge),
       color = Palette.Green,
-      style = AGTypography.InputsXS
+      style = AGTypography.InputsXS,
+      maxLines = 1,
     )
   }
 }

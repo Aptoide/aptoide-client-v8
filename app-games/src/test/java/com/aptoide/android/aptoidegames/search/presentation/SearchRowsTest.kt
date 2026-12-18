@@ -40,31 +40,39 @@ internal class SearchRowsTest {
 
   @Test
   fun `A row states the rating only when there is an average above zero`() = scenario {
-    m Given "a rated result, a v7 result nobody rated, and a new services result with none"
+    m Given "rated results of both services, and results with no average of both"
     val apps = listOf(
       rated(average = 4.3, votes = 120),
       rated(average = 0.0, votes = 0),
+      // Votes that average nothing state nothing: the rule is the average, not the votes
+      rated(average = 0.0, votes = 5),
       emptyApp.copy(origin = AppOrigin.DEVICE_API),
+      rated(average = 4.0, votes = 3).copy(origin = AppOrigin.DEVICE_API),
     )
 
     m When "the facts of each row are read"
     val ratings = apps.map { it.searchRowFacts(showsTrusted = true).rating }
 
-    m Then "only the rated one states it: never a dash or a zero"
-    assertEquals(listOf(4.3, null, null), ratings)
+    m Then "only the ones with an average state it: never a dash or a zero"
+    assertEquals(listOf(4.3, null, null, null, 4.0), ratings)
   }
 
   @Test
   fun `A row states the size only when it is above zero`() = scenario {
-    m Given "a result of 210 MB and one whose size is not known"
-    val sized = emptyApp.copy(file = emptyFile.copy(size = 210_000_000L))
-    val unsized = emptyApp.copy(origin = AppOrigin.DEVICE_API)
+    m Given "results of 210 MB and results of no known size, of both services"
+    val apps = listOf(
+      emptyApp.copy(file = emptyFile.copy(size = 210_000_000L)),
+      // A v7 result always "shows" its size: one of zero bytes must still state none
+      emptyApp.copy(file = emptyFile.copy(size = 0L)),
+      emptyApp.copy(origin = AppOrigin.DEVICE_API),
+      emptyApp.copy(origin = AppOrigin.DEVICE_API, file = emptyFile.copy(size = 210_000_000L)),
+    )
 
     m When "the facts of each row are read"
-    val sizes = listOf(sized, unsized).map { it.searchRowFacts(showsTrusted = true).size }
+    val sizes = apps.map { it.searchRowFacts(showsTrusted = true).size }
 
-    m Then "only the first states its size"
-    assertEquals(listOf(210_000_000L, null), sizes)
+    m Then "only the sized ones state their size"
+    assertEquals(listOf(210_000_000L, null, null, 210_000_000L), sizes)
   }
 
   @Test
@@ -153,5 +161,21 @@ internal class SearchRowsTest {
     m Then "the click's context and the route name both arms, the outer first, once each"
     assertEquals("search_rows:facts,search_top:match_first", inner)
     assertEquals(inner, arrived)
+  }
+
+  @Test
+  fun `A result opened from one of the two experiments names that one alone`() = scenario {
+    m Given "a user in the rows' experiment only, and one in the top's only"
+    val rowsOnly = null.withExperimentTag(searchRows.tag("facts"))
+    val topOnly = null.withExperimentTag(searchTop.tag("match_first"))
+
+    m When "each opens a result"
+    val routes = listOf(rowsOnly, topOnly).map { "app/com.roblox.client".withExperiment(it) }
+    val arrived = routes.map {
+      URLDecoder.decode(it.substringAfter("abTest="), Charsets.UTF_8.name())
+    }
+
+    m Then "each route names the one experiment its user is in"
+    assertEquals(listOf("search_rows:facts", "search_top:match_first"), arrived)
   }
 }
