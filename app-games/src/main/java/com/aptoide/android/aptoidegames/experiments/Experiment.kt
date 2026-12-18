@@ -97,10 +97,23 @@ internal val homeJustArrived = Experiment(
 )
 
 /**
+ * The Editorial row of the home: today's sideways cards against one card as wide as the
+ * screen, with the app its article is about and that app's Install button under it.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeEditorial = Experiment(
+  key = "home_editorial",
+  arms = listOf("cards", "app_card"),
+  control = "cards",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = listOf(topCharts, homeGenres, homeJustArrived)
+internal val declaredExperiments: List<Experiment> =
+  listOf(topCharts, homeGenres, homeJustArrived, homeEditorial)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per
