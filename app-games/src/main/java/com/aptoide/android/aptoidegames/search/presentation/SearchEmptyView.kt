@@ -148,11 +148,24 @@ private fun rememberTrendingListState(landed: Boolean): LazyListState {
       // Nothing kept, nothing to give back: a list its user already moved, while the lines
       // were on their way, is left alone
       if (keptIndex != 0 || keptOffset != 0) state.scrollToItem(keptIndex, keptOffset)
-      snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
-        .collect { (index, offset) ->
+      // Only the place the user's own scrolling leaves the list in. The list also moves when
+      // the screen grows for a moment on the way to another one, the bottom bar hiding, and a
+      // list near its end is then pulled down: that is no place to come back to
+      var scrolling = false
+      snapshotFlow {
+        Triple(
+          state.firstVisibleItemIndex,
+          state.firstVisibleItemScrollOffset,
+          state.isScrollInProgress,
+        )
+      }.collect { (index, offset, inProgress) ->
+        // The last move of a scroll can land with the news that it ended
+        if (inProgress || scrolling) {
           keptIndex = index
           keptOffset = offset
         }
+        scrolling = inProgress
+      }
     }
   }
   return state
