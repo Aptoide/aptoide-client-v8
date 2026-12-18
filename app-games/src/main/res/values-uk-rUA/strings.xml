@@ -143,6 +143,9 @@
   <string name="search_suggested_title">Рекомендовані запити</string>
   <string name="search_recent_title">Нещодавні запити</string>
   <string name="search_popular_title">Популярні запити</string>
+  <string name="search_popular_now_title">Популярне зараз</string>
+  <string name="search_browse_title">Огляд за жанрами</string>
+  <string name="search_typing_apps_title">Ігри</string>
   <string name="search_bar_label">Пошук ігор...</string>
   <string name="search_empty_body">На жаль, немає результатів для \"%s\".\nСпробуйте використати інші слова!</string>
   <!-- Install -->
@@ -649,4 +652,20 @@
   <string name="play_and_earn_rewards_install_play_title">Встановлюйте ігри. Грайте в улюблену.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Увійдіть, щоб ми знали, куди надіслати ваші <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Натисніть, щоб зібрати</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Приховано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Приховано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Приховано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Приховано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Показано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Показано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Показано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Показати</string>
+  <string name="top_charts_installed_hide">Сховати</string>
+  <string name="top_charts_filter_all">Усі</string>
+  <string name="top_charts_all_installed_body">Усе з цього списку вже є на телефоні</string>
 </resources>

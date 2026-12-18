@@ -142,6 +142,9 @@
   <string name="search_suggested_title">Predložena pretraga</string>
   <string name="search_recent_title">Nedavna pretraga</string>
   <string name="search_popular_title">Popularna pretraga</string>
+  <string name="search_popular_now_title">Popularno sada</string>
+  <string name="search_browse_title">Pregledaj po žanru</string>
+  <string name="search_typing_apps_title">Igre</string>
   <string name="search_bar_label">Pretraga igara...</string>
   <string name="search_empty_body">Ups, nema rezultata za \"%s\".\nPokušajte sa drugim rečima!</string>
   <!-- Install -->
@@ -634,4 +637,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instalirajte igre. Igrajte omiljenu.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Prijavite se da znamo gde da pošaljemo vaše <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Dodirnite za preuzimanje</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Sakriveno: %s igra (već na telefonu)</item>
+    <item quantity="few">Sakriveno: %s igre (već na telefonu)</item>
+    <item quantity="other">Sakriveno: %s igara (već na telefonu)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Prikazano: %s igra (već na telefonu)</item>
+    <item quantity="few">Prikazano: %s igre (već na telefonu)</item>
+    <item quantity="other">Prikazano: %s igara (već na telefonu)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Prikaži</string>
+  <string name="top_charts_installed_hide">Sakrij</string>
+  <string name="top_charts_filter_all">Sve</string>
+  <string name="top_charts_all_installed_body">Sve sa ove liste je već na telefonu</string>
 </resources>

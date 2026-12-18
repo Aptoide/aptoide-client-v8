@@ -22,4 +22,21 @@
   <string name="play_and_earn_rewards_paused_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide. Награды этой кампании начнутся, когда он подтвердит вашу установку, обычно через несколько минут после первого запуска игры.\n\nНе удаляйте игру и играйте как обычно. Всё, что вы делаете в игре во время ожидания, будет засчитано после подтверждения установки.</string>
   <string name="play_and_earn_not_eligible_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide, и решает, какие из них подходят. Установки, отмеченные его проверками безопасности, например с эмуляторов или автоматизированных инструментов, не засчитываются в кампании.\n\nДругие игры Play &amp; Earn могут быть по-прежнему доступны вам.</string>
   <string name="appview_about_title">Об этом приложении</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Скрыто: %s приложение (уже на вашем телефоне)</item>
+    <item quantity="few">Скрыто: %s приложения (уже на вашем телефоне)</item>
+    <item quantity="many">Скрыто: %s приложений (уже на вашем телефоне)</item>
+    <item quantity="other">Скрыто: %s приложения (уже на вашем телефоне)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s приложение (уже на вашем телефоне)</item>
+    <item quantity="few">Показано: %s приложения (уже на вашем телефоне)</item>
+    <item quantity="many">Показано: %s приложений (уже на вашем телефоне)</item>
+    <item quantity="other">Показано: %s приложения (уже на вашем телефоне)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Приложения</string>
+  <string name="top_charts_filter_games">Игры</string>
+  <string name="search_browse_title">Обзор по категориям</string>
+  <string name="search_typing_apps_title">Приложения</string>
 </resources>

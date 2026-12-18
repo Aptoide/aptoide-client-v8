@@ -15,3 +15,9 @@ internal val RewardBadgeShape: Shape = RoundedCornerShape(8.dp)
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RoundedCornerShape(percent = 50)
+
+/** Shape of a chip that filters a list, same brand rule as the buttons. */
+internal val ChipShape: Shape = RoundedCornerShape(percent = 50)
+
+/** Shape of a card that holds an app, as on the Top Charts podium. */
+internal val CardShape: Shape = RoundedCornerShape(16.dp)

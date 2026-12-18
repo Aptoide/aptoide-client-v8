@@ -32,7 +32,6 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiStateProvider
-import cm.aptoide.pt.feature_apps.presentation.appsBySortType
 import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListCard
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListPlan
@@ -61,38 +60,27 @@ import kotlin.random.Random
 import kotlin.random.nextInt
 
 @Composable
-fun TopChartsView(
-  sort: String?,
-  navigate: (String) -> Unit
-) {
-  val (uiState, reload) = appsBySortType(sort = sort ?: "pdownloads")
-
-  TopChartsViewContent(
-    uiState = uiState,
-    navigate = navigate,
-    reload = reload
-  )
-}
-
-@Composable
 fun TopChartsViewContent(
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  reload: () -> Unit
+  reload: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   when (uiState) {
-    AppsListUiState.Loading -> LoadingView()
-    AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = reload)
-    AppsListUiState.Error -> GenericErrorView(reload)
+    AppsListUiState.Loading -> LoadingView(modifier = modifier)
+    AppsListUiState.NoConnection -> NoConnectionView(onRetryClick = reload, modifier = modifier)
+    AppsListUiState.Error -> GenericErrorView(reload, modifier = modifier)
     AppsListUiState.Empty -> TopChartsList(
       apps = emptyList(),
       navigate = navigate,
+      modifier = modifier,
     )
 
     is AppsListUiState.Idle -> TopChartsList(
       apps = uiState.apps,
       navigate = navigate,
       nativeAd = rememberTopChartsNativeAd(),
+      modifier = modifier,
     )
   }
 }
@@ -101,6 +89,7 @@ fun TopChartsViewContent(
 fun TopChartsList(
   apps: List<App>,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   nativeAd: TopChartsNativeAdViewModel? = null,
 ) {
   val analyticsContext = AnalyticsContext.current
@@ -119,7 +108,7 @@ fun TopChartsList(
 
   LazyColumn(
     state = listState,
-    modifier = Modifier
+    modifier = modifier
       .semantics { collectionInfo = CollectionInfo(apps.size, 1) }
       .wrapContentSize(Alignment.TopCenter),
     verticalArrangement = Arrangement.spacedBy(32.dp),

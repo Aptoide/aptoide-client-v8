@@ -18,27 +18,26 @@ class SearchRetrofitService @Inject constructor(
 ) :
   RemoteSearchRepository {
 
-  override suspend fun searchApp(keyword: String): Response<BaseV7DataListResponse<AppJSON>> {
-    return if (searchStoreManager.shouldAddStore()) {
-      searchAppRetrofitService.searchApp(
-        query = keyword,
-        limit = searchStoreManager.searchResultLimit(),
-        storeName = searchStoreManager.getStore()
-      )
-    } else {
-      searchAppRetrofitService.searchApp(
-        query = keyword,
-        limit = searchStoreManager.searchResultLimit(),
-        storeName = null
-      )
-    }
-  }
+  override suspend fun searchApp(keyword: String): Response<BaseV7DataListResponse<AppJSON>> =
+    searchApp(keyword, searchStoreManager.searchResultLimit())
+
+  override suspend fun searchApp(
+    keyword: String,
+    limit: Int,
+  ): Response<BaseV7DataListResponse<AppJSON>> = searchAppRetrofitService.searchApp(
+    query = keyword,
+    limit = limit,
+    storeName = if (searchStoreManager.shouldAddStore()) searchStoreManager.getStore() else null
+  )
 
   override suspend fun getTopSearchedApps(): Response<BaseV7DataListResponse<AppJSON>> {
     return searchAppRetrofitService.getPopularSearch(
       if (searchStoreManager.shouldAddStore()) searchStoreManager.getStore() else null
     )
   }
+
+  override suspend fun getPopularApps(): Response<BaseV7DataListResponse<AppJSON>> =
+    searchAppRetrofitService.getPopularSearch(searchStoreManager.getStore())
 
   interface SearchAppRetrofitService {
     @GET("listSearchApps")

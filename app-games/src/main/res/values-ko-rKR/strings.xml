@@ -140,6 +140,9 @@
   <string name="search_suggested_title">추천 검색</string>
   <string name="search_recent_title">최근 검색</string>
   <string name="search_popular_title">인기 검색</string>
+  <string name="search_popular_now_title">지금 인기</string>
+  <string name="search_browse_title">장르별 둘러보기</string>
+  <string name="search_typing_apps_title">게임</string>
   <string name="search_bar_label">게임 검색...</string>
   <string name="search_empty_body">앗, \"%s\"에 대한 결과가 없습니다.\n다른 단어로 해보세요!</string>
   <!-- Install -->
@@ -604,4 +607,14 @@
   <string name="appview_review_form_sent_message">리뷰를 보냈습니다.</string>
   <string name="appview_review_form_load_failed_body">이미 리뷰를 작성했는지 확인하지 못했습니다. 다시 시도해 주세요.</string>
   <string name="appview_review_form_failure_daily_limit_body">오늘의 리뷰 한도에 도달했습니다. 내일 다시 시도해 주세요.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 숨김</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 표시 중</item>
+  </plurals>
+  <string name="top_charts_installed_show">표시</string>
+  <string name="top_charts_installed_hide">숨기기</string>
+  <string name="top_charts_filter_all">전체</string>
+  <string name="top_charts_all_installed_body">이 차트의 모든 항목이 이미 휴대폰에 있습니다</string>
 </resources>
