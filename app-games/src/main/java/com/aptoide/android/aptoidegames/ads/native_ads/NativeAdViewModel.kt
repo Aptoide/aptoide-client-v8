@@ -195,8 +195,10 @@ fun rememberAppDetailBottomNativeAd(): AppDetailBottomNativeAdViewModel = hiltVi
 @Composable
 fun rememberSearchNativeAd(): SearchNativeAdViewModel = hiltViewModel()
 
+/** The ad of a category's list: one for the screen, or one for each [key] the screen gives. */
 @Composable
-fun rememberCategoryListNativeAd(): CategoryListNativeAdViewModel = hiltViewModel()
+fun rememberCategoryListNativeAd(key: String? = null): CategoryListNativeAdViewModel =
+  hiltViewModel(key = key)
 
 @Composable
 fun rememberTopChartsNativeAd(): TopChartsNativeAdViewModel = hiltViewModel()

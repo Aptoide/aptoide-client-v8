@@ -30,6 +30,13 @@
   <string name="my_games_empty">Nem találtunk az eszközödön telepített játékokat!</string>
   <string name="my_games_progress_message">A játékaid rendezése</string>
   <string name="empty_category_body">Nincs app ebben a kategóriában... Még!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s játék</item>
+    <item quantity="other">%s játék</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Új</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Kapj értesítéseket!</string>
   <string name="notification_preparing_title">Előkészítés</string>
@@ -619,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">Telepíts játékokat. Játssz a kedvenceddel.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Jelentkezz be, hogy tudjuk, hová küldjük a(z) <1>%1$s</1> jutalmadat.]]></string>
   <string name="play_and_earn_tap_to_collect">Koppints a begyűjtéshez</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Megjelenítés</string>
+  <string name="top_charts_installed_hide">Elrejtés</string>
+  <string name="top_charts_filter_all">Összes</string>
+  <string name="top_charts_all_installed_body">A lista minden eleme már a telefonodon van</string>
 </resources>

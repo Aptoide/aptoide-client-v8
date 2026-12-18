@@ -30,6 +30,13 @@
   <string name="my_games_empty">Emme löytäneet laitteeseesi asennettuja pelejä!</string>
   <string name="my_games_progress_message">Pelien järjestäminen</string>
   <string name="empty_category_body">Tässä kategoriassa ei ole sovelluksia... Vielä!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s peli</item>
+    <item quantity="other">%s peliä</item>
+  </plurals>
+  <string name="category_sort_top">Suosituimmat</string>
+  <string name="category_sort_new">Uudet</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Saat ilmoituksen!</string>
   <string name="notification_preparing_title">Valmistelu</string>
@@ -619,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">Asenna pelejä. Pelaa suosikkiasi.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Kirjaudu sisään, jotta tiedämme minne lähettää <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Napauta kerätäksesi</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Piilotettu: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Piilotettu: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Näytetään: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Näytetään: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Näytä</string>
+  <string name="top_charts_installed_hide">Piilota</string>
+  <string name="top_charts_filter_all">Kaikki</string>
+  <string name="top_charts_all_installed_body">Kaikki tämän listan sisältö on jo puhelimessasi</string>
 </resources>

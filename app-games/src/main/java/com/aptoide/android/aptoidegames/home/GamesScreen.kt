@@ -13,18 +13,29 @@ import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_apps.presentation.appsBySortType
 import cm.aptoide.pt.feature_categories.presentation.rememberAllCategories
 import com.aptoide.android.aptoidegames.analytics.presentation.InitialAnalyticsMeta
+import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsHomeTab
 import com.aptoide.android.aptoidegames.categories.presentation.AllCategoriesView
+import com.aptoide.android.aptoidegames.categories.presentation.CATEGORIES_SURFACE
+import com.aptoide.android.aptoidegames.categories.presentation.TWO_COLUMNS
+import com.aptoide.android.aptoidegames.categories.presentation.TwoColumnsCategoriesView
 import com.aptoide.android.aptoidegames.editorial.SeeMoreEditorialsContent
 import com.aptoide.android.aptoidegames.editorial.rememberEditorialListState
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.browseCategories
+import com.aptoide.android.aptoidegames.experiments.topCharts
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_SORT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MoreBonusBundleView
+import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PlayAndEarnRewardsScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
 
 const val gamesRoute = "games"
 const val INITIAL_HOME_TAB_PARAM = "initialHomeTab"
+
+// The order Top Charts is read in when the tab's config names none
+private const val DEFAULT_TOP_CHARTS_SORT = "pdownloads"
 
 /**
  * The route home is registered with. The graph starts at the bare [gamesRoute], which resolves
@@ -126,7 +137,7 @@ private fun GamesScreenTabView(
     when (currentTab) {
       HomeTab.ForYou -> BundlesScreen(navigate = navigateTo)
 
-      is HomeTab.TopCharts -> TopChartsView(sort = currentTab.sort, navigate = navigateTo)
+      is HomeTab.TopCharts -> TopChartsTabView(sort = currentTab.sort, navigate = navigateTo)
 
       HomeTab.Bonus -> AppCoinsTabView(navigateTo)
 
@@ -135,6 +146,52 @@ private fun GamesScreenTabView(
       HomeTab.Categories -> CategoriesTabView(navigateTo)
 
       HomeTab.Rewards -> PlayAndEarnRewardsScreen(navigateTo)
+    }
+  }
+}
+
+/**
+ * Top Charts under its own placement name, so that a download that starts here says so, and
+ * in the arm of [topCharts] this user sees.
+ */
+@Composable
+private fun TopChartsTabView(
+  sort: String?,
+  navigate: (String) -> Unit,
+) {
+  val chartSort = sort ?: DEFAULT_TOP_CHARTS_SORT
+  // Read before the arm is known, so that the chart is on its way while the arm is decided
+  val (uiState, reload) = appsBySortType(sort = chartSort)
+
+  WithUTM(
+    content = TOP_CHARTS_UTM_CONTENT,
+    navigate = navigate,
+  ) { navigateWithUtm ->
+    OverrideAnalyticsBundleMeta(
+      bundleMeta = TOP_CHARTS_META,
+      navigate = navigateWithUtm,
+    ) { navigateNamed ->
+      ExperimentSlot(
+        experiment = topCharts,
+        surface = TOP_CHARTS_SURFACE,
+        navigate = navigateNamed,
+        placeholder = { LoadingView() },
+      ) { arm, navigateTo, seen ->
+        when (arm) {
+          PODIUM -> PodiumTopChartsView(
+            sort = chartSort,
+            navigate = navigateTo,
+            modifier = seen,
+          )
+
+          else -> TopChartsViewContent(
+            uiState = uiState,
+            navigate = navigateTo,
+            reload = reload,
+            modifier = seen,
+          )
+        }
+      }
     }
   }
 }
@@ -172,9 +229,26 @@ private fun EditorialTabView(navigate: (String) -> Unit) {
 private fun CategoriesTabView(navigate: (String) -> Unit) {
   val (uiState, reload) = rememberAllCategories()
 
-  AllCategoriesView(
-    uiState = uiState,
+  ExperimentSlot(
+    experiment = browseCategories,
+    surface = CATEGORIES_SURFACE,
     navigate = navigate,
-    onError = reload
-  )
+    placeholder = { LoadingView() },
+  ) { arm, navigateTo, seen ->
+    when (arm) {
+      TWO_COLUMNS -> TwoColumnsCategoriesView(
+        uiState = uiState,
+        onError = reload,
+        navigate = navigateTo,
+        modifier = seen,
+      )
+
+      else -> AllCategoriesView(
+        uiState = uiState,
+        navigate = navigateTo,
+        onError = reload,
+        modifier = seen,
+      )
+    }
+  }
 }

@@ -30,6 +30,13 @@
   <string name="my_games_empty">We couldn\'t find any games installed on your device!</string>
   <string name="my_games_progress_message">Organizing your games</string>
   <string name="empty_category_body">There\'re no apps in this category... Yet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s game</item>
+    <item quantity="other">%s games</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">New</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>
@@ -676,4 +683,16 @@
   <string name="appview_review_form_sent_message">Your review was sent.</string>
   <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>
   <string name="appview_review_form_failure_daily_limit_body">You\'ve reached today\'s limit of reviews. Please try again tomorrow.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Hiding %s game already on your phone</item>
+    <item quantity="other">Hiding %s games already on your phone</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Showing %s game already on your phone</item>
+    <item quantity="other">Showing %s games already on your phone</item>
+  </plurals>
+  <string name="top_charts_installed_show">Show</string>
+  <string name="top_charts_installed_hide">Hide</string>
+  <string name="top_charts_filter_all">All</string>
+  <string name="top_charts_all_installed_body">Everything in this chart is already on your phone</string>
 </resources>

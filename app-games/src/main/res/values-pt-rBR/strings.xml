@@ -30,6 +30,14 @@
   <string name="my_games_empty">Não encontramos nenhum jogo instalado em seu dispositivo!</string>
   <string name="my_games_progress_message">Organizando seus jogos</string>
   <string name="empty_category_body">Não há apps nesta categoria... ainda!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s jogo</item>
+    <item quantity="many">%s de jogos</item>
+    <item quantity="other">%s jogos</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Novos</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Receba notificações!</string>
   <string name="notification_preparing_title">Preparando</string>
@@ -619,4 +627,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instale Jogos. Jogue seu favorito.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Faça login para sabermos onde enviar seus <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Toque para Coletar</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ocultando %s jogo que você já tem no celular</item>
+    <item quantity="many">Ocultando %s de jogos que você já tem no celular</item>
+    <item quantity="other">Ocultando %s jogos que você já tem no celular</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Mostrando %s jogo que você já tem no celular</item>
+    <item quantity="many">Mostrando %s de jogos que você já tem no celular</item>
+    <item quantity="other">Mostrando %s jogos que você já tem no celular</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Tudo</string>
+  <string name="top_charts_all_installed_body">Você já tem no celular tudo o que está nesta lista</string>
 </resources>

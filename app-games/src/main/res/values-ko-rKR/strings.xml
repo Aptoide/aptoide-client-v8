@@ -30,6 +30,12 @@
   <string name="my_games_empty">장치에 설치된 게임을 찾을 수 없습니다!</string>
   <string name="my_games_progress_message">게임 구성하기</string>
   <string name="empty_category_body">이 카테고리에는 앱이 없어요... 하지만!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">게임 %s개</item>
+  </plurals>
+  <string name="category_sort_top">인기</string>
+  <string name="category_sort_new">신규</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">알림을 받으세요!</string>
   <string name="notification_preparing_title">준비 중</string>
@@ -604,4 +610,14 @@
   <string name="appview_review_form_sent_message">리뷰를 보냈습니다.</string>
   <string name="appview_review_form_load_failed_body">이미 리뷰를 작성했는지 확인하지 못했습니다. 다시 시도해 주세요.</string>
   <string name="appview_review_form_failure_daily_limit_body">오늘의 리뷰 한도에 도달했습니다. 내일 다시 시도해 주세요.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 숨김</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 표시 중</item>
+  </plurals>
+  <string name="top_charts_installed_show">표시</string>
+  <string name="top_charts_installed_hide">숨기기</string>
+  <string name="top_charts_filter_all">전체</string>
+  <string name="top_charts_all_installed_body">이 차트의 모든 항목이 이미 휴대폰에 있습니다</string>
 </resources>

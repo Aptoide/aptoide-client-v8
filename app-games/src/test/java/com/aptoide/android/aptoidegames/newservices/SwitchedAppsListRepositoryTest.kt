@@ -7,6 +7,7 @@ import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.SearchResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
+import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
@@ -306,6 +307,74 @@ internal class SwitchedAppsListRepositoryTest {
       assertEquals(listOf("communication"), world.catalog.listings.map { it.category })
     }
 
+  // The apps of a category in an order the user picked
+
+  @Test
+  fun `A category in the order picked is read from the new services in their own sort`() =
+    coScenario { scope ->
+      m Given "a catalog that can be browsed by category"
+      val world = World(scope, listing = listOf("a.first"))
+
+      m When "the newest apps and then the apps from A to Z of a category are read"
+      world.repository.getCategoryAppsList("communication", sort = "latest")
+      world.repository.getCategoryAppsList("communication", sort = "alpha")
+
+      m Then "the new services are asked for each in their sort, as many as v7 gave"
+      assertEquals(
+        listOf(
+          Listing(category = "communication", sort = "latest", limit = 50),
+          Listing(category = "communication", sort = "alpha", limit = 50),
+        ),
+        world.catalog.listings,
+      )
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `A category in the order picked pages in that order, by the cursor of the page before`() =
+    coScenario { scope ->
+      m Given "a category with two pages of apps"
+      val world = World(
+        scope,
+        pages = mapOf(
+          null to page("a.first", next = "cursor-2"),
+          "cursor-2" to page("b.second"),
+        ),
+      )
+
+      m When "its apps from A to Z are walked to their end"
+      val pager = world.repository.categoryAppsPager("communication", sort = "alpha")
+      pager?.next()
+      pager?.next()
+
+      m Then "every page was asked for alphabetically, the second by the cursor of the first"
+      assertEquals(
+        List(2) { Listing(category = "communication", sort = "alpha", limit = 50) },
+        world.catalog.listings,
+      )
+      assertEquals(listOf(null, "cursor-2"), world.catalog.cursors)
+    }
+
+  @Test
+  fun `Sent back to v7, a category in the order picked is v7's, in v7's words`() =
+    coScenario { scope ->
+      m Given "the categories sent back to v7"
+      val world = World(scope, flags = mapOf("v1_categories" to false))
+
+      m When "the newest apps of a category are read, all at once and in pages"
+      val apps = world.repository.getCategoryAppsList("communication", sort = "latest")
+      world.repository.categoryAppsPager("communication", sort = "latest")
+
+      m Then "v7 answers both, asked with the sort as it was given"
+      assertSame(world.v7.apps, apps)
+      assertEquals(
+        listOf("category:communication:latest", "pager:communication:latest"),
+        world.v7.calls,
+      )
+      assertTrue(world.catalog.listings.isEmpty())
+    }
+
   // What only v7 can be asked for
 
   @Test
@@ -437,6 +506,16 @@ internal class SwitchedAppsListRepositoryTest {
     override suspend fun getCategoryAppsList(categoryName: String): List<App> {
       calls += "category:$categoryName"
       return apps
+    }
+
+    override suspend fun getCategoryAppsList(categoryName: String, sort: String): List<App> {
+      calls += "category:$categoryName:$sort"
+      return apps
+    }
+
+    override suspend fun categoryAppsPager(categoryName: String, sort: String): Pager<App>? {
+      calls += "pager:$categoryName:$sort"
+      return null
     }
 
     override suspend fun getAppVersions(packageName: String): List<App> {

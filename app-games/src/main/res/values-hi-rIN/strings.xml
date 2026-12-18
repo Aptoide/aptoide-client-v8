@@ -30,6 +30,13 @@
   <string name="my_games_empty">We couldn\'t find any games installed on your device!</string>
   <string name="my_games_progress_message">Organizing your games</string>
   <string name="empty_category_body">There\'re no apps in this category... Yet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s गेम</item>
+    <item quantity="other">%s गेम</item>
+  </plurals>
+  <string name="category_sort_top">टॉप</string>
+  <string name="category_sort_new">नए</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>
@@ -619,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">गेम्स इन्स्टाल करें. अपना पसंदीदा खेलें.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[साइन इन करें ताकि हमें पता हो कि आपके <1>%1$s</1> कहां भेजने हैं.]]></string>
   <string name="play_and_earn_tap_to_collect">कलेक्ट करने के लिए टैप करें</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">छिपाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+    <item quantity="other">छिपाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">दिखाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+    <item quantity="other">दिखाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+  </plurals>
+  <string name="top_charts_installed_show">दिखाएं</string>
+  <string name="top_charts_installed_hide">छिपाएं</string>
+  <string name="top_charts_filter_all">सभी</string>
+  <string name="top_charts_all_installed_body">इस सूची की हर चीज़ पहले से आपके फ़ोन में है</string>
 </resources>

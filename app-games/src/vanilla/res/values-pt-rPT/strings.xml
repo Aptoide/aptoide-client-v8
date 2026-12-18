@@ -22,4 +22,22 @@
   <string name="play_and_earn_rewards_paused_info_body">Cada jogo utiliza uma ferramenta de rastreamento para confirmar as instalações feitas através do Aptoide. As recompensas desta campanha começam quando esta confirmar a sua, normalmente poucos minutos depois de abrir o jogo pela primeira vez.\n\nMantenha o jogo instalado e jogue normalmente. O que fizer no jogo enquanto aguarda conta assim que a sua instalação for confirmada.</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo utiliza uma ferramenta de rastreamento para confirmar as instalações feitas através do Aptoide e decide quais são elegíveis. As instalações assinaladas pelas suas verificações de segurança, por exemplo a partir de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos Play &amp; Earn podem continuar disponíveis para si.</string>
   <string name="appview_about_title">Sobre esta aplicação</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">A ocultar %s aplicação que já tens no telemóvel</item>
+    <item quantity="many">A ocultar %s de aplicações que já tens no telemóvel</item>
+    <item quantity="other">A ocultar %s aplicações que já tens no telemóvel</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">A mostrar %s aplicação que já tens no telemóvel</item>
+    <item quantity="many">A mostrar %s de aplicações que já tens no telemóvel</item>
+    <item quantity="other">A mostrar %s aplicações que já tens no telemóvel</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Aplicações</string>
+  <string name="top_charts_filter_games">Jogos</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s aplicação</item>
+    <item quantity="many">%s de aplicações</item>
+    <item quantity="other">%s aplicações</item>
+  </plurals>
 </resources>

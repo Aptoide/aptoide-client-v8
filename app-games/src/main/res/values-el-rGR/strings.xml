@@ -30,6 +30,13 @@
   <string name="my_games_empty">Δεν μπορέσαμε να βρούμε κανένα εγκατεστημένο παιχνίδι στη συσκευή σας!</string>
   <string name="my_games_progress_message">Οργανώνουμε τα παιχνίδια σας</string>
   <string name="empty_category_body">Δεν υπάρχουν εφαρμογές σ\' αυτήν την κατηγορία... ακόμα!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s παιχνίδι</item>
+    <item quantity="other">%s παιχνίδια</item>
+  </plurals>
+  <string name="category_sort_top">Κορυφαία</string>
+  <string name="category_sort_new">Νέα</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Λάβετε ειδοποίηση!</string>
   <string name="notification_preparing_title">Γίνεται προετοιμασία</string>
@@ -619,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">Εγκαταστήστε παιχνίδια. Παίξτε τα αγαπημένα σας.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Απόκρυψη: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Απόκρυψη: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Εμφάνιση: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Εμφάνιση: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Εμφάνιση</string>
+  <string name="top_charts_installed_hide">Απόκρυψη</string>
+  <string name="top_charts_filter_all">Όλα</string>
+  <string name="top_charts_all_installed_body">Όλα όσα υπάρχουν σε αυτή τη λίστα βρίσκονται ήδη στο τηλέφωνό σας</string>
 </resources>

@@ -30,6 +30,12 @@
   <string name="my_games_empty">เราไม่พบเกมส์ใดๆ ที่ติดตั้งบนอุปกรณ์ของคุณ!</string>
   <string name="my_games_progress_message">การจัดระเบียบเกมส์ของคุณ</string>
   <string name="empty_category_body">ยังไม่มีแอปในหมวดหมู่นี้... !</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s เกม</item>
+  </plurals>
+  <string name="category_sort_top">ยอดนิยม</string>
+  <string name="category_sort_new">ใหม่</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">รับการแจ้งเตือน!</string>
   <string name="notification_preparing_title">กำลังเตรียม</string>
@@ -604,4 +610,14 @@
   <string name="play_and_earn_rewards_install_play_title">ติดตั้งเกม เล่นเกมโปรดของคุณ</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[เข้าสู่ระบบเพื่อให้เรารู้ว่าจะส่ง <1>%1$s</1> ของคุณไปที่ไหน]]></string>
   <string name="play_and_earn_tap_to_collect">แตะเพื่อรับ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_installed_show">แสดง</string>
+  <string name="top_charts_installed_hide">ซ่อน</string>
+  <string name="top_charts_filter_all">ทั้งหมด</string>
+  <string name="top_charts_all_installed_body">ทุกรายการในชาร์ตนี้มีในโทรศัพท์ของคุณแล้ว</string>
 </resources>

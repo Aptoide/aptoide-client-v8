@@ -30,6 +30,14 @@
   <string name="my_games_empty">No encontramos ningún juego instalado en este dispositivo.</string>
   <string name="my_games_progress_message">Organizando tus juegos</string>
   <string name="empty_category_body">No hay apps en esta categoría... ¡todavía!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s juego</item>
+    <item quantity="many">%s de juegos</item>
+    <item quantity="other">%s juegos</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Nuevos</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">¡Recibe notificaciones!</string>
   <string name="notification_preparing_title">Preparando</string>
@@ -619,4 +627,18 @@
   <string name="appview_review_form_sent_message">Tu reseña se ha enviado.</string>
   <string name="appview_review_form_load_failed_body">No hemos podido comprobar si ya has escrito una reseña. Inténtalo de nuevo.</string>
   <string name="appview_review_form_failure_daily_limit_body">Has alcanzado el límite de reseñas de hoy. Inténtalo de nuevo mañana.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ocultando %s juego que ya tienes en el teléfono</item>
+    <item quantity="many">Ocultando %s de juegos que ya tienes en el teléfono</item>
+    <item quantity="other">Ocultando %s juegos que ya tienes en el teléfono</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Mostrando %s juego que ya tienes en el teléfono</item>
+    <item quantity="many">Mostrando %s de juegos que ya tienes en el teléfono</item>
+    <item quantity="other">Mostrando %s juegos que ya tienes en el teléfono</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Todo</string>
+  <string name="top_charts_all_installed_body">Ya tienes en el teléfono todo lo que hay en esta lista</string>
 </resources>

@@ -30,6 +30,17 @@
   <string name="my_games_empty">لم نتمكن من إيجاد أي ألعاب مثبتة على جهازك!</string>
   <string name="my_games_progress_message">تنظيم ألعابك</string>
   <string name="empty_category_body">لا توجد ألعاب في هذه الفئة... حتى الآن!</string>
+  <plurals name="categories_games_count">
+    <item quantity="zero">%s لعبة</item>
+    <item quantity="one">%s لعبة</item>
+    <item quantity="two">%s لعبة</item>
+    <item quantity="few">%s ألعاب</item>
+    <item quantity="many">%s لعبة</item>
+    <item quantity="other">%s لعبة</item>
+  </plurals>
+  <string name="category_sort_top">الأفضل</string>
+  <string name="category_sort_new">جديدة</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">احصل على إشعار!</string>
   <string name="notification_preparing_title">جاري التحضير</string>
@@ -679,4 +690,24 @@
   <string name="play_and_earn_rewards_install_play_title">ثبّت الألعاب. العب لعبتك المفضلة.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[سجّل الدخول لنعرف أين نرسل <1>%1$s</1> الخاص بك.]]></string>
   <string name="play_and_earn_tap_to_collect">اضغط للتحصيل</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="zero">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">مخفي: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="zero">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">معروض: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">معروض: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <string name="top_charts_installed_show">إظهار</string>
+  <string name="top_charts_installed_hide">إخفاء</string>
+  <string name="top_charts_filter_all">الكل</string>
+  <string name="top_charts_all_installed_body">كل ما في هذه القائمة موجود على هاتفك بالفعل</string>
 </resources>

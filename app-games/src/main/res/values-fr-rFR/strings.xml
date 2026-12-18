@@ -30,6 +30,14 @@
   <string name="my_games_empty">Nous n\'avons trouvé aucun jeu installé sur votre appareil !</string>
   <string name="my_games_progress_message">Organisation de vos jeux</string>
   <string name="empty_category_body">Il n\'y a pas d\'application dans cette catégorie... pour l\'instant !</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s jeu</item>
+    <item quantity="many">%s de jeux</item>
+    <item quantity="other">%s jeux</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Nouveautés</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Soyez notifiés !</string>
   <string name="notification_preparing_title">Préparation</string>
@@ -619,4 +627,18 @@
   <string name="play_and_earn_rewards_install_play_title">Installez des jeux. Jouez à votre préféré.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Connectez-vous pour que nous sachions où envoyer vos <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Appuyez pour collecter</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">%s jeu déjà sur votre téléphone est masqué</item>
+    <item quantity="many">%s de jeux déjà sur votre téléphone sont masqués</item>
+    <item quantity="other">%s jeux déjà sur votre téléphone sont masqués</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">%s jeu déjà sur votre téléphone est affiché</item>
+    <item quantity="many">%s de jeux déjà sur votre téléphone sont affichés</item>
+    <item quantity="other">%s jeux déjà sur votre téléphone sont affichés</item>
+  </plurals>
+  <string name="top_charts_installed_show">Afficher</string>
+  <string name="top_charts_installed_hide">Masquer</string>
+  <string name="top_charts_filter_all">Tout</string>
+  <string name="top_charts_all_installed_body">Tout ce qui figure dans ce classement est déjà sur votre téléphone</string>
 </resources>

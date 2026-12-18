@@ -30,6 +30,12 @@
   <string name="my_games_empty">Chúng tôi không thể tìm thấy trò chơi nào được cài đặt trên thiết bị của bạn!</string>
   <string name="my_games_progress_message">Tổ chức trò chơi của bạn</string>
   <string name="empty_category_body">Chưa có ứng dụng nào trong danh mục này!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s trò chơi</item>
+  </plurals>
+  <string name="category_sort_top">Hàng đầu</string>
+  <string name="category_sort_new">Mới</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Đã nhận thông báo!</string>
   <string name="notification_preparing_title">Đang chuẩn bị</string>
@@ -604,4 +610,14 @@
   <string name="play_and_earn_rewards_install_play_title">Cài đặt trò chơi. Chơi trò yêu thích của bạn.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Đăng nhập để chúng tôi biết gửi <1>%1$s</1> của bạn đến đâu.]]></string>
   <string name="play_and_earn_tap_to_collect">Nhấn để nhận</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Đang ẩn %s trò chơi đã có trên điện thoại của bạn</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Đang hiện %s trò chơi đã có trên điện thoại của bạn</item>
+  </plurals>
+  <string name="top_charts_installed_show">Hiện</string>
+  <string name="top_charts_installed_hide">Ẩn</string>
+  <string name="top_charts_filter_all">Tất cả</string>
+  <string name="top_charts_all_installed_body">Mọi thứ trong bảng xếp hạng này đã có trên điện thoại của bạn</string>
 </resources>

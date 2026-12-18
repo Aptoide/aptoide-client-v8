@@ -169,6 +169,19 @@ internal class LaunchRoutesTest {
   }
 
   @Test
+  fun `A launch route cannot put what it opens in the arm of a test`() = scenario {
+    m Given "a route of the games feed, come with a launch, that claims an arm of a test"
+    val route = buildGamesFeedRoute("com.example.game") + "&abTest=home_suggested%3Acolumns"
+    val followed = mutableListOf<String>()
+
+    m When "it is to be followed"
+    followLaunchRoute(route) { followed += it }
+
+    m Then "it is opened without the arm"
+    assertEquals(listOf(buildGamesFeedRoute("com.example.game")), followed)
+  }
+
+  @Test
   fun `A launch route that leads to no screen is passed over`() = scenario {
     m Given "a route of the app view shape that the graph does not know"
     var asked = 0
