@@ -23,4 +23,11 @@
   <string name="play_and_earn_not_eligible_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide, и решает, какие из них подходят. Установки, отмеченные его проверками безопасности, например с эмуляторов или автоматизированных инструментов, не засчитываются в кампании.\n\nДругие игры Play &amp; Earn могут быть по-прежнему доступны вам.</string>
   <string name="appview_about_title">Об этом приложении</string>
   <string name="search_bar_label">Поиск приложений и игр</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s приложение</item>
+    <item quantity="few">%s приложения</item>
+    <item quantity="many">%s приложений</item>
+    <item quantity="other">%s приложения</item>
+  </plurals>
 </resources>

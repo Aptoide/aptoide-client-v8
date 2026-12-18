@@ -23,4 +23,8 @@
   <string name="play_and_earn_not_eligible_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide và quyết định lượt nào đủ điều kiện. Các lượt cài đặt bị kiểm tra bảo mật gắn cờ, ví dụ từ trình giả lập hoặc công cụ tự động, không được tính cho chiến dịch.\n\nCác trò chơi Play &amp; Earn khác có thể vẫn khả dụng cho bạn.</string>
   <string name="appview_about_title">Giới thiệu về ứng dụng này</string>
   <string name="search_bar_label">Tìm kiếm ứng dụng và trò chơi</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s ứng dụng</item>
+  </plurals>
 </resources>

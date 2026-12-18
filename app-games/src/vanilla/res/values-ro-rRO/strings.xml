@@ -23,4 +23,10 @@
   <string name="play_and_earn_not_eligible_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide și decide care sunt eligibile. Instalările semnalate de verificările sale de securitate, de exemplu de pe emulatoare sau instrumente automatizate, nu contează pentru campanie.\n\nAlte jocuri Play &amp; Earn pot fi în continuare disponibile pentru tine.</string>
   <string name="appview_about_title">Despre această aplicație</string>
   <string name="search_bar_label">Caută aplicații și jocuri</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s aplicație</item>
+    <item quantity="few">%s aplicații</item>
+    <item quantity="other">%s de aplicații</item>
+  </plurals>
 </resources>

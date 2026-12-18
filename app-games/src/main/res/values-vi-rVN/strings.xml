@@ -30,6 +30,9 @@
   <string name="my_games_empty">Chúng tôi không thể tìm thấy trò chơi nào được cài đặt trên thiết bị của bạn!</string>
   <string name="my_games_progress_message">Tổ chức trò chơi của bạn</string>
   <string name="empty_category_body">Chưa có ứng dụng nào trong danh mục này!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s trò chơi</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Đã nhận thông báo!</string>
   <string name="notification_preparing_title">Đang chuẩn bị</string>

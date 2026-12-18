@@ -23,4 +23,8 @@
   <string name="appview_about_title">关于此应用</string>
   <string name="play_and_earn_permissions_settings_path">设置 → 应用 → Aptoide → ⋮ → 允许受限设置</string>
   <string name="search_bar_label">搜索应用和游戏</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款应用</item>
+  </plurals>
 </resources>

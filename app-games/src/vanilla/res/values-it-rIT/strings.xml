@@ -23,4 +23,10 @@
   <string name="play_and_earn_not_eligible_info_body">Ogni gioco usa uno strumento di tracciamento per confermare le installazioni effettuate tramite Aptoide e decide quali sono idonee. Le installazioni segnalate dai suoi controlli di sicurezza, ad esempio da emulatori o strumenti automatizzati, non contano per la campagna.\n\nAltri giochi Play &amp; Earn potrebbero essere ancora disponibili per te.</string>
   <string name="appview_about_title">Informazioni su questa app</string>
   <string name="search_bar_label">Cerca app e giochi</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s app</item>
+    <item quantity="many">%s di app</item>
+    <item quantity="other">%s app</item>
+  </plurals>
 </resources>

@@ -23,4 +23,8 @@
   <string name="appview_about_title">이 앱 정보</string>
   <string name="play_and_earn_permissions_settings_path">설정 → 앱 → Aptoide → ⋮ → 제한된 설정 허용</string>
   <string name="search_bar_label">앱 및 게임 검색</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">앱 %s개</item>
+  </plurals>
 </resources>

@@ -23,4 +23,8 @@
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
   <string name="appview_about_title">เกี่ยวกับแอปนี้</string>
   <string name="search_bar_label">ค้นหาแอปและเกม</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s แอป</item>
+  </plurals>
 </resources>

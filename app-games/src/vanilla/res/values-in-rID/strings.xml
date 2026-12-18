@@ -23,4 +23,8 @@
   <string name="play_and_earn_not_eligible_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide dan menentukan mana yang memenuhi syarat. Instalasi yang ditandai oleh pemeriksaan keamanannya, misalnya dari emulator atau alat otomatis, tidak dihitung untuk kampanye.\n\nGame Play &amp; Earn lainnya mungkin masih tersedia untuk Anda.</string>
   <string name="appview_about_title">Tentang aplikasi ini</string>
   <string name="search_bar_label">Cari aplikasi dan game</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s aplikasi</item>
+  </plurals>
 </resources>

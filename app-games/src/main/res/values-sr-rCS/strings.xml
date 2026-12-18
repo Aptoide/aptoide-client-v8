@@ -30,6 +30,11 @@
   <string name="my_games_empty">Nismo uspeli da pronađemo nijednu instaliranu igru na vašem uređaju!</string>
   <string name="my_games_progress_message">Organizujemo vaše igre</string>
   <string name="empty_category_body">Nema aplikacija u ovoj kategoriji... Za sada!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s igra</item>
+    <item quantity="few">%s igre</item>
+    <item quantity="other">%s igara</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Budite obavešteni!</string>
   <string name="notification_preparing_title">Priprema</string>

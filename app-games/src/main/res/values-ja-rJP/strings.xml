@@ -30,6 +30,9 @@
   <string name="my_games_empty">お使いのデバイスにインストールされているゲームが見つかりませんでした</string>
   <string name="my_games_progress_message">ゲームを整理</string>
   <string name="empty_category_body">このカテゴリのアプリはありません...</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s件のゲーム</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">通知を受け取る</string>
   <string name="notification_preparing_title">準備中</string>

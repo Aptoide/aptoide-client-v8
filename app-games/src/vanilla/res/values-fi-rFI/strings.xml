@@ -23,4 +23,9 @@
   <string name="play_and_earn_not_eligible_info_body">Jokainen peli käyttää seurantatyökalua Aptoidein kautta tehtyjen asennusten vahvistamiseen ja päättää, mitkä niistä hyväksytään. Asennukset, jotka sen turvatarkistukset merkitsevät, esimerkiksi emulaattoreista tai automatisoiduista työkaluista, eivät kelpaa kampanjaan.\n\nMuita Play &amp; Earn -pelejä voi silti olla saatavilla sinulle.</string>
   <string name="appview_about_title">Tietoja tästä sovelluksesta</string>
   <string name="search_bar_label">Etsi sovelluksia ja pelejä</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s sovellus</item>
+    <item quantity="other">%s sovellusta</item>
+  </plurals>
 </resources>

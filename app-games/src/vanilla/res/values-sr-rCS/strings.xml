@@ -23,4 +23,10 @@
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="appview_about_title">O ovoj aplikaciji</string>
   <string name="search_bar_label">Pretraga aplikacija i igara</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s aplikacija</item>
+    <item quantity="few">%s aplikacije</item>
+    <item quantity="other">%s aplikacija</item>
+  </plurals>
 </resources>

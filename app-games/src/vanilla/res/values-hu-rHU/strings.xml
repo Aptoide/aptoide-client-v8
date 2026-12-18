@@ -23,4 +23,9 @@
   <string name="play_and_earn_not_eligible_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoideen keresztüli telepítéseket, és ez dönti el, melyik jogosult. A biztonsági ellenőrzései által megjelölt telepítések, például emulátorokról vagy automatizált eszközökről, nem számítanak a kampányba.\n\nMás Play &amp; Earn játékok továbbra is elérhetők lehetnek számodra.</string>
   <string name="appview_about_title">Az alkalmazásról</string>
   <string name="search_bar_label">Appok és játékok keresése</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s alkalmazás</item>
+    <item quantity="other">%s alkalmazás</item>
+  </plurals>
 </resources>

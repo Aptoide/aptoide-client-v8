@@ -23,4 +23,8 @@
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
   <string name="appview_about_title">このアプリについて</string>
   <string name="search_bar_label">アプリやゲームを検索</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s件のアプリ</item>
+  </plurals>
 </resources>

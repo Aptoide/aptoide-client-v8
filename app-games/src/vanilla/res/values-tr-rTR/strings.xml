@@ -23,4 +23,9 @@
   <string name="appview_about_title">Bu uygulama hakkında</string>
   <string name="play_and_earn_permissions_settings_path">Ayarlar → Uygulamalar → Aptoide → ⋮ → Kısıtlı ayarlara izin ver</string>
   <string name="search_bar_label">Uygulama ve oyun ara</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s uygulama</item>
+    <item quantity="other">%s uygulama</item>
+  </plurals>
 </resources>

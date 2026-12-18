@@ -23,4 +23,8 @@
   <string name="play_and_earn_not_eligible_info_body">每款遊戲都會使用追蹤工具來確認透過 Aptoide 完成的安裝，並決定哪些安裝符合資格。被其安全檢查標記的安裝（例如來自模擬器或自動化工具的安裝）不計入此活動。\n\n其他 Play &amp; Earn 遊戲可能仍對您開放。</string>
   <string name="appview_about_title">關於此應用程式</string>
   <string name="search_bar_label">搜尋應用程式和遊戲</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款應用程式</item>
+  </plurals>
 </resources>
