@@ -5,6 +5,7 @@ import cm.aptoide.pt.device_api.paging.Page
 import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
+import cm.aptoide.pt.feature_search.domain.model.SearchSuggestionType
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.AutoCompleteResult
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.PopularAppSearchResult
@@ -15,6 +16,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -331,6 +333,38 @@ internal class SingleSearchViewModelTest {
     }
 
   @Test
+  fun `Coming back to a search that found nothing does not make it again`() = scenario {
+    m Given "a search that found nothing, from a backend that answers all at once"
+    val searches = Searches(whole = SearchAppResult.Success(emptyList()))
+    val viewModel = SingleSearchViewModel("qzxvwk", SearchUseCase(searches))
+    viewModel.loadResults()
+
+    m When "its screen comes back from another one, and loads the results again"
+    viewModel.loadResults()
+
+    m Then "nothing found is still what is shown, from the one read"
+    assertEquals(results(), viewModel.uiState.value)
+    assertEquals(1, searches.wholeReads)
+    m And "the search was added to the history once"
+    assertEquals(listOf("qzxvwk"), searches.history)
+  }
+
+  @Test
+  fun `Coming back to a paged search that found nothing does not make it again`() = scenario {
+    m Given "a search that found nothing, from a backend that pages"
+    val pages = Pages(page())
+    val viewModel = SingleSearchViewModel("qzxvwk", SearchUseCase(Searches(pages)))
+    viewModel.loadResults()
+
+    m When "its screen comes back from another one, and loads the results again"
+    viewModel.loadResults()
+
+    m Then "nothing found is still what is shown, from the one read"
+    assertEquals(results(), viewModel.uiState.value)
+    assertEquals(listOf<String?>(null), pages.asked)
+  }
+
+  @Test
   fun `A page that lands while the suggestions are shown waits for the results to come back`() =
     scenario {
       m Given "a second page on its way when the user starts typing again"
@@ -351,6 +385,79 @@ internal class SingleSearchViewModelTest {
       assertEquals(results("a", "b"), viewModel.uiState.value)
     }
 
+  // Typing
+
+  @Test
+  fun `What is typed last is what the suggestions are for, however late an earlier answer`() =
+    scenario {
+      m Given "suggestions for \"cl\" that take their time, and the user typing on to \"cla\""
+      val gate = CompletableDeferred<Unit>()
+      val searches = Searches().apply { slowSuggestions["cl"] = gate }
+      val viewModel = SingleSearchViewModel(query = null, SearchUseCase(searches))
+      viewModel.onSearchInputValueChanged("cl")
+      viewModel.onSearchInputValueChanged("cla")
+
+      m When "the answer for \"cl\" lands after the one for \"cla\""
+      gate.complete(Unit)
+
+      m Then "the suggestions on screen are still the ones for \"cla\""
+      assertEquals(listOf("cla!"), viewModel.suggestionsShown())
+      m And "the answer that was no longer wanted was never read"
+      assertEquals(listOf("cla"), searches.suggestionsAnswered)
+    }
+
+  @Test
+  fun `Clearing the field brings the history back, however late the answer for what was typed`() =
+    scenario {
+      m Given "suggestions for \"cl\" that take their time, and the field cleared meanwhile"
+      val gate = CompletableDeferred<Unit>()
+      val searches = Searches().apply { slowSuggestions["cl"] = gate }
+      val viewModel = SingleSearchViewModel(query = null, SearchUseCase(searches))
+      viewModel.onSearchInputValueChanged("cl")
+      viewModel.onSearchInputValueChanged("")
+
+      m When "the answer for \"cl\" lands"
+      gate.complete(Unit)
+
+      m Then "the screen still shows the history, not suggestions for a word no longer there"
+      val shown = viewModel.uiState.value as SearchUiState.Suggestions
+      assertEquals(SearchSuggestionType.SEARCH_HISTORY, shown.searchSuggestions.suggestionType)
+    }
+
+  @Test
+  fun `A history that changes while a word is typed leaves its suggestions on screen`() =
+    scenario {
+      m Given "the history on screen, and then a word typed"
+      val history = MutableSharedFlow<List<String>>(replay = 1).apply { tryEmit(emptyList()) }
+      val searches = Searches().apply { liveHistory = history }
+      val viewModel = SingleSearchViewModel(query = null, SearchUseCase(searches))
+      viewModel.onSearchInputValueChanged("cl")
+
+      m When "the history changes"
+      history.tryEmit(listOf("an earlier search"))
+
+      m Then "the suggestions for the word stay on screen"
+      assertEquals(listOf("cl!"), viewModel.suggestionsShown())
+    }
+
+  @Test
+  fun `Suggestions that land after the results were asked for do not take the screen back`() =
+    scenario {
+      m Given "results on screen, then a word typed whose suggestions take their time"
+      val gate = CompletableDeferred<Unit>()
+      val searches = Searches(Pages(page("a"))).apply { slowSuggestions["cla"] = gate }
+      val viewModel = SingleSearchViewModel("clash", SearchUseCase(searches))
+      viewModel.loadResults()
+      viewModel.onSearchInputValueChanged("cla")
+
+      m When "the results are asked for again, and the suggestions land after that"
+      viewModel.loadResults()
+      gate.complete(Unit)
+
+      m Then "the results stay on screen"
+      assertEquals(results("a"), viewModel.uiState.value)
+    }
+
   @Test
   fun `A view model with no query loads nothing`() = scenario {
     m Given "the search screen before anything was searched"
@@ -363,6 +470,9 @@ internal class SingleSearchViewModelTest {
     m Then "nothing is read"
     assertTrue(pages.asked.isEmpty())
   }
+
+  private fun SingleSearchViewModel.suggestionsShown(): List<String>? =
+    (uiState.value as? SearchUiState.Suggestions)?.searchSuggestions?.suggestionsList
 
   private fun apps(vararg packages: String): List<App> =
     packages.map { randomApp.copy(packageName = it, name = it) }
@@ -451,7 +561,10 @@ internal class SingleSearchViewModelTest {
 
     override suspend fun searchPager(keyword: String): Pager<App>? = pages?.pager()
 
-    override fun getSearchHistory(): Flow<List<String>> = flowOf(emptyList())
+    // The history as the database tells it: again each time it changes. None unless set
+    var liveHistory: Flow<List<String>>? = null
+
+    override fun getSearchHistory(): Flow<List<String>> = liveHistory ?: flowOf(emptyList())
 
     override suspend fun addAppToSearchHistory(appName: String) {
       history += appName
@@ -459,8 +572,15 @@ internal class SingleSearchViewModelTest {
 
     override suspend fun removeAppFromSearchHistory(appName: String) = Unit
 
-    override fun getAutoCompleteSuggestions(keyword: String): Flow<AutoCompleteResult> =
-      flowOf(AutoCompleteResult.Success(emptyList()))
+    // The keywords whose suggestions wait for their gate before they answer
+    val slowSuggestions = mutableMapOf<String, CompletableDeferred<Unit>>()
+    val suggestionsAnswered = mutableListOf<String>()
+
+    override fun getAutoCompleteSuggestions(keyword: String): Flow<AutoCompleteResult> = flow {
+      slowSuggestions[keyword]?.await()
+      suggestionsAnswered += keyword
+      emit(AutoCompleteResult.Success(listOf("$keyword!")))
+    }
 
     override fun getTopSearchedApps(): Flow<PopularAppSearchResult> =
       flowOf(PopularAppSearchResult.Success(emptyList()))

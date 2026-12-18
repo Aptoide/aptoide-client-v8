@@ -27,6 +27,7 @@ import androidx.compose.material.TextFieldDefaults
 import androidx.compose.material.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -132,6 +133,31 @@ private const val TAG = "search"
 fun buildSearchRoute(query: String? = null): String =
   searchRoute.replace("{$QUERY}", query?.percentEncoded().toString())
 
+/**
+ * Keeps the search of the screen while another screen is in front of it: its three parts as
+ * they are, and none when there is no search. [SearchMeta.toString] is what a route carries,
+ * percent-encoded, and the navigation decodes it; nothing decodes what is kept here, so a
+ * search kept in that form came back as "bus%20simulator", and as "bus%2520simulator" the
+ * time after. What is not three texts, such as what an earlier version kept, is no search.
+ */
+internal val searchMetaSaver: Saver<MutableState<SearchMeta?>, Any> = Saver(
+  save = { state ->
+    state.value
+      ?.let { arrayListOf(it.insertedKeyword, it.searchKeyword, it.searchType) }
+      ?: arrayListOf<String>()
+  },
+  restore = { kept ->
+    mutableStateOf(
+      (kept as? List<*>)
+        ?.takeIf { parts -> parts.size == 3 && parts.all { it is String } }
+        ?.filterIsInstance<String>()
+        ?.let { (inserted, searched, type) ->
+          SearchMeta(insertedKeyword = inserted, searchKeyword = searched, searchType = type)
+        }
+    )
+  }
+)
+
 @OptIn(ExperimentalComposeUiApi::class)
 fun searchScreen() = ScreenData.withAnalytics(
   route = searchRoute,
@@ -154,12 +180,7 @@ fun searchScreen() = ScreenData.withAnalytics(
 
   var searchValue by rememberSaveable { mutableStateOf("") }
   var searchMeta by rememberSaveable(
-    saver = Saver(
-      save = { it.value?.toString() ?: "null" },
-      restore = { value ->
-        mutableStateOf(value.takeUnless { it == "null" }?.let(SearchMeta::fromString))
-      }
-    ),
+    saver = searchMetaSaver,
     init = { mutableStateOf(analyticsContext.searchMeta) }
   )
   val focusManager = LocalFocusManager.current
@@ -348,7 +369,16 @@ fun SearchView(
 
       is SearchUiState.Results -> {
         if (uiState.searchResults.isEmpty()) {
-          onEmptyView()
+          // Said once for each search that found nothing: not on every redraw, and not again
+          // when the screen comes back from another one. A search made again says it again,
+          // since the loading in between takes this out of the screen
+          var saidEmpty by rememberSaveable { mutableStateOf(false) }
+          LaunchedEffect(Unit) {
+            if (!saidEmpty) {
+              saidEmpty = true
+              onEmptyView()
+            }
+          }
           EmptySearchView(
             searchValue = searchValue,
             navigate = navigate,
