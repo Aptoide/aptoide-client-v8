@@ -1,5 +1,6 @@
 package cm.aptoide.pt.device_api.contract
 
+import cm.aptoide.pt.device_api.catalog.CatalogParent
 import cm.aptoide.pt.device_api.error.Problem
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
@@ -150,6 +151,17 @@ internal class RecordedResponsesTest {
     assertEquals("Art & Design", first?.title)
     assertEquals("applications", first?.parent)
     assertEquals(2750, first?.appCount)
+  }
+
+  @Test
+  fun `The recorded categories belong to the two halves the catalog is cut by`() = scenario {
+    m Given "the recorded categories"
+    m When "the parents they name are read"
+    val parents = gson.recorded<CategoriesResponse>("categories").categories
+      ?.mapNotNull { it.parent }?.toSet()
+
+    m Then "they are the two a listing can be asked for"
+    assertEquals(setOf(CatalogParent.GAMES, CatalogParent.APPS), parents)
   }
 
   @Test

@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
+import cm.aptoide.pt.device_api.generated.model.AppCategoryResponse
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
@@ -9,6 +10,7 @@ import cm.aptoide.pt.device_api.generated.model.RatingResponse
 import cm.aptoide.pt.device_api.generated.model.ReleaseResponse
 import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
 import cm.aptoide.pt.device_api.generated.model.VideoResponse
+import cm.aptoide.pt.feature_apps.domain.AppCatalogCategory
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Votes
@@ -185,7 +187,7 @@ internal class DeviceApiMappersTest {
 
   @Test
   fun `A summary carries no version nor file`() = scenario {
-    m Given "any summary"
+    m Given "a summary that names neither version nor size, as search results do today"
 
     m When "it is mapped"
     val app = summary.toApp(storeName = "a-store")!!
@@ -196,6 +198,134 @@ internal class DeviceApiMappersTest {
     assertEquals("", app.file.path)
     assertEquals(0L, app.appSize)
     assertFalse(app.hasMeta)
+  }
+
+  @Test
+  fun `A summary's size and version name carry over`() = scenario {
+    m Given "a summary of a 600 MB build named 3.2.1"
+    val sized = summary.copy(sizeBytes = 600_000_000L, versionName = "3.2.1")
+
+    m When "it is mapped"
+    val app = sized.toApp(storeName = "a-store")!!
+
+    m Then "the row knows the size and the version, as a v7 row does"
+    assertEquals(600_000_000L, app.file.size)
+    assertEquals(600_000_000L, app.appSize)
+    assertEquals("3.2.1", app.versionName)
+    m And "it still has nothing to install with, and still needs its details fetched"
+    assertEquals("", app.file.path)
+    assertEquals(0, app.versionCode)
+    assertFalse(app.hasMeta)
+  }
+
+  @Test
+  fun `A summary's category carries over with its parent`() = scenario {
+    m Given "a summary listed under the action games"
+    val categorised = summary.copy(
+      category = AppCategoryResponse(slug = "game_action", title = "Action", parent = "games")
+    )
+
+    m When "it is mapped"
+    val app = categorised.toApp(storeName = "a-store")!!
+
+    m Then "the row names the category, its title and its parent"
+    assertEquals(
+      AppCatalogCategory(name = "game_action", title = "Action", parent = "games"),
+      app.category,
+    )
+  }
+
+  @Test
+  fun `A summary without a category has none`() = scenario {
+    m Given "a summary that names no category"
+
+    m When "it is mapped"
+    val app = summary.toApp(storeName = "a-store")!!
+
+    m Then "the category is unknown"
+    assertNull(app.category)
+  }
+
+  @Test
+  fun `A category the summary names in part keeps what it can`() = scenario {
+    m Given "a summary whose category has a blank title and no parent"
+    val partial = summary.copy(
+      category = AppCategoryResponse(slug = "tools", title = " ", parent = null)
+    )
+
+    m When "it is mapped"
+    val app = partial.toApp(storeName = "a-store")!!
+
+    m Then "the slug stands in for the title, and the parent stays unknown"
+    assertEquals(AppCatalogCategory(name = "tools", title = "tools", parent = null), app.category)
+  }
+
+  @Test
+  fun `A build larger than two gigabytes keeps its size`() = scenario {
+    m Given "a summary of a 3 GB build, more bytes than an Int counts"
+    val huge = summary.copy(sizeBytes = 3_000_000_000L)
+
+    m When "it is mapped"
+    val app = huge.toApp(storeName = "a-store")!!
+
+    m Then "the size is whole"
+    assertEquals(3_000_000_000L, app.appSize)
+  }
+
+  @ParameterizedTest
+  @ValueSource(longs = [0L, -1L, Long.MIN_VALUE])
+  fun `A size that is no size reads as unknown`(sizeBytes: Long) = scenario {
+    m Given "a summary whose size is zero or less"
+    val odd = summary.copy(sizeBytes = sizeBytes)
+
+    m When "it is mapped"
+    val app = odd.toApp(storeName = "a-store")!!
+
+    m Then "the app has no size, which screens hide, rather than a negative one"
+    assertEquals(0L, app.appSize)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["", " ", "\t"])
+  fun `A version name with nothing in it reads as none`(versionName: String) = scenario {
+    m Given "a summary whose version name is blank"
+    val odd = summary.copy(versionName = versionName)
+
+    m When "it is mapped"
+    val app = odd.toApp(storeName = "a-store")!!
+
+    m Then "the app has no version name, so a row prints no empty line for it"
+    assertEquals("", app.versionName)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["", " ", "Games", "a/b"])
+  fun `A parent that is no plain name reads as unknown`(parent: String) = scenario {
+    m Given "a summary whose category names a parent that could not be browsed by"
+    val odd = summary.copy(
+      category = AppCategoryResponse(slug = "game_action", title = "Action", parent = parent)
+    )
+
+    m When "it is mapped"
+    val app = odd.toApp(storeName = "a-store")!!
+
+    m Then "the category is kept, without a parent"
+    assertEquals(AppCatalogCategory("game_action", "Action", parent = null), app.category)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["a/b=1", "Tools", "a b", ""])
+  fun `A category that could not be browsed is dropped`(slug: String) = scenario {
+    m Given "a summary whose category has no usable slug"
+    val odd = summary.copy(
+      category = AppCategoryResponse(slug = slug, title = "Odd", parent = "games")
+    )
+
+    m When "it is mapped"
+    val app = odd.toApp(storeName = "a-store")!!
+
+    m Then "there is no category rather than one that leads nowhere"
+    assertNull(app.category)
   }
 
   @Test
@@ -474,6 +604,23 @@ internal class DeviceApiMappersTest {
     assertEquals("", app.file.path)
     assertEquals(0L, app.appSize)
     assertEquals(0L, app.rating.totalVotes)
+  }
+
+  @Test
+  fun `A detail's category carries over with its parent`() = scenario {
+    m Given "a detail listed under the strategy games"
+    val categorised = detail.copy(
+      category = AppCategoryResponse(slug = "game_strategy", title = "Strategy", parent = "games")
+    )
+
+    m When "it is mapped"
+    val app = categorised.toApp(storeName = "a-store")!!
+
+    m Then "the app keeps the category its row had"
+    assertEquals(
+      AppCatalogCategory(name = "game_strategy", title = "Strategy", parent = "games"),
+      app.category,
+    )
   }
 
   @Test

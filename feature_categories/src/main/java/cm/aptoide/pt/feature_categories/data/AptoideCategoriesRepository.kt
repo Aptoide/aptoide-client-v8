@@ -105,5 +105,9 @@ fun CategoryJson.toDomainModel() = Category(
   title = title,
   icon = icon,
   graphic = graphic,
-  background = background
+  background = background,
+  // A v7 group under games or applications names it as its parent; those two have none
+  parent = parent?.name,
+  // What the group lists is counted in its items; no stats is no count, not a zero
+  appCount = stats?.items,
 )

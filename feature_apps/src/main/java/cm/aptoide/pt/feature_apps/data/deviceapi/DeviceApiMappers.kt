@@ -1,6 +1,7 @@
 package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.aptoide_network.data.network.model.Screenshot
+import cm.aptoide.pt.device_api.generated.model.AppCategoryResponse
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
@@ -12,6 +13,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.File
 import cm.aptoide.pt.feature_apps.data.Obb
 import cm.aptoide.pt.feature_apps.data.Split
+import cm.aptoide.pt.feature_apps.domain.AppCatalogCategory
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Store
@@ -28,6 +30,10 @@ import java.time.format.DateTimeFormatter
  * is addressed by its package; no store flags; no campaigns. Null when there is no package
  * name, as nothing could be done with such an app.
  *
+ * Size and version name are those of the newest published build; the details may report
+ * another build, the one resolved for the device. Where the service does not have them
+ * (search results and some listings today) they stay unknown: no size and no version name.
+ *
  * [storeName] is the store this build reads, which is what install analytics report.
  */
 fun AppSummaryResponse.toApp(storeName: String): App? {
@@ -42,6 +48,9 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
     featureGraphic = featureGraphicUrl,
     isAppCoins = aptoideBilling == true,
     updateDate = updatedAt?.toV7Date(),
+    sizeBytes = sizeBytes,
+    versionName = versionName,
+    category = category?.toCatalogCategory(),
   )
 }
 
@@ -60,6 +69,9 @@ fun deviceApiSummaryApp(
   featureGraphic: String? = null,
   isAppCoins: Boolean = false,
   updateDate: String? = null,
+  sizeBytes: Long? = null,
+  versionName: String? = null,
+  category: AppCatalogCategory? = null,
 ): App? {
   val appPackage = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   return App(
@@ -73,7 +85,7 @@ fun deviceApiSummaryApp(
     pRating = rating,
     downloads = downloads,
     pDownloads = downloads,
-    versionName = "",
+    versionName = versionName?.takeIf { it.isNotBlank() }.orEmpty(),
     versionCode = 0,
     featureGraphic = featureGraphic.orEmpty(),
     isAppCoins = isAppCoins,
@@ -95,7 +107,9 @@ fun deviceApiSummaryApp(
     email = null,
     privacyPolicy = null,
     permissions = null,
-    file = File(md5 = "", size = 0, path = "", path_alt = ""),
+    // The size of the newest build, for what reads App.appSize; it is no file to install.
+    // None, or one that is zero or less, reads as unknown, which the app view hides
+    file = File(md5 = "", size = sizeBytes?.takeIf { it > 0 } ?: 0L, path = "", path_alt = ""),
     aab = null,
     obb = null,
     bdsFlags = null,
@@ -103,6 +117,7 @@ fun deviceApiSummaryApp(
     campaigns = null,
     signature = null,
     origin = AppOrigin.DEVICE_API,
+    category = category,
   )
 }
 
@@ -167,8 +182,27 @@ fun AppResponse.toApp(storeName: String): App? {
     signature = null,
     origin = AppOrigin.DEVICE_API,
     minSdk = release?.minSdk,
+    category = category?.toCatalogCategory(),
   )
 }
+
+/**
+ * The category an app is listed under, named by its slug as categories are browsed by it.
+ * Null when the slug is not a plain identifier, as nothing could be browsed by it; a blank
+ * title gives way to the slug, and the parent stays unknown when the service does not say or
+ * says what is no plain identifier either.
+ */
+internal fun AppCategoryResponse.toCatalogCategory(): AppCatalogCategory? {
+  val slug = slug?.takeIf { it.matches(A_SLUG) } ?: return null
+  return AppCatalogCategory(
+    name = slug,
+    title = title?.takeIf { it.isNotBlank() } ?: slug,
+    parent = parent?.takeIf { it.matches(A_SLUG) },
+  )
+}
+
+// As the categories list is read: slugs become part of urls and tags
+private val A_SLUG = Regex("[a-z0-9_-]+")
 
 // The app view lays a screenshot out by its shape, which a missing or zero dimension cannot
 // give; the Play catalog sends none, so those get a landscape shape
