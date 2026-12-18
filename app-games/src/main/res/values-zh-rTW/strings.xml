@@ -162,6 +162,7 @@
   <string name="search_popular_title">熱門搜尋</string>
   <string name="search_popular_now_title">目前熱門</string>
   <string name="search_browse_title">依類型瀏覽</string>
+  <string name="search_typing_apps_title">遊戲</string>
   <string name="search_bar_label">搜尋遊戲...</string>
   <string name="search_empty_body">哎呀，沒有 \"%s\" 的結果。\n請嘗試使用不同的字詞！</string>
   <!-- Install -->

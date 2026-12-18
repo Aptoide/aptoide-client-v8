@@ -168,6 +168,7 @@
   <string name="search_popular_title">Популярные запросы</string>
   <string name="search_popular_now_title">Популярно сейчас</string>
   <string name="search_browse_title">Обзор по жанрам</string>
+  <string name="search_typing_apps_title">Игры</string>
   <string name="search_bar_label">Найти игры...</string>
   <string name="search_empty_body">К сожалению, нет результатов по запросу \"%s\".\nПопробуйте использовать другие слова!</string>
   <!-- Install -->

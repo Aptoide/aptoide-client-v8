@@ -37,4 +37,5 @@
   <string name="top_charts_filter_apps">Ứng dụng</string>
   <string name="top_charts_filter_games">Trò chơi</string>
   <string name="search_browse_title">Duyệt theo danh mục</string>
+  <string name="search_typing_apps_title">Ứng dụng</string>
 </resources>

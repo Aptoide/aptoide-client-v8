@@ -23,4 +23,5 @@
   <string name="top_charts_filter_apps">Aplicaciones</string>
   <string name="top_charts_filter_games">Juegos</string>
   <string name="search_browse_title">Explorar por categoría</string>
+  <string name="search_typing_apps_title">Aplicaciones</string>
 </resources>

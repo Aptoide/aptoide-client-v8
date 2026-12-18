@@ -162,6 +162,7 @@
   <string name="search_popular_title">Pencarian Populer</string>
   <string name="search_popular_now_title">Populer sekarang</string>
   <string name="search_browse_title">Jelajahi menurut genre</string>
+  <string name="search_typing_apps_title">Game</string>
   <string name="search_bar_label">Cari game...</string>
   <string name="search_empty_body">Ups, tidak ditemukan hasil untuk \"%s\".\nCoba dengan kata lain!</string>
   <!-- Install -->

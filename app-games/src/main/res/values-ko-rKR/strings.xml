@@ -162,6 +162,7 @@
   <string name="search_popular_title">인기 검색</string>
   <string name="search_popular_now_title">지금 인기</string>
   <string name="search_browse_title">장르별 둘러보기</string>
+  <string name="search_typing_apps_title">게임</string>
   <string name="search_bar_label">게임 검색...</string>
   <string name="search_empty_body">앗, \"%s\"에 대한 결과가 없습니다.\n다른 단어로 해보세요!</string>
   <!-- Install -->

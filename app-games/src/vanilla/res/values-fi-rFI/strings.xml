@@ -40,4 +40,5 @@
   <string name="top_charts_filter_apps">Sovellukset</string>
   <string name="top_charts_filter_games">Pelit</string>
   <string name="search_browse_title">Selaa luokittain</string>
+  <string name="search_typing_apps_title">Sovellukset</string>
 </resources>

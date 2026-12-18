@@ -14,4 +14,7 @@ interface RemoteSearchRepository {
   suspend fun getPopularApps(): Response<BaseV7DataListResponse<AppJSON>>
 
   suspend fun searchApp(keyword: String): Response<BaseV7DataListResponse<AppJSON>>
+
+  /** The search of [keyword], held to the same store as [searchApp], answering [limit] apps. */
+  suspend fun searchApp(keyword: String, limit: Int): Response<BaseV7DataListResponse<AppJSON>>
 }

@@ -152,6 +152,8 @@ internal class PopularAppsTest {
 
     override suspend fun searchApp(keyword: String) = error("not asked")
 
+    override suspend fun searchApp(keyword: String, limit: Int) = error("not asked")
+
     override suspend fun getPopularApps(): Response<BaseV7DataListResponse<AppJSON>> {
       failure?.let { throw it }
       return popular!!

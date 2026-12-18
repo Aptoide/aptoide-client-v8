@@ -165,6 +165,7 @@
   <string name="search_popular_title">Ricerche popolari</string>
   <string name="search_popular_now_title">Popolari ora</string>
   <string name="search_browse_title">Sfoglia per genere</string>
+  <string name="search_typing_apps_title">Giochi</string>
   <string name="search_bar_label">Cerca giochi...</string>
   <string name="search_empty_body">Nessun risultato trovato per la ricerca \"%s\".\nProva a usare parole diverse.</string>
   <!-- Install -->

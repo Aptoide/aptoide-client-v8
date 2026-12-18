@@ -166,6 +166,7 @@
   <string name="search_popular_title">Popularna pretraga</string>
   <string name="search_popular_now_title">Popularno sada</string>
   <string name="search_browse_title">Pregledaj po žanru</string>
+  <string name="search_typing_apps_title">Igre</string>
   <string name="search_bar_label">Pretraga igara...</string>
   <string name="search_empty_body">Ups, nema rezultata za \"%s\".\nPokušajte sa drugim rečima!</string>
   <!-- Install -->

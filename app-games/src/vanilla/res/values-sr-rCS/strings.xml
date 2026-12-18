@@ -43,4 +43,5 @@
   <string name="top_charts_filter_apps">Aplikacije</string>
   <string name="top_charts_filter_games">Igre</string>
   <string name="search_browse_title">Pregledaj po kategoriji</string>
+  <string name="search_typing_apps_title">Aplikacije</string>
 </resources>

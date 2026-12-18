@@ -52,4 +52,5 @@
   <string name="top_charts_filter_apps">التطبيقات</string>
   <string name="top_charts_filter_games">ألعاب</string>
   <string name="search_browse_title">تصفح حسب الفئة</string>
+  <string name="search_typing_apps_title">التطبيقات</string>
 </resources>

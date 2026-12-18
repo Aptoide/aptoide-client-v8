@@ -37,4 +37,5 @@
   <string name="top_charts_filter_apps">แอป</string>
   <string name="top_charts_filter_games">เกมส์</string>
   <string name="search_browse_title">เรียกดูตามหมวดหมู่</string>
+  <string name="search_typing_apps_title">แอป</string>
 </resources>

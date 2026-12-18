@@ -162,6 +162,7 @@
   <string name="search_popular_title">การค้นยอดนิยม</string>
   <string name="search_popular_now_title">ยอดนิยมตอนนี้</string>
   <string name="search_browse_title">เรียกดูตามประเภทเกม</string>
+  <string name="search_typing_apps_title">เกมส์</string>
   <string name="search_bar_label">ค้าหาเกมส์</string>
   <string name="search_empty_body">อ๊ะ ไม่มีผลลัพธ์สำหรับ \"%s\"\n ลองใช้คำอื่น!</string>
   <!-- Install -->

@@ -40,4 +40,5 @@
   <string name="top_charts_filter_apps">Uygulamalar</string>
   <string name="top_charts_filter_games">Oyunlar</string>
   <string name="search_browse_title">Kategoriye göre göz at</string>
+  <string name="search_typing_apps_title">Uygulamalar</string>
 </resources>

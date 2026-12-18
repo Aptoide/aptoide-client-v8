@@ -37,4 +37,5 @@
   <string name="top_charts_filter_apps">Aplikasi</string>
   <string name="top_charts_filter_games">Game</string>
   <string name="search_browse_title">Jelajahi menurut kategori</string>
+  <string name="search_typing_apps_title">Aplikasi</string>
 </resources>
