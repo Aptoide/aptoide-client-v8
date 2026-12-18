@@ -2,12 +2,15 @@ package cm.aptoide.pt.feature_apps.data.deviceapi
 
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryTrustResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
 import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
 import cm.aptoide.pt.device_api.generated.model.RatingBucketResponse
 import cm.aptoide.pt.device_api.generated.model.RatingResponse
 import cm.aptoide.pt.device_api.generated.model.ReleaseResponse
+import cm.aptoide.pt.device_api.generated.model.ScanVerdict
 import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
+import cm.aptoide.pt.device_api.generated.model.TrustResponse
 import cm.aptoide.pt.device_api.generated.model.VideoResponse
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
@@ -19,6 +22,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.params.provider.ValueSource
 
 // A device API summary describes an app with far fewer fields than a v7 one. What the rest of
@@ -184,18 +188,141 @@ internal class DeviceApiMappersTest {
   }
 
   @Test
-  fun `A summary carries no version nor file`() = scenario {
-    m Given "any summary"
+  fun `A summary that says nothing of its release carries no version nor file`() = scenario {
+    m Given "a summary with no version, size, publisher, trust, summary nor first release"
 
     m When "it is mapped"
     val app = summary.toApp(storeName = "a-store")!!
 
-    m Then "version and file are empty, and it still needs its details fetched"
+    m Then "they are empty rather than made up, and it still needs its details fetched"
     assertEquals("", app.versionName)
     assertEquals(0, app.versionCode)
     assertEquals("", app.file.path)
     assertEquals(0L, app.appSize)
+    assertNull(app.developerName)
+    assertNull(app.malware)
+    assertNull(app.summary)
+    assertNull(app.firstReleasedAt)
     assertFalse(app.hasMeta)
+  }
+
+  @Test
+  fun `A summary carries the version and the size of the release its page serves`() = scenario {
+    m Given "a summary with a version name and an install size"
+    val described = summary.copy(versionName = "3.41.0", sizeBytes = 187_695_104L)
+
+    m When "it is mapped"
+    val app = described.toApp(storeName = "a-store")!!
+
+    m Then "the app has that version and that size"
+    assertEquals("3.41.0", app.versionName)
+    assertEquals(187_695_104L, app.appSize)
+
+    m And "still nothing to install it with: the size is of files it does not list"
+    assertEquals(0, app.versionCode)
+    assertEquals("", app.file.path)
+    assertEquals("", app.file.md5)
+    assertNull(app.aab)
+    assertNull(app.obb)
+    assertFalse(app.hasMeta)
+  }
+
+  @Test
+  fun `A size that is not one reads as unknown`() = scenario {
+    m Given "a summary whose size is negative"
+    val odd = summary.copy(sizeBytes = -1L)
+
+    m When "it is mapped"
+    val app = odd.toApp(storeName = "a-store")!!
+
+    m Then "the app has no size"
+    assertEquals(0L, app.appSize)
+  }
+
+  @Test
+  fun `A summary carries its publisher and its one line summary`() = scenario {
+    m Given "a summary with a publisher and a summary, each with spaces around it"
+    val described = summary.copy(publisherName = " SYBO Games ", summary = " Run as fast as you can! ")
+
+    m When "it is mapped"
+    val app = described.toApp(storeName = "a-store")!!
+
+    m Then "the app has them, trimmed"
+    assertEquals("SYBO Games", app.developerName)
+    assertEquals("Run as fast as you can!", app.summary)
+
+    m And "the summary is not the description, which only the details have"
+    assertNull(app.description)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["", "   "])
+  fun `A blank publisher or summary reads as none`(blank: String) = scenario {
+    m Given "a summary whose publisher and summary are blank"
+    val described = summary.copy(publisherName = blank, summary = blank)
+
+    m When "it is mapped"
+    val app = described.toApp(storeName = "a-store")!!
+
+    m Then "the app has neither"
+    assertNull(app.developerName)
+    assertNull(app.summary)
+  }
+
+  @ParameterizedTest
+  @CsvSource("TRUSTED, TRUSTED", "UNKNOWN, UNKNOWN", "WARNING, WARNING", "CRITICAL, CRITICAL")
+  fun `A summary's scan verdict is the app's trust rank, spelt as v7 spells it`(
+    verdict: ScanVerdict,
+    rank: String,
+  ) = scenario {
+    m Given "a summary with a scan verdict"
+    val scanned = summary.copy(trust = AppSummaryTrustResponse(scanVerdict = verdict))
+
+    m When "it is mapped"
+    val app = scanned.toApp(storeName = "a-store")!!
+
+    m Then "the app has the rank install events report"
+    assertEquals(rank, app.malware)
+  }
+
+  @Test
+  fun `A trust that names no verdict leaves the app without a rank`() = scenario {
+    m Given "a summary whose trust has no verdict this build knows"
+    val scanned = summary.copy(trust = AppSummaryTrustResponse(scanVerdict = null))
+
+    m When "it is mapped"
+    val app = scanned.toApp(storeName = "a-store")!!
+
+    m Then "the app has no rank"
+    assertNull(app.malware)
+  }
+
+  @Test
+  fun `A summary carries the day the app was first released`() = scenario {
+    m Given "a summary with a first release date"
+    val dated = summary.copy(firstReleasedAt = "2012-05-24")
+
+    m When "it is mapped"
+    val app = dated.toApp(storeName = "a-store")!!
+
+    m Then "the app has that day"
+    assertEquals("2012-05-24", app.firstReleasedAt)
+
+    m And "it is not the date of a version, which a summary does not say"
+    assertNull(app.releaseDate)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["", "yesterday", "2012-13-40", "2012-05-24T10:00:00Z", "24/05/2012"])
+  fun `A first release that is not a day reads as unknown`(odd: String) = scenario {
+    m Given "a summary whose first release date is not a calendar day"
+    val dated = summary.copy(firstReleasedAt = odd)
+
+    m When "it is mapped"
+    val app = dated.toApp(storeName = "a-store")!!
+
+    m Then "the app has none rather than a wrong one"
+    assertNull(app.firstReleasedAt)
   }
 
   @Test
@@ -265,6 +392,41 @@ internal class DeviceApiMappersTest {
     assertEquals(listOf("https://video/v1"), app.videos)
     assertEquals(listOf("android.permission.INTERNET"), app.permissions)
     assertEquals(AppOrigin.DEVICE_API, app.origin)
+  }
+
+  @Test
+  fun `A detail carries its scan verdict as the trust rank, as its row does`() = scenario {
+    m Given "a detail whose trust says the release was scanned and trusted"
+    val scanned = detail.copy(trust = TrustResponse(scanVerdict = ScanVerdict.TRUSTED))
+
+    m When "it is mapped"
+    val app = scanned.toApp(storeName = "a-store")!!
+
+    m Then "the app has the rank install events report"
+    assertEquals("TRUSTED", app.malware)
+  }
+
+  @Test
+  fun `A detail without trust has no rank`() = scenario {
+    m Given "a detail that says nothing of trust"
+
+    m When "it is mapped"
+    val app = detail.toApp(storeName = "a-store")!!
+
+    m Then "the app has no rank"
+    assertNull(app.malware)
+  }
+
+  @Test
+  fun `A detail carries its summary beside its description`() = scenario {
+    m Given "a detail with a summary and a description"
+
+    m When "it is mapped"
+    val app = detail.toApp(storeName = "a-store")!!
+
+    m Then "the app has both"
+    assertEquals("Tower defense", app.summary)
+    assertEquals("A long description", app.description)
   }
 
   @Test
