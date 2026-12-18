@@ -19,6 +19,9 @@ internal const val SEARCH_EMPTY_SURFACE = "search_empty"
 /** How many lines of apps the space kept for the Trending apps holds while they load. */
 internal const val SEARCH_EMPTY_LOADING_LINES = 3
 
+/** The most lines the message takes, as today's screen: a longer search is cut at its end. */
+internal const val SEARCH_EMPTY_MESSAGE_LINES = 4
+
 /** Whether [arm] is the one with apps: any other, an unknown one too, is today's screen. */
 internal fun showsEmptyApps(arm: String): Boolean = arm == SEARCH_EMPTY_APPS
 
@@ -92,5 +95,18 @@ internal fun openTrendingApp(
     app = app,
     analyticsContext = analyticsContext.forTrendingApp(index),
   )
+  navigate(trendingAppRoute(app, index))
+}
+
+/**
+ * The page of the Trending app at [index] opened for an install handed over to it (a build
+ * that installs from the page only, or an install the phone refused). Nobody tapped the line,
+ * so no tap is reported: the page of [openTrendingApp], and that alone.
+ */
+internal fun openTrendingAppForInstall(
+  app: App,
+  index: Int,
+  navigate: (String) -> Unit,
+) {
   navigate(trendingAppRoute(app, index))
 }

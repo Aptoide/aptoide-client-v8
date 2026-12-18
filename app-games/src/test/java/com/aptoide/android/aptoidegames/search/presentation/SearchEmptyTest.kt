@@ -228,4 +228,18 @@ internal class SearchEmptyTest {
       assertEquals("gta 5", params["search_keyword"])
       assertEquals("manual", params["search_type"])
     }
+
+  @Test
+  fun `An install handed over to a Trending app's page opens it and reports no tap`() =
+    scenario {
+      m Given "the screen of a search that found nothing, with its Trending apps"
+      val happened = mutableListOf<String>()
+      val app = randomApp.copy(packageName = "com.trending", campaigns = campaign)
+
+      m When "the install of the second app is handed over to its page"
+      openTrendingAppForInstall(app = app, index = 1, navigate = { happened += "open:$it" })
+
+      m Then "the page a tap on the line opens is opened, and nothing else happens"
+      assertEquals(listOf("open:${trendingAppRoute(app, 1)}"), happened)
+    }
 }

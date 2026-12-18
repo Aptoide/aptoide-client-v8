@@ -9,12 +9,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.feature_apps.data.App
@@ -34,6 +43,7 @@ import com.aptoide.android.aptoidegames.home.BundleHeader
 import com.aptoide.android.aptoidegames.home.LoadingBundleView
 import com.aptoide.android.aptoidegames.home.getSeeMoreRouteNavigation
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
+import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
 import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.theme.AGTypography
@@ -95,6 +105,7 @@ private fun SearchEmptyAppsList(
 ) {
   // No keys: the lines take the place kept for them, and the list stays where it is
   LazyColumn(
+    state = rememberTrendingListState(landed = shown is SearchEmptyShown.Apps),
     modifier = modifier.fillMaxSize(),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
@@ -121,7 +132,34 @@ private fun SearchEmptyAppsList(
   }
 }
 
-/** The message of a search that found nothing, in a block the width of the screen. */
+/**
+ * The state of the list, which is where it was when the user comes back to it. The list's own
+ * saved place is not enough: on the way back from an app's page the lines are not there for a
+ * frame, the Trending row being read again, and a list that short restarts at its top. So the
+ * place is kept apart, only while the lines are [landed], and given back when they land again.
+ */
+@Composable
+private fun rememberTrendingListState(landed: Boolean): LazyListState {
+  val state = rememberLazyListState()
+  var keptIndex by rememberSaveable { mutableIntStateOf(0) }
+  var keptOffset by rememberSaveable { mutableIntStateOf(0) }
+  LaunchedEffect(landed) {
+    if (landed) {
+      state.scrollToItem(keptIndex, keptOffset)
+      snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
+        .collect { (index, offset) ->
+          keptIndex = index
+          keptOffset = offset
+        }
+    }
+  }
+  return state
+}
+
+/**
+ * The message of a search that found nothing, in a block the width of the screen. As long as
+ * today's at most: a very long search does not push the apps out of sight.
+ */
 @Composable
 private fun SearchEmptyMessage(searchValue: String) {
   Text(
@@ -135,6 +173,8 @@ private fun SearchEmptyMessage(searchValue: String) {
     // Adaptive foreground: light on the dark themes, dark on Vanilla's light theme.
     color = Palette.White,
     textAlign = TextAlign.Start,
+    maxLines = SEARCH_EMPTY_MESSAGE_LINES,
+    overflow = TextOverflow.Ellipsis,
   )
 }
 
@@ -184,6 +224,7 @@ private fun TrendingLine(
       navigate = navigate,
     )
   }
+  val openAppViewForInstall: (() -> Unit)? = { openTrendingAppForInstall(app, index, navigate) }
   // An install from the button reports the app's place, with the app's campaign
   WithUTM(campaign = trendingAppUtmCampaign(app), navigate = navigate) { navigateWithUtm ->
     OverrideAnalyticsContext(
@@ -195,8 +236,13 @@ private fun TrendingLine(
         app = app,
         onClick = openAppView,
       ) {
-        // The tap already reports the campaign click: the line hands it over as it is
-        InstallViewShort(app, onNavigateToAppView = openAppView)
+        // An install handed over to the app's page is no tap on the line: it opens the page
+        // and reports no tap, so that taps count the same in both arms. A build that hands
+        // every install over reports the campaign click the install itself would have sent
+        InstallViewShort(
+          app = app,
+          onNavigateToAppView = openAppViewForInstall.reportingCampaignClick(app),
+        )
       }
     }
   }
