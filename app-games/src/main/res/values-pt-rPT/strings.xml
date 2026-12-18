@@ -141,6 +141,8 @@
   <string name="search_suggested_title">Sugestões de Pesquisa</string>
   <string name="search_recent_title">Pesquisas Recentes</string>
   <string name="search_popular_title">Pesquisas Populares</string>
+  <string name="search_popular_now_title">Populares agora</string>
+  <string name="search_browse_title">Explorar por género</string>
   <string name="search_bar_label">Pesquisar por jogos...</string>
   <string name="search_empty_body">Ups, não existem resultados para \"%s\".\nTenta com palavras diferentes!</string>
   <!-- Install -->
@@ -619,4 +621,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instale jogos. Jogue os seus favoritos.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Inicie sessão para sabermos para onde enviar os seus <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Toque para recolher</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">A ocultar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A ocultar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A ocultar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">A mostrar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A mostrar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A mostrar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Tudo</string>
+  <string name="top_charts_all_installed_body">Já tens no telemóvel tudo o que está nesta lista</string>
 </resources>

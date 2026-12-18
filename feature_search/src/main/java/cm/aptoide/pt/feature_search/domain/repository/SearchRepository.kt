@@ -3,6 +3,7 @@ package cm.aptoide.pt.feature_search.domain.repository
 import cm.aptoide.pt.device_api.paging.Pager
 import cm.aptoide.pt.feature_apps.data.App
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 interface SearchRepository {
   fun searchApp(keyword: String): Flow<SearchAppResult>
@@ -22,6 +23,12 @@ interface SearchRepository {
   fun getAutoCompleteSuggestions(keyword: String): Flow<AutoCompleteResult>
 
   fun getTopSearchedApps(): Flow<PopularAppSearchResult>
+
+  /**
+   * The apps people search for the most, whole, to be installed from where they are shown.
+   * None from a backend that does not offer them, and none when they cannot be read.
+   */
+  fun getPopularApps(): Flow<List<App>> = flowOf(emptyList())
 
   sealed interface AutoCompleteResult {
     data class Success(val data: List<String>) : AutoCompleteResult

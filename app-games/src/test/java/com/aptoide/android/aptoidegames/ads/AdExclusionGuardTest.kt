@@ -40,7 +40,9 @@ internal class AdExclusionGuardTest {
     "BundlesView.kt",
     "CategoryDetailView.kt",
     "MoreBundleView.kt",
+    "PodiumTopChartsView.kt",
     "SearchScreen.kt",
+    "SearchStartView.kt",
     "TopChartsView.kt",
   )
 

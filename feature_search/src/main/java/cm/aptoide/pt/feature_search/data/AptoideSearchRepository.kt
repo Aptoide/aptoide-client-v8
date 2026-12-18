@@ -1,5 +1,6 @@
 package cm.aptoide.pt.feature_search.data
 
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppMapper
 import cm.aptoide.pt.feature_search.data.database.SearchHistoryRepository
 import cm.aptoide.pt.feature_search.data.database.model.SearchHistoryEntity
@@ -7,8 +8,10 @@ import cm.aptoide.pt.feature_search.data.network.RemoteSearchRepository
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.PopularAppSearchResult
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository.SearchAppResult
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -75,4 +78,18 @@ class AptoideSearchRepository @Inject constructor(
       }
     }
   }
+
+  // Failing to read them is having none: they are an offer, not something asked for
+  override fun getPopularApps(): Flow<List<App>> = flow {
+    val response = remoteSearchRepository.getPopularApps()
+    val adListId = UUID.randomUUID().toString()
+    emit(
+      response.takeIf { it.isSuccessful }
+        ?.body()?.datalist?.list
+        ?.map { mapper.map(it, adListId) }
+        .orEmpty()
+    )
+  }
+    .catch { if (it is CancellationException) throw it else emit(emptyList()) }
+    .flowOn(Dispatchers.IO)
 }

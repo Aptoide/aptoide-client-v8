@@ -140,6 +140,8 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">Popular now</string>
+  <string name="search_browse_title">Browse by genre</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->
@@ -604,4 +606,14 @@
   <string name="play_and_earn_rewards_install_play_title">ဂိမ်းများ ထည့်သွင်းပါ။ သင်နှစ်သက်ရာ ကစားပါ။</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[သင့် <1>%1$s</1> ကို ဘယ်ကို ပေးပို့ရမည်ကို သိရန် အကောင့်ဝင်ပါ။]]></string>
   <string name="play_and_earn_tap_to_collect">စုဆောင်းရန် တို့ပါ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Hiding %s games already on your phone</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Showing %s games already on your phone</item>
+  </plurals>
+  <string name="top_charts_installed_show">Show</string>
+  <string name="top_charts_installed_hide">Hide</string>
+  <string name="top_charts_filter_all">All</string>
+  <string name="top_charts_all_installed_body">Everything in this chart is already on your phone</string>
 </resources>

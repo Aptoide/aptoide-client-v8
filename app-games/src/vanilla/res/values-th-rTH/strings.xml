@@ -22,4 +22,14 @@
   <string name="play_and_earn_rewards_paused_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide รางวัลของแคมเปญนี้จะเริ่มเมื่อยืนยันการติดตั้งของคุณแล้ว โดยปกติจะใช้เวลาไม่กี่นาทีหลังจากเปิดเกมครั้งแรก\n\nติดตั้งเกมไว้และเล่นตามปกติ สิ่งที่คุณทำในเกมระหว่างรอจะถูกนับเมื่อการติดตั้งของคุณได้รับการยืนยัน</string>
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
   <string name="appview_about_title">เกี่ยวกับแอปนี้</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s แอป (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s แอป (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">แอป</string>
+  <string name="top_charts_filter_games">เกมส์</string>
+  <string name="search_browse_title">เรียกดูตามหมวดหมู่</string>
 </resources>

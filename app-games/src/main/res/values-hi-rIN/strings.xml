@@ -141,6 +141,8 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">अभी लोकप्रिय</string>
+  <string name="search_browse_title">शैली के अनुसार ब्राउज़ करें</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->
@@ -619,4 +621,16 @@
   <string name="play_and_earn_rewards_install_play_title">गेम्स इन्स्टाल करें. अपना पसंदीदा खेलें.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[साइन इन करें ताकि हमें पता हो कि आपके <1>%1$s</1> कहां भेजने हैं.]]></string>
   <string name="play_and_earn_tap_to_collect">कलेक्ट करने के लिए टैप करें</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">छिपाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+    <item quantity="other">छिपाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">दिखाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+    <item quantity="other">दिखाए गए: %s गेम (पहले से आपके फ़ोन में)</item>
+  </plurals>
+  <string name="top_charts_installed_show">दिखाएं</string>
+  <string name="top_charts_installed_hide">छिपाएं</string>
+  <string name="top_charts_filter_all">सभी</string>
+  <string name="top_charts_all_installed_body">इस सूची की हर चीज़ पहले से आपके फ़ोन में है</string>
 </resources>

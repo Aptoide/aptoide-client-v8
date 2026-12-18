@@ -31,6 +31,7 @@ import com.aptoide.android.aptoidegames.attribution.domain.AttributionManager
 import com.aptoide.android.aptoidegames.device_info.DeviceSecurityChecker
 import com.aptoide.android.aptoidegames.device_info.analytics.DeviceInfoAnalytics
 import com.aptoide.android.aptoidegames.device_info.checks.DeviceCheckGroup
+import com.aptoide.android.aptoidegames.experiments.ExperimentAssignments
 import com.aptoide.android.aptoidegames.feature_companion_apps_notification.CompanionAppsManager
 import com.aptoide.android.aptoidegames.feature_editors_choice_recommendation.EditorsChoiceRecommendationManager
 import com.aptoide.android.aptoidegames.feature_rtb.InstalledPackagesSyncManager
@@ -138,6 +139,11 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   @Inject
   lateinit var deviceInfoAnalytics: DeviceInfoAnalytics
 
+  // Built with the app, so that a local build told an arm that does not exist stops here,
+  // and decided while it starts
+  @Inject
+  internal lateinit var experimentAssignments: ExperimentAssignments
+
   @Inject
   lateinit var attributionManager: AttributionManager
 
@@ -150,6 +156,7 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     super.onCreate()
     initTimber()
     initFeatureFlags()
+    initExperiments()
     startInstallManager()
     initIndicative()
     setUserProperties()
@@ -222,6 +229,14 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   private fun initCompanionGamesCachePreloader() {
     CoroutineScope(Dispatchers.IO).launch {
       companionGamesCachePreloader.initialize()
+    }
+  }
+
+  // While the app starts, so that a screen with a tested slot has the arm when it is drawn
+  private fun initExperiments() {
+    CoroutineScope(Dispatchers.IO).launch {
+      runCatching { experimentAssignments.decideAhead() }
+        .onFailure { throwable -> Timber.e(throwable, "Failed to decide the experiments.") }
     }
   }
 

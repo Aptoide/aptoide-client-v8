@@ -20,11 +20,18 @@ import androidx.compose.runtime.remember
  */
 object NativeAdListPlan {
 
-  /** Number of organic items before the ad, or null when the list gets no ad. */
-  fun adIndex(itemCount: Int, position: Int, hasAd: Boolean): Int? {
+  /**
+   * Number of organic items of the list before the ad, or null when the list gets no ad.
+   *
+   * [organicBefore] organic items are shown above the list, outside it, as a podium is: they
+   * count towards [position] and towards a list long enough. A position inside them puts the
+   * ad right under them, before the list's first item.
+   */
+  fun adIndex(itemCount: Int, position: Int, hasAd: Boolean, organicBefore: Int = 0): Int? {
     if (!hasAd) return null
     val after = position.coerceAtLeast(1)
-    return if (itemCount >= after) after else null
+    if (itemCount + organicBefore < after) return null
+    return (after - organicBefore).coerceAtLeast(0)
   }
 
   /** Whether the list is long enough for the slot to be worth a request at all. */
@@ -47,9 +54,20 @@ object NativeAdListPlan {
   ): Boolean =
     resumed && nearVisible && shouldRequest(itemCount, configuredPosition ?: defaultPosition)
 
-  /** Lazy index the ad occupies: right after the configured number of organic rows. */
-  fun slotIndex(configuredPosition: Int?, defaultPosition: Int): Int =
-    (configuredPosition ?: defaultPosition).coerceAtLeast(1)
+  /**
+   * Lazy index the ad occupies: right after the configured number of organic rows. Of those,
+   * [organicBefore] are shown above the rows and are no rows of their own, and [itemsBefore]
+   * other things stand in the list before the first row.
+   */
+  fun slotIndex(
+    configuredPosition: Int?,
+    defaultPosition: Int,
+    organicBefore: Int = 0,
+    itemsBefore: Int = 0,
+  ): Int {
+    val after = (configuredPosition ?: defaultPosition).coerceAtLeast(1)
+    return itemsBefore + (after - organicBefore).coerceAtLeast(0)
+  }
 
   fun adKey(placement: NativeAdPlacement): String = "native_ad_${placement.flagPrefix}"
 
@@ -107,12 +125,15 @@ object BrowseAdEligibility {
  * Updates, RTB, bonus / reward and install-management lists never reach it.
  *
  * @param key stable item key; the ad uses its own key so a late-loading ad never reuses an app row.
+ * @param organicBefore organic items shown above [items], outside them, that count towards
+ * the ad's position: see [NativeAdListPlan.adIndex].
  */
 fun <T> LazyListScope.itemsWithNativeAd(
   items: List<T>,
   nativeAd: NativeAdUiState,
   placement: NativeAdPlacement,
   key: ((index: Int, item: T) -> Any)? = null,
+  organicBefore: Int = 0,
   adContent: @Composable LazyItemScope.(ad: NativeAdUiState.Loaded) -> Unit,
   itemContent: @Composable LazyItemScope.(index: Int, item: T) -> Unit,
 ) {
@@ -121,6 +142,7 @@ fun <T> LazyListScope.itemsWithNativeAd(
     itemCount = items.size,
     position = loaded?.position ?: placement.defaultPosition,
     hasAd = loaded != null,
+    organicBefore = organicBefore,
   )
   val keyFor: ((Int) -> Any)? = key?.let { k -> { index: Int -> k(index, items[index]) } }
 
@@ -149,16 +171,27 @@ fun <T> LazyListScope.itemsWithNativeAd(
  * configured position against the rows actually shown. The target index is known from the
  * configured position even while the ad is not loaded, so an unloaded slot is handled the same as
  * a loaded one. The list state is only read, never changed.
+ *
+ * @param itemCount every organic item the screen shows, those above the rows included.
+ * @param organicBefore how many of them are shown above the rows, as a podium is.
+ * @param itemsBefore how many things stand in the list before its first row.
  */
 @Composable
 fun NativeAdListSlotEffect(
   viewModel: NativeAdViewModel,
   itemCount: Int,
   listState: LazyListState,
+  organicBefore: Int = 0,
+  itemsBefore: Int = 0,
 ) {
   val resumed = rememberHostResumed()
   val configuredPosition by viewModel.configuredPosition.collectAsState()
-  val slotIndex = NativeAdListPlan.slotIndex(configuredPosition, viewModel.placement.defaultPosition)
+  val slotIndex = NativeAdListPlan.slotIndex(
+    configuredPosition = configuredPosition,
+    defaultPosition = viewModel.placement.defaultPosition,
+    organicBefore = organicBefore,
+    itemsBefore = itemsBefore,
+  )
   val nearVisible by remember(listState, slotIndex) {
     derivedStateOf {
       val visible = listState.layoutInfo.visibleItemsInfo

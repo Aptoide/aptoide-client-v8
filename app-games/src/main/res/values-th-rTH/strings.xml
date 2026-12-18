@@ -140,6 +140,8 @@
   <string name="search_suggested_title">การค้นหาที่แนะนำ</string>
   <string name="search_recent_title">การค้นหาเร็วๆนี้</string>
   <string name="search_popular_title">การค้นยอดนิยม</string>
+  <string name="search_popular_now_title">ยอดนิยมตอนนี้</string>
+  <string name="search_browse_title">เรียกดูตามประเภทเกม</string>
   <string name="search_bar_label">ค้าหาเกมส์</string>
   <string name="search_empty_body">อ๊ะ ไม่มีผลลัพธ์สำหรับ \"%s\"\n ลองใช้คำอื่น!</string>
   <!-- Install -->
@@ -604,4 +606,14 @@
   <string name="play_and_earn_rewards_install_play_title">ติดตั้งเกม เล่นเกมโปรดของคุณ</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[เข้าสู่ระบบเพื่อให้เรารู้ว่าจะส่ง <1>%1$s</1> ของคุณไปที่ไหน]]></string>
   <string name="play_and_earn_tap_to_collect">แตะเพื่อรับ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_installed_show">แสดง</string>
+  <string name="top_charts_installed_hide">ซ่อน</string>
+  <string name="top_charts_filter_all">ทั้งหมด</string>
+  <string name="top_charts_all_installed_body">ทุกรายการในชาร์ตนี้มีในโทรศัพท์ของคุณแล้ว</string>
 </resources>

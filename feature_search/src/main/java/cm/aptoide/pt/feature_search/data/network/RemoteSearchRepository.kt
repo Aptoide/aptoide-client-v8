@@ -7,5 +7,11 @@ import retrofit2.Response
 interface RemoteSearchRepository {
   suspend fun getTopSearchedApps(): Response<BaseV7DataListResponse<AppJSON>>
 
+  /**
+   * The apps of the popular searches of the store, asked with the store's name whether or
+   * not search itself is held to the store: without it the list comes back empty.
+   */
+  suspend fun getPopularApps(): Response<BaseV7DataListResponse<AppJSON>>
+
   suspend fun searchApp(keyword: String): Response<BaseV7DataListResponse<AppJSON>>
 }

@@ -2,4 +2,18 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="notifications_context_body">Te informaremos de las últimas novedades y actualizaciones.</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ocultando %s aplicación que ya tienes en el teléfono</item>
+    <item quantity="many">Ocultando %s de aplicaciones que ya tienes en el teléfono</item>
+    <item quantity="other">Ocultando %s aplicaciones que ya tienes en el teléfono</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Mostrando %s aplicación que ya tienes en el teléfono</item>
+    <item quantity="many">Mostrando %s de aplicaciones que ya tienes en el teléfono</item>
+    <item quantity="other">Mostrando %s aplicaciones que ya tienes en el teléfono</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Aplicaciones</string>
+  <string name="top_charts_filter_games">Juegos</string>
+  <string name="search_browse_title">Explorar por categoría</string>
 </resources>

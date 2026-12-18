@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames
 
 import android.content.Intent
+import com.aptoide.android.aptoidegames.analytics.presentation.withoutExperiment
 import com.aptoide.android.aptoidegames.appview.appViewRoute
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.gamesFeedScreenRoute
 import timber.log.Timber
@@ -19,7 +20,9 @@ private fun String.screen() = substringBefore("?").substringBefore("/")
 /** Opens [route], which came with a launch, if it is to a screen a launch may open. */
 internal inline fun followLaunchRoute(route: String, navigate: (String) -> Unit) {
   if (isLaunchRoute(route)) {
-    fromOutside { navigate(route) }
+    // Without the arm of a test, if it names one: no notification of the app's does, and
+    // what is installed from here was not reached through a tested screen
+    fromOutside { navigate(route.withoutExperiment()) }
   } else {
     // Without the route: what it says is not ours
     Timber.w("A launch route to a screen that a launch may not open was not followed")

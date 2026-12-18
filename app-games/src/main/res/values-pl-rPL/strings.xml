@@ -143,6 +143,8 @@
   <string name="search_suggested_title">Sugerowane wyszukiwania</string>
   <string name="search_recent_title">Ostatnie wyszukiwania</string>
   <string name="search_popular_title">Popularne wyszukiwania</string>
+  <string name="search_popular_now_title">Popularne teraz</string>
+  <string name="search_browse_title">Przeglądaj według gatunku</string>
   <string name="search_bar_label">Wyszukiwanie gier...</string>
   <string name="search_empty_body">Ups, nie ma żadnych wyników dla \"%s\".\nSpróbuj z innymi słowami!</string>
   <!-- Install -->
@@ -649,4 +651,20 @@
   <string name="appview_review_form_sent_message">Twoja opinia została wysłana.</string>
   <string name="appview_review_form_load_failed_body">Nie udało się sprawdzić, czy masz już napisaną opinię. Spróbuj ponownie.</string>
   <string name="appview_review_form_failure_daily_limit_body">Osiągnięto dzisiejszy limit opinii. Spróbuj ponownie jutro.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ukryto: %s gra (już na Twoim telefonie)</item>
+    <item quantity="few">Ukryto: %s gry (już na Twoim telefonie)</item>
+    <item quantity="many">Ukryto: %s gier (już na Twoim telefonie)</item>
+    <item quantity="other">Ukryto: %s gry (już na Twoim telefonie)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Pokazano: %s gra (już na Twoim telefonie)</item>
+    <item quantity="few">Pokazano: %s gry (już na Twoim telefonie)</item>
+    <item quantity="many">Pokazano: %s gier (już na Twoim telefonie)</item>
+    <item quantity="other">Pokazano: %s gry (już na Twoim telefonie)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Pokaż</string>
+  <string name="top_charts_installed_hide">Ukryj</string>
+  <string name="top_charts_filter_all">Wszystko</string>
+  <string name="top_charts_all_installed_body">Wszystko z tej listy masz już na Twoim telefonie</string>
 </resources>
