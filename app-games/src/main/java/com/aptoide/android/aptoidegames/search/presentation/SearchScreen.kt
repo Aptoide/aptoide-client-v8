@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
@@ -65,6 +66,9 @@ import androidx.navigation.navDeepLink
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
+import cm.aptoide.pt.feature_categories.domain.Category
+import cm.aptoide.pt.feature_categories.presentation.AllCategoriesUiState
+import cm.aptoide.pt.feature_categories.presentation.rememberAllCategories
 import cm.aptoide.pt.feature_home.domain.BundleSource
 import cm.aptoide.pt.feature_search.domain.model.SearchSuggestionType
 import cm.aptoide.pt.feature_search.presentation.SearchUiState
@@ -96,6 +100,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.getSearch
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.searchCategory
 import com.aptoide.android.aptoidegames.experiments.searchEmpty
 import com.aptoide.android.aptoidegames.experiments.searchStart
 import com.aptoide.android.aptoidegames.experiments.searchTyping
@@ -230,6 +235,7 @@ fun searchScreen() = ScreenData.withAnalytics(
         SearchView(
           uiState = uiState,
           searchValue = searchValue,
+          searchedTerm = queryValue,
           sponsoredApp = sponsoredApp,
           onSelectSearchSuggestion = { suggestion, searchType, index, navigateThrough ->
             focusManager.clearFocus()
@@ -272,7 +278,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               )
             }
           },
-          onItemClick = { index, app ->
+          onItemClick = { index, app, navigateThrough ->
             bundleAnalytics.sendAppPromoClick(
               app = app,
               analyticsContext = analyticsContext
@@ -282,7 +288,7 @@ fun searchScreen() = ScreenData.withAnalytics(
               position = index,
               searchMeta = searchMeta,
             )
-            navigateTo(
+            navigateThrough(
               buildAppViewRoute(app).withItemPosition(index)
             )
           },
@@ -320,20 +326,25 @@ fun searchScreen() = ScreenData.withAnalytics(
 }
 
 /**
+ * @param searchedTerm the term the results are for, as opposed to [searchValue], what the
+ *   field holds, which can be typed over while the results are still on screen. Without it,
+ *   [searchValue] is taken.
  * @param onSelectSearchSuggestion a term picked, with the navigation to search it through: the
  *   experiment slot's for a term picked inside the slot.
+ * @param onItemClick a result tapped, at its place, with the navigation to open it through.
  * @param onAskGameGenie the same for the chat with GameGenie.
  */
 @Composable
 fun SearchView(
   uiState: SearchUiState,
   searchValue: String,
+  searchedTerm: String? = null,
   sponsoredApp: RTBApp? = null,
   onSelectSearchSuggestion: (String, SearchType, Int, navigate: (String) -> Unit) -> Unit,
   onRemoveSuggestion: (String) -> Unit,
   onSearchValueChanged: (String) -> Unit,
   onSearchQueryClick: () -> Unit,
-  onItemClick: (Int, App) -> Unit,
+  onItemClick: (Int, App, navigate: (String) -> Unit) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   onEmptyView: () -> Unit,
   onRetry: () -> Unit,
@@ -341,6 +352,13 @@ fun SearchView(
   navigate: (String) -> Unit,
   onAskGameGenie: ((GameGenieEntryPoint, navigate: (String) -> Unit) -> Unit)? = null,
 ) {
+  // Asked for once a search is made, so that the genre it means is known when its results land
+  val searched = uiState == SearchUiState.ResultsLoading || uiState is SearchUiState.Results
+  val categories = if (searched) {
+    rememberSearchCategories()
+  } else {
+    emptyList()
+  }
   Column {
     SearchAppBar(
       query = searchValue,
@@ -491,15 +509,52 @@ fun SearchView(
             }
           }
         } else {
-          SearchResultsView(
-            results = uiState,
-            searchValue = searchValue,
-            onItemClick = onItemClick,
-            onItemInstallStarted = onItemInstallStarted,
-            sponsoredApp = sponsoredApp,
-            onLoadMore = onLoadMore,
-            navigate = navigate,
-          )
+          // Held here, so that the list keeps its place whether or not the slot is drawn
+          val listState = rememberLazyListState()
+          val term = searchedTerm ?: searchValue
+          val category = remember(term, categories) { categoryFor(term, categories) }
+          // Today's results, with everything opened from them going through [navigateTo]
+          val results: @Composable (
+            navigateTo: (String) -> Unit,
+            seen: Modifier,
+            header: (LazyListScope.() -> Unit)?,
+          ) -> Unit = { navigateTo, seen, header ->
+            SearchResultsView(
+              results = uiState,
+              searchValue = searchValue,
+              onItemClick = { index, app -> onItemClick(index, app, navigateTo) },
+              onItemInstallStarted = onItemInstallStarted,
+              sponsoredApp = sponsoredApp,
+              onLoadMore = onLoadMore,
+              navigate = navigateTo,
+              modifier = seen,
+              listState = listState,
+              header = header,
+            )
+          }
+          if (category == null) {
+            results(navigate, Modifier, null)
+          } else {
+            // Until the arm is known, which only a first launch has to wait for, today's
+            // results stand in: they are what the user searched for
+            ExperimentSlot(
+              experiment = searchCategory,
+              surface = SEARCH_CATEGORY_SURFACE,
+              navigate = navigate,
+              placeholder = { results(navigate, Modifier, null) },
+            ) { arm, navigateTo, seen ->
+              val header: (LazyListScope.() -> Unit)? = if (showsCategoryShortcut(arm)) {
+                {
+                  item(key = "search_category") {
+                    SearchCategoryShortcut(category = category, navigate = navigateTo)
+                  }
+                }
+              } else {
+                null
+              }
+              results(navigateTo, seen, header)
+            }
+          }
         }
       }
     }
@@ -934,6 +989,12 @@ fun EmptySearchView(
 internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
   asksForMore(nearsItsEnd, hasMore, loadingMore, loadMoreFailed)
 
+/**
+ * @param listState the place of the list: held by the caller when the list can be drawn from
+ *   two places of the screen and must keep its place between them.
+ * @param header lines drawn first, above the sponsored app: none by default. They take no
+ *   part in a result's place, which counts the results alone.
+ */
 @Composable fun SearchResultsView(
   results: SearchUiState.Results,
   searchValue: String,
@@ -942,9 +1003,11 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
   sponsoredApp: RTBApp? = null,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+  listState: LazyListState = rememberLazyListState(),
+  header: (LazyListScope.() -> Unit)? = null,
 ) {
   val searchResults = results.searchResults
-  val listState = rememberLazyListState()
   val nearsItsEnd by rememberNearsItsEnd(listState)
   // Run again whenever the results change, so that a page that landed with the end still
   // near, having brought few results or a list started over, is followed by the next
@@ -954,9 +1017,10 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
 
   LazyColumn(
     state = rememberBottomBarMenuScrollState(state = listState, route = searchRoute),
-    modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+    modifier = modifier.padding(start = 16.dp, end = 16.dp),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
+    header?.invoke(this)
     if (sponsoredApp != null) {
       item(key = "sponsored") {
         OverrideAnalyticsBundleMeta(
@@ -1035,4 +1099,11 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
       onRetry = onLoadMore,
     )
   }
+}
+
+/** All the genres the app lists, in its order: none while they load or when they failed to. */
+@Composable
+private fun rememberSearchCategories(): List<Category> {
+  val (state, _) = rememberAllCategories()
+  return (state as? AllCategoriesUiState.Idle)?.categories.orEmpty()
 }
