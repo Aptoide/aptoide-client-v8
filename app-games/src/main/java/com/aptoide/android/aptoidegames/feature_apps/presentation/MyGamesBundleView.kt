@@ -62,6 +62,7 @@ fun MyGamesBundleView(
   title: String,
   icon: String?,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
 ) {
   val analyticsContext = AnalyticsContext.current
@@ -70,24 +71,28 @@ fun MyGamesBundleView(
   val (uiState, retry, openApp) = rememberMyGamesBundleUIState()
   val askGameGenie = rememberAskGameGenie(navigate)
 
-  MyGamesBundleViewContent(
-    title = title,
-    icon = icon,
-    uiState = uiState,
-    onSeeMoreClick = {
-      bundleAnalytics.sendSeeAllClick(analyticsContext)
-      navigate(buildSeeAllMyGamesRoute(title))
-    },
-    onAppClick = { packageName ->
-      installAnalytics.sendOpenClick(packageName, null, analyticsContext)
-      openApp(packageName)
-    },
-    onRetryClick = retry,
-    gameGenieEntry = askGameGenie?.let { ask ->
-      { GameGenieMyGamesEntry(onClick = { ask(GameGenieEntryPoint.MY_GAMES, "") }) }
-    },
-  )
-  Spacer(Modifier.size(spaceBy.dp))
+  // One node with a size in every state, for [modifier]. A column places the block and its
+  // spacing as the list did, one under the other at the start, so nothing moves.
+  Column(modifier = modifier) {
+    MyGamesBundleViewContent(
+      title = title,
+      icon = icon,
+      uiState = uiState,
+      onSeeMoreClick = {
+        bundleAnalytics.sendSeeAllClick(analyticsContext)
+        navigate(buildSeeAllMyGamesRoute(title))
+      },
+      onAppClick = { packageName ->
+        installAnalytics.sendOpenClick(packageName, null, analyticsContext)
+        openApp(packageName)
+      },
+      onRetryClick = retry,
+      gameGenieEntry = askGameGenie?.let { ask ->
+        { GameGenieMyGamesEntry(onClick = { ask(GameGenieEntryPoint.MY_GAMES, "") }) }
+      },
+    )
+    Spacer(Modifier.size(spaceBy.dp))
+  }
 }
 
 @Composable
