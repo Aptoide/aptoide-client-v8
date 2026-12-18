@@ -61,6 +61,11 @@
   <string name="home_genre_casual">ਕੈਜ਼ੂਅਲ</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">ਬੈਟਲ ਰੌਇਲ</string>
+  <string name="home_just_arrived_new_today">ਨਵਾਂ · ਅੱਜ</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
+    <item quantity="other">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">ਹੋਮ</string>

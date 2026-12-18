@@ -59,6 +59,10 @@
   <string name="home_genre_casual">カジュアル</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">バトルロイヤル</string>
+  <string name="home_just_arrived_new_today">新着 · 今日</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">新着 · %d日前</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">オプション</string>
   <string name="toolbar_logo_talkback">ホーム</string>

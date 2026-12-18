@@ -60,6 +60,11 @@
   <string name="home_genre_casual">کژوال</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">بتل رویال</string>
+  <string name="home_just_arrived_new_today">جدید · امروز</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">جدید · %d روز پیش</item>
+    <item quantity="other">جدید · %d روز پیش</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">گزینه‌ها</string>
   <string name="toolbar_logo_talkback">خانه</string>

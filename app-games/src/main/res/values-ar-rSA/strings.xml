@@ -64,6 +64,15 @@
   <string name="home_genre_casual">كاجوال</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">باتل رويال</string>
+  <string name="home_just_arrived_new_today">جديد · اليوم</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="zero">جديد · منذ %d يوم</item>
+    <item quantity="one">جديد · منذ %d يوم</item>
+    <item quantity="two">جديد · منذ %d يوم</item>
+    <item quantity="few">جديد · منذ %d أيام</item>
+    <item quantity="many">جديد · منذ %d يومًا</item>
+    <item quantity="other">جديد · منذ %d يوم</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
   <string name="toolbar_logo_talkback">الرئيسية</string>

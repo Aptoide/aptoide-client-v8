@@ -59,6 +59,10 @@
   <string name="home_genre_casual">캐주얼</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">배틀로얄</string>
+  <string name="home_just_arrived_new_today">신규 · 오늘</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">신규 · %d일 전</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">옵션</string>
   <string name="toolbar_logo_talkback">홈</string>

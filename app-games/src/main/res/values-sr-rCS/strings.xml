@@ -61,6 +61,12 @@
   <string name="home_genre_casual">Casual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Novo · danas</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Novo · pre %d dan</item>
+    <item quantity="few">Novo · pre %d dana</item>
+    <item quantity="other">Novo · pre %d dana</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcije</string>
   <string name="toolbar_logo_talkback">Početna</string>

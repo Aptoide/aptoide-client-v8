@@ -59,6 +59,10 @@
   <string name="home_genre_casual">休閒</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">大逃殺</string>
+  <string name="home_just_arrived_new_today">新上架 · 今天</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">新上架 · %d 天前</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">選項</string>
   <string name="toolbar_logo_talkback">首頁</string>

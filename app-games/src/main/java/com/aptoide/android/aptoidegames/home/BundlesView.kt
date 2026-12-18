@@ -368,6 +368,22 @@ internal fun BundlesView(
                 )
               }
 
+              bundle.isJustArrivedRow() -> JustArrivedSlot(
+                navigate = navigateTo,
+              ) { dated, navigateRow, modifier ->
+                if (dated) {
+                  JustArrivedBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
+
               else -> HomeBundleView(
                 bundle = bundle,
                 navigate = navigateTo,
@@ -384,7 +400,7 @@ internal fun BundlesView(
 
 /**
  * One row of the home, as its type draws it. [modifier] goes on the rows that show a list of
- * apps read by their tag, the ones a genre row can be.
+ * apps read by their tag, the ones a genre row or the Just Arrived row can be.
  */
 @Composable
 private fun HomeBundleView(

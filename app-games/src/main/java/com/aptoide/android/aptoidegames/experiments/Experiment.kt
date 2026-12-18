@@ -173,6 +173,18 @@ internal val searchRows = Experiment(
 )
 
 /**
+ * The Just Arrived row of the home: today's items against ones labelled with how many days ago
+ * the app arrived and with its rating, size and developer under the name.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeJustArrived = Experiment(
+  key = "home_just_arrived",
+  arms = listOf("plain", "dated"),
+  control = "plain",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -187,6 +199,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeGenres,
   searchTyping,
   searchRows,
+  homeJustArrived,
 )
 
 /**
