@@ -13,6 +13,7 @@ import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.feature_apps.presentation.appsBySortType
 import cm.aptoide.pt.feature_categories.presentation.rememberAllCategories
 import com.aptoide.android.aptoidegames.analytics.presentation.InitialAnalyticsMeta
+import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsHomeTab
 import com.aptoide.android.aptoidegames.categories.presentation.AllCategoriesView
 import com.aptoide.android.aptoidegames.categories.presentation.CATEGORIES_SURFACE
@@ -24,6 +25,7 @@ import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.browseCategories
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_SORT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MoreBonusBundleView
+import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PlayAndEarnRewardsScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
@@ -131,7 +133,7 @@ private fun GamesScreenTabView(
     when (currentTab) {
       HomeTab.ForYou -> BundlesScreen(navigate = navigateTo)
 
-      is HomeTab.TopCharts -> TopChartsView(sort = currentTab.sort, navigate = navigateTo)
+      is HomeTab.TopCharts -> TopChartsTabView(sort = currentTab.sort, navigate = navigateTo)
 
       HomeTab.Bonus -> AppCoinsTabView(navigateTo)
 
@@ -140,6 +142,27 @@ private fun GamesScreenTabView(
       HomeTab.Categories -> CategoriesTabView(navigateTo)
 
       HomeTab.Rewards -> PlayAndEarnRewardsScreen(navigateTo)
+    }
+  }
+}
+
+/**
+ * Top Charts under its own placement name, so that a download that starts here says so.
+ */
+@Composable
+private fun TopChartsTabView(
+  sort: String?,
+  navigate: (String) -> Unit,
+) {
+  WithUTM(
+    content = TOP_CHARTS_UTM_CONTENT,
+    navigate = navigate,
+  ) { navigateWithUtm ->
+    OverrideAnalyticsBundleMeta(
+      bundleMeta = TOP_CHARTS_META,
+      navigate = navigateWithUtm,
+    ) { navigateTo ->
+      TopChartsView(sort = sort, navigate = navigateTo)
     }
   }
 }
