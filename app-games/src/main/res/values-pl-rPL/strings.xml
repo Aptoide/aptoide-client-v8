@@ -40,6 +40,26 @@
   <string name="notification_downloading_body">Pobieranie %1$s%% z %2$s</string>
   <string name="notification_waiting_for_wifi_title">Oczekiwanie na Wi-Fi</string>
   <string name="notifications_context_body">Poinformujemy Cię o najnowszych trendach w świecie gier!</string>
+  <string name="home_genres_title">Przeglądaj według gatunku</string>
+  <string name="home_genre_simulation">Symulacja</string>
+  <string name="home_genre_idle_and_clicker">Idle i Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Akcja</string>
+  <string name="home_genre_card_and_board">Karciane i planszowe</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategia</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nowość · dzisiaj</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nowość · %d dzień temu</item>
+    <item quantity="few">Nowość · %d dni temu</item>
+    <item quantity="many">Nowość · %d dni temu</item>
+    <item quantity="other">Nowość · %d dnia temu</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcje</string>
   <string name="toolbar_logo_talkback">Strona główna</string>
@@ -649,4 +669,20 @@
   <string name="appview_review_form_sent_message">Twoja opinia została wysłana.</string>
   <string name="appview_review_form_load_failed_body">Nie udało się sprawdzić, czy masz już napisaną opinię. Spróbuj ponownie.</string>
   <string name="appview_review_form_failure_daily_limit_body">Osiągnięto dzisiejszy limit opinii. Spróbuj ponownie jutro.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ukryto: %s gra (już na Twoim telefonie)</item>
+    <item quantity="few">Ukryto: %s gry (już na Twoim telefonie)</item>
+    <item quantity="many">Ukryto: %s gier (już na Twoim telefonie)</item>
+    <item quantity="other">Ukryto: %s gry (już na Twoim telefonie)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Pokazano: %s gra (już na Twoim telefonie)</item>
+    <item quantity="few">Pokazano: %s gry (już na Twoim telefonie)</item>
+    <item quantity="many">Pokazano: %s gier (już na Twoim telefonie)</item>
+    <item quantity="other">Pokazano: %s gry (już na Twoim telefonie)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Pokaż</string>
+  <string name="top_charts_installed_hide">Ukryj</string>
+  <string name="top_charts_filter_all">Wszystko</string>
+  <string name="top_charts_all_installed_body">Wszystko z tej listy masz już na Twoim telefonie</string>
 </resources>

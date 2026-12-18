@@ -14,3 +14,9 @@ internal val RewardBadgeShape: Shape = RectangleShape
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RectangleShape
+
+/** Shape of a chip that filters a list, same brand rule as the buttons. */
+internal val ChipShape: Shape = RectangleShape
+
+/** Shape of a card that holds an app, as on the Top Charts podium. */
+internal val CardShape: Shape = RectangleShape

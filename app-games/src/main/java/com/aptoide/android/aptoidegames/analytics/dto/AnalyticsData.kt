@@ -27,7 +27,8 @@ data class AnalyticsUIContext(
   val isApkfy: Boolean,
   val installAction: InstallAction? = null,
   val homeTab: String? = null,
-  val isPlayAndEarn: Boolean = false
+  val isPlayAndEarn: Boolean = false,
+  val experiment: String? = null,
 ) {
   companion object {
     val Empty = AnalyticsUIContext(

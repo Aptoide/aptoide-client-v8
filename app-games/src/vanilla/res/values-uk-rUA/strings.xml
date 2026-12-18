@@ -22,4 +22,19 @@
   <string name="play_and_earn_rewards_paused_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide. Винагороди цієї кампанії почнуться, коли він підтвердить вашу інсталяцію, зазвичай за кілька хвилин після першого запуску гри.\n\nНе видаляйте гру та грайте як завжди. Усе, що ви робите в грі під час очікування, буде зараховано після підтвердження інсталяції.</string>
   <string name="play_and_earn_not_eligible_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide, і вирішує, які з них відповідають умовам. Інсталяції, позначені його перевірками безпеки, наприклад з емуляторів або автоматизованих інструментів, не зараховуються в кампанії.\n\nІнші ігри Play &amp; Earn можуть бути й надалі доступні вам.</string>
   <string name="appview_about_title">Про цей застосунок</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Приховано: %s застосунок (вже на телефоні)</item>
+    <item quantity="few">Приховано: %s застосунки (вже на телефоні)</item>
+    <item quantity="many">Приховано: %s застосунків (вже на телефоні)</item>
+    <item quantity="other">Приховано: %s застосунку (вже на телефоні)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s застосунок (вже на телефоні)</item>
+    <item quantity="few">Показано: %s застосунки (вже на телефоні)</item>
+    <item quantity="many">Показано: %s застосунків (вже на телефоні)</item>
+    <item quantity="other">Показано: %s застосунку (вже на телефоні)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Застосунки</string>
+  <string name="top_charts_filter_games">Ігри</string>
 </resources>

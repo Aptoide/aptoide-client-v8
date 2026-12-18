@@ -40,6 +40,25 @@
   <string name="notification_downloading_body">Se descarcă %1$s%% din %2$s</string>
   <string name="notification_waiting_for_wifi_title">Se așteaptă Wi-Fi</string>
   <string name="notifications_context_body">Te vom ține la curent cu cele mai noi tendințe din lumea jocurilor!</string>
+  <string name="home_genres_title">Răsfoiește după gen</string>
+  <string name="home_genre_simulation">Simulare</string>
+  <string name="home_genre_idle_and_clicker">Idle și Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Acțiune</string>
+  <string name="home_genre_card_and_board">Cărți și jocuri de masă</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Groază</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nou · azi</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nou · acum %d zi</item>
+    <item quantity="few">Nou · acum %d zile</item>
+    <item quantity="other">Nou · acum %d de zile</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opțiuni</string>
   <string name="toolbar_logo_talkback">Acasă</string>
@@ -634,4 +653,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instalează jocuri. Joacă-ți preferatul.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Conectează-te ca să știm unde să-ți trimitem <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Atinge pentru a colecta</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ascuns: %s joc (deja pe telefon)</item>
+    <item quantity="few">Ascuns: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Ascuns: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Afișat: %s joc (deja pe telefon)</item>
+    <item quantity="few">Afișat: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Afișat: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Afișează</string>
+  <string name="top_charts_installed_hide">Ascunde</string>
+  <string name="top_charts_filter_all">Toate</string>
+  <string name="top_charts_all_installed_body">Tot ce este în această listă se află deja pe telefon</string>
 </resources>
