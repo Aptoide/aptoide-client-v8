@@ -47,6 +47,19 @@
   <string name="notification_downloading_body">درحال دانلود %1$s%% از %2$s</string>
   <string name="notification_waiting_for_wifi_title">در انتظار وایفای</string>
   <string name="notifications_context_body">شما را از جدیدترین‌های دنیای گیمینگ باخبر می‌کنیم!</string>
+  <string name="home_genres_title">مرور بر اساس ژانر</string>
+  <string name="home_genre_simulation">شبیه‌سازی</string>
+  <string name="home_genre_idle_and_clicker">بیکار و کلیکی</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">اکشن</string>
+  <string name="home_genre_card_and_board">کارتی و رومیزی</string>
+  <string name="home_genre_fantasy">فانتزی</string>
+  <string name="home_genre_strategy">استراتژی</string>
+  <string name="home_genre_horror">ترسناک</string>
+  <string name="home_genre_anime_inspired">انیمه</string>
+  <string name="home_genre_casual">کژوال</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">بتل رویال</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">گزینه‌ها</string>
   <string name="toolbar_logo_talkback">خانه</string>

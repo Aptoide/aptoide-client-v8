@@ -46,6 +46,19 @@
   <string name="notification_downloading_body">%2$s의 %1$s%% 다운로드 중</string>
   <string name="notification_waiting_for_wifi_title">와이파이 대기 중</string>
   <string name="notifications_context_body">게임계의 최신 트렌드에 대해 알려드리겠습니다!</string>
+  <string name="home_genres_title">장르별 둘러보기</string>
+  <string name="home_genre_simulation">시뮬레이션</string>
+  <string name="home_genre_idle_and_clicker">방치형·클리커</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">액션</string>
+  <string name="home_genre_card_and_board">카드·보드</string>
+  <string name="home_genre_fantasy">판타지</string>
+  <string name="home_genre_strategy">전략</string>
+  <string name="home_genre_horror">공포</string>
+  <string name="home_genre_anime_inspired">애니메이션</string>
+  <string name="home_genre_casual">캐주얼</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">배틀로얄</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">옵션</string>
   <string name="toolbar_logo_talkback">홈</string>

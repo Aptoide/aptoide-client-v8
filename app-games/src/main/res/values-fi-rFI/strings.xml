@@ -47,6 +47,19 @@
   <string name="notification_downloading_body">Lataus %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi:n odottaminen</string>
   <string name="notifications_context_body">Kerromme sinulle pelimaailman uusimmista trendeistä!</string>
+  <string name="home_genres_title">Selaa lajityypeittäin</string>
+  <string name="home_genre_simulation">Simulaatio</string>
+  <string name="home_genre_idle_and_clicker">Idle ja Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Toiminta</string>
+  <string name="home_genre_card_and_board">Kortti- ja lautapelit</string>
+  <string name="home_genre_fantasy">Fantasia</string>
+  <string name="home_genre_strategy">Strategia</string>
+  <string name="home_genre_horror">Kauhu</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Vaihtoehdot</string>
   <string name="toolbar_logo_talkback">Etusivu</string>

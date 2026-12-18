@@ -139,6 +139,18 @@ internal val categorySort = Experiment(
 )
 
 /**
+ * The genres of the home: today's row per genre against one module where the first genre row
+ * was, a chip per genre and three apps of the chosen one.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeGenres = Experiment(
+  key = "home_genres",
+  arms = listOf("rows", "selector"),
+  control = "rows",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -150,6 +162,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeEditorsChoice,
   searchStart,
   categorySort,
+  homeGenres,
 )
 
 /**

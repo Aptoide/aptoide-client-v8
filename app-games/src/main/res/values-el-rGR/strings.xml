@@ -47,6 +47,19 @@
   <string name="notification_downloading_body">Γίνεται λήψη %1$s%% από %2$s</string>
   <string name="notification_waiting_for_wifi_title">Αναμονή για Wi-Fi</string>
   <string name="notifications_context_body">Θα σας ενημερώσουμε για τις τελευταίες τάσεις στον κόσμο των παιχνιδιών!</string>
+  <string name="home_genres_title">Περιήγηση ανά είδος</string>
+  <string name="home_genre_simulation">Προσομοίωση</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Δράση</string>
+  <string name="home_genre_card_and_board">Κάρτες &amp; Επιτραπέζια</string>
+  <string name="home_genre_fantasy">Φαντασία</string>
+  <string name="home_genre_strategy">Στρατηγική</string>
+  <string name="home_genre_horror">Τρόμος</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Επιλογές</string>
   <string name="toolbar_logo_talkback">Αρχική</string>

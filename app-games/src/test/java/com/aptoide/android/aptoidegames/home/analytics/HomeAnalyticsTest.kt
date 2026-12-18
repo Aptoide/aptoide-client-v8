@@ -5,6 +5,7 @@ import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.home.TOP_CHARTS_META
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -70,10 +71,42 @@ internal class HomeAnalyticsTest {
   }
 
   @Test
+  fun `A genre chip chosen is told with its genre, the genre's row, its place and the arm`() =
+    scenario {
+      m Given "a user in the selector arm on the home, with the Action genre showing"
+      val onHome = AnalyticsUIContext.Empty.copy(
+        currentScreen = "Home",
+        homeTab = "ForYou",
+        bundleMeta = BundleMeta(tag = "apps-group-action-games", bundleSource = "MANUAL"),
+        experiment = "home_genres:selector",
+      )
+
+      m When "the fourth chip, RPG, is chosen"
+      analytics.sendGenreChipClick(
+        genre = "rpg",
+        row = BundleMeta(tag = "apps-group-rpg-games", bundleSource = "MANUAL"),
+        position = 3,
+        analyticsContext = onHome,
+      )
+
+      m Then "Firebase gets one event with the genre, the RPG row as the section and the arm"
+      val (name, params) = firebase.events.single()
+      assertEquals("genre_chip_clicked", name)
+      assertEquals("rpg", params?.get("genre"))
+      assertEquals("apps-group-rpg-games", params?.get("section_id"))
+      assertEquals("MANUAL", params?.get("section_type"))
+      assertEquals(3, params?.get("item_position"))
+      assertEquals("Home", params?.get("context"))
+      assertEquals("home_genres:selector", params?.get("experiment"))
+      assertTrue(bi.events.isEmpty())
+    }
+
+  @Test
   fun `The names of the events fit what Firebase takes`() = scenario {
-    m Given "both events sent once"
+    m Given "every event sent once"
     analytics.sendTopChartsFilterClick("action", 0, onTopCharts)
     analytics.sendTopChartsInstalledToggle(true, 1, onTopCharts)
+    analytics.sendGenreChipClick("action", TOP_CHARTS_META, 0, onTopCharts)
 
     m When "their names and parameter names are measured"
     val names = firebase.events.map { it.first }

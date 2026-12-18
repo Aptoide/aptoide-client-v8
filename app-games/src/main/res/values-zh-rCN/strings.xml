@@ -46,6 +46,19 @@
   <string name="notification_downloading_body">下载中%1$s%%/%2$s</string>
   <string name="notification_waiting_for_wifi_title">等待 Wi-Fi 中</string>
   <string name="notifications_context_body">我们会让您知道游戏世界的最新趋势！</string>
+  <string name="home_genres_title">按类型浏览</string>
+  <string name="home_genre_simulation">模拟</string>
+  <string name="home_genre_idle_and_clicker">放置与点击</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">动作</string>
+  <string name="home_genre_card_and_board">卡牌与桌游</string>
+  <string name="home_genre_fantasy">奇幻</string>
+  <string name="home_genre_strategy">策略</string>
+  <string name="home_genre_horror">恐怖</string>
+  <string name="home_genre_anime_inspired">动漫</string>
+  <string name="home_genre_casual">休闲</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">大逃杀</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">选项</string>
   <string name="toolbar_logo_talkback">首页</string>

@@ -21,6 +21,25 @@ internal class ExperimentsProvider @Inject constructor(
 ) : ViewModel()
 
 /**
+ * What [experiment] shows this user, for a screen whose shape the arm decides beyond the slot
+ * (a list that is shorter in one arm): null until it is decided, as a slot's [placeholder
+ * ][ExperimentSlot] is drawn, and in a preview. It is read as the slots read it,
+ * so a slot on that screen draws the same arm. It counts nobody and tags nothing: the slots
+ * do.
+ */
+@Composable
+internal fun rememberAssignment(experiment: Experiment): Assignment? = runPreviewable(
+  preview = { null },
+  real = {
+    val provider = hiltViewModel<ExperimentsProvider>()
+    val assignment by produceState(provider.assignments.decided(experiment), experiment) {
+      value = provider.assignments.of(experiment)
+    }
+    assignment
+  }
+)
+
+/**
  * The place of [experiment] on a screen: draws the arm this user sees.
  *
  * [content] gets the arm to draw, the navigation to use and a modifier. It must:

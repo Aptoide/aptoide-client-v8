@@ -47,6 +47,19 @@
   <string name="notification_downloading_body">Downloading %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Waiting for Wi-Fi</string>
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
+  <string name="home_genres_title">शैली के अनुसार देखें</string>
+  <string name="home_genre_simulation">सिमुलेशन</string>
+  <string name="home_genre_idle_and_clicker">आइडल और क्लिकर</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">एक्शन</string>
+  <string name="home_genre_card_and_board">कार्ड और बोर्ड</string>
+  <string name="home_genre_fantasy">फैंटेसी</string>
+  <string name="home_genre_strategy">रणनीति</string>
+  <string name="home_genre_horror">हॉरर</string>
+  <string name="home_genre_anime_inspired">एनीमे</string>
+  <string name="home_genre_casual">कैज़ुअल</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">बैटल रॉयल</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">होम</string>

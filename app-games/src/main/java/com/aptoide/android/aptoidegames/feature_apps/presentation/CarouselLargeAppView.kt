@@ -77,7 +77,7 @@ private fun RealCarouselLargeBundle(
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
-  spaceBy: Int = 0
+  spaceBy: Int = 0,
 ) {
   Box(
     modifier = modifier.fillMaxWidth()

@@ -48,6 +48,19 @@
   <string name="notification_downloading_body">Preuzimanje %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Čeka se Wi-Fi</string>
   <string name="notifications_context_body">Obaveštavaćemo vas o najnovijim trendovima u svetu igara!</string>
+  <string name="home_genres_title">Pregledaj po žanru</string>
+  <string name="home_genre_simulation">Simulacija</string>
+  <string name="home_genre_idle_and_clicker">Idle i Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Akcija</string>
+  <string name="home_genre_card_and_board">Kartaške i društvene</string>
+  <string name="home_genre_fantasy">Fantazija</string>
+  <string name="home_genre_strategy">Strategija</string>
+  <string name="home_genre_horror">Horor</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcije</string>
   <string name="toolbar_logo_talkback">Početna</string>

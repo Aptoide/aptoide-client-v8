@@ -49,6 +49,19 @@
   <string name="notification_downloading_body">Загрузка %1$s%% из %2$s</string>
   <string name="notification_waiting_for_wifi_title">Ожидание Wi-Fi</string>
   <string name="notifications_context_body">Мы будем сообщать вам о последних тенденциях игрового мира!</string>
+  <string name="home_genres_title">Обзор по жанрам</string>
+  <string name="home_genre_simulation">Симуляторы</string>
+  <string name="home_genre_idle_and_clicker">Idle и кликеры</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Экшен</string>
+  <string name="home_genre_card_and_board">Карточные и настольные</string>
+  <string name="home_genre_fantasy">Фэнтези</string>
+  <string name="home_genre_strategy">Стратегии</string>
+  <string name="home_genre_horror">Хоррор</string>
+  <string name="home_genre_anime_inspired">Аниме</string>
+  <string name="home_genre_casual">Казуальные</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Королевская битва</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опции</string>
   <string name="toolbar_logo_talkback">Главная</string>

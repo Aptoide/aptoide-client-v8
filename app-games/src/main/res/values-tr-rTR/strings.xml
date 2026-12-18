@@ -47,6 +47,19 @@
   <string name="notification_downloading_body">İndiriliyor %%%1$s / %2$s</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi bekleniyor</string>
   <string name="notifications_context_body">Oyun dünyasındaki en son tredler hakkında seni bilgilendireceğiz!</string>
+  <string name="home_genres_title">Türe göre göz at</string>
+  <string name="home_genre_simulation">Simülasyon</string>
+  <string name="home_genre_idle_and_clicker">Idle ve Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Aksiyon</string>
+  <string name="home_genre_card_and_board">Kart ve Masa</string>
+  <string name="home_genre_fantasy">Fantastik</string>
+  <string name="home_genre_strategy">Strateji</string>
+  <string name="home_genre_horror">Korku</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Basit Eğlence</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Seçenekler</string>
   <string name="toolbar_logo_talkback">Ana sayfa</string>

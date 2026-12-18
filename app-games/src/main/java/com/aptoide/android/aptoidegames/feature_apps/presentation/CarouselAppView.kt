@@ -53,6 +53,7 @@ import com.aptoide.android.aptoidegames.theme.Palette
 fun CarouselBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
 ) {
   val uiState = rememberBundleApps(bundle)
@@ -61,7 +62,8 @@ fun CarouselBundle(
     bundle = bundle,
     uiState = uiState,
     navigate = navigate,
-    spaceBy = spaceBy
+    spaceBy = spaceBy,
+    modifier = modifier,
   )
 }
 
@@ -70,9 +72,10 @@ private fun RealCarouselBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
-  Column {
+  Column(modifier = modifier) {
     when (uiState) {
       is AppsListUiState.Idle -> {
         BundleHeader(
