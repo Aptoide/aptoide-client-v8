@@ -382,6 +382,28 @@ internal fun BundlesView(
                 }
               }
 
+              bundle.isEditorialCardRow() -> HomeEditorialSlot(
+                navigate = navigateTo,
+              ) { appCard, navigateRow, modifier ->
+                if (appCard) {
+                  EditorialAppCardBundle(
+                    bundle = bundle.hideActionItemCurationTitleForVanilla(),
+                    navigate = navigateRow,
+                    modifier = modifier,
+                    spaceBy = 32,
+                    readsV7 = true,
+                  )
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
+
               else -> HomeBundleView(
                 bundle = bundle,
                 navigate = navigateTo,
@@ -398,7 +420,8 @@ internal fun BundlesView(
 
 /**
  * One row of the home, as its type draws it. [modifier] goes on the rows that show a list of
- * apps read by their tag, the ones a genre row or the Just Arrived row can be.
+ * apps read by their tag, the ones a genre row or the Just Arrived row can be, and on the
+ * Editorial row.
  */
 @Composable
 private fun HomeBundleView(
@@ -434,6 +457,7 @@ private fun HomeBundleView(
     // A row this home places is v7's, as the home is
     Type.EDITORIAL -> EditorialBundle(
       bundle = bundle.hideActionItemCurationTitleForVanilla(),
+      modifier = modifier,
       navigate = navigate,
       spaceBy = 32,
       readsV7 = true,
