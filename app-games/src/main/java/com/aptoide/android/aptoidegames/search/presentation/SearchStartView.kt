@@ -21,10 +21,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -181,10 +183,15 @@ private fun RecentSearchChips(
   onSelect: (Int, String) -> Unit,
   onRemove: (String) -> Unit,
 ) {
+  val rowState = rememberLazyListState()
+  // A search made again becomes the first of the row. The row follows the chip it was showing
+  // and would leave the newest search off screen: it goes back to its start instead
+  LaunchedEffect(searches.firstOrNull()) { rowState.scrollToItem(0) }
   LazyRow(
     modifier = Modifier
       .fillMaxWidth()
       .semantics { collectionInfo = CollectionInfo(1, searches.size) },
+    state = rowState,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
     contentPadding = PaddingValues(horizontal = 16.dp),
   ) {
@@ -339,7 +346,7 @@ private fun popularRowHeight(iconSize: Dp): Dp =
   iconSize + POPULAR_CELL_SPACING + nameBlockHeight() + POPULAR_CELL_SPACING +
     POPULAR_BUTTON_HEIGHT
 
-/** Two lines of a name, in the type it is set in. */
+/** About two lines of a name, in the type it is set in: for the loading placeholder. */
 @Composable
 private fun nameBlockHeight(): Dp =
   with(LocalDensity.current) { (AGTypography.InputsS.lineHeight * 2).toDp() }
@@ -387,17 +394,17 @@ private fun PopularAppCell(
           )
         }
       }
-      // A fixed height, so that the buttons of a row stand on one line whether a name takes
-      // one line or two
+      // Always two lines high, so that the buttons of a row stand on one line whether a name
+      // takes one line or two. The text measures the two lines itself: a height worked out
+      // from the type's line height came out short, and a long name kept one line only
       Text(
         text = app.name,
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(nameBlockHeight()),
+        modifier = Modifier.fillMaxWidth(),
         style = AGTypography.InputsS,
         color = Palette.White,
         textAlign = TextAlign.Center,
         overflow = TextOverflow.Ellipsis,
+        minLines = 2,
         maxLines = 2,
       )
     }
