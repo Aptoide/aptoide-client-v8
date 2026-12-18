@@ -240,6 +240,18 @@ internal val searchCategory = Experiment(
 )
 
 /**
+ * The chart rows of the home (trending, top apps, top games): today's row of icons against
+ * ranked columns of three, each app with its place in the chart and an Install button.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeTrending = Experiment(
+  key = "home_trending",
+  arms = listOf("row", "ranked"),
+  control = "row",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -260,6 +272,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeEditorial,
   homeMyGames,
   searchCategory,
+  homeTrending,
 )
 
 /**

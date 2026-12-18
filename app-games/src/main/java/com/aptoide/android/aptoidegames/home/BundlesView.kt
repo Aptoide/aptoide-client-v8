@@ -400,6 +400,22 @@ internal fun BundlesView(
                 }
               }
 
+              bundle.isChartRow() -> TrendingSlot(
+                navigate = navigateTo,
+              ) { ranked, navigateRow, modifier ->
+                if (ranked) {
+                  RankedChartBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
+
               bundle.isMyGamesRow() -> MyGamesSlot(
                 navigate = navigateTo,
               ) { strip, navigateRow, modifier ->
