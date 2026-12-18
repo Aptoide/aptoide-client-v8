@@ -357,9 +357,24 @@ internal class DeviceApiMappersTest {
   }
 
   @Test
+  fun `A version of nothing but spaces reads as none`() = scenario {
+    m Given "a summary whose version is blank"
+    val blank = summary.copy(versionName = "  ")
+
+    m When "it is mapped"
+    val app = blank.toApp(storeName = "a-store")!!
+
+    m Then "the app has no version, as when the row says none"
+    assertEquals("", app.versionName)
+  }
+
+  @Test
   fun `A summary carries its publisher and its one line summary`() = scenario {
     m Given "a summary with a publisher and a summary, each with spaces around it"
-    val described = summary.copy(publisherName = " SYBO Games ", summary = " Run as fast as you can! ")
+    val described = summary.copy(
+      publisherName = " SYBO Games ",
+      summary = " Run as fast as you can! ",
+    )
 
     m When "it is mapped"
     val app = described.toApp(storeName = "a-store")!!
@@ -532,6 +547,31 @@ internal class DeviceApiMappersTest {
 
     m Then "the app has no rank"
     assertNull(app.malware)
+  }
+
+  @ParameterizedTest(name = "a publisher of \"{0}\"")
+  @ValueSource(strings = ["", "   "])
+  fun `A detail with a blank publisher has none, as its row has`(blank: String) = scenario {
+    m Given "a detail whose publisher is blank"
+    val unnamed = detail.copy(publisherName = blank)
+
+    m When "it is mapped"
+    val app = unnamed.toApp(storeName = "a-store")!!
+
+    m Then "the app names no developer, so its page shows no empty line for one"
+    assertNull(app.developerName)
+  }
+
+  @Test
+  fun `A detail carries its publisher without the spaces around it`() = scenario {
+    m Given "a detail whose publisher has spaces around it"
+    val named = detail.copy(publisherName = " SYBO Games ")
+
+    m When "it is mapped"
+    val app = named.toApp(storeName = "a-store")!!
+
+    m Then "the developer is the publisher, as its row names it"
+    assertEquals("SYBO Games", app.developerName)
   }
 
   @Test

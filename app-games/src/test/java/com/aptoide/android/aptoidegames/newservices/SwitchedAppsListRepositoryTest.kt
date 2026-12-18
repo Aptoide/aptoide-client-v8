@@ -34,10 +34,9 @@ import retrofit2.Response
 import java.io.IOException
 
 // The lists of apps of the direct builds. Two of them have an address in the new services:
-// the chart of the catalog, and the apps of a category where the catalog can be browsed by
-// category. Each answers to its own switch, and both take the app view reading the new
-// services too. Everything else a list can be asked for is addressed the v7 way and stays
-// v7's, exactly as asked.
+// the chart of the catalog, and the apps of a category. Each answers to its own switch, and
+// both take the app view reading the new services too. Everything else a list can be asked
+// for is addressed the v7 way and stays v7's, exactly as asked.
 @ExperimentalCoroutinesApi
 internal class SwitchedAppsListRepositoryTest {
 
@@ -157,7 +156,7 @@ internal class SwitchedAppsListRepositoryTest {
   @Test
   fun `The apps of a category are read from the new services, by its slug`() =
     coScenario { scope ->
-      m Given "a catalog that can be browsed by category"
+      m Given "a catalog with everything on the new services"
       val world = World(scope, listing = listOf("a.first", "b.second"))
 
       m When "the apps of a category are read"
@@ -201,21 +200,43 @@ internal class SwitchedAppsListRepositoryTest {
   }
 
   @Test
-  fun `In a catalog that cannot be browsed by category, a category is always v7's`() =
+  fun `A category of the catalog curated for Aptoide Games is read from the new services`() =
     coScenario { scope ->
-      // The service refuses a category inside the catalog curated for Aptoide Games
+      // The service lists, inside a curated catalog, its apps of a category
       m Given "the curated catalog, with everything on the new services"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames)
+      val world = World(scope, catalog = CatalogVariant.AptoideGames, listing = listOf("a.game"))
 
       m When "the apps of a category are read"
       val apps = world.repository.getCategoryAppsList("action")
 
-      m Then "v7 answers, and neither the new services nor the config are asked"
-      assertSame(world.v7.apps, apps)
-      assertEquals(listOf("category:action"), world.v7.calls)
-      assertTrue(world.catalog.listings.isEmpty())
-      assertTrue(world.flagsRead.isEmpty())
+      m Then "the new services answer, asked for that category within that catalog"
+      assertEquals(listOf("a.game"), apps.map { it.packageName })
+      assertEquals(
+        listOf(Listing(category = "action", sort = "downloads", limit = 50)),
+        world.catalog.listings,
+      )
+      assertEquals(listOf<String?>("aptoide-games"), world.catalog.variants)
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
     }
+
+  @Test
+  fun `Sent back to v7, a category of Aptoide Games is v7's`() = coScenario { scope ->
+    m Given "the curated catalog, with the categories sent back to v7"
+    val world = World(
+      scope,
+      catalog = CatalogVariant.AptoideGames,
+      flags = mapOf("v1_categories" to false),
+    )
+
+    m When "the apps of a category are read"
+    val apps = world.repository.getCategoryAppsList("action")
+
+    m Then "v7 answers and the new services are not asked"
+    assertSame(world.v7.apps, apps)
+    assertEquals(listOf("category:action"), world.v7.calls)
+    assertTrue(world.catalog.listings.isEmpty())
+  }
 
   @Test
   fun `The curated catalog still charts on the new services`() = coScenario { scope ->
@@ -279,17 +300,28 @@ internal class SwitchedAppsListRepositoryTest {
   }
 
   @Test
-  fun `In a catalog that cannot be browsed by category, a category has no pages`() =
+  fun `A category of the catalog curated for Aptoide Games pages within that catalog`() =
     coScenario { scope ->
-      m Given "the curated catalog, with everything on the new services"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames)
+      m Given "the curated catalog, and a category with two pages of its apps"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        pages = mapOf(
+          null to page("a.first", next = "cursor-2"),
+          "cursor-2" to page("b.second"),
+        ),
+      )
 
-      m When "the pages of a category are asked for"
+      m When "its apps are walked to their end"
       val pager = world.repository.categoryAppsPager("action")
+      val first = pager?.next()
+      val second = pager?.next()
 
-      m Then "there are none, and the config is not asked"
-      assertNull(pager)
-      assertTrue(world.flagsRead.isEmpty())
+      m Then "each page comes from the new services"
+      assertEquals(listOf("a.first"), first?.items?.map { it.packageName })
+      assertEquals(listOf("b.second"), second?.items?.map { it.packageName })
+      m And "every page was asked for within that catalog"
+      assertEquals(listOf<String?>("aptoide-games", "aptoide-games"), world.catalog.variants)
     }
 
   @Test
@@ -440,7 +472,6 @@ internal class SwitchedAppsListRepositoryTest {
         locale = { null },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),
-      catalog = catalog,
       surfaces = SurfaceBackend(
         object : FeatureFlags {
           override suspend fun getFlag(key: String, default: Boolean): Boolean {
@@ -460,6 +491,7 @@ internal class SwitchedAppsListRepositoryTest {
   ) : AppsApi by notFaked() {
     val listings = mutableListOf<Listing>()
     val cursors = mutableListOf<String?>()
+    val variants = mutableListOf<String?>()
 
     override suspend fun searchApps(
       q: String?,
@@ -481,6 +513,7 @@ internal class SwitchedAppsListRepositoryTest {
       check(q == null && packages == null) { "A list is not a search" }
       listings += Listing(category, sort?.value, limit)
       cursors += cursor
+      variants += variant
       failure?.let { throw it }
       pages?.let { return it.getValue(cursor) }
       return SearchResponse(
