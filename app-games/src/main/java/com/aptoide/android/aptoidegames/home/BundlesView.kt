@@ -382,27 +382,28 @@ internal fun BundlesView(
                 }
               }
 
-              bundle.isEditorialCardRow() -> HomeEditorialSlot(
-                navigate = navigateTo,
-              ) { appCard, navigateRow, modifier ->
-                if (appCard) {
-                  EditorialAppCardBundle(
-                    bundle = bundle.hideActionItemCurationTitleForVanilla(),
-                    navigate = navigateRow,
-                    modifier = modifier,
-                    spaceBy = 32,
-                    readsV7 = true,
-                  )
-                } else {
-                  HomeBundleView(
-                    bundle = bundle,
-                    navigate = navigateRow,
-                    installedTrackedPackages = installedTrackedPackages,
-                    onShowLoading = onShowLoading,
-                    modifier = modifier,
-                  )
+              // Asked of the row as it is drawn: Aptoide hides the title of some rows, and
+              // the See All with it
+              bundle.hideActionItemCurationTitleForVanilla().isEditorialCardRow() ->
+                HomeEditorialSlot(navigate = navigateTo) { appCard, navigateRow, modifier ->
+                  if (appCard) {
+                    EditorialAppCardBundle(
+                      bundle = bundle.hideActionItemCurationTitleForVanilla(),
+                      navigate = navigateRow,
+                      modifier = modifier,
+                      spaceBy = 32,
+                      readsV7 = true,
+                    )
+                  } else {
+                    HomeBundleView(
+                      bundle = bundle,
+                      navigate = navigateRow,
+                      installedTrackedPackages = installedTrackedPackages,
+                      onShowLoading = onShowLoading,
+                      modifier = modifier,
+                    )
+                  }
                 }
-              }
 
               else -> HomeBundleView(
                 bundle = bundle,

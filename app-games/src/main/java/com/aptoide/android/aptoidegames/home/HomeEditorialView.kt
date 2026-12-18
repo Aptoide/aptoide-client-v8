@@ -197,7 +197,9 @@ private fun EditorialAppCard(
       EditorialAppUiState.Loading -> Spacer(Modifier.height(APP_LINE_HEIGHT + HAIRLINE))
 
       is EditorialAppUiState.Found -> {
-        Divider(color = Palette.Black, thickness = HAIRLINE)
+        // Grey is the same in both themes: the background's colour would not show on the
+        // card in Aptoide's light theme
+        Divider(color = Palette.Grey, thickness = HAIRLINE)
         EditorialAppLine(app = app.app, navigate = navigate)
       }
 

@@ -20,6 +20,7 @@ import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.experiments.declaredExperiments
 import com.aptoide.android.aptoidegames.experiments.homeEditorial
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -130,6 +131,18 @@ internal class HomeEditorialTest {
     val isRow = bundle.isEditorialCardRow()
 
     m Then "it is not: it stays as it is in both arms"
+    assertFalse(isRow)
+  }
+
+  @Test
+  fun `An Editorial row drawn without its title is not the row`() = scenario {
+    m Given "an Editorial row with a See All whose title is not drawn, so neither is the See All"
+    val bundle = row().copy(title = "")
+
+    m When "it is asked whether it is the editorial row of the experiment"
+    val isRow = bundle.isEditorialCardRow()
+
+    m Then "it is not: a single card would leave its other articles out of reach"
     assertFalse(isRow)
   }
 
@@ -265,6 +278,23 @@ internal class HomeEditorialTest {
   }
 
   @Test
+  fun `An app of the old services with no votes and no size tells nothing`() = scenario {
+    m Given "an app of the old services, which always carry a rating and a size, both 0"
+    val bare = emptyApp.copy(
+      origin = AppOrigin.V7,
+      pRating = Rating(avgRating = 0.0, totalVotes = 0, votes = emptyList()),
+      file = File(md5 = "", size = 0, path = "", path_alt = ""),
+    )
+
+    m When "its facts are asked for"
+    val facts = bare.editorialAppFacts()
+
+    m Then "it tells neither a rating of 0 nor a size of 0"
+    assertNull(facts.rating)
+    assertNull(facts.size)
+  }
+
+  @Test
   fun `The card has the app of its article once it is read`() = scenario {
     m Given "an article whose app is in its second paragraph, still being read"
     val destiny = app("destiny")
@@ -308,6 +338,20 @@ internal class HomeEditorialTest {
 
     m Then "the card has no app, and no error"
     assertEquals(EditorialAppUiState.None, state)
+  }
+
+  @Test
+  fun `A reading that is cancelled is not taken for an article without an app`() = scenario {
+    m Given "an article whose reading is cancelled, as when its home goes away"
+    val viewModel = EditorialAppViewModel(source = "id=841") {
+      throw CancellationException("gone")
+    }
+
+    m When "its state is read"
+    val state = viewModel.uiState.value
+
+    m Then "the card was not told there is no app"
+    assertEquals(EditorialAppUiState.Loading, state)
   }
 
   @Test
