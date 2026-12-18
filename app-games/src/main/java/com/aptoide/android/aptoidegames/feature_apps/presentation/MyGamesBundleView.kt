@@ -62,8 +62,8 @@ fun MyGamesBundleView(
   title: String,
   icon: String?,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
