@@ -30,6 +30,14 @@ interface SearchRepository {
    */
   fun getPopularApps(): Flow<List<App>> = flowOf(emptyList())
 
+  /**
+   * At most [limit] of the first apps a search of [keyword] finds, in the order it finds them:
+   * to be shown while the user is still typing. It is no search made by the user: nothing is
+   * kept in the history and nothing is reported. None from a backend that does not offer
+   * them, and none when they cannot be read.
+   */
+  fun searchFirstApps(keyword: String, limit: Int): Flow<List<App>> = flowOf(emptyList())
+
   sealed interface AutoCompleteResult {
     data class Success(val data: List<String>) : AutoCompleteResult
     data class Error(val error: Throwable) : AutoCompleteResult

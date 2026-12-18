@@ -92,4 +92,20 @@ class AptoideSearchRepository @Inject constructor(
   }
     .catch { if (it is CancellationException) throw it else emit(emptyList()) }
     .flowOn(Dispatchers.IO)
+
+  // The search the results screen makes, cut short: neither kept in the history nor reported.
+  // Failing to read them is having none: they are an offer while typing
+  override fun searchFirstApps(keyword: String, limit: Int): Flow<List<App>> = flow {
+    val response = remoteSearchRepository.searchApp(keyword, limit)
+    val adListId = UUID.randomUUID().toString()
+    emit(
+      response.takeIf { it.isSuccessful }
+        ?.body()?.datalist?.list
+        ?.take(limit)
+        ?.map { mapper.map(it, adListId) }
+        .orEmpty()
+    )
+  }
+    .catch { if (it is CancellationException) throw it else emit(emptyList()) }
+    .flowOn(Dispatchers.IO)
 }
