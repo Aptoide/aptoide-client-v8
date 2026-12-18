@@ -14,6 +14,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import retrofit2.HttpException
 import retrofit2.Response
@@ -202,6 +203,52 @@ internal class DeviceApiCategoriesDataSourceTest {
 
     m Then "the slug stands in for the title"
     assertEquals("game_word", category.title)
+  }
+
+  @Test
+  fun `A category keeps its parent and the apps it counts`() = coScenario { scope ->
+    m Given "a catalog with an app and a game category"
+    val dataSource = dataSource(FakeCategoriesService(all), scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each says which half of the catalog it is in and how many apps it lists"
+    assertEquals(listOf("apps", "games", "games"), categories.map { it.parent })
+    assertEquals(listOf(9, 5, 3), categories.map { it.appCount })
+  }
+
+  @Test
+  fun `A category that does not count its apps stays unknown`() = coScenario { scope ->
+    m Given "a catalog where a category does not say how many apps it lists"
+    val service = FakeCategoriesService(
+      listOf(CategoryResponse(slug = "game_word", title = "Word", parent = null, appCount = null))
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val category = dataSource.allCategories().single()
+
+    m Then "count and parent are unknown, not a zero a screen would print"
+    assertNull(category.appCount)
+    assertNull(category.parent)
+  }
+
+  @Test
+  fun `A parent that is no plain name reads as unknown`() = coScenario { scope ->
+    m Given "a catalog whose categories name parents that could not be browsed by"
+    val service = FakeCategoriesService(
+      listOf("", " ", "Games", "a/b").mapIndexed { index, parent ->
+        CategoryResponse(slug = "game_$index", title = "Game", parent = parent, appCount = 1)
+      }
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each is kept, without a parent"
+    assertEquals(listOf<String?>(null, null, null, null), categories.map { it.parent })
   }
 
   @Test

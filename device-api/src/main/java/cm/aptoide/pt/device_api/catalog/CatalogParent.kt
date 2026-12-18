@@ -6,5 +6,5 @@ package cm.aptoide.pt.device_api.catalog
  */
 object CatalogParent {
   const val GAMES = "games"
-  const val APPS = "apps"
+  const val APPS = "applications"
 }
