@@ -322,11 +322,14 @@ internal class SearchCategoryTest {
 
     m Then "none means a genre"
     assertEquals(List(terms.size) { null }, names)
+    m And "none means a genre whose title is empty once read either"
+    val untitled = listOf(Category(id = 1, name = "x", title = "-"))
+    assertEquals(List(terms.size) { null }, terms.map { categoryFor(it, untitled) })
   }
 
   @Test
   fun `Only a whole search equal to a genre means it`() = scenario {
-    m Given "searches that hold a genre, are part of one, are too short or are empty"
+    m Given "searches that hold a genre, are part of one or are empty"
     val terms = arrayOf("racing rivals", "car racing", "rac", "ra", "", "   ", "minecraft")
 
     m When "the genre each means is looked up"
