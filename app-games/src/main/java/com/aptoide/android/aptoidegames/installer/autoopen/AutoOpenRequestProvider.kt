@@ -37,13 +37,17 @@ fun rememberAutoOpenAfterInstallPreferences(): AutoOpenAfterInstallPreferences? 
   real = { hiltViewModel<AutoOpenAfterInstallInjectionsProvider>().preferences }
 )
 
+/**
+ * The config's answer for the auto-open flag: null until it arrives, and null for good when the
+ * config has none. See [AutoOpenAfterInstallExperiment.answer].
+ */
 @Composable
-fun rememberAutoOpenAfterInstallDefault(): Boolean = runPreviewable(
+fun rememberAutoOpenAfterInstallAnswer(): Boolean? = runPreviewable(
   preview = { true },
   real = {
     val experiment = hiltViewModel<AutoOpenAfterInstallInjectionsProvider>().experiment
-    var defaultOn by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { defaultOn = experiment.isDefaultOn() }
-    defaultOn
+    var answer: Boolean? by remember { mutableStateOf(null) }
+    LaunchedEffect(Unit) { answer = experiment.answer() }
+    answer
   }
 )
