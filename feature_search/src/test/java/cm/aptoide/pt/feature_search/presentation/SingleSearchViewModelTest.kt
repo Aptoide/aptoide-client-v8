@@ -333,6 +333,38 @@ internal class SingleSearchViewModelTest {
     }
 
   @Test
+  fun `Coming back to a search that found nothing does not make it again`() = scenario {
+    m Given "a search that found nothing, from a backend that answers all at once"
+    val searches = Searches(whole = SearchAppResult.Success(emptyList()))
+    val viewModel = SingleSearchViewModel("qzxvwk", SearchUseCase(searches))
+    viewModel.loadResults()
+
+    m When "its screen comes back from another one, and loads the results again"
+    viewModel.loadResults()
+
+    m Then "nothing found is still what is shown, from the one read"
+    assertEquals(results(), viewModel.uiState.value)
+    assertEquals(1, searches.wholeReads)
+    m And "the search was added to the history once"
+    assertEquals(listOf("qzxvwk"), searches.history)
+  }
+
+  @Test
+  fun `Coming back to a paged search that found nothing does not make it again`() = scenario {
+    m Given "a search that found nothing, from a backend that pages"
+    val pages = Pages(page())
+    val viewModel = SingleSearchViewModel("qzxvwk", SearchUseCase(Searches(pages)))
+    viewModel.loadResults()
+
+    m When "its screen comes back from another one, and loads the results again"
+    viewModel.loadResults()
+
+    m Then "nothing found is still what is shown, from the one read"
+    assertEquals(results(), viewModel.uiState.value)
+    assertEquals(listOf<String?>(null), pages.asked)
+  }
+
+  @Test
   fun `A page that lands while the suggestions are shown waits for the results to come back`() =
     scenario {
       m Given "a second page on its way when the user starts typing again"

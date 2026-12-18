@@ -97,9 +97,12 @@ class SingleSearchViewModel(
     // would take it back when they land
     suggestionsRead?.cancel()
     viewModelState.update { SearchUiState.ResultsLoading }
+    // What the search found is shown again as it is, nothing found included: the screen of a
+    // search with no results that comes back from another one does not search again. A new
+    // search would keep the loading on screen, and the screen would start over: it would say
+    // "no results" to the BI a second time
     resultsState
       ?.let { it as? SearchUiState.Results }
-      ?.takeIf { it.searchResults.isNotEmpty() }
       ?.let { results -> viewModelState.update { results } }
       ?: fetchResults()
   }
