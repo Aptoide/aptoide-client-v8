@@ -61,6 +61,14 @@ data class App(
   val minSdk: Int? = null,
   /** The category the app is listed under, when the backend says. Only the device API does. */
   val category: AppCatalogCategory? = null,
+  /** What the app is, in one line, when the backend says. Only the device API does. */
+  val summary: String? = null,
+  /**
+   * The day the app itself was first released (`yyyy-MM-dd`), when the backend knows it: a
+   * new version never changes it, as it does [releaseDate] and [updateDate]. Only the device
+   * API says it, and only in lists.
+   */
+  val firstReleasedAt: String? = null,
 ) : AppSource {
   val appSize: Long by lazy {
     file.size + (obb?.size ?: 0) + (aab?.size ?: 0)

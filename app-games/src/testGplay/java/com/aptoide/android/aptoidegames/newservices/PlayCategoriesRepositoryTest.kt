@@ -78,8 +78,8 @@ internal class PlayCategoriesRepositoryTest {
     val api = object : CategoriesApi {
       override suspend fun listCategories(
         locale: String?,
-        refresh: Int?,
         variant: String?,
+        refresh: Int?,
       ) = CategoriesResponse(
         listOf(
           CategoryResponse(slug = "business", title = "Business", parent = "apps", appCount = 9),

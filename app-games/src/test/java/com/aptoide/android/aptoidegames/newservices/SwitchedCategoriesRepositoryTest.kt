@@ -206,8 +206,8 @@ internal class SwitchedCategoriesRepositoryTest {
 
     override suspend fun listCategories(
       locale: String?,
-      refresh: Int?,
       variant: String?,
+      refresh: Int?,
     ): CategoriesResponse {
       variants += variant
       failure?.let { throw it }

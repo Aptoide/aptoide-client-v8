@@ -35,8 +35,7 @@ val prepareDeviceSpec = tasks.register<PrepareOpenApiSpecTask>("prepareDeviceSpe
     "/android/v1/home" to listOf("refresh:integer"),
     "/android/v1/cards" to listOf("refresh:integer"),
     "/android/v1/collections/{slug}" to listOf("refresh:integer"),
-    // The service reads `variant` to pick the catalog whose apps it counts
-    "/android/v1/categories" to listOf("refresh:integer", "variant:string"),
+    "/android/v1/categories" to listOf("refresh:integer"),
   )
 }
 
