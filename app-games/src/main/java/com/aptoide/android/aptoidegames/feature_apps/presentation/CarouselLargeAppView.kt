@@ -246,7 +246,7 @@ private fun CarouselLargeAppView(
           modifier = Modifier.wrapContentHeight(unbounded = true, align = Alignment.Top),
           app = app,
           showVersionName = false,
-          idleContent = idleLine?.let { line -> { line(app) } },
+          idle = idleLine?.let { line -> { line(app) } },
         )
       }
       InstallViewShort(app = app, onNavigateToAppView = onClick.reportingCampaignClick(app))

@@ -31,12 +31,19 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
 import kotlin.random.Random
 
+/**
+ * The line under an app's name: what the app's download or install is doing, or, while there
+ * is none, the app's rating or [idle] in its place.
+ *
+ * @param idle what the line says while the app is not being downloaded or installed, in place
+ *   of the rating; null for the rating.
+ */
 @Composable
 fun ProgressText(
   modifier: Modifier = Modifier,
   app: App,
   showVersionName: Boolean = false,
-  idleContent: (@Composable () -> Unit)? = null,
+  idle: (@Composable () -> Unit)? = null,
 ) {
   val state = rememberDownloadState(app = app)
 
@@ -45,7 +52,7 @@ fun ProgressText(
     app = app,
     state = state,
     showVersionName = showVersionName,
-    idleContent = idleContent,
+    idle = idle,
   )
 }
 
@@ -72,8 +79,7 @@ private fun ProgressTextContent(
   state: DownloadUiState?,
   showVersionName: Boolean,
   showDownloads: Boolean = false,
-  // What an app that is not downloading tells in place of its rating: the rating when null
-  idleContent: (@Composable () -> Unit)? = null,
+  idle: (@Composable () -> Unit)? = null,
 ) {
   val text = when (state) {
     is Install,
@@ -107,8 +113,8 @@ private fun ProgressTextContent(
         overflow = TextOverflow.Ellipsis,
         maxLines = 1
       )
-    } else if (idleContent != null) {
-      idleContent()
+    } else if (idle != null) {
+      idle()
     } else {
       AppRatingAndDownloads(
         rating = app.pRating,
