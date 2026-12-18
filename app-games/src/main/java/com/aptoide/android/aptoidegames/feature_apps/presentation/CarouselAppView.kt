@@ -59,6 +59,7 @@ fun CarouselBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
+  modifier: Modifier = Modifier,
 ) {
   val uiState = rememberBundleApps(bundle)
 
@@ -66,7 +67,8 @@ fun CarouselBundle(
     bundle = bundle,
     uiState = uiState,
     navigate = navigate,
-    spaceBy = spaceBy
+    spaceBy = spaceBy,
+    modifier = modifier,
   )
 }
 
@@ -75,9 +77,10 @@ private fun RealCarouselBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  spaceBy: Int = 0,
+  modifier: Modifier = Modifier,
 ) {
-  Column {
+  Column(modifier = modifier) {
     when (uiState) {
       is AppsListUiState.Idle -> {
         BundleHeader(

@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -98,6 +100,7 @@ internal fun Chip(
  *
  * @param key what tells two options apart; the picked one is the option with [selected]'s key.
  * @param onSelect the option tapped and its place in the row, the picked one included.
+ * @param state the row's scroll, for a caller that moves a chip into view.
  */
 @Composable
 internal fun <T> SelectableChips(
@@ -108,9 +111,11 @@ internal fun <T> SelectableChips(
   onSelect: (Int, T) -> Unit,
   modifier: Modifier = Modifier,
   contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
+  state: LazyListState = rememberLazyListState(),
 ) {
   val selectedKey = key(selected)
   LazyRow(
+    state = state,
     modifier = modifier
       .fillMaxWidth()
       .semantics { collectionInfo = CollectionInfo(1, options.size) },

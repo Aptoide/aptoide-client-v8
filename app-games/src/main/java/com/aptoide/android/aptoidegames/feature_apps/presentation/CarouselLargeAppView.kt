@@ -58,6 +58,7 @@ fun CarouselLargeBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
+  modifier: Modifier = Modifier,
 ) {
   val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
 
@@ -65,7 +66,8 @@ fun CarouselLargeBundle(
     bundle = bundle,
     uiState = uiState,
     navigate = navigate,
-    spaceBy = spaceBy
+    spaceBy = spaceBy,
+    modifier = modifier,
   )
 }
 
@@ -74,10 +76,11 @@ private fun RealCarouselLargeBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  spaceBy: Int = 0,
+  modifier: Modifier = Modifier,
 ) {
   Box(
-    modifier = Modifier.fillMaxWidth()
+    modifier = modifier.fillMaxWidth()
   ) {
     if (!bundle.background.isNullOrEmpty()) {
       AptoideAsyncImage(
