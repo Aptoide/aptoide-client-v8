@@ -58,6 +58,11 @@
     <item quantity="one">Neu · vor %d Tag</item>
     <item quantity="other">Neu · vor %d Tagen</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Endet heute</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Endet in %d Tag</item>
+    <item quantity="other">Endet in %d Tagen</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Optionen</string>
   <string name="toolbar_logo_talkback">Startseite</string>

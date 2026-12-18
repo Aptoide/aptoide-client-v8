@@ -59,6 +59,11 @@
     <item quantity="one">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
     <item quantity="other">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
   </plurals>
+  <string name="home_seasonal_ends_today">ਅੱਜ ਖ਼ਤਮ ਹੋਵੇਗਾ</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d ਦਿਨ ਵਿੱਚ ਖ਼ਤਮ ਹੋਵੇਗਾ</item>
+    <item quantity="other">%d ਦਿਨਾਂ ਵਿੱਚ ਖ਼ਤਮ ਹੋਵੇਗਾ</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">ਹੋਮ</string>

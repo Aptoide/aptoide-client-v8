@@ -57,6 +57,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">Mới · %d ngày trước</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Kết thúc hôm nay</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Kết thúc sau %d ngày</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Tùy chọn</string>
   <string name="toolbar_logo_talkback">Trang chủ</string>

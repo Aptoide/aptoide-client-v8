@@ -60,6 +60,13 @@
     <item quantity="many">Новинка · %d дней назад</item>
     <item quantity="other">Новинка · %d дня назад</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Заканчивается сегодня</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Заканчивается через %d день</item>
+    <item quantity="few">Заканчивается через %d дня</item>
+    <item quantity="many">Заканчивается через %d дней</item>
+    <item quantity="other">Заканчивается через %d дня</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опции</string>
   <string name="toolbar_logo_talkback">Главная</string>

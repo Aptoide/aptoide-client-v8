@@ -57,6 +57,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">ใหม่ · %d วันที่แล้ว</item>
   </plurals>
+  <string name="home_seasonal_ends_today">สิ้นสุดวันนี้</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">สิ้นสุดในอีก %d วัน</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">ตัวเลือก</string>
   <string name="toolbar_logo_talkback">หน้าแรก</string>

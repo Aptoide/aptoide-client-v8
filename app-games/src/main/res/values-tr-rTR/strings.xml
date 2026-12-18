@@ -58,6 +58,11 @@
     <item quantity="one">Yeni · %d gün önce</item>
     <item quantity="other">Yeni · %d gün önce</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Bugün bitiyor</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d gün içinde bitiyor</item>
+    <item quantity="other">%d gün içinde bitiyor</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Seçenekler</string>
   <string name="toolbar_logo_talkback">Ana sayfa</string>

@@ -59,6 +59,12 @@
     <item quantity="few">Novo · pre %d dana</item>
     <item quantity="other">Novo · pre %d dana</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Završava se danas</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Završava se za %d dan</item>
+    <item quantity="few">Završava se za %d dana</item>
+    <item quantity="other">Završava se za %d dana</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcije</string>
   <string name="toolbar_logo_talkback">Početna</string>
