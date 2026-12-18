@@ -55,9 +55,10 @@ internal fun Bundle.isCollectionRow(): Boolean =
     tag !in NOT_COLLECTION_TAGS
 
 /**
- * The lines of [columns] apps the grid arm shows of [apps], in order: one line for a row with
- * "See All", where the rest is; up to two for one without, the second only when full. Null
- * for fewer apps than a line takes: the row is drawn as today.
+ * The lines of up to [columns] apps the grid arm shows of [apps], in order: one full line for
+ * a row with "See All", where the rest is; up to two for one without, the second as long as
+ * the apps go, since what it left out would be nowhere. Null for fewer apps than a line takes:
+ * the row is drawn as today.
  */
 internal fun collectionGrid(
   apps: List<App>,
@@ -66,9 +67,7 @@ internal fun collectionGrid(
 ): List<List<App>>? {
   if (apps.size < columns) return null
   val lines = if (hasSeeAll) 1 else LINES_WITHOUT_SEE_ALL
-  return apps.chunked(columns)
-    .filter { it.size == columns }
-    .take(lines)
+  return apps.take(columns * lines).chunked(columns)
 }
 
 /**

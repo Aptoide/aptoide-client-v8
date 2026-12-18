@@ -176,13 +176,14 @@ internal class HomeCollectionsTest {
 
   @ParameterizedTest
   @CsvSource(
-    "2, true, 0", "3, true, 1", "5, true, 1", "6, true, 1",
-    "2, false, 0", "3, false, 1", "5, false, 1", "6, false, 2", "9, false, 2",
+    "2, true, 0, 0", "3, true, 1, 3", "5, true, 1, 3", "6, true, 1, 3",
+    "2, false, 0, 0", "3, false, 1, 3", "5, false, 2, 5", "6, false, 2, 6", "9, false, 2, 6",
   )
   fun `Where a line takes three apps the grid is laid out in threes`(
     count: Int,
     hasSeeAll: Boolean,
     lines: Int,
+    shown: Int,
   ) = scenario {
     m Given "a row of $count apps, with See All: $hasSeeAll, on a screen that takes three a line"
     val list = apps(count)
@@ -190,10 +191,10 @@ internal class HomeCollectionsTest {
     m When "its grid is laid out"
     val grid = collectionGrid(list, hasSeeAll, columns = 3)
 
-    m Then "it has $lines full lines of three, the row's first apps in order"
+    m Then "it has $lines lines of up to three, the row's first $shown apps in order"
     assertEquals(lines, grid?.size ?: 0)
-    assertEquals(list.take(lines * 3), grid.orEmpty().flatten())
-    assertTrue(grid.orEmpty().all { it.size == 3 })
+    assertEquals(list.take(shown), grid.orEmpty().flatten())
+    assertTrue(grid.orEmpty().all { it.size <= 3 })
   }
 
   @ParameterizedTest
@@ -225,22 +226,23 @@ internal class HomeCollectionsTest {
   }
 
   @ParameterizedTest
-  @CsvSource("4, 1", "5, 1", "7, 1", "8, 2", "9, 2", "12, 2")
-  fun `A row without See All shows two lines only when the second is full`(
+  @CsvSource("4, 1, 4", "5, 2, 5", "7, 2, 7", "8, 2, 8", "9, 2, 8", "12, 2, 8")
+  fun `A row without See All shows up to two lines, the second as long as its apps go`(
     count: Int,
     lines: Int,
+    shown: Int,
   ) = scenario {
-    m Given "a row of $count apps with no See All"
+    m Given "a row of $count apps with no See All: what the grid leaves out is nowhere else"
     val list = apps(count)
 
     m When "its grid is laid out"
     val grid = collectionGrid(list, hasSeeAll = false)
 
-    m Then "it has $lines full lines of four"
+    m Then "it has $lines lines, the first of four"
     assertEquals(lines, grid?.size)
-    assertTrue(grid!!.all { it.size == COLLECTION_COLUMNS })
-    m And "they are the row's first apps in order"
-    assertEquals(list.take(lines * COLLECTION_COLUMNS), grid.flatten())
+    assertEquals(COLLECTION_COLUMNS, grid?.first()?.size)
+    m And "they are the row's first $shown apps in order"
+    assertEquals(list.take(shown), grid?.flatten())
   }
 
   @ParameterizedTest

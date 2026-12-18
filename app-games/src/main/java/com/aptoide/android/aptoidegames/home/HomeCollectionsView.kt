@@ -216,6 +216,10 @@ private fun CollectionLines(
             modifier = Modifier.weight(1f),
           )
         }
+        // A short last line keeps its apps as wide as the others, from the start
+        repeat(columns - apps.size) {
+          Spacer(modifier = Modifier.weight(1f))
+        }
       }
     }
   }
