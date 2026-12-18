@@ -119,7 +119,7 @@ internal fun SeasonalRow(
       val state = seasonalState(end, seasons.today)
       val dated = arm == SEASONAL_DATED
       if (dated && state == SeasonalState.Ended) {
-        SeasonalRowGone(seen = seen)
+        SeasonalRowGone(modifier = seen)
       } else {
         val deadline = seasonalLine(state).takeIf { dated }?.let { seasonalLineText(it) }
         Box(modifier = seen) { row(navigateTo, deadline) }
@@ -130,14 +130,15 @@ internal fun SeasonalRow(
 
 /**
  * Where a row past its last day was, in the dated arm: nothing to see, and nothing of the row
- * is drawn or read. It is one pixel high and as wide as the list so that it counts as seen: a
+ * is drawn or read. It is one pixel high and as wide as the list, carrying [modifier] (the slot's `seen`), so that it
+ * counts as seen: a
  * user who reaches this place is exposed in both arms, seeing the row in control and nothing
  * here, and that difference is what the test measures.
  */
 @Composable
-private fun SeasonalRowGone(seen: Modifier) {
+private fun SeasonalRowGone(modifier: Modifier) {
   Spacer(
-    modifier = seen
+    modifier = modifier
       .fillMaxWidth()
       .height(with(LocalDensity.current) { 1.toDp() })
   )
