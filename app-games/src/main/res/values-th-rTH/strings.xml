@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">บรรณาธิการ</string>
   <string name="fixed_bundle_trending_title">เทรน</string>
   <string name="fixed_bundle_highlighted">ไฮไลท์</string>
+  <string name="home_suggested_title">แนะนำสำหรับคุณ</string>
   <string name="retry_button" comment="button_retry_title">ลอง</string>
   <string name="install_waiting_installation_message">รอการติดตั้ง</string>
   <string name="install_installing_message">กำลังติดตั้ง</string>
@@ -340,6 +341,7 @@
   <string name="tag_editorial">บรรณาธิการ</string>
   <string name="tag_categories">หมวดหมู่</string>
   <string name="tag_bonus">โบนัส</string>
+  <string name="bonus_tag_percentage">+%1$s%% โบนัส</string>
   <string name="tag_rewards">รางวัล</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">สนุกกับ Roblox ไหม? 🔥</string>

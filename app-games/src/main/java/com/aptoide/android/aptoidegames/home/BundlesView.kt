@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -488,13 +489,14 @@ fun BundleHeader(
   onClick: () -> Unit = {},
   titleColor: Color = Color.Unspecified,
   iconColor: Color? = null,
+  tag: String? = null,
 ) {
   val label = stringResource(R.string.button_see_all_title)
   Row(
     modifier = Modifier
       .clearAndSetSemantics {
         heading()
-        contentDescription = "$title bundle"
+        contentDescription = if (tag == null) "$title bundle" else "$title, $tag bundle"
         if (hasMoreAction) {
           onClick(label = label) {
             onClick()
@@ -520,15 +522,27 @@ fun BundleHeader(
           contentDescription = null,
         )
       }
-      Text(
-        text = title.translateOrKeep(LocalContext.current),
-        maxLines = 2,
-        modifier = Modifier
-          .clearAndSetSemantics { },
-        style = AGTypography.Title,
-        color = titleColor,
-        overflow = TextOverflow.Ellipsis
-      )
+      if (tag == null) {
+        BundleTitle(title = title, color = titleColor)
+      } else {
+        // A label that does not fit beside the title goes under it, whole: it is a disclosure
+        FlowRow(
+          modifier = Modifier.weight(1f, fill = false),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(2.dp),
+          itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+          BundleTitle(title = title, color = titleColor)
+          // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
+          Text(
+            text = tag,
+            maxLines = 1,
+            softWrap = false,
+            style = AGTypography.InputsS,
+            color = Palette.GreyLight,
+          )
+        }
+      }
     }
     if (hasMoreAction) {
       SeeMoreView(
@@ -537,6 +551,21 @@ fun BundleHeader(
       )
     }
   }
+}
+
+@Composable
+private fun BundleTitle(
+  title: String,
+  color: Color,
+) {
+  Text(
+    text = title.translateOrKeep(LocalContext.current),
+    maxLines = 2,
+    modifier = Modifier.clearAndSetSemantics { },
+    style = AGTypography.Title,
+    color = color,
+    overflow = TextOverflow.Ellipsis
+  )
 }
 
 @Composable

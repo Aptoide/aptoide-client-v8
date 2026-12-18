@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Trending</string>
   <string name="fixed_bundle_highlighted">Highlighted</string>
+  <string name="home_suggested_title">Suggested for you</string>
   <string name="fixed_bundle_must_play_games_title">Must-Play Games</string>
   <string name="fixed_bundle_top_games_title">Top Games</string>
   <string name="retry_button" comment="button_retry_title">Retry</string>
@@ -398,6 +399,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Categories</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Rewards</string>
 
   <!-- AB Test for roblox companion apps -->

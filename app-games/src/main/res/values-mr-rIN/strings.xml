@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">संपादकीय</string>
   <string name="fixed_bundle_trending_title">ट्रेंडिंग</string>
   <string name="fixed_bundle_highlighted">ठळक केलेले</string>
+  <string name="home_suggested_title">तुमच्यासाठी सुचवलेले</string>
   <string name="retry_button" comment="button_retry_title">पुन्हा प्रयत्न करा</string>
   <string name="install_waiting_installation_message">इंस्टॉलसाठी थांबलोय</string>
   <string name="install_installing_message">इंस्टॉल करत आहे</string>
@@ -352,6 +353,7 @@
   <string name="tag_editorial">संपादकीय</string>
   <string name="tag_categories">श्रेण्या</string>
   <string name="tag_bonus">बोनस</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">बक्षिसे</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>

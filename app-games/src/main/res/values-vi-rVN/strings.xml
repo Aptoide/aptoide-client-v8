@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Biên tập</string>
   <string name="fixed_bundle_trending_title">Thịnh hành</string>
   <string name="fixed_bundle_highlighted">Nổi bật</string>
+  <string name="home_suggested_title">Đề xuất cho bạn</string>
   <string name="retry_button" comment="button_retry_title">Thử lại</string>
   <string name="install_waiting_installation_message">Đang chờ cài đặt</string>
   <string name="install_installing_message">Đang cài đặt</string>
@@ -340,6 +341,7 @@
   <string name="tag_editorial">Bài viết biên tập</string>
   <string name="tag_categories">Danh mục</string>
   <string name="tag_bonus">Tiền thưởng</string>
+  <string name="bonus_tag_percentage">+%1$s%% Phần thưởng</string>
   <string name="tag_rewards">Phần thưởng</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Bạn đang thích Roblox? 🔥</string>

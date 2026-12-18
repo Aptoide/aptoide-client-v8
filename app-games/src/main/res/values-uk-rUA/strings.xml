@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Від редакції</string>
   <string name="fixed_bundle_trending_title">Популярні</string>
   <string name="fixed_bundle_highlighted">Зверніть увагу</string>
+  <string name="home_suggested_title">Рекомендовано для вас</string>
   <string name="retry_button" comment="button_retry_title">Повторити</string>
   <string name="install_waiting_installation_message">Очікує на встановлення</string>
   <string name="install_installing_message">Встановлення</string>
@@ -376,6 +377,7 @@
   <string name="tag_editorial">Від редакції</string>
   <string name="tag_categories">Категорії</string>
   <string name="tag_bonus">Бонус</string>
+  <string name="bonus_tag_percentage">+%1$s%% Бонус</string>
   <string name="tag_rewards">Нагороди</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Подобається Roblox? 🔥</string>

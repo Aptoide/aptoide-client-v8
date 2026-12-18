@@ -61,10 +61,21 @@ internal data class Assignment(
 }
 
 /**
+ * The sponsored block of the Aptoide Games home (APT-314): today's row of icons, against
+ * columns of three rows with an install label, titled "Suggested for you", without or with a
+ * "Sponsored" label by the title.
+ */
+internal val homeSuggested = Experiment(
+  key = "home_suggested",
+  arms = listOf("row", "columns", "columns_sponsored"),
+  control = "row",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = emptyList()
+internal val declaredExperiments: List<Experiment> = listOf(homeSuggested)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per

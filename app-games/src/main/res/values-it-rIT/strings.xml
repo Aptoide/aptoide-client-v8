@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Editoriale</string>
   <string name="fixed_bundle_trending_title">Di tendenza</string>
   <string name="fixed_bundle_highlighted">In evidenza</string>
+  <string name="home_suggested_title">Suggerimenti per te</string>
   <string name="retry_button" comment="button_retry_title">Riprova</string>
   <string name="install_waiting_installation_message">In attesa dell\'installazione</string>
   <string name="install_installing_message">Installazione in corso</string>
@@ -352,6 +353,7 @@
   <string name="tag_editorial">Editoriale</string>
   <string name="tag_categories">Categorie</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ricompense</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Ti piace Roblox? 🔥</string>

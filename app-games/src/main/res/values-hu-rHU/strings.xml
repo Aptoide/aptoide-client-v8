@@ -62,6 +62,7 @@
   <string name="fixed_bundle_editorial_title">Blog</string>
   <string name="fixed_bundle_trending_title">Népszerű</string>
   <string name="fixed_bundle_highlighted">Kiemelt</string>
+  <string name="home_suggested_title">Neked ajánlott</string>
   <string name="retry_button" comment="button_retry_title">Újrapróbálkozás</string>
   <string name="install_waiting_installation_message">Várakozás a telepítésre</string>
   <string name="install_installing_message">Telepítés folyamatban</string>
@@ -352,6 +353,7 @@
   <string name="tag_editorial">Szerkesztőség</string>
   <string name="tag_categories">Kategóriák</string>
   <string name="tag_bonus">Bónusz</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bónusz</string>
   <string name="tag_rewards">Jutalmak</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Élvezed a Robloxot? 🔥</string>
