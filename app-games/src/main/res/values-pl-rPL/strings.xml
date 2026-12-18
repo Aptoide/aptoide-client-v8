@@ -53,6 +53,13 @@
   <string name="home_genre_casual">Casual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nowość · dzisiaj</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nowość · %d dzień temu</item>
+    <item quantity="few">Nowość · %d dni temu</item>
+    <item quantity="many">Nowość · %d dni temu</item>
+    <item quantity="other">Nowość · %d dnia temu</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcje</string>
   <string name="toolbar_logo_talkback">Strona główna</string>

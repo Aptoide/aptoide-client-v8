@@ -53,6 +53,13 @@
   <string name="home_genre_casual">Казуальные</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Королевская битва</string>
+  <string name="home_just_arrived_new_today">Новинка · сегодня</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Новинка · %d день назад</item>
+    <item quantity="few">Новинка · %d дня назад</item>
+    <item quantity="many">Новинка · %d дней назад</item>
+    <item quantity="other">Новинка · %d дня назад</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опции</string>
   <string name="toolbar_logo_talkback">Главная</string>

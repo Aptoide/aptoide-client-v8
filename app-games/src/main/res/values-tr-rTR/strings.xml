@@ -53,6 +53,11 @@
   <string name="home_genre_casual">Basit Eğlence</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Yeni · bugün</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Yeni · %d gün önce</item>
+    <item quantity="other">Yeni · %d gün önce</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Seçenekler</string>
   <string name="toolbar_logo_talkback">Ana sayfa</string>

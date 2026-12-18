@@ -53,6 +53,12 @@
   <string name="home_genre_casual">Casual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nou · azi</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nou · acum %d zi</item>
+    <item quantity="few">Nou · acum %d zile</item>
+    <item quantity="other">Nou · acum %d de zile</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opțiuni</string>
   <string name="toolbar_logo_talkback">Acasă</string>

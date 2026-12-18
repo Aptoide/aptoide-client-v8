@@ -53,6 +53,10 @@
   <string name="home_genre_casual">Casual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Mới · hôm nay</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">Mới · %d ngày trước</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Tùy chọn</string>
   <string name="toolbar_logo_talkback">Trang chủ</string>

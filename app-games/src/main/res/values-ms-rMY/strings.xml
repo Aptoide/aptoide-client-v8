@@ -53,6 +53,10 @@
   <string name="home_genre_casual">Kasual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Baharu · hari ini</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">Baharu · %d hari lalu</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Pilihan</string>
   <string name="toolbar_logo_talkback">Laman utama</string>

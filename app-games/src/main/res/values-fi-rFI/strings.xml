@@ -53,6 +53,11 @@
   <string name="home_genre_casual">Casual</string>
   <string name="home_genre_rpg">RPG</string>
   <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Uusi · tänään</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Uusi · %d päivä sitten</item>
+    <item quantity="other">Uusi · %d päivää sitten</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Vaihtoehdot</string>
   <string name="toolbar_logo_talkback">Etusivu</string>
