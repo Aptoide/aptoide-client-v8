@@ -106,6 +106,16 @@ internal val topCharts = Experiment(
 )
 
 /**
+ * The Editor's Choice row of the home (APT-323): today's carousel, against one highlighted
+ * pick that changes by itself until touched, with a strip of every pick's icon under it.
+ */
+internal val homeEditorsChoice = Experiment(
+  key = "home_editors_choice",
+  arms = listOf("carousel", "highlight"),
+  control = "carousel",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -114,6 +124,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   searchTop,
   browseCategories,
   topCharts,
+  homeEditorsChoice,
 )
 
 /**
