@@ -2,24 +2,33 @@ package com.aptoide.android.aptoidegames.home
 
 import android.net.Uri.encode
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.feature_apps.data.App
@@ -31,21 +40,25 @@ import cm.aptoide.pt.feature_home.domain.Type
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
+import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.design_system.SelectableChips
+import com.aptoide.android.aptoidegames.error_views.RetryButton
+import com.aptoide.android.aptoidegames.error_views.errorContentColor
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.homeGenres
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
 import com.aptoide.android.aptoidegames.feature_apps.presentation.buildSeeMoreRoute
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
-import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleApps
+import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAppsAndReload
 import com.aptoide.android.aptoidegames.home.analytics.meta
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.mmp.getBundleHomeUTMInfo
+import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import kotlinx.coroutines.launch
 
@@ -87,19 +100,23 @@ internal fun GenreSelectorSlot(
   surface = GENRES_SURFACE,
   navigate = navigate,
 ) { _, navigateTo, seen ->
-  GenreSelectorView(genres = genres, navigate = navigateTo, modifier = seen)
+  GenreSelectorView(genres = genres, navigate = navigateTo, seen = seen)
 }
 
 /**
  * One module for the genre rows of the home: a chip per genre and three apps of the chosen
  * one. All that is tapped or installed from it is told as coming from the chosen genre's row,
  * with its tag and its UTM, as a tap on that row is.
+ *
+ * @param seen goes on the apps and only on them: the module counts as seen when it shows apps,
+ *   as a genre row does, which draws nothing when its apps cannot be read.
  */
 @Composable
 internal fun GenreSelectorView(
   genres: List<Bundle>,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
+  seen: Modifier = Modifier,
 ) {
   var chosen by rememberSaveable { mutableStateOf<String?>(null) }
   val selected = genres.selectedGenre(chosen)
@@ -112,10 +129,13 @@ internal fun GenreSelectorView(
     ) { navigateWithUtm ->
       OverrideAnalyticsBundleMeta(selected.meta, navigateWithUtm) { navigateTo ->
         val analyticsContext = AnalyticsContext.current
+        val (apps, reload) = rememberBundleAppsAndReload(selected)
         GenreSelectorContent(
           genres = genres,
           selected = selected,
-          apps = rememberBundleApps(selected),
+          apps = apps,
+          onRetry = reload,
+          seen = seen,
           onSelect = { position, genre ->
             val key = genre.genreKey()
             if (key != null && genre.tag != selected.tag) {
@@ -132,7 +152,8 @@ internal fun GenreSelectorView(
         )
       }
     }
-    Spacer(Modifier.size(32.dp))
+    // With the 16 dp under the last app, the 32 dp every row leaves before the next
+    Spacer(Modifier.size(16.dp))
   }
 }
 
@@ -143,32 +164,84 @@ private fun GenreSelectorContent(
   apps: AppsListUiState,
   onSelect: (Int, Bundle) -> Unit,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+  seen: Modifier = Modifier,
+  onRetry: () -> Unit = {},
 ) {
-  val selectedName = genreTitle(selected)
-  BundleHeader(
-    title = stringResource(R.string.home_genres_title),
-    icon = null,
-    hasMoreAction = true,
-    onClick = rememberGenreSeeAll(row = selected, title = selectedName, navigate = navigate),
-  )
-  GenreChips(genres = genres, selected = selected, onSelect = onSelect)
-  // As tall as three lines whatever it holds, so that choosing a genre moves nothing below
-  Box(
+  Column(modifier = modifier) {
+    val selectedName = genreTitle(selected)
+    BundleHeader(
+      title = stringResource(R.string.home_genres_title),
+      icon = null,
+      hasMoreAction = true,
+      onClick = rememberGenreSeeAll(row = selected, title = selectedName, navigate = navigate),
+    )
+    GenreChips(genres = genres, selected = selected, onSelect = onSelect)
+    // As tall as three lines whatever it holds, and as the tallest apps it has shown, which a
+    // large text makes taller than that: choosing a genre moves nothing below
+    var tallest by remember { mutableIntStateOf(0) }
+    val shownHeight = with(LocalDensity.current) { tallest.toDp() }
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = maxOf(GENRE_APPS_HEIGHT, shownHeight))
+        .onSizeChanged { if (it.height > tallest) tallest = it.height }
+    ) {
+      when (apps) {
+        is AppsListUiState.Idle -> GenreApps(
+          apps = apps.apps.take(GENRE_APPS),
+          navigate = navigate,
+          modifier = seen,
+        )
+
+        AppsListUiState.Loading -> LoadingBundleView(height = GENRE_APPS_HEIGHT)
+
+        // A genre with no app: nothing, in the space the apps would take
+        AppsListUiState.Empty -> Unit
+
+        AppsListUiState.Error -> GenreAppsUnread(
+          message = stringResource(R.string.error_message_generic_title),
+          onRetry = onRetry,
+        )
+
+        AppsListUiState.NoConnection -> {
+          val generalAnalytics = rememberGeneralAnalytics()
+          GenreAppsUnread(
+            message = stringResource(R.string.error_message_no_internet_title),
+            onRetry = {
+              generalAnalytics.sendNoNetworkRetry()
+              onRetry()
+            },
+          )
+        }
+      }
+    }
+  }
+}
+
+// The apps of the chosen genre could not be read: why, and the way to try again, in the space
+// they would take. The chips stay, so another genre can be chosen instead
+@Composable
+private fun GenreAppsUnread(
+  message: String,
+  onRetry: () -> Unit,
+) {
+  Column(
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = GENRE_APPS_HEIGHT)
+      .height(GENRE_APPS_HEIGHT)
+      .padding(horizontal = 16.dp),
+    verticalArrangement = Arrangement.Center,
+    horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    when (apps) {
-      is AppsListUiState.Idle -> GenreApps(apps = apps.apps.take(GENRE_APPS), navigate = navigate)
-
-      AppsListUiState.Loading -> LoadingBundleView(height = GENRE_APPS_HEIGHT)
-
-      // As a row that cannot be read today: nothing, here in the space the apps would take
-      AppsListUiState.Empty,
-      AppsListUiState.Error,
-      AppsListUiState.NoConnection,
-        -> Unit
-    }
+    Text(
+      text = message,
+      style = AGTypography.DescriptionGames,
+      color = errorContentColor(),
+      textAlign = TextAlign.Center,
+    )
+    Spacer(Modifier.size(16.dp))
+    RetryButton(onClick = onRetry)
   }
 }
 
@@ -212,12 +285,13 @@ private suspend fun LazyListState.reveal(index: Int) {
 private fun GenreApps(
   apps: List<App>,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
 
-  Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+  Column(modifier = modifier.padding(horizontal = 16.dp)) {
     apps.forEachIndexed { index, app ->
       key(app.packageName) {
         val onClick = {

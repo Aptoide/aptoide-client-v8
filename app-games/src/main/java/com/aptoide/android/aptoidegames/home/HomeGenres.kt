@@ -50,12 +50,13 @@ internal data class GenreHome(
  * drawn as it is, with no experiment.
  */
 internal fun List<Bundle>.groupGenres(): GenreHome? {
-  val genres = filter { it.genreKey() != null }
+  // A genre the home repeats is one genre, the first of its rows: a chip each
+  val genres = filter { it.genreKey() != null }.distinctBy { it.genreKey() }
   if (genres.size < MIN_GENRE_ROWS) return null
-  val first = genres.first()
-  val selectorBundles = mapNotNull { bundle ->
+  val first = indexOfFirst { it.genreKey() != null }
+  val selectorBundles = mapIndexedNotNull { index, bundle ->
     when {
-      bundle === first -> genresBundle(first)
+      index == first -> genresBundle(bundle)
       bundle.genreKey() != null -> null
       else -> bundle
     }

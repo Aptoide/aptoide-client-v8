@@ -1,6 +1,9 @@
 package com.aptoide.android.aptoidegames.home
 
+import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
+import cm.aptoide.pt.feature_home.domain.PromoDestination
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
@@ -9,6 +12,9 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
+import org.junit.jupiter.params.provider.EnumSource
+import org.junit.jupiter.params.provider.EnumSource.Mode.EXCLUDE
 import org.junit.jupiter.params.provider.ValueSource
 
 // The genres of the home: which rows are genres, the home of each arm, and how a chip is named
@@ -21,7 +27,7 @@ internal class HomeGenresTest {
   private fun genre(key: String, type: Type = Type.APP_GRID) = row("apps-group-$key-games", type)
 
   @Test
-  fun `The experiment is declared with today's rows as control and the selector as the other arm`() =
+  fun `The experiment has today's rows as control and the selector as the other arm`() =
     scenario {
       m Given "the experiments this build can run"
       m When "the genres one is looked up"
@@ -67,12 +73,45 @@ internal class HomeGenresTest {
   }
 
   @ParameterizedTest
+  @EnumSource(Type::class, names = ["APP_GRID", "CAROUSEL", "CAROUSEL_LARGE"], mode = EXCLUDE)
+  fun `A row of any other kind is no genre, whatever its tag`(type: Type) = scenario {
+    m Given "an action row drawn as $type"
+    val bundle = genre("action", type)
+
+    m When "its genre is read"
+    val key = bundle.genreKey()
+
+    m Then "it has none"
+    assertNull(key)
+  }
+
+  @Test
+  fun `A promo card is no genre, whatever its tag`() = scenario {
+    m Given "a card of a home answered whole, with a genre's tag"
+    val card = genre("action").copy(
+      content = BundleContent.Promo(
+        headline = "Play now",
+        subtitle = null,
+        image = null,
+        leadsTo = PromoDestination.ToApp(randomApp),
+      )
+    )
+
+    m When "its genre is read"
+    val key = card.genreKey()
+
+    m Then "it has none"
+    assertNull(key)
+  }
+
+  @ParameterizedTest
   @ValueSource(
     strings = [
       "apps-group-trending", "apps-group-just-arrived", "apps-group-editors-choice",
       "apps-group-looking-for-this", "apps-group-featured-appcoins",
       "apps-group-appcoins-group-for-banner", "apps-group--games", "home-carousel-3-games",
-      "home-apps-group-action-games", "apps-group-action-games-more",
+      "home-apps-group-action-games", "apps-group-action-games-more", "apps-group-games",
+      "apps-group-Action-games", "apps-group-sci_fi-games",
     ]
   )
   fun `A row that names no genre is not one`(tag: String) = scenario {
@@ -110,12 +149,68 @@ internal class HomeGenresTest {
       m And "the selector's home keeps every other row in order with the module in third place"
       assertEquals(
         listOf(
-          "apps-group-editors-choice", "apps-group-trending", GENRES_TAG,
+          "apps-group-editors-choice", "apps-group-trending", "home-genres",
           "apps-group-appcoins-group-for-banner",
         ),
         grouped.selectorBundles.map { it.tag }
       )
+      m And "the module is a plain list of apps to the rest of the home, with no See All"
+      val module = grouped.selectorBundles[2]
+      assertEquals(Type.APP_GRID, module.type)
+      assertEquals(false, module.hasMoreAction)
+      assertEquals(home[2].timestamp, module.timestamp)
     }
+
+  @Test
+  fun `A genre the home repeats is one genre`() = scenario {
+    m Given "a home that has the action row twice among its genres, and a row between"
+    val home = listOf(
+      genre("action"),
+      genre("rpg"),
+      row("apps-group-trending"),
+      genre("action", Type.CAROUSEL_LARGE),
+      genre("casual"),
+    )
+
+    m When "its genres are grouped"
+    val grouped = home.groupGenres()!!
+
+    m Then "each genre is there once, the first of its rows"
+    assertEquals(listOf("action", "rpg", "casual"), grouped.genres.map { it.genreKey() })
+    assertEquals(Type.APP_GRID, grouped.genres.first().type)
+    m And "the selector's home has one module and none of the genre rows"
+    assertEquals(
+      listOf("home-genres", "apps-group-trending"),
+      grouped.selectorBundles.map { it.tag }
+    )
+  }
+
+  @Test
+  fun `Two genres and one of them repeated are too few for a module`() = scenario {
+    m Given "a home with the action row twice and one other genre"
+    val home = listOf(genre("action"), genre("rpg"), genre("action"))
+
+    m When "its genres are grouped"
+    val grouped = home.groupGenres()
+
+    m Then "there is no module"
+    assertNull(grouped)
+  }
+
+  @Test
+  fun `A home that ends with its genres has the module last`() = scenario {
+    m Given "a home whose last three rows are genres"
+    val home = listOf(row("apps-group-trending"), genre("action"), genre("rpg"), genre("casual"))
+
+    m When "its genres are grouped"
+    val grouped = home.groupGenres()!!
+
+    m Then "the module is the last row"
+    assertEquals(
+      listOf("apps-group-trending", "home-genres"),
+      grouped.selectorBundles.map { it.tag }
+    )
+  }
 
   @Test
   fun `Genres apart from each other are gathered where the first one was`() = scenario {
@@ -174,6 +269,42 @@ internal class HomeGenresTest {
       ),
       names
     )
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    "simulation, home_genre_simulation", "idle-and-clicker, home_genre_idle_and_clicker",
+    "mmorpgs, home_genre_mmorpgs", "action, home_genre_action",
+    "card-and-board, home_genre_card_and_board", "fantasy, home_genre_fantasy",
+    "strategy, home_genre_strategy", "horror, home_genre_horror",
+    "anime-inspired, home_genre_anime_inspired", "casual, home_genre_casual",
+    "rpg, home_genre_rpg", "battle-royale, home_genre_battle_royale",
+  )
+  fun `Each genre of the production home is named by its own string`(
+    key: String,
+    string: String,
+  ) = scenario {
+    m Given "the genre $key"
+    m When "its name is chosen"
+    val name = genreName(key)
+
+    m Then "it is the string $string"
+    val expected = R.string::class.java.getField(string).getInt(null)
+    assertEquals(GenreName.Known(expected), name)
+  }
+
+  @ParameterizedTest
+  @CsvSource("a, A", "sci-fi-2, Sci Fi 2", "video-games, Video Games")
+  fun `A genre the app has no word for is named by its key made readable`(
+    key: String,
+    made: String,
+  ) = scenario {
+    m Given "the genre $key, which the app has no string for"
+    m When "its name is chosen"
+    val name = genreName(key)
+
+    m Then "it is $made"
+    assertEquals(GenreName.Made(made), name)
   }
 
   @Test
