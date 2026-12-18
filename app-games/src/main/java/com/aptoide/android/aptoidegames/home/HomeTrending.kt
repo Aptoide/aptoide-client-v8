@@ -76,8 +76,8 @@ internal fun Bundle.isChartRow(): Boolean =
  *
  * With See All ([hasSeeAll]) at most [max] apps and only full columns are drawn: the rest is
  * behind See All. Without it every app of the row is drawn and the last column may be short,
- * as what was left out would be nowhere. Null for a row of fewer than [perColumn] apps, which
- * is drawn as today.
+ * as what was left out would be nowhere. Null for a row of fewer than [perColumn] apps, or
+ * when [max] has no room for a full column: the row is then drawn as today.
  */
 internal fun rankedColumns(
   apps: List<App>,
@@ -87,7 +87,8 @@ internal fun rankedColumns(
 ): List<List<IndexedValue<App>>>? {
   if (apps.size < perColumn) return null
   val columns = apps.withIndex().chunked(perColumn)
-  return if (hasSeeAll) columns.filter { it.size == perColumn }.take(max / perColumn) else columns
+  if (!hasSeeAll) return columns
+  return columns.filter { it.size == perColumn }.take(max / perColumn).takeIf { it.isNotEmpty() }
 }
 
 /**

@@ -131,6 +131,18 @@ internal class HomeTrendingTest {
   }
 
   @Test
+  fun `A row with See All and no room for one full column has no columns`() = scenario {
+    m Given "a chart row of nine apps with See All, and a limit of two apps"
+    val row = apps(9)
+
+    m When "its apps are put in ranked columns of three"
+    val columns = rankedColumns(row, hasSeeAll = true, max = 2)
+
+    m Then "there are none: the row is drawn as today"
+    assertNull(columns)
+  }
+
+  @Test
   fun `The top games row is a chart row that a home grouped by genre takes first`() = scenario {
     m Given "the row of the top games, whose tag also reads as a genre row"
     val bundle = row("apps-group-top-games")
