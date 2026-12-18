@@ -9,6 +9,10 @@ data class Category(
   val icon: String? = null,
   val graphic: String? = null,
   val background: String? = null,
+  /** The half of the catalog it belongs to (`games`, `applications`); null when not said. */
+  val parent: String? = null,
+  /** How many apps it lists; null when the backend does not say, never a made-up zero. */
+  val appCount: Int? = null,
 )
 
 val randomCategory

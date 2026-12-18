@@ -30,6 +30,10 @@
   <string name="my_games_empty">We kunnen geen games vinden die op je apparaat zijn geïnstalleerd!</string>
   <string name="my_games_progress_message">Je games organiseren</string>
   <string name="empty_category_body">Er zijn geen apps in deze categorie... nog niet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s game</item>
+    <item quantity="other">%s games</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Ontvang een melding!</string>
   <string name="notification_preparing_title">Voorbereiden</string>

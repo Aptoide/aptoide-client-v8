@@ -30,6 +30,10 @@
   <string name="my_games_empty">Nem találtunk az eszközödön telepített játékokat!</string>
   <string name="my_games_progress_message">A játékaid rendezése</string>
   <string name="empty_category_body">Nincs app ebben a kategóriában... Még!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s játék</item>
+    <item quantity="other">%s játék</item>
+  </plurals>
   <!-- Notifications -->
   <string name="notifications_context_title">Kapj értesítéseket!</string>
   <string name="notification_preparing_title">Előkészítés</string>
