@@ -400,6 +400,28 @@ internal fun BundlesView(
                 }
               }
 
+              bundle.isMyGamesRow() -> MyGamesSlot(
+                navigate = navigateTo,
+              ) { strip, navigateRow, modifier ->
+                if (strip) {
+                  MyGamesStripBundle(
+                    title = bundle.title.translateOrKeep(LocalContext.current),
+                    icon = bundle.bundleIcon,
+                    navigate = navigateRow,
+                    spaceBy = 32,
+                    modifier = modifier,
+                  )
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
+
               // Asked of the row as it is drawn: Aptoide hides the title of some rows, and
               // the See All with it
               bundle.hideActionItemCurationTitleForVanilla().isEditorialCardRow() ->
@@ -440,7 +462,7 @@ internal fun BundlesView(
 /**
  * One row of the home, as its type draws it. [modifier] goes on the rows that show a list of
  * apps read by their tag, the ones a genre row or the Just Arrived row can be, and on the
- * Editorial row.
+ * Editorial row and the My Games row.
  */
 @Composable
 private fun HomeBundleView(
@@ -531,7 +553,8 @@ private fun HomeBundleView(
       title = bundle.title.translateOrKeep(LocalContext.current),
       icon = bundle.bundleIcon,
       navigate = navigate,
-      spaceBy = 32
+      spaceBy = 32,
+      modifier = modifier,
     )
 
     Type.PUBLISHER_TAKEOVER -> PublisherTakeOverBundle(

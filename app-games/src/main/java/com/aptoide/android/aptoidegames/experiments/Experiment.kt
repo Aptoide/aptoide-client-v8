@@ -219,6 +219,17 @@ internal val homeEditorial = Experiment(
 )
 
 /**
+ * The My Games row of the home: today's tall block against a thin strip of small icons.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeMyGames = Experiment(
+  key = "home_my_games",
+  arms = listOf("tall", "strip"),
+  control = "tall",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -237,6 +248,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   searchEmpty,
   homeCollections,
   homeEditorial,
+  homeMyGames,
 )
 
 /**
