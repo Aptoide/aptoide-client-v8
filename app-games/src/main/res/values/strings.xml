@@ -65,6 +65,11 @@
     <item quantity="one">New · %d day ago</item>
     <item quantity="other">New · %d days ago</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Ends today</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Ends in %d day</item>
+    <item quantity="other">Ends in %d days</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">Home</string>

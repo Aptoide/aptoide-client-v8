@@ -67,6 +67,12 @@
     <item quantity="many">Nouveau · il y a %d jours</item>
     <item quantity="other">Nouveau · il y a %d jours</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Se termine aujourd\'hui</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Se termine dans %d jour</item>
+    <item quantity="many">Se termine dans %d jours</item>
+    <item quantity="other">Se termine dans %d jours</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">Accueil</string>

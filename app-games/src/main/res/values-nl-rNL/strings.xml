@@ -65,6 +65,11 @@
     <item quantity="one">Nieuw · %d dag geleden</item>
     <item quantity="other">Nieuw · %d dagen geleden</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Eindigt vandaag</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Eindigt over %d dag</item>
+    <item quantity="other">Eindigt over %d dagen</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opties</string>
   <string name="toolbar_logo_talkback">Home</string>

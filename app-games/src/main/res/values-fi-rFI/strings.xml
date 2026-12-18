@@ -65,6 +65,11 @@
     <item quantity="one">Uusi · %d päivä sitten</item>
     <item quantity="other">Uusi · %d päivää sitten</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Päättyy tänään</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Päättyy %d päivän päästä</item>
+    <item quantity="other">Päättyy %d päivän päästä</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Vaihtoehdot</string>
   <string name="toolbar_logo_talkback">Etusivu</string>

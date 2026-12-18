@@ -63,6 +63,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">신규 · %d일 전</item>
   </plurals>
+  <string name="home_seasonal_ends_today">오늘 종료</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">%d일 후 종료</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">옵션</string>
   <string name="toolbar_logo_talkback">홈</string>

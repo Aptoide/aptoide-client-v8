@@ -65,6 +65,11 @@
     <item quantity="one">جدید · %d روز پیش</item>
     <item quantity="other">جدید · %d روز پیش</item>
   </plurals>
+  <string name="home_seasonal_ends_today">امروز تمام می‌شود</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d روز دیگر تمام می‌شود</item>
+    <item quantity="other">%d روز دیگر تمام می‌شود</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">گزینه‌ها</string>
   <string name="toolbar_logo_talkback">خانه</string>

@@ -63,6 +63,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">Baharu · %d hari lalu</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Berakhir hari ini</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Berakhir dalam %d hari</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Pilihan</string>
   <string name="toolbar_logo_talkback">Laman utama</string>

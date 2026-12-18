@@ -73,6 +73,15 @@
     <item quantity="many">جديد · منذ %d يومًا</item>
     <item quantity="other">جديد · منذ %d يوم</item>
   </plurals>
+  <string name="home_seasonal_ends_today">ينتهي اليوم</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="zero">ينتهي خلال %d يوم</item>
+    <item quantity="one">ينتهي خلال %d يوم</item>
+    <item quantity="two">ينتهي خلال %d يوم</item>
+    <item quantity="few">ينتهي خلال %d أيام</item>
+    <item quantity="many">ينتهي خلال %d يومًا</item>
+    <item quantity="other">ينتهي خلال %d يوم</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
   <string name="toolbar_logo_talkback">الرئيسية</string>

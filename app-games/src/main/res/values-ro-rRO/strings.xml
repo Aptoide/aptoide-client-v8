@@ -67,6 +67,12 @@
     <item quantity="few">Nou · acum %d zile</item>
     <item quantity="other">Nou · acum %d de zile</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Se încheie azi</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Se încheie în %d zi</item>
+    <item quantity="few">Se încheie în %d zile</item>
+    <item quantity="other">Se încheie în %d de zile</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opțiuni</string>
   <string name="toolbar_logo_talkback">Acasă</string>

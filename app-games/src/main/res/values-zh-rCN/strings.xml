@@ -63,6 +63,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">新上架 · %d 天前</item>
   </plurals>
+  <string name="home_seasonal_ends_today">今天结束</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">%d 天后结束</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">选项</string>
   <string name="toolbar_logo_talkback">首页</string>

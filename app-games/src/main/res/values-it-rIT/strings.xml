@@ -67,6 +67,12 @@
     <item quantity="many">Nuovo · %d giorni fa</item>
     <item quantity="other">Nuovo · %d giorni fa</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Termina oggi</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Termina tra %d giorno</item>
+    <item quantity="many">Termina tra %d giorni</item>
+    <item quantity="other">Termina tra %d giorni</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opzioni</string>
   <string name="toolbar_logo_talkback">Home</string>

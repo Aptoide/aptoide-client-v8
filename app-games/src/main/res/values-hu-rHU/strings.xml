@@ -65,6 +65,11 @@
     <item quantity="one">Új · %d napja</item>
     <item quantity="other">Új · %d napja</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Ma ér véget</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d nap múlva ér véget</item>
+    <item quantity="other">%d nap múlva ér véget</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opciók</string>
   <string name="toolbar_logo_talkback">Kezdőlap</string>

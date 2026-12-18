@@ -65,6 +65,11 @@
     <item quantity="one">नवीन · %d दिवसापूर्वी</item>
     <item quantity="other">नवीन · %d दिवसांपूर्वी</item>
   </plurals>
+  <string name="home_seasonal_ends_today">आज संपेल</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d दिवसात संपेल</item>
+    <item quantity="other">%d दिवसांत संपेल</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">पर्याय</string>
   <string name="toolbar_logo_talkback">होम</string>

@@ -69,6 +69,13 @@
     <item quantity="many">Новинка · %d днів тому</item>
     <item quantity="other">Новинка · %d дня тому</item>
   </plurals>
+  <string name="home_seasonal_ends_today">Закінчується сьогодні</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Закінчується через %d день</item>
+    <item quantity="few">Закінчується через %d дні</item>
+    <item quantity="many">Закінчується через %d днів</item>
+    <item quantity="other">Закінчується через %d дня</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опції</string>
   <string name="toolbar_logo_talkback">Головна</string>

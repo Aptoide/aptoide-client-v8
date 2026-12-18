@@ -63,6 +63,10 @@
   <plurals name="home_just_arrived_new_days_ago">
     <item quantity="other">新着 · %d日前</item>
   </plurals>
+  <string name="home_seasonal_ends_today">本日終了</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">あと%d日で終了</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">オプション</string>
   <string name="toolbar_logo_talkback">ホーム</string>

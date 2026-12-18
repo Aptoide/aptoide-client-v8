@@ -252,6 +252,18 @@ internal val homeTrending = Experiment(
 )
 
 /**
+ * The rows of the home with a last day in the config: today's rows against ones that say
+ * under their title when they end and are not drawn after their last day.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val homeSeasonal = Experiment(
+  key = "home_seasonal",
+  arms = listOf("plain", "dated"),
+  control = "plain",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -273,6 +285,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeMyGames,
   searchCategory,
   homeTrending,
+  homeSeasonal,
 )
 
 /**

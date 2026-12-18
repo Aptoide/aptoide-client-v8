@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,7 +82,6 @@ import com.aptoide.android.aptoidegames.ads.native_ads.rememberHomeDeepNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberHomeNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberHostResumed
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
-import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.SwipeListener
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.categories.presentation.CategoriesBundle
@@ -277,6 +277,7 @@ internal fun BundlesView(
   }
   val deepAdIndex = deepIndex.takeIf { deepAd != null }
   val lazyListState = rememberLazyListState()
+  val seasons = rememberHomeSeasons()
 
   // Activity of both home slots follows the host lifecycle and the live visible range.
   val resumed = rememberHostResumed()
@@ -349,7 +350,7 @@ internal fun BundlesView(
           utmInfo = getBundleHomeUTMInfo(bundle.tag, bundle.type),
           navigate = navigate
         ) { navigate ->
-          OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateTo ->
+          HomeRowMeta(bundle = bundle, seasons = seasons, navigate = navigate) { navigateTo ->
             when {
               genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
                 genres = genreHome.genres,
@@ -660,64 +661,112 @@ fun BundleHeader(
   tag: String? = null,
 ) {
   val label = stringResource(R.string.button_see_all_title)
-  Row(
-    modifier = Modifier
-      .clearAndSetSemantics {
-        heading()
-        contentDescription = if (tag == null) "$title bundle" else "$title, $tag bundle"
-        if (hasMoreAction) {
-          onClick(label = label) {
-            onClick()
-            true
-          }
-        }
-      }
-      .fillMaxWidth()
-      .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
-    horizontalArrangement = Arrangement.SpaceBetween,
-    verticalAlignment = Alignment.CenterVertically
-  ) {
+  val deadline = LocalRowDeadline.current
+  val described = if (tag == null) "$title bundle" else "$title, $tag bundle"
+  if (deadline == null) {
     Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier.weight(1f, fill = false)
+      modifier = Modifier
+        .bundleHeaderSemantics(described, hasMoreAction, label, onClick)
+        .fillMaxWidth()
+        .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically
     ) {
-      icon?.let {
-        AptoideAsyncImage(
-          modifier = Modifier
-            .padding(end = 8.dp)
-            .size(24.dp),
-          data = icon,
-          contentDescription = null,
-        )
-      }
-      if (tag == null) {
-        BundleTitle(title = title, color = titleColor)
-      } else {
-        // A label that does not fit beside the title goes under it, whole: it is a disclosure
-        FlowRow(
-          modifier = Modifier.weight(1f, fill = false),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalArrangement = Arrangement.spacedBy(2.dp),
-          itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-          BundleTitle(title = title, color = titleColor)
-          // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
-          Text(
-            text = tag,
-            maxLines = 1,
-            softWrap = false,
-            style = AGTypography.InputsS,
-            color = Palette.GreyLight,
-          )
-        }
-      }
+      BundleHeaderTitle(title, icon, hasMoreAction, onClick, titleColor, iconColor, tag)
     }
-    if (hasMoreAction) {
-      SeeMoreView(
-        onClick = onClick,
-        iconColor = iconColor,
+  } else {
+    // A seasonal row says when it ends, under its title
+    Column(
+      modifier = Modifier
+        .bundleHeaderSemantics("$described, $deadline", hasMoreAction, label, onClick)
+        .fillMaxWidth()
+        .padding(top = 0.dp, start = 16.dp, end = 16.dp, bottom = 16.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        BundleHeaderTitle(title, icon, hasMoreAction, onClick, titleColor, iconColor, tag)
+      }
+      Text(
+        text = deadline,
+        modifier = Modifier.padding(top = 4.dp),
+        style = AGTypography.InputsXS,
+        color = Palette.Primary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
       )
     }
+  }
+}
+
+private fun Modifier.bundleHeaderSemantics(
+  description: String,
+  hasMoreAction: Boolean,
+  label: String,
+  onClick: () -> Unit,
+): Modifier = clearAndSetSemantics {
+  heading()
+  contentDescription = description
+  if (hasMoreAction) {
+    onClick(label = label) {
+      onClick()
+      true
+    }
+  }
+}
+
+@Composable
+private fun RowScope.BundleHeaderTitle(
+  title: String,
+  icon: String?,
+  hasMoreAction: Boolean,
+  onClick: () -> Unit,
+  titleColor: Color,
+  iconColor: Color?,
+  tag: String?,
+) {
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    modifier = Modifier.weight(1f, fill = false)
+  ) {
+    icon?.let {
+      AptoideAsyncImage(
+        modifier = Modifier
+          .padding(end = 8.dp)
+          .size(24.dp),
+        data = icon,
+        contentDescription = null,
+      )
+    }
+    if (tag == null) {
+      BundleTitle(title = title, color = titleColor)
+    } else {
+      // A label that does not fit beside the title goes under it, whole: it is a disclosure
+      FlowRow(
+        modifier = Modifier.weight(1f, fill = false),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+      ) {
+        BundleTitle(title = title, color = titleColor)
+        // As a sponsored list item is labelled in the browsing lists (NativeAdListCard)
+        Text(
+          text = tag,
+          maxLines = 1,
+          softWrap = false,
+          style = AGTypography.InputsS,
+          color = Palette.GreyLight,
+        )
+      }
+    }
+  }
+  if (hasMoreAction) {
+    SeeMoreView(
+      onClick = onClick,
+      iconColor = iconColor,
+    )
   }
 }
 
