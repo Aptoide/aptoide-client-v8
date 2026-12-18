@@ -382,6 +382,22 @@ internal fun BundlesView(
                 }
               }
 
+              bundle.isCollectionRow() -> CollectionSlot(
+                navigate = navigateTo,
+              ) { grid, navigateRow, modifier ->
+                if (grid) {
+                  CollectionGridBundle(bundle = bundle, navigate = navigateRow, modifier = modifier)
+                } else {
+                  HomeBundleView(
+                    bundle = bundle,
+                    navigate = navigateRow,
+                    installedTrackedPackages = installedTrackedPackages,
+                    onShowLoading = onShowLoading,
+                    modifier = modifier,
+                  )
+                }
+              }
+
               else -> HomeBundleView(
                 bundle = bundle,
                 navigate = navigateTo,
