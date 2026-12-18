@@ -40,6 +40,29 @@
   <string name="notification_downloading_body">Lataus %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi:n odottaminen</string>
   <string name="notifications_context_body">Kerromme sinulle pelimaailman uusimmista trendeistä!</string>
+  <string name="home_genres_title">Selaa lajityypeittäin</string>
+  <string name="home_genre_simulation">Simulaatio</string>
+  <string name="home_genre_idle_and_clicker">Idle ja Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Toiminta</string>
+  <string name="home_genre_card_and_board">Kortti- ja lautapelit</string>
+  <string name="home_genre_fantasy">Fantasia</string>
+  <string name="home_genre_strategy">Strategia</string>
+  <string name="home_genre_horror">Kauhu</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Uusi · tänään</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Uusi · %d päivä sitten</item>
+    <item quantity="other">Uusi · %d päivää sitten</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Päättyy tänään</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Päättyy %d päivän päästä</item>
+    <item quantity="other">Päättyy %d päivän päästä</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Vaihtoehdot</string>
   <string name="toolbar_logo_talkback">Etusivu</string>
@@ -619,4 +642,16 @@
   <string name="play_and_earn_rewards_install_play_title">Asenna pelejä. Pelaa suosikkiasi.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Kirjaudu sisään, jotta tiedämme minne lähettää <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Napauta kerätäksesi</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Piilotettu: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Piilotettu: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Näytetään: %s peli (jo puhelimessasi)</item>
+    <item quantity="other">Näytetään: %s peliä (jo puhelimessasi)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Näytä</string>
+  <string name="top_charts_installed_hide">Piilota</string>
+  <string name="top_charts_filter_all">Kaikki</string>
+  <string name="top_charts_all_installed_body">Kaikki tämän listan sisältö on jo puhelimessasi</string>
 </resources>

@@ -40,6 +40,29 @@
   <string name="notification_downloading_body">Downloading %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Waiting for Wi-Fi</string>
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
+  <string name="home_genres_title">Browse by genre</string>
+  <string name="home_genre_simulation">Simulation</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Action</string>
+  <string name="home_genre_card_and_board">Card &amp; Board</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategy</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">New · today</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">New · %d day ago</item>
+    <item quantity="other">New · %d days ago</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Ends today</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Ends in %d day</item>
+    <item quantity="other">Ends in %d days</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">Home</string>
@@ -676,4 +699,16 @@
   <string name="appview_review_form_sent_message">Your review was sent.</string>
   <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>
   <string name="appview_review_form_failure_daily_limit_body">You\'ve reached today\'s limit of reviews. Please try again tomorrow.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Hiding %s game already on your phone</item>
+    <item quantity="other">Hiding %s games already on your phone</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Showing %s game already on your phone</item>
+    <item quantity="other">Showing %s games already on your phone</item>
+  </plurals>
+  <string name="top_charts_installed_show">Show</string>
+  <string name="top_charts_installed_hide">Hide</string>
+  <string name="top_charts_filter_all">All</string>
+  <string name="top_charts_all_installed_body">Everything in this chart is already on your phone</string>
 </resources>

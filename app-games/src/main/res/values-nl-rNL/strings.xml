@@ -40,6 +40,29 @@
   <string name="notification_downloading_body">%1$s%% van %2$s aan het downloaden</string>
   <string name="notification_waiting_for_wifi_title">Wachten op wifi</string>
   <string name="notifications_context_body">We houden je op de hoogte van de nieuwste trends in de gamewereld!</string>
+  <string name="home_genres_title">Bladeren op genre</string>
+  <string name="home_genre_simulation">Simulatie</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Actie</string>
+  <string name="home_genre_card_and_board">Kaart &amp; Bord</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nieuw · vandaag</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nieuw · %d dag geleden</item>
+    <item quantity="other">Nieuw · %d dagen geleden</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Eindigt vandaag</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Eindigt over %d dag</item>
+    <item quantity="other">Eindigt over %d dagen</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opties</string>
   <string name="toolbar_logo_talkback">Home</string>
@@ -619,4 +642,16 @@
   <string name="play_and_earn_rewards_install_play_title">Installeer games. Speel je favoriet.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log in zodat we weten waar we je <1>%1$s</1> naartoe moeten sturen.]]></string>
   <string name="play_and_earn_tap_to_collect">Tik om te verzamelen</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Verborgen: %s game (al op je telefoon)</item>
+    <item quantity="other">Verborgen: %s games (al op je telefoon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Getoond: %s game (al op je telefoon)</item>
+    <item quantity="other">Getoond: %s games (al op je telefoon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tonen</string>
+  <string name="top_charts_installed_hide">Verbergen</string>
+  <string name="top_charts_filter_all">Alles</string>
+  <string name="top_charts_all_installed_body">Alles in deze lijst staat al op je telefoon</string>
 </resources>

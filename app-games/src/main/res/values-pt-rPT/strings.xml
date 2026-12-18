@@ -40,6 +40,31 @@
   <string name="notification_downloading_body">A fazer download de %1$s%% de %2$s</string>
   <string name="notification_waiting_for_wifi_title">À espera de Wi-Fi</string>
   <string name="notifications_context_body">Vamos informar-te sobre as últimas tendências no mundo dos jogos!</string>
+  <string name="home_genres_title">Explorar por género</string>
+  <string name="home_genre_simulation">Simulação</string>
+  <string name="home_genre_idle_and_clicker">Idle e Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Ação</string>
+  <string name="home_genre_card_and_board">Cartas e Tabuleiro</string>
+  <string name="home_genre_fantasy">Fantasia</string>
+  <string name="home_genre_strategy">Estratégia</string>
+  <string name="home_genre_horror">Terror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Novo · hoje</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Novo · há %d dia</item>
+    <item quantity="many">Novo · há %d dias</item>
+    <item quantity="other">Novo · há %d dias</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Termina hoje</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Termina dentro de %d dia</item>
+    <item quantity="many">Termina dentro de %d dias</item>
+    <item quantity="other">Termina dentro de %d dias</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opções</string>
   <string name="toolbar_logo_talkback">Início</string>
@@ -619,4 +644,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instale jogos. Jogue os seus favoritos.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Inicie sessão para sabermos para onde enviar os seus <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Toque para recolher</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">A ocultar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A ocultar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A ocultar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">A mostrar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A mostrar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A mostrar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Tudo</string>
+  <string name="top_charts_all_installed_body">Já tens no telemóvel tudo o que está nesta lista</string>
 </resources>

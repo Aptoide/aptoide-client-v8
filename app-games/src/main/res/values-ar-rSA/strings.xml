@@ -40,6 +40,37 @@
   <string name="notification_downloading_body">جاري تنزيل %1$s%% من %2$s</string>
   <string name="notification_waiting_for_wifi_title">بانتظار الوايفاي</string>
   <string name="notifications_context_body">سنخبرك عن أحدث الترندات في عال الألعاب!</string>
+  <string name="home_genres_title">تصفح حسب النوع</string>
+  <string name="home_genre_simulation">محاكاة</string>
+  <string name="home_genre_idle_and_clicker">ألعاب الخمول والنقر</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">أكشن</string>
+  <string name="home_genre_card_and_board">الورق واللوحية</string>
+  <string name="home_genre_fantasy">خيال</string>
+  <string name="home_genre_strategy">استراتيجية</string>
+  <string name="home_genre_horror">رعب</string>
+  <string name="home_genre_anime_inspired">أنمي</string>
+  <string name="home_genre_casual">كاجوال</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">باتل رويال</string>
+  <string name="home_just_arrived_new_today">جديد · اليوم</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="zero">جديد · منذ %d يوم</item>
+    <item quantity="one">جديد · منذ %d يوم</item>
+    <item quantity="two">جديد · منذ %d يوم</item>
+    <item quantity="few">جديد · منذ %d أيام</item>
+    <item quantity="many">جديد · منذ %d يومًا</item>
+    <item quantity="other">جديد · منذ %d يوم</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">ينتهي اليوم</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="zero">ينتهي خلال %d يوم</item>
+    <item quantity="one">ينتهي خلال %d يوم</item>
+    <item quantity="two">ينتهي خلال %d يوم</item>
+    <item quantity="few">ينتهي خلال %d أيام</item>
+    <item quantity="many">ينتهي خلال %d يومًا</item>
+    <item quantity="other">ينتهي خلال %d يوم</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
   <string name="toolbar_logo_talkback">الرئيسية</string>
@@ -679,4 +710,24 @@
   <string name="play_and_earn_rewards_install_play_title">ثبّت الألعاب. العب لعبتك المفضلة.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[سجّل الدخول لنعرف أين نرسل <1>%1$s</1> الخاص بك.]]></string>
   <string name="play_and_earn_tap_to_collect">اضغط للتحصيل</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="zero">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">مخفي: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="zero">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">معروض: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">معروض: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <string name="top_charts_installed_show">إظهار</string>
+  <string name="top_charts_installed_hide">إخفاء</string>
+  <string name="top_charts_filter_all">الكل</string>
+  <string name="top_charts_all_installed_body">كل ما في هذه القائمة موجود على هاتفك بالفعل</string>
 </resources>

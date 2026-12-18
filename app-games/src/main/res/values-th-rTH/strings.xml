@@ -40,6 +40,27 @@
   <string name="notification_downloading_body">กำหลังโหลด%1$s%% ของ %2$s</string>
   <string name="notification_waiting_for_wifi_title">รอ Wi-Fi</string>
   <string name="notifications_context_body">เราจะแจ้งให้คุณทราบเกี่ยวกับเทรนด์ล่าสุดในโลกของเกม!</string>
+  <string name="home_genres_title">เลือกดูตามประเภท</string>
+  <string name="home_genre_simulation">จำลองสถานการณ์</string>
+  <string name="home_genre_idle_and_clicker">Idle และ Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">แอ็กชัน</string>
+  <string name="home_genre_card_and_board">การ์ดและกระดาน</string>
+  <string name="home_genre_fantasy">แฟนตาซี</string>
+  <string name="home_genre_strategy">วางแผน</string>
+  <string name="home_genre_horror">สยองขวัญ</string>
+  <string name="home_genre_anime_inspired">อนิเมะ</string>
+  <string name="home_genre_casual">แคชชวล</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">แบทเทิลรอยัล</string>
+  <string name="home_just_arrived_new_today">ใหม่ · วันนี้</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">ใหม่ · %d วันที่แล้ว</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">สิ้นสุดวันนี้</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">สิ้นสุดในอีก %d วัน</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">ตัวเลือก</string>
   <string name="toolbar_logo_talkback">หน้าแรก</string>
@@ -604,4 +625,14 @@
   <string name="play_and_earn_rewards_install_play_title">ติดตั้งเกม เล่นเกมโปรดของคุณ</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[เข้าสู่ระบบเพื่อให้เรารู้ว่าจะส่ง <1>%1$s</1> ของคุณไปที่ไหน]]></string>
   <string name="play_and_earn_tap_to_collect">แตะเพื่อรับ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_installed_show">แสดง</string>
+  <string name="top_charts_installed_hide">ซ่อน</string>
+  <string name="top_charts_filter_all">ทั้งหมด</string>
+  <string name="top_charts_all_installed_body">ทุกรายการในชาร์ตนี้มีในโทรศัพท์ของคุณแล้ว</string>
 </resources>

@@ -40,6 +40,31 @@
   <string name="notification_downloading_body">Baixando %1$s%% de %2$s</string>
   <string name="notification_waiting_for_wifi_title">Aguardando pela Wi-Fi</string>
   <string name="notifications_context_body">Atualizaremos você sobre as últimas tendências no mundo dos jogos!</string>
+  <string name="home_genres_title">Explorar por gênero</string>
+  <string name="home_genre_simulation">Simulação</string>
+  <string name="home_genre_idle_and_clicker">Idle e Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Ação</string>
+  <string name="home_genre_card_and_board">Cartas e Tabuleiro</string>
+  <string name="home_genre_fantasy">Fantasia</string>
+  <string name="home_genre_strategy">Estratégia</string>
+  <string name="home_genre_horror">Terror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Novo · hoje</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Novo · há %d dia</item>
+    <item quantity="many">Novo · há %d dias</item>
+    <item quantity="other">Novo · há %d dias</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Termina hoje</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Termina em %d dia</item>
+    <item quantity="many">Termina em %d dias</item>
+    <item quantity="other">Termina em %d dias</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opções</string>
   <string name="toolbar_logo_talkback">Início</string>
@@ -619,4 +644,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instale Jogos. Jogue seu favorito.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Faça login para sabermos onde enviar seus <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Toque para Coletar</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ocultando %s jogo que você já tem no celular</item>
+    <item quantity="many">Ocultando %s de jogos que você já tem no celular</item>
+    <item quantity="other">Ocultando %s jogos que você já tem no celular</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Mostrando %s jogo que você já tem no celular</item>
+    <item quantity="many">Mostrando %s de jogos que você já tem no celular</item>
+    <item quantity="other">Mostrando %s jogos que você já tem no celular</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Tudo</string>
+  <string name="top_charts_all_installed_body">Você já tem no celular tudo o que está nesta lista</string>
 </resources>
