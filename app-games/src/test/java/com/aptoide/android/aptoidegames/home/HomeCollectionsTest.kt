@@ -191,11 +191,25 @@ internal class HomeCollectionsTest {
     m When "its grid is laid out"
     val grid = collectionGrid(list, hasSeeAll, columns = 3)
 
-    m Then "it has $lines lines of up to three, the row's first $shown apps in order"
+    m Then "it has $lines lines, the row's first $shown apps in order, three to a line"
     assertEquals(lines, grid?.size ?: 0)
-    assertEquals(list.take(shown), grid.orEmpty().flatten())
-    assertTrue(grid.orEmpty().all { it.size <= 3 })
+    assertEquals(list.take(shown).chunked(3), grid.orEmpty())
   }
+
+  @Test
+  fun `A short second line holds what is left of the row, after a full first line`() =
+    scenario {
+      m Given "a row of five apps with no See All"
+      val list = apps(5)
+
+      m When "its grid is laid out four to a line, and three to a line"
+      val ofFour = collectionGrid(list, hasSeeAll = false, columns = 4)
+      val ofThree = collectionGrid(list, hasSeeAll = false, columns = 3)
+
+      m Then "four and one, and three and two"
+      assertEquals(listOf(list.take(4), list.drop(4)), ofFour)
+      assertEquals(listOf(list.take(3), list.drop(3)), ofThree)
+    }
 
   @ParameterizedTest
   @CsvSource(
