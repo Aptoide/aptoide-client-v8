@@ -1,8 +1,10 @@
 package com.aptoide.android.aptoidegames.home
 
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.unit.coerceAtMost
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.min
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
@@ -28,7 +30,7 @@ internal const val CHART_TOP_GAMES_TAG = "apps-group-top-games"
 /** The apps of a ranked column. */
 internal const val RANKED_PER_COLUMN = 3
 
-/** The most apps the ranked columns show: five columns. */
+/** The most apps the ranked columns show of a row that has See All: five columns. */
 internal const val RANKED_MAX_APPS = 15
 
 /** The padding at both ends of the columns, and the gap between two of them. */
@@ -39,21 +41,24 @@ internal val RANKED_ROW_GAP = 8.dp
 
 private val CHART_TAGS = setOf(CHART_TRENDING_TAG, CHART_TOP_APPS_TAG, CHART_TOP_GAMES_TAG)
 
-// How much of the next column shows at the end of the screen, so the row reads as scrolling
+// How much of the next column shows at the end of the screen, so the row reads as scrolling.
+// A narrow phone gives up a part of it, down to NARROW_PEEK, to keep a column COMFORTABLE
+// wide: the name of an app is what is left of the column, and it is the first to go.
 private val NEXT_COLUMN_PEEK = 40.dp
-private val MIN_COLUMN = 240.dp
+private val NARROW_PEEK = 16.dp
+private val COMFORTABLE_COLUMN = 296.dp
 private val MAX_COLUMN = 360.dp
 
 // The line of ChartsAppItem: its height, and what it gives the icon, the paddings beside the
-// text, the rank ("15" in InputsM), the gap after the rank and the Install button (16 dp of
-// padding at each side of "Install" in InputsS, rounded up). The button and the rank are
-// measured by their text: these are estimates of the usual case, for the arithmetic only.
+// text, the rank, the gap after the rank and the Install button. The rank and the button are
+// as wide as their text: 16 dp is "15", 68 dp is the button reading "Install" as measured on
+// a phone. A longer word ("Installieren") takes its extra width from the name.
 private val CHART_ITEM_HEIGHT = 64.dp
 private val CHART_ITEM_ICON = 64.dp
 private val CHART_ITEM_TEXT_PADDING = 32.dp
-private val CHART_ITEM_RANK = 20.dp
+private val CHART_ITEM_RANK = 16.dp
 private val CHART_ITEM_RANK_GAP = 8.dp
-private val CHART_ITEM_BUTTON = 88.dp
+private val CHART_ITEM_BUTTON = 68.dp
 
 // BundleHeader: a line of AGTypography.Title (26 sp) and its padding of 16 dp below
 private val BUNDLE_HEADER_HEIGHT = 42.dp
@@ -69,9 +74,10 @@ internal fun Bundle.isChartRow(): Boolean =
  * The apps of a chart row in columns of [perColumn], in the row's order, each with its index
  * in the row: the rank shown is the index plus one, the item position reported is the index.
  *
- * At most [max] apps. With See All ([hasSeeAll]) only full columns are drawn: the rest is
- * behind See All. Without it the last column may be short, as what it left out would be
- * nowhere. Null for a row of fewer than [perColumn] apps, which is drawn as today.
+ * With See All ([hasSeeAll]) at most [max] apps and only full columns are drawn: the rest is
+ * behind See All. Without it every app of the row is drawn and the last column may be short,
+ * as what was left out would be nowhere. Null for a row of fewer than [perColumn] apps, which
+ * is drawn as today.
  */
 internal fun rankedColumns(
   apps: List<App>,
@@ -80,17 +86,21 @@ internal fun rankedColumns(
   max: Int = RANKED_MAX_APPS,
 ): List<List<IndexedValue<App>>>? {
   if (apps.size < perColumn) return null
-  val columns = apps.take(max).withIndex().toList().chunked(perColumn)
-  return if (hasSeeAll) columns.filter { it.size == perColumn } else columns
+  val columns = apps.withIndex().chunked(perColumn)
+  return if (hasSeeAll) columns.filter { it.size == perColumn }.take(max / perColumn) else columns
 }
 
 /**
  * The width of a ranked column on a screen [viewport] wide: what is left after the padding at
- * the start, the gap to the next column and a part of that column peeking at the end, held
- * within 240 and 360 dp.
+ * the start, the gap to the next column and 40 dp of that column peeking at the end, at most
+ * 360 dp. On a phone where that is under 296 dp the column takes from the peek what it lacks,
+ * leaving at least 16 dp of the next column in sight.
  */
-internal fun rankedColumnWidth(viewport: Dp): Dp =
-  (viewport - RANKED_EDGE - RANKED_EDGE - NEXT_COLUMN_PEEK).coerceIn(MIN_COLUMN, MAX_COLUMN)
+internal fun rankedColumnWidth(viewport: Dp): Dp {
+  val beside = viewport - RANKED_EDGE - RANKED_EDGE
+  val narrow = min(beside - NARROW_PEEK, COMFORTABLE_COLUMN)
+  return max(beside - NEXT_COLUMN_PEEK, narrow).coerceAtMost(MAX_COLUMN)
+}
 
 /**
  * The room the name of an app has in a column [column] wide: the column less the icon, the

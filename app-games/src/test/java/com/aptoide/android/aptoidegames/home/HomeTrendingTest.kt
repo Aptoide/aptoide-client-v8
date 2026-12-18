@@ -130,8 +130,23 @@ internal class HomeTrendingTest {
     assertFalse(isChart)
   }
 
+  @Test
+  fun `The top games row is a chart row that a home grouped by genre takes first`() = scenario {
+    m Given "the row of the top games, whose tag also reads as a genre row"
+    val bundle = row("apps-group-top-games")
+
+    m When "it is asked what it is"
+    val isChart = bundle.isChartRow()
+    val genre = bundle.genreKey()
+
+    m Then "it is a chart row"
+    assertTrue(isChart)
+    m And "it has a genre key too, so a home grouped by genre draws it as a genre row"
+    assertEquals("top", genre)
+  }
+
   @ParameterizedTest
-  @CsvSource("0, true", "0, false", "2, true", "2, false")
+  @CsvSource("0, true", "0, false", "1, true", "1, false", "2, true", "2, false")
   fun `A row of fewer than three apps has no columns`(count: Int, hasSeeAll: Boolean) =
     scenario {
       m Given "a chart row of $count apps, with See All: $hasSeeAll"
@@ -159,7 +174,9 @@ internal class HomeTrendingTest {
       "15 | true  | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14",
       "15 | false | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14",
       "20 | true  | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14",
-      "20 | false | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14",
+      "16 | true  | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14",
+      "16 | false | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14;15",
+      "20 | false | 0,1,2;3,4,5;6,7,8;9,10,11;12,13,14;15,16,17;18,19",
     ]
   )
   fun `The apps fall into columns of three in their order`(
@@ -181,8 +198,8 @@ internal class HomeTrendingTest {
   }
 
   @ParameterizedTest
-  @CsvSource("320, 248", "360, 288", "411, 339", "600, 360", "200, 240", "1000, 360")
-  fun `A column leaves the next one peeking and stays within its bounds`(
+  @CsvSource("320, 272", "360, 296", "368, 296", "411, 339", "600, 360", "200, 152", "1000, 360")
+  fun `A column leaves the next one peeking, less of it on a narrow phone`(
     viewport: Int,
     width: Int,
   ) = scenario {
@@ -208,8 +225,10 @@ internal class HomeTrendingTest {
 
       m Then "the column fits between the padding at both ends"
       assertTrue(column <= screen - 32.dp, "$column on $screen")
-      m And "the name keeps room for a few letters beside the icon, rank and button"
-      assertTrue(rankedNameWidth(column) >= 32.dp, "${rankedNameWidth(column)} on $screen")
+      m And "a part of the next column still shows"
+      assertTrue(column <= screen - 48.dp, "$column on $screen")
+      m And "the name keeps the room of some ten letters beside the icon, rank and button"
+      assertTrue(rankedNameWidth(column) >= 80.dp, "${rankedNameWidth(column)} on $screen")
     }
 
   @Test
@@ -223,8 +242,8 @@ internal class HomeTrendingTest {
     val usualName = rankedNameWidth(usual)
 
     m Then "it is the column less the icon, paddings, rank, gap and button"
-    assertEquals(36.dp, narrowName)
-    assertEquals(127.dp, usualName)
+    assertEquals(84.dp, narrowName)
+    assertEquals(151.dp, usualName)
   }
 
   @Test
@@ -241,7 +260,7 @@ internal class HomeTrendingTest {
 
   @ParameterizedTest
   @ValueSource(ints = [0, 1, 4, 14])
-  fun `A tapped app opens the app view with the route and position of today's row`(index: Int) =
+  fun `A tapped app opens the app view with its campaign and its place in the row`(index: Int) =
     scenario {
       m Given "the app at place $index of a chart row, with a campaign of its own"
       val app = emptyApp.copy(
@@ -261,7 +280,7 @@ internal class HomeTrendingTest {
       m When "it is tapped in the ranked columns"
       val route = rankedAppRoute(app, index)
 
-      m Then "the route is the one a tap on today's row opens"
+      m Then "the route is the app view's, with the campaign and the place"
       val today = buildAppViewRoute(appSource = app, utmCampaign = app.campaigns?.campaignId)
         .withItemPosition(index)
       assertEquals(today, route)
@@ -272,14 +291,14 @@ internal class HomeTrendingTest {
     }
 
   @Test
-  fun `A tapped app with no campaign opens the app view as today's row does`() = scenario {
+  fun `A tapped app with no campaign opens the app view with its place alone`() = scenario {
     m Given "the first app of a chart row, with no campaign"
     val app = emptyApp.copy(appId = 7, packageName = "com.example.other")
 
     m When "it is tapped in the ranked columns"
     val route = rankedAppRoute(app, 0)
 
-    m Then "the route is the one a tap on today's row opens"
+    m Then "the route is the app view's with no campaign"
     assertEquals(
       buildAppViewRoute(appSource = app, utmCampaign = null).withItemPosition(0),
       route,

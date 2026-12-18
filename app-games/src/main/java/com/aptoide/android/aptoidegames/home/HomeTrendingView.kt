@@ -33,7 +33,6 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.AppsRowView
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleApps
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberImpressionTrackingListState
-import com.aptoide.android.aptoidegames.feature_rtb.presentation.isRTB
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.mmp.UTMContext
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -161,8 +160,7 @@ private fun RankedColumnsView(
                 app = app,
                 analyticsContext = analyticsContext.copy(itemPosition = index)
               )
-              // A sponsored row opens nothing on a tap, as today's row in the home
-              if (!analyticsContext.isRTB()) navigate(rankedAppRoute(app, index))
+              navigate(rankedAppRoute(app, index))
             }
             ChartsAppItem(
               app = app,
