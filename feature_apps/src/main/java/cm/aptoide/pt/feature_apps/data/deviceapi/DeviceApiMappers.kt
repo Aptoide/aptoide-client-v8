@@ -6,6 +6,7 @@ import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
 import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
 import cm.aptoide.pt.device_api.generated.model.RatingResponse
+import cm.aptoide.pt.device_api.generated.model.ScanVerdict
 import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
 import cm.aptoide.pt.feature_apps.data.Aab
 import cm.aptoide.pt.feature_apps.data.App
@@ -16,13 +17,19 @@ import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Store
 import cm.aptoide.pt.feature_apps.domain.Votes
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * A device API summary as an [App], for cards and lists. It holds what identifies and shows
  * the app and nothing to install it with - its details are fetched when it is opened.
+ *
+ * A summary describes the release the app's page serves when no device is asked for: its
+ * version, its install size, who publishes it and how its scan went. The details resolve a
+ * release for the device, so they may say otherwise.
  *
  * What the device API does not send is left empty rather than made up: no v7 id, so the app
  * is addressed by its package; no store flags; no campaigns. Null when there is no package
@@ -42,6 +49,12 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
     featureGraphic = featureGraphicUrl,
     isAppCoins = aptoideBilling == true,
     updateDate = updatedAt?.toV7Date(),
+    versionName = versionName,
+    size = sizeBytes,
+    publisher = publisherName,
+    trustRank = trust?.scanVerdict.toTrustRank(),
+    summary = summary,
+    firstReleasedAt = firstReleasedAt,
   )
 }
 
@@ -60,6 +73,12 @@ fun deviceApiSummaryApp(
   featureGraphic: String? = null,
   isAppCoins: Boolean = false,
   updateDate: String? = null,
+  versionName: String? = null,
+  size: Long? = null,
+  publisher: String? = null,
+  trustRank: String? = null,
+  summary: String? = null,
+  firstReleasedAt: String? = null,
 ): App? {
   val appPackage = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   return App(
@@ -68,12 +87,12 @@ fun deviceApiSummaryApp(
     packageName = appPackage,
     md5 = "",
     icon = icon.orEmpty(),
-    malware = null,
+    malware = trustRank,
     rating = rating,
     pRating = rating,
     downloads = downloads,
     pDownloads = downloads,
-    versionName = "",
+    versionName = versionName.orEmpty(),
     versionCode = 0,
     featureGraphic = featureGraphic.orEmpty(),
     isAppCoins = isAppCoins,
@@ -95,14 +114,17 @@ fun deviceApiSummaryApp(
     email = null,
     privacyPolicy = null,
     permissions = null,
-    file = File(md5 = "", size = 0, path = "", path_alt = ""),
+    // The size of everything the release installs, and no file: none is listed here
+    file = File(md5 = "", size = size?.takeIf { it > 0 } ?: 0, path = "", path_alt = ""),
     aab = null,
     obb = null,
     bdsFlags = null,
-    developerName = null,
+    developerName = publisher.said(),
     campaigns = null,
     signature = null,
     origin = AppOrigin.DEVICE_API,
+    summary = summary.said(),
+    firstReleasedAt = firstReleasedAt?.takeIf { it.isADay() },
   )
 }
 
@@ -129,7 +151,7 @@ fun AppResponse.toApp(storeName: String): App? {
     packageName = packageName,
     md5 = apk?.md5.orEmpty(),
     icon = iconUrl.orEmpty(),
-    malware = null,
+    malware = trust?.scanVerdict.toTrustRank(),
     rating = rating,
     pRating = rating,
     downloads = downloads,
@@ -167,8 +189,20 @@ fun AppResponse.toApp(storeName: String): App? {
     signature = null,
     origin = AppOrigin.DEVICE_API,
     minSdk = release?.minSdk,
+    summary = summary.said(),
   )
 }
+
+/**
+ * The scan verdict as the rank v7 gives an app (`TRUSTED`, `UNKNOWN`, ...), which is what
+ * the app keeps and what install events report. Null without a verdict this build knows.
+ */
+private fun ScanVerdict?.toTrustRank(): String? = this?.value?.uppercase(Locale.ROOT)
+
+private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
+
+// A calendar day as the device API writes one, `2012-05-24`, and nothing else
+private fun String.isADay(): Boolean = runCatching { LocalDate.parse(this) }.isSuccess
 
 // The app view lays a screenshot out by its shape, which a missing or zero dimension cannot
 // give; the Play catalog sends none, so those get a landscape shape
