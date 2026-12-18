@@ -10,6 +10,7 @@ import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.analytics.presentation.withNoSearchMeta
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
+import com.aptoide.android.aptoidegames.categories.presentation.buildCategoryDetailRoute
 import com.aptoide.android.aptoidegames.feature_apps.analytics.BundleAnalytics
 
 /** The arm of [searchStart][com.aptoide.android.aptoidegames.experiments.searchStart] with apps. */
@@ -20,6 +21,9 @@ internal const val SEARCH_START_SURFACE = "search_start"
 
 /** The most popular apps the start screen shows: two rows of four. */
 internal const val POPULAR_APPS_MAX = 8
+
+/** The most rows the popular apps take, however many fit in a row. */
+internal const val POPULAR_ROWS_MAX = 2
 
 /** The most genres the start screen offers to browse. */
 internal const val BROWSE_CATEGORIES_MAX = 8
@@ -43,9 +47,12 @@ internal fun popularColumns(width: Dp, minCellWidth: Dp = POPULAR_CELL_MIN_WIDTH
   return if (cellOfFour >= maxOf(minCellWidth, POPULAR_CELL_MIN_WIDTH)) 4 else 3
 }
 
-/** The popular apps to show, at most [POPULAR_APPS_MAX], in rows of [columns]. */
+/**
+ * The popular apps to show, in rows of [columns]: at most [POPULAR_APPS_MAX] of them and at
+ * most [POPULAR_ROWS_MAX] rows, so a screen that takes three a row shows six.
+ */
 internal fun popularRows(apps: List<App>, columns: Int): List<List<App>> =
-  apps.take(POPULAR_APPS_MAX).chunked(columns)
+  apps.take(POPULAR_APPS_MAX).chunked(columns).take(POPULAR_ROWS_MAX)
 
 /** The genres to browse: the first [BROWSE_CATEGORIES_MAX], in the order the service gives. */
 internal fun browseCategories(categories: List<Category>): List<Category> =
@@ -59,6 +66,22 @@ internal val BROWSE_META = BundleMeta(tag = "search-browse", bundleSource = "app
 
 /** The UTM content of the popular apps. */
 internal const val POPULAR_APPS_UTM_CONTENT = "search-popular"
+
+/** The UTM content of the genres to browse. */
+internal const val BROWSE_UTM_CONTENT = "search-browse"
+
+/** The place of the popular app in column [column] of row [row], counted along the rows. */
+internal fun popularCellIndex(row: Int, column: Int, columns: Int): Int = row * columns + column
+
+/**
+ * The page of the genre at [index] of those to browse: it names the genre's place, and no
+ * search, whatever the screen it is opened from adds to it on the way. A genre is no result
+ * of the term the screen last searched.
+ */
+internal fun browseCategoryRoute(category: Category, index: Int): String =
+  buildCategoryDetailRoute(category.title, category.name)
+    .withItemPosition(index)
+    .withNoSearchMeta()
 
 /**
  * What the popular app at [index] reports, installed or opened: its place, and no search. The

@@ -58,8 +58,6 @@ import com.aptoide.android.aptoidegames.ads.search.SearchAdSlotViewModel
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsContext
-import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
-import com.aptoide.android.aptoidegames.categories.presentation.buildCategoryDetailRoute
 import com.aptoide.android.aptoidegames.categories.presentation.rememberCategoriesAnalytics
 import com.aptoide.android.aptoidegames.design_system.Chip
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
@@ -86,8 +84,11 @@ private val POPULAR_CELL_SPACING = 8.dp
 // An install button's padding on each side of its label (AGButton)
 private val BUTTON_LABEL_PADDING = 16.dp
 
-// The touch target of the mark that removes a recent search, drawn over the end of its chip
-private val REMOVE_TOUCH_SIZE = 48.dp
+// The touch target of the mark that removes a recent search, drawn over the end of its chip:
+// as wide as the mark with the space on both its sides (4 + 12 + 16), so that it covers none
+// of the term, which a tap searches, and a finger tall
+private val REMOVE_TOUCH_WIDTH = 32.dp
+private val REMOVE_TOUCH_HEIGHT = 48.dp
 private val REMOVE_MARK_SIZE = 12.dp
 
 /**
@@ -199,7 +200,7 @@ private fun RecentSearchChips(
 
 /**
  * A recent search: a tap searches it again, a tap on its mark removes it. The mark is small in
- * a chip 32 dp tall; its touch target is a finger's square over the end of the chip, which
+ * a chip 32 dp tall; its touch target is a finger tall over the end of the chip, which
  * stays the size it is.
  */
 @Composable
@@ -225,7 +226,7 @@ private fun RecentSearchChip(
     // Drawn after the chip, so that it takes the taps on the end of the chip
     Box(
       modifier = Modifier
-        .size(REMOVE_TOUCH_SIZE)
+        .size(width = REMOVE_TOUCH_WIDTH, height = REMOVE_TOUCH_HEIGHT)
         .semantics {
           role = Role.Button
           contentDescription = removeLabel
@@ -286,17 +287,17 @@ private fun PopularAppsGrid(
           horizontalArrangement = Arrangement.spacedBy(POPULAR_CELL_GAP),
         ) {
           row.forEachIndexed { columnIndex, app ->
-            val index = rowIndex * columns + columnIndex
+            val index = popularCellIndex(row = rowIndex, column = columnIndex, columns = columns)
             // An install from the button reports the app's place, and no search
             OverrideAnalyticsContext(
               transform = { it.forPopularApp(index) },
               navigate = navigate,
-            ) {
+            ) { navigateFromCell ->
               PopularAppCell(
                 app = app,
                 onOpen = {
                   app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmContext)
-                  openPopularApp(app, index, analyticsContext, bundleAnalytics, navigate)
+                  openPopularApp(app, index, analyticsContext, bundleAnalytics, navigateFromCell)
                 },
                 modifier = Modifier.weight(1f),
               )
@@ -321,6 +322,8 @@ private fun rememberInstallButtonWidth(): Dp {
     stringResource(R.string.button_update_title),
     stringResource(R.string.button_open_app_title),
     stringResource(R.string.appview_action_cancel_talkback),
+    stringResource(R.string.retry_button),
+    stringResource(R.string.resume_button),
   )
   val measurer = rememberTextMeasurer()
   val density = LocalDensity.current
@@ -419,32 +422,39 @@ private fun BrowseCategories(
   navigate: (String) -> Unit,
 ) {
   val categoriesAnalytics = rememberCategoriesAnalytics()
-  OverrideAnalyticsBundleMeta(bundleMeta = BROWSE_META, navigate = navigate) { navigateNamed ->
-    val analyticsContext = AnalyticsContext.current
-    Column {
-      SearchSuggestionHeader(
-        title = stringResource(R.string.search_browse_title),
-        modifier = Modifier.padding(top = 8.dp),
-      )
-      FlowRow(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        categories.forEachIndexed { index, category ->
-          Chip(
-            title = category.title,
-            onClick = {
-              categoriesAnalytics.sendCategoryClick(
-                categoryName = category.name,
-                analyticsContext = analyticsContext.copy(itemPosition = index)
-              )
-              navigateNamed(
-                buildCategoryDetailRoute(category.title, category.name).withItemPosition(index)
-              )
-            },
+  // As the popular apps: a genre opened here is no result of the term last searched, so
+  // neither its UTM nor its route carries that term
+  CompositionLocalProvider(LocalUTMInfo provides UTMContext.current.withoutSearchTerm()) {
+    WithUTM(content = BROWSE_UTM_CONTENT, navigate = navigate) { navigateWithUtm ->
+      OverrideAnalyticsBundleMeta(
+        bundleMeta = BROWSE_META,
+        navigate = navigateWithUtm,
+      ) { navigateNamed ->
+        val analyticsContext = AnalyticsContext.current
+        Column {
+          SearchSuggestionHeader(
+            title = stringResource(R.string.search_browse_title),
+            modifier = Modifier.padding(top = 8.dp),
           )
+          FlowRow(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            categories.forEachIndexed { index, category ->
+              Chip(
+                title = category.title,
+                onClick = {
+                  categoriesAnalytics.sendCategoryClick(
+                    categoryName = category.name,
+                    analyticsContext = analyticsContext.copy(itemPosition = index)
+                  )
+                  navigateNamed(browseCategoryRoute(category, index))
+                },
+              )
+            }
+          }
         }
       }
     }

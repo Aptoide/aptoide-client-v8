@@ -134,6 +134,48 @@ internal class SearchStartTest {
   }
 
   @Test
+  fun `With three apps a row the popular apps are still two rows`() = scenario {
+    m Given "eight popular apps and a screen that takes three a row"
+    val eight = apps(8)
+
+    m When "they are cut into rows"
+    val rows = popularRows(eight, columns = 3)
+
+    m Then "there are two rows of three: the first six, in their order"
+    assertEquals(listOf(3, 3), rows.map { it.size })
+    assertEquals(eight.take(6), rows.flatten())
+  }
+
+  @Test
+  fun `A popular app's place counts along the rows`() = scenario {
+    m Given "grids of four and of three apps a row"
+    m When "the place of the first app, and of the third app of the second row, is asked"
+    val places = listOf(
+      popularCellIndex(row = 0, column = 0, columns = 4),
+      popularCellIndex(row = 1, column = 2, columns = 4),
+      popularCellIndex(row = 1, column = 2, columns = 3),
+    )
+
+    m Then "they are the first, the seventh and the sixth of the list"
+    assertEquals(listOf(0, 6, 5), places)
+  }
+
+  @Test
+  fun `A genre's page keeps no search the screen adds on the way`() = scenario {
+    m Given "the route of the page of the third genre to browse"
+    val route = browseCategoryRoute(Category(id = 7, name = "action", title = "Action"), 2)
+
+    m When "the screen adds the term searched before coming back"
+    val opened = route.withSearchMeta(stale)
+
+    m Then "the route names the genre's place, and says there was no search"
+    assertTrue("itemPosition=2" in opened)
+    assertEquals(route, opened)
+    m And "what it carries for the search is read as none"
+    assertNull(SearchMeta.fromString(opened.substringAfter("searchMeta=").substringBefore('&')))
+  }
+
+  @Test
   fun `No popular apps make no rows`() = scenario {
     m Given "no popular apps"
     val none = emptyList<App>()
