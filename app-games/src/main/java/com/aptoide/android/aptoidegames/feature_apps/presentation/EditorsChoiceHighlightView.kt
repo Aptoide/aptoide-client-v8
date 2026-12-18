@@ -104,7 +104,7 @@ import kotlinx.coroutines.launch
  * The highlight arm of the Editor's Choice row (APT-323): the same header as today's carousel,
  * one pick at a time with its art, icon, facts and install button, and under it a strip with
  * the icon of every pick. The highlight changes by itself every few seconds until the user
- * touches the row; after that it stays where the user left it for this visit of the home.
+ * touches the row; after that it stays where the user left it for as long as the home lives.
  *
  * Loading, empty and failed lists look as they do in today's carousel.
  */
@@ -224,11 +224,12 @@ private fun EditorsChoiceHighlightList(
     }
   }
   // A change cut short, by leaving the home half-way through it, ends on a pick and never
-  // between two
+  // between two. The way back to the pick runs on its own: a touch that cuts it short ends
+  // that one and not the watch, which goes on for the next
   LaunchedEffect(pagerState) {
     snapshotFlow { pagerState.isScrollInProgress }.collect { scrolling ->
       if (!scrolling && abs(pagerState.currentPageOffsetFraction) > SETTLED_FRACTION) {
-        pagerState.animateScrollToPage(pagerState.currentPage)
+        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage) }
       }
     }
   }
