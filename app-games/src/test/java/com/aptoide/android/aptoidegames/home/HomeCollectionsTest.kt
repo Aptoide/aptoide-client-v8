@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.home
 
+import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.emptyApp
 import cm.aptoide.pt.feature_apps.data.randomApp
@@ -149,6 +150,50 @@ internal class HomeCollectionsTest {
 
     m Then "it is not"
     assertFalse(isRow)
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    // A 360 dp phone has 328 dp for the line: cells of 76 dp. "Install" needs 67, "Instalar" 76
+    "328, 67, 4", "328, 76, 4",
+    // "Cancelar" needs 83 and "Installieren" 96: three to a line there
+    "328, 83, 3", "328, 96, 3",
+    // A 411 dp phone has 379 dp: cells of 88.75 dp
+    "379, 83, 4", "379, 96, 3",
+  )
+  fun `A line takes four apps where the install button fits in a cell of four, else three`(
+    width: Int,
+    button: Int,
+    columns: Int,
+  ) = scenario {
+    m Given "a line $width dp wide and an install button that needs $button dp"
+    m When "the apps a line takes are counted"
+    val count = collectionColumns(width.dp, button.dp)
+
+    m Then "it takes $columns"
+    assertEquals(columns, count)
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    "2, true, 0", "3, true, 1", "5, true, 1", "6, true, 1",
+    "2, false, 0", "3, false, 1", "5, false, 1", "6, false, 2", "9, false, 2",
+  )
+  fun `Where a line takes three apps the grid is laid out in threes`(
+    count: Int,
+    hasSeeAll: Boolean,
+    lines: Int,
+  ) = scenario {
+    m Given "a row of $count apps, with See All: $hasSeeAll, on a screen that takes three a line"
+    val list = apps(count)
+
+    m When "its grid is laid out"
+    val grid = collectionGrid(list, hasSeeAll, columns = 3)
+
+    m Then "it has $lines full lines of three, the row's first apps in order"
+    assertEquals(lines, grid?.size ?: 0)
+    assertEquals(list.take(lines * 3), grid.orEmpty().flatten())
+    assertTrue(grid.orEmpty().all { it.size == 3 })
   }
 
   @ParameterizedTest

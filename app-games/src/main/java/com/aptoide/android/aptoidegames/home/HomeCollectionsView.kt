@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,11 +20,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.feature_apps.data.App
@@ -32,6 +37,7 @@ import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.Type
+import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
@@ -67,7 +73,8 @@ internal fun CollectionSlot(
 
 /**
  * The grid arm of a themed row: today's header, "See All" and spacing, with the apps as lines
- * of four, each with its name and its install button. A row of too few apps for a line is
+ * of four, each with its name and its install button; of three where the button's widest
+ * label in this language does not fit in a cell of four. A row of too few apps for a line is
  * today's row.
  *
  * [modifier] goes where today's row takes it, and counts in the same states: while the row
@@ -104,13 +111,17 @@ private fun CollectionGridContent(
           hasMoreAction = bundle.hasAppsListMoreAction,
           onClick = getSeeMoreRouteNavigation(bundle = bundle, navigate = navigate)
         )
-        val lines = remember(uiState.apps, bundle.hasAppsListMoreAction) {
-          collectionGrid(uiState.apps, hasSeeAll = bundle.hasAppsListMoreAction)
-        }
-        if (lines == null) {
-          AppsRowView(appsList = uiState.apps, navigate = navigate)
-        } else {
-          CollectionLines(lines = lines, navigate = navigate)
+        val buttonWidth = rememberInstallButtonWidth()
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+          val columns = collectionColumns(maxWidth - COLLECTION_SIDE_PADDING * 2, buttonWidth)
+          val lines = remember(uiState.apps, bundle.hasAppsListMoreAction, columns) {
+            collectionGrid(uiState.apps, hasSeeAll = bundle.hasAppsListMoreAction, columns)
+          }
+          if (lines == null) {
+            AppsRowView(appsList = uiState.apps, navigate = navigate)
+          } else {
+            CollectionLines(lines = lines, columns = columns, navigate = navigate)
+          }
         }
         Spacer(Modifier.size(COLLECTION_SPACE_BY.dp))
       }
@@ -147,28 +158,51 @@ private fun rememberCollectionAppTap(navigate: (String) -> Unit): (App, Int) -> 
   }
 }
 
+/**
+ * The narrowest cell the install button fits in whole: its widest label in this language and
+ * its padding. A label is one line in the button, so a wider one would be cut.
+ */
+@Composable
+private fun rememberInstallButtonWidth(): Dp {
+  val labels = listOf(
+    stringResource(R.string.button_install_title),
+    stringResource(R.string.button_update_title),
+    stringResource(R.string.button_open_app_title),
+    stringResource(R.string.appview_action_cancel_talkback),
+    stringResource(R.string.retry_button),
+    stringResource(R.string.resume_button),
+  )
+  val measurer = rememberTextMeasurer()
+  val density = LocalDensity.current
+  return remember(labels, density) {
+    val widest = labels.maxOf { measurer.measure(it, AGTypography.InputsS).size.width }
+    with(density) { widest.toDp() } + BUTTON_LABEL_PADDING * 2
+  }
+}
+
 @Composable
 private fun CollectionLines(
   lines: List<List<App>>,
+  columns: Int,
   navigate: (String) -> Unit,
 ) {
   val open = rememberCollectionAppTap(navigate)
   Column(
     modifier = Modifier
       .semantics {
-        collectionInfo = CollectionInfo(lines.size, COLLECTION_COLUMNS)
+        collectionInfo = CollectionInfo(lines.size, columns)
       }
       .fillMaxWidth()
-      .padding(horizontal = 16.dp),
+      .padding(horizontal = COLLECTION_SIDE_PADDING),
     verticalArrangement = Arrangement.spacedBy(16.dp),
   ) {
     lines.forEachIndexed { line, apps ->
       Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(COLLECTION_CELL_GAP),
       ) {
         apps.forEachIndexed { column, app ->
-          val index = line * COLLECTION_COLUMNS + column
+          val index = line * columns + column
           val onClick = { open(app, index) }
           CollectionCell(
             app = app,
@@ -255,6 +289,10 @@ private fun CollectionCell(
 // As today's row: the space under it, and the largest icon a cell of four can hold
 private const val COLLECTION_SPACE_BY = 32
 private const val COLLECTION_ICON_SIZE = 72
+private val COLLECTION_SIDE_PADDING = 16.dp
+
+// An install button's padding on each side of its label (AGButton)
+private val BUTTON_LABEL_PADDING = 16.dp
 
 private val previewBundle = Bundle(
   title = "Holiday events",

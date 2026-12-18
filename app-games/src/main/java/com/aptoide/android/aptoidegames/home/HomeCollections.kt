@@ -1,5 +1,7 @@
 package com.aptoide.android.aptoidegames.home
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
@@ -13,8 +15,22 @@ internal const val COLLECTIONS_GRID = "grid"
 /** Where the themed rows are, as their exposure reports it. */
 internal const val COLLECTIONS_SURFACE = "home"
 
-/** How many apps stand side by side on a line of the grid. */
+/** How many apps stand side by side on a line of the grid, where four fit. */
 internal const val COLLECTION_COLUMNS = 4
+
+/** The space between two apps of a line. */
+internal val COLLECTION_CELL_GAP = 8.dp
+
+/**
+ * How many apps a line takes in [width]: four when each of four cells, with the gaps between
+ * them, is at least [minCellWidth] wide, else three. [minCellWidth] is what the install button
+ * needs for its widest label: "Install" fits four to a line on a narrow phone, "Installieren"
+ * does not, and a label is not cut.
+ */
+internal fun collectionColumns(width: Dp, minCellWidth: Dp): Int {
+  val cellOfFour = (width - COLLECTION_CELL_GAP * (COLLECTION_COLUMNS - 1)) / COLLECTION_COLUMNS
+  return if (cellOfFour >= minCellWidth) COLLECTION_COLUMNS else COLLECTION_COLUMNS - 1
+}
 
 // A row with no "See All" shows up to this many lines: the rest of its apps are nowhere else
 private const val LINES_WITHOUT_SEE_ALL = 2
@@ -39,15 +55,19 @@ internal fun Bundle.isCollectionRow(): Boolean =
     tag !in NOT_COLLECTION_TAGS
 
 /**
- * The lines of four apps the grid arm shows of [apps], in order: one line for a row with
+ * The lines of [columns] apps the grid arm shows of [apps], in order: one line for a row with
  * "See All", where the rest is; up to two for one without, the second only when full. Null
- * for fewer than four apps: the row is drawn as today.
+ * for fewer apps than a line takes: the row is drawn as today.
  */
-internal fun collectionGrid(apps: List<App>, hasSeeAll: Boolean): List<List<App>>? {
-  if (apps.size < COLLECTION_COLUMNS) return null
+internal fun collectionGrid(
+  apps: List<App>,
+  hasSeeAll: Boolean,
+  columns: Int = COLLECTION_COLUMNS,
+): List<List<App>>? {
+  if (apps.size < columns) return null
   val lines = if (hasSeeAll) 1 else LINES_WITHOUT_SEE_ALL
-  return apps.chunked(COLLECTION_COLUMNS)
-    .filter { it.size == COLLECTION_COLUMNS }
+  return apps.chunked(columns)
+    .filter { it.size == columns }
     .take(lines)
 }
 
