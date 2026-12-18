@@ -167,7 +167,8 @@ fun AppsList(
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
-  val lazyListState = rememberImpressionTrackingListState(onItemVisible)
+  val impressions = rememberImpressionTracking(onItemVisible)
+  val lazyListState = impressions.listState
   val isRTB = analyticsContext.isRTB()
   val nativeAd = collectionNativeAd?.takeIf { BrowseAdEligibility.allowed(it.placement, isRTB) }
   val nativeAdState = nativeAd?.uiState?.collectAsState()?.value ?: NativeAdUiState.Hidden
@@ -188,6 +189,7 @@ fun AppsList(
       .semantics { collectionInfo = CollectionInfo(appList.size, 1) }
       .padding(start = 16.dp, end = 16.dp)
       .wrapContentSize(Alignment.TopCenter)
+      .then(impressions.modifier)
   ) {
     itemsWithNativeAd(
       items = appList,

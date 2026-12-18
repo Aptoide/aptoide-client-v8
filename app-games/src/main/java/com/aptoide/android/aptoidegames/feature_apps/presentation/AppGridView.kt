@@ -114,7 +114,8 @@ internal fun AppsRowView(
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
-  val lazyListState = rememberImpressionTrackingListState(onItemVisible)
+  val impressions = rememberImpressionTracking(onItemVisible)
+  val lazyListState = impressions.listState
 
   SwipeListener(interactionSource = lazyListState.interactionSource)
   LazyRow(
@@ -123,7 +124,8 @@ internal fun AppsRowView(
         collectionInfo = CollectionInfo(1, appsList.size)
       }
       .fillMaxWidth()
-      .wrapContentHeight(),
+      .wrapContentHeight()
+      .then(impressions.modifier),
     state = lazyListState,
     contentPadding = PaddingValues(horizontal = 16.dp),
     horizontalArrangement = Arrangement.spacedBy(24.dp),
