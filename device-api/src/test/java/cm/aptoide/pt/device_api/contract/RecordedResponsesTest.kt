@@ -116,6 +116,24 @@ internal class RecordedResponsesTest {
   }
 
   @Test
+  fun `A scan verdict this build does not know reads as none, and the row is still read`() =
+    scenario {
+      m Given "a page whose row carries a verdict added after this build was made"
+      val served = """
+        {"items": [{"package_name": "a.game", "name": "A game",
+          "trust": {"scan_verdict": "quarantined"}, "size_bytes": 1024}]}
+      """.trimIndent()
+
+      m When "it is read"
+      val row = gson.fromJson(served, SearchResponse::class.java).items.orEmpty().single()
+
+      m Then "the row is there, with what else it says, and names no verdict"
+      assertEquals("a.game", row?.packageName)
+      assertEquals(1024L, row?.sizeBytes)
+      assertNull(row?.trust?.scanVerdict)
+    }
+
+  @Test
   fun `A list row describes the release its page serves`() = scenario {
     m Given "the recorded first page of a category, served after rows began to say more"
     m When "it is read"
