@@ -84,7 +84,7 @@ internal fun JustArrivedBundle(
         )
       }
     },
-    idleLine = { app -> AppFactsLine(facts = app.facts()) },
+    idleLine = { app -> JustArrivedFactsLine(facts = app.justArrivedFacts()) },
   )
 }
 
@@ -119,8 +119,8 @@ internal fun NewLabelTag(
  * too long. An app with none draws an empty line of the same height.
  */
 @Composable
-internal fun AppFactsLine(
-  facts: AppFacts,
+internal fun JustArrivedFactsLine(
+  facts: JustArrivedFacts,
   modifier: Modifier = Modifier,
 ) {
   Row(
@@ -160,18 +160,20 @@ private fun JustArrivedItemPartsPreview() {
       NewLabelTag(label = NewLabel.DaysAgo(1))
       NewLabelTag(label = NewLabel.DaysAgo(30))
       Column(modifier = Modifier.width(130.dp)) {
-        AppFactsLine(
-          facts = AppFacts(rating = 4.4, size = 62_000_000, developer = "Aptoide"),
+        JustArrivedFactsLine(
+          facts = JustArrivedFacts(rating = 4.4, size = 62_000_000, developer = "Aptoide"),
         )
-        AppFactsLine(
-          facts = AppFacts(
+        JustArrivedFactsLine(
+          facts = JustArrivedFacts(
             rating = 3.8,
             size = 1_000_000_000,
             developer = "A Developer With A Very Long Name",
           ),
         )
-        AppFactsLine(facts = AppFacts(rating = null, size = 560_000_000, developer = null))
-        AppFactsLine(facts = AppFacts(rating = null, size = null, developer = null))
+        JustArrivedFactsLine(
+          facts = JustArrivedFacts(rating = null, size = 560_000_000, developer = null),
+        )
+        JustArrivedFactsLine(facts = JustArrivedFacts(rating = null, size = null, developer = null))
       }
     }
   }

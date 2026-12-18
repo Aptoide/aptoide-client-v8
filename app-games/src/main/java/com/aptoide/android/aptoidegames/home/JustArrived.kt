@@ -94,7 +94,7 @@ internal fun newLabel(daysAgo: Long?): NewLabel? = when {
  * @property size the bytes downloaded to install it, when known.
  * @property developer who made it, when named.
  */
-internal data class AppFacts(
+internal data class JustArrivedFacts(
   val rating: Double?,
   val size: Long?,
   val developer: String?,
@@ -102,8 +102,8 @@ internal data class AppFacts(
   val isEmpty: Boolean get() = rating == null && size == null && developer == null
 }
 
-/** This app's [AppFacts]. */
-internal fun App.facts(): AppFacts = AppFacts(
+/** This app's [JustArrivedFacts]. */
+internal fun App.justArrivedFacts(): JustArrivedFacts = JustArrivedFacts(
   rating = pRating.avgRating.takeIf { pRating.totalVotes > 0 && it > 0.0 },
   size = appSize.takeIf { it > 0 },
   developer = developerName?.trim()?.takeIf { it.isNotEmpty() },

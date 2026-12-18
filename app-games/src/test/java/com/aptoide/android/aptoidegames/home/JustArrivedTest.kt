@@ -261,10 +261,10 @@ internal class JustArrivedTest {
     val app = app(avgRating = 4.4, votes = 12, size = 62_000_000, developer = "Aptoide")
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "they are the rating, the size and the developer"
-    assertEquals(AppFacts(rating = 4.4, size = 62_000_000, developer = "Aptoide"), facts)
+    assertEquals(JustArrivedFacts(rating = 4.4, size = 62_000_000, developer = "Aptoide"), facts)
   }
 
   @Test
@@ -273,7 +273,7 @@ internal class JustArrivedTest {
     val app = app(avgRating = 4.0, votes = 0, size = 62_000_000)
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "there is no rating"
     assertNull(facts.rating)
@@ -287,7 +287,7 @@ internal class JustArrivedTest {
     val app = app(avgRating = 0.0, votes = 3)
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "there is no rating"
     assertNull(facts.rating)
@@ -299,7 +299,7 @@ internal class JustArrivedTest {
     val app = app(avgRating = 3.5, votes = 2, size = 0)
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "there is no size"
     assertNull(facts.size)
@@ -316,7 +316,7 @@ internal class JustArrivedTest {
     )
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "the size is 62 MB, what is downloaded"
     assertEquals(62_000_000L, facts.size)
@@ -329,7 +329,7 @@ internal class JustArrivedTest {
     val app = app(developer = developer)
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "there is no developer"
     assertNull(facts.developer)
@@ -341,7 +341,7 @@ internal class JustArrivedTest {
     val app = app(developer = " Aptoide ")
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "the developer is the name alone"
     assertEquals("Aptoide", facts.developer)
@@ -353,10 +353,10 @@ internal class JustArrivedTest {
     val app = app()
 
     m When "its facts are read"
-    val facts = app.facts()
+    val facts = app.justArrivedFacts()
 
     m Then "it has none"
-    assertEquals(AppFacts(rating = null, size = null, developer = null), facts)
+    assertEquals(JustArrivedFacts(rating = null, size = null, developer = null), facts)
     m And "it says so"
     assertTrue(facts.isEmpty)
   }
