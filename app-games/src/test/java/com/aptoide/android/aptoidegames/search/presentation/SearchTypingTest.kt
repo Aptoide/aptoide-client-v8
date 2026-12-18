@@ -162,14 +162,14 @@ internal class SearchTypingTest {
   @Test
   fun `An app found while typing reports the text typed, as a picked suggestion would`() =
     scenario {
-      m Given "' mob' typed"
-      val text = " mob"
+      m Given "' mobi' on screen, over apps still those found for 'mob'"
+      val text = " mobi"
 
-      m When "the search its apps report is made"
-      val meta = typedAppSearchMeta(text)
+      m When "the search those apps report is made"
+      val meta = typedAppSearchMeta(typed = text, foundFor = "mob")
 
-      m Then "it is the text as typed, searched without the spaces, as a suggestion"
-      assertEquals(SearchMeta(" mob", "mob", "suggested"), meta)
+      m Then "it is the text as typed, the search that found them, as a suggestion"
+      assertEquals(SearchMeta(" mobi", "mob", "suggested"), meta)
     }
 
   @Test
@@ -184,7 +184,7 @@ internal class SearchTypingTest {
       )
 
       m When "the second app's context is made for 'mob'"
-      val forApp = context.forTypedApp(1, "mob")
+      val forApp = context.forTypedApp(1, "mob", "mob")
 
       m Then "it has the app's place and the text typed"
       assertEquals(1, forApp.itemPosition)
@@ -198,7 +198,7 @@ internal class SearchTypingTest {
   @Test
   fun `An app's page opened while typing carries its place and the text typed`() = scenario {
     m Given "the route of the page of the third app found for 'mob'"
-    val route = typedAppRoute(randomApp.copy(packageName = "com.mobile"), 2, "mob")
+    val route = typedAppRoute(randomApp.copy(packageName = "com.mobile"), 2, "mob", "mob")
 
     m When "the screen adds its own search on the way, none while typing"
     val opened = route.withSearchMeta(null)
@@ -220,7 +220,7 @@ internal class SearchTypingTest {
   @Test
   fun `A tap on an app found while typing sends only the promo click, with its place and text`() =
     scenario {
-      m Given "the screen while 'mob' is typed"
+      m Given "the screen showing the apps of 'mob' while 'mobi' is typed"
       val events = mutableListOf<Pair<String, Map<String, Any?>?>>()
       val analytics = BundleAnalytics(
         GenericAnalytics(
@@ -242,7 +242,8 @@ internal class SearchTypingTest {
       openTypedApp(
         app = app,
         index = 1,
-        typed = "mob",
+        typed = "mobi",
+        foundFor = "mob",
         analyticsContext = context,
         bundleAnalytics = analytics,
         navigate = { opened += it },
@@ -253,12 +254,12 @@ internal class SearchTypingTest {
       val params = events.single().second.orEmpty()
       assertEquals(1, params["item_position"])
       assertEquals("search-typing", params["section_id"])
-      m And "it carries the text typed, as a suggestion"
+      m And "it carries the search that found the app and the text on screen, as a suggestion"
       assertEquals("mob", params["search_keyword"])
-      assertEquals("mob", params["inserted_keyword"])
+      assertEquals("mobi", params["inserted_keyword"])
       assertEquals("suggested", params["search_type"])
-      m And "the app's page is opened at its place, with the text typed"
-      assertEquals(listOf(typedAppRoute(app, 1, "mob")), opened)
+      m And "the app's page is opened at its place, with that search"
+      assertEquals(listOf(typedAppRoute(app, 1, "mobi", "mob")), opened)
     }
 
   @Test
@@ -271,5 +272,35 @@ internal class SearchTypingTest {
 
     m Then "there is none"
     assertFalse(kept.isNotEmpty())
+  }
+
+  @Test
+  fun `Apps carried over from another text are not shown until they are the text's own`() =
+    scenario {
+      m Given "the apps of 'mobile', there when the screen is shown again with 'mobil'"
+      val carriedOver = TypedApps(foundFor = "mobile", apps = listOf(randomApp))
+
+      m When "what is shown is asked for 'mobil', and for 'mobile' typed again"
+      val forAnother = carriedOver.shownFor(typed = "mobil", carriedOver = carriedOver)
+      val forItsOwn = carriedOver.shownFor(typed = " mobile ", carriedOver = carriedOver)
+
+      m Then "no app is shown for the other text, and they are for their own"
+      assertEquals(NoTypedApps, forAnother)
+      assertEquals(carriedOver, forItsOwn)
+    }
+
+  @Test
+  fun `Apps found on this screen stay while a newer text is looked for`() = scenario {
+    m Given "the apps of 'mob', found since the screen was shown, and older ones carried over"
+    val found = TypedApps(foundFor = "mob", apps = listOf(randomApp))
+    val carriedOver = TypedApps(foundFor = "roblox", apps = listOf(randomApp))
+
+    m When "what is shown is asked while 'mobi' is typed"
+    val withNoneCarried = found.shownFor(typed = "mobi", carriedOver = null)
+    val withOthersCarried = found.shownFor(typed = "mobi", carriedOver = carriedOver)
+
+    m Then "they are shown"
+    assertEquals(found, withNoneCarried)
+    assertEquals(found, withOthersCarried)
   }
 }

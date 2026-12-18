@@ -6,10 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.extensions.runPreviewable
-import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
@@ -56,16 +55,18 @@ internal fun SearchTypingView(
   modifier: Modifier = Modifier,
   onAskGameGenie: (() -> Unit)? = null,
 ) {
-  val apps = rememberTypedApps(typed)
+  val shown = rememberTypedApps(typed)
 
+  // No keys: a list that follows its first row by key would keep it at the top when the apps
+  // land above it, and they would land out of sight
   LazyColumn(modifier = modifier.fillMaxSize()) {
-    if (apps.isNotEmpty()) {
-      item(key = "typed_apps") {
-        TypedApps(apps = apps, typed = typed, navigate = navigate)
+    if (shown.apps.isNotEmpty()) {
+      item {
+        TypedAppsBlock(shown = shown, typed = typed, navigate = navigate)
       }
     }
     onAskGameGenie?.let {
-      item(key = "ask_game_genie") {
+      item {
         AskGameGenieEntry(
           onClick = it,
           modifier = Modifier.padding(bottom = 8.dp),
@@ -81,31 +82,35 @@ internal fun SearchTypingView(
 }
 
 @Composable
-private fun rememberTypedApps(typed: String): List<App> = runPreviewable(
-  preview = { List(TYPED_APPS_MAX) { randomApp } },
+private fun rememberTypedApps(typed: String): TypedApps = runPreviewable(
+  preview = { TypedApps(foundFor = typed.trim(), apps = List(TYPED_APPS_MAX) { randomApp }) },
   real = {
     val viewModel = hiltViewModel<TypedAppsViewModel>()
+    // Read before the screen says what it holds: the apps of another text, from before the
+    // screen was left, are never drawn, not even for the frame it takes to say it
+    val carriedOver = remember(viewModel) { viewModel.carriedOver(typed) }
     LaunchedEffect(viewModel, typed) { viewModel.onTyped(typed) }
-    DisposableEffect(viewModel) { onDispose { viewModel.onLeft() } }
-    val apps by viewModel.apps.collectAsState()
-    apps
+    val shown by viewModel.shown.collectAsState()
+    shown.shownFor(typed, carriedOver)
   }
 )
 
 /**
- * The apps found for [typed], each a line of the search results, with the part of its name
- * that shows what is typed marked. Under their own placement, each with its place and with
- * the text typed as its search.
+ * The apps found while typing, each a line of the search results, with the part of its name
+ * that shows the text they were found for marked. Under their own placement, each with its
+ * place and with the search that found it: the text they were found for, which is not always
+ * the one [typed] by now.
  */
 @Composable
-private fun TypedApps(
-  apps: List<App>,
+private fun TypedAppsBlock(
+  shown: TypedApps,
   typed: String,
   navigate: (String) -> Unit,
 ) {
+  val foundFor = shown.foundFor
   WithUTM(
     content = TYPED_APPS_UTM_CONTENT,
-    term = typedAppSearchMeta(typed).searchKeyword,
+    term = foundFor,
     navigate = navigate,
   ) { navigateWithUtm ->
     OverrideAnalyticsBundleMeta(
@@ -116,25 +121,35 @@ private fun TypedApps(
       val bundleAnalytics = rememberBundleAnalytics()
       Column {
         SearchSuggestionHeader(title = stringResource(R.string.search_typing_apps_title))
-        apps.forEachIndexed { index, app ->
-          // An install from the button reports the app's place and the text typed
-          OverrideAnalyticsContext(
-            transform = { it.forTypedApp(index, typed) },
-            navigate = navigateNamed,
-          ) { navigateFromLine ->
-            val openAppView = {
-              openTypedApp(app, index, typed, analyticsContext, bundleAnalytics, navigateFromLine)
-            }
-            AppItem(
-              modifier = Modifier.padding(horizontal = 16.dp),
-              app = app,
-              onClick = openAppView,
-              title = markedName(app.name, typed, Palette.Primary),
-            ) {
-              InstallViewShort(
-                app,
-                onNavigateToAppView = openAppView.reportingCampaignClick(app),
-              )
+        shown.apps.forEachIndexed { index, app ->
+          key(app.packageName) {
+            // An install from the button reports the app's place and the search that found it
+            OverrideAnalyticsContext(
+              transform = { it.forTypedApp(index, typed, foundFor) },
+              navigate = navigateNamed,
+            ) { navigateFromLine ->
+              val openAppView = {
+                openTypedApp(
+                  app = app,
+                  index = index,
+                  typed = typed,
+                  foundFor = foundFor,
+                  analyticsContext = analyticsContext,
+                  bundleAnalytics = bundleAnalytics,
+                  navigate = navigateFromLine,
+                )
+              }
+              AppItem(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                app = app,
+                onClick = openAppView,
+                title = markedName(app.name, foundFor, Palette.Primary),
+              ) {
+                InstallViewShort(
+                  app,
+                  onNavigateToAppView = openAppView.reportingCampaignClick(app),
+                )
+              }
             }
           }
         }

@@ -2,11 +2,14 @@ package com.aptoide.android.aptoidegames.search.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_search.domain.repository.SearchRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,61 +26,77 @@ import javax.inject.Inject
  * Apps are looked for once the text has [TYPED_APPS_MIN_LENGTH] characters and the typing has
  * paused for [TYPED_APPS_WAIT_MILLIS]: a new key starts the wait again and drops a search
  * still on its way, whose answer would be for a text no longer on screen. The apps shown stay
- * until the next ones land, so that the screen does not empty at every key; a shorter text
- * takes them away at once. None when none are found or they cannot be read.
+ * until the next ones land, so that the screen does not empty at every key, and say the text
+ * they were found for; a shorter text takes them away at once. None when none are found or
+ * they cannot be read, and such a text is looked for again the next time it is said.
  */
 @HiltViewModel
 internal class TypedAppsViewModel @Inject constructor(
   private val searchRepository: SearchRepository,
 ) : ViewModel() {
 
-  private val typed = MutableStateFlow("")
+  // What the search field holds, each time the screen says it: the same text said again is
+  // told apart from no news, which a state would take it for
+  private val typed = MutableSharedFlow<String>(
+    replay = 1,
+    onBufferOverflow = BufferOverflow.DROP_OLDEST,
+  )
 
-  private val _apps = MutableStateFlow<List<App>>(emptyList())
-  val apps: StateFlow<List<App>> = _apps.asStateFlow()
+  private val _shown = MutableStateFlow(NoTypedApps)
+  val shown: StateFlow<TypedApps> = _shown.asStateFlow()
 
-  // The text the apps shown were found for, without the spaces around it
-  private var foundFor: String? = null
+  // The text the screen last said it holds, as typed
+  private var lastTyped: String? = null
 
-  // Whether the screen was left since it last said what is typed
-  private var left = false
+  // The text whose apps are on their way, the wait before the search included
+  private var asking: String? = null
 
   init {
     viewModelScope.launch {
       typed.collectLatest { text ->
         val term = text.trim()
         when {
-          !asksForApps(term) -> show(foundFor = null, apps = emptyList())
+          !asksForApps(term) -> _shown.value = NoTypedApps
 
-          term != foundFor -> {
+          term != _shown.value.foundFor -> try {
+            asking = term
             delay(TYPED_APPS_WAIT_MILLIS)
             val found = searchRepository.searchFirstApps(term, TYPED_APPS_MAX)
               .catch { if (it is CancellationException) throw it else emit(emptyList()) }
               .firstOrNull()
               .orEmpty()
-            show(foundFor = term, apps = keptTypedApps(found))
+            // An answer that lands after a newer text was typed is not shown
+            currentCoroutineContext().ensureActive()
+            _shown.value = keptTypedApps(found)
+              .takeIf { it.isNotEmpty() }
+              ?.let { TypedApps(foundFor = term, apps = it) }
+              ?: NoTypedApps
+          } finally {
+            asking = null
           }
         }
       }
     }
   }
 
-  /** What is typed now, as the search field holds it. */
+  /**
+   * What is typed now, as the search field holds it. The screen says it whenever it is shown,
+   * so the same text comes again when the screen is turned or come back to: it is then looked
+   * for only when it has no apps and none on their way, as after a search that failed.
+   */
   fun onTyped(text: String) {
-    // Back on the screen with a text other than the one the apps were found for, as after a
-    // search was made from it: those apps belong to another search, and are not shown
-    if (left && text.trim() != foundFor) show(foundFor = null, apps = emptyList())
-    left = false
-    typed.value = text
+    val term = text.trim()
+    if (text == lastTyped && (term == _shown.value.foundFor || term == asking)) return
+    lastTyped = text
+    typed.tryEmit(text)
   }
 
-  /** The screen is no longer shown: its apps are kept for when it is shown again. */
-  fun onLeft() {
-    left = true
-  }
-
-  private fun show(foundFor: String?, apps: List<App>) {
-    this.foundFor = foundFor
-    _apps.value = apps
-  }
+  /**
+   * The apps shown, when the screen is shown again holding another text than it last said: as
+   * after a search made from it and changed on the results. They belong to that other text,
+   * and the screen keeps them out until they are replaced ([shownFor]). Null when the screen
+   * is shown for the first time or with the text it had.
+   */
+  fun carriedOver(typed: String): TypedApps? =
+    _shown.value.takeIf { lastTyped != null && lastTyped != typed }
 }

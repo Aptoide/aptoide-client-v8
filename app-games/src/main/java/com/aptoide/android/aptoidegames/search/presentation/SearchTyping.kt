@@ -41,6 +41,23 @@ internal fun showsTypedApps(arm: String): Boolean = arm == SEARCH_TYPING_APPS
 internal fun asksForApps(typed: String): Boolean =
   typed.trim().length >= TYPED_APPS_MIN_LENGTH
 
+/**
+ * The apps shown while typing, and the text they were found for, spaces around it aside: not
+ * always the text on screen, since they stay while the apps of a newer text are on their way.
+ */
+internal data class TypedApps(val foundFor: String, val apps: List<App>)
+
+/** No app to show: none found, none looked for. */
+internal val NoTypedApps = TypedApps(foundFor = "", apps = emptyList())
+
+/**
+ * What is shown of these apps while [typed] is on screen. Those [carriedOver] from before the
+ * screen was shown again with another text are not, until they are the ones of the text on
+ * screen: they belong to a search the user has left.
+ */
+internal fun TypedApps.shownFor(typed: String, carriedOver: TypedApps?): TypedApps =
+  if (this === carriedOver && foundFor != typed.trim()) NoTypedApps else this
+
 /** The apps to show of those found: the first [TYPED_APPS_MAX], in the order found. */
 internal fun keptTypedApps(apps: List<App>): List<App> = apps.take(TYPED_APPS_MAX)
 
@@ -56,26 +73,33 @@ internal fun typedRange(name: String, typed: String): IntRange? {
 }
 
 /**
- * The search an app found for [typed] is reported under: what was typed, as typed and as
- * searched, with the type of a picked suggestion, which is what the user would have picked to
- * see it among the results.
+ * The search an app found while typing is reported under: what is [typed] on screen, as typed,
+ * and the text the app was [foundFor], which is the search that found it, with the type of a
+ * picked suggestion, which is what the user would have picked to see it among the results.
+ * The two differ while the apps of a newer text are on their way.
  */
-internal fun typedAppSearchMeta(typed: String): SearchMeta = SearchMeta(
+internal fun typedAppSearchMeta(typed: String, foundFor: String): SearchMeta = SearchMeta(
   insertedKeyword = typed,
-  searchKeyword = typed.trim(),
+  searchKeyword = foundFor,
   searchType = SearchType.AUTO_COMPLETE.type,
 )
 
-/** What the app at [index] of those found for [typed] reports, installed or opened. */
-internal fun AnalyticsUIContext.forTypedApp(index: Int, typed: String): AnalyticsUIContext =
-  copy(searchMeta = typedAppSearchMeta(typed), itemPosition = index)
+/** What the app at [index] of those [foundFor] a text reports, installed or opened. */
+internal fun AnalyticsUIContext.forTypedApp(
+  index: Int,
+  typed: String,
+  foundFor: String,
+): AnalyticsUIContext =
+  copy(searchMeta = typedAppSearchMeta(typed, foundFor), itemPosition = index)
 
-/** The page of the app at [index] of those found for [typed]: its place, and that search. */
-internal fun typedAppRoute(app: App, index: Int, typed: String): String =
-  buildAppViewRoute(app).withItemPosition(index).withSearchMeta(typedAppSearchMeta(typed))
+/** The page of the app at [index] of those [foundFor] a text: its place, and that search. */
+internal fun typedAppRoute(app: App, index: Int, typed: String, foundFor: String): String =
+  buildAppViewRoute(app)
+    .withItemPosition(index)
+    .withSearchMeta(typedAppSearchMeta(typed, foundFor))
 
 /**
- * A tap on the app at [index] of those found for [typed]: reported as a tap on a promoted app,
+ * A tap on the app at [index] of those [foundFor] a text: reported as a tap on a promoted app,
  * at its place and with that search, and its page opened. No search event is sent: no search
  * was made.
  */
@@ -83,13 +107,14 @@ internal fun openTypedApp(
   app: App,
   index: Int,
   typed: String,
+  foundFor: String,
   analyticsContext: AnalyticsUIContext,
   bundleAnalytics: BundleAnalytics,
   navigate: (String) -> Unit,
 ) {
   bundleAnalytics.sendAppPromoClick(
     app = app,
-    analyticsContext = analyticsContext.forTypedApp(index, typed),
+    analyticsContext = analyticsContext.forTypedApp(index, typed, foundFor),
   )
-  navigate(typedAppRoute(app, index, typed))
+  navigate(typedAppRoute(app, index, typed, foundFor))
 }

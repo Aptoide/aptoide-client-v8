@@ -21,6 +21,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.io.IOException
@@ -45,7 +46,7 @@ internal class TypedAppsViewModelTest {
       viewModel.onTyped(it)
       scope.advanceTimeBy(1_000)
       scope.runCurrent()
-      viewModel.apps.value
+      viewModel.shown.value.apps
     }
     val askedUnderThree = search.asked.toList()
     viewModel.onTyped("mob")
@@ -83,7 +84,7 @@ internal class TypedAppsViewModelTest {
       assertTrue(askedJustBefore.isEmpty())
       m And "then only 'mobi' was looked for, three apps of it, 300 ms after its key"
       assertEquals(listOf("mobi:3@599"), search.asked)
-      assertEquals(listOf("a"), viewModel.apps.value.map { it.packageName })
+      assertEquals(listOf("a"), viewModel.shown.value.apps.map { it.packageName })
     }
 
   @Test
@@ -125,7 +126,7 @@ internal class TypedAppsViewModelTest {
       m Then "both were looked for"
       assertEquals(listOf("mob:3@300", "mobi:3@600"), search.asked)
       m And "the apps shown are those of 'mobi'"
-      assertEquals(listOf("mobi.app"), viewModel.apps.value.map { it.packageName })
+      assertEquals(listOf("mobi.app"), viewModel.shown.value.apps.map { it.packageName })
     }
 
   @Test
@@ -143,14 +144,14 @@ internal class TypedAppsViewModelTest {
     viewModel.onTyped("mobi")
     scope.advanceTimeBy(1_000)
     scope.runCurrent()
-    val meanwhile = viewModel.apps.value.map { it.packageName }
+    val meanwhile = viewModel.shown.value.apps.map { it.packageName }
     slow.complete(apps("b"))
     scope.runCurrent()
 
     m Then "the apps of 'mob' were shown while 'mobi' was on its way"
     assertEquals(listOf("a"), meanwhile)
     m And "they were replaced when it landed"
-    assertEquals(listOf("b"), viewModel.apps.value.map { it.packageName })
+    assertEquals(listOf("b"), viewModel.shown.value.apps.map { it.packageName })
   }
 
   @Test
@@ -163,14 +164,14 @@ internal class TypedAppsViewModelTest {
     viewModel.onTyped("mob")
     scope.advanceTimeBy(300)
     scope.runCurrent()
-    val shownFirst = viewModel.apps.value.map { it.packageName }
+    val shownFirst = viewModel.shown.value.apps.map { it.packageName }
     viewModel.onTyped("mobx")
     scope.advanceTimeBy(300)
     scope.runCurrent()
 
     m Then "the app of 'mob' was shown, and then no app is"
     assertEquals(listOf("a"), shownFirst)
-    assertEquals(emptyList<App>(), viewModel.apps.value)
+    assertEquals(emptyList<App>(), viewModel.shown.value.apps)
   }
 
   @Test
@@ -183,14 +184,14 @@ internal class TypedAppsViewModelTest {
     viewModel.onTyped("mob")
     scope.advanceTimeBy(300)
     scope.runCurrent()
-    val shownFirst = viewModel.apps.value.map { it.packageName }
+    val shownFirst = viewModel.shown.value.apps.map { it.packageName }
     viewModel.onTyped("mobi")
     scope.advanceTimeBy(300)
     scope.runCurrent()
 
     m Then "the app of 'mob' was shown, and then no app is"
     assertEquals(listOf("a"), shownFirst)
-    assertEquals(emptyList<App>(), viewModel.apps.value)
+    assertEquals(emptyList<App>(), viewModel.shown.value.apps)
     m And "'mobi' was looked for"
     assertEquals(listOf("mob:3@300", "mobi:3@600"), search.asked)
   }
@@ -207,7 +208,7 @@ internal class TypedAppsViewModelTest {
     scope.runCurrent()
 
     m Then "the first three are shown"
-    assertEquals(listOf("a", "b", "c"), viewModel.apps.value.map { it.packageName })
+    assertEquals(listOf("a", "b", "c"), viewModel.shown.value.apps.map { it.packageName })
   }
 
   @Test
@@ -220,13 +221,13 @@ internal class TypedAppsViewModelTest {
     viewModel.onTyped("mob")
     scope.advanceTimeBy(300)
     scope.runCurrent()
-    val shownFirst = viewModel.apps.value.map { it.packageName }
+    val shownFirst = viewModel.shown.value.apps.map { it.packageName }
     viewModel.onTyped("")
     scope.runCurrent()
 
     m Then "the app was shown, and is gone, with nothing more looked for"
     assertEquals(listOf("a"), shownFirst)
-    assertEquals(emptyList<App>(), viewModel.apps.value)
+    assertEquals(emptyList<App>(), viewModel.shown.value.apps)
     assertEquals(listOf("mob:3@300"), search.asked)
   }
 
@@ -241,37 +242,111 @@ internal class TypedAppsViewModelTest {
       viewModel.onTyped("mob")
       scope.advanceTimeBy(300)
       scope.runCurrent()
-      viewModel.onLeft()
+      val carriedOver = viewModel.carriedOver("mob")
       viewModel.onTyped("mob")
       scope.advanceTimeBy(1_000)
       scope.runCurrent()
 
-      m Then "the app is shown, and it was looked for once"
-      assertEquals(listOf("a"), viewModel.apps.value.map { it.packageName })
+      m Then "the app is shown, as the screen's own, and it was looked for once"
+      assertEquals(listOf("a"), viewModel.shown.value.apps.map { it.packageName })
+      assertEquals(null, carriedOver)
       assertEquals(listOf("mob:3@300"), search.asked)
     }
 
   @Test
-  fun `Back on the screen with another text, the apps of the old one are gone`() =
+  fun `Back on the screen with another text, the apps of the old one are carried over`() =
     coScenario { scope ->
-      m Given "a search that finds an app for 'mob' and is slow for 'roblox'"
-      val slow = CompletableDeferred<List<App>>()
-      val search =
-        Search(scope, answers = mapOf("mob" to apps("a")), pending = mapOf("roblox" to slow))
+      m Given "a search that finds an app for 'mob'"
+      val search = Search(scope, answers = mapOf("mob" to apps("a")))
       val viewModel = search.viewModel()
 
-      m When "'mob' is answered, the screen is left, and it comes back typing 'roblox'"
+      m When "nothing is typed yet, then 'mob' is answered and the screen comes back with 'roblox'"
+      val carriedAtFirst = viewModel.carriedOver("mob")
       viewModel.onTyped("mob")
       scope.advanceTimeBy(300)
       scope.runCurrent()
-      val shownFirst = viewModel.apps.value.map { it.packageName }
-      viewModel.onLeft()
-      viewModel.onTyped("roblox")
+      val carriedOver = viewModel.carriedOver("roblox")
+
+      m Then "nothing was carried over at first, and the apps of 'mob' are, for 'roblox'"
+      assertEquals(null, carriedAtFirst)
+      assertEquals("mob", carriedOver?.foundFor)
+      assertEquals(listOf("a"), carriedOver?.apps?.map { it.packageName })
+      m And "they are the ones shown, which is how the screen knows them"
+      assertSame(viewModel.shown.value, carriedOver)
+    }
+
+  @Test
+  fun `The apps shown say the text they were found for, not the one on its way`() =
+    coScenario { scope ->
+      m Given "a search that finds an app for 'mob' and is slow for 'mobi'"
+      val slow = CompletableDeferred<List<App>>()
+      val search =
+        Search(scope, answers = mapOf("mob" to apps("a")), pending = mapOf("mobi" to slow))
+      val viewModel = search.viewModel()
+
+      m When "'mob' is answered, then 'mobi' is typed and later answered"
+      viewModel.onTyped("  mob ")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      viewModel.onTyped("mobi")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      val whileOnItsWay = viewModel.shown.value
+      slow.complete(apps("b"))
       scope.runCurrent()
 
-      m Then "the app of 'mob' was shown before, and no app is while 'roblox' is looked for"
-      assertEquals(listOf("a"), shownFirst)
-      assertEquals(emptyList<App>(), viewModel.apps.value)
+      m Then "the app of 'mob' said 'mob' while 'mobi' was on its way"
+      assertEquals(TypedApps("mob", whileOnItsWay.apps), whileOnItsWay)
+      assertEquals(listOf("a"), whileOnItsWay.apps.map { it.packageName })
+      m And "the app of 'mobi' says 'mobi'"
+      assertEquals("mobi", viewModel.shown.value.foundFor)
+    }
+
+  @Test
+  fun `A search that failed is made again when the same text is said again`() =
+    coScenario { scope ->
+      m Given "a search that fails for 'mob' once, then finds an app"
+      val search =
+        Search(scope, answers = mapOf("mob" to apps("a")), failingOnce = mutableSetOf("mob"))
+      val viewModel = search.viewModel()
+
+      m When "'mob' fails, and the screen is shown again with 'mob'"
+      viewModel.onTyped("mob")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      val shownAfterFailure = viewModel.shown.value
+      viewModel.onTyped("mob")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+
+      m Then "no app was shown after the failure, and the app is after the second search"
+      assertEquals(NoTypedApps, shownAfterFailure)
+      assertEquals(TypedApps("mob", viewModel.shown.value.apps), viewModel.shown.value)
+      assertEquals(listOf("a"), viewModel.shown.value.apps.map { it.packageName })
+      assertEquals(listOf("mob:3@300", "mob:3@600"), search.asked)
+    }
+
+  @Test
+  fun `The same text said again while its apps are on their way starts nothing over`() =
+    coScenario { scope ->
+      m Given "a search that is slow for 'mobi'"
+      val slow = CompletableDeferred<List<App>>()
+      val search = Search(scope, pending = mapOf("mobi" to slow))
+      val viewModel = search.viewModel()
+
+      m When "'mobi' is on its way and is said again, as when the phone is turned"
+      viewModel.onTyped("mobi")
+      scope.advanceTimeBy(300)
+      scope.runCurrent()
+      viewModel.onTyped("mobi")
+      scope.advanceTimeBy(1_000)
+      scope.runCurrent()
+      slow.complete(apps("b"))
+      scope.runCurrent()
+
+      m Then "it was looked for once, and its app is shown"
+      assertEquals(listOf("mobi:3@300"), search.asked)
+      assertEquals(listOf("b"), viewModel.shown.value.apps.map { it.packageName })
     }
 
   private fun apps(vararg packages: String) = packages.map { randomApp.copy(packageName = it) }
@@ -282,6 +357,7 @@ internal class TypedAppsViewModelTest {
     private val answers: Map<String, List<App>> = emptyMap(),
     private val pending: Map<String, CompletableDeferred<List<App>>> = emptyMap(),
     private val failing: Set<String> = emptySet(),
+    private val failingOnce: MutableSet<String> = mutableSetOf(),
   ) : SearchRepository {
     val asked = mutableListOf<String>()
 
@@ -292,7 +368,7 @@ internal class TypedAppsViewModelTest {
 
     override fun searchFirstApps(keyword: String, limit: Int): Flow<List<App>> = flow {
       asked += "$keyword:$limit@${scope.testScheduler.currentTime}"
-      if (keyword in failing) throw IOException("timeout")
+      if (keyword in failing || failingOnce.remove(keyword)) throw IOException("timeout")
       emit(pending[keyword]?.await() ?: answers[keyword].orEmpty())
     }
 
