@@ -2,7 +2,6 @@ package com.aptoide.android.aptoidegames.home.analytics
 
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
-import com.aptoide.android.aptoidegames.analytics.BIAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
@@ -22,8 +21,7 @@ internal class HomeAnalyticsTest {
   }
 
   private val firebase = Sent()
-  private val bi = Sent()
-  private val analytics = HomeAnalytics(GenericAnalytics(firebase), BIAnalytics(bi))
+  private val analytics = HomeAnalytics(GenericAnalytics(firebase))
 
   private val onTopCharts = AnalyticsUIContext.Empty.copy(
     currentScreen = "Home",
@@ -50,7 +48,6 @@ internal class HomeAnalyticsTest {
     assertEquals("top-charts", params?.get("section_id"))
     assertEquals("Home", params?.get("context"))
     assertEquals("top_charts:podium", params?.get("experiment"))
-    assertTrue(bi.events.isEmpty())
   }
 
   @Test
@@ -98,7 +95,6 @@ internal class HomeAnalyticsTest {
       assertEquals(3, params?.get("item_position"))
       assertEquals("Home", params?.get("context"))
       assertEquals("home_genres:selector", params?.get("experiment"))
-      assertTrue(bi.events.isEmpty())
     }
 
   @Test
