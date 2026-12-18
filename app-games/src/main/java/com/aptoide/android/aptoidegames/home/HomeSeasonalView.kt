@@ -100,10 +100,10 @@ internal fun HomeRowMeta(
 
 /**
  * A row of the home, drawn by [content] with the navigation it is to use. A row with no last
- * day is drawn as it always was, with nothing around it. One with a last day is in the slot
- * of [homeSeasonal]: control draws it as it always was; the dated arm says under its title
- * when it ends, once it is [SEASONAL_LINE_FOR_DAYS] days or fewer away, and does not draw it
- * after its last day.
+ * day, or more than [SEASONAL_LINE_FOR_DAYS] days from it, is drawn as it always was, with
+ * nothing around it: both arms would draw it alike. One nearer its last day, or past it, is
+ * in the slot of [homeSeasonal]: control draws it as it always was; the dated arm says under
+ * its title when it ends, and does not draw it after its last day.
  */
 @Composable
 internal fun SeasonalRow(
@@ -112,23 +112,22 @@ internal fun SeasonalRow(
   navigate: (String) -> Unit,
   content: @Composable (navigate: (String) -> Unit) -> Unit,
 ) {
-  val end = bundle.seasonalEnd(seasons.ends)
-  if (end == null) {
+  val state = bundle.seasonalTestState(seasons.ends, seasons.today)
+  if (state == null) {
     content(navigate)
   } else {
-    DatedRow(end = end, today = seasons.today, navigate = navigate, content = content)
+    DatedRow(state = state, navigate = navigate, content = content)
   }
 }
 
 /**
- * A row with a last day, in the slot of [homeSeasonal]. The row is one instance while the arm
- * is read and once it is known: it is moved from the slot's placeholder into its content, not
- * drawn anew, so it keeps its scroll and what it has read.
+ * A row near or past its last day, in the slot of [homeSeasonal]. The row is one instance
+ * while the arm is read and once it is known: it is moved from the slot's placeholder into
+ * its content, not drawn anew, so it keeps its scroll and what it has read.
  */
 @Composable
 private fun DatedRow(
-  end: LocalDate,
-  today: LocalDate,
+  state: SeasonalState,
   navigate: (String) -> Unit,
   content: @Composable (navigate: (String) -> Unit) -> Unit,
 ) {
@@ -144,14 +143,12 @@ private fun DatedRow(
     navigate = navigate,
     placeholder = { row(navigate, null) },
   ) { arm, navigateTo, seen ->
-    val state = seasonalState(end, today)
-    val dated = arm == SEASONAL_DATED
-    if (dated && state == SeasonalState.Ended) {
-      SeasonalRowGone(modifier = seen)
-    } else {
-      val deadline = seasonalLine(state).takeIf { dated }?.let { seasonalLineText(it) }
+    when (val shown = seasonalDraw(arm, state)) {
+      SeasonalDraw.Gone -> SeasonalRowGone(modifier = seen)
       // A column, as the list itself stacks what a row draws
-      Column(modifier = seen) { row(navigateTo, deadline) }
+      is SeasonalDraw.Row -> Column(modifier = seen) {
+        row(navigateTo, shown.line?.let { seasonalLineText(it) })
+      }
     }
   }
 }

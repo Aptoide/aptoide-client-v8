@@ -114,6 +114,37 @@ internal fun seasonalLine(state: SeasonalState): SeasonalLine? = when (state) {
 /** This row's last day in [ends]: null for a row with none, which is not in the experiment. */
 internal fun Bundle.seasonalEnd(ends: Map<String, LocalDate>): LocalDate? = ends[tag]
 
+/** What the slot of a dated row draws. */
+internal sealed interface SeasonalDraw {
+  /** Nothing of the row: its last day is gone, in the dated arm. */
+  data object Gone : SeasonalDraw
+
+  /** The row, with [line] under its title when it has one to say. */
+  data class Row(val line: SeasonalLine?) : SeasonalDraw
+}
+
+/**
+ * Where this row is in its life on [today], when that puts it in the experiment: null for a
+ * row with no last day in [ends], and for one whose end is too far ahead to be told, which
+ * both arms would draw alike. Such a row is drawn as it always was and counts nobody.
+ */
+internal fun Bundle.seasonalTestState(
+  ends: Map<String, LocalDate>,
+  today: LocalDate,
+): SeasonalState? =
+  seasonalEnd(ends)?.let { seasonalState(it, today) }?.takeIf { it != SeasonalState.Far }
+
+/**
+ * What the slot draws for a row in [state] in [arm]: the dated arm draws nothing after the
+ * last day and says before it when the row ends; control, and an arm this build does not
+ * know, draw the row as it always was.
+ */
+internal fun seasonalDraw(arm: String, state: SeasonalState): SeasonalDraw = when {
+  arm != SEASONAL_DATED -> SeasonalDraw.Row(line = null)
+  state == SeasonalState.Ended -> SeasonalDraw.Gone
+  else -> SeasonalDraw.Row(line = seasonalLine(state))
+}
+
 /**
  * The row ends the config gives (see [rowEnds]): none when it cannot be read. A read that is
  * cancelled, by the home leaving, is cancelled.

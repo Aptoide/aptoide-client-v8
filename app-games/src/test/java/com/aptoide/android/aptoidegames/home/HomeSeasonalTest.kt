@@ -258,6 +258,100 @@ internal class HomeSeasonalTest {
     assertNull(line)
   }
 
+  @ParameterizedTest
+  @CsvSource(
+    "2026-12-30, Ends(1)",
+    "2026-12-31, Ends(0)",
+    "2027-01-01, Ended",
+    "2026-12-01, Ends(30)",
+  )
+  fun `A row near or past its last day is in the experiment`(today: String, expected: String) =
+    scenario {
+      m Given "a row whose last day is 2026-12-31, on $today"
+      val ends = mapOf(holidays to lastDay)
+
+      m When "it is asked where the row is in the experiment"
+      val state = row(holidays).seasonalTestState(ends, LocalDate.parse(today))
+
+      m Then "it is $expected"
+      assertEquals(state(expected), state)
+    }
+
+  @Test
+  fun `A row far from its last day is not in the experiment`() = scenario {
+    m Given "a row whose last day is 31 days ahead"
+    val ends = mapOf(holidays to lastDay)
+
+    m When "it is asked where the row is in the experiment"
+    val state = row(holidays).seasonalTestState(ends, LocalDate.parse("2026-11-30"))
+
+    m Then "it is not in it: both arms would draw it alike"
+    assertNull(state)
+  }
+
+  @Test
+  fun `A row with no last day is not in the experiment on any day`() = scenario {
+    m Given "a row the config does not name"
+    val ends = mapOf(holidays to lastDay)
+
+    m When "it is asked where the row is in the experiment"
+    val state = row("apps-group-trending").seasonalTestState(ends, lastDay)
+
+    m Then "it is not in it"
+    assertNull(state)
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    "dated, Ended,    gone",
+    "dated, Ends(0),  today",
+    "dated, Ends(5),  5",
+    "dated, Ends(30), 30",
+    "dated, Far,      row",
+    "plain, Ended,    row",
+    "plain, Ends(0),  row",
+    "plain, Ends(5),  row",
+    "plain, Far,      row",
+    "other, Ended,    row",
+    "other, Ends(5),  row",
+  )
+  fun `Only the dated arm drops an ended row and says when a row ends`(
+    arm: String,
+    state: String,
+    expected: String,
+  ) = scenario {
+    m Given "a dated row in the state $state, for a user in the arm '$arm'"
+    val rowState = state(state)
+
+    m When "the slot is asked what to draw"
+    val draw = seasonalDraw(arm, rowState)
+
+    m Then "it draws: $expected"
+    val wanted = when (expected) {
+      "gone" -> SeasonalDraw.Gone
+      "row" -> SeasonalDraw.Row(line = null)
+      "today" -> SeasonalDraw.Row(line = SeasonalLine.Today)
+      else -> SeasonalDraw.Row(line = SeasonalLine.Days(expected.toInt()))
+    }
+    assertEquals(wanted, draw)
+  }
+
+  @Test
+  fun `A tag written twice takes its last day, and a document that is null ends no row`() =
+    scenario {
+      m Given "a config that names a row twice, and one that is the JSON null"
+      val twice = """{"$holidays": "2026-12-24", "$holidays": "2026-12-31"}"""
+
+      m When "each is read"
+      val fromTwice = rowEnds(twice)
+      val fromNull = rowEnds("null")
+
+      m Then "the row named twice ends on the day written last"
+      assertEquals(mapOf(holidays to lastDay), fromTwice)
+      m And "the null document ends no row"
+      assertEquals(emptyMap<String, LocalDate>(), fromNull)
+    }
+
   @Test
   fun `The row ends are read from their config key`() = coScenario {
     m Given "a config ending the holiday row on the 31st"
