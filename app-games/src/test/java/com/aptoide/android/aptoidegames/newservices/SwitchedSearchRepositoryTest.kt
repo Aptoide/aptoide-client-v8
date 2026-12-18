@@ -355,6 +355,56 @@ internal class SwitchedSearchRepositoryTest {
     assertTrue(world.curator.asked.isEmpty())
   }
 
+  // First apps, while typing
+
+  @Test
+  fun `The first apps while typing are the first results of the new services, limited`() =
+    coScenario { scope ->
+      m Given "new services whose first page holds four results and names a next one"
+      val world = World(
+        scope,
+        pages = mapOf(null to page("a.one", "b.two", "c.three", "d.four", next = "cursor-2")),
+      )
+
+      m When "the first three apps of 'mob' are read"
+      val apps = world.repository.searchFirstApps("mob", 3).first()
+
+      m Then "they are the first three of the first page, asked for three, with no cursor"
+      assertEquals(listOf("a.one", "b.two", "c.three"), apps.map { it.packageName })
+      assertEquals(listOf("mob" to null), world.catalog.searches)
+      assertEquals(listOf<Int?>(3), world.catalog.limits)
+      m And "they are apps of the new services, with v7 left alone"
+      assertTrue(apps.all { it.origin == AppOrigin.DEVICE_API })
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `First apps that cannot be read from the new services are none`() = coScenario { scope ->
+    m Given "new services that cannot be reached"
+    val world = World(scope, catalogFailure = IOException("timeout"))
+
+    m When "the first apps of 'mob' are read"
+    val apps = world.repository.searchFirstApps("mob", 3).first()
+
+    m Then "there are none, and v7 is not asked"
+    assertTrue(apps.isEmpty())
+    assertTrue(world.v7.calls.isEmpty())
+  }
+
+  @Test
+  fun `Sent back to v7, the first apps come from v7`() = coScenario { scope ->
+    m Given "search sent back to v7"
+    val world = World(scope, flags = mapOf("v1_search" to false))
+
+    m When "the first three apps of 'mob' are read"
+    val apps = world.repository.searchFirstApps("mob", 3).first()
+
+    m Then "v7 answers them, asked with the same limit, and the new services are not asked"
+    assertSame(world.v7.firstApps, apps)
+    assertEquals(listOf("first:mob:3"), world.v7.calls)
+    assertTrue(world.catalog.searches.isEmpty())
+  }
+
   // History
 
   @Test
@@ -461,6 +511,7 @@ internal class SwitchedSearchRepositoryTest {
     private val failure: Throwable?,
   ) : AppsApi by notFaked() {
     val searches = mutableListOf<Pair<String?, String?>>()
+    val limits = mutableListOf<Int?>()
 
     override suspend fun searchApps(
       q: String?,
@@ -480,6 +531,7 @@ internal class SwitchedSearchRepositoryTest {
       refresh: Int?,
     ): SearchResponse {
       searches += q to cursor
+      limits += limit
       failure?.let { throw it }
       return pages[cursor] ?: SearchResponse(items = emptyList())
     }
@@ -529,6 +581,7 @@ internal class SwitchedSearchRepositoryTest {
     val suggestions = AutoCompleteResult.Success(listOf("from v7"))
     val popular = PopularAppSearchResult.Success(listOf("popular on v7"))
     val popularApps = listOf(randomApp.copy(packageName = "v7.popular"))
+    val firstApps = listOf(randomApp.copy(packageName = "v7.first"))
     val calls = mutableListOf<String>()
 
     override fun searchApp(keyword: String): Flow<SearchAppResult> {
@@ -549,6 +602,11 @@ internal class SwitchedSearchRepositoryTest {
     override fun getPopularApps(): Flow<List<App>> {
       calls += "popular apps"
       return flowOf(popularApps)
+    }
+
+    override fun searchFirstApps(keyword: String, limit: Int): Flow<List<App>> {
+      calls += "first:$keyword:$limit"
+      return flowOf(firstApps)
     }
 
     override fun getSearchHistory(): Flow<List<String>> {

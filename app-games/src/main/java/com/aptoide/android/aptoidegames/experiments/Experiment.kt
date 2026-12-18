@@ -84,10 +84,21 @@ internal val searchStart = Experiment(
 )
 
 /**
+ * The screen shown while a search is typed: today's suggested and popular search terms
+ * against the same with, above them, the first apps the search finds for what is typed, to
+ * install from where they are.
+ */
+internal val searchTyping = Experiment(
+  key = "search_typing",
+  arms = listOf("terms", "apps"),
+  control = "terms",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
-internal val declaredExperiments: List<Experiment> = listOf(topCharts, searchStart)
+internal val declaredExperiments: List<Experiment> = listOf(topCharts, searchStart, searchTyping)
 
 /**
  * The arms a build was told to show: null when it was told nothing, else an arm per
