@@ -150,6 +150,8 @@
   <string name="search_suggested_title">Рекомендуемые запросы</string>
   <string name="search_recent_title">Недавние запросы</string>
   <string name="search_popular_title">Популярные запросы</string>
+  <string name="search_popular_now_title">Популярно сейчас</string>
+  <string name="search_browse_title">Обзор по жанрам</string>
   <string name="search_bar_label">Найти игры...</string>
   <string name="search_empty_body">К сожалению, нет результатов по запросу \"%s\".\nПопробуйте использовать другие слова!</string>
   <!-- Install -->

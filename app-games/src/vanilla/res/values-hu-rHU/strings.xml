@@ -39,4 +39,5 @@
   </plurals>
   <string name="top_charts_filter_apps">Alkalmazások</string>
   <string name="top_charts_filter_games">Játékok</string>
+  <string name="search_browse_title">Böngészés kategória szerint</string>
 </resources>

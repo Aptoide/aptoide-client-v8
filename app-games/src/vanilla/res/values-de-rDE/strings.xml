@@ -39,4 +39,5 @@
   </plurals>
   <string name="top_charts_filter_apps">Apps</string>
   <string name="top_charts_filter_games">Spiele</string>
+  <string name="search_browse_title">Nach Kategorie stöbern</string>
 </resources>

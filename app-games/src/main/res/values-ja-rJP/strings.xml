@@ -144,6 +144,8 @@
   <string name="search_suggested_title">おすすめ検索</string>
   <string name="search_recent_title">最近の検索</string>
   <string name="search_popular_title">人気の検索</string>
+  <string name="search_popular_now_title">今人気</string>
+  <string name="search_browse_title">ジャンルから探す</string>
   <string name="search_bar_label">ゲームを検索...</string>
   <string name="search_empty_body">\"%s\"に一致する結果はありません。\n別の単語で試してください。</string>
   <!-- Install -->

@@ -31,11 +31,23 @@ fun buildAskGameGenieRoute(
 @Composable
 fun rememberAskGameGenie(
   navigate: (String) -> Unit,
-): ((entryPoint: GameGenieEntryPoint, searchValue: String) -> Unit)? {
+): ((entryPoint: GameGenieEntryPoint, searchValue: String) -> Unit)? =
+  rememberAskGameGenie()?.let { ask ->
+    { entryPoint, searchValue -> ask(entryPoint, searchValue, navigate) }
+  }
+
+/**
+ * The same action, for a screen whose entry points do not all open the chat the same way: each
+ * call names the navigation it goes through, e.g. that of the experiment slot it is in.
+ */
+@Composable
+fun rememberAskGameGenie(): (
+  (entryPoint: GameGenieEntryPoint, searchValue: String, navigate: (String) -> Unit) -> Unit
+)? {
   val enabled = rememberGameGenieEntryPointsEnabled()
   val analytics = rememberGameGenieAnalytics()
   return if (enabled) {
-    { entryPoint, searchValue ->
+    { entryPoint, searchValue, navigate ->
       analytics.sendGameGenieEntryClick(entryPoint)
       navigate(buildAskGameGenieRoute(entryPoint, searchValue))
     }

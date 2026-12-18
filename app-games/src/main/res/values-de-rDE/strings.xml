@@ -146,6 +146,8 @@
   <string name="search_suggested_title">Vorgeschlagene Suchanfragen</string>
   <string name="search_recent_title">Letzte Suchanfragen</string>
   <string name="search_popular_title">Beliebte Suchanfragen</string>
+  <string name="search_popular_now_title">Gerade beliebt</string>
+  <string name="search_browse_title">Nach Genre stöbern</string>
   <string name="search_bar_label">Suche nach Games...</string>
   <string name="search_empty_body">Hoppla, es gibt keine Ergebnisse für \"%s\".\nVersuche es mit anderen Wörtern!</string>
   <!-- Install -->

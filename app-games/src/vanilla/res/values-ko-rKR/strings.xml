@@ -36,4 +36,5 @@
   </plurals>
   <string name="top_charts_filter_apps">앱</string>
   <string name="top_charts_filter_games">게임</string>
+  <string name="search_browse_title">카테고리별 둘러보기</string>
 </resources>

@@ -146,6 +146,8 @@
   <string name="search_suggested_title">جستجوهای پیشنهادی</string>
   <string name="search_recent_title">آخرین جستجوها</string>
   <string name="search_popular_title">جستجوهای محبوب</string>
+  <string name="search_popular_now_title">پرطرفدار در حال حاضر</string>
+  <string name="search_browse_title">مرور بر اساس ژانر</string>
   <string name="search_bar_label">جستجو برای بازی ها...</string>
   <string name="search_empty_body">هیچ نتیجه‌ای برای \"%s\" پیدا نشد.\nبا کلمات متفاوتی امتحان کنید!</string>
   <!-- Install -->

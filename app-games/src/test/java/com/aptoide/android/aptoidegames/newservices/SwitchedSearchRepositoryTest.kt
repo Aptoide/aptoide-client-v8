@@ -12,6 +12,7 @@ import cm.aptoide.pt.device_api.generated.model.SearchResponse
 import cm.aptoide.pt.device_api.generated.model.SuggestResponse
 import cm.aptoide.pt.device_api.generated.model.SuggestionResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
 import cm.aptoide.pt.feature_apps.data.randomApp
@@ -307,6 +308,53 @@ internal class SwitchedSearchRepositoryTest {
     assertTrue(world.curator.asked.isEmpty())
   }
 
+  // Popular apps
+
+  @Test
+  fun `The popular apps are the whole apps of the top searched collection, in its order`() =
+    coScenario { scope ->
+      m Given "new services whose curator keeps two top searched apps"
+      val world = World(scope, topSearched = listOf("com.b" to "Bravo", "com.a" to "Alpha"))
+
+      m When "the popular apps are read"
+      val apps = world.repository.getPopularApps().first()
+
+      m Then "both come back as apps of the new services, in the curator's order"
+      assertEquals(listOf("com.b", "com.a"), apps.map { it.packageName })
+      assertTrue(apps.all { it.origin == AppOrigin.DEVICE_API })
+      assertEquals(listOf("top-searched"), world.curator.asked)
+      m And "v7 is not asked"
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `Popular apps that cannot be read from the new services are none`() =
+    coScenario { scope ->
+      m Given "new services that cannot be reached"
+      val world = World(scope, collectionFailure = IOException("timeout"))
+
+      m When "the popular apps are read"
+      val apps = world.repository.getPopularApps().first()
+
+      m Then "there are none, and v7 is not asked"
+      assertTrue(apps.isEmpty())
+      assertTrue(world.v7.calls.isEmpty())
+    }
+
+  @Test
+  fun `Sent back to v7, the popular apps come from v7`() = coScenario { scope ->
+    m Given "search sent back to v7"
+    val world = World(scope, flags = mapOf("v1_search" to false))
+
+    m When "the popular apps are read"
+    val apps = world.repository.getPopularApps().first()
+
+    m Then "v7 answers and the new services are not asked"
+    assertSame(world.v7.popularApps, apps)
+    assertEquals(listOf("popular apps"), world.v7.calls)
+    assertTrue(world.curator.asked.isEmpty())
+  }
+
   // History
 
   @Test
@@ -480,6 +528,7 @@ internal class SwitchedSearchRepositoryTest {
     val results = SearchAppResult.Success(listOf(randomApp.copy(packageName = "v7.app")))
     val suggestions = AutoCompleteResult.Success(listOf("from v7"))
     val popular = PopularAppSearchResult.Success(listOf("popular on v7"))
+    val popularApps = listOf(randomApp.copy(packageName = "v7.popular"))
     val calls = mutableListOf<String>()
 
     override fun searchApp(keyword: String): Flow<SearchAppResult> {
@@ -495,6 +544,11 @@ internal class SwitchedSearchRepositoryTest {
     override fun getTopSearchedApps(): Flow<PopularAppSearchResult> {
       calls += "top"
       return flowOf(popular)
+    }
+
+    override fun getPopularApps(): Flow<List<App>> {
+      calls += "popular apps"
+      return flowOf(popularApps)
     }
 
     override fun getSearchHistory(): Flow<List<String>> {

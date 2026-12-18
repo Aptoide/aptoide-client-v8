@@ -146,6 +146,8 @@
   <string name="search_suggested_title">Aanbevolen zoekopdrachten</string>
   <string name="search_recent_title">Recente zoekopdrachten</string>
   <string name="search_popular_title">Populaire zoekopdrachten</string>
+  <string name="search_popular_now_title">Nu populair</string>
+  <string name="search_browse_title">Bladeren op genre</string>
   <string name="search_bar_label">Zoeken naar games...</string>
   <string name="search_empty_body">Oeps, er zijn geen resultaten voor \'%s\'.\nProbeer andere zoektermen!</string>
   <!-- Install -->

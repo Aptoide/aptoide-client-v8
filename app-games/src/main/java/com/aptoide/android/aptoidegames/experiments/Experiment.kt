@@ -116,6 +116,17 @@ internal val homeEditorsChoice = Experiment(
 )
 
 /**
+ * The search start screen: today's recent and popular search terms against a screen to
+ * install from: the recent searches as chips, the popular apps with their install buttons and
+ * the genres to browse.
+ */
+internal val searchStart = Experiment(
+  key = "search_start",
+  arms = listOf("terms", "apps"),
+  control = "terms",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -125,6 +136,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   browseCategories,
   topCharts,
   homeEditorsChoice,
+  searchStart,
 )
 
 /**
