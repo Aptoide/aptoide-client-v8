@@ -171,18 +171,21 @@ internal class SwitchedHomeSourceTest {
       assertEquals(true, rows.last().view?.startsWith("store/groups/get/"))
     }
 
-  @Test
-  fun `A grid that lists nothing is no row where its categories are what is shown`() =
-    coScenario { scope ->
-      m Given "the whole catalog, whose grid of categories lists none"
-      val world = World(scope, catalog = CatalogVariant.Whole, categories = emptyList())
+  @ParameterizedTest(name = "in the {0} catalog")
+  @ValueSource(strings = ["whole", "aptoide-games"])
+  fun `A grid that lists nothing is no row where its categories are what is shown`(
+    catalog: String,
+  ) = coScenario { scope ->
+    m Given "a catalog whose categories read the new services, and a grid that lists none"
+    val variant = if (catalog == "whole") CatalogVariant.Whole else CatalogVariant.AptoideGames
+    val world = World(scope, catalog = variant, categories = emptyList())
 
-      m When "the home is read"
-      val rows = world.source.bundles(refresh = false)!!
+    m When "the home is read"
+    val rows = world.source.bundles(refresh = false)!!
 
-      m Then "there is no categories row"
-      assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
-    }
+    m Then "there is no categories row"
+    assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
+  }
 
   private class World(
     scope: TestScope,

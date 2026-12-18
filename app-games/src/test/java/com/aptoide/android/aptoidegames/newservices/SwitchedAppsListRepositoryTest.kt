@@ -33,10 +33,9 @@ import retrofit2.Response
 import java.io.IOException
 
 // The lists of apps of the direct builds. Two of them have an address in the new services:
-// the chart of the catalog, and the apps of a category where the catalog can be browsed by
-// category. Each answers to its own switch, and both take the app view reading the new
-// services too. Everything else a list can be asked for is addressed the v7 way and stays
-// v7's, exactly as asked.
+// the chart of the catalog, and the apps of a category. Each answers to its own switch, and
+// both take the app view reading the new services too. Everything else a list can be asked
+// for is addressed the v7 way and stays v7's, exactly as asked.
 @ExperimentalCoroutinesApi
 internal class SwitchedAppsListRepositoryTest {
 
