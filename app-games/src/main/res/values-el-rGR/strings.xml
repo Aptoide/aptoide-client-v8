@@ -40,6 +40,24 @@
   <string name="notification_downloading_body">Γίνεται λήψη %1$s%% από %2$s</string>
   <string name="notification_waiting_for_wifi_title">Αναμονή για Wi-Fi</string>
   <string name="notifications_context_body">Θα σας ενημερώσουμε για τις τελευταίες τάσεις στον κόσμο των παιχνιδιών!</string>
+  <string name="home_genres_title">Περιήγηση ανά είδος</string>
+  <string name="home_genre_simulation">Προσομοίωση</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Δράση</string>
+  <string name="home_genre_card_and_board">Κάρτες &amp; Επιτραπέζια</string>
+  <string name="home_genre_fantasy">Φαντασία</string>
+  <string name="home_genre_strategy">Στρατηγική</string>
+  <string name="home_genre_horror">Τρόμος</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Νέο · σήμερα</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Νέο · πριν από %d ημέρα</item>
+    <item quantity="other">Νέο · πριν από %d ημέρες</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Επιλογές</string>
   <string name="toolbar_logo_talkback">Αρχική</string>
@@ -619,4 +637,16 @@
   <string name="play_and_earn_rewards_install_play_title">Εγκαταστήστε παιχνίδια. Παίξτε τα αγαπημένα σας.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Απόκρυψη: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Απόκρυψη: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Εμφάνιση: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Εμφάνιση: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Εμφάνιση</string>
+  <string name="top_charts_installed_hide">Απόκρυψη</string>
+  <string name="top_charts_filter_all">Όλα</string>
+  <string name="top_charts_all_installed_body">Όλα όσα υπάρχουν σε αυτή τη λίστα βρίσκονται ήδη στο τηλέφωνό σας</string>
 </resources>

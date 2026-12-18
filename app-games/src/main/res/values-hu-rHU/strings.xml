@@ -40,6 +40,24 @@
   <string name="notification_downloading_body">%2$s/%1$s%% letöltése</string>
   <string name="notification_waiting_for_wifi_title">Várakozás a wifire</string>
   <string name="notifications_context_body">Bemutatjuk neked a gaming világ legújabb trendjeit!</string>
+  <string name="home_genres_title">Böngészés műfaj szerint</string>
+  <string name="home_genre_simulation">Szimuláció</string>
+  <string name="home_genre_idle_and_clicker">Idle és Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Akció</string>
+  <string name="home_genre_card_and_board">Kártya és táblás</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Stratégia</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Új · ma</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Új · %d napja</item>
+    <item quantity="other">Új · %d napja</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opciók</string>
   <string name="toolbar_logo_talkback">Kezdőlap</string>
@@ -619,4 +637,16 @@
   <string name="play_and_earn_rewards_install_play_title">Telepíts játékokat. Játssz a kedvenceddel.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Jelentkezz be, hogy tudjuk, hová küldjük a(z) <1>%1$s</1> jutalmadat.]]></string>
   <string name="play_and_earn_tap_to_collect">Koppints a begyűjtéshez</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Megjelenítés</string>
+  <string name="top_charts_installed_hide">Elrejtés</string>
+  <string name="top_charts_filter_all">Összes</string>
+  <string name="top_charts_all_installed_body">A lista minden eleme már a telefonodon van</string>
 </resources>

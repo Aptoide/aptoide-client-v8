@@ -68,25 +68,9 @@ fun EditorialBundle(
   spaceBy: Int = 0,
   readsV7: Boolean = false,
 ) {
-  // The article the home said, when it was answered whole: else the row reads its list
-  val held = bundle.content as? BundleContent.Article
-  val uiState = if (held != null) {
-    remember(held) { ArticleListUiState.Idle(articles = listOf(held.article)) }
-  } else {
-    rememberEditorialListState(
-      tag = bundle.tag,
-      subtype = subtype,
-      salt = bundle.timestamp,
-      readsV7 = readsV7,
-    ).uiState
-  }
+  val uiState = rememberEditorialRow(bundle = bundle, subtype = subtype, readsV7 = readsV7)
 
-  WithUTM(
-    medium = "editorial",
-    campaign = "editorial",
-    content = "home-editorial",
-    navigate = navigate
-  ) { navigate ->
+  WithEditorialUTM(navigate = navigate) { navigate ->
     EditorialBundleContent(
       uiState = uiState,
       bundle = bundle,
@@ -99,6 +83,42 @@ fun EditorialBundle(
     )
   }
 }
+
+/**
+ * The articles of a row of [bundle]: the one its home said, when it was answered whole, else
+ * the list the row reads.
+ */
+@Composable
+internal fun rememberEditorialRow(
+  bundle: Bundle,
+  subtype: String?,
+  readsV7: Boolean,
+): ArticleListUiState {
+  val held = bundle.content as? BundleContent.Article
+  return if (held != null) {
+    remember(held) { ArticleListUiState.Idle(articles = listOf(held.article)) }
+  } else {
+    rememberEditorialListState(
+      tag = bundle.tag,
+      subtype = subtype,
+      salt = bundle.timestamp,
+      readsV7 = readsV7,
+    ).uiState
+  }
+}
+
+/** The UTM a row of articles reports what is installed from it with. */
+@Composable
+internal fun WithEditorialUTM(
+  navigate: (String) -> Unit,
+  content: @Composable (navigate: (String) -> Unit) -> Unit,
+) = WithUTM(
+  medium = "editorial",
+  campaign = "editorial",
+  content = "home-editorial",
+  navigate = navigate,
+  block = content,
+)
 
 @Composable
 private fun EditorialBundleContent(
@@ -151,25 +171,7 @@ private fun RealEditorialBundle(
   subtype: String?
 ) {
   Column(modifier = modifier) {
-    if (bundle.title.isNotBlank()) {
-      BundleHeader(
-        title = bundle.title,
-        icon = bundle.bundleIcon,
-        hasMoreAction = bundle.hasMoreAction,
-        onClick = {
-          navigate(
-            buildSeeMoreEditorialsRoute(
-              title = bundle.title,
-              bundleTag = bundle.actions.first().tag,
-              subtype = subtype
-            )
-              .withBundleMeta(
-                bundle.meta.copy(tag = bundle.actions.first().tag)
-              )
-          )
-        },
-      )
-    }
+    EditorialBundleHeader(bundle = bundle, subtype = subtype, navigate = navigate)
     SwipeListener(interactionSource = lazyListState.interactionSource)
     LazyRow(
       modifier = Modifier
@@ -195,6 +197,34 @@ private fun RealEditorialBundle(
         )
       }
     }
+  }
+}
+
+/** The header of a row of articles, with its See All when it has one: none without a title. */
+@Composable
+internal fun EditorialBundleHeader(
+  bundle: Bundle,
+  subtype: String?,
+  navigate: (String) -> Unit,
+) {
+  if (bundle.title.isNotBlank()) {
+    BundleHeader(
+      title = bundle.title,
+      icon = bundle.bundleIcon,
+      hasMoreAction = bundle.hasMoreAction,
+      onClick = {
+        navigate(
+          buildSeeMoreEditorialsRoute(
+            title = bundle.title,
+            bundleTag = bundle.actions.first().tag,
+            subtype = subtype
+          )
+            .withBundleMeta(
+              bundle.meta.copy(tag = bundle.actions.first().tag)
+            )
+        )
+      },
+    )
   }
 }
 
