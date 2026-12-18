@@ -1,8 +1,16 @@
 package com.aptoide.android.aptoidegames.search.presentation
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -11,29 +19,36 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.extensions.runPreviewable
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.randomApp
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalyticsContext
-import com.aptoide.android.aptoidegames.feature_apps.presentation.AppItem
+import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.gamegenie.presentation.composables.AskGameGenieEntry
+import com.aptoide.android.aptoidegames.installer.presentation.AppIconWProgress
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
+import com.aptoide.android.aptoidegames.installer.presentation.ProgressText
 import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
 import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.search.SearchType
+import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
+import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
@@ -96,7 +111,7 @@ private fun rememberTypedApps(typed: String): TypedApps = runPreviewable(
 )
 
 /**
- * The apps found while typing, each a line of the search results, with the part of its name
+ * The apps found while typing, each a short line of the search results, with the part of its name
  * that shows the text they were found for marked. Under their own placement, each with its
  * place and with the search that found it: the text they were found for, which is not always
  * the one [typed] by now.
@@ -139,11 +154,10 @@ private fun TypedAppsBlock(
                   navigate = navigateFromLine,
                 )
               }
-              AppItem(
-                modifier = Modifier.padding(horizontal = 16.dp),
+              TypedAppLine(
                 app = app,
+                name = markedName(app.name, foundFor, Palette.Primary),
                 onClick = openAppView,
-                title = markedName(app.name, foundFor, Palette.Primary),
               ) {
                 InstallViewShort(
                   app,
@@ -155,6 +169,61 @@ private fun TypedAppsBlock(
         }
       }
     }
+  }
+}
+
+/**
+ * A line of the apps found while typing: the line of the search results made shorter, so that
+ * three of them leave the suggested searches in sight above the keyboard.
+ */
+@Composable
+private fun TypedAppLine(
+  app: App,
+  name: AnnotatedString,
+  onClick: () -> Unit,
+  installButton: @Composable RowScope.() -> Unit,
+) {
+  Row(
+    modifier = Modifier
+      .clickable(onClick = onClick)
+      .fillMaxWidth()
+      .defaultMinSize(minHeight = 64.dp)
+      .padding(horizontal = 16.dp, vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(contentAlignment = Alignment.TopEnd) {
+      AppIconWProgress(
+        app = app,
+        contentDescription = null,
+        modifier = Modifier.size(48.dp),
+      )
+      if (app.isAppCoins) {
+        Image(
+          imageVector = getBonusIconRight(
+            iconColor = Palette.Primary,
+            outlineColor = FixedColors.Dark,
+            backgroundColor = Palette.Secondary
+          ),
+          contentDescription = null,
+          modifier = Modifier.size(24.dp),
+        )
+      }
+    }
+    Column(
+      modifier = Modifier
+        .padding(horizontal = 16.dp)
+        .weight(1f),
+    ) {
+      Text(
+        text = name,
+        style = AGTypography.DescriptionGames,
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 1,
+        color = Palette.White
+      )
+      ProgressText(app = app)
+    }
+    installButton()
   }
 }
 
