@@ -230,6 +230,16 @@ internal val homeMyGames = Experiment(
 )
 
 /**
+ * The results of a search for a genre ("racing", "racing games", "chess"): today's list against
+ * the same with, first, a line that opens that genre.
+ */
+internal val searchCategory = Experiment(
+  key = "search_category",
+  arms = listOf("none", "shortcut"),
+  control = "none",
+)
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -249,6 +259,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeCollections,
   homeEditorial,
   homeMyGames,
+  searchCategory,
 )
 
 /**

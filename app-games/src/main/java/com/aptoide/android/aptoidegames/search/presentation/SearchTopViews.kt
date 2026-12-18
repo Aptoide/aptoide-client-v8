@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -72,6 +75,8 @@ private val MATCH_CARD_ART_HEIGHT = 120.dp
  * @param onItemClick a result was clicked: the result and where it was.
  * @param showsFacts whether the rows below the card state what is known of each result, as
  *   the facts arm of [searchRows] does: the card and the sponsored row are the same either way.
+ * @param listState the place of the list, when the caller holds it.
+ * @param header lines drawn first, above the match: none by default.
  */
 @Composable
 internal fun MatchFirstSearchResultsView(
@@ -84,14 +89,17 @@ internal fun MatchFirstSearchResultsView(
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
   showsFacts: Boolean = false,
+  listState: LazyListState = rememberLazyListState(),
+  header: (LazyListScope.() -> Unit)? = null,
 ) {
   val dominant = top.dominant
 
   LazyColumn(
-    state = rememberSearchResultsListState(results, onLoadMore),
+    state = rememberSearchResultsListState(results, onLoadMore, listState),
     modifier = modifier.padding(start = 16.dp, end = 16.dp),
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
+    header?.invoke(this)
     if (dominant != null) {
       item(key = "dominant_match") {
         DominantMatchCard(
