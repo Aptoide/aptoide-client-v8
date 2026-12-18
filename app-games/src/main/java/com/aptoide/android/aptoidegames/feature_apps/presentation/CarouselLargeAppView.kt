@@ -57,8 +57,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
 fun CarouselLargeBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
 
@@ -76,8 +76,8 @@ private fun RealCarouselLargeBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   Box(
     modifier = modifier.fillMaxWidth()

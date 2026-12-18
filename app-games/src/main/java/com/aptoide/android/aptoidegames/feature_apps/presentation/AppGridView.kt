@@ -56,8 +56,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
 fun AppsGridBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   val uiState = rememberBundleApps(bundle)
 
@@ -75,8 +75,8 @@ private fun RealAppsGridBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0,
   modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   Column(modifier = modifier) {
     when (uiState) {
