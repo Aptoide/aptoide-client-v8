@@ -22,6 +22,18 @@ internal class BundleUTMSetupTest {
   }
 
   @Test
+  fun `To see all of a row of the new services is told by the name of the row`() = scenario {
+    m Given "what a row named by the service offers, and what one named by kind and place does"
+    m When "what installs from seeing all of each come from is asked"
+    val named = getBundleSeeAllUTMInfo("home-top-royale-more")
+    val placed = getBundleSeeAllUTMInfo("home-app_collection-3-more")
+
+    m Then "each is the name of its row, told as the rows of v7 tell seeing all"
+    assertEquals(UTMInfo(utmContent = "top-royale-seeall"), named)
+    assertEquals(UTMInfo(utmContent = "app_collection-3-seeall"), placed)
+  }
+
+  @Test
   fun `A promo card is told by its kind, whichever home placed it`() = scenario {
     m Given "a news card of v7 and one of the new services"
     m When "what installs from each come from is asked"

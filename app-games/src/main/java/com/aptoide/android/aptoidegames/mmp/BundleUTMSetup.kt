@@ -29,7 +29,7 @@ fun getBundleHomeUTMInfo(tag: String, type: Type? = null): UTMInfo {
       val suffix = baseTag.removePrefix(APPS_GROUP_PREFIX)
       UTMInfo(utmContent = "home-$suffix")
     } else if (baseTag.startsWith(WHOLE_HOME_TAG_PREFIX)) {
-      // A row of a home of the new services, named by its kind and place
+      // A row of a home of the new services, by the name the home gives it
       UTMInfo(utmContent = baseTag)
     } else {
       UTMInfo()
@@ -46,6 +46,9 @@ fun getBundleSeeAllUTMInfo(tag: String): UTMInfo {
     else -> if (baseTag.startsWith(APPS_GROUP_PREFIX)) {
       val prefix = baseTag.removePrefix(APPS_GROUP_PREFIX)
       UTMInfo(utmContent = "$prefix-seeall")
+    } else if (baseTag.startsWith(WHOLE_HOME_TAG_PREFIX)) {
+      // All of a row of a home of the new services, by the name the home gives the row
+      UTMInfo(utmContent = "${baseTag.removePrefix(WHOLE_HOME_TAG_PREFIX)}-seeall")
     } else {
       UTMInfo()
     }
