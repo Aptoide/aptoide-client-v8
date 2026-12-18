@@ -626,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">بازی‌ها را نصب کنید. بازی محبوب خود را انجام دهید.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[وارد شوید تا بدانیم <1>%1$s</1> شما را کجا ارسال کنیم.]]></string>
   <string name="play_and_earn_tap_to_collect">برای دریافت ضربه بزنید</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">پنهان‌شده: %s بازی (از قبل روی گوشی شما)</item>
+    <item quantity="other">پنهان‌شده: %s بازی (از قبل روی گوشی شما)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">نمایش‌داده‌شده: %s بازی (از قبل روی گوشی شما)</item>
+    <item quantity="other">نمایش‌داده‌شده: %s بازی (از قبل روی گوشی شما)</item>
+  </plurals>
+  <string name="top_charts_installed_show">نمایش</string>
+  <string name="top_charts_installed_hide">پنهان کردن</string>
+  <string name="top_charts_filter_all">همه</string>
+  <string name="top_charts_all_installed_body">همه موارد این فهرست از قبل روی گوشی شما هستند</string>
 </resources>

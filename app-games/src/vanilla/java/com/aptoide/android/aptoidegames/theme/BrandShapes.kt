@@ -21,3 +21,9 @@ internal val SponsoredResultShape: Shape = RoundedCornerShape(16.dp)
 
 /** Shape of the card of a search's dominant match, like the sponsored result below it. */
 internal val MatchCardShape: Shape = RoundedCornerShape(16.dp)
+
+/** Shape of a chip that filters a list, same brand rule as the buttons. */
+internal val ChipShape: Shape = RoundedCornerShape(percent = 50)
+
+/** Shape of a card that holds an app, as on the Top Charts podium. */
+internal val CardShape: Shape = RoundedCornerShape(16.dp)

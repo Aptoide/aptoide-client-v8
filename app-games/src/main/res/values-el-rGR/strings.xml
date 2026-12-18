@@ -626,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">Εγκαταστήστε παιχνίδια. Παίξτε τα αγαπημένα σας.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Απόκρυψη: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Απόκρυψη: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Εμφάνιση: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Εμφάνιση: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Εμφάνιση</string>
+  <string name="top_charts_installed_hide">Απόκρυψη</string>
+  <string name="top_charts_filter_all">Όλα</string>
+  <string name="top_charts_all_installed_body">Όλα όσα υπάρχουν σε αυτή τη λίστα βρίσκονται ήδη στο τηλέφωνό σας</string>
 </resources>

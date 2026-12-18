@@ -28,4 +28,15 @@
     <item quantity="one">%s alkalmazás</item>
     <item quantity="other">%s alkalmazás</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s alkalmazás (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s alkalmazás (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s alkalmazás (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s alkalmazás (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Alkalmazások</string>
+  <string name="top_charts_filter_games">Játékok</string>
 </resources>

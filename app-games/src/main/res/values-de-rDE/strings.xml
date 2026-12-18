@@ -626,4 +626,16 @@
   <string name="appview_review_form_sent_message">Deine Rezension wurde gesendet.</string>
   <string name="appview_review_form_load_failed_body">Wir konnten nicht prüfen, ob du bereits eine Rezension geschrieben hast. Bitte versuche es erneut.</string>
   <string name="appview_review_form_failure_daily_limit_body">Du hast das heutige Limit für Rezensionen erreicht. Bitte versuche es morgen erneut.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ausgeblendet: %s Spiel (bereits auf deinem Gerät)</item>
+    <item quantity="other">Ausgeblendet: %s Spiele (bereits auf deinem Gerät)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Angezeigt: %s Spiel (bereits auf deinem Gerät)</item>
+    <item quantity="other">Angezeigt: %s Spiele (bereits auf deinem Gerät)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Anzeigen</string>
+  <string name="top_charts_installed_hide">Ausblenden</string>
+  <string name="top_charts_filter_all">Alle</string>
+  <string name="top_charts_all_installed_body">Alles in dieser Liste ist bereits auf deinem Gerät</string>
 </resources>

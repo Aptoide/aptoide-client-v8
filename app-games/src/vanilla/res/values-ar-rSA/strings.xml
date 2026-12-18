@@ -32,4 +32,23 @@
     <item quantity="many">%s تطبيق</item>
     <item quantity="other">%s تطبيق</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="zero">مخفي: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="one">مخفي: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="two">مخفي: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="few">مخفي: %s تطبيقات (على هاتفك بالفعل)</item>
+    <item quantity="many">مخفي: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="other">مخفي: %s تطبيق (على هاتفك بالفعل)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="zero">معروض: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="one">معروض: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="two">معروض: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="few">معروض: %s تطبيقات (على هاتفك بالفعل)</item>
+    <item quantity="many">معروض: %s تطبيق (على هاتفك بالفعل)</item>
+    <item quantity="other">معروض: %s تطبيق (على هاتفك بالفعل)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">التطبيقات</string>
+  <string name="top_charts_filter_games">ألعاب</string>
 </resources>

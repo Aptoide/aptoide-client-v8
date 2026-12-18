@@ -20,3 +20,9 @@ internal val SponsoredResultShape: Shape = RectangleShape
 
 /** Shape of the card of a search's dominant match, like the sponsored result below it. */
 internal val MatchCardShape: Shape = RectangleShape
+
+/** Shape of a chip that filters a list, same brand rule as the buttons. */
+internal val ChipShape: Shape = RectangleShape
+
+/** Shape of a card that holds an app, as on the Top Charts podium. */
+internal val CardShape: Shape = RectangleShape

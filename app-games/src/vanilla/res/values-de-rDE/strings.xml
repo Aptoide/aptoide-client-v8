@@ -28,4 +28,15 @@
     <item quantity="one">%s App</item>
     <item quantity="other">%s Apps</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ausgeblendet: %s App (bereits auf deinem Gerät)</item>
+    <item quantity="other">Ausgeblendet: %s Apps (bereits auf deinem Gerät)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Angezeigt: %s App (bereits auf deinem Gerät)</item>
+    <item quantity="other">Angezeigt: %s Apps (bereits auf deinem Gerät)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Apps</string>
+  <string name="top_charts_filter_games">Spiele</string>
 </resources>

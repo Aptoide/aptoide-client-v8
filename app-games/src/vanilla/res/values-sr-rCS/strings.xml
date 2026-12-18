@@ -29,4 +29,17 @@
     <item quantity="few">%s aplikacije</item>
     <item quantity="other">%s aplikacija</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Sakriveno: %s aplikacija (već na telefonu)</item>
+    <item quantity="few">Sakriveno: %s aplikacije (već na telefonu)</item>
+    <item quantity="other">Sakriveno: %s aplikacija (već na telefonu)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Prikazano: %s aplikacija (već na telefonu)</item>
+    <item quantity="few">Prikazano: %s aplikacije (već na telefonu)</item>
+    <item quantity="other">Prikazano: %s aplikacija (već na telefonu)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Aplikacije</string>
+  <string name="top_charts_filter_games">Igre</string>
 </resources>

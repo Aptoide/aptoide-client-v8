@@ -611,4 +611,14 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_rewards_install_play_title">Pasang Permainan. Main kegemaran anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log masuk supaya kami tahu ke mana untuk menghantar <1>%1$s</1> anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketik untuk Kutip</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Menyembunyikan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Memaparkan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tunjukkan</string>
+  <string name="top_charts_installed_hide">Sembunyikan</string>
+  <string name="top_charts_filter_all">Semua</string>
+  <string name="top_charts_all_installed_body">Semua dalam carta ini sudah ada pada telefon anda</string>
 </resources>

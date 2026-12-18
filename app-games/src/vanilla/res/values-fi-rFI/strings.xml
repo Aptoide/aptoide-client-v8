@@ -28,4 +28,15 @@
     <item quantity="one">%s sovellus</item>
     <item quantity="other">%s sovellusta</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Piilotettu: %s sovellus (jo puhelimessasi)</item>
+    <item quantity="other">Piilotettu: %s sovellusta (jo puhelimessasi)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Näytetään: %s sovellus (jo puhelimessasi)</item>
+    <item quantity="other">Näytetään: %s sovellusta (jo puhelimessasi)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Sovellukset</string>
+  <string name="top_charts_filter_games">Pelit</string>
 </resources>

@@ -627,4 +627,18 @@
   <string name="appview_review_form_sent_message">La tua recensione è stata inviata.</string>
   <string name="appview_review_form_load_failed_body">Non siamo riusciti a verificare se hai già scritto una recensione. Riprova.</string>
   <string name="appview_review_form_failure_daily_limit_body">Hai raggiunto il limite di recensioni di oggi. Riprova domani.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">%s gioco già sul tuo telefono è nascosto</item>
+    <item quantity="many">%s di giochi già sul tuo telefono sono nascosti</item>
+    <item quantity="other">%s giochi già sul tuo telefono sono nascosti</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">%s gioco già sul tuo telefono è mostrato</item>
+    <item quantity="many">%s di giochi già sul tuo telefono sono mostrati</item>
+    <item quantity="other">%s giochi già sul tuo telefono sono mostrati</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostra</string>
+  <string name="top_charts_installed_hide">Nascondi</string>
+  <string name="top_charts_filter_all">Tutto</string>
+  <string name="top_charts_all_installed_body">Tutto ciò che c\'è in questa classifica è già sul tuo telefono</string>
 </resources>

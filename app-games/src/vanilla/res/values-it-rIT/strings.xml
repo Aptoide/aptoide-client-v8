@@ -29,4 +29,17 @@
     <item quantity="many">%s di app</item>
     <item quantity="other">%s app</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">%s app già sul tuo telefono è nascosta</item>
+    <item quantity="many">%s di app già sul tuo telefono sono nascoste</item>
+    <item quantity="other">%s app già sul tuo telefono sono nascoste</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">%s app già sul tuo telefono è mostrata</item>
+    <item quantity="many">%s di app già sul tuo telefono sono mostrate</item>
+    <item quantity="other">%s app già sul tuo telefono sono mostrate</item>
+  </plurals>
+  <string name="top_charts_filter_apps">App</string>
+  <string name="top_charts_filter_games">Giochi</string>
 </resources>

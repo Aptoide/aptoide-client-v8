@@ -28,4 +28,15 @@
     <item quantity="one">%s برنامه</item>
     <item quantity="other">%s برنامه</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">پنهان‌شده: %s برنامه (از قبل روی گوشی شما)</item>
+    <item quantity="other">پنهان‌شده: %s برنامه (از قبل روی گوشی شما)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">نمایش‌داده‌شده: %s برنامه (از قبل روی گوشی شما)</item>
+    <item quantity="other">نمایش‌داده‌شده: %s برنامه (از قبل روی گوشی شما)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">برنامه‌ها</string>
+  <string name="top_charts_filter_games">بازی‌ها</string>
 </resources>

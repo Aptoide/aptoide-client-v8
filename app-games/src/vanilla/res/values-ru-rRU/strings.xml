@@ -30,4 +30,19 @@
     <item quantity="many">%s приложений</item>
     <item quantity="other">%s приложения</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Скрыто: %s приложение (уже на вашем телефоне)</item>
+    <item quantity="few">Скрыто: %s приложения (уже на вашем телефоне)</item>
+    <item quantity="many">Скрыто: %s приложений (уже на вашем телефоне)</item>
+    <item quantity="other">Скрыто: %s приложения (уже на вашем телефоне)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s приложение (уже на вашем телефоне)</item>
+    <item quantity="few">Показано: %s приложения (уже на вашем телефоне)</item>
+    <item quantity="many">Показано: %s приложений (уже на вашем телефоне)</item>
+    <item quantity="other">Показано: %s приложения (уже на вашем телефоне)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Приложения</string>
+  <string name="top_charts_filter_games">Игры</string>
 </resources>

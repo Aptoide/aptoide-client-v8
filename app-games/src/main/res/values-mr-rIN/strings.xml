@@ -626,4 +626,16 @@
   <string name="play_and_earn_rewards_install_play_title">खेळ इंस्टॉल करा. आपला आवडता खेळा.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[आपले <1>%1$s</1> कुठे पाठवायचे हे कळावे म्हणुन साइन इन करा.]]></string>
   <string name="play_and_earn_tap_to_collect">जमा करण्यासाठी टॅप करा</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">लपवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+    <item quantity="other">लपवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">दाखवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+    <item quantity="other">दाखवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+  </plurals>
+  <string name="top_charts_installed_show">दाखवा</string>
+  <string name="top_charts_installed_hide">लपवा</string>
+  <string name="top_charts_filter_all">सर्व</string>
+  <string name="top_charts_all_installed_body">या यादीतील सर्व काही आधीच तुमच्या फोनवर आहे</string>
 </resources>

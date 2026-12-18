@@ -27,4 +27,13 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s 款应用</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">已隐藏您手机上已有的 %s 款应用</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">正在显示您手机上已有的 %s 款应用</item>
+  </plurals>
+  <string name="top_charts_filter_apps">应用</string>
+  <string name="top_charts_filter_games">游戏</string>
 </resources>

@@ -27,4 +27,13 @@
   <plurals name="categories_games_count">
     <item quantity="other">%s แอป</item>
   </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s แอป (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s แอป (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">แอป</string>
+  <string name="top_charts_filter_games">เกมส์</string>
 </resources>
