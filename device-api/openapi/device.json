@@ -511,10 +511,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache).",
+              "description": "Curated variant slug (e.g. aptoide-games) scoping search, the listing, category pages and trending to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache).",
               "title": "Variant"
             },
-            "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache)."
+            "description": "Curated variant slug (e.g. aptoide-games) scoping search, the listing, category pages and trending to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache)."
           },
           {
             "name": "sort",
@@ -787,10 +787,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached).",
+              "description": "Variant slug. Under a CURATED variant the suggestions are the names of the variant's apps that match the prefix (APT-280); absent/open/unknown = the catalog's search terms. Query-string only (cached).",
               "title": "Variant"
             },
-            "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached)."
+            "description": "Variant slug. Under a CURATED variant the suggestions are the names of the variant's apps that match the prefix (APT-280); absent/open/unknown = the catalog's search terms. Query-string only (cached)."
           }
         ],
         "responses": {
@@ -840,6 +840,26 @@
               "title": "Locale"
             },
             "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug. Under a CURATED variant the list and its counts are the variant's members' (a category with none is left out); absent/open/unknown = the full catalog. Query-string only (cached, D-056).",
+              "title": "Variant"
+            },
+            "description": "Variant slug. Under a CURATED variant the list and its counts are the variant's members' (a category with none is left out); absent/open/unknown = the full catalog. Query-string only (cached, D-056)."
           }
         ],
         "responses": {
@@ -2535,6 +2555,36 @@
             },
             "type": "array",
             "title": "Apps"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "collection_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Slug",
+            "description": "The collection this row shows the head of: read the whole list (\"See all\") with GET /android/v1/collections/{collection_slug} in the same variant. Null when the row is not a collection, and then `apps` is the whole list."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the collection holds more apps than the row shows (counted before the catalog lookup and policy, so the full list can occasionally add nothing). False means there is nothing more to show: hide \"See all\".",
+            "default": false
           }
         },
         "type": "object",
@@ -2844,7 +2894,7 @@
               }
             ],
             "title": "Updated At",
-            "description": "The app's last update where the source has one, otherwise the release date of its newest build. null when the source has neither."
+            "description": "The app's last update where the source has one, otherwise the release date of the release the app's page serves when no device is given. null when the source has neither."
           },
           "aptoide_billing": {
             "type": "boolean",
@@ -2871,7 +2921,7 @@
               }
             ],
             "title": "Version Name",
-            "description": "Version label of the app's newest published build, NOT the build resolved for the requesting device: detail resolves per device, so a device that cannot take the newest build may see a different value there. null where the source does not have it."
+            "description": "Version label of the release the app's page serves when no device is given, NOT the build resolved for the requesting device: detail resolves per device, so a device that cannot take that release may see a different value there. null where the source does not have it."
           },
           "size_bytes": {
             "anyOf": [
@@ -2883,7 +2933,55 @@
               }
             ],
             "title": "Size Bytes",
-            "description": "Install size in bytes (base plus splits and expansion files) of the app's newest published build, NOT the build resolved for the requesting device, so detail may differ. null where the source cannot give the full size: the search index, Play, and apps with expansion files on the legacy catalog."
+            "description": "Install size in bytes (base plus splits and expansion files) of the release the app's page serves when no device is given, NOT the build resolved for the requesting device, so detail may differ. null where the source cannot give the full size: Play, apps with expansion files on the legacy catalog, and an app the catalog does not hold."
+          },
+          "publisher_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisher Name",
+            "description": "The publisher (developer) name detail serves as `publisher_name`, as ONE line of at most 100 characters (longer ends with \"\u2026\"), without bidi control characters. null when the catalog has none."
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary",
+            "description": "Detail's `summary` (for the same `?locale=`) as ONE line, without bidi control characters: whitespace and line breaks collapse into single spaces, and past 160 characters it is cut at a word boundary (or, when the line would come out too short, at 160 without splitting a character sequence) and ends with \"\u2026\". null when the app has no summary, or the page was served without hydration."
+          },
+          "trust": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppSummaryTrustResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Trust of the release the app's page serves when no device is given. null when the row has no release to describe (a Google Play listing) or no verdict for it."
+          },
+          "first_released_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Released At",
+            "description": "The date the APP was first released, as Google Play gives it: app-level, so a new version never changes it (unlike `updated_at`). Drives a \"New\" label. Served whenever Google Play has ever listed the app, also after it left Play; null when it never did, or the date was unavailable for this response."
           }
         },
         "type": "object",
@@ -2895,6 +2993,20 @@
           "rating"
         ],
         "title": "AppSummaryResponse"
+      },
+      "AppSummaryTrustResponse": {
+        "properties": {
+          "scan_verdict": {
+            "$ref": "#/components/schemas/ScanVerdict",
+            "description": "Scan verdict of the release the app's page serves when no device is given (detail's `trust.scan_verdict` for that release; detail resolves per device, so it may differ there). Lists only serve releases that are not flagged, so in practice `trusted` or `unknown`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "scan_verdict"
+        ],
+        "title": "AppSummaryTrustResponse",
+        "description": "The trust a list row carries (APT-307, D-133): the scan verdict of the\nrelease the app's page serves when no device is given."
       },
       "AppTargetResponse": {
         "properties": {
@@ -3038,6 +3150,18 @@
             },
             "type": "array",
             "title": "Categories"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
           }
         },
         "type": "object",
@@ -3081,6 +3205,32 @@
           "app_count"
         ],
         "title": "CategoryResponse"
+      },
+      "ChartListingResponse": {
+        "properties": {
+          "sort": {
+            "$ref": "#/components/schemas/ListingSort",
+            "description": "The `sort` to send."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "The `category` to send; null means send none."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sort"
+        ],
+        "title": "ChartListingResponse",
+        "description": "The GET /android/v1/apps listing that serves a chart's ranking."
       },
       "ClientConfigResponse": {
         "properties": {
@@ -3232,6 +3382,18 @@
               }
             ],
             "title": "Cover Image Url"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
           }
         },
         "type": "object",
@@ -3293,6 +3455,18 @@
               }
             ],
             "title": "Image Url"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
           }
         },
         "type": "object",
@@ -4068,6 +4242,35 @@
             },
             "type": "array",
             "title": "Apps"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "listing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChartListingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The same chart, longer (\"See all\"): GET /android/v1/apps with this `sort` (and `category` when set) and the home's `variant`. Null when no listing serves this chart's ranking."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the ranking holds more apps than `apps` (only ever with a `listing`; counted before the catalog lookup and policy). False means there is nothing more to show.",
+            "default": false
           }
         },
         "type": "object",

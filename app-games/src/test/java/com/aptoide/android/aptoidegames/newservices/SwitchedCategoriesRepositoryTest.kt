@@ -24,10 +24,9 @@ import org.junit.jupiter.api.Test
 import retrofit2.HttpException
 import retrofit2.Response
 
-// The categories of the direct builds. Where the catalog can be browsed by category, the
-// list of them is the new services' while their switch and the app view's say so: all of
-// it, as the service lists it. The categories installed apps belong to are a v7 notion and
-// stay v7's.
+// The categories of the direct builds. The list of them is the new services' while their
+// switch and the app view's say so, whatever the catalog of the build: all of it, as the
+// service lists it. The categories installed apps belong to are a v7 notion and stay v7's.
 @ExperimentalCoroutinesApi
 internal class SwitchedCategoriesRepositoryTest {
 
@@ -101,21 +100,38 @@ internal class SwitchedCategoriesRepositoryTest {
   }
 
   @Test
-  fun `In a catalog that cannot be browsed by category, the categories are always v7's`() =
-    coScenario { scope ->
-      // A category of the new services could not be opened there: the service refuses it
-      m Given "the catalog curated for Aptoide Games, with everything on the new services"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames, listed = listed)
+  fun `The catalog curated for Aptoide Games lists its own categories`() = coScenario { scope ->
+    // The service lists, inside a curated catalog, the categories that hold some of its apps
+    m Given "the catalog curated for Aptoide Games, with everything on the new services"
+    val world = World(scope, catalog = CatalogVariant.AptoideGames, listed = listed)
 
-      m When "the categories are read"
-      val categories = world.repository.getCategoriesList(V7_URL)
+    m When "the categories are read"
+    val categories = world.repository.getCategoriesList(V7_URL)
 
-      m Then "v7 answers, and neither the new services nor the config are asked"
-      assertSame(world.v7.categories, categories)
-      assertEquals(listOf("list:$V7_URL"), world.v7.calls)
-      assertTrue(world.service.variants.isEmpty())
-      assertTrue(world.flagsRead.isEmpty())
-    }
+    m Then "the new services answer, asked within that catalog, and nothing is left out"
+    assertEquals(listOf("communication", "tools", "action"), categories.map { it.name })
+    assertEquals(listOf<String?>("aptoide-games"), world.service.variants)
+    m And "v7 is not asked"
+    assertTrue(world.v7.calls.isEmpty())
+  }
+
+  @Test
+  fun `Sent back to v7, the categories of Aptoide Games are v7's`() = coScenario { scope ->
+    m Given "the catalog curated for Aptoide Games, with the categories sent back to v7"
+    val world = World(
+      scope,
+      catalog = CatalogVariant.AptoideGames,
+      flags = mapOf("v1_categories" to false),
+      listed = listed,
+    )
+
+    m When "the categories are read"
+    val categories = world.repository.getCategoriesList(V7_URL)
+
+    m Then "v7 answers and the new services are not asked"
+    assertSame(world.v7.categories, categories)
+    assertTrue(world.service.variants.isEmpty())
+  }
 
   @Test
   fun `A catalog listing no category is an answer, not a reason to ask v7`() =
@@ -185,7 +201,6 @@ internal class SwitchedCategoriesRepositoryTest {
         locale = { null },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),
-      catalog = catalog,
       surfaces = SurfaceBackend(
         object : FeatureFlags {
           override suspend fun getFlag(key: String, default: Boolean): Boolean {
@@ -206,8 +221,8 @@ internal class SwitchedCategoriesRepositoryTest {
 
     override suspend fun listCategories(
       locale: String?,
-      refresh: Int?,
       variant: String?,
+      refresh: Int?,
     ): CategoriesResponse {
       variants += variant
       failure?.let { throw it }
