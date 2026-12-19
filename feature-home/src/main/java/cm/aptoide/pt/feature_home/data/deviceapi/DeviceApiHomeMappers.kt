@@ -39,11 +39,16 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
  * A row of apps the service says has more than it shows offers the rest, when the section
  * says where it is: the collection the row is the head of, or the listing a chart is. The
  * rest is shown on a screen titled as the row, so a row with no title offers none.
+ *
+ * A section that is the place of a row the app draws itself is that row, holding nothing:
+ * the screen fills it, as it does on a home of v7. A row this build does not draw there is
+ * skipped, and so is a row the home has placed before.
  */
 internal fun List<HomeSection?>.toSectionBundles(storeName: String): List<Bundle> {
   val names = RowNames()
+  val placed = mutableSetOf<Type>()
   return mapIndexedNotNull { index, section ->
-    section?.toBundle(place = index + 1, storeName, names)
+    section?.toBundle(place = index + 1, storeName, names, placed)
   }
 }
 
@@ -51,6 +56,7 @@ private fun HomeSection.toBundle(
   place: Int,
   storeName: String,
   names: RowNames,
+  placed: MutableSet<Type>,
 ): Bundle? = when (this) {
   is HomeSection.AppCollection -> section.apps.toApps(storeName)?.let {
     row(
@@ -113,6 +119,30 @@ private fun HomeSection.toBundle(
         )
       ),
     )
+  }
+
+  is HomeSection.ClientSlot -> when (section.slot) {
+    MY_GAMES_SLOT -> Type.MY_GAMES.takeIf(placed::add)?.let { type ->
+      row(
+        name = names.of(section.sectionSlug, MY_GAMES_SLOT, place),
+        type = type,
+        title = MY_GAMES_TITLE,
+        content = null,
+      )
+    }
+
+    // Named by the app and not by the service: see [AD_ROW_NAME]
+    SPONSORED_ROW_SLOT -> Type.RTB_PROMO.takeIf(placed::add)?.let { type ->
+      row(
+        name = AD_ROW_NAME,
+        type = type,
+        title = null,
+        content = null,
+        source = BundleSource.AUTOMATIC,
+      )
+    }
+
+    else -> null
   }
 
   is HomeSection.Unknown -> null
@@ -205,7 +235,8 @@ private class RowNames {
 }
 
 /**
- * A row named [name]. [rest] is the list the row is the head of when it offers to show all
+ * A row named [name], holding [content]: nothing, when the app fills the row itself. [rest]
+ * is the list the row is the head of when it offers to show all
  * of it: the offer is made the way a row of v7 makes it, with the url the list is kept as,
  * and is not made for a list that has no url, nor by a row with no title.
  */
@@ -213,8 +244,9 @@ private fun row(
   name: String,
   type: Type,
   title: String?,
-  content: BundleContent,
+  content: BundleContent?,
   rest: DeviceApiList? = null,
+  source: BundleSource = BundleSource.MANUAL,
 ) = Bundle(
   title = title.said().orEmpty(),
   actions = listOfNotNull(
@@ -228,8 +260,9 @@ private fun row(
   ),
   type = type,
   tag = "$WHOLE_HOME_TAG_PREFIX$name",
-  // Sections and cards are picked by people, as the rows v7 marks manual are
-  bundleSource = BundleSource.MANUAL,
+  // Sections and cards are picked by people, as the rows v7 marks manual are; a row the app
+  // fills itself is marked as v7 marks it
+  bundleSource = source,
   content = content,
 )
 
@@ -241,3 +274,15 @@ private const val MORE_SUFFIX = "-more"
 
 // What the name of every promo card starts with
 private const val CARD_PREFIX = "card-"
+
+// The rows the app draws itself, as the service asks for them
+private const val MY_GAMES_SLOT = "my_games"
+private const val SPONSORED_ROW_SLOT = "sponsored_row"
+
+// What v7 titles the row of the person's games, which the screen translates
+private const val MY_GAMES_TITLE = "My Games"
+
+// What the row of ads is named, as v7 names it. The app tells a row of ads by the letters
+// "rtb" in its name, and treats a tap on one of its apps as a tap on an ad, so the name is
+// not left to whoever names the place: a section cannot be given it, nor can the place lose it
+private const val AD_ROW_NAME = "rtb-promo"

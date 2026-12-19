@@ -2,6 +2,7 @@ package cm.aptoide.pt.device_api.union
 
 import cm.aptoide.pt.device_api.generated.model.AppCollectionSectionResponse
 import cm.aptoide.pt.device_api.generated.model.CategoryGridSectionResponse
+import cm.aptoide.pt.device_api.generated.model.ClientSlotSectionResponse
 import cm.aptoide.pt.device_api.generated.model.EditorialCardSectionResponse
 import cm.aptoide.pt.device_api.generated.model.FeaturedBannerSectionResponse
 import cm.aptoide.pt.device_api.generated.model.TopChartSectionResponse
@@ -29,6 +30,13 @@ sealed interface HomeSection {
   data class CategoryGrid(val section: CategoryGridSectionResponse) : HomeSection
   data class EditorialCard(val section: EditorialCardSectionResponse) : HomeSection
 
+  /**
+   * The place of a row the app draws and fills itself. The section says which row and holds
+   * nothing of it. The contract adds rows without notice, as it adds section types: one this
+   * build does not draw is for its reader to skip.
+   */
+  data class ClientSlot(val section: ClientSlotSectionResponse) : HomeSection
+
   /** A section this build does not know: to be skipped. [type] is what the service sent. */
   data class Unknown(val type: String?) : HomeSection
 }
@@ -46,6 +54,7 @@ internal class HomeSectionReader : JsonDeserializer<HomeSection> {
     "top_chart" -> HomeSection.TopChart(context.read(json))
     "category_grid" -> HomeSection.CategoryGrid(context.read(json))
     "editorial_card" -> HomeSection.EditorialCard(context.read(json))
+    "client_slot" -> HomeSection.ClientSlot(context.read(json))
     else -> HomeSection.Unknown(type)
   }
 }

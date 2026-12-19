@@ -2535,7 +2535,7 @@
           "parent"
         ],
         "title": "AppCategoryResponse",
-        "description": "The category an app belongs to (APT-246); `CategoryResponse` minus the\nlisting-only `app_count`."
+        "description": "The category an app belongs to (APT-246); `CategoryResponse` minus the\nlisting-only `app_count` and `icon_url`."
       },
       "AppCollectionSectionResponse": {
         "properties": {
@@ -3195,6 +3195,18 @@
               }
             ],
             "title": "App Count"
+          },
+          "icon_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon Url",
+            "description": "Address of the category's icon: a one-colour shape on a transparent background, meant to be tinted by the client. Null when the category has none."
           }
         },
         "type": "object",
@@ -3253,6 +3265,42 @@
         ],
         "title": "ClientConfigResponse",
         "description": "Server-side resolved remote config for one install (APT-161, D-087).\nValues are opaque strings served verbatim \u2014 the client JSON-decodes the\nkeys it knows carry structured data. Fetched once at app startup; the\nclient keeps its own last-known-good snapshot and baked-in defaults."
+      },
+      "ClientSlotSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "client_slot",
+            "title": "Type",
+            "default": "client_slot"
+          },
+          "slot": {
+            "type": "string",
+            "title": "Slot",
+            "description": "Which of the app's own rows goes here. Known today: `my_games` (the user's installed games), `sponsored_row` (the sponsored apps row), `bonus_banner` (the bonus banner). New values can be added without notice: skip a value you do not know.",
+            "examples": [
+              "my_games"
+            ]
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot"
+        ],
+        "title": "ClientSlotSectionResponse",
+        "description": "Where a row the app draws itself goes in the home order (D-139). The\nsection carries no content: the app fetches and renders the row on its\nown, as it does today. A client that does not draw the row (the website\nincluded), or does not know this type or the `slot` value, skips the\nsection."
       },
       "CollectionResponse": {
         "properties": {
@@ -3513,6 +3561,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/EditorialCardSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/ClientSlotSectionResponse"
                 }
               ],
               "discriminator": {
@@ -3520,6 +3571,7 @@
                 "mapping": {
                   "app_collection": "#/components/schemas/AppCollectionSectionResponse",
                   "category_grid": "#/components/schemas/CategoryGridSectionResponse",
+                  "client_slot": "#/components/schemas/ClientSlotSectionResponse",
                   "editorial_card": "#/components/schemas/EditorialCardSectionResponse",
                   "featured_banner": "#/components/schemas/FeaturedBannerSectionResponse",
                   "top_chart": "#/components/schemas/TopChartSectionResponse"
@@ -3554,7 +3606,7 @@
             "type": "string",
             "pattern": "^[0-9a-fA-F]{40}$",
             "title": "Signer Sha1",
-            "description": "Hex SHA-1 of the installed APK's signing certificate."
+            "description": "Hex SHA-1 of the installed APK's signing certificate. An update signed by another certificate is not offered: `no_update` with `reason` `signer_mismatch` (D-138)."
           }
         },
         "type": "object",
@@ -4365,6 +4417,18 @@
                 "type": "null"
               }
             ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why a `no_update` is not a plain \"you are current\"; null otherwise. Known value: `signer_mismatch`: we hold a newer release, but it is signed by another certificate than the installed app (`signer_sha1`), so Android would refuse it. Compared on SHA-1, case-insensitive. A release whose signer we do not know (none stored, or a stored value that is not a SHA-1) is offered as before, since a mismatch cannot be proven. Open string: new values may be added, treat an unknown one like null."
           }
         },
         "type": "object",
