@@ -40,6 +40,24 @@
   <string name="notification_downloading_body">درحال دانلود %1$s%% از %2$s</string>
   <string name="notification_waiting_for_wifi_title">در انتظار وایفای</string>
   <string name="notifications_context_body">شما را از جدیدترین‌های دنیای گیمینگ باخبر می‌کنیم!</string>
+  <string name="home_genres_title">مرور بر اساس ژانر</string>
+  <string name="home_genre_simulation">شبیه‌سازی</string>
+  <string name="home_genre_idle_and_clicker">بیکار و کلیکی</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">اکشن</string>
+  <string name="home_genre_card_and_board">کارتی و رومیزی</string>
+  <string name="home_genre_fantasy">فانتزی</string>
+  <string name="home_genre_strategy">استراتژی</string>
+  <string name="home_genre_horror">ترسناک</string>
+  <string name="home_genre_anime_inspired">انیمه</string>
+  <string name="home_genre_casual">کژوال</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">بتل رویال</string>
+  <string name="home_just_arrived_new_today">جدید · امروز</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">جدید · %d روز پیش</item>
+    <item quantity="other">جدید · %d روز پیش</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">گزینه‌ها</string>
   <string name="toolbar_logo_talkback">خانه</string>
@@ -619,4 +637,16 @@
   <string name="play_and_earn_rewards_install_play_title">بازی‌ها را نصب کنید. بازی محبوب خود را انجام دهید.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[وارد شوید تا بدانیم <1>%1$s</1> شما را کجا ارسال کنیم.]]></string>
   <string name="play_and_earn_tap_to_collect">برای دریافت ضربه بزنید</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">پنهان‌شده: %s بازی (از قبل روی گوشی شما)</item>
+    <item quantity="other">پنهان‌شده: %s بازی (از قبل روی گوشی شما)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">نمایش‌داده‌شده: %s بازی (از قبل روی گوشی شما)</item>
+    <item quantity="other">نمایش‌داده‌شده: %s بازی (از قبل روی گوشی شما)</item>
+  </plurals>
+  <string name="top_charts_installed_show">نمایش</string>
+  <string name="top_charts_installed_hide">پنهان کردن</string>
+  <string name="top_charts_filter_all">همه</string>
+  <string name="top_charts_all_installed_body">همه موارد این فهرست از قبل روی گوشی شما هستند</string>
 </resources>
