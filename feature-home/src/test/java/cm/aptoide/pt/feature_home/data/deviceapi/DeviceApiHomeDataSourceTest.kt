@@ -332,6 +332,7 @@ internal class DeviceApiHomeDataSourceTest {
   fun `A place for a row this build does not draw is skipped, the others keep theirs`() =
     coScenario { scope ->
       m Given "a home with places for the bonus banner, a row added later, and no row at all"
+      // A row is asked for by its name as the contract writes it, and by nothing like it
       val service = FakeHomeService(
         sections = listOf(
           place(slot = "bonus_banner", name = "bonus-banner"),
@@ -339,6 +340,8 @@ internal class DeviceApiHomeDataSourceTest {
           place(slot = "daily_quest", name = "quests"),
           place(slot = null, name = "nothing"),
           place(slot = "My_Games", name = "shouted"),
+          place(slot = " my_games", name = "led"),
+          place(slot = "sponsored_row ", name = "trailed"),
           collection("B"),
         )
       )
@@ -348,7 +351,7 @@ internal class DeviceApiHomeDataSourceTest {
 
       m Then "the two collections are its rows, named by the places the service gave them"
       assertEquals(listOf("A", "B"), rows.map { it.title })
-      assertEquals(listOf("home-app_collection-2", "home-app_collection-6"), rows.map { it.tag })
+      assertEquals(listOf("home-app_collection-2", "home-app_collection-8"), rows.map { it.tag })
     }
 
   @Test
@@ -362,6 +365,7 @@ internal class DeviceApiHomeDataSourceTest {
         collection("A"),
         place(slot = "my_games", name = "mine-again"),
         place(slot = "sponsored_row", name = "ads-bottom"),
+        collection("B"),
       )
     )
 
@@ -369,11 +373,84 @@ internal class DeviceApiHomeDataSourceTest {
     val rows = dataSource(service, scope).home(refresh = false)
 
     m Then "each is a row once, at its first place"
-    assertEquals(listOf(Type.RTB_PROMO, Type.MY_GAMES, Type.APP_GRID), rows.map { it.type })
     assertEquals(
-      listOf("home-rtb-promo", "home-mine", "home-app_collection-3"),
+      listOf(Type.RTB_PROMO, Type.MY_GAMES, Type.APP_GRID, Type.APP_GRID),
+      rows.map { it.type },
+    )
+    m And "the rows after the repeats keep the places the service gave them"
+    assertEquals(
+      listOf("home-rtb-promo", "home-mine", "home-app_collection-3", "home-app_collection-6"),
       rows.map { it.tag },
     )
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+    strings = [
+      "rtb-games",
+      "my-games-more",
+      "card-games",
+      "My-Games",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    ]
+  )
+  fun `My Games in a place whose name is not a plain one is named by its row and place`(
+    name: String,
+  ) = coScenario { scope ->
+    // The place of My Games is named under the rules of every section: a name must not make
+    // the row pass for a row of ads, an offer to see all, or a promo card
+    m Given "a home that places My Games first, the place named '$name'"
+    val service = FakeHomeService(sections = listOf(place(slot = "my_games", name = name)))
+
+    m When "the home is read"
+    val row = dataSource(service, scope).home(refresh = false).single()
+
+    m Then "the name is not taken"
+    assertEquals(Type.MY_GAMES, row.type)
+    assertEquals("home-my_games-1", row.tag)
+  }
+
+  @Test
+  fun `A section cannot take the name of the sponsored row`() = coScenario { scope ->
+    m Given "a home whose collection is named as the app names the row of ads, before that row"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(
+          AppCollectionSectionResponse(
+            title = "A",
+            apps = listOf(roblox),
+            sectionSlug = "rtb-promo",
+          )
+        ),
+        place(slot = "sponsored_row", name = "sponsored-row"),
+      )
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "the collection is named by its kind and place, and only the row of ads is named so"
+    assertEquals(listOf(Type.APP_GRID, Type.RTB_PROMO), rows.map { it.type })
+    assertEquals(listOf("home-app_collection-1", "home-rtb-promo"), rows.map { it.tag })
+  }
+
+  @Test
+  fun `A home of nothing but places is the rows the app draws`() = coScenario { scope ->
+    m Given "a home that only places My Games, the sponsored row and the bonus banner"
+    val service = FakeHomeService(
+      sections = listOf(
+        place(slot = "my_games", name = null),
+        place(slot = "sponsored_row", name = null),
+        place(slot = "bonus_banner", name = null),
+      )
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "it is the two rows this build draws, in the order placed"
+    assertEquals(listOf(Type.MY_GAMES, Type.RTB_PROMO), rows.map { it.type })
+    assertEquals(listOf("home-my_games-1", "home-rtb-promo"), rows.map { it.tag })
   }
 
   @Test

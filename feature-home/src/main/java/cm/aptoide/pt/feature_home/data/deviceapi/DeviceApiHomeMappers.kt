@@ -229,16 +229,15 @@ private class RowNames {
 
   private companion object {
     const val MAX_NAME = 64
-    const val AD_ROW_MARK = "rtb"
     val NAME = Regex("[a-z0-9]+(-[a-z0-9]+)*")
   }
 }
 
 /**
  * A row named [name], holding [content]: nothing, when the app fills the row itself. [rest]
- * is the list the row is the head of when it offers to show all
- * of it: the offer is made the way a row of v7 makes it, with the url the list is kept as,
- * and is not made for a list that has no url, nor by a row with no title.
+ * is the list the row is the head of when it offers to show all of it: the offer is made
+ * the way a row of v7 makes it, with the url the list is kept as, and is not made for a
+ * list that has no url, nor by a row with no title.
  */
 private fun row(
   name: String,
@@ -279,10 +278,14 @@ private const val CARD_PREFIX = "card-"
 private const val MY_GAMES_SLOT = "my_games"
 private const val SPONSORED_ROW_SLOT = "sponsored_row"
 
-// What v7 titles the row of the person's games, which the screen translates
+// What v7 titles the row of the person's games. The screen translates it by this very text
+// (`translatedTitles` of the home screen), so it is not to be reworded here alone
 private const val MY_GAMES_TITLE = "My Games"
 
-// What the row of ads is named, as v7 names it. The app tells a row of ads by the letters
-// "rtb" in its name, and treats a tap on one of its apps as a tap on an ad, so the name is
-// not left to whoever names the place: a section cannot be given it, nor can the place lose it
-private const val AD_ROW_NAME = "rtb-promo"
+// The letters the app tells a row of ads by, wherever they are in its name: a tap on an app
+// of such a row is treated as a tap on an ad
+private const val AD_ROW_MARK = "rtb"
+
+// What the row of ads is named, as v7 names it. The name is not left to whoever names the
+// place: no section can be given a name with the mark, and the place cannot lose it
+private const val AD_ROW_NAME = "$AD_ROW_MARK-promo"

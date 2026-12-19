@@ -132,6 +132,7 @@ internal class ContractToleranceTest {
       m Then "neither fails the home: the row asked for is there to be judged, or missing"
       val slots = sections.map { assertInstanceOf(HomeSection.ClientSlot::class.java, it).section }
       assertEquals(listOf<String?>("daily_quest", null), slots.map { it.slot })
+      assertEquals(listOf<String?>("quests", null), slots.map { it.sectionSlug })
     }
 
   @Test
