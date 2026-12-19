@@ -32,7 +32,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
   override suspend fun getRecommended(path: String): List<App> = v7.getRecommended(path)
 
   override suspend fun getCategoryAppsList(categoryName: String): List<App> =
-    if (surfaces.readsV1(Surface.CATEGORIES)) {
+    if (readsCategoriesFromV1()) {
       apps.browse(category = categoryName, limit = CATEGORY_PAGE)
     } else {
       v7.getCategoryAppsList(categoryName)
@@ -40,7 +40,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
 
   // Every page is asked for the way the first is: a cursor is only good for that
   override suspend fun categoryAppsPager(categoryName: String): Pager<App>? =
-    if (surfaces.readsV1(Surface.CATEGORIES)) {
+    if (readsCategoriesFromV1()) {
       Pager { cursor ->
         apps.browsePage(category = categoryName, cursor = cursor, limit = CATEGORY_PAGE)
       }
@@ -61,6 +61,9 @@ internal class SwitchedAppsListRepository @Inject constructor(
     } else {
       v7.getSortedAppsList(sort, limit)
     }
+
+  // Every catalog can be browsed by category: the switch alone decides
+  private suspend fun readsCategoriesFromV1() = surfaces.readsV1(Surface.CATEGORIES)
 
   private companion object {
     // The new services chart the apps with AppCoins only within a category
