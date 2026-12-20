@@ -4,6 +4,7 @@ import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.model.CategoryResponse
+import cm.aptoide.pt.extensions.asWebAddress
 import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.feature_categories.domain.newServicesCategoryName
 import kotlinx.coroutines.CoroutineDispatcher
@@ -61,6 +62,9 @@ fun CategoryResponse.toCategory(): Category? {
     id = name.hashCode().toLong(),
     name = name,
     title = title?.takeIf { it.isNotBlank() } ?: slug,
+    // A one-colour shape the tile tints. Without one the tile draws its default. Only an
+    // address of the web is kept, as it goes to the image loader
+    icon = iconUrl.asWebAddress(),
     parent = parent,
     appCount = appCount,
   )

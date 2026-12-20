@@ -338,6 +338,80 @@ internal class DeviceApiCategoriesDataSourceTest {
     assertInstanceOf(DeviceApiException.Upstream::class.java, thrown)
   }
 
+  @Test
+  fun `A category shows the icon the service says`() = coScenario { scope ->
+    m Given "a catalog whose categories come with their icons"
+    val service = FakeCategoriesService(
+      listOf(
+        CategoryResponse(
+          slug = "action",
+          title = "Action",
+          parent = "games",
+          iconUrl = "https://pool.img.aptoide.com/aptoide-games/action_icon.png",
+        ),
+        CategoryResponse(
+          slug = "board",
+          title = "Board",
+          parent = "games",
+          iconUrl = " https://pool.img.aptoide.com/aptoide-games/board_icon.png ",
+        ),
+      )
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each keeps its own, without the spaces around it"
+    assertEquals(
+      listOf(
+        "https://pool.img.aptoide.com/aptoide-games/action_icon.png",
+        "https://pool.img.aptoide.com/aptoide-games/board_icon.png",
+      ),
+      categories.map { it.icon },
+    )
+  }
+
+  @Test
+  fun `A category without an icon, or with one that is no web address, has none`() =
+    coScenario { scope ->
+      // The tile then draws the app's own default. An image loader reads a file or another
+      // app's content as readily as the web, so only a web address is handed to it
+      m Given "categories with no icon, an empty one, a file and another app's content"
+      val service = FakeCategoriesService(
+        listOf(
+          CategoryResponse(slug = "tools", title = "Tools", parent = "apps", iconUrl = null),
+          CategoryResponse(slug = "music", title = "Music", parent = "apps", iconUrl = "  "),
+          CategoryResponse(
+            slug = "video",
+            title = "Video",
+            parent = "apps",
+            iconUrl = "file:///data/data/cm.aptoide.pt/shared_prefs/a.xml",
+          ),
+          CategoryResponse(
+            slug = "social",
+            title = "Social",
+            parent = "apps",
+            iconUrl = "content://com.other.app/secret",
+          ),
+          CategoryResponse(
+            slug = "news",
+            title = "News",
+            parent = "apps",
+            iconUrl = "https://pool.img.aptoide.com/a b.png",
+          ),
+        )
+      )
+      val dataSource = dataSource(service, scope)
+
+      m When "all the categories are read"
+      val categories = dataSource.allCategories()
+
+      m Then "all are listed and none has an icon"
+      assertEquals(listOf("tools", "music", "video", "social", "news"), categories.map { it.name })
+      assertEquals(List(5) { null }, categories.map { it.icon })
+    }
+
   private fun dataSource(api: CategoriesApi, scope: TestScope) =
     DeviceApiCategoriesDataSource(
       api = api,
