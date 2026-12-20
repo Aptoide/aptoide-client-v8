@@ -25,8 +25,9 @@ import retrofit2.HttpException
 import retrofit2.Response
 
 // The categories of the direct builds. The list of them is the new services' while their
-// switch and the app view's say so, whatever the catalog of the build: all of it, as the
-// service lists it. The categories installed apps belong to are a v7 notion and stay v7's.
+// switch and the app view's say so: all the service lists for Aptoide, the games half only
+// for Aptoide Games, which is a games store. The categories installed apps belong to are a
+// v7 notion and stay v7's.
 @ExperimentalCoroutinesApi
 internal class SwitchedCategoriesRepositoryTest {
 
@@ -106,23 +107,75 @@ internal class SwitchedCategoriesRepositoryTest {
   }
 
   @Test
-  fun `The catalog curated for Aptoide Games lists its own categories`() = coScenario { scope ->
-    // The service lists, inside a curated catalog, the categories that hold some of its apps
+  fun `Aptoide Games lists the game categories only`() = coScenario { scope ->
+    // Its catalog holds some applications, and the service lists their categories too
     m Given "the catalog curated for Aptoide Games, with everything on the new services"
     val world = World(scope, catalog = CatalogVariant.AptoideGames, listed = listed)
 
     m When "the categories are read"
     val categories = world.repository.getCategoriesList(V7_URL)
 
-    m Then "the new services answer, asked within that catalog, and nothing is left out"
-    assertEquals(
-      listOf("applications/communication", "applications/tools", "games/action"),
-      categories.map { it.name },
-    )
+    m Then "the new services answer, asked within that catalog, with the games' half alone"
+    assertEquals(listOf("games/action"), categories.map { it.name })
+    assertEquals(listOf("Action"), categories.map { it.title })
     assertEquals(listOf<String?>("aptoide-games"), world.service.variants)
     m And "v7 is not asked"
     assertTrue(world.v7.calls.isEmpty())
   }
+
+  @Test
+  fun `Aptoide Games leaves out a game category known to hold no games`() =
+    coScenario { scope ->
+      m Given "the catalog of Aptoide Games, listing game categories with and without games"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        listed = listOf(
+          CategoryResponse(slug = "action", title = "Action", parent = "games", appCount = 12),
+          CategoryResponse(slug = "trivia", title = "Trivia", parent = "games", appCount = 0),
+          CategoryResponse(slug = "puzzle", title = "Puzzle", parent = "games"),
+        ),
+      )
+
+      m When "the categories are read"
+      val categories = world.repository.getCategoriesList(V7_URL)
+
+      m Then "the empty one is gone, and one of unknown size stays, in the service's order"
+      assertEquals(listOf("games/action", "games/puzzle"), categories.map { it.name })
+    }
+
+  @Test
+  fun `On Aptoide Games the home's row of categories is the games' too`() = coScenario { scope ->
+    m Given "the catalog curated for Aptoide Games, with everything on the new services"
+    val world = World(scope, catalog = CatalogVariant.AptoideGames, listed = listed)
+
+    m When "the categories are read by the url of a home row and by the screen's"
+    val row = world.repository.getCategoriesList("store/groups/get/widget_id=home-row")
+    val screen = world.repository.getCategoriesList(V7_URL)
+
+    m Then "both list the game categories alone: no tile opens what the screen does not list"
+    assertEquals(listOf("games/action"), row.map { it.name })
+    assertEquals(screen.map { it.name }, row.map { it.name })
+  }
+
+  @Test
+  fun `Aptoide lists a category known to hold no apps, as the service does`() =
+    coScenario { scope ->
+      m Given "the whole catalog, listing a category with no apps under each half"
+      val world = World(
+        scope,
+        listed = listOf(
+          CategoryResponse(slug = "tools", title = "Tools", parent = "applications", appCount = 0),
+          CategoryResponse(slug = "trivia", title = "Trivia", parent = "games", appCount = 0),
+        ),
+      )
+
+      m When "the categories are read"
+      val categories = world.repository.getCategoriesList(V7_URL)
+
+      m Then "both come back: what Aptoide lists is the service's to decide"
+      assertEquals(listOf("applications/tools", "games/trivia"), categories.map { it.name })
+    }
 
   @Test
   fun `Sent back to v7, the categories of Aptoide Games are v7's`() = coScenario { scope ->
@@ -204,6 +257,7 @@ internal class SwitchedCategoriesRepositoryTest {
     val flagsRead = mutableListOf<String>()
     val repository = SwitchedCategoriesRepository(
       v7 = v7,
+      catalog = catalog,
       categories = DeviceApiCategoriesDataSource(
         api = service,
         variant = catalog,
