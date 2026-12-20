@@ -165,10 +165,11 @@ internal class PaEInstallStageTest {
     m When "the stage is computed"
     val result = stage(NOT_STARTED, evidence = evidence(openedAt = at(1.0 / 6)), now = at(1.0))
 
-    m Then "it waits on the game until the limit"
+    m Then "it waits on the game until the limit, and says when it was opened"
     assertEquals(WAITING_ON_GAME, result.stage)
     assertTrue(result.opened)
     assertEquals(at(24.0), result.changesAt)
+    assertEquals(at(1.0 / 6), result.openedAt)
   }
 
   @Test
@@ -396,6 +397,7 @@ internal class PaEInstallStageTest {
     m Then "it waits on the user"
     assertEquals(WAITING_ON_USER, result.stage)
     assertFalse(result.opened)
+    assertNull(result.openedAt)
   }
 
   @Test

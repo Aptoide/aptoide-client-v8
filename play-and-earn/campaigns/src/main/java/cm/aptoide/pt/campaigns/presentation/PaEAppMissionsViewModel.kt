@@ -122,22 +122,38 @@ class InjectionsProvider @Inject constructor(
 fun rememberPaEMissions(packageName: String): Pair<PaEMissionsUiState, () -> Unit> = runPreviewable(
   preview = { PaEMissionsUiStateProvider().values.first() to {} },
   real = {
-    val injectionsProvider = hiltViewModel<InjectionsProvider>()
-    val vm: PaEAppMissionsViewModel = viewModel(
-      viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
-      key = "paeMissions/$packageName",
-      factory = object : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-          @Suppress("UNCHECKED_CAST")
-          return PaEAppMissionsViewModel(
-            packageName = packageName,
-            paEMissionsRepository = injectionsProvider.paEMissionsRepository
-          ) as T
-        }
-      }
-    )
-
+    val vm = rememberPaEAppMissionsViewModel(packageName)
     val uiState by vm.uiState.collectAsState()
     uiState to vm::reload
   }
 )
+
+/**
+ * Asks the backend for [packageName]'s missions again now, one request at a time (AND-1005):
+ * the same view model as [rememberPaEMissions], whose state the answer updates.
+ */
+@Composable
+fun rememberPaEMissionsRefresh(packageName: String): suspend () -> Result<PaEMissions> =
+  runPreviewable(
+    preview = { { Result.failure(UnsupportedOperationException("preview")) } },
+    real = { rememberPaEAppMissionsViewModel(packageName)::refresh },
+  )
+
+// Kept by the activity, per game: the game page's tabs and the screens it opens share it.
+@Composable
+private fun rememberPaEAppMissionsViewModel(packageName: String): PaEAppMissionsViewModel {
+  val injectionsProvider = hiltViewModel<InjectionsProvider>()
+  return viewModel(
+    viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
+    key = "paeMissions/$packageName",
+    factory = object : ViewModelProvider.Factory {
+      override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        @Suppress("UNCHECKED_CAST")
+        return PaEAppMissionsViewModel(
+          packageName = packageName,
+          paEMissionsRepository = injectionsProvider.paEMissionsRepository
+        ) as T
+      }
+    }
+  )
+}

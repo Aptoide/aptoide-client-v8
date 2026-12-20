@@ -49,12 +49,14 @@ data class PaEInstallEvidence(
  * @param changesAt when the stage changes by time alone, for the screen's timer; null when only
  * an answer of the backend or an action of the user can change it.
  * @param installedAt the install time the stage was computed from, for the analytics.
+ * @param openedAt the open that counts as proof, when [opened]: state 2 says when it started.
  */
 data class PaEInstallStageResult(
   val stage: PaEInstallStage,
   val opened: Boolean,
   val changesAt: Long?,
   val installedAt: Long?,
+  val openedAt: Long? = null,
 )
 
 /**
@@ -81,7 +83,7 @@ fun paeInstallStage(
   val opened = openedAt != null
 
   fun result(stage: PaEInstallStage, changesAt: Long? = null) =
-    PaEInstallStageResult(stage, opened, changesAt, installedAt)
+    PaEInstallStageResult(stage, opened, changesAt, installedAt, openedAt)
 
   return when (attribution?.status) {
     PaEAttributionStatus.NOT_ELIGIBLE -> result(PaEInstallStage.NOT_ELIGIBLE)
