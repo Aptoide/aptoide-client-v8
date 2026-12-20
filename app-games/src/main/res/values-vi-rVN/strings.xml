@@ -397,6 +397,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Tìm hiểu thêm</string>
   <string name="play_and_earn_rewards_paused_info_title">Tại sao phần thưởng của tôi bị tạm dừng?</string>
   <string name="play_and_earn_rewards_paused_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide Games. Phần thưởng của chiến dịch này bắt đầu khi công cụ xác nhận lượt cài đặt của bạn, thường vài phút sau khi bạn mở trò chơi lần đầu.\n\nGiữ trò chơi đã cài đặt và chơi như bình thường. Những gì bạn làm trong trò chơi khi chờ vẫn được tính sau khi lượt cài đặt được xác nhận.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Hãy đảm bảo rằng:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Bạn đã cài đặt trò chơi bằng nút Play &amp; Earn trong ứng dụng này. Trò chơi cài từ cửa hàng khác hoặc đã có sẵn trên điện thoại sẽ không thể được xác nhận.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Bạn đã mở trò chơi và chấp nhận các yêu cầu đồng ý hoặc quyền riêng tư mà trò chơi hiển thị. Nếu không, trò chơi không thể xác nhận lượt cài đặt của bạn.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Bạn đang trực tuyến và trò chơi vẫn được cài đặt.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Vẫn bị tạm dừng sau một ngày? Liên hệ với chúng tôi trong Cài đặt → Hỗ trợ.</string>
   <string name="play_and_earn_not_eligible_info_title">Tại sao thiết bị của tôi không đủ điều kiện?</string>
   <string name="play_and_earn_not_eligible_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide Games và quyết định lượt nào đủ điều kiện. Các lượt cài đặt bị kiểm tra bảo mật gắn cờ, ví dụ từ trình giả lập hoặc công cụ tự động, không được tính cho chiến dịch.\n\nCác trò chơi Play &amp; Earn khác có thể vẫn khả dụng cho bạn.</string>
   <string name="play_and_earn_waiting_title">Đang chờ...</string>

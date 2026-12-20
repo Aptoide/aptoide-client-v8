@@ -409,6 +409,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">En savoir plus</string>
   <string name="play_and_earn_rewards_paused_info_title">Pourquoi mes récompenses sont-elles en pause ?</string>
   <string name="play_and_earn_rewards_paused_info_body">Chaque jeu utilise un outil de suivi pour confirmer les installations effectuées via Aptoide Games. Les récompenses de cette campagne commencent dès qu\'il confirme la vôtre, généralement quelques minutes après la première ouverture du jeu.\n\nGardez le jeu installé et jouez normalement. Ce que vous faites dans le jeu pendant l\'attente compte une fois votre installation confirmée.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Vérifiez que :</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Vous avez installé le jeu avec son bouton Play &amp; Earn dans cette application. Les jeux installés depuis une autre boutique, ou déjà présents sur votre téléphone, ne peuvent pas être confirmés.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Vous avez ouvert le jeu et accepté les demandes de consentement ou de confidentialité qu\'il affiche. Sans elles, le jeu ne peut pas confirmer votre installation.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Vous êtes en ligne et le jeu est toujours installé.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Toujours en pause après un jour ? Contactez-nous dans Paramètres → Assistance.</string>
   <string name="play_and_earn_not_eligible_info_title">Pourquoi mon appareil n\'est-il pas éligible ?</string>
   <string name="play_and_earn_not_eligible_info_body">Chaque jeu utilise un outil de suivi pour confirmer les installations effectuées via Aptoide Games et décide lesquelles sont éligibles. Les installations signalées par ses contrôles de sécurité, par exemple depuis des émulateurs ou des outils automatisés, ne comptent pas pour la campagne.\n\nD\'autres jeux Play &amp; Earn peuvent toujours être disponibles pour vous.</string>
   <string name="play_and_earn_waiting_title">En attente...</string>

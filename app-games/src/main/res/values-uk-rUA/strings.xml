@@ -433,6 +433,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Дізнатися більше</string>
   <string name="play_and_earn_rewards_paused_info_title">Чому мої винагороди призупинено?</string>
   <string name="play_and_earn_rewards_paused_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide Games. Винагороди цієї кампанії почнуться, коли він підтвердить вашу інсталяцію, зазвичай за кілька хвилин після першого запуску гри.\n\nНе видаляйте гру та грайте як завжди. Усе, що ви робите в грі під час очікування, буде зараховано після підтвердження інсталяції.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Переконайтеся, що:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Ви інсталювали гру за допомогою її кнопки Play &amp; Earn у цьому застосунку. Ігри, інстальовані з іншого магазину або ті, що вже були на телефоні, підтвердити неможливо.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Ви відкрили гру та прийняли запити на згоду або щодо конфіденційності, які вона показує. Без них гра не зможе підтвердити вашу інсталяцію.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Ви в мережі, а гра досі інстальована.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Винагороди досі призупинено через день? Напишіть нам: Налаштування → Підтримка.</string>
   <string name="play_and_earn_not_eligible_info_title">Чому мій пристрій не відповідає умовам?</string>
   <string name="play_and_earn_not_eligible_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide Games, і вирішує, які з них відповідають умовам. Інсталяції, позначені його перевірками безпеки, наприклад з емуляторів або автоматизованих інструментів, не зараховуються в кампанії.\n\nІнші ігри Play &amp; Earn можуть бути й надалі доступні вам.</string>
   <string name="play_and_earn_waiting_title">Очікування...</string>

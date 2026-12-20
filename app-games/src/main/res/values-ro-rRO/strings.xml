@@ -421,6 +421,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Aflați mai multe</string>
   <string name="play_and_earn_rewards_paused_info_title">De ce sunt întrerupte recompensele mele?</string>
   <string name="play_and_earn_rewards_paused_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide Games. Recompensele acestei campanii încep după ce îți confirmă instalarea, de obicei la câteva minute după prima deschidere a jocului.\n\nPăstrează jocul instalat și joacă normal. Ce faci în joc cât aștepți contează după ce instalarea ta este confirmată.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Asigură-te că:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Ai instalat jocul cu butonul său Play &amp; Earn din această aplicație. Jocurile instalate din alt magazin sau aflate deja pe telefon nu pot fi confirmate.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Ai deschis jocul și ai acceptat solicitările de consimțământ sau de confidențialitate afișate. Fără ele, jocul nu îți poate confirma instalarea.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Ești online și jocul este încă instalat.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Încă întrerupte după o zi? Contactează-ne din Setări → Suport.</string>
   <string name="play_and_earn_not_eligible_info_title">De ce dispozitivul meu nu este eligibil?</string>
   <string name="play_and_earn_not_eligible_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide Games și decide care sunt eligibile. Instalările semnalate de verificările sale de securitate, de exemplu de pe emulatoare sau instrumente automatizate, nu contează pentru campanie.\n\nAlte jocuri Play &amp; Earn pot fi în continuare disponibile pentru tine.</string>
   <string name="play_and_earn_waiting_title">Așteptare...</string>

@@ -397,6 +397,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">了解更多</string>
   <string name="play_and_earn_rewards_paused_info_title">为什么我的奖励已暂停？</string>
   <string name="play_and_earn_rewards_paused_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide Games 完成的安装。该活动的奖励会在确认您的安装后开始，通常在您首次打开游戏后几分钟内。\n\n请保持游戏已安装并照常游玩。等待期间您在游戏中的进度，在安装确认后仍会计入。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">请确认：</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">您是通过本应用中的 Play &amp; Earn 按钮安装的游戏。从其他商店安装或手机上已有的游戏无法确认。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">您已打开游戏并接受其显示的同意或隐私提示。否则游戏无法确认您的安装。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">您已联网，且游戏仍处于已安装状态。</string>
+  <string name="play_and_earn_rewards_paused_info_support">一天后仍处于暂停状态？请在“设置 → 支持”中联系我们。</string>
   <string name="play_and_earn_not_eligible_info_title">为什么我的设备不符合条件？</string>
   <string name="play_and_earn_not_eligible_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide Games 完成的安装，并决定哪些安装符合条件。被其安全检查标记的安装（例如来自模拟器或自动化工具的安装）不计入该活动。\n\n其他 Play &amp; Earn 游戏可能仍对您开放。</string>
   <string name="play_and_earn_waiting_title">等待中...</string>

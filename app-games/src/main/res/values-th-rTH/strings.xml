@@ -397,6 +397,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">รู้เพิ่มเติม</string>
   <string name="play_and_earn_rewards_paused_info_title">ทำไมรางวัลของฉันถึงหยุดชั่วคราว</string>
   <string name="play_and_earn_rewards_paused_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide Games รางวัลของแคมเปญนี้จะเริ่มเมื่อยืนยันการติดตั้งของคุณแล้ว โดยปกติจะใช้เวลาไม่กี่นาทีหลังจากเปิดเกมครั้งแรก\n\nติดตั้งเกมไว้และเล่นตามปกติ สิ่งที่คุณทำในเกมระหว่างรอจะถูกนับเมื่อการติดตั้งของคุณได้รับการยืนยัน</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">ตรวจสอบว่า:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">คุณติดตั้งเกมด้วยปุ่ม Play &amp; Earn ในแอปนี้ เกมที่ติดตั้งจากสโตร์อื่นหรือมีอยู่ในโทรศัพท์อยู่แล้วจะไม่สามารถยืนยันได้</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">คุณเปิดเกมและยอมรับคำขอความยินยอมหรือความเป็นส่วนตัวที่เกมแสดง หากไม่ยอมรับ เกมจะยืนยันการติดตั้งของคุณไม่ได้</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">คุณออนไลน์อยู่และเกมยังติดตั้งอยู่</string>
+  <string name="play_and_earn_rewards_paused_info_support">ยังหยุดชั่วคราวหลังผ่านไปหนึ่งวันใช่ไหม ติดต่อเราที่ การตั้งค่า → สนับสนุน</string>
   <string name="play_and_earn_not_eligible_info_title">ทำไมอุปกรณ์ของฉันถึงไม่มีสิทธิ์</string>
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide Games และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
   <string name="play_and_earn_waiting_title">กำลังรอ...</string>

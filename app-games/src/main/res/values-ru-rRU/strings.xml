@@ -433,6 +433,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Узнать больше</string>
   <string name="play_and_earn_rewards_paused_info_title">Почему мои награды приостановлены?</string>
   <string name="play_and_earn_rewards_paused_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide Games. Награды этой кампании начнутся, когда он подтвердит вашу установку, обычно через несколько минут после первого запуска игры.\n\nНе удаляйте игру и играйте как обычно. Всё, что вы делаете в игре во время ожидания, будет засчитано после подтверждения установки.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Убедитесь, что:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Вы установили игру с помощью её кнопки Play &amp; Earn в этом приложении. Игры, установленные из другого магазина или уже бывшие на телефоне, подтвердить нельзя.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Вы открыли игру и приняли запросы на согласие или о конфиденциальности, которые она показывает. Без них игра не сможет подтвердить вашу установку.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Вы в сети, и игра по-прежнему установлена.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Награды всё ещё приостановлены через день? Напишите нам: Настройки → Поддержка.</string>
   <string name="play_and_earn_not_eligible_info_title">Почему моё устройство не подходит?</string>
   <string name="play_and_earn_not_eligible_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide Games, и решает, какие из них подходят. Установки, отмеченные его проверками безопасности, например с эмуляторов или автоматизированных инструментов, не засчитываются в кампании.\n\nДругие игры Play &amp; Earn могут быть по-прежнему доступны вам.</string>
   <string name="play_and_earn_waiting_title">Ожидание...</string>

@@ -409,6 +409,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Μάθετε περισσότερα</string>
   <string name="play_and_earn_rewards_paused_info_title">Γιατί είναι σε παύση οι ανταμοιβές μου;</string>
   <string name="play_and_earn_rewards_paused_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide Games. Οι ανταμοιβές αυτής της καμπάνιας ξεκινούν μόλις επιβεβαιώσει τη δική σας, συνήθως λίγα λεπτά αφού ανοίξετε το παιχνίδι για πρώτη φορά.\n\nΚρατήστε το παιχνίδι εγκατεστημένο και παίξτε κανονικά. Ό,τι κάνετε στο παιχνίδι όσο περιμένετε μετράει μόλις επιβεβαιωθεί η εγκατάστασή σας.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Βεβαιωθείτε ότι:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Εγκαταστήσατε το παιχνίδι με το κουμπί Play &amp; Earn σε αυτήν την εφαρμογή. Παιχνίδια από άλλο κατάστημα ή που υπήρχαν ήδη στο τηλέφωνό σας δεν μπορούν να επιβεβαιωθούν.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Ανοίξατε το παιχνίδι και αποδεχτήκατε τα μηνύματα συγκατάθεσης ή απορρήτου που εμφανίζει. Χωρίς αυτά, το παιχνίδι δεν μπορεί να επιβεβαιώσει την εγκατάστασή σας.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Είστε συνδεδεμένοι στο διαδίκτυο και το παιχνίδι παραμένει εγκατεστημένο.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Ακόμα σε παύση μετά από μία ημέρα; Επικοινωνήστε μαζί μας από Ρυθμίσεις → Υποστήριξη.</string>
   <string name="play_and_earn_not_eligible_info_title">Γιατί η συσκευή μου δεν είναι επιλέξιμη;</string>
   <string name="play_and_earn_not_eligible_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide Games και αποφασίζει ποιες πληρούν τις προϋποθέσεις. Οι εγκαταστάσεις που επισημαίνουν οι έλεγχοι ασφαλείας του, για παράδειγμα από εξομοιωτές ή αυτοματοποιημένα εργαλεία, δεν μετράνε για την καμπάνια.\n\nΆλλα παιχνίδια Play &amp; Earn μπορεί να είναι ακόμα διαθέσιμα για εσάς.</string>
   <string name="play_and_earn_waiting_title">Αναμονή...</string>

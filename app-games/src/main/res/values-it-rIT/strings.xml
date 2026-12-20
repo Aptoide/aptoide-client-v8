@@ -409,6 +409,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Per saperne di più</string>
   <string name="play_and_earn_rewards_paused_info_title">Perché i miei premi sono in pausa?</string>
   <string name="play_and_earn_rewards_paused_info_body">Ogni gioco usa uno strumento di tracciamento per confermare le installazioni effettuate tramite Aptoide Games. I premi di questa campagna iniziano quando conferma la tua, di solito pochi minuti dopo la prima apertura del gioco.\n\nTieni il gioco installato e gioca come sempre. Ciò che fai nel gioco durante l\'attesa conta una volta confermata l\'installazione.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Assicurati che:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Hai installato il gioco con il suo pulsante Play &amp; Earn in questa app. I giochi installati da un altro store, o già presenti sul telefono, non possono essere confermati.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Hai aperto il gioco e accettato le richieste di consenso o privacy che mostra. Senza di esse il gioco non può confermare la tua installazione.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Sei online e il gioco è ancora installato.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Ancora in pausa dopo un giorno? Contattaci in Impostazioni → Supporto.</string>
   <string name="play_and_earn_not_eligible_info_title">Perché il mio dispositivo non è idoneo?</string>
   <string name="play_and_earn_not_eligible_info_body">Ogni gioco usa uno strumento di tracciamento per confermare le installazioni effettuate tramite Aptoide Games e decide quali sono idonee. Le installazioni segnalate dai suoi controlli di sicurezza, ad esempio da emulatori o strumenti automatizzati, non contano per la campagna.\n\nAltri giochi Play &amp; Earn potrebbero essere ancora disponibili per te.</string>
   <string name="play_and_earn_waiting_title">In attesa...</string>
