@@ -431,6 +431,28 @@ internal class PaEAccountRestrictionTest {
     assertEquals(UNKNOWN, restriction.state.value)
   }
 
+  // AND-1008, found on the device: the restricted screen rechecks every minute, and reading the
+  // stored wallet takes a few milliseconds. The minute counts from when the screen asked, so
+  // the next tick is not skipped (it was: a lifted ban took two minutes to show).
+  @Test
+  fun `A refresh a minute after the last one asks, however long the wallet read took`() =
+    coScenario { scope ->
+      m Given "a restricted account asked once, the wallet read taking 5 ms"
+      accountStatus.answer = PaEAccountStatus.RESTRICTED
+      signedIn = { now += 5; true }
+      val restriction = scope.restriction()
+      restriction.refresh()
+
+      m When "support lifts the ban and the screen's next tick comes exactly a minute later"
+      accountStatus.answer = PaEAccountStatus.NOT_RESTRICTED
+      now = REFRESH_INTERVAL_MS
+      restriction.refresh()
+
+      m Then "the backend is asked again and the account is open"
+      assertEquals(2, accountStatus.calls)
+      assertEquals(NOT_RESTRICTED, restriction.state.value)
+    }
+
   // --- AND-1008: why the account is on hold and until when (backend B1).
 
   @Test

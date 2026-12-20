@@ -165,10 +165,13 @@ class PaEAccountRestriction internal constructor(
     }
     refreshJob?.cancel()
     val request = ++latestRequest
+    // The minute counts from this call, not from after the wallet read: a screen that rechecks
+    // every minute would otherwise land just short of it and skip every other tick (AND-1008).
+    val askedAtMillis = nowMillis()
     refreshJob = scope.launch {
       // Signed out: nothing to ask, and nothing counted, so signing in asks at once.
       if (!signedIn() || request != latestRequest) return@launch
-      nextAskAtMillis = nowMillis() + REFRESH_INTERVAL_MS
+      nextAskAtMillis = askedAtMillis + REFRESH_INTERVAL_MS
       val answer = accountStatus.getStatus()
       if (request != latestRequest) return@launch
       when (answer.status) {
