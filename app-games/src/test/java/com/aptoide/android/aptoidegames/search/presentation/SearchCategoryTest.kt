@@ -367,6 +367,24 @@ internal class SearchCategoryTest {
   }
 
   @Test
+  fun `A genre of the new services is found by its slug, though its name has its half`() =
+    scenario {
+      m Given "genres named by the half of the catalog and the slug, as the new services list"
+      val genres = listOf(
+        Category(id = 1, name = "games/strategy", title = "Estrategia"),
+        Category(id = 2, name = "games/board", title = "Tabuleiro"),
+      )
+
+      m When "a search for the slug and one for a word of the table are matched"
+      val bySlug = categoryFor("strategy games", genres)
+      val byWord = categoryFor("chess", genres)
+
+      m Then "each means its genre, as when the name was the slug"
+      assertEquals(1L, bySlug?.id)
+      assertEquals(2L, byWord?.id)
+    }
+
+  @Test
   fun `The genre's page opened from the shortcut keeps the search`() = scenario {
     m Given "the route of the page of the genre opened from the shortcut"
     val route = searchCategoryRoute(named("racing"))

@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.search.presentation
 
 import cm.aptoide.pt.feature_categories.domain.Category
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
@@ -106,13 +107,14 @@ private fun termForms(term: String): List<String> {
 internal fun categoryFor(term: String, categories: List<Category>): Category? {
   val forms = termForms(term)
   if (forms.isEmpty() || categories.isEmpty()) return null
-  val named = categories.map { normalisedTerm(it.title) to normalisedTerm(it.name) }
+  // By the slug: the name of a genre of the new services starts with its parent
+  val named = categories.map { normalisedTerm(it.title) to normalisedTerm(categorySlug(it.name)) }
   forms.forEach { form ->
     val index = named.indexOfFirst { (title, name) -> title == form || name == form }
     if (index >= 0) return categories[index]
   }
   return forms.firstNotNullOfOrNull { form ->
-    GENRE_WORDS[form]?.let { name -> categories.firstOrNull { it.name == name } }
+    GENRE_WORDS[form]?.let { name -> categories.firstOrNull { categorySlug(it.name) == name } }
   }
 }
 

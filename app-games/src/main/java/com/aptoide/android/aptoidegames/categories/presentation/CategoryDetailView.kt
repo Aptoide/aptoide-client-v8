@@ -30,6 +30,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiStateProvider
 import cm.aptoide.pt.feature_apps.presentation.pagedCategoryApps
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListCard
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListPlan
@@ -184,7 +185,8 @@ internal fun CategoryAppsView(
     navigate(
       buildAppViewRoute(app)
         .withItemPosition(index)
-        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categoryName))
+        // By the slug, as what is installed from a category always named it
+        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categorySlug(categoryName)))
     )
   }
 

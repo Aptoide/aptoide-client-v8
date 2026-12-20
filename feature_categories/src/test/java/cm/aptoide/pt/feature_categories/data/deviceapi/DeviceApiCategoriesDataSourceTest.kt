@@ -20,7 +20,8 @@ import retrofit2.HttpException
 import retrofit2.Response
 
 // The device API answers with every category of the catalog at once, apps and games alike. A
-// category is browsed by its slug, so the slug is what has to end up as the category's name.
+// category is browsed by its half of the catalog and its slug, `games/sports`, so that is what
+// has to end up as the category's name: one slug can be listed under both halves.
 @ExperimentalCoroutinesApi
 internal class DeviceApiCategoriesDataSourceTest {
 
@@ -28,6 +29,13 @@ internal class DeviceApiCategoriesDataSourceTest {
     CategoryResponse(slug = "business", title = "Business", parent = "apps", appCount = 9),
     CategoryResponse(slug = "game_action", title = "Action", parent = "games", appCount = 5),
     CategoryResponse(slug = "game_puzzle", title = "Puzzle", parent = "games", appCount = 3),
+  )
+
+  // The same slug under the two halves of a catalog, as the service lists sports
+  private val sportsTwice = listOf(
+    CategoryResponse(slug = "sports", title = "Sports", parent = "applications", appCount = 30),
+    CategoryResponse(slug = "sports", title = "Sports games", parent = "games", appCount = 12),
+    CategoryResponse(slug = "action", title = "Action", parent = "games", appCount = 5),
   )
 
   @Test
@@ -39,7 +47,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "only those come back, in the order the service sent them"
-    assertEquals(listOf("game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(listOf("games/game_action", "games/game_puzzle"), categories.map { it.name })
   }
 
   @Test
@@ -51,7 +59,10 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.allCategories()
 
     m Then "apps and games come back alike, in the order the service sent them"
-    assertEquals(listOf("business", "game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(
+      listOf("business", "games/game_action", "games/game_puzzle"),
+      categories.map { it.name },
+    )
     assertEquals(listOf("Business", "Action", "Puzzle"), categories.map { it.title })
   }
 
@@ -72,7 +83,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.allCategories()
 
     m Then "both come back"
-    assertEquals(listOf("game_card", "tools"), categories.map { it.name })
+    assertEquals(listOf("games/game_card", "tools"), categories.map { it.name })
   }
 
   @Test
@@ -97,17 +108,18 @@ internal class DeviceApiCategoriesDataSourceTest {
     }
 
   @Test
-  fun `A category is named by its slug and titled as the service says`() = coScenario { scope ->
-    m Given "a catalog with the action category"
-    val dataSource = dataSource(FakeCategoriesService(all), scope)
+  fun `A category is named by its half and slug and titled as the service says`() =
+    coScenario { scope ->
+      m Given "a catalog with the action category"
+      val dataSource = dataSource(FakeCategoriesService(all), scope)
 
-    m When "the game categories are read"
-    val action = dataSource.categories(parent = "games").first()
+      m When "the game categories are read"
+      val action = dataSource.categories(parent = "games").first()
 
-    m Then "the slug is the name it is browsed by, and the title is what is shown"
-    assertEquals("game_action", action.name)
-    assertEquals("Action", action.title)
-  }
+      m Then "half and slug are the name it is browsed by, and the title is what is shown"
+      assertEquals("games/game_action", action.name)
+      assertEquals("Action", action.title)
+    }
 
   @Test
   fun `Categories get distinct ids`() = coScenario { scope ->
@@ -136,7 +148,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "the empty one is left out and the unknown one is kept"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
   }
 
   @Test
@@ -169,7 +181,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "only the plain one comes back, as slugs become urls and tags"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
   }
 
   @Test
@@ -187,7 +199,42 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "it comes back once, as rows key on it"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
+  }
+
+  @Test
+  fun `A slug listed under both halves of the catalog is two categories`() =
+    coScenario { scope ->
+      // As the catalogue lists sports: a bare slug asks the service for one of them only
+      m Given "a catalog listing sports under the applications and under the games"
+      val dataSource = dataSource(FakeCategoriesService(sportsTwice), scope)
+
+      m When "all the categories are read"
+      val categories = dataSource.allCategories()
+
+      m Then "both come back, each named by its half and its slug"
+      assertEquals(
+        listOf("applications/sports", "games/sports", "games/action"),
+        categories.map { it.name },
+      )
+      m And "each keeps its own title, parent and count"
+      assertEquals(listOf("Sports", "Sports games", "Action"), categories.map { it.title })
+      assertEquals(listOf("applications", "games", "games"), categories.map { it.parent })
+      assertEquals(listOf(30, 12, 5), categories.map { it.appCount })
+      m And "their ids differ, as lists key on them"
+      assertEquals(3, categories.map { it.id }.distinct().size)
+    }
+
+  @Test
+  fun `The categories of one half hold that half's slug alone`() = coScenario { scope ->
+    m Given "a catalog listing sports under the applications and under the games"
+    val dataSource = dataSource(FakeCategoriesService(sportsTwice), scope)
+
+    m When "the game categories are read"
+    val categories = dataSource.categories(parent = "games")
+
+    m Then "only the games' sports comes back, with the other game categories"
+    assertEquals(listOf("games/sports", "games/action"), categories.map { it.name })
   }
 
   @Test

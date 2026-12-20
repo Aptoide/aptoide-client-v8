@@ -5,6 +5,8 @@ import cm.aptoide.pt.device_api.catalog.CatalogParent
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_categories.domain.categorySlug
+import cm.aptoide.pt.feature_categories.domain.newServicesCategoryName
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -39,7 +41,7 @@ internal class PlayAppsListRepository @Inject constructor(
       ?: v7.getRecommended(path)
 
   override suspend fun getCategoryAppsList(categoryName: String): List<App> =
-    newServices.browse(category = categoryName, limit = CATEGORY_PAGE)
+    newServices.browse(category = categoryName.amongTheGames(), limit = CATEGORY_PAGE)
 
   override suspend fun getAppVersions(packageName: String): List<App> =
     v7.getAppVersions(packageName)
@@ -56,6 +58,16 @@ internal class PlayAppsListRepository @Inject constructor(
         sort = sort.toNewServicesSort(),
         limit = limit,
       )
+    }
+
+  // The build lists the games alone, so a category named without its parent, as an old route
+  // names it, is one of them. Asked for by the slug alone it could be an app category: the
+  // service reads `sports` as the applications' one
+  private fun String.amongTheGames(): String =
+    if (categorySlug(this) != this || this == CatalogParent.GAMES) {
+      this
+    } else {
+      newServicesCategoryName(slug = this, parent = CatalogParent.GAMES)
     }
 
   // The package of a path that names nothing but one. Anything more, such as the AppCoins

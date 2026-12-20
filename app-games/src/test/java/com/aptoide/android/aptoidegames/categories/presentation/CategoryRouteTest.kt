@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.categories.presentation
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.net.URLDecoder
 
 // The route a category is opened by, whatever the service calls it
 internal class CategoryRouteTest {
@@ -49,5 +50,31 @@ internal class CategoryRouteTest {
 
     m Then "the name is still its last segment"
     assertEquals("category/Games/a%2Fb%3Fc", route)
+  }
+
+  @Test
+  fun `A category named with its half travels whole and is read back as it was`() = scenario {
+    m Given "the games' sports, named by its half and its slug"
+
+    m When "its route is built and its name read back, as the navigation decodes it"
+    val route = buildCategoryDetailRoute(title = "Sports", name = "games/sports")
+    val read = route.removePrefix("category/Sports/").let { URLDecoder.decode(it, "UTF-8") }
+
+    m Then "the name is the route's last segment, and the same name once read"
+    assertEquals("category/Sports/games%2Fsports", route)
+    assertEquals("games/sports", read)
+  }
+
+  @Test
+  fun `A route built before the half joined the name still names the category`() = scenario {
+    m Given "a route kept from before, with the slug alone"
+    val route = "category/Sports/sports"
+
+    m When "the name is read back"
+    val read = URLDecoder.decode(route.substringAfterLast('/'), "UTF-8")
+
+    m Then "it is the slug, which the category is then asked for by"
+    assertEquals(buildCategoryDetailRoute(title = "Sports", name = "sports"), route)
+    assertEquals("sports", read)
   }
 }

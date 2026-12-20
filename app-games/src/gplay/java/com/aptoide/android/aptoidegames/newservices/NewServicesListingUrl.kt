@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.newservices
 
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource.Companion.SORT_DOWNLOADS
 import java.net.URLDecoder
+import java.net.URLEncoder
 
 /** A listing of the new services: the apps of [category], sorted by [sort]. */
 internal data class NewServicesListing(
@@ -18,7 +19,9 @@ internal data class NewServicesListing(
  *
  * It is written as path segments because shared code adds to the url it holds the same way,
  * appending a `limit` to see all of a bundle. The last of a repeated segment wins. It holds
- * `listApps/` because bundles only offer to see all of an url that does.
+ * `listApps/` because bundles only offer to see all of an url that does. A category named
+ * with its parent (`games/sports`) is written percent-encoded, so that its slash parts no
+ * segments.
  */
 internal object NewServicesListingUrl {
 
@@ -29,7 +32,7 @@ internal object NewServicesListingUrl {
 
   fun build(listing: NewServicesListing): String = buildString {
     append(PREFIX).append("listApps")
-    append("/$CATEGORY=").append(listing.category)
+    append("/$CATEGORY=").append(URLEncoder.encode(listing.category, Charsets.UTF_8.name()))
     append("/$SORT=").append(listing.sort)
     listing.limit?.let { append("/$LIMIT=").append(it) }
   }

@@ -65,14 +65,41 @@ internal class PlayAppsListRepositoryTest {
     val (repository, deviceApi, v7) = repository(scope)
 
     m When "its apps are read"
-    repository.getCategoryAppsList("game_puzzle")
+    repository.getCategoryAppsList("games/game_puzzle")
 
     m Then "a full page of it is asked for, by downloads"
     assertEquals(
-      listOf(ListingRequest(null, "game_puzzle", "downloads", limit = 50, refresh = null)),
+      listOf(ListingRequest(null, "games/game_puzzle", "downloads", limit = 50, refresh = null)),
       deviceApi.listings
     )
     assertTrue(v7.calls.isEmpty())
+  }
+
+  @Test
+  fun `A category named by its slug alone is asked for among the games`() =
+    coScenario { scope ->
+      // The build lists the games alone, and the bare slug of sports is the applications' one
+      m Given "a category named without its half, as an old route names it"
+      val (repository, deviceApi, _) = repository(scope)
+
+      m When "the apps of sports are read"
+      repository.getCategoryAppsList("sports")
+
+      m Then "the games' sports is asked for"
+      assertEquals(listOf<String?>("games/sports"), deviceApi.listings.map { it.category })
+    }
+
+  @Test
+  fun `The row of a genre asks for it among the games`() = coScenario { scope ->
+    m Given "the url of the home's row of the games' sports"
+    val (repository, deviceApi, _) = repository(scope)
+    val url = NewServicesListingUrl.build(NewServicesListing(category = "games/sports", limit = 9))
+
+    m When "its apps are read"
+    repository.getAppsList(url = url)
+
+    m Then "the games' sports is asked for"
+    assertEquals(listOf<String?>("games/sports"), deviceApi.listings.map { it.category })
   }
 
   @Test

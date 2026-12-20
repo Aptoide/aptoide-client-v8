@@ -51,6 +51,17 @@ internal class HomeAnalyticsTest {
   }
 
   @Test
+  fun `The chip of a genre named with its half is told by its slug, as before`() = scenario {
+    m Given "a user on Top Charts with the chips of the new services' genres"
+    m When "the chip of the games' action is picked, then the one of the whole chart"
+    analytics.sendTopChartsFilterClick("games/action", 1, onTopCharts)
+    analytics.sendTopChartsFilterClick("all", 0, onTopCharts)
+
+    m Then "the genre is told by its slug and the whole chart as it was"
+    assertEquals(listOf("action", "all"), firebase.events.map { it.second?.get("category") })
+  }
+
+  @Test
   fun `Bringing the installed apps back and leaving them out again are told apart`() = scenario {
     m Given "a chart with nine apps that are already on the phone"
     m When "the user asks to see them, then to hide them"

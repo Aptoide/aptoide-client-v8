@@ -8,6 +8,7 @@ import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiList
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -23,6 +24,11 @@ import javax.inject.Singleton
  *
  * Everything else is addressed the v7 way - an url of the v7 home, a list of packages, the
  * AppCoins charts - and is v7's until what addresses it moves.
+ *
+ * A category is asked for by the name it came with. The new services name theirs by parent
+ * and slug (`games/sports`), which is what they are asked for; a name without a parent, such
+ * as an old route's, is asked for as it is. v7 is given the slug alone, as it was before the
+ * parent joined the name.
  *
  * Nothing the new services answer is looked for in v7 afterwards.
  */
@@ -58,7 +64,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
     if (readsCategoriesFromV1()) {
       apps.browse(category = categoryName, limit = CATEGORY_PAGE)
     } else {
-      v7.getCategoryAppsList(categoryName)
+      v7.getCategoryAppsList(categorySlug(categoryName))
     }
 
   // Every page is asked for the way the first is: a cursor is only good for that
@@ -75,7 +81,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
     if (readsCategoriesFromV1()) {
       apps.browse(category = categoryName, sort = sort.toNewServicesSort(), limit = CATEGORY_PAGE)
     } else {
-      v7.getCategoryAppsList(categoryName, sort)
+      v7.getCategoryAppsList(categorySlug(categoryName), sort)
     }
 
   override suspend fun categoryAppsPager(categoryName: String, sort: String): Pager<App>? =
@@ -90,7 +96,7 @@ internal class SwitchedAppsListRepository @Inject constructor(
         )
       }
     } else {
-      v7.categoryAppsPager(categoryName, sort)
+      v7.categoryAppsPager(categorySlug(categoryName), sort)
     }
 
   override suspend fun getAppVersions(packageName: String): List<App> =

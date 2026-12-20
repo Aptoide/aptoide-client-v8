@@ -198,11 +198,11 @@ internal class DeviceApiHomeDataSourceTest {
     m When "the home is read"
     val row = dataSource(service, scope).home(refresh = false).single()
 
-    m Then "it is a categories row with that title and those categories, by slug"
+    m Then "it is a categories row with that title and those categories, by half and slug"
     assertEquals(Type.CATEGORIES, row.type)
     assertEquals("Browse", row.title)
     val categories = (row.content as BundleContent.Categories).categories
-    assertEquals(listOf("action", "puzzle"), categories.map { it.name })
+    assertEquals(listOf("games/action", "games/puzzle"), categories.map { it.name })
     assertEquals(listOf("Action", "Puzzle"), categories.map { it.title })
   }
 

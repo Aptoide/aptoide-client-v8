@@ -45,7 +45,10 @@ internal class SwitchedCategoriesRepositoryTest {
     val categories = world.repository.getCategoriesList(V7_URL)
 
     m Then "every one comes back, applications and games alike, in the service's order"
-    assertEquals(listOf("communication", "tools", "action"), categories.map { it.name })
+    assertEquals(
+      listOf("applications/communication", "applications/tools", "games/action"),
+      categories.map { it.name },
+    )
     assertEquals(listOf("Communication", "Tools", "Action"), categories.map { it.title })
     m And "they were read within the catalog of the build"
     assertEquals(listOf<String?>(null), world.service.variants)
@@ -68,7 +71,10 @@ internal class SwitchedCategoriesRepositoryTest {
 
       m Then "both are the new services' list, and v7 is not asked for either"
       assertEquals(screen.map { it.name }, row.map { it.name })
-      assertEquals(listOf("communication", "tools", "action"), row.map { it.name })
+      assertEquals(
+      listOf("applications/communication", "applications/tools", "games/action"),
+      row.map { it.name },
+    )
       assertTrue(world.v7.calls.isEmpty())
     }
 
@@ -109,7 +115,10 @@ internal class SwitchedCategoriesRepositoryTest {
     val categories = world.repository.getCategoriesList(V7_URL)
 
     m Then "the new services answer, asked within that catalog, and nothing is left out"
-    assertEquals(listOf("communication", "tools", "action"), categories.map { it.name })
+    assertEquals(
+      listOf("applications/communication", "applications/tools", "games/action"),
+      categories.map { it.name },
+    )
     assertEquals(listOf<String?>("aptoide-games"), world.service.variants)
     m And "v7 is not asked"
     assertTrue(world.v7.calls.isEmpty())
