@@ -41,9 +41,10 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
  * says where it is: the collection the row is the head of, or the listing a chart is. The
  * rest is shown on a screen titled as the row, so a row with no title offers none.
  *
- * A row of apps is drawn as the kind of its section draws it, a collection as a grid and a
- * chart as a carousel, unless [layouts] draws a row of its name another way: the way the
- * build's home of v7 draws the row of that name.
+ * A row of apps is drawn with the layout the curator sent with its section. One sent none,
+ * or one this build does not know, is drawn as the kind of its section draws it, a
+ * collection as a grid and a chart as a carousel, unless [layouts] draws a row of its name
+ * another way: the way the build's home of v7 draws the row of that name.
  *
  * A section that is the place of a row the app draws itself is that row, holding nothing:
  * the screen fills it, as it does on a home of v7. A row this build does not draw there is
@@ -71,7 +72,11 @@ private fun HomeSection.toBundle(
     val name = names.of(section.sectionSlug, "app_collection", place)
     row(
       name = name,
-      type = layouts.layoutOf(name, kindDefault = Type.APP_GRID),
+      type = layouts.layoutOf(
+        name = name,
+        kindDefault = Type.APP_GRID,
+        sent = HomeRowLayouts.sent(section.layout),
+      ),
       title = section.title,
       content = it,
       rest = section.collectionSlug?.let(DeviceApiList::Collection)
@@ -83,7 +88,11 @@ private fun HomeSection.toBundle(
     val name = names.of(section.sectionSlug, "top_chart", place)
     row(
       name = name,
-      type = layouts.layoutOf(name, kindDefault = Type.CAROUSEL),
+      type = layouts.layoutOf(
+        name = name,
+        kindDefault = Type.CAROUSEL,
+        sent = HomeRowLayouts.sent(section.layout),
+      ),
       title = section.title,
       content = it,
       rest = section.listing?.toList().takeIf { section.hasMore == true },
