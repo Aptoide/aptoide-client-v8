@@ -22,6 +22,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInReason
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInRewardRepository
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
@@ -44,6 +45,8 @@ import javax.inject.Inject
  * @param pickCredential shows Google's account picker and gives the chosen credential. A
  * parameter so tests can stand in for the picker (AND-1003): its request cannot be built on the
  * JVM.
+ * @param signInResult tells how each attempt ended, once (AND-1003); a parameter as in
+ * ExchangeByEmailViewModel, so tests can keep the results.
  */
 @HiltViewModel
 class GoogleSignInViewModel internal constructor(
@@ -59,7 +62,7 @@ class GoogleSignInViewModel internal constructor(
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
   private val integrityDays: PaEIntegrityDays,
-  private val paeAnalytics: PaEAnalytics,
+  private val signInResult: (PaESignInResult, PaESignInReason?, PaESignInSource) -> Unit,
 ) : ViewModel() {
 
   @Inject
@@ -92,13 +95,13 @@ class GoogleSignInViewModel internal constructor(
     signInRewardRepository = signInRewardRepository,
     accountRestriction = accountRestriction,
     integrityDays = integrityDays,
-    paeAnalytics = paeAnalytics,
+    signInResult = paeAnalytics::sendPaESignInResult,
   )
 
   private var googleIdTokenCredential: GoogleIdTokenCredential? = null
 
   // AND-1003: each attempt tells exactly one `pae_signin_result`, with where it started.
-  private val attempts = PaESignInAttempts(paeAnalytics::sendPaESignInResult)
+  private val attempts = PaESignInAttempts(signInResult)
 
   private val viewModelState = MutableStateFlow<GoogleSignInUiState>(GoogleSignInUiState.Idle)
 
