@@ -21,6 +21,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.ExchangeByEmailViewModel
@@ -37,6 +38,8 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import retrofit2.HttpException
@@ -112,6 +115,74 @@ internal class PaEUnitsViewModelsRefusalTest {
     m Then "it goes to Crashlytics as before, with the same error"
     assertEquals(listOf<Throwable>(failure), exceptionHandler.recorded)
     assertEquals("offline", (state as UnitsBalanceUiState.Error).message)
+  }
+
+  // AND-1007: the balance refused for a VPN says so, and Try again reloads it once the VPN is off.
+  @Test
+  fun `A balance refused for a VPN says so`() = coScenario {
+    m Given "the backend refusing the balance because of a VPN"
+    val refusal = httpError(403, "VPN_NOT_ALLOWED")
+
+    m When "the units balance loads"
+    val state = balance(refusal)
+
+    m Then "the error is the VPN one"
+    assertTrue((state as UnitsBalanceUiState.Error).vpn)
+  }
+
+  @Test
+  fun `A balance refused for another reason is not the VPN error`() = coScenario {
+    m Given "the backend refusing the balance for a restricted account"
+    val refusal = httpError(403, "ACCOUNT_RESTRICTED")
+
+    m When "the units balance loads"
+    val state = balance(refusal)
+
+    m Then "the error is not the VPN one"
+    assertFalse((state as UnitsBalanceUiState.Error).vpn)
+  }
+
+  @Test
+  fun `Try again reloads the balance only once the VPN is off`() = coScenario {
+    m Given "a balance refused for a VPN, and the VPN still on"
+    val repository = FailingWalletInfoRepository(httpError(403, "VPN_NOT_ALLOWED"))
+    var vpn = PaEVpnCheckResult.STILL_ON
+    val clicks = mutableListOf<PaEBlockedSurface>()
+    val viewModel = UnitsBalanceViewModel(
+      walletInfoRepository = repository,
+      walletCoreDataSource = WalletCoreDataSource(walletDataStore),
+      exceptionHandler = exceptionHandler,
+      vpnCheck = { vpn },
+      blockedClicked = { surface, _, _ -> clicks += surface },
+    )
+
+    m When "the user taps Try again with the VPN on"
+    repository.failure = IOException("should not be asked")
+    viewModel.tryAgainVpn()
+
+    m Then "the balance is not asked again"
+    assertTrue((viewModel.uiState.value as UnitsBalanceUiState.Error).vpn)
+    assertEquals(listOf(PaEBlockedSurface.REDEEM), clicks)
+    assertEquals(PaEVpnCheckResult.STILL_ON, viewModel.tryAgainState.value.lastResult)
+  }
+
+  @Test
+  fun `Try again with the VPN off reloads the balance`() = coScenario {
+    m Given "a balance refused for a VPN, and the VPN now off"
+    val repository = FailingWalletInfoRepository(httpError(403, "VPN_NOT_ALLOWED"))
+    val viewModel = UnitsBalanceViewModel(
+      walletInfoRepository = repository,
+      walletCoreDataSource = WalletCoreDataSource(walletDataStore),
+      exceptionHandler = exceptionHandler,
+      vpnCheck = { PaEVpnCheckResult.OFF },
+    )
+
+    m When "the user taps Try again"
+    repository.failure = IOException("offline")
+    viewModel.tryAgainVpn()
+
+    m Then "the balance is asked again"
+    assertEquals("offline", (viewModel.uiState.value as UnitsBalanceUiState.Error).message)
   }
 
   @Test
