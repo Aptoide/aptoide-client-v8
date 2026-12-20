@@ -54,7 +54,7 @@ fun rememberRewardsDestination(): String {
 
 /**
  * With the pae_rewards_nav_enabled switch on and Play & Earn shown, the Rewards route: the
- * destination of the bottom bar's Rewards item (AND-1010, plan section 3.6). Otherwise as before:
+ * destination of the bottom bar's Rewards item (AND-1010). Otherwise as before:
  * the Rewards home tab when the tab row shows it, else the Rewards route.
  */
 internal fun rewardsDestination(
@@ -94,7 +94,11 @@ private fun GamesScreenContent(
   initialHomeTabId: String? = null,
 ) {
   val (showHomeTabRow, tabs) = rememberHomeTabRowState()
-  var selectedTab by rememberSaveable(key = tabs.size.toString()) { mutableIntStateOf(0) }
+  // Keyed on the tabs themselves, not their count: the list can change once Play & Earn's
+  // visibility is known, and a list of the same size but other tabs must not keep the index.
+  var selectedTab by rememberSaveable(key = tabs.joinToString(",") { it.id }) {
+    mutableIntStateOf(0)
+  }
 
   LaunchedEffect(initialHomeTabId, tabs) {
     initialHomeTabId

@@ -75,8 +75,8 @@ fun BottomBarMenus.Icon(isSelected: Boolean) = when (this) {
   BottomBarMenus.GenieSearch -> getSearch(Palette.GreyLight).AsBottomBarIcon()
   BottomBarMenus.Rewards -> Box {
     getRewardsNavIcon(Palette.GreyLight).AsBottomBarIcon()
-    // The coin mark is always drawn (decision T17), where the Updates dot sits. Image, not Icon,
-    // so it keeps its own gold instead of the item's tint.
+    // The coin mark is always drawn, whatever the user's rewards, where the Updates dot sits.
+    // Image, not Icon, so it keeps its own gold instead of the item's tint.
     Image(
       imageVector = getSmallCoinIcon(),
       contentDescription = null,
@@ -86,7 +86,6 @@ fun BottomBarMenus.Icon(isSelected: Boolean) = when (this) {
         .align(Alignment.TopEnd)
     )
   }
-
   BottomBarMenus.Categories -> getCategories(Palette.GreyLight).AsBottomBarIcon()
   BottomBarMenus.Updates -> {
     val updatesUiState = rememberUpdates()
