@@ -16,10 +16,7 @@
   <string name="settings_general_title">General</string>
   <string name="settings_title">Setări</string>
   <string name="settings_support">Suport</string>
-  <string name="settings_feedback_button">Trimite feedback</string>
-  <string name="settings_feedback_title">Trimite feedback</string>
   <string name="settings_legal_title">Juridic</string>
-  <string name="settings_send_feedback_body">Spune-ne părerea ta despre Aptoide Games!\n\u2022 Ai vrea să vezi o funcție nouă?\n\u2022 Ce ar trebui să facem ca să devenim mai buni?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Descriere (min. 50 caractere)</string>
   <string name="settings_storage_title">Stocare</string>
   <string name="settings_storage_clear_cache_title">Golire cache</string>
@@ -166,7 +163,20 @@
   <string name="settings_auto_update_button">Actualizare automată jocuri</string>
   <string name="powered_by_title" comment="powered_by">Realizat de</string>
   <string name="contact_support_title" comment="contact_support">Contactează echipa de asistență</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Te rugăm să ne scrii toate detaliile:\n\u2022 Când a început problema\n\u2022 În ce joc faci achiziția\n\nDupă ce apeși pe Trimite, se va deschide aplicația de e-mail. Atașează o captură de ecran sau o înregistrare video cu problema!</string>
+  <string name="support_field_body">Spune-ne ce s-a întâmplat:\n\u2022 Despre ce aplicație sau joc este vorba?\n\u2022 Ce te așteptai să se întâmple și ce s-a întâmplat de fapt?\n\nDupă ce apeși pe Trimite, se va deschide aplicația de e-mail. Atașează o captură de ecran sau o înregistrare video cu problema!</string>
+  <string name="support_category_title">Categorie*</string>
+  <string name="support_category_placeholder">Selectează o categorie</string>
+  <string name="support_category_app_request_title">Solicitare aplicație</string>
+  <string name="support_category_app_request_body">Solicită o aplicație care nu este disponibilă în %1$s sau care este învechită</string>
+  <string name="support_category_aptoide_app_title">Aplicația %1$s</string>
+  <string name="support_category_aptoide_app_body">Probleme cu aplicația noastră %1$s pentru Android</string>
+  <string name="support_category_apps_support_title">Asistență aplicații</string>
+  <string name="support_category_apps_support_body">Probleme cu aplicațiile distribuite în magazinul %1$s</string>
+  <string name="support_category_account_delete_title">Ștergere cont</string>
+  <string name="support_category_account_delete_body">Solicitări de ștergere a contului</string>
+  <string name="support_category_play_and_earn_body">Probleme cu funcția Play &amp; Earn</string>
+  <string name="support_category_others_title">Altele</string>
+  <string name="support_category_others_body">Orice alt subiect despre care vrei să ne scrii</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Vrei să instalezi acest joc?</string>
   <string name="apkfy_whats_aptoide_games_title">Ce este Aptoide Games?</string>
   <string name="apkfy_install_body">Descarcă-ți jocul preferat și multe altele în Aptoide Games!</string>

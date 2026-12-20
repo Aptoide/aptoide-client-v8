@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">홈</string>
-  <string name="settings_send_feedback_body">Aptoide에 대해 어떻게 생각하시는지 알려주세요!\n\u2022 새로운 기능을 보고 싶으신가요?\n\u2022 우리가 어떻게 개선할 수 있다고 생각하십니까?</string>
   <string name="settings_clear_cache_title">Aptoide 저장 공간 삭제</string>
   <string name="error_install_permissions_body"><![CDATA[설정으로 이동하여 <1>Aptoide</1>에 앱 설치 권한을 부여하세요!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide란 무엇인가요?</string>

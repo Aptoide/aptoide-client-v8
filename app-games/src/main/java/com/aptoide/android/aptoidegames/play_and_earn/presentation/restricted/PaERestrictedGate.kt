@@ -72,6 +72,17 @@ fun paERestrictedGateStateOf(
 }
 
 /**
+ * Whether the account is restricted, for a surface that only reports it (the support form,
+ * AND-984): null while still being asked. Such a surface is not held for ever: once it has
+ * [waitedEnough] without an answer, the account counts as not restricted.
+ */
+fun PaERestrictedGateState.restrictedOrNull(waitedEnough: Boolean): Boolean? = when (this) {
+  PaERestrictedGateState.RESTRICTED -> true
+  PaERestrictedGateState.OPEN -> false
+  PaERestrictedGateState.LOADING -> if (waitedEnough) false else null
+}
+
+/**
  * While the restricted screen is shown, so that a lifted (or expired) ban lets the user back in
  * where they are: calls [refresh] each time the app comes to the front ([resumed] turns true),
  * and every [intervalMillis] while it stays there. [refresh] is throttled on its own.
