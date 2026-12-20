@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">您在 %2$s 中賺取了 %1$d UT</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 追蹤</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide 會計算您的應用程式內活動，以便將遊玩時間計入獎勵。關閉後，透過 Aptoide 遊玩時只會記錄遊戲本身確認的任務。</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d 單位</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d 單位 = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">距離獎勵還差 %1$s</string>
+  <string name="play_and_earn_hub_first_redeem_on">您的首個獎勵將於 %1$s 解鎖。</string>
+  <string name="play_and_earn_hub_redeem_button">兌換 %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">滿 %1$s 可兌換</string>
+  <string name="play_and_earn_hub_balance_failed">無法取得餘額</string>
+  <string name="play_and_earn_hub_sign_in_get_title">登入即可獲得 %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">登入即可開始賺取獎勵</string>
+  <string name="play_and_earn_hub_sign_in_body">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。%1$d 單位 = %2$s。</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。</string>
+  <string name="play_and_earn_hub_sign_in_button">使用 Google 登入</string>
+  <string name="play_and_earn_hub_how_install">從「獎勵」安裝遊戲</string>
+  <string name="play_and_earn_hub_how_missions">完成遊戲任務</string>
+  <string name="play_and_earn_hub_how_swap">用 %1$s 兌換 %2$s 代碼</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">用 %1$s 兌換 Robux 或 Free Fire 代碼</string>
+  <string name="play_and_earn_hub_earn_more_title">賺取更多</string>
+  <string name="play_and_earn_chip_earn">賺取 %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">賺取獎勵</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d 單位</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">價值 %1$s 的 %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！您的獎勵之旅即刻啟程 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">只要開啟幾項 Android 設定，獎勵就會開始入帳。</string>

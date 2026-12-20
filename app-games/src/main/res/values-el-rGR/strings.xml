@@ -519,6 +519,34 @@
   <string name="play_and_earn_mission_completed_notification_body">Κερδίσατε %1$d UT σε %2$s</string>
   <string name="settings_play_and_earn_tracking">Παρακολούθηση Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Το Aptoide μετρά τη δραστηριότητά σας μέσα στις εφαρμογές για να σας πιστώνει τον χρόνο παιχνιδιού. Όταν είναι απενεργοποιημένο, το παιχνίδι μέσω του Aptoide καταγράφει μόνο τις αποστολές που επιβεβαιώνει το ίδιο το παιχνίδι.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d μονάδα</item>
+    <item quantity="other">%1$d μονάδες</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">από %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d μονάδες = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Ακόμη %1$s για την ανταμοιβή σας</string>
+  <string name="play_and_earn_hub_first_redeem_on">Η πρώτη σας ανταμοιβή ξεκλειδώνει στις %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Εξαργύρωση %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Εξαργύρωση από %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Το υπόλοιπο δεν είναι διαθέσιμο</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Συνδεθείτε και κερδίστε %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>
+  <string name="play_and_earn_hub_sign_in_body">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire. %1$d μονάδες = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Σύνδεση με Google</string>
+  <string name="play_and_earn_hub_how_install">Εγκαταστήστε ένα παιχνίδι από τις Ανταμοιβές</string>
+  <string name="play_and_earn_hub_how_missions">Ολοκληρώστε τις αποστολές του</string>
+  <string name="play_and_earn_hub_how_swap">Ανταλλάξτε %1$s με κωδικό %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Ανταλλάξτε %1$s με κωδικό Robux ή Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Κερδίστε περισσότερα</string>
+  <string name="play_and_earn_chip_earn">Κερδίστε %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">Κερδίστε ανταμοιβές</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d ΜΟΝΑΔΑ</item>
+    <item quantity="other">+ %1$d ΜΟΝΑΔΕΣ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s σε %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Επιτυχία! Το ταξίδι σας προς τις ανταμοιβές ξεκινά τώρα 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Ξεκλειδώστε μερικές ρυθμίσεις του Android και οι ανταμοιβές σας αρχίζουν να έρχονται.</string>

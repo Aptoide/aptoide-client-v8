@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">Bạn đã kiếm được %1$d UT trong %2$s</string>
   <string name="settings_play_and_earn_tracking">Theo dõi Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide đo hoạt động trong ứng dụng của bạn để ghi nhận thời gian chơi cho bạn. Khi tắt, việc chơi qua Aptoide chỉ theo dõi những nhiệm vụ do chính trò chơi xác nhận.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d đơn vị</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">trên %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d đơn vị = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Còn %1$s nữa để nhận phần thưởng</string>
+  <string name="play_and_earn_hub_first_redeem_on">Phần thưởng đầu tiên của bạn sẽ mở khóa vào %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Đổi %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Đổi khi đạt %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Không thể hiển thị số dư</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Đăng nhập và nhận %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>
+  <string name="play_and_earn_hub_sign_in_body">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire. %1$d đơn vị = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Đăng nhập bằng Google</string>
+  <string name="play_and_earn_hub_how_install">Cài đặt một trò chơi từ Phần thưởng</string>
+  <string name="play_and_earn_hub_how_missions">Hoàn thành các nhiệm vụ của trò chơi</string>
+  <string name="play_and_earn_hub_how_swap">Đổi %1$s lấy mã trị giá %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Đổi %1$s lấy mã Robux hoặc Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Kiếm thêm</string>
+  <string name="play_and_earn_chip_earn">Kiếm %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">Kiếm phần thưởng</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ĐƠN VỊ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s bằng %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Thành công! Hành trình nhận thưởng của bạn bắt đầu ngay bây giờ 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Chỉ cần mở khóa vài cài đặt Android là phần thưởng của bạn bắt đầu đổ về.</string>

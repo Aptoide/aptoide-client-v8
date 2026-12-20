@@ -519,6 +519,34 @@
   <string name="play_and_earn_mission_completed_notification_body">Du hast %1$d UT in %2$s verdient</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn-Verfolgung</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide misst deine Aktivität in Apps, um dir die gespielte Zeit gutzuschreiben. Ist die Einstellung aus, werden beim Spielen über Aptoide nur die Missionen erfasst, die das Spiel selbst bestätigt.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d Einheit</item>
+    <item quantity="other">%1$d Einheiten</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">von %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d Einheiten = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Noch %1$s bis zu deiner Belohnung</string>
+  <string name="play_and_earn_hub_first_redeem_on">Deine erste Belohnung wird am %1$s freigeschaltet.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s einlösen</string>
+  <string name="play_and_earn_hub_redeem_at_button">Ab %1$s einlösen</string>
+  <string name="play_and_earn_hub_balance_failed">Guthaben nicht verfügbar</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Melde dich an und erhalte %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Melde dich an, um Belohnungen zu verdienen</string>
+  <string name="play_and_earn_hub_sign_in_body">Spiele, verdiene Einheiten und tausche sie gegen Robux- oder Free-Fire-Codes ein. %1$d Einheiten = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Spiele, verdiene Einheiten und tausche sie gegen Robux- oder Free-Fire-Codes ein.</string>
+  <string name="play_and_earn_hub_sign_in_button">Mit Google anmelden</string>
+  <string name="play_and_earn_hub_how_install">Installiere ein Spiel aus „Belohnungen“</string>
+  <string name="play_and_earn_hub_how_missions">Schließe seine Missionen ab</string>
+  <string name="play_and_earn_hub_how_swap">Tausche %1$s gegen einen %2$s-Code ein</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Tausche %1$s gegen einen Robux- oder Free-Fire-Code ein</string>
+  <string name="play_and_earn_hub_earn_more_title">Mehr verdienen</string>
+  <string name="play_and_earn_chip_earn">%1$s verdienen</string>
+  <string name="play_and_earn_chip_earn_rewards">Belohnungen verdienen</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d EINHEIT</item>
+    <item quantity="other">+ %1$d EINHEITEN</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s in %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Erfolg! Deine Belohnungsreise beginnt jetzt 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Nur ein paar Android-Einstellungen freischalten, und deine Belohnungen fließen.</string>

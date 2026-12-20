@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s에서 %1$d UT를 획득했습니다</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 추적</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide는 앱 내 활동을 측정하여 플레이한 시간만큼 보상을 적립해 드립니다. 꺼져 있으면 Aptoide를 통해 플레이할 때 게임이 직접 확인한 미션만 기록됩니다.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d 유닛</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d 유닛 = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">보상까지 %1$s 남음</string>
+  <string name="play_and_earn_hub_first_redeem_on">첫 보상은 %1$s에 잠금 해제됩니다.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s 사용</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s부터 사용 가능</string>
+  <string name="play_and_earn_hub_balance_failed">잔액을 확인할 수 없음</string>
+  <string name="play_and_earn_hub_sign_in_get_title">로그인하고 %1$s 받기</string>
+  <string name="play_and_earn_hub_sign_in_start_title">로그인하고 보상을 받으세요</string>
+  <string name="play_and_earn_hub_sign_in_body">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요. %1$d 유닛 = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요.</string>
+  <string name="play_and_earn_hub_sign_in_button">Google로 로그인</string>
+  <string name="play_and_earn_hub_how_install">보상 탭에서 게임 설치</string>
+  <string name="play_and_earn_hub_how_missions">게임 미션 완료</string>
+  <string name="play_and_earn_hub_how_swap">%1$s을(를) %2$s 코드로 교환</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s을(를) Robux 또는 Free Fire 코드로 교환</string>
+  <string name="play_and_earn_hub_earn_more_title">더 받기</string>
+  <string name="play_and_earn_chip_earn">%1$s 받기</string>
+  <string name="play_and_earn_chip_earn_rewards">보상 받기</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d 유닛</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">성공! 이제 보상의 여정이 시작됩니다 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Android 설정 몇 가지만 허용하면 보상이 쌓이기 시작합니다.</string>

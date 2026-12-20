@@ -519,6 +519,34 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s içinde %1$d UT kazandınız</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Takibi</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide, oynadığınız süreyi hesabınıza işlemek için uygulama içi etkinliğinizi ölçer. Kapalıyken, Aptoide üzerinden oynadığınızda yalnızca oyunun kendisinin onayladığı görevler takip edilir.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d birim</item>
+    <item quantity="other">%1$d birim</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d birim = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Ödülünüze %1$s kaldı</string>
+  <string name="play_and_earn_hub_first_redeem_on">İlk ödülünüzün kilidi %1$s tarihinde açılır.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s kullan</string>
+  <string name="play_and_earn_hub_redeem_at_button">Kullanım: %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Bakiye kullanılamıyor</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Giriş yapın ve %1$s kazanın</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Kazanmaya başlamak için giriş yapın</string>
+  <string name="play_and_earn_hub_sign_in_body">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin. %1$d birim = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin.</string>
+  <string name="play_and_earn_hub_sign_in_button">Google ile giriş yap</string>
+  <string name="play_and_earn_hub_how_install">Ödüller sekmesinden bir oyun yükleyin</string>
+  <string name="play_and_earn_hub_how_missions">Oyunun görevlerini tamamlayın</string>
+  <string name="play_and_earn_hub_how_swap">%1$s karşılığında %2$s değerinde kod alın</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s karşılığında Robux veya Free Fire kodu alın</string>
+  <string name="play_and_earn_hub_earn_more_title">Daha fazla kazanın</string>
+  <string name="play_and_earn_chip_earn">%1$s kazanın</string>
+  <string name="play_and_earn_chip_earn_rewards">Ödül kazanın</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d BİRİM</item>
+    <item quantity="other">+ %1$d BİRİM</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s olarak %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Başarılı! Ödül yolculuğunuz şimdi başlıyor 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Birkaç Android ayarının kilidini açın, ödülleriniz gelmeye başlasın.</string>

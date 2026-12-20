@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">คุณได้รับ %1$d UT ใน %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide วัดกิจกรรมในแอปของคุณเพื่อให้เครดิตตามเวลาที่เล่น เมื่อปิดอยู่ การเล่นผ่าน Aptoide จะติดตามเฉพาะภารกิจที่ตัวเกมยืนยันเท่านั้น</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d หน่วย</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">จาก %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d หน่วย = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">อีก %1$s จะได้รับรางวัล</string>
+  <string name="play_and_earn_hub_first_redeem_on">รางวัลแรกของคุณจะปลดล็อกเมื่อ %1$s</string>
+  <string name="play_and_earn_hub_redeem_button">แลก %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">แลกได้เมื่อครบ %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">ไม่สามารถแสดงยอดคงเหลือ</string>
+  <string name="play_and_earn_hub_sign_in_get_title">เข้าสู่ระบบและรับ %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">เข้าสู่ระบบเพื่อเริ่มรับรางวัล</string>
+  <string name="play_and_earn_hub_sign_in_body">เล่นเกม สะสมหน่วย แล้วแลกเป็นโค้ด Robux หรือ Free Fire %1$d หน่วย = %2$s</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">เล่นเกม สะสมหน่วย แล้วแลกเป็นโค้ด Robux หรือ Free Fire</string>
+  <string name="play_and_earn_hub_sign_in_button">เข้าสู่ระบบด้วย Google</string>
+  <string name="play_and_earn_hub_how_install">ติดตั้งเกมจากรางวัล</string>
+  <string name="play_and_earn_hub_how_missions">ทำภารกิจของเกมให้สำเร็จ</string>
+  <string name="play_and_earn_hub_how_swap">แลก %1$s เป็นโค้ดมูลค่า %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">แลก %1$s เป็นโค้ด Robux หรือ Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">รับเพิ่ม</string>
+  <string name="play_and_earn_chip_earn">รับ %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">รับรางวัล</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d หน่วย</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s เป็น %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">สำเร็จ! การเดินทางสู่รางวัลของคุณเริ่มต้นขึ้นแล้ว 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">ปลดล็อกการตั้งค่า Android เพียงไม่กี่รายการ แล้วรางวัลของคุณจะเริ่มเข้ามา</string>

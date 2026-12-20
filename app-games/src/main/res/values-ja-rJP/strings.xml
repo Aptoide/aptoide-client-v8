@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s で %1$d UT を獲得しました</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn トラッキング</string>
   <string name="settings_play_and_earn_tracking_description">Aptoideはアプリ内でのアクティビティを計測し、プレイ時間に応じて報酬を付与します。オフの場合、Aptoide経由でのプレイでは、ゲーム自体が確認したミッションのみが記録されます。</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d ユニット</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d ユニット = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">報酬まであと %1$s</string>
+  <string name="play_and_earn_hub_first_redeem_on">最初の報酬は %1$s に解放されます。</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s と交換</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s で交換</string>
+  <string name="play_and_earn_hub_balance_failed">残高を表示できません</string>
+  <string name="play_and_earn_hub_sign_in_get_title">ログインして %1$s を獲得</string>
+  <string name="play_and_earn_hub_sign_in_start_title">ログインして報酬を獲得しよう</string>
+  <string name="play_and_earn_hub_sign_in_body">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。%1$d ユニット = %2$s。</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。</string>
+  <string name="play_and_earn_hub_sign_in_button">Googleでログイン</string>
+  <string name="play_and_earn_hub_how_install">報酬タブからゲームをインストール</string>
+  <string name="play_and_earn_hub_how_missions">ゲームのミッションをクリア</string>
+  <string name="play_and_earn_hub_how_swap">%1$s を %2$s 分のコードと交換</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s を Robux または Free Fire のコードと交換</string>
+  <string name="play_and_earn_hub_earn_more_title">さらに獲得</string>
+  <string name="play_and_earn_chip_earn">%1$s 獲得</string>
+  <string name="play_and_earn_chip_earn_rewards">報酬を獲得</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ユニット</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s で %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！あなたの報酬の旅が今始まります 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Androidの設定をいくつか有効にするだけで、報酬の獲得が始まります。</string>

@@ -551,6 +551,38 @@
   <string name="play_and_earn_mission_completed_notification_body">Ви заробили %1$d UT у %2$s</string>
   <string name="settings_play_and_earn_tracking">Відстеження Play &amp; Earn </string>
   <string name="settings_play_and_earn_tracking_description">Aptoide вимірює вашу активність у застосунках, щоб зараховувати вам час гри. Якщо вимкнено, під час гри через Aptoide відстежуються лише місії, які підтверджує сама гра.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d одиниця</item>
+    <item quantity="few">%1$d одиниці</item>
+    <item quantity="many">%1$d одиниць</item>
+    <item quantity="other">%1$d одиниці</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">з %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d одиниць = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Ще %1$s до нагороди</string>
+  <string name="play_and_earn_hub_first_redeem_on">Перша нагорода стане доступною %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Обміняти %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Обмін від %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Баланс недоступний</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Увійдіть і отримайте %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Увійдіть, щоб почати заробляти</string>
+  <string name="play_and_earn_hub_sign_in_body">Грайте, заробляйте одиниці й обмінюйте їх на коди Robux або Free Fire. %1$d одиниць = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Грайте, заробляйте одиниці й обмінюйте їх на коди Robux або Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Увійти через Google</string>
+  <string name="play_and_earn_hub_how_install">Установіть гру з розділу «Нагороди»</string>
+  <string name="play_and_earn_hub_how_missions">Виконайте її місії</string>
+  <string name="play_and_earn_hub_how_swap">Обміняйте %1$s на код на %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Обміняйте %1$s на код Robux або Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Заробити більше</string>
+  <string name="play_and_earn_chip_earn">Заробити %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">Отримати нагороди</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d ОДИНИЦЯ</item>
+    <item quantity="few">+ %1$d ОДИНИЦІ</item>
+    <item quantity="many">+ %1$d ОДИНИЦЬ</item>
+    <item quantity="other">+ %1$d ОДИНИЦІ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s у %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Успіх! Ваша подорож до винагород починається зараз 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Розблокуйте кілька налаштувань Android, і винагороди почнуть надходити.</string>

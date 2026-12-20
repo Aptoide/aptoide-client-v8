@@ -503,6 +503,32 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s တွင် %1$d UT ရရှိခဲ့ပါသည်</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">ကစားချိန်အတွက် သင့်အား အမှတ်ပေးနိုင်ရန် Aptoide က အက်ပ်အတွင်း သင့်လုပ်ဆောင်ချက်ကို တိုင်းတာသည်။ ပိတ်ထားပါက Aptoide မှတစ်ဆင့် ကစားရာတွင် ဂိမ်းကိုယ်တိုင် အတည်ပြုသော မစ်ရှင်များကိုသာ မှတ်တမ်းတင်သည်။</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d ယူနစ်</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">%1$s အနက်</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d ယူနစ် = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">ဆုရရန် %1$s လိုသေးသည်</string>
+  <string name="play_and_earn_hub_first_redeem_on">သင်၏ ပထမဆုကို %1$s တွင် ဖွင့်ပေးပါမည်။</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s လဲယူပါ</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s တွင် လဲယူပါ</string>
+  <string name="play_and_earn_hub_balance_failed">လက်ကျန်ငွေ မရနိုင်ပါ</string>
+  <string name="play_and_earn_hub_sign_in_get_title">အကောင့်ဝင်ပြီး %1$s ရယူပါ</string>
+  <string name="play_and_earn_hub_sign_in_start_title">ရယူခြင်း စတင်ရန် အကောင့်ဝင်ပါ</string>
+  <string name="play_and_earn_hub_sign_in_body">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။ %1$d ယူနစ် = %2$s။</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။</string>
+  <string name="play_and_earn_hub_sign_in_button">Google ဖြင့် အကောင့်ဝင်မည်</string>
+  <string name="play_and_earn_hub_how_install">ဆုမ်ား မှ ဂိမ်းတစ်ခု ထည့်သွင်းပါ</string>
+  <string name="play_and_earn_hub_how_missions">၎င်း၏ မစ်ရှင်များကို ပြီးမြောက်အောင်လုပ်ပါ</string>
+  <string name="play_and_earn_hub_how_swap">%1$s ကို %2$s တန် ကုဒ်နှင့် လဲလှယ်ပါ</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s ကို Robux သို့မဟုတ် Free Fire ကုဒ်နှင့် လဲလှယ်ပါ</string>
+  <string name="play_and_earn_hub_earn_more_title">ပိုမိုရယူပါ</string>
+  <string name="play_and_earn_chip_earn">%1$s ရယူပါ</string>
+  <string name="play_and_earn_chip_earn_rewards">ဆုများ ရယူပါ</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ယူနစ်</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s ဖြင့် %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Android ချိန်ညှိမှု အနည်းငယ်ကို ဖွင့်လိုက်ရုံဖြင့် သင့်ဆုလာဘ်များ စတင်ရရှိပါမည်။</string>

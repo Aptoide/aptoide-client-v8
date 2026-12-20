@@ -519,6 +519,34 @@
   <string name="play_and_earn_mission_completed_notification_body">Szereztél %1$d UT-t ebben: %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn követés</string>
   <string name="settings_play_and_earn_tracking_description">Az Aptoide méri az alkalmazásokon belüli tevékenységét, hogy jóváírhassa a játékkal töltött időt. Kikapcsolt állapotban az Aptoide-on keresztüli játék során csak azokat a küldetéseket követi, amelyeket maga a játék igazol vissza.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d egység</item>
+    <item quantity="other">%1$d egység</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d egység = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Még %1$s a jutalmadig</string>
+  <string name="play_and_earn_hub_first_redeem_on">Az első jutalmad feloldásának időpontja: %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s beváltása</string>
+  <string name="play_and_earn_hub_redeem_at_button">Beváltás ennyitől: %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Az egyenleg nem érhető el</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Jelentkezz be, és szerezz %1$s jutalmat</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Jelentkezz be, hogy jutalmakat szerezz</string>
+  <string name="play_and_earn_hub_sign_in_body">Játssz, gyűjts egységeket, és váltsd be őket Robux- vagy Free Fire-kódokra. %1$d egység = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Játssz, gyűjts egységeket, és váltsd be őket Robux- vagy Free Fire-kódokra.</string>
+  <string name="play_and_earn_hub_sign_in_button">Bejelentkezés Google-fiókkal</string>
+  <string name="play_and_earn_hub_how_install">Telepíts egy játékot a Jutalmak lapról</string>
+  <string name="play_and_earn_hub_how_missions">Teljesítsd a küldetéseit</string>
+  <string name="play_and_earn_hub_how_swap">%1$s beváltása egy %2$s értékű kódra</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s beváltása Robux- vagy Free Fire-kódra</string>
+  <string name="play_and_earn_hub_earn_more_title">Szerezz többet</string>
+  <string name="play_and_earn_chip_earn">Szerezz: %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">Szerezz jutalmakat</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d EGYSÉG</item>
+    <item quantity="other">+ %1$d EGYSÉG</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s (%2$s)</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Siker! A jutalom utazásod most kezdődik 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Csak néhány Android-beállítást kell feloldania, és máris érkeznek a jutalmai.</string>
