@@ -29,20 +29,20 @@ fun SignInBonusNoticeSnack(
     viewModel.notice.collect { notice ->
       // Its own coroutine: the claim that told it is not held while the snack is shown.
       launch {
-        val retry = (notice as? SignInBonusNotice.Failed)?.reward
+        val failed = notice as? SignInBonusNotice.Failed
         val retried = showSnack(
           context.getString(signInBonusNoticeMessage(notice)),
-          retry?.let { context.getString(R.string.retry_button) },
+          failed?.let { context.getString(R.string.retry_button) },
           // Long enough to reach Retry.
-          if (retry != null) SnackbarDuration.Long else SnackbarDuration.Short,
+          if (failed != null) SnackbarDuration.Long else SnackbarDuration.Short,
         )
-        if (retry != null && retried) {
-          viewModel.claim(retry)
-          // The retry is a tap like the card's: its result is told by `pae_bonus_result`.
+        // The retry is a tap like the card's, told only when a request was sent: its result is
+        // told by `pae_bonus_result`.
+        if (failed != null && retried && viewModel.retry(failed)) {
           paeAnalytics.sendPaERewardClaimed(
             source = PaEAnalytics.SOURCE_BONUS_RETRY,
-            rewardType = retry.paERewardType,
-            units = retry.units,
+            rewardType = failed.reward.paERewardType,
+            units = failed.reward.units,
           )
         }
       }

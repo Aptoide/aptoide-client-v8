@@ -68,8 +68,12 @@ sealed interface SignInBonusNotice {
   /** Refused with no code, or one this app does not know: the offer stays. */
   data object NotAvailable : SignInBonusNotice
 
-  /** A network or server error: the offer stays, and [reward] can be claimed again at once. */
-  data class Failed(val reward: PendingPaEReward) : SignInBonusNotice
+  /**
+   * A network or server error: the offer stays, and [reward] can be claimed again at once with
+   * [SignInRewardRepository.retry], by the account it failed for ([generation]) only.
+   */
+  data class Failed(val reward: PendingPaEReward, internal val generation: Int) :
+    SignInBonusNotice
 }
 
 @Singleton
@@ -133,6 +137,10 @@ class SignInRewardRepository internal constructor(
   // Bumped when the account changes: a claim answered after that belongs to the last account.
   private val accountGeneration = AtomicInteger()
 
+  // The claim [claiming] stands for: an account change starts a new one, so a claim held for the
+  // last account neither blocks the next account's tap nor ends its progress (AND-1009).
+  private val currentClaim = AtomicInteger()
+
   init {
     refresh()
   }
@@ -162,6 +170,8 @@ class SignInRewardRepository internal constructor(
    */
   suspend fun accountChanged() {
     accountGeneration.incrementAndGet()
+    currentClaim.incrementAndGet()
+    _claiming.value = false
     softly("forget the sign-in bonus refusal", Unit) { bonusRefusal.clear() }
     refreshJob?.cancel()
     // The store is not asked again: a clear that failed must not hide the offer.
@@ -204,14 +214,25 @@ class SignInRewardRepository internal constructor(
     }
   }
 
-  fun claimReward(reward: PendingPaEReward) {
+  /** @return false when nothing was sent: a claim is already on its way. */
+  fun claimReward(reward: PendingPaEReward): Boolean {
     // One claim at a time (AND-964): a second tap while the first is answered sends nothing.
-    if (!_claiming.compareAndSet(expect = false, update = true)) return
+    if (!_claiming.compareAndSet(expect = false, update = true)) return false
     val generation = accountGeneration.get()
-    // Released on completion, even for a claim cancelled before it started.
+    val claimId = currentClaim.incrementAndGet()
+    // Released on completion, even for a claim cancelled before it started; not by a claim the
+    // account change already released.
     scope.launch { claim(reward, generation) }
-      .invokeOnCompletion { _claiming.value = false }
+      .invokeOnCompletion { if (currentClaim.get() == claimId) _claiming.value = false }
+    return true
   }
+
+  /**
+   * Retry on the snack of [failed] (AND-1009). @return false when nothing was sent: the account
+   * changed since (the snack outlived it) or a claim is already on its way.
+   */
+  fun retry(failed: SignInBonusNotice.Failed): Boolean =
+    failed.generation == accountGeneration.get() && claimReward(failed.reward)
 
   private suspend fun claim(reward: PendingPaEReward, generation: Int) {
     // A refused bonus is not asked for again while the refusal holds.
@@ -268,7 +289,7 @@ class SignInRewardRepository internal constructor(
       if (code != null || error is EventForbiddenException) {
         SignInBonusNotice.NotAvailable
       } else {
-        SignInBonusNotice.Failed(reward)
+        SignInBonusNotice.Failed(reward, generation)
       }
     )
   }

@@ -558,6 +558,54 @@ internal class GoogleSignInViewModelRefusalsTest {
   }
 
   @Test
+  fun `A second tap while the picker opens starts no second attempt`() = coScenario { scope ->
+    m Given "a sign-in whose account picker is opening"
+    var picks = 0
+    val viewModel = scope.viewModel(pickCredential = { picks++; awaitCancellation() })
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.HUB)
+
+    m When "the user taps sign in again"
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.HUB)
+
+    m Then "the picker was opened once"
+    assertEquals(1, picks)
+  }
+
+  @Test
+  fun `Signing in loads the new account's bonus, not the last one's`() = coScenario { scope ->
+    m Given "a bonus collected by the last account, and a new account signing in"
+    val rewards = scope.signInRewardRepository(bonusEvents, signInBonusRefusal)
+    rewards.claimReward((rewards.rewardState.value as RewardState.Unclaimed).reward)
+    assertEquals(RewardState.Claimed, rewards.rewardState.value)
+    authorization = Result.success(UserWalletData("0xother", "token", EMAIL))
+    val viewModel = scope.viewModel(rewards = rewards, pickCredential = pickerPicked)
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.HUB)
+
+    m When "the new account signs in"
+    viewModel.handleConsentResult(Activity.RESULT_OK) { authorized() }
+
+    m Then "the bonus is offered to it as the backend says"
+    assertTrue(rewards.rewardState.value is RewardState.Unclaimed)
+  }
+
+  @Test
+  fun `Signing out loads the bonus only once the wallet is cleared`() = coScenario { scope ->
+    m Given "a bonus collected by the account signing out"
+    val rewards = scope.signInRewardRepository(bonusEvents, signInBonusRefusal)
+    rewards.claimReward((rewards.rewardState.value as RewardState.Unclaimed).reward)
+    var stateWhenWalletCleared: RewardState? = null
+    onClearWallet = { stateWhenWalletCleared = rewards.rewardState.value }
+    val viewModel = scope.viewModel(rewards = rewards)
+
+    m When "the user signs out"
+    viewModel.signOut()
+
+    m Then "the bonus was untouched while the wallet was cleared, then loaded again"
+    assertEquals(RewardState.Claimed, stateWhenWalletCleared)
+    assertTrue(rewards.rewardState.value is RewardState.Unclaimed)
+  }
+
+  @Test
   fun `Each error reason has its sentence`() {
     assertEquals(
       R.string.play_and_earn_sign_in_error_no_account,

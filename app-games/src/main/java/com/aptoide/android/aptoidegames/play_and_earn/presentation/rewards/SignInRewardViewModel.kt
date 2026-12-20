@@ -32,6 +32,9 @@ class SignInRewardViewModel @Inject constructor(
     signInRewardRepository.claimReward(reward)
   }
 
+  /** @return true when the retry was sent (AND-1009). */
+  fun retry(failed: SignInBonusNotice.Failed): Boolean = signInRewardRepository.retry(failed)
+
   /** Retries the mission fetch if the reward state is still unresolved (no-op otherwise). */
   fun refresh() {
     signInRewardRepository.refresh()

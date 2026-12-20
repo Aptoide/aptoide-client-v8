@@ -110,7 +110,12 @@ class GoogleSignInViewModel internal constructor(
       viewModelState.value
     )
 
+  // True while Google's account picker is opening or shown: a second tap starts nothing.
+  private var picking = false
+
   fun signIn(activityContext: Context, source: PaESignInSource) {
+    if (picking) return
+    picking = true
     attempts.start(source)
     launchAuthentication(activityContext)
   }
@@ -137,6 +142,8 @@ class GoogleSignInViewModel internal constructor(
             GoogleSignInUiState.Error(outcome.reason)
           }
         )
+      } finally {
+        picking = false
       }
     }
   }
@@ -172,6 +179,8 @@ class GoogleSignInViewModel internal constructor(
               )
             )
           }
+          // Kept no longer than needed: the next sign-in picks its own.
+          pickedAccount = null
           // AND-951: and the restriction, once the new wallet is in place: the next screen asks
           // about the new account, not the last one.
           accountRestriction.forget()
@@ -239,6 +248,7 @@ class GoogleSignInViewModel internal constructor(
   }
 
   fun signOut() {
+    pickedAccount = null
     // AND-950: refusals belong to the account signing out.
     paESessionRefusals.clear()
     viewModelScope.launch {

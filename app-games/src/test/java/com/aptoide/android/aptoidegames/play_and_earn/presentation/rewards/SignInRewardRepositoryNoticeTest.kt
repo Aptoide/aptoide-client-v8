@@ -120,7 +120,7 @@ internal class SignInRewardRepositoryNoticeTest {
     repeat(2) { repository.claimReward(reward) }
 
     m Then "each time the failed snack offers a retry of that reward, and the offer stays"
-    assertEquals(List(2) { SignInBonusNotice.Failed(reward) }, notices)
+    assertEquals(List(2) { reward }, notices.map { (it as SignInBonusNotice.Failed).reward })
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
   }
 
@@ -133,9 +133,10 @@ internal class SignInRewardRepositoryNoticeTest {
     val failed = notices.single() as SignInBonusNotice.Failed
 
     m When "the user taps Retry, back online"
-    repository.claimReward(failed.reward)
+    val sent = repository.retry(failed)
 
     m Then "the bonus is collected"
+    assertTrue(sent)
     assertEquals(RewardState.Claimed, repository.rewardState.value)
     assertEquals(listOf(failed.reward), collected)
   }
@@ -189,5 +190,75 @@ internal class SignInRewardRepositoryNoticeTest {
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
     assertEquals(emptyList<PendingPaEReward>(), collected)
     assertEquals(emptyList<SignInBonusNotice>(), notices)
+  }
+
+  // ------------------------------------------------------------ review fixes (AND-1009)
+
+  @Test
+  fun `A Retry for the last account sends nothing`() = coScenario { scope ->
+    m Given "a claim that failed offline"
+    events.results += Result.failure<Unit>(IOException("offline"))
+    val repository = scope.repository()
+    repository.claimReward(repository.offered)
+    val failed = notices.single() as SignInBonusNotice.Failed
+
+    m When "the user signs out and taps Retry on the snack still shown"
+    repository.accountChanged()
+    val sent = repository.retry(failed)
+
+    m Then "no request was sent for the next account"
+    assertFalse(sent)
+    assertEquals(1, events.sent)
+  }
+
+  @Test
+  fun `A claim held for the last account does not block the next account`() =
+    coScenario { scope ->
+      m Given "a claim in flight for one account, whose answer is held"
+      val answer = CompletableDeferred<Unit>()
+      events.gate = answer
+      val repository = scope.repository()
+      repository.claimReward(repository.offered)
+
+      m When "another account signs in"
+      repository.accountChanged()
+
+      m Then "its card shows no progress, and its own tap is sent"
+      assertFalse(repository.claiming.value)
+      events.gate = null
+      assertTrue(repository.claimReward(repository.offered))
+      assertEquals(2, events.sent)
+      answer.complete(Unit)
+    }
+
+  @Test
+  fun `A refusal code the refusal snack does not tell says not available`() =
+    coScenario { scope ->
+      m Given "a bonus the backend refuses with too many attempts"
+      events.results += Result.failure<Unit>(
+        PaERefusalException(PaERefusal(PaERefusalCode.TOO_MANY_ATTEMPTS))
+      )
+      val repository = scope.repository()
+
+      m When "the user claims it"
+      repository.claimReward(repository.offered)
+
+      m Then "the not-available snack shows, and the offer stays"
+      assertEquals(listOf<SignInBonusNotice>(SignInBonusNotice.NotAvailable), notices)
+      assertEquals(emptyList<PaERefusalCode>(), refused)
+      assertTrue(repository.rewardState.value is RewardState.Unclaimed)
+    }
+
+  @Test
+  fun `Only a collected bonus asks the account status again`() = coScenario { scope ->
+    m Given "a bonus the backend granted before (409)"
+    events.results += Result.failure<Unit>(EventAlreadySubmittedException("409"))
+    val repository = scope.repository()
+
+    m When "the user claims it"
+    repository.claimReward(repository.offered)
+
+    m Then "the status was not asked"
+    assertEquals(0, accountStatus.asked)
   }
 }

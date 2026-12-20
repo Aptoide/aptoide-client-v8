@@ -20,7 +20,7 @@ internal class SignInBonusNoticeMessageTest {
     assertEquals(
       R.string.play_and_earn_bonus_failed,
       signInBonusNoticeMessage(
-        SignInBonusNotice.Failed(PendingPaEReward(PaERewardType.ROBUX, "$0.50", 100))
+        SignInBonusNotice.Failed(PendingPaEReward(PaERewardType.ROBUX, "$0.50", 100), 0)
       ),
     )
   }
