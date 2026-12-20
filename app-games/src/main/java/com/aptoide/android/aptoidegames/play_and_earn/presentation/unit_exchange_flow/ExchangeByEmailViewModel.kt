@@ -92,7 +92,8 @@ class ExchangeByEmailViewModel internal constructor(
   private val integrityTokens: PaEIntegrityTokens,
   private val exchangeResult: (success: Boolean, rewardType: PaERewardType, code: String) -> Unit,
   vpnCheck: PaEVpnCheck,
-  private val blockedClicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit = { _, _, _ -> },
+  private val blockedClicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit =
+    { _, _, _ -> },
   blockedRetryEnded: (PaEBlockedSurface, String?, PaEBlockedRetryResult) -> Unit = { _, _, _ -> },
 ) : ViewModel() {
 

@@ -17,8 +17,10 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgain
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -121,6 +123,8 @@ class SignInBonusTryAgainViewModel @Inject constructor(
         null -> null
       }
     }
+    // Not replayed: a snack shown once must not show again when the screen is rebuilt.
+    .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 0)
 
   fun tryAgain() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) {
     (signInRewardRepository.rewardState.value as? RewardState.Unclaimed)

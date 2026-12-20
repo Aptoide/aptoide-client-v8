@@ -27,7 +27,8 @@ private fun Context.openOwnPlayPage() {
   )
   for (page in pages) {
     try {
-      startActivity(Intent(Intent.ACTION_VIEW, page.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+      val intent = Intent(Intent.ACTION_VIEW, page.toUri())
+      startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
       return
     } catch (e: ActivityNotFoundException) {
       Timber.d("No app opens $page")

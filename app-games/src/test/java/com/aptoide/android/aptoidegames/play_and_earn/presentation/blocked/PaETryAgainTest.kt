@@ -7,6 +7,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedRetryResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -149,18 +150,50 @@ internal class PaETryAgainTest {
     val tryAgain = test.tryAgain()
     tryAgain.tryAgain(VPN) {}
 
-    m When "the user taps again at once, and again after 3 seconds"
+    m When "the user taps at once, just before 3 seconds, and at 3 seconds"
     tryAgain.tryAgain(VPN) {}
-    val restingRight = !tryAgain.state.value.enabled
-    test.advanceTimeBy(PaETryAgain.REST_MILLIS)
+    test.advanceTimeBy(2_999)
+    tryAgain.tryAgain(VPN) {}
+    val restingJustBefore = !tryAgain.state.value.enabled
+    test.advanceTimeBy(1)
     test.runCurrent()
     tryAgain.tryAgain(VPN) {}
 
-    m Then "the first extra tap is ignored, the later one checks again"
-    assertTrue(restingRight)
+    m Then "the taps inside the 3 seconds are ignored, the later one checks again"
+    assertTrue(restingJustBefore)
     assertEquals(2, checks)
     assertEquals(2, clicks.size)
     assertEquals(2, results.size)
+  }
+
+  @Test
+  fun `A fix that fails does not leave the button off`() = coScenario { test ->
+    m Given "the VPN off, and a fix that throws"
+    val scope = CoroutineScope(
+      UnconfinedTestDispatcher(test.testScheduler) + Job() + CoroutineExceptionHandler { _, _ -> }
+    ).also { scopes += it }
+    val tryAgain = PaETryAgain(scope, vpnCheck, SURFACE, { _, _, _ -> }, { _, _, _ -> })
+
+    m When "the user taps Try again"
+    tryAgain.tryAgain(VPN) { throw IllegalStateException("fix failed") }
+    test.runCurrent()
+
+    m Then "the button can be tapped again"
+    assertTrue(tryAgain.state.value.enabled)
+  }
+
+  @Test
+  fun `Leaving the screen forgets the last note`() = coScenario { test ->
+    m Given "a check that found the VPN still on"
+    next = PaEVpnCheckResult.STILL_ON
+    val tryAgain = test.tryAgain()
+    tryAgain.tryAgain(VPN) {}
+
+    m When "the screen forgets its note"
+    tryAgain.forgetNote()
+
+    m Then "no note is left to show"
+    assertEquals(null, tryAgain.state.value.lastResult)
   }
 
   @Test

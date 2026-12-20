@@ -70,11 +70,21 @@ class PaETryAgain(
       }
       ended(surface, code, result.toRetryResult())
       _state.update { PaETryAgainState(resting = true, lastResult = result) }
-      if (result == PaEVpnCheckResult.OFF) onOff()
-      delay(REST_MILLIS)
-      _state.update { it.copy(resting = false) }
+      try {
+        if (result == PaEVpnCheckResult.OFF) onOff()
+        delay(REST_MILLIS)
+      } finally {
+        // Also when the fix fails: the button must not stay off for the screen's life.
+        _state.update { it.copy(resting = false) }
+      }
     }
   }
+
+  /**
+   * Drops the last check's note, for a screen shown again later: "VPN still on" answers a tap,
+   * and must not greet a refusal nobody has tried yet.
+   */
+  fun forgetNote() = _state.update { it.copy(lastResult = null) }
 
   companion object {
     const val REST_MILLIS = 3_000L

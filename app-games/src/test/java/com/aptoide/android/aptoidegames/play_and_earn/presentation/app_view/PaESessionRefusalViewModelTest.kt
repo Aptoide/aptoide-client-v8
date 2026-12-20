@@ -29,6 +29,7 @@ internal class PaESessionRefusalViewModelTest {
 
   private val refusals = PaESessionRefusals()
   private val clicks = mutableListOf<PaEBlockedAction>()
+  private val codes = mutableListOf<String?>()
   private val results = mutableListOf<PaEBlockedRetryResult>()
 
   private fun viewModel(
@@ -38,7 +39,10 @@ internal class PaESessionRefusalViewModelTest {
     packageName = packageName,
     paESessionRefusals = refusals,
     vpnCheck = { vpn },
-    clicked = { _, _, action -> clicks += action },
+    clicked = { _, code, action ->
+      codes += code
+      clicks += action
+    },
     ended = { _, _, result -> results += result },
   )
 
@@ -156,6 +160,7 @@ internal class PaESessionRefusalViewModelTest {
     assertEquals(VPN_MESSAGE, viewModel.uiState.value)
     assertEquals(PaEVpnCheckResult.STILL_ON, viewModel.tryAgainState.value.lastResult)
     assertEquals(listOf(PaEBlockedAction.TRY_AGAIN), clicks)
+    assertEquals(listOf<String?>("VPN_NOT_ALLOWED"), codes)
     assertEquals(listOf(PaEBlockedRetryResult.STILL_BLOCKED), results)
   }
 

@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -29,6 +30,8 @@ fun PaERefusedView(
   val viewModel = paESessionRefusalViewModel(packageName)
   val message by viewModel.uiState.collectAsState()
   val tryAgain by viewModel.tryAgainState.collectAsState()
+  // The view model outlives this screen (one per game): leaving it forgets the last note.
+  DisposableEffect(viewModel) { onDispose { viewModel.screenLeft() } }
   val units = (rememberUnitsBalanceUiState() as? UnitsBalanceUiState.Idle)?.availableUnits
   val rewardsDestination = rememberRewardsDestination()
   val updateApp = rememberPaEUpdateApp(navigate)

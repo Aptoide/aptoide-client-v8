@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
@@ -16,6 +17,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
@@ -120,7 +122,11 @@ fun PaERestrictedHold(
     onSeeHistory?.let {
       Text(
         text = stringResource(R.string.play_and_earn_hold_see_history),
-        modifier = Modifier.clickable(role = Role.Button, onClick = it),
+        // A full touch target, the text centred in it.
+        modifier = Modifier
+          .clickable(role = Role.Button, onClick = it)
+          .heightIn(min = 48.dp)
+          .wrapContentHeight(),
         style = AGTypography.DescriptionGames,
         color = Palette.Primary,
         textDecoration = TextDecoration.Underline,

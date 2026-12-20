@@ -15,7 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -37,7 +40,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
  * @param units the balance, for "Your {n} units are safe."; null while not known, and the line
  * then says so without a number.
  * @param bodyArg the body's `%1$s`, for the texts that name the game.
- * @param tryAgain the state of the "Try again" check, when the action is [PaEBlockedAction.TRY_AGAIN].
+ * @param tryAgain the state of the "Try again" check, when the action is
+ *   [PaEBlockedAction.TRY_AGAIN].
  */
 @Composable
 fun PaEBlockedView(
@@ -83,6 +87,8 @@ fun PaEBlockedView(
     tryAgain?.lastResult?.noteText?.let {
       Text(
         text = stringResource(it),
+        // Read out when it appears: it is the only answer a tap gets.
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         style = AGTypography.DescriptionGames,
         color = Palette.AccentText,
         textAlign = TextAlign.Center,
@@ -107,7 +113,7 @@ internal fun Long.toPluralCount(): Int = coerceIn(0L, Int.MAX_VALUE.toLong()).to
 @Composable
 internal fun PaEBlockedLayout(
   title: String,
-  body: String,
+  body: String?,
   support: String?,
   modifier: Modifier = Modifier,
   content: @Composable ColumnScope.() -> Unit,
@@ -125,8 +131,14 @@ internal fun PaEBlockedLayout(
         .background(Palette.GreyDark, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
-      // Text, not an icon: no new drawable for one glyph, and TalkBack skips it.
-      Text(text = "!", style = AGTypography.Title, color = Palette.Yellow100)
+      // Text, not an icon: no new drawable for one glyph. Decoration only: TalkBack skips it.
+      // AccentText, not Yellow100: yellow as text must stay readable on Vanilla light's grey.
+      Text(
+        text = "!",
+        modifier = Modifier.clearAndSetSemantics {},
+        style = AGTypography.Title,
+        color = Palette.AccentText,
+      )
     }
     Text(
       text = title,
@@ -135,12 +147,14 @@ internal fun PaEBlockedLayout(
       color = Palette.White,
       textAlign = TextAlign.Center,
     )
-    Text(
-      text = body,
-      style = AGTypography.DescriptionGames,
-      color = Palette.White,
-      textAlign = TextAlign.Center,
-    )
+    body?.takeIf { it.isNotEmpty() }?.let {
+      Text(
+        text = it,
+        style = AGTypography.DescriptionGames,
+        color = Palette.White,
+        textAlign = TextAlign.Center,
+      )
+    }
     content()
     support?.let {
       Text(
@@ -171,7 +185,8 @@ private val PaEBlockedAction.buttonText: Int
     PaEBlockedAction.TRY_AGAIN -> R.string.play_and_earn_blocked_try_again_button
     PaEBlockedAction.OTHER_GAMES -> R.string.play_and_earn_blocked_other_games_button
     PaEBlockedAction.UPDATE -> R.string.play_and_earn_blocked_update_button
-    PaEBlockedAction.KEEP_EARNING -> R.string.play_and_earn_exchange_first_redeem_keep_earning_button
+    PaEBlockedAction.KEEP_EARNING ->
+      R.string.play_and_earn_exchange_first_redeem_keep_earning_button
   }
 
 private val PaEVpnCheckResult.noteText: Int?

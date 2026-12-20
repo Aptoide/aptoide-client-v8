@@ -257,7 +257,8 @@ private fun ExchangeErrorView(
       limitText = limitText,
       units = units,
       onWaitOver = onWaitOver,
-      onKeepEarning = onKeepEarning,
+      // Counted like the limit's: the wait is a redeem limit too (REDEEM_LIMIT).
+      onKeepEarning = { onLimitKeepEarning(kind) },
       contentColor = contentColor,
       modifier = modifier,
     )
@@ -306,7 +307,7 @@ private fun LimitErrorView(
   modifier: Modifier = Modifier,
 ) = PaEBlockedLayout(
   title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-  body = limitText.orEmpty(),
+  body = limitText,
   support = null,
   modifier = modifier.verticalScroll(rememberScrollState()),
 ) {

@@ -120,6 +120,9 @@ class PaESessionRefusalViewModel(
 
   fun tryAgain() = tryAgain.tryAgain(code.value?.name) { paESessionRefusals.clearVpn() }
 
+  /** The screen left: the next visit starts without the last check's note. */
+  fun screenLeft() = tryAgain.forgetNote()
+
   /** A tap on the message's other buttons, told as it happens; the screen navigates. */
   fun actionClicked(action: PaEBlockedAction) =
     clicked(PaEBlockedSurface.REWARDS_TAB, code.value?.name, action)
