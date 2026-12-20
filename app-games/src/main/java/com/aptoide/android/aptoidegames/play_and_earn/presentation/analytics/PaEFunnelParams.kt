@@ -7,7 +7,7 @@ import cm.aptoide.pt.play_and_earn.events.data.EventException
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutcome
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaEBonusEvents
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
