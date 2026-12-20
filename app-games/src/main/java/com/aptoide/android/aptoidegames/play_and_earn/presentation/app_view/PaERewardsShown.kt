@@ -6,6 +6,7 @@ import cm.aptoide.pt.campaigns.domain.PaERewardsState
 import cm.aptoide.pt.campaigns.domain.paeRewardsState
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.FUNNEL_UNKNOWN
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEStageParam
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.entryParam
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.mmpClickParam
 import java.util.concurrent.TimeUnit
@@ -18,6 +19,10 @@ import java.util.concurrent.TimeUnit
  * when it started none (the game was already on the phone, or came from elsewhere).
  * @param mmpClick what became of that install's MMP click: an outcome, `not_sent`, or `unknown`.
  * @param wait how long ago that install finished, as a bucket.
+ * @param stage the revamp's stage of the install (C2, AND-1003); [state] stays its
+ * [PaEStageParam.legacyState]. Null, and not sent, until C2 computes it.
+ * @param opened whether the game was opened from Play & Earn since its install; with [stage].
+ * @param waitHours whole hours since the install; with [stage], when the install time is known.
  */
 data class PaERewardsShown(
   val state: String,
@@ -25,6 +30,9 @@ data class PaERewardsShown(
   val entry: String,
   val mmpClick: String,
   val wait: String,
+  val stage: PaEStageParam? = null,
+  val opened: Boolean? = null,
+  val waitHours: Int? = null,
 )
 
 /**

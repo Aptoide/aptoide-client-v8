@@ -13,9 +13,10 @@ import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.campaigns.domain.tracking
 import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEForegroundService
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnSignInRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.buildPlayAndEarnSignInRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -181,7 +182,10 @@ fun rememberPaEPlayTap(
     remember(isSignedIn, navigate, packageName) {
       PaEPlayTap(
         isSignedIn = isSignedIn,
-        requestSignIn = navigate?.let { nav -> { nav(playAndEarnSignInRoute) } },
+        // A Play & Earn game's page: the install funnel's sign-in (AND-1003).
+        requestSignIn = navigate?.let { nav ->
+          { nav(buildPlayAndEarnSignInRoute(PaESignInSource.INSTALL)) }
+        },
         play = { open ->
           vm.play(
             packageName = packageName,

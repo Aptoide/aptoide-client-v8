@@ -27,6 +27,9 @@ fun GoogleSignInEventHandler(
       val authResult = Identity.getAuthorizationClient(context)
         .getAuthorizationResultFromIntent(activityResult.data)
       signInVM.handleAuthorizationResult(authResult)
+    } else {
+      // The consent screen was closed: told to the analytics only (AND-1003).
+      signInVM.handleAuthDeclined()
     }
   }
 

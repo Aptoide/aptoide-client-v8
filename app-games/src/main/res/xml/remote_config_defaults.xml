@@ -71,4 +71,25 @@
     <key>search_mrec_auto_refresh</key>
     <value>false</value>
   </entry>
+  <!-- Play & Earn revamp (AND-1003): kill switches and waits, see PaERevampFlags.kt. -->
+  <entry>
+    <key>pae_rewards_nav_enabled</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>pae_install_states_enabled</key>
+    <value>true</value>
+  </entry>
+  <entry>
+    <key>pae_confirm_wait_hours</key>
+    <value>24</value>
+  </entry>
+  <entry>
+    <key>pae_confirm_grace_minutes</key>
+    <value>60</value>
+  </entry>
+  <entry>
+    <key>pae_history_enabled</key>
+    <value>false</value>
+  </entry>
 </defaultsMap>

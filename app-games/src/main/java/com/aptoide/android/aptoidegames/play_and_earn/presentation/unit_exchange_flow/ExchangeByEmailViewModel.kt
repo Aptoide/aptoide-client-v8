@@ -18,6 +18,10 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegr
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.tokenForAccount
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.CODE_NONE
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.CODE_OTHER
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.paeErrorCode
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.toRedeemType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -80,6 +84,7 @@ class ExchangeByEmailViewModel internal constructor(
   private val deviceReport: PaEDeviceReport,
   private val walletAddress: suspend () -> String?,
   private val integrityTokens: PaEIntegrityTokens,
+  private val exchangeResult: (success: Boolean, rewardType: PaERewardType, code: String) -> Unit,
 ) : ViewModel() {
 
   @Inject
@@ -92,6 +97,7 @@ class ExchangeByEmailViewModel internal constructor(
     deviceReport: PaEDeviceReport,
     walletCoreDataSource: WalletCoreDataSource,
     integrityTokens: PaEIntegrityTokens,
+    analytics: PaEAnalytics,
   ) : this(
     exchangeUnitsUseCase = exchangeUnitsUseCase,
     exceptionHandler = exceptionHandler,
@@ -101,6 +107,7 @@ class ExchangeByEmailViewModel internal constructor(
     deviceReport = deviceReport,
     walletAddress = walletCoreDataSource::getCurrentWalletAddress,
     integrityTokens = integrityTokens,
+    exchangeResult = analytics::sendPaEExchangeResult,
   )
 
   private val _uiState = MutableStateFlow<ExchangeEmailUiState>(ExchangeEmailUiState.Idle)
@@ -139,6 +146,8 @@ class ExchangeByEmailViewModel internal constructor(
     } catch (e: IOException) {
       // The preferences could not be read or written: no id is safe to send.
       exceptionHandler.recordException(e)
+      // Nothing was sent: a failure on the phone, not the network's.
+      exchangeResult(false, rewardType, CODE_OTHER)
       _uiState.update { ExchangeEmailUiState.Error(ExchangeErrorKind.Generic) }
       return
     }
@@ -154,6 +163,8 @@ class ExchangeByEmailViewModel internal constructor(
         // The redeem went through: nothing after it may keep the screen from saying so.
         runCatchingAndRecord(exceptionHandler) { pendingRedeems.clear(requestId) }
         runCatchingAndRecord(exceptionHandler) { refreshWalletUnits() }
+        // AND-1003: told here, once per redeem; the screen drawn again does not tell it again.
+        exchangeResult(true, rewardType, CODE_NONE)
         _uiState.update { ExchangeEmailUiState.Success }
       },
       onFailure = { error ->
@@ -164,6 +175,7 @@ class ExchangeByEmailViewModel internal constructor(
         }
         val kind = refusal.toErrorKind()
         val retryAt = refusal?.retryAt?.takeIf { kind.hasEnd }
+        exchangeResult(false, rewardType, paeErrorCode(error))
         _uiState.update { ExchangeEmailUiState.Error(kind, retryAt) }
       }
     )

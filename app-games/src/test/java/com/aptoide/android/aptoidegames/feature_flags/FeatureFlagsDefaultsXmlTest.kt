@@ -27,6 +27,22 @@ class FeatureFlagsDefaultsXmlTest {
   }
 
   @Test
+  fun `The Play & Earn revamp switches ship with their safe values`() {
+    val xml = File(System.getProperty("user.dir"), "src/main/res/xml/remote_config_defaults.xml")
+      .readText()
+
+    val defaults = parse(xml)
+
+    // AND-1003: the bottom bar item and History stay off until their packages pass acceptance;
+    // the four install states are on; the waits are the plan's 24 hours and 60 minutes.
+    assertEquals("false", defaults.getString("pae_rewards_nav_enabled"))
+    assertEquals("true", defaults.getString("pae_install_states_enabled"))
+    assertEquals("24", defaults.getString("pae_confirm_wait_hours"))
+    assertEquals("60", defaults.getString("pae_confirm_grace_minutes"))
+    assertEquals("false", defaults.getString("pae_history_enabled"))
+  }
+
+  @Test
   fun `Entries without a key or a value are skipped`() {
     val defaults = parse(
       """

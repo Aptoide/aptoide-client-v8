@@ -1,5 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics
 
+import cm.aptoide.pt.campaigns.domain.PaEMissionType
+import cm.aptoide.pt.campaigns.domain.PaETracking
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_PACKAGE_NAME
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
@@ -81,10 +83,11 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  fun sendPaEGoogleLoginClick() {
+  /** The tap on "Sign in with Google"; `source` since AND-1003. */
+  fun sendPaEGoogleLoginClick(source: PaESignInSource) {
     genericAnalytics.logEvent(
       name = "pae_steps_glogin",
-      params = null
+      params = mapOfNonNull(P_SOURCE to source.param)
     )
   }
 
@@ -207,12 +210,17 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  fun sendPaEExchangeResult(success: Boolean, rewardType: PaERewardType) {
+  /**
+   * How a redeem ended. [code] (AND-1003) is `none` on success, else [paeErrorCode] of the
+   * failure; sent from the view model, once per redeem.
+   */
+  fun sendPaEExchangeResult(success: Boolean, rewardType: PaERewardType, code: String) {
     genericAnalytics.logEvent(
       name = "pae_exchange_result",
       params = mapOfNonNull(
         P_STATUS to if (success) STATUS_SUCCESS else STATUS_FAIL,
         P_REWARD_TYPE to rewardType.analyticsName,
+        P_CODE to paeResultCodeParam(code),
       )
     )
   }
@@ -294,6 +302,11 @@ class PaEAnalytics @Inject constructor(
         P_ENTRY to shown.entry,
         P_MMP_CLICK to shown.mmpClick,
         P_WAIT to shown.wait,
+        // AND-1003: the revamp's stage, beside the state the baseline reads; set from C2 on.
+        // Without a stage none of the three is sent, so the event stays as in 1.23.4.
+        P_STAGE to shown.stage?.param,
+        P_OPENED to shown.stage?.let { shown.opened?.yesNo() },
+        P_WAIT_HOURS to shown.stage?.let { shown.waitHours?.let(::waitHoursParam) },
       )
     )
   }
@@ -322,6 +335,199 @@ class PaEAnalytics @Inject constructor(
     genericAnalytics.logEvent(name = "pae_restricted_shown", params = null)
   }
 
+  /**
+   * The restricted screen with what is known of the restriction (C4b): its public reason, or
+   * `none`, and whether it is permanent.
+   */
+  fun sendPaERestrictedShown(reason: String?, permanent: Boolean) {
+    genericAnalytics.logEvent(
+      name = "pae_restricted_shown",
+      params = mapOfNonNull(
+        P_REASON to paeRestrictionReasonParam(reason),
+        P_PERMANENT to permanent.yesNo(),
+      )
+    )
+  }
+
+  // --- The revamp's funnel (AND-1003, plan section 4.2). Fired by the package that builds each
+  // surface; impressions through rememberShownOnce, results from the view model.
+
+  fun sendPaENavRewardsClick(signedIn: Boolean) {
+    genericAnalytics.logEvent(
+      name = "pae_nav_click_rewards",
+      params = mapOfNonNull(P_SIGNED_IN to signedIn.yesNo())
+    )
+  }
+
+  fun sendPaEHubShown(signedIn: Boolean, entry: PaEHubEntry) {
+    genericAnalytics.logEvent(
+      name = "pae_hub_shown",
+      params = mapOfNonNull(P_SIGNED_IN to signedIn.yesNo(), P_ENTRY to entry.param)
+    )
+  }
+
+  fun sendPaEActionBarGuestChipClick() {
+    genericAnalytics.logEvent(name = "pae_actionbar_click_guestchip", params = null)
+  }
+
+  fun sendPaEHubSignInClick() {
+    genericAnalytics.logEvent(name = "pae_hub_click_signin", params = null)
+  }
+
+  fun sendPaEHubRedeemClick(enabled: Boolean, blockedBy: PaERedeemBlockedBy) {
+    genericAnalytics.logEvent(
+      name = "pae_hub_click_redeem",
+      params = mapOfNonNull(P_ENABLED to enabled.yesNo(), P_BLOCKED_BY to blockedBy.param)
+    )
+  }
+
+  fun sendPaEHubHistoryClick() {
+    genericAnalytics.logEvent(name = "pae_hub_click_history", params = null)
+  }
+
+  /** @param earned and [redeemed]: how many rows of each, unknown (null) when it failed. */
+  fun sendPaEHistoryShown(result: PaEHistoryResult, earned: Int?, redeemed: Int?) {
+    genericAnalytics.logEvent(
+      name = "pae_history_shown",
+      params = mapOfNonNull(
+        P_RESULT to result.param,
+        P_EARNED to earned?.let(::countBucket),
+        P_REDEEMED to redeemed?.let(::countBucket),
+      )
+    )
+  }
+
+  /** @param reason null on success. */
+  fun sendPaESignInResult(
+    result: PaESignInResult,
+    reason: PaESignInReason?,
+    source: PaESignInSource,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_signin_result",
+      params = mapOfNonNull(
+        P_RESULT to result.param,
+        P_REASON to reason?.param,
+        P_SOURCE to source.param,
+      )
+    )
+  }
+
+  /** @param code `none`, or a word of [paeErrorCode]. */
+  fun sendPaEBonusResult(result: PaEBonusResult, code: String) {
+    genericAnalytics.logEvent(
+      name = "pae_bonus_result",
+      params = mapOfNonNull(P_RESULT to result.param, P_CODE to paeResultCodeParam(code))
+    )
+  }
+
+  fun sendPaEAppViewShown(
+    packageName: String,
+    installed: Boolean,
+    tracking: PaETracking?,
+    signedIn: Boolean,
+    hint: PaEAppViewHint,
+    newInstallsLine: Boolean,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_appview_shown",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_INSTALLED to installed.yesNo(),
+        P_TRACKING to (tracking?.name?.lowercase() ?: FUNNEL_UNKNOWN),
+        P_SIGNED_IN to signedIn.yesNo(),
+        P_HINT to hint.param,
+        P_NEW_INSTALLS_LINE to newInstallsLine.yesNo(),
+      )
+    )
+  }
+
+  fun sendPaEAppViewWhyClick(packageName: String) {
+    genericAnalytics.logEvent(
+      name = "pae_appview_click_why",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName)
+    )
+  }
+
+  fun sendPaEMissionDetailClick(missionType: PaEMissionType) {
+    genericAnalytics.logEvent(
+      name = "pae_mission_click_detail",
+      params = mapOfNonNull(P_MISSION_TYPE to missionType.name.lowercase())
+    )
+  }
+
+  /**
+   * The stage of an install changed (C2), once per change. [from] is null for the first stage
+   * computed; [waitHours] null when the install time is not known.
+   */
+  fun sendPaEInstallStageChanged(
+    packageName: String,
+    from: PaEStageParam?,
+    to: PaEStageParam,
+    opened: Boolean,
+    waitHours: Int?,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_install_stage_changed",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_FROM to (from?.param ?: CODE_NONE),
+        P_TO to to.param,
+        P_OPENED to opened.yesNo(),
+        P_WAIT_HOURS to waitHours?.let(::waitHoursParam),
+      )
+    )
+  }
+
+  fun sendPaEStateActionClick(packageName: String, stage: PaEStageParam, action: PaEStateAction) {
+    genericAnalytics.logEvent(
+      name = "pae_state_click_action",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_STAGE to stage.param,
+        P_ACTION to action.param,
+      )
+    )
+  }
+
+  fun sendPaEStateCheckResult(packageName: String, result: PaEStateCheckResult) {
+    genericAnalytics.logEvent(
+      name = "pae_state_check_result",
+      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_RESULT to result.param)
+    )
+  }
+
+  /** @param code the backend's code of the block, as it came: sent through [paeCodeParam]. */
+  fun sendPaEBlockedActionClick(
+    surface: PaEBlockedSurface,
+    code: String?,
+    action: PaEBlockedAction,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_blocked_click_action",
+      params = mapOfNonNull(
+        P_SURFACE to surface.param,
+        P_CODE to paeCodeParam(code),
+        P_ACTION to action.param,
+      )
+    )
+  }
+
+  fun sendPaEBlockedRetryResult(
+    surface: PaEBlockedSurface,
+    code: String?,
+    result: PaEBlockedRetryResult,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_blocked_retry_result",
+      params = mapOfNonNull(
+        P_SURFACE to surface.param,
+        P_CODE to paeCodeParam(code),
+        P_RESULT to result.param,
+      )
+    )
+  }
+
   companion object {
     const val SOURCE_APKFY = "apkfy"
     const val SOURCE_GAMES_FEED = "games_feed"
@@ -338,6 +544,26 @@ class PaEAnalytics @Inject constructor(
     private const val P_STATE = "state"
     private const val P_REASON = "reason"
     private const val P_WAIT = "wait"
+    private const val P_CODE = "code"
+    private const val P_STAGE = "stage"
+    private const val P_OPENED = "opened"
+    private const val P_WAIT_HOURS = "wait_hours"
+    private const val P_PERMANENT = "permanent"
+    private const val P_SIGNED_IN = "signed_in"
+    private const val P_ENABLED = "enabled"
+    private const val P_BLOCKED_BY = "blocked_by"
+    private const val P_RESULT = "result"
+    private const val P_EARNED = "earned"
+    private const val P_REDEEMED = "redeemed"
+    private const val P_INSTALLED = "installed"
+    private const val P_TRACKING = "tracking"
+    private const val P_HINT = "hint"
+    private const val P_NEW_INSTALLS_LINE = "new_installs_line"
+    private const val P_MISSION_TYPE = "mission_type"
+    private const val P_FROM = "from"
+    private const val P_TO = "to"
+    private const val P_ACTION = "action"
+    private const val P_SURFACE = "surface"
   }
 }
 

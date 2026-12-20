@@ -97,18 +97,12 @@ fun exchangeEmailScreen(
 
     var submittedEmail by rememberSaveable { mutableStateOf("") }
 
+    // The result is told by the view model (AND-1003), once per redeem: an effect here ran
+    // again for the same error each time the screen was drawn again, e.g. after a rotation.
     LaunchedEffect(uiState) {
-      when (uiState) {
-        ExchangeEmailUiState.Success -> {
-          paeAnalytics.sendPaEExchangeResult(success = true, rewardType = rewardType)
-          navigateToSuccess(rewardType, formattedAmount, submittedEmail)
-          viewModel.resetState()
-        }
-
-        is ExchangeEmailUiState.Error ->
-          paeAnalytics.sendPaEExchangeResult(success = false, rewardType = rewardType)
-
-        else -> Unit
+      if (uiState == ExchangeEmailUiState.Success) {
+        navigateToSuccess(rewardType, formattedAmount, submittedEmail)
+        viewModel.resetState()
       }
     }
 
