@@ -32,7 +32,6 @@ import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.previewAppsListIdleState
-import cm.aptoide.pt.feature_apps.presentation.rememberAppsByTag
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.randomBundle
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
@@ -70,7 +69,8 @@ fun CarouselLargeBundle(
   artLabel: @Composable BoxScope.(App) -> Unit = {},
   idleLine: (@Composable (App) -> Unit)? = null,
 ) {
-  val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
+  // The apps the row holds, on a home of the new services, else those read by its tag
+  val uiState = rememberBundleApps(bundle)
 
   RealCarouselLargeBundle(
     bundle = bundle,

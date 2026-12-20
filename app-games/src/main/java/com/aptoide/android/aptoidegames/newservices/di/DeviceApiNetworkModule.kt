@@ -27,6 +27,7 @@ import cm.aptoide.pt.feature_search.data.deviceapi.DeviceApiSuggestDataSource
 import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiAppUpdateDao
 import cm.aptoide.pt.feature_updates.data.deviceapi.DeviceApiUpdatesRepository
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.home.NAMED_ROW_LAYOUTS
 import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
 import dagger.Module
 import dagger.Provides
@@ -175,6 +176,8 @@ internal object DeviceApiNetworkModule {
     storeName = storeName,
     locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
+    // The rows the home of v7 of this brand draws its own way are drawn the same
+    layouts = NAMED_ROW_LAYOUTS,
   )
 
   // What the catalog of this build suggests for what is being typed

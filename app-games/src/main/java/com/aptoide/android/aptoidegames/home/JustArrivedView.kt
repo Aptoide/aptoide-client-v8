@@ -71,8 +71,9 @@ internal fun JustArrivedBundle(
     spaceBy = 32,
     modifier = modifier,
     artLabel = { app ->
-      val label = remember(app.releaseDate, now) {
-        newLabel(addedDaysAgo(app.releaseDate, now))
+      val added = app.addedDate()
+      val label = remember(added, now) {
+        newLabel(addedDaysAgo(added, now))
       }
       label?.let {
         NewLabelTag(

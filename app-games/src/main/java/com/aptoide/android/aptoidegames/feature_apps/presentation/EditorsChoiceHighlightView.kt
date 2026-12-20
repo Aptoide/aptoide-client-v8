@@ -73,7 +73,6 @@ import cm.aptoide.pt.extensions.PreviewLight
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.previewAppsListIdleState
-import cm.aptoide.pt.feature_apps.presentation.rememberAppsByTag
 import cm.aptoide.pt.feature_home.domain.Bundle
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.R
@@ -115,7 +114,8 @@ fun EditorsChoiceHighlightBundle(
   modifier: Modifier = Modifier,
   spaceBy: Int = 0,
 ) {
-  val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
+  // The apps the row holds, on a home of the new services, else those read by its tag
+  val uiState = rememberBundleApps(bundle)
   val state = viewModel<EditorsChoiceHighlightState>(key = "editorsChoiceHighlight/${bundle.tag}")
   val shown = state.shown
   val stopped = state.stopped

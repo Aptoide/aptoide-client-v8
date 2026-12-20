@@ -170,11 +170,17 @@ private fun GenreSelectorContent(
 ) {
   Column(modifier = if (apps.countsAsSeen()) modifier.then(seen) else modifier) {
     val selectedName = genreTitle(selected)
+    val seeAllTag = selected.genreSeeAllTag()
     BundleHeader(
       title = stringResource(R.string.home_genres_title),
       icon = null,
-      hasMoreAction = true,
-      onClick = rememberGenreSeeAll(row = selected, title = selectedName, navigate = navigate),
+      hasMoreAction = seeAllTag != null,
+      onClick = rememberGenreSeeAll(
+        row = selected,
+        seeAllTag = seeAllTag.orEmpty(),
+        title = selectedName,
+        navigate = navigate,
+      ),
     )
     GenreChips(genres = genres, selected = selected, onSelect = onSelect)
     // As tall as three lines whatever it holds, and as the tallest apps it has shown, which a
@@ -319,12 +325,13 @@ private fun GenreApps(
 }
 
 /**
- * Opens the whole list of [row], as "See All" of a row does: the row has no list of its own
- * for it, so the screen reads the row's own tag. It is told as a "See All" of the row.
+ * Opens the whole list of [row], as "See All" of a row does: the screen reads the list kept
+ * under [seeAllTag] (see [genreSeeAllTag]). It is told as a "See All" of the row.
  */
 @Composable
 private fun rememberGenreSeeAll(
   row: Bundle,
+  seeAllTag: String,
   title: String,
   navigate: (String) -> Unit,
 ): () -> Unit {
@@ -333,7 +340,7 @@ private fun rememberGenreSeeAll(
   return {
     bundleAnalytics.sendSeeAllClick(analyticsContext)
     navigate(
-      buildSeeMoreRoute(encode(title), row.tag)
+      buildSeeMoreRoute(encode(title), seeAllTag)
         .withBundleMeta(row.meta.copy(tag = "${row.tag}$MORE_SUFFIX"))
     )
   }
