@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -16,6 +15,14 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedRetryResult
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgain
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,66 +30,76 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-/** The text the game's Rewards tab shows instead of its missions after a refusal (AND-950). */
-data class PaERefusalMessage(
-  @StringRes val title: Int,
-  @StringRes val body: Int,
-)
-
 /**
- * Each refusal a session start can get has its own text; the others keep the generic error.
+ * What the game's Rewards tab says instead of its missions after a refusal (AND-950), and what
+ * the user can do about it (AND-1007). Every play-blocking refusal says the units are safe.
  *
- * ACCOUNT_RESTRICTED (AND-951): the tab shows the restricted screen instead, since that refusal
+ * ACCOUNT_RESTRICTED (AND-951): the tab shows the hold screen instead, since that refusal
  * restricts the account (PaEAccountRestriction). This text is only left for when the backend's
- * status has since said otherwise while the session refusal still holds: the same words as that
- * screen, not a generic error.
+ * status has since said otherwise while the session refusal still holds: the hold screen's
+ * words, not a generic error.
  */
-fun PaERefusal.toMessage(): PaERefusalMessage = when (code) {
-  PaERefusalCode.ACCOUNT_RESTRICTED -> PaERefusalMessage(
-    title = R.string.play_and_earn_exchange_error_restricted_title,
-    body = R.string.play_and_earn_exchange_error_restricted_body,
+fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
+  PaERefusalCode.ACCOUNT_RESTRICTED -> PaEBlockedMessage(
+    title = R.string.play_and_earn_hold_title,
+    body = R.string.play_and_earn_hold_generic_body,
+    support = R.string.play_and_earn_hold_support,
   )
 
-  PaERefusalCode.REGION_NOT_SUPPORTED -> PaERefusalMessage(
+  PaERefusalCode.REGION_NOT_SUPPORTED -> PaEBlockedMessage(
     title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_refused_region_body,
+    body = R.string.play_and_earn_blocked_region_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.OTHER_GAMES,
   )
 
-  PaERefusalCode.DEVICE_NOT_SUPPORTED -> PaERefusalMessage(
+  // P7: no Try again. The verdict comes from the integrity check at session start, which the
+  // phone cannot repeat on the spot.
+  PaERefusalCode.DEVICE_NOT_SUPPORTED -> PaEBlockedMessage(
     title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_refused_device_body,
+    body = R.string.play_and_earn_blocked_device_body,
+    unitsSafe = true,
+    support = R.string.play_and_earn_blocked_support_help,
   )
 
-  PaERefusalCode.UPDATE_REQUIRED -> PaERefusalMessage(
+  PaERefusalCode.UPDATE_REQUIRED -> PaEBlockedMessage(
     title = R.string.play_and_earn_refused_title,
     body = R.string.play_and_earn_refused_update_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.UPDATE,
   )
 
-  PaERefusalCode.VPN_NOT_ALLOWED -> PaERefusalMessage(
-    title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_refused_vpn_body,
-  )
+  PaERefusalCode.VPN_NOT_ALLOWED -> PaEBlockedMessage.Vpn
 
   PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT,
+  PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT,
   PaERefusalCode.REDEEM_LIMIT,
   PaERefusalCode.INSTALL_LIMIT,
   PaERefusalCode.TOO_MANY_ATTEMPTS,
   PaERefusalCode.REDEEM_IN_PROGRESS,
   PaERefusalCode.REDEEM_UNDER_REVIEW,
   PaERefusalCode.REDEEM_REQUEST_MISMATCH,
-  PaERefusalCode.REDEEM_OUTCOME_UNKNOWN -> PaERefusalMessage(
+  PaERefusalCode.REDEEM_OUTCOME_UNKNOWN -> PaEBlockedMessage(
     title = R.string.error_message_generic_title,
     body = R.string.error_message_generic_body,
   )
 }
 
-/** The refusal of [packageName]'s last session start, as a message; null when there is none. */
+/**
+ * The refusal of [packageName]'s last session start, as a message; null when there is none.
+ * "Try again" (AND-1007) asks the phone whether the VPN is still on and, once it is off, clears
+ * the VPN refusal so the missions show again. No request is sent: the next Play runs the
+ * backend's own check as always.
+ */
 class PaESessionRefusalViewModel(
   packageName: String,
-  paESessionRefusals: PaESessionRefusals,
+  private val paESessionRefusals: PaESessionRefusals,
+  vpnCheck: PaEVpnCheck,
+  private val clicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit,
+  ended: (PaEBlockedSurface, String?, PaEBlockedRetryResult) -> Unit,
 ) : ViewModel() {
 
-  val uiState: StateFlow<PaERefusalMessage?> = paESessionRefusals.observe(packageName)
+  val uiState: StateFlow<PaEBlockedMessage?> = paESessionRefusals.observe(packageName)
     .map { it?.toMessage() }
     .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -90,15 +107,33 @@ class PaESessionRefusalViewModel(
   val code: StateFlow<PaERefusalCode?> = paESessionRefusals.observe(packageName)
     .map { it?.code }
     .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+  private val tryAgain = PaETryAgain(
+    scope = viewModelScope,
+    vpnCheck = vpnCheck,
+    surface = PaEBlockedSurface.REWARDS_TAB,
+    clicked = clicked,
+    ended = ended,
+  )
+
+  val tryAgainState: StateFlow<PaETryAgainState> = tryAgain.state
+
+  fun tryAgain() = tryAgain.tryAgain(code.value?.name) { paESessionRefusals.clearVpn() }
+
+  /** A tap on the message's other buttons, told as it happens; the screen navigates. */
+  fun actionClicked(action: PaEBlockedAction) =
+    clicked(PaEBlockedSurface.REWARDS_TAB, code.value?.name, action)
 }
 
 @HiltViewModel
 class PaESessionRefusalsProvider @Inject constructor(
   val paESessionRefusals: PaESessionRefusals,
+  val vpnCheck: PaEVpnCheck,
+  val analytics: PaEAnalytics,
 ) : ViewModel()
 
 @Composable
-fun rememberPaESessionRefusal(packageName: String): PaERefusalMessage? = runPreviewable(
+fun rememberPaESessionRefusal(packageName: String): PaEBlockedMessage? = runPreviewable(
   preview = { null },
   real = {
     val uiState by paESessionRefusalViewModel(packageName).uiState.collectAsState()
@@ -117,7 +152,7 @@ fun rememberPaESessionRefusalCode(packageName: String): PaERefusalCode? = runPre
 )
 
 @Composable
-private fun paESessionRefusalViewModel(packageName: String): PaESessionRefusalViewModel {
+internal fun paESessionRefusalViewModel(packageName: String): PaESessionRefusalViewModel {
   val provider = hiltViewModel<PaESessionRefusalsProvider>()
   val vm: PaESessionRefusalViewModel = viewModel(
     viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
@@ -128,6 +163,9 @@ private fun paESessionRefusalViewModel(packageName: String): PaESessionRefusalVi
         return PaESessionRefusalViewModel(
           packageName = packageName,
           paESessionRefusals = provider.paESessionRefusals,
+          vpnCheck = provider.vpnCheck,
+          clicked = provider.analytics::sendPaEBlockedActionClick,
+          ended = provider.analytics::sendPaEBlockedRetryResult,
         ) as T
       }
     }

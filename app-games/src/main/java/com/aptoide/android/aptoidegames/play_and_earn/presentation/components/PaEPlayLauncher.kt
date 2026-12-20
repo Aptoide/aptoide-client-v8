@@ -13,6 +13,8 @@ import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.campaigns.domain.tracking
 import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEForegroundService
@@ -39,6 +41,12 @@ enum class PaEPlayMode {
 
   /** Sends the user to the permission screens instead of opening the game. */
   REQUEST_PERMISSIONS,
+
+  /**
+   * Only opens the game (AND-1007): the account is restricted, so the backend would refuse any
+   * session. A restricted account still plays every game; only its rewards are held.
+   */
+  OPEN_ONLY,
 }
 
 /**
@@ -61,9 +69,12 @@ class PaEPlayLauncher internal constructor(
   /** Read when the mode is picked, so a permission granted meanwhile counts. */
   private val hasUsagePermissions: () -> Boolean,
   private val canRequestPermissions: Boolean,
+  /** The account is restricted (AND-1007): no service starts, and no permission is asked. */
+  private val restricted: Boolean = false,
 ) {
 
   fun mode(): PaEPlayMode = when {
+    restricted -> PaEPlayMode.OPEN_ONLY
     !usageTrackingEnabled || !optedIn -> PaEPlayMode.STATUS
     tracking != PaETracking.APTOIDE -> PaEPlayMode.STATUS
     hasUsagePermissions() -> PaEPlayMode.TRACKING
@@ -90,6 +101,7 @@ class PaEPlayLauncher internal constructor(
     }
 
     PaEPlayMode.REQUEST_PERMISSIONS -> requestPermissions()
+    PaEPlayMode.OPEN_ONLY -> open()
   }
 }
 
@@ -124,6 +136,7 @@ class PaEPlayLauncherViewModel @Inject constructor(
   @ApplicationContext private val context: Context,
   private val playAndEarnManager: PlayAndEarnManager,
   private val missionsRepository: PaEMissionsRepository,
+  private val accountRestriction: PaEAccountRestriction,
 ) : ViewModel() {
 
   /** null until the first value arrives. */
@@ -152,6 +165,9 @@ class PaEPlayLauncherViewModel @Inject constructor(
         optedIn = playAndEarnManager.isUsageTrackingOptedIn().first(),
         hasUsagePermissions = playAndEarnManager::hasRequiredPermissions,
         canRequestPermissions = requestPermissions != null,
+        // What is known at the tap: a status not asked yet starts the session as before, and
+        // the backend's refusal then restricts the account as it always did.
+        restricted = accountRestriction.state.value == PaEAccountRestrictionState.RESTRICTED,
       ).launch(
         packageName = packageName,
         open = open,

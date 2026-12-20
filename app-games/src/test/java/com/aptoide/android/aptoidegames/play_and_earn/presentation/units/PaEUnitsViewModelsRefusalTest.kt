@@ -20,6 +20,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDa
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.ExchangeByEmailViewModel
@@ -155,6 +156,7 @@ internal class PaEUnitsViewModelsRefusalTest {
       deviceReport = PaEDeviceReport.None,
       walletCoreDataSource = WalletCoreDataSource(walletDataStore),
       integrityTokens = PaEIntegrityTokens.None,
+      vpnCheck = { PaEVpnCheckResult.OFF },
       analytics = silentPaEAnalytics(),
     )
     viewModel.exchange("user@example.com", PaERewardType.ROBUX)

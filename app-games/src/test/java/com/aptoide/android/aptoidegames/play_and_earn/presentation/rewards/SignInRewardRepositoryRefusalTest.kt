@@ -170,6 +170,23 @@ internal class SignInRewardRepositoryRefusalTest {
       assertEquals(RewardState.Claimed, repository.rewardState.value)
     }
 
+  // AND-1007: the network limit (B3) is told, and the bonus stays offered for another day.
+  @Test
+  fun `A network limit says why and keeps the bonus claimable, with nothing stored`() =
+    coScenario { scope ->
+      m Given "an offered bonus refused because too many were collected on the network"
+      val repository = scope.repository()
+      events.results += refusedFor(PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT)
+
+      m When "the user claims it"
+      repository.claimReward(repository.unclaimed.reward)
+
+      m Then "the limit was told, the offer stayed and nothing was stored"
+      assertTrue(repository.rewardState.value is RewardState.Unclaimed)
+      assertEquals(listOf(PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT), refusedEvents)
+      assertTrue(dataStore.data.first().asMap().isEmpty())
+    }
+
   @Test
   fun `A device limit is not offered again past 24 hours, nor after a restart`() =
     coScenario { scope ->

@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -162,9 +163,10 @@ internal class ExchangeErrorBodyTest {
           title = R.string.play_and_earn_exchange_error_being_checked_title,
           body = R.string.play_and_earn_exchange_error_being_checked_body,
         ),
+        // AND-1007: the hold screen's words.
         ExchangeErrorText(
-          title = R.string.play_and_earn_exchange_error_restricted_title,
-          body = R.string.play_and_earn_exchange_error_restricted_body,
+          title = R.string.play_and_earn_hold_title,
+          body = R.string.play_and_earn_hold_generic_body,
         ),
       ),
       texts
@@ -179,13 +181,46 @@ internal class ExchangeErrorBodyTest {
     m When "its fixed text is asked for"
     val text = exchangeFixedErrorText(kind)
 
-    m Then "it is the Play & Earn refusal title over the VPN message"
+    m Then "it is the Rewards tab's VPN title and message (AND-1007)"
     assertEquals(
       ExchangeErrorText(
-        title = R.string.play_and_earn_refused_title,
-        body = R.string.play_and_earn_refused_vpn_body,
+        title = R.string.play_and_earn_blocked_vpn_title,
+        body = R.string.play_and_earn_blocked_vpn_body,
       ),
       text
+    )
+  }
+
+  // AND-1007: say the units are safe, and what to do.
+  @Test
+  fun `The limits offer Keep earning and the VPN Try again`() = scenario {
+    m Given "every kind of redeem error"
+    val kinds = ExchangeErrorKind.entries
+
+    m When "each one's action is asked for"
+    val actions = kinds.associateWith { exchangeErrorAction(it) }.filterValues { it != null }
+
+    m Then "the two limits keep earning, the VPN tries again, the others have none of these"
+    assertEquals(
+      mapOf(
+        ExchangeErrorKind.Limit to PaEBlockedAction.KEEP_EARNING,
+        ExchangeErrorKind.TooManyAttempts to PaEBlockedAction.KEEP_EARNING,
+        ExchangeErrorKind.Vpn to PaEBlockedAction.TRY_AGAIN,
+      ),
+      actions
+    )
+  }
+
+  @Test
+  fun `The limits and the VPN say the units are safe`() = scenario {
+    m Given "every kind of redeem error"
+    m When "each one is asked whether it says the units are safe"
+    val safe = ExchangeErrorKind.entries.filter { exchangeErrorSaysUnitsSafe(it) }
+
+    m Then "the limits and the VPN do; nothing was deducted for any of them"
+    assertEquals(
+      listOf(ExchangeErrorKind.Limit, ExchangeErrorKind.TooManyAttempts, ExchangeErrorKind.Vpn),
+      safe
     )
   }
 

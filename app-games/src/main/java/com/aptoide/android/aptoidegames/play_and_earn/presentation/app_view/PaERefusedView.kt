@@ -1,66 +1,70 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
-import cm.aptoide.pt.extensions.PreviewDark
-import com.aptoide.android.aptoidegames.theme.AGTypography
+import cm.aptoide.pt.extensions.PreviewAll
+import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.rememberPaEUpdateApp
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
-import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
  * Replaces the missions on the game's Rewards tab when the backend refused its session
- * (AND-950): they would not count, and the message says why.
+ * (AND-950): they would not count. It says why, that the units are safe, and what to do
+ * (AND-1007): Try again for a VPN, other games for a country, the update for an old app.
  */
 @Composable
 fun PaERefusedView(
-  message: PaERefusalMessage,
+  packageName: String,
+  navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  Column(
-    modifier = modifier
-      .fillMaxWidth()
-      .padding(horizontal = 16.dp, vertical = 32.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(16.dp),
-  ) {
-    Text(
-      text = stringResource(message.title),
-      style = AGTypography.Title,
-      color = Palette.AccentText,
-      textAlign = TextAlign.Center,
-    )
-    Text(
-      text = stringResource(message.body),
-      style = AGTypography.DescriptionGames,
-      color = Palette.White,
-      textAlign = TextAlign.Center,
+  val viewModel = paESessionRefusalViewModel(packageName)
+  val message by viewModel.uiState.collectAsState()
+  val tryAgain by viewModel.tryAgainState.collectAsState()
+  val units = (rememberUnitsBalanceUiState() as? UnitsBalanceUiState.Idle)?.availableUnits
+  val rewardsDestination = rememberRewardsDestination()
+  val updateApp = rememberPaEUpdateApp(navigate)
+  message?.let {
+    PaEBlockedView(
+      message = it,
+      units = units,
+      tryAgain = tryAgain,
+      modifier = modifier,
+      onAction = { action ->
+        when (action) {
+          PaEBlockedAction.TRY_AGAIN -> viewModel.tryAgain()
+          PaEBlockedAction.OTHER_GAMES,
+          PaEBlockedAction.KEEP_EARNING -> {
+            viewModel.actionClicked(action)
+            navigate(rewardsDestination)
+          }
+
+          PaEBlockedAction.UPDATE -> {
+            viewModel.actionClicked(action)
+            updateApp()
+          }
+        }
+      },
     )
   }
 }
 
-@PreviewDark
+@PreviewAll
 @Composable
 private fun PaERefusedRegionPreview() {
   AptoideTheme {
-    PaERefusedView(PaERefusal(PaERefusalCode.REGION_NOT_SUPPORTED).toMessage())
-  }
-}
-
-@PreviewDark
-@Composable
-private fun PaERefusedAccountPreview() {
-  AptoideTheme {
-    PaERefusedView(PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED).toMessage())
+    PaEBlockedView(
+      message = PaERefusal(PaERefusalCode.REGION_NOT_SUPPORTED).toMessage(),
+      units = 310,
+      onAction = {},
+    )
   }
 }

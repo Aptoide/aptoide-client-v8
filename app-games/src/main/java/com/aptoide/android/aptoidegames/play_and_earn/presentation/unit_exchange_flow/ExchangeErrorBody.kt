@@ -2,6 +2,8 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import androidx.annotation.StringRes
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -71,15 +73,16 @@ data class ExchangeErrorText(
       body = R.string.play_and_earn_exchange_error_being_checked_body,
     )
 
+    // AND-1007: the hold screen's words.
     val Restricted = ExchangeErrorText(
-      title = R.string.play_and_earn_exchange_error_restricted_title,
-      body = R.string.play_and_earn_exchange_error_restricted_body,
+      title = R.string.play_and_earn_hold_title,
+      body = R.string.play_and_earn_hold_generic_body,
     )
 
-    // AND-964: the Rewards tab's words for the same refusal.
+    // AND-964: the Rewards tab's words for the same refusal (AND-1007: the revamp's).
     val Vpn = ExchangeErrorText(
-      title = R.string.play_and_earn_refused_title,
-      body = R.string.play_and_earn_refused_vpn_body,
+      title = PaEBlockedMessage.Vpn.title,
+      body = PaEBlockedMessage.Vpn.body,
     )
   }
 }
@@ -96,6 +99,38 @@ fun exchangeFixedErrorText(kind: ExchangeErrorKind): ExchangeErrorText? = when (
   ExchangeErrorKind.Limit,
   ExchangeErrorKind.FirstRedeemWait,
   ExchangeErrorKind.TooManyAttempts -> null
+}
+
+/**
+ * The button of a redeem error that is not a plain Retry (AND-1007): Keep earning under a limit,
+ * which no retry can help before it ends, and Try again for a VPN, which checks the phone
+ * before sending the redeem again. The first-redeem wait has its own (AND-982).
+ */
+fun exchangeErrorAction(kind: ExchangeErrorKind): PaEBlockedAction? = when (kind) {
+  ExchangeErrorKind.Limit,
+  ExchangeErrorKind.TooManyAttempts -> PaEBlockedAction.KEEP_EARNING
+
+  ExchangeErrorKind.Vpn -> PaEBlockedAction.TRY_AGAIN
+  ExchangeErrorKind.Generic,
+  ExchangeErrorKind.FirstRedeemWait,
+  ExchangeErrorKind.BeingChecked,
+  ExchangeErrorKind.Restricted -> null
+}
+
+/**
+ * Whether the error says "Your units are safe." (AND-1007): the refusals that come before
+ * anything is deducted. The others have their own words for the units (being checked, the
+ * hold) or none to give (a generic failure).
+ */
+fun exchangeErrorSaysUnitsSafe(kind: ExchangeErrorKind): Boolean = when (kind) {
+  ExchangeErrorKind.Limit,
+  ExchangeErrorKind.TooManyAttempts,
+  ExchangeErrorKind.Vpn -> true
+
+  ExchangeErrorKind.Generic,
+  ExchangeErrorKind.FirstRedeemWait,
+  ExchangeErrorKind.BeingChecked,
+  ExchangeErrorKind.Restricted -> false
 }
 
 /**

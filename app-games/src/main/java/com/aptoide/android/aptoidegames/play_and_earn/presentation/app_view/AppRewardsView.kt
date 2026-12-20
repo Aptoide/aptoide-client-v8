@@ -119,7 +119,7 @@ private fun AppRewardsContent(
 
   // AND-950: the backend refused the game's session, so its missions would not count.
   if (refusal != null) {
-    PaERefusedView(message = refusal)
+    PaERefusedView(packageName = packageName, navigate = navigate)
     return
   }
 
@@ -147,6 +147,7 @@ private fun AppRewardsContent(
           packageName = packageName,
           state = state,
           navigate = navigate,
+          reason = missionsState.paeMissions.attribution?.reason,
         )
       }
     }

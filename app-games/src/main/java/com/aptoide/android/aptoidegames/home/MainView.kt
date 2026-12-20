@@ -194,10 +194,8 @@ fun MainView(navController: NavHostController) {
           ClaimedRewardDialog(navigate = navController::navigateTo)
 
           SignInBonusRefusedSnack(
-            showSnack = {
-              coroutineScope.launch {
-                snackBarHostState.showSnackbar(message = it)
-              }
+            showSnack = { message, actionLabel ->
+              snackBarHostState.showSnackbar(message = message, actionLabel = actionLabel)
             }
           )
 

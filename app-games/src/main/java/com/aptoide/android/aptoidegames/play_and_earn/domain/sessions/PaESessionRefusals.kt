@@ -85,6 +85,15 @@ class PaESessionRefusals internal constructor(
   fun onSessionStarted(packageName: String) =
     state.update { State(everyGame = null, perGame = it.perGame - packageName) }
 
+  /**
+   * The phone no longer reports a VPN (AND-1007, checked on the phone by "Try again"): the VPN
+   * refusal goes, and with it the block on every game. Any other refusal stays; the backend
+   * still checks the VPN at the next session start.
+   */
+  fun clearVpn() = state.update {
+    if (it.everyGame?.refusal?.code?.waitsForTheUser == true) it.copy(everyGame = null) else it
+  }
+
   /** The tracking service stopped, or the account changed: start over. */
   fun clear() = state.update { State() }
 
