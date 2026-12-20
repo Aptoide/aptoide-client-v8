@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -307,7 +308,9 @@ private fun CheckpointItem(checkpoint: PaEMission) {
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           Text(
-            text = "+ ${checkpoint.units} UNITS",
+            text = pluralStringResource(
+              R.plurals.play_and_earn_plus_units, checkpoint.units, checkpoint.units
+            ),
             style = AGTypography.InputsS,
             color = Palette.SecondaryAccentText
           )
@@ -343,7 +346,9 @@ private fun CheckpointItem(checkpoint: PaEMission) {
             horizontalArrangement = Arrangement.End
           ) {
             Text(
-              text = "+ ${checkpoint.units} UNITS",
+              text = pluralStringResource(
+                R.plurals.play_and_earn_plus_units, checkpoint.units, checkpoint.units
+              ),
               style = AGTypography.InputsS,
               color = Palette.SecondaryAccentText
             )
@@ -485,7 +490,7 @@ private fun MissionReward(
     horizontalAlignment = Alignment.End
   ) {
     Text(
-      text = "+ $units UNITS",
+      text = pluralStringResource(R.plurals.play_and_earn_plus_units, units, units),
       style = AGTypography.InputsS,
       color = Palette.SecondaryAccentText
     )

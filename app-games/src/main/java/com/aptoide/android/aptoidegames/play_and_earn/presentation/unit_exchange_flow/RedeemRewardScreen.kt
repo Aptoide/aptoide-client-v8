@@ -312,7 +312,11 @@ private fun RedeemOfferCard(
       )
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
-          text = "$formattedRedeem in ${rewardType.exchangeDisplayName}",
+          text = stringResource(
+            R.string.play_and_earn_redeem_amount_in,
+            formattedRedeem,
+            rewardType.exchangeDisplayName,
+          ),
           style = AGTypography.SubHeadingM,
           color = Palette.White,
         )

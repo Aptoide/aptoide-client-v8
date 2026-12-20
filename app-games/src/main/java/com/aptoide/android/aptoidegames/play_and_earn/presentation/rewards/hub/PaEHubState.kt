@@ -18,7 +18,7 @@ import java.time.Instant
 /** "Redeem $5.00" when it can be pressed or waits for the first redeem; "Redeem at $5.00" below. */
 enum class PaERedeemLabel { REDEEM, REDEEM_AT }
 
-/** The balance card's Redeem button. [reward] is money with a rate, the threshold in units without. */
+/** The balance card's Redeem button. [reward]: money with a rate, else the threshold in units. */
 data class PaERedeemButton(
   val enabled: Boolean,
   val label: PaERedeemLabel,

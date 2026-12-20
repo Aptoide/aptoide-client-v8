@@ -1,0 +1,257 @@
+package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
+import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.design_system.PrimaryButton
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.formatLimitEnd
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.formatMoney
+import com.aptoide.android.aptoidegames.theme.AGTypography
+import com.aptoide.android.aptoidegames.theme.PaEStageCardShape
+import com.aptoide.android.aptoidegames.theme.Palette
+import java.math.BigDecimal
+import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
+
+/** A value as the hub says it: "$3.10", or "310 units". */
+@Composable
+fun PaEValue.text(): String = when (this) {
+  is PaEValue.Money -> formatMoney(amount)
+  is PaEValue.Units ->
+    pluralStringResource(R.plurals.play_and_earn_hub_units, units.toPluralCount(), units)
+}
+
+@Composable
+private fun PaEUnitsPerMoney.text(): String =
+  stringResource(R.string.play_and_earn_hub_units_per_money, units, money)
+
+/** The frame every top card of the hub is drawn in. */
+@Composable
+internal fun PaEHubCardFrame(
+  modifier: Modifier = Modifier,
+  content: @Composable ColumnScope.() -> Unit,
+) {
+  Column(
+    modifier = modifier
+      .padding(horizontal = 16.dp)
+      .fillMaxWidth()
+      .clip(PaEStageCardShape)
+      .background(Palette.GreyDark)
+      .padding(16.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+    content = content,
+  )
+}
+
+/**
+ * The hub's top card for a guest or a signed-in user (AND-1011).
+ *
+ * @param onRedeemClick told whether the button could be pressed, and what held it.
+ */
+@Composable
+fun PaEHubCardView(
+  card: PaEHubCard,
+  now: Instant,
+  onRetry: () -> Unit,
+  onRedeemClick: (enabled: Boolean, blockedBy: PaERedeemBlockedBy) -> Unit,
+  onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  when (card) {
+    is PaEHubCard.Guest -> PaESignInCardView(card, onSignInClick, modifier)
+    PaEHubCard.BalanceLoading -> PaEHubCardFrame(modifier) {
+      Box(
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = 120.dp),
+        contentAlignment = Alignment.Center,
+      ) {
+        CircularProgressIndicator(color = Palette.Primary)
+      }
+    }
+
+    PaEHubCard.BalanceFailed -> PaEHubCardFrame(modifier) {
+      Text(
+        text = stringResource(R.string.play_and_earn_hub_balance_failed),
+        style = AGTypography.InputsL,
+        color = Palette.White,
+      )
+      PrimaryButton(
+        onClick = onRetry,
+        modifier = Modifier.fillMaxWidth(),
+        title = stringResource(R.string.play_and_earn_blocked_try_again_button),
+      )
+    }
+
+    is PaEHubCard.Balance -> PaEBalanceCardView(card, now, onRedeemClick, modifier)
+  }
+}
+
+@Composable
+private fun PaEBalanceCardView(
+  card: PaEHubCard.Balance,
+  now: Instant,
+  onRedeemClick: (enabled: Boolean, blockedBy: PaERedeemBlockedBy) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  PaEHubCardFrame(modifier) {
+    Row(
+      verticalAlignment = Alignment.Bottom,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Text(text = card.headline.text(), style = AGTypography.Title, color = Palette.White)
+      Text(
+        text = stringResource(R.string.play_and_earn_hub_of_target, card.target.text()),
+        style = AGTypography.InputsM,
+        color = Palette.GreyLight,
+        modifier = Modifier.padding(bottom = 2.dp),
+      )
+    }
+    PaEProgressIndicator(progress = card.progress)
+    Text(
+      text = balanceDetails(card),
+      style = AGTypography.DescriptionGames,
+      color = Palette.GreyLight,
+    )
+    card.firstRedeemAt?.let { at ->
+      val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0]
+        ?: Locale.getDefault()
+      Text(
+        text = stringResource(
+          R.string.play_and_earn_hub_first_redeem_on,
+          formatLimitEnd(at, now, ZoneId.systemDefault(), locale, timeOnlyToday = false),
+        ),
+        style = AGTypography.DescriptionGames,
+        color = Palette.White,
+      )
+    }
+    val redeem = card.redeem
+    val title = when (redeem.label) {
+      PaERedeemLabel.REDEEM -> R.string.play_and_earn_hub_redeem_button
+      PaERedeemLabel.REDEEM_AT -> R.string.play_and_earn_hub_redeem_at_button
+    }
+    // A tap on the held button is told too (pae_hub_click_redeem enabled=no): the box takes the
+    // taps a disabled button leaves.
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .clickable(enabled = !redeem.enabled, role = Role.Button) {
+          onRedeemClick(false, redeem.blockedBy)
+        },
+    ) {
+      PrimaryButton(
+        onClick = { onRedeemClick(true, redeem.blockedBy) },
+        modifier = Modifier.fillMaxWidth(),
+        enabled = redeem.enabled,
+        title = stringResource(title, redeem.reward.text()),
+      )
+    }
+  }
+}
+
+/** "310 units · 100 units = $1 · $1.90 to your reward", each part only when there is one. */
+@Composable
+private fun balanceDetails(card: PaEHubCard.Balance): String = listOfNotNull(
+  // The headline says the units already when it is in units.
+  PaEValue.Units(card.units).takeIf { card.headline is PaEValue.Money }?.text(),
+  card.unitsPerMoney?.text(),
+  card.toGo?.let { stringResource(R.string.play_and_earn_hub_to_your_reward, it.text()) },
+).joinToString(separator = " · ")
+
+@Composable
+private fun PaESignInCardView(
+  card: PaEHubCard.Guest,
+  onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  PaEHubCardFrame(modifier) {
+    Text(
+      text = card.bonus
+        ?.let { stringResource(R.string.play_and_earn_hub_sign_in_get_title, it.text()) }
+        ?: stringResource(R.string.play_and_earn_hub_sign_in_start_title),
+      style = AGTypography.Title,
+      color = Palette.White,
+    )
+    Text(
+      text = card.unitsPerMoney
+        ?.let { stringResource(R.string.play_and_earn_hub_sign_in_body, it.units, it.money) }
+        ?: stringResource(R.string.play_and_earn_hub_sign_in_body_no_rate),
+      style = AGTypography.DescriptionGames,
+      color = Palette.GreyLight,
+    )
+    PrimaryButton(
+      onClick = onSignInClick,
+      modifier = Modifier.fillMaxWidth(),
+      title = stringResource(R.string.play_and_earn_hub_sign_in_button),
+    )
+  }
+}
+
+@Preview
+@Composable
+private fun PaEBalanceCardPreview() {
+  PaEHubCardView(
+    card = PaEHubCard.Balance(
+      headline = PaEValue.Money(BigDecimal("3.10")),
+      target = PaEValue.Money(BigDecimal("5.00")),
+      progress = 0.62f,
+      units = 310,
+      unitsPerMoney = PaEUnitsPerMoney(100, "$1"),
+      toGo = PaEValue.Money(BigDecimal("1.90")),
+      firstRedeemAt = Instant.now().plusSeconds(86_400),
+      redeem = PaERedeemButton(
+        enabled = false,
+        label = PaERedeemLabel.REDEEM_AT,
+        reward = PaEValue.Money(BigDecimal("5.00")),
+        blockedBy = PaERedeemBlockedBy.UNITS,
+      ),
+      nextChangeAt = null,
+    ),
+    now = Instant.now(),
+    onRetry = {},
+    onRedeemClick = { _, _ -> },
+    onSignInClick = {},
+  )
+}
+
+@Preview
+@Composable
+private fun PaESignInCardPreview() {
+  PaEHubCardView(
+    card = PaEHubCard.Guest(
+      bonus = PaEValue.Money(BigDecimal("0.50")),
+      unitsPerMoney = PaEUnitsPerMoney(100, "$1"),
+    ),
+    now = Instant.now(),
+    onRetry = {},
+    onRedeemClick = { _, _ -> },
+    onSignInClick = {},
+  )
+}

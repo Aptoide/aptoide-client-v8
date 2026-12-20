@@ -20,8 +20,9 @@ import com.aptoide.android.aptoidegames.editorial.rememberEditorialListState
 import com.aptoide.android.aptoidegames.feature_apps.presentation.BONUS_SORT
 import com.aptoide.android.aptoidegames.feature_apps.presentation.MoreBonusBundleView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PlayAndEarnRewardsScreen
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.rememberPaERewardsNavEnabled
 import com.aptoide.android.aptoidegames.play_and_earn.rememberShouldShowPlayAndEarn
 
@@ -55,7 +56,8 @@ fun rememberRewardsDestination(): String {
 /**
  * With the pae_rewards_nav_enabled switch on and Play & Earn shown, the Rewards route: the
  * destination of the bottom bar's Rewards item (AND-1010). Otherwise as before:
- * the Rewards home tab when the tab row shows it, else the Rewards route.
+ * the Rewards home tab when the tab row shows it, else the Rewards route. The route says it was
+ * reached by a link (AND-1011).
  */
 internal fun rewardsDestination(
   navEnabled: Boolean,
@@ -63,9 +65,9 @@ internal fun rewardsDestination(
   showHomeTabRow: Boolean,
   tabs: List<HomeTab>,
 ): String = when {
-  navEnabled && showPlayAndEarn -> playAndEarnRewardsRoute
+  navEnabled && showPlayAndEarn -> buildPlayAndEarnRewardsRoute(PaEHubEntry.LINK)
   showHomeTabRow && tabs.any { it is HomeTab.Rewards } -> buildGamesRoute(HomeTab.Rewards)
-  else -> playAndEarnRewardsRoute
+  else -> buildPlayAndEarnRewardsRoute(PaEHubEntry.LINK)
 }
 
 fun gamesScreen() = ScreenData(
@@ -154,7 +156,7 @@ private fun GamesScreenTabView(
 
       HomeTab.Categories -> CategoriesTabView(navigateTo)
 
-      HomeTab.Rewards -> PlayAndEarnRewardsScreen(navigateTo)
+      HomeTab.Rewards -> PlayAndEarnRewardsScreen(navigateTo, entry = PaEHubEntry.HOME_TAB)
     }
   }
 }

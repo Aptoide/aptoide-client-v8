@@ -68,7 +68,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaECard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESectionHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.animations.CurrentLevelAnimation
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.redeemRewardRoute
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -115,7 +116,7 @@ fun LevelUpScreen(
       gamificationStats = levelUpState.gamificationStats,
       levels = levelUpState.levels,
       onBackClick = navigateBack,
-      onPlayAndEarnCardClick = { navigate(playAndEarnRewardsRoute) },
+      onPlayAndEarnCardClick = { navigate(buildPlayAndEarnRewardsRoute(PaEHubEntry.LINK)) },
       onExchangeClick = {
         paeAnalytics.sendPaEExchangeNowClick()
         // The live redeem flow (AND-963), like the toolbar and the claimed-reward dialog.

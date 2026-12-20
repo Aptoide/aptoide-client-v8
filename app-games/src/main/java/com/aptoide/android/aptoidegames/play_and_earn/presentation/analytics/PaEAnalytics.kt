@@ -531,6 +531,7 @@ class PaEAnalytics @Inject constructor(
   companion object {
     const val SOURCE_APKFY = "apkfy"
     const val SOURCE_GAMES_FEED = "games_feed"
+    const val SOURCE_HUB = "hub"
 
     private const val STATUS_SUCCESS = "success"
     private const val STATUS_FAIL = "fail"

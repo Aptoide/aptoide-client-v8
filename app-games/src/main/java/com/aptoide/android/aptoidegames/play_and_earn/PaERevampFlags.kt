@@ -25,7 +25,7 @@ import javax.inject.Inject
 
 /** The Rewards item in the bottom bar, and the hub as its destination (C6, C7). */
 internal const val PAE_REWARDS_NAV_ENABLED_KEY = "pae_rewards_nav_enabled"
-internal const val PAE_REWARDS_NAV_ENABLED_DEFAULT = false
+internal const val PAE_REWARDS_NAV_ENABLED_DEFAULT = true
 
 /** The four install states of the Rewards tab; off is the "Rewards paused" view (C2). */
 internal const val PAE_INSTALL_STATES_ENABLED_KEY = "pae_install_states_enabled"

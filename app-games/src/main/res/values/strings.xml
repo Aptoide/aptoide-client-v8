@@ -463,8 +463,8 @@
   <string name="play_and_earn_start_earning_title">Start Earning</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Sign in so we know where to send your <1>%1$s</1>.]]></string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
-  <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
-  <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
+  <string name="play_and_earn_login_unlock_access_body">Sign in to unlock access to incredible prizes while you play!</string>
+  <string name="play_and_earn_install_sign_in_title">Sign in to start earning</string>
   <string name="play_and_earn_install_sign_in_body">To earn rewards with %1$s, log in with your Google account.</string>
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
@@ -563,7 +563,7 @@
   <string name="play_and_earn_permissions_open_settings_button">Open Android settings</string>
   <string name="play_and_earn_everyones_favourites_title">Everyone\'s favourites</string>
   <string name="play_and_earn_get_started_now_title">Get started now!</string>
-  <string name="play_and_earn_grant_permissions_body">Log in and grant permissions to unlock access to incredible prizes while you play!</string>
+  <string name="play_and_earn_grant_permissions_body">Sign in and grant permissions to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">Let\'s Go</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
@@ -571,7 +571,7 @@
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
   <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
   <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
-  <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
+  <string name="play_and_earn_challenge_completed_title">Mission completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
   <string name="play_and_earn_your_level_title">Your Level</string>
@@ -596,9 +596,38 @@
   <string name="play_and_earn_notification_recording_body">Your gameplay time is being counted towards your missions.</string>
   <string name="play_and_earn_notification_status_title">Play &amp; Earn is on</string>
   <string name="play_and_earn_notification_status_body">You\'ll get a notification when the game confirms a mission.</string>
-  <string name="play_and_earn_mission_completed_notification_body">You earned %1$d UT in %2$s</string>
+  <string name="play_and_earn_mission_completed_notification_body">You earned %1$d units in %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide measures your in-app activity to credit you for time played. When off, playing through Aptoide only tracks the missions the game itself confirms.</string>
+  <!-- Play and Earn - Rewards hub (AND-1011) -->
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d unit</item>
+    <item quantity="other">%1$d units</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">of %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d units = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">%1$s to your reward</string>
+  <string name="play_and_earn_hub_first_redeem_on">Your first reward unlocks on %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Redeem %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Redeem at %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Balance not available</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Sign in and get %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Sign in to start earning</string>
+  <string name="play_and_earn_hub_sign_in_body">Play games, earn units, and swap them for Robux or Free Fire codes. %1$d units = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Play games, earn units, and swap them for Robux or Free Fire codes.</string>
+  <string name="play_and_earn_hub_sign_in_button">Sign in with Google</string>
+  <string name="play_and_earn_hub_how_install">Install a game from Rewards</string>
+  <string name="play_and_earn_hub_how_missions">Complete its missions</string>
+  <string name="play_and_earn_hub_how_swap">Swap %1$s for a %2$s code</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Swap %1$s for a Robux or Free Fire code</string>
+  <string name="play_and_earn_hub_earn_more_title">Earn more</string>
+  <string name="play_and_earn_chip_earn">Earn %1$s</string>
+  <string name="play_and_earn_chip_earn_rewards">Earn rewards</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d UNIT</item>
+    <item quantity="other">+ %1$d UNITS</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s in %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_almost_ready_title">Almost ready to earn!</string>
