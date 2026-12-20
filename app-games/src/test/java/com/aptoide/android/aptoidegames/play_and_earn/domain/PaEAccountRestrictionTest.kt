@@ -445,7 +445,10 @@ internal class PaEAccountRestrictionTest {
 
     m Then "the restriction's reason and end are known"
     assertEquals(RESTRICTED, restriction.state.value)
-    assertEquals(PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false), restriction.info.value)
+    assertEquals(
+      PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false),
+      restriction.info.value
+    )
   }
 
   @Test
@@ -494,8 +497,31 @@ internal class PaEAccountRestrictionTest {
 
     m Then "the hold shows the refusal's reason and end until the backend answers"
     assertEquals(RESTRICTED, restriction.state.value)
-    assertEquals(PaERestrictionInfo(MULTIPLE_DEVICES, START.plus(ONE_DAY), false), restriction.info.value)
+    assertEquals(
+      PaERestrictionInfo(MULTIPLE_DEVICES, START.plus(ONE_DAY), false),
+      restriction.info.value
+    )
+
+    m And "once the backend answers, its word is the one kept: the status is the authority"
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
     pendingAnswer.complete(PaEAccountStatus.RESTRICTED)
+    assertEquals(PaERestrictionInfo(MANUAL, null, true), restriction.info.value)
+  }
+
+  @Test
+  fun `An end too far away to wait for is no crash`() = coScenario { scope ->
+    m Given "a restriction whose end is the largest time the backend could write"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info =
+      PaERestrictionInfo(MANUAL, Instant.parse("+999999999-12-31T23:59:59Z"), false)
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens"
+    restriction.refresh()
+
+    m Then "the account is restricted with that end, and nothing crashed"
+    assertEquals(RESTRICTED, restriction.state.value)
+    assertEquals(accountStatus.info, restriction.info.value)
   }
 
   @Test

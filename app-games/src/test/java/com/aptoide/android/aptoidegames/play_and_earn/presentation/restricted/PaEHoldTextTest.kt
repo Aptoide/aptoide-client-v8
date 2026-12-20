@@ -117,7 +117,8 @@ internal class PaEHoldTextTest {
     private val ONE_DAY: Duration = Duration.ofDays(1)
 
     private val SENTENCES = mapOf(
-      PaERestrictionReason.MULTIPLE_ACCOUNTS to R.string.play_and_earn_hold_reason_multiple_accounts,
+      PaERestrictionReason.MULTIPLE_ACCOUNTS to
+        R.string.play_and_earn_hold_reason_multiple_accounts,
       PaERestrictionReason.MULTIPLE_DEVICES to R.string.play_and_earn_hold_reason_multiple_devices,
       PaERestrictionReason.COUNTRY_CHANGES to R.string.play_and_earn_hold_reason_country_changes,
       PaERestrictionReason.ANONYMOUS_NETWORK to

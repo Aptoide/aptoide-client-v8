@@ -422,7 +422,7 @@
   <string name="play_and_earn_hold_reason_multiple_accounts">ਇਸ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਤੋਂ ਵੱਧ ਖਾਤੇ ਮਿਲੇ ਹਨ। Play &amp; Earn ਵਿੱਚ ਹਰ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਖਾਤੇ ਦੀ ਇਜਾਜ਼ਤ ਹੈ।</string>
   <string name="play_and_earn_hold_reason_multiple_devices">ਇਹ ਖਾਤਾ ਬਹੁਤ ਸਾਰੇ ਫ਼ੋਨਾਂ ’ਤੇ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
   <string name="play_and_earn_hold_reason_country_changes">ਇਹ ਖਾਤਾ ਥੋੜ੍ਹੇ ਸਮੇਂ ਵਿੱਚ ਕਈ ਦੇਸ਼ਾਂ ਤੋਂ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
-  <string name="play_and_earn_hold_reason_anonymous_network">ਤੁਹਾਡੀ ਟਿਕਾਣਾ ਲੁਕਾਉਣ ਵਾਲਾ ਕਨੈਕਸ਼ਨ ਮਿਲਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਲੁਕਾਉਣ ਵਾਲਾ ਕਨੈਕਸ਼ਨ ਮਿਲਿਆ ਹੈ।</string>
   <string name="play_and_earn_hold_reason_manual">ਸਾਡੀ ਟੀਮ ਨੇ ਇਸ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾਈ ਹੈ।</string>
   <string name="play_and_earn_hold_until">%1$s ਤੱਕ</string>
   <string name="play_and_earn_hold_permanent">ਇਹ ਪਾਬੰਦੀ ਸਥਾਈ ਹੈ।</string>

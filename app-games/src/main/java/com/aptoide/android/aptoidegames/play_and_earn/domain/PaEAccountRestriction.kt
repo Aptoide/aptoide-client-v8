@@ -204,8 +204,13 @@ class PaEAccountRestriction internal constructor(
     endJob?.cancel()
     endJob = null
     val endsAt = newInfo?.endsAt?.takeUnless { newInfo.permanent } ?: return
-    val waitMillis = Duration.between(wallNow(), endsAt).toMillis()
-    if (waitMillis < 0) return
+    // An end too far away to count in milliseconds is as good as none: no wait.
+    val waitMillis = try {
+      Duration.between(wallNow(), endsAt).toMillis()
+    } catch (e: ArithmeticException) {
+      return
+    }
+    if (waitMillis < 0 || waitMillis > Long.MAX_VALUE - END_MARGIN_MS) return
     endJob = scope.launch {
       delay(waitMillis + END_MARGIN_MS)
       ask(force = true)

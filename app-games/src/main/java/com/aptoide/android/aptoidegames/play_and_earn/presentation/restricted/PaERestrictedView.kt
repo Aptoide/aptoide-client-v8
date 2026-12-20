@@ -12,7 +12,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
@@ -34,6 +35,7 @@ import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
+import kotlinx.coroutines.delay
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -111,8 +113,14 @@ fun PaERestrictedHold(
   modifier: Modifier = Modifier,
   onSeeHistory: (() -> Unit)? = null,
 ) {
-  // Read when the info changes: an end that passes while shown is the recheck's to lift.
-  val now = remember(info) { Instant.now() }
+  // Read again every minute: an end that passes while the hold stays up (the backend not yet
+  // lifted, a phone clock ahead) loses its "Until" line instead of naming a past time.
+  val now by produceState(initialValue = Instant.now(), info) {
+    while (true) {
+      value = Instant.now()
+      delay(NOW_TICK_MS)
+    }
+  }
   val text = paEHoldTextOf(info, now)
   PaEBlockedLayout(
     title = stringResource(R.string.play_and_earn_hold_title),
@@ -158,6 +166,8 @@ fun PaERestrictedHold(
     }
   }
 }
+
+private const val NOW_TICK_MS = 60_000L
 
 /** "Until {date and time}", "This restriction is permanent." or nothing. */
 @Composable
