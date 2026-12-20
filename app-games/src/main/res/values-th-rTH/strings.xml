@@ -379,6 +379,12 @@
   <string name="new_badge">ใหม่</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">เริ่มสร้างรายได้</string>
+  <string name="play_and_earn_sign_in_error_no_account">ไม่พบบัญชี Google ในโทรศัพท์เครื่องนี้</string>
+  <string name="play_and_earn_sign_in_error_generic">ไม่สามารถเข้าสู่ระบบได้</string>
+  <string name="play_and_earn_sign_in_error_connection">ไม่สามารถเข้าสู่ระบบได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
+  <string name="play_and_earn_bonus_already_collected">รับโบนัสต้อนรับไปแล้ว</string>
+  <string name="play_and_earn_bonus_not_available">โบนัสไม่พร้อมใช้งานในขณะนี้ ลองอีกครั้งในภายหลัง</string>
+  <string name="play_and_earn_bonus_failed">ไม่สามารถรับโบนัสได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
   <string name="play_and_earn_level_up_rewards_title">เพิ่มระดับรางวัลของคุณ!</string>
   <string name="play_and_earn_login_unlock_access_body">เข้าสู่ระบบเพื่อปลดล็อกการเข้าถึงรางวัลสุดพิเศษขณะที่คุณเล่น!</string>
   <string name="play_and_earn_install_sign_in_title">เข้าสู่ระบบเพื่อเริ่มรับรางวัล</string>

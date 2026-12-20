@@ -379,6 +379,12 @@
   <string name="new_badge">အသစ္</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">ဤဖုန်းတွင် Google အကောင့် မတွေ့ပါ။</string>
+  <string name="play_and_earn_sign_in_error_generic">ဝင်ရောက်၍ မရပါ။</string>
+  <string name="play_and_earn_sign_in_error_connection">ဝင်ရောက်၍ မရပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
+  <string name="play_and_earn_bonus_already_collected">ကြိုဆိုရေး Bonus ကို စုဆောင်းပြီးဖြစ်သည်။</string>
+  <string name="play_and_earn_bonus_not_available">Bonus ကို ယခု မရရှိနိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။</string>
+  <string name="play_and_earn_bonus_failed">Bonus ကို စုဆောင်း၍ မရပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>

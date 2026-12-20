@@ -391,6 +391,12 @@
   <string name="new_badge">Nieuw</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Begin met verdienen</string>
+  <string name="play_and_earn_sign_in_error_no_account">Geen Google-account gevonden op deze telefoon.</string>
+  <string name="play_and_earn_sign_in_error_generic">Inloggen mislukt.</string>
+  <string name="play_and_earn_sign_in_error_connection">Inloggen mislukt. Controleer je verbinding.</string>
+  <string name="play_and_earn_bonus_already_collected">Welkomstbonus al verzameld.</string>
+  <string name="play_and_earn_bonus_not_available">De bonus is nu niet beschikbaar. Probeer het later opnieuw.</string>
+  <string name="play_and_earn_bonus_failed">Bonus verzamelen mislukt. Controleer je verbinding.</string>
   <string name="play_and_earn_level_up_rewards_title">Verhoog je beloningen!</string>
   <string name="play_and_earn_login_unlock_access_body">Log in om toegang te krijgen tot ongelooflijke prijzen terwijl je speelt!</string>
   <string name="play_and_earn_install_sign_in_title">Log in om te beginnen met verdienen</string>

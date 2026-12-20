@@ -391,6 +391,12 @@
   <string name="new_badge">नया</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">इस फ़ोन पर कोई Google खाता नहीं मिला।</string>
+  <string name="play_and_earn_sign_in_error_generic">साइन इन नहीं हो सका।</string>
+  <string name="play_and_earn_sign_in_error_connection">साइन इन नहीं हो सका। अपना कनेक्शन जांचें।</string>
+  <string name="play_and_earn_bonus_already_collected">वेलकम बोनस पहले ही कलेक्ट हो चुका है।</string>
+  <string name="play_and_earn_bonus_not_available">बोनस अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
+  <string name="play_and_earn_bonus_failed">बोनस कलेक्ट नहीं हो सका। अपना कनेक्शन जांचें।</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>

@@ -393,6 +393,12 @@
   <string name="new_badge">ਨਵਾਂ</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਕੋਈ Google ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ।</string>
+  <string name="play_and_earn_sign_in_error_generic">ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+  <string name="play_and_earn_sign_in_error_connection">ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
+  <string name="play_and_earn_bonus_already_collected">ਵੈਲਕਮ ਬੋਨਸ ਪਹਿਲਾਂ ਹੀ ਇਕੱਠਾ ਕੀਤਾ ਜਾ ਚੁੱਕਾ ਹੈ।</string>
+  <string name="play_and_earn_bonus_not_available">ਬੋਨਸ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+  <string name="play_and_earn_bonus_failed">ਬੋਨਸ ਇਕੱਠਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
