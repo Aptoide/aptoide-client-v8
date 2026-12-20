@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-// The Play build has never made the attribution calls of the catalog it reads from the new
-// services. That the service now sends them changes nothing there until it is decided to.
+// The Play build makes none of the attribution calls the catalog of the new services carries:
+// an app it reads from them has no campaign, whatever the service sends.
 @ExperimentalCoroutinesApi
 internal class DeviceApiSourcesCampaignsTest {
 
