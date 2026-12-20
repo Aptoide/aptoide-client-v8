@@ -243,4 +243,42 @@ internal class DefaultPaEMissionsRepositoryTest {
     m Then "the name is read, and its absence is no name"
     assertEquals(listOf("Autumn", null, null), names)
   }
+
+  // AND-1005: when the backend saw the install confirmed, and whether missions came from the cache.
+
+  @Test
+  fun `The confirmation time is read from the backend's attribution`() = coScenario {
+    m Given "an answer confirmed at a given second, one without a time, one with garbage, and one too far out"
+    fun answer(confirmedAt: String) = Gson().fromJson(
+      """{"checkpoints":[],"missions":[],"campaign_id":17,
+        |"attribution":{"status":"active","reason":null$confirmedAt}}""".trimMargin(),
+      PaEMissionsJson::class.java,
+    )
+
+    m When "each is fetched"
+    val times = listOf(
+      ""","confirmed_at":"2026-12-20T10:15:30Z"""",
+      "",
+      ""","confirmed_at":"yesterday"""",
+      ""","confirmed_at":"+999999999-12-31T23:59:59Z"""",
+    ).map { fetch(FakeApi(answer(it))).attribution?.confirmedAt }
+
+    m Then "the time is kept in epoch milliseconds, and nothing is made up"
+    assertEquals(listOf(1_797_761_730_000L, null, null, null), times)
+  }
+
+  @Test
+  fun `A cached read says it came from the cache, a fetch does not`() = coScenario {
+    m Given "missions fetched once"
+    val api = FakeApi(responseJson(tracking = "MMP"))
+    val repository = repository(api)
+    val fetched = repository.getCampaignMissions("com.game", forceRefresh = true).getOrThrow()
+
+    m When "they are read from the cache"
+    val cached = repository.getCampaignMissions("com.game", forceRefresh = false).getOrThrow()
+
+    m Then "only the cached read is marked"
+    assertFalse(fetched.fromCache)
+    assertTrue(cached.fromCache)
+  }
 }

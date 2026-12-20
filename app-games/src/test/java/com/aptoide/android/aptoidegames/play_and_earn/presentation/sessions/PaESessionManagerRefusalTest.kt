@@ -18,7 +18,10 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallOpens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.noSessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
@@ -111,6 +114,49 @@ internal class PaESessionManagerRefusalTest {
     deviceReport = PaEDeviceReport.None,
     sessionIntegrity = noSessionIntegrity(),
   )
+
+  // AND-1005: a started session is proof the game was opened from Play & Earn; a refused one
+  // is not.
+
+  private val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { now })
+
+  private val openingManager = PaESessionManager(
+    paESessionsRepository = sessions,
+    paeMissionsRepository = missions,
+    paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
+    paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
+    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    paESessionRefusals = refusals,
+    deviceReport = PaEDeviceReport.None,
+    sessionIntegrity = noSessionIntegrity(),
+    installOpens = PaEInstallOpens(facts) { "0xWallet" },
+  )
+
+  @Test
+  fun `A started session proves the game was opened`() = coScenario {
+    m Given "an install of the game started by this app"
+    facts.started(GAME, "0xWallet", fromPaEView = true)
+
+    m When "its session starts"
+    val result = openingManager.createSession(GAME)
+
+    m Then "the open is kept with the time"
+    assertEquals(PaESessionStartResult.Started, result)
+    assertEquals(now, facts.get(GAME, "0xWallet")?.openedAt)
+  }
+
+  @Test
+  fun `A refused session proves nothing`() = coScenario {
+    m Given "an install of the game, and a backend refusing its session"
+    facts.started(GAME, "0xWallet", fromPaEView = true)
+    refuseStart(PaERefusalCode.REGION_NOT_SUPPORTED)
+
+    m When "its session is asked for"
+    openingManager.createSession(GAME)
+
+    m Then "no open is kept"
+    assertNull(facts.get(GAME, "0xWallet")?.openedAt)
+  }
 
   // ------------------------------------------------------------------------- session start
 

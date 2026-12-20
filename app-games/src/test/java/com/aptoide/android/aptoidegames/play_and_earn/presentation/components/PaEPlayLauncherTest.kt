@@ -3,7 +3,10 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.components
 import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.EnumSource
 
 // AND-901/AND-920: Play follows who tracks the campaign. Aptoide tracking needs the usage-access
 // permissions (asked for on the spot), MMP tracking never does; the kill switch turns everything
@@ -15,6 +18,7 @@ internal class PaEPlayLauncherTest {
     var tracking = 0
     var status: String? = null
     var permissions = 0
+    val opened = mutableListOf<String>()
   }
 
   private fun launcher(
@@ -31,12 +35,16 @@ internal class PaEPlayLauncherTest {
     canRequestPermissions = canRequestPermissions,
   )
 
-  private fun PaEPlayLauncher.launch(calls: Calls) = launch(
+  private fun PaEPlayLauncher.launch(
+    calls: Calls,
+    open: () -> Unit = { calls.open++ },
+  ) = launch(
     packageName = "com.game",
-    open = { calls.open++ },
+    open = open,
     startTracking = { calls.tracking++ },
     startStatus = { calls.status = it },
     requestPermissions = { calls.permissions++ },
+    opened = { calls.opened += it },
   )
 
   @Test
@@ -236,5 +244,45 @@ internal class PaEPlayLauncherTest {
       modes.filterValues { it == PaEPlayMode.REQUEST_PERMISSIONS }.keys,
     )
     assertEquals(45, modes.values.count { it == PaEPlayMode.STATUS })
+  }
+
+  // AND-1005: a launch from our button is the proof the Rewards tab reads that the game was
+  // opened from Play & Earn. Only a launch that happened counts.
+
+  @ParameterizedTest(name = "{0}")
+  @EnumSource(PaETracking::class)
+  fun `A launch that opened the game is told`(tracking: PaETracking) = scenario {
+    m Given "a game whose launch works, in either mode"
+    val calls = Calls()
+
+    m When "Play is tapped"
+    launcher(tracking).launch(calls)
+
+    m Then "the open is told once, for the game"
+    assertEquals(listOf("com.game"), calls.opened)
+  }
+
+  @Test
+  fun `A failed launch is not told and does not crash`() = scenario {
+    m Given "a game whose launch fails (no launch intent)"
+    val calls = Calls()
+
+    m When "Play is tapped"
+    launcher(PaETracking.MMP).launch(calls, open = { throw IllegalStateException("no intent") })
+
+    m Then "no open is told"
+    assertTrue(calls.opened.isEmpty())
+  }
+
+  @Test
+  fun `Sending the user to the permissions is no open`() = scenario {
+    m Given "a play-time campaign without the permissions"
+    val calls = Calls()
+
+    m When "Play is tapped"
+    launcher(PaETracking.APTOIDE, hasUsagePermissions = { false }).launch(calls)
+
+    m Then "no open is told"
+    assertTrue(calls.opened.isEmpty())
   }
 }

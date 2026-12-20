@@ -402,6 +402,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">您已開啟遊戲並接受其顯示的同意或隱私權提示。否則遊戲無法確認您的安裝。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">您已連上網路，且遊戲仍為已安裝狀態。</string>
   <string name="play_and_earn_rewards_paused_info_support">一天後仍為暫停狀態？請在「設定 → 支援」中聯絡我們。</string>
+  <string name="play_and_earn_stage_waiting_user_label">等待您操作</string>
+  <string name="play_and_earn_stage_waiting_user_title">開啟 %1$s 以開始</string>
+  <string name="play_and_earn_stage_waiting_user_body">開啟遊戲並通過第一個畫面。%1$s 會藉此確認您的安裝。</string>
+  <string name="play_and_earn_stage_consent_note">部分遊戲只有在您接受其資料請求後才會確認進度。</string>
+  <string name="play_and_earn_stage_open_button">開啟 %1$s</string>
+  <string name="play_and_earn_stage_waiting_game_label">等待遊戲確認</string>
+  <string name="play_and_earn_stage_waiting_game_title">正在確認您的安裝</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s 正在確認您的安裝，通常需要幾分鐘。請繼續遊玩：確認後您的進度仍會計入。</string>
+  <string name="play_and_earn_stage_waiting_game_started">開始於 %1$s</string>
+  <string name="play_and_earn_stage_check_now_button">立即檢查</string>
+  <string name="play_and_earn_stage_check_failed">目前無法檢查，請稍後再試。</string>
+  <string name="play_and_earn_stage_confirmed_label">已確認</string>
+  <string name="play_and_earn_stage_confirmed_title">安裝已確認</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">任務已開啟。您的第一個任務：%1$s。</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">任務已開啟。</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">無法確認</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s 未確認此次安裝</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">%1$d 小時後 %2$s 仍未確認。常見原因：</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">安裝後未透過 Play &amp; Earn 開啟 %1$s</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s 先前已在此手機上安裝過</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">%1$s 的資料請求遭到拒絕</string>
+  <string name="play_and_earn_stage_reason_vpn">開啟了 VPN 或廣告封鎖器</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">您的 %1$d 個單位是安全的。</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">需要協助？可在「設定」中找到「支援」。</string>
+  <string name="play_and_earn_stage_other_games_button">查看其他遊戲</string>
+  <string name="play_and_earn_stage_already_installed_body">在 Play &amp; Earn 記錄安裝之前，%1$s 已在此手機上。其獎勵僅適用於新安裝。</string>
   <string name="play_and_earn_not_eligible_info_title">為什麼我的裝置不符合資格？</string>
   <string name="play_and_earn_not_eligible_info_body">每款遊戲都會使用追蹤工具來確認透過 Aptoide Games 完成的安裝，並決定哪些安裝符合資格。被其安全檢查標記的安裝（例如來自模擬器或自動化工具的安裝）不計入此活動。\n\n其他 Play &amp; Earn 遊戲可能仍對您開放。</string>
   <string name="play_and_earn_waiting_title">等待中...</string>

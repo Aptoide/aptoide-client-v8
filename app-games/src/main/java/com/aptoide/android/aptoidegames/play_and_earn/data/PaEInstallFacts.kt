@@ -16,8 +16,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * What this app knows of a Play & Earn install it started (AND-1000), for the analytics only:
- * nothing here decides what the user sees or what is sent to the backend.
+ * What this app knows of a Play & Earn install it started (AND-1000). The analytics read it, and
+ * since AND-1005 so does the Rewards tab of the game: whether it was installed from Play & Earn,
+ * when, whether it was opened from Play & Earn since, and whether the "Install confirmed" card was
+ * already shown decide which install stage the tab shows. Nothing here is sent to the backend.
  * @param owner the wallet address of the account that started it.
  * @param mmpClick what became of the developer's MMP click; null when none was tried, which
  * is every install started outside a Play & Earn install view.
@@ -25,6 +27,13 @@ import javax.inject.Singleton
  * @param finishedAt when the game was first seen on the phone; null until then.
  * @param confirmed whether the app has seen the MMP confirm this install.
  * @param seenPaused whether the Rewards tab ever showed this install as paused.
+ * @param openedAt the last time the game was opened from Play & Earn (our Play or Open button,
+ * or a play session started for it); null when no such open was seen.
+ * @param confirmedSeen whether the "Install confirmed" card was consumed. Null only in a fact
+ * stored by 1.23.4: read through [isConfirmedSeen].
+ * @param lastStage the install stage the Rewards tab last computed, to tell each change once.
+ *
+ * The three AND-1005 fields are optional so that facts stored before them still decode.
  */
 @Keep
 data class PaEInstallFact(
@@ -36,7 +45,17 @@ data class PaEInstallFact(
   @SerializedName("finished_at") val finishedAt: Long?,
   @SerializedName("confirmed") val confirmed: Boolean,
   @SerializedName("seen_paused") val seenPaused: Boolean = false,
+  @SerializedName("opened_at") val openedAt: Long? = null,
+  @SerializedName("confirmed_seen") val confirmedSeen: Boolean? = false,
+  @SerializedName("last_stage") val lastStage: String? = null,
 ) {
+
+  /**
+   * The "Install confirmed" card was consumed. A fact from 1.23.4 has no such field: a game
+   * confirmed before the update shows no card, one not confirmed yet will.
+   */
+  val isConfirmedSeen: Boolean get() = confirmedSeen ?: confirmed
+
   /** Where the install started. */
   @Keep
   enum class Entry {
@@ -47,6 +66,9 @@ data class PaEInstallFact(
     OTHER,
   }
 }
+
+/** An install stage changed: [from] is the stage kept before, null for the first one. */
+data class PaEStageChange(val from: String?)
 
 /** A started install, and whether this start is the first the app heard of it. */
 data class PaEInstallStart(val fact: PaEInstallFact, val isNew: Boolean)
@@ -128,6 +150,39 @@ class PaEInstallFacts internal constructor(
   /** The Rewards tab showed the install as paused; nothing when that install is not known. */
   suspend fun seenPaused(packageName: String, owner: String) {
     update(packageName, owner) { fact -> fact.takeIf { !it.seenPaused }?.copy(seenPaused = true) }
+  }
+
+  /**
+   * The game was opened from Play & Earn now: our Play or Open button launched it, or a play
+   * session started for it. The latest open is kept; nothing when that install is not known.
+   */
+  suspend fun markOpened(packageName: String, owner: String) {
+    val now = nowMillis()
+    update(packageName, owner) { fact ->
+      fact.takeIf { (it.openedAt ?: Long.MIN_VALUE) < now }?.copy(openedAt = now)
+    }
+  }
+
+  /** The "Install confirmed" card was consumed; nothing when that install is not known. */
+  suspend fun markConfirmedSeen(packageName: String, owner: String) {
+    update(packageName, owner) { fact ->
+      fact.takeIf { !it.isConfirmedSeen }?.copy(confirmedSeen = true)
+    }
+  }
+
+  /**
+   * Keeps the install stage the Rewards tab computed.
+   * @return the change, the first time [stage] differs from the one kept; null when it is the
+   * same, or the install is not known.
+   */
+  suspend fun markStage(packageName: String, owner: String, stage: String): PaEStageChange? {
+    var change: PaEStageChange? = null
+    update(packageName, owner) { fact ->
+      fact.takeIf { it.lastStage != stage }
+        ?.also { change = PaEStageChange(from = it.lastStage) }
+        ?.copy(lastStage = stage)
+    }
+    return change
   }
 
   /** [owner]'s installs that were never told finished. */

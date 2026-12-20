@@ -3,10 +3,13 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.campaigns.domain.PaEAttribution
 import cm.aptoide.pt.campaigns.domain.PaEAttributionStatus
+import cm.aptoide.pt.campaigns.domain.PaEInstallStage
+import cm.aptoide.pt.campaigns.domain.PaEInstallStageResult
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact.Entry
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutcome
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEStageParam
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -210,6 +213,46 @@ internal class PaERewardsShownTest {
       m Then "it is unknown"
       assertEquals(expected, wait)
     }
+
+  // AND-1005: with the revamp's stage, the event adds it beside the state the baseline reads.
+
+  @Test
+  fun `A stage adds stage, opened and the hours since the install, and keeps the state`() =
+    scenario {
+      m Given "an install never opened, 30 hours after its install, past the limit"
+      val stage = PaEInstallStageResult(
+        stage = PaEInstallStage.NOT_CONFIRMED,
+        opened = false,
+        changesAt = null,
+        installedAt = now - TimeUnit.HOURS.toMillis(30),
+      )
+
+      m When "what the tab shows is read with that stage"
+      val shown = paeRewardsShown(
+        PaEAttribution(NOT_STARTED), true, null, null, now, stage = stage,
+      )
+
+      m Then "the state stays paused and the three parameters are filled"
+      assertEquals("paused", shown.state)
+      assertEquals(PaEStageParam.NOT_CONFIRMED, shown.stage)
+      assertEquals(false, shown.opened)
+      assertEquals(30, shown.waitHours)
+    }
+
+  @Test
+  fun `A refusal shown is not given a stage`() = scenario {
+    m Given "a session refusal on the tab, with a stage computed underneath"
+    val stage = PaEInstallStageResult(PaEInstallStage.WAITING_ON_USER, false, null, now)
+
+    m When "what the tab shows is read"
+    val shown = paeRewardsShown(
+      PaEAttribution(NOT_STARTED), true, PaERefusalCode.VPN_NOT_ALLOWED, null, now, stage = stage,
+    )
+
+    m Then "it is refused, with no stage"
+    assertEquals("refused", shown.state)
+    assertEquals(null, shown.stage)
+  }
 
   companion object {
     private val NOT_STARTED = PaEAttributionStatus.NOT_STARTED
