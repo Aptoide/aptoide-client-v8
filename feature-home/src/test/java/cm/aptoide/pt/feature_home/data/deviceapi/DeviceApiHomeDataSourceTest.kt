@@ -20,9 +20,13 @@ import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
 import cm.aptoide.pt.device_api.generated.model.TopChartSectionResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
 import cm.aptoide.pt.device_api.union.HomeSection
 import cm.aptoide.pt.device_api.union.PromoTarget
+import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
@@ -1096,16 +1100,63 @@ internal class DeviceApiHomeDataSourceTest {
     assertInstanceOf(IOException::class.java, offlineWith)
   }
 
+  @Test
+  fun `The apps of a card, a banner, a collection and a chart carry the calls sent for them`() =
+    coScenario { scope ->
+      m Given "a home whose card, banner, collection and chart each show an app it tracks"
+      fun tracked(name: String) = roblox.copy(
+        packageName = "com.$name",
+        trackingUrls = TrackingUrlsResponse(
+          download = listOf(
+            TrackingUrlResponse(name = "aptoide-mmp", url = "https://mmp.test/d?p=$name")
+          ),
+        ),
+      )
+      val service = FakeHomeService(
+        promos = listOf(newsAbout(tracked("card"))),
+        sections = listOf(
+          HomeSection.FeaturedBanner(FeaturedBannerSectionResponse(app = tracked("banner"))),
+          HomeSection.AppCollection(
+            AppCollectionSectionResponse(title = "Row", apps = listOf(tracked("row")))
+          ),
+          HomeSection.TopChart(
+            TopChartSectionResponse(title = "Top", apps = listOf(tracked("chart")))
+          ),
+        ),
+      )
+      val calls = RecordedCalls()
+
+      m When "the home is read and every app on it reports a download"
+      val rows = dataSource(service, scope, campaignRepository = calls).home(refresh = false)
+      rows.flatMap { it.content.shownApps() }
+        .forEach { it.campaigns?.sendDownloadEvent(type = "aptoide-mmp") }
+
+      m Then "each made its own call, through what the data source was given"
+      assertEquals(
+        listOf("card", "banner", "row", "chart").map { "https://mmp.test/d?p=$it" },
+        calls.made,
+      )
+    }
+
+  private fun BundleContent?.shownApps(): List<App> = when (this) {
+    is BundleContent.Apps -> apps
+    is BundleContent.Featured -> listOf(app)
+    is BundleContent.Promo -> listOfNotNull((leadsTo as? PromoDestination.ToApp)?.app)
+    else -> emptyList()
+  }
+
   private fun dataSource(
     service: FakeHomeService,
     scope: TestScope,
     variant: CatalogVariant = CatalogVariant.Whole,
     locale: () -> String? = { "en" },
+    campaignRepository: CampaignRepository? = null,
   ) = DeviceApiHomeDataSource(
     home = service,
     cards = service.cardsApi,
     variant = variant,
     storeName = "apps",
+    campaignRepository = campaignRepository,
     locale = locale,
     dispatcher = StandardTestDispatcher(scope.testScheduler),
   )
@@ -1199,5 +1250,14 @@ private class FakeHomeService(
       cardsFailure?.let { throw it }
       return cardsAnswer
     }
+  }
+}
+
+/** What makes the attribution calls, recording them instead. */
+private class RecordedCalls : CampaignRepository {
+  val made = mutableListOf<String>()
+
+  override suspend fun knock(url: String) {
+    made += url
   }
 }

@@ -5,6 +5,7 @@ import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.generated.api.CollectionsApi
 import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -15,11 +16,15 @@ import kotlinx.coroutines.withContext
  *
  * Failures of the service reach the caller as a
  * [cm.aptoide.pt.device_api.error.DeviceApiException], connectivity ones as they are.
+ *
+ * Every app read carries the attribution calls the service asks for it, made through
+ * [campaignRepository]; a build that makes none passes null.
  */
 class DeviceApiCollectionsDataSource(
   private val api: CollectionsApi,
   private val variant: CatalogVariant,
   private val storeName: String,
+  private val campaignRepository: CampaignRepository?,
   private val locale: () -> String?,
   private val dispatcher: CoroutineDispatcher,
 ) {
@@ -46,7 +51,7 @@ class DeviceApiCollectionsDataSource(
           variant = variant.slug,
           refresh = if (refresh) REFRESH else null,
         )
-      }.items.orEmpty().mapNotNull { it.toApp(storeName) }
+      }.items.orEmpty().mapNotNull { it.toApp(storeName, campaignRepository) }
     } catch (_: DeviceApiException.NotInVariant) {
       emptyList()
     }

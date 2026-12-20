@@ -9,6 +9,8 @@ import cm.aptoide.pt.device_api.generated.model.ArtifactResponse
 import cm.aptoide.pt.device_api.generated.model.RatingResponse
 import cm.aptoide.pt.device_api.generated.model.ScanVerdict
 import cm.aptoide.pt.device_api.generated.model.ScreenshotResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
 import cm.aptoide.pt.feature_apps.data.Aab
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.File
@@ -19,6 +21,10 @@ import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_apps.domain.Rating
 import cm.aptoide.pt.feature_apps.domain.Store
 import cm.aptoide.pt.feature_apps.domain.Votes
+import cm.aptoide.pt.feature_campaigns.CampaignImpl
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
+import cm.aptoide.pt.feature_campaigns.CampaignTuple
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
@@ -34,16 +40,18 @@ import java.util.Locale
  * release for the device, so they may say otherwise.
  *
  * What the device API does not send is left empty rather than made up: no v7 id, so the app
- * is addressed by its package; no store flags; no campaigns. Null when there is no package
- * name, as nothing could be done with such an app.
+ * is addressed by its package; no store flags. Null when there is no package name, as nothing
+ * could be done with such an app.
  *
  * Size and version name are those of the newest published build; the details may report
  * another build, the one resolved for the device. Where the service does not have them
  * (search results and some listings today) they stay unknown: no size and no version name.
  *
  * [storeName] is the store this build reads, which is what install analytics report.
+ * [campaignRepository] makes the attribution calls the service asks for the app, as it does
+ * for an app of v7; null on a build that makes none: see [toCampaign].
  */
-fun AppSummaryResponse.toApp(storeName: String): App? {
+fun AppSummaryResponse.toApp(storeName: String, campaignRepository: CampaignRepository?): App? {
   val downloads = downloads.toDownloads()
   return deviceApiSummaryApp(
     packageName = packageName,
@@ -62,6 +70,7 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
     summary = summary,
     firstReleasedAt = firstReleasedAt,
     category = category?.toCatalogCategory(),
+    campaigns = trackingUrls.toCampaign(campaignRepository),
   )
 }
 
@@ -69,6 +78,9 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
  * An app the new services name without describing it for a device, as a summary does and as
  * an article does of the apps it writes about: enough to show the app in a row and to open
  * it by its package, nothing to install it with. Null when [packageName] is not one.
+ *
+ * [campaigns] are the attribution calls made for the app, null for one the service does not
+ * track or that comes with no calls, as the apps an article names do.
  */
 fun deviceApiSummaryApp(
   packageName: String?,
@@ -87,6 +99,7 @@ fun deviceApiSummaryApp(
   summary: String? = null,
   firstReleasedAt: String? = null,
   category: AppCatalogCategory? = null,
+  campaigns: CampaignImpl?,
 ): App? {
   val appPackage = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   return App(
@@ -129,7 +142,7 @@ fun deviceApiSummaryApp(
     obb = null,
     bdsFlags = null,
     developerName = publisher.said(),
-    campaigns = null,
+    campaigns = campaigns,
     signature = null,
     origin = AppOrigin.DEVICE_API,
     category = category,
@@ -143,10 +156,10 @@ fun deviceApiSummaryApp(
  * has an apk artifact, what the Aptoide installer needs. Under the Play catalog the release
  * is empty, and so are version, size and file.
  *
- * As with a summary, what the device API does not send is left empty, and there is no app
- * without a package name.
+ * As with a summary, what the device API does not send is left empty, there is no app
+ * without a package name, and [campaignRepository] makes the attribution calls of the app.
  */
-fun AppResponse.toApp(storeName: String): App? {
+fun AppResponse.toApp(storeName: String, campaignRepository: CampaignRepository?): App? {
   val packageName = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   // The detail dates its latest release and nothing else, so it stands for every date the app
   // shows, release and update alike
@@ -195,7 +208,7 @@ fun AppResponse.toApp(storeName: String): App? {
     obb = artifacts.toObb(),
     bdsFlags = null,
     developerName = publisherName.said(),
-    campaigns = null,
+    campaigns = trackingUrls.toCampaign(campaignRepository),
     signature = null,
     origin = AppOrigin.DEVICE_API,
     minSdk = release?.minSdk,
@@ -203,6 +216,45 @@ fun AppResponse.toApp(storeName: String): App? {
     summary = summary.said(),
   )
 }
+
+/**
+ * The attribution calls the service asks for an app (`tracking_urls`) as the campaign an app
+ * of v7 carries, made through [repository]: every place that reports an impression, a click
+ * or a download of an app reports it for this one too, by the same names, with the same
+ * replacements and appends, and only for the receivers it knows (`aptoide-mmp`).
+ *
+ * None when the app is not tracked, when nothing in what was sent can be called, and on a
+ * build that makes no such calls ([repository] null). An app with nothing to call is told
+ * apart from no app at all by nothing that reports, so it is the untracked app it is.
+ *
+ * The urls are kept as sent, their placeholders (`{{OEMID}}`) filled where they are reported.
+ * Gson applies none of the contract's defaults, so a list or a field may be missing whatever
+ * the model says. An entry is kept only with a name and an https address the HTTP client can
+ * call: anything else would make the call throw where it is fired, and a call in clear text
+ * is refused by the platform anyway.
+ */
+internal fun TrackingUrlsResponse?.toCampaign(repository: CampaignRepository?): CampaignImpl? {
+  if (this == null || repository == null) return null
+  val impressions = impression.toCampaignTuples()
+  val clicks = click.toCampaignTuples()
+  val downloads = download.toCampaignTuples()
+  if (impressions.isEmpty() && clicks.isEmpty() && downloads.isEmpty()) return null
+  return CampaignImpl(
+    impressions = impressions,
+    clicks = clicks,
+    downloads = downloads,
+    repository = repository,
+  )
+}
+
+// Read from the wire, a list may hold nothing in one of its places
+private fun List<TrackingUrlResponse>?.toCampaignTuples(): List<CampaignTuple> =
+  orEmpty().filterIsInstance<TrackingUrlResponse>().mapNotNull { entry ->
+    val name = entry.name.said() ?: return@mapNotNull null
+    val url = entry.url?.trim()?.takeIf { it.toHttpUrlOrNull()?.isHttps == true }
+      ?: return@mapNotNull null
+    CampaignTuple(name = name, url = url)
+  }
 
 /**
  * The category an app is listed under, named by its slug as categories are browsed by it.

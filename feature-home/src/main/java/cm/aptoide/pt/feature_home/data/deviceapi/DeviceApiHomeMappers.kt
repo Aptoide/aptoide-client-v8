@@ -10,6 +10,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiList
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
 import cm.aptoide.pt.feature_apps.data.deviceapi.toApp
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_categories.data.deviceapi.toCategory
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.ArticleType
@@ -53,22 +54,25 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
 internal fun List<HomeSection?>.toSectionBundles(
   storeName: String,
   layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
+  // What makes the attribution calls of the apps: see DeviceApiHomeDataSource
+  campaignRepository: CampaignRepository?,
 ): List<Bundle> {
   val names = RowNames()
   val placed = mutableSetOf<Type>()
+  val apps = ShownApps(storeName, campaignRepository)
   return mapIndexedNotNull { index, section ->
-    section?.toBundle(place = index + 1, storeName, names, placed, layouts)
+    section?.toBundle(place = index + 1, apps, names, placed, layouts)
   }
 }
 
 private fun HomeSection.toBundle(
   place: Int,
-  storeName: String,
+  apps: ShownApps,
   names: RowNames,
   placed: MutableSet<Type>,
   layouts: HomeRowLayouts,
 ): Bundle? = when (this) {
-  is HomeSection.AppCollection -> section.apps.toApps(storeName)?.let {
+  is HomeSection.AppCollection -> section.apps.toApps(apps)?.let {
     val name = names.of(section.sectionSlug, "app_collection", place)
     row(
       name = name,
@@ -84,7 +88,7 @@ private fun HomeSection.toBundle(
     )
   }
 
-  is HomeSection.TopChart -> section.apps.toApps(storeName)?.let {
+  is HomeSection.TopChart -> section.apps.toApps(apps)?.let {
     val name = names.of(section.sectionSlug, "top_chart", place)
     row(
       name = name,
@@ -99,7 +103,7 @@ private fun HomeSection.toBundle(
     )
   }
 
-  is HomeSection.FeaturedBanner -> section.app?.toShownApp(storeName)?.let { app ->
+  is HomeSection.FeaturedBanner -> section.app?.let(apps::of)?.let { app ->
     val tagline = section.tagline.said()
     row(
       name = names.of(section.sectionSlug, "featured_banner", place),
@@ -168,20 +172,30 @@ private fun HomeSection.toBundle(
   is HomeSection.Unknown -> null
 }
 
-private fun List<AppSummaryResponse?>?.toApps(storeName: String): BundleContent.Apps? =
-  orEmpty().mapNotNull { it?.toShownApp(storeName) }
+private fun List<AppSummaryResponse?>?.toApps(apps: ShownApps): BundleContent.Apps? =
+  orEmpty().mapNotNull { it?.let(apps::of) }
     .takeIf { it.isNotEmpty() }
     ?.let(BundleContent::Apps)
 
 /**
- * The app as a row shows it. Its pictures are loaded only from the web: an address of
- * anything else, as a file of the phone, is no picture.
+ * The apps as a home shows them, of the store this build reads and with the attribution calls
+ * the service asks for each, made through [campaignRepository] (null on a build that makes
+ * none).
  */
-private fun AppSummaryResponse.toShownApp(storeName: String): App? = toApp(storeName)?.let {
-  it.copy(
-    icon = it.icon.asWebAddress().orEmpty(),
-    featureGraphic = it.featureGraphic.asWebAddress().orEmpty(),
-  )
+private class ShownApps(
+  private val storeName: String,
+  private val campaignRepository: CampaignRepository?,
+) {
+  /**
+   * The app as a row shows it. Its pictures are loaded only from the web: an address of
+   * anything else, as a file of the phone, is no picture.
+   */
+  fun of(summary: AppSummaryResponse): App? = summary.toApp(storeName, campaignRepository)?.let {
+    it.copy(
+      icon = it.icon.asWebAddress().orEmpty(),
+      featureGraphic = it.featureGraphic.asWebAddress().orEmpty(),
+    )
+  }
 }
 
 /**
@@ -189,12 +203,18 @@ private fun AppSummaryResponse.toShownApp(storeName: String): App? = toApp(store
  * build does not know, or that leads nowhere it knows, is skipped. Each is named by its kind
  * and its place among the cards served.
  */
-internal fun List<PromoCardResponse?>.toCardBundles(storeName: String): List<Bundle> =
-  mapIndexedNotNull { index, card -> card?.toBundle(place = index + 1, storeName) }
+internal fun List<PromoCardResponse?>.toCardBundles(
+  storeName: String,
+  // As for the rows of a home
+  campaignRepository: CampaignRepository?,
+): List<Bundle> {
+  val apps = ShownApps(storeName, campaignRepository)
+  return mapIndexedNotNull { index, card -> card?.toBundle(place = index + 1, apps) }
+}
 
-private fun PromoCardResponse.toBundle(place: Int, storeName: String): Bundle? {
+private fun PromoCardResponse.toBundle(place: Int, apps: ShownApps): Bundle? {
   val kind = kind ?: return null
-  val leadsTo = target?.toDestination(storeName) ?: return null
+  val leadsTo = target?.toDestination(apps) ?: return null
   val headline = headline.said().orEmpty()
   return row(
     name = "$CARD_PREFIX${kind.value}-$place",
@@ -209,8 +229,8 @@ private fun PromoCardResponse.toBundle(place: Int, storeName: String): Bundle? {
   )
 }
 
-private fun PromoTarget.toDestination(storeName: String): PromoDestination? = when (this) {
-  is PromoTarget.App -> target.app?.toShownApp(storeName)?.let(PromoDestination::ToApp)
+private fun PromoTarget.toDestination(apps: ShownApps): PromoDestination? = when (this) {
+  is PromoTarget.App -> target.app?.let(apps::of)?.let(PromoDestination::ToApp)
   is PromoTarget.Editorial -> target.slug.said()?.let(PromoDestination::ToArticle)
   is PromoTarget.Unknown -> null
 }

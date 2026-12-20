@@ -54,7 +54,7 @@ internal class DeviceApiHomeSentLayoutsTest {
     val home = listOf(collection("christmas-time", sent), chart("top-royale", sent))
 
     m When "the home is mapped"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles("apps", layouts, campaignRepository = null)
 
     m Then "both are drawn as $type, whatever the kind of their section"
     assertEquals(listOf(type, type), rows.map { it.type })
@@ -76,7 +76,7 @@ internal class DeviceApiHomeSentLayoutsTest {
     val home = listOf(chart(name, sent), collection(name, sent))
 
     m When "the home is mapped"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles("apps", layouts, campaignRepository = null)
 
     m Then "it is drawn as $type, as a chart and as a collection"
     assertEquals(listOf(type, type), rows.map { it.type })
@@ -93,7 +93,7 @@ internal class DeviceApiHomeSentLayoutsTest {
     )
 
     m When "the home is mapped"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles("apps", layouts, campaignRepository = null)
 
     m Then "each is drawn as the build draws it: by its name, else by its kind"
     assertEquals(listOf(Type.APP_GRID, Type.APP_GRID, Type.CAROUSEL), rows.map { it.type })
@@ -116,7 +116,7 @@ internal class DeviceApiHomeSentLayoutsTest {
 
     m When "each home is mapped"
     val types = listOf(chart, collection).map {
-      it.toSectionBundles(storeName = "apps", layouts = layouts).single().type
+      it.toSectionBundles("apps", layouts, campaignRepository = null).single().type
     }
 
     m Then "each is drawn by its name, else by the kind of its section"

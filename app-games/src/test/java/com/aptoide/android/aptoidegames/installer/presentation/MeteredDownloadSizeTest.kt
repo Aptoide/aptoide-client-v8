@@ -47,7 +47,7 @@ internal class MeteredDownloadSizeTest {
     val large = row.copy(sizeBytes = 600_000_000L)
 
     m When "it is mapped and installed on mobile data without the Wi-Fi only setting"
-    val app = large.toApp(storeName = "a-store")!!
+    val app = large.toApp(storeName = "a-store", campaignRepository = null)!!
     val asks = asksBeforeMeteredDownload(metered = true, wifiOnly = false, appSize = app.appSize)
 
     m Then "it asks, as a v7 row of the same build does"
@@ -59,7 +59,7 @@ internal class MeteredDownloadSizeTest {
     m Given "a row of the new services that does not say its size, as search results do"
 
     m When "it is mapped and installed on mobile data without the Wi-Fi only setting"
-    val app = row.toApp(storeName = "a-store")!!
+    val app = row.toApp(storeName = "a-store", campaignRepository = null)!!
     val asks = asksBeforeMeteredDownload(metered = true, wifiOnly = false, appSize = app.appSize)
 
     m Then "it does not ask: only the setting can make it"
