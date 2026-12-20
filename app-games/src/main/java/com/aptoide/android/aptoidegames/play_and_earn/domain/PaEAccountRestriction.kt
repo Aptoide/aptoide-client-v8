@@ -4,6 +4,7 @@ import android.os.SystemClock
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalReason
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -48,6 +50,9 @@ enum class PaEAccountRestrictionState {
  *   current account is the authority (a refusal may still belong to the last account), and
  *   when it cannot tell, the refusal's word stands.
  * - Forgotten when the account changes ([forget]); never asked nor set for a signed-out user.
+ *
+ * It also keeps when the account may first redeem ([firstRedeemAt], AND-1011), which comes with
+ * the same status answer and from a redeem refused for that wait.
  */
 @Singleton
 class PaEAccountRestriction internal constructor(
@@ -86,6 +91,20 @@ class PaEAccountRestriction internal constructor(
    */
   val settled: StateFlow<Boolean> = _settled.asStateFlow()
 
+  private val _firstRedeemAt = MutableStateFlow<Instant?>(null)
+
+  /**
+   * When the signed-in account may redeem for the first time (AND-1011, plan section 3.5): the
+   * status's `first_redeem_at`, or the `retry_at` of a redeem refused for that wait, so the hub
+   * and the refusal never disagree in one session. Null when nothing says so: the hub then
+   * follows the units alone, and the backend still refuses an early redeem.
+   */
+  val firstRedeemAt: StateFlow<Instant?> = _firstRedeemAt.asStateFlow()
+
+  // The first-redeem time a refused redeem told; it stands when a status answer has none (an
+  // older backend).
+  private var refusedFirstRedeemAt: Instant? = null
+
   // Bumped when the account changes: a refusal handled across that change is not this account's.
   private val accountGeneration = AtomicInteger()
 
@@ -101,6 +120,7 @@ class PaEAccountRestriction internal constructor(
       refusals.collect { refusal ->
         try {
           if (refusal.code == PaERefusalCode.ACCOUNT_RESTRICTED) onAccountRefusal()
+          if (refusal.isFirstRedeemWait()) onFirstRedeemRefusal(refusal.retryAt)
         } catch (e: CancellationException) {
           throw e
         } catch (e: Exception) {
@@ -127,6 +147,8 @@ class PaEAccountRestriction internal constructor(
     refreshJob?.cancel()
     refreshJob = null
     nextAskAtMillis = null
+    refusedFirstRedeemAt = null
+    _firstRedeemAt.value = null
     _state.value = PaEAccountRestrictionState.UNKNOWN
     _settled.value = false
   }
@@ -144,12 +166,19 @@ class PaEAccountRestriction internal constructor(
       // Signed out: nothing to ask, and nothing counted, so signing in asks at once.
       if (!signedIn() || request != latestRequest) return@launch
       nextAskAtMillis = nowMillis() + REFRESH_INTERVAL_MS
-      val status = accountStatus.getStatus()
+      val answer = accountStatus.getAccountStatus()
       if (request != latestRequest) return@launch
-      when (status) {
-        PaEAccountStatus.RESTRICTED -> _state.value = PaEAccountRestrictionState.RESTRICTED
-        PaEAccountStatus.NOT_RESTRICTED ->
+      when (answer.restriction) {
+        PaEAccountStatus.RESTRICTED -> {
+          _state.value = PaEAccountRestrictionState.RESTRICTED
+          _firstRedeemAt.value = answer.firstRedeemAt ?: refusedFirstRedeemAt
+        }
+
+        PaEAccountStatus.NOT_RESTRICTED -> {
           _state.value = PaEAccountRestrictionState.NOT_RESTRICTED
+          _firstRedeemAt.value = answer.firstRedeemAt ?: refusedFirstRedeemAt
+        }
+
         // What was known stays known; the next screen may try again soon.
         PaEAccountStatus.UNKNOWN -> nextAskAtMillis = nowMillis() + RETRY_AFTER_FAILURE_MS
       }
@@ -164,6 +193,17 @@ class PaEAccountRestriction internal constructor(
     _settled.value = true
     ask(force = true)
   }
+
+  private suspend fun onFirstRedeemRefusal(retryAt: Instant?) {
+    if (retryAt == null) return
+    val generation = accountGeneration.get()
+    if (!signedIn() || generation != accountGeneration.get()) return
+    refusedFirstRedeemAt = retryAt
+    _firstRedeemAt.value = retryAt
+  }
+
+  private fun PaERefusal.isFirstRedeemWait() =
+    code == PaERefusalCode.REDEEM_LIMIT && reason == PaERefusalReason.FIRST_REDEEM_WAIT
 
   // A wallet that cannot be read is no one signed in: nothing is asked nor restricted.
   private suspend fun signedIn(): Boolean = try {

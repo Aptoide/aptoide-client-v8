@@ -2,7 +2,9 @@ package com.aptoide.android.aptoidegames.play_and_earn.domain
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalReason
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction.Companion.REFRESH_INTERVAL_MS
@@ -20,10 +22,12 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import java.time.Instant
 
 // AND-951: one in-memory answer to "is this account restricted?", for every Play & Earn screen.
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -32,15 +36,17 @@ internal class PaEAccountRestrictionTest {
   private class FakeAccountStatus : PaEAccountStatusRepository {
     var calls = 0
     var answer = PaEAccountStatus.NOT_RESTRICTED
+    var firstRedeemAt: Instant? = null
 
     // Answers waiting to be given, in call order; each one ignores cancellation, like an answer
     // that is already on its way back when its caller gives up on it.
     val pending = ArrayDeque<CompletableDeferred<PaEAccountStatus>>()
 
-    override suspend fun getStatus(): PaEAccountStatus {
+    override suspend fun getAccountStatus(): PaEAccountStatusAnswer {
       calls++
-      val next = pending.removeFirstOrNull() ?: return answer
-      return withContext(NonCancellable) { next.await() }
+      val next = pending.removeFirstOrNull()
+        ?: return PaEAccountStatusAnswer(answer, firstRedeemAt)
+      return PaEAccountStatusAnswer(withContext(NonCancellable) { next.await() }, firstRedeemAt)
     }
 
     fun holdNextAnswer() = CompletableDeferred<PaEAccountStatus>().also { pending += it }
@@ -414,6 +420,67 @@ internal class PaEAccountRestrictionTest {
 
     m Then "the new account is not marked restricted"
     assertEquals(UNKNOWN, restriction.state.value)
+  }
+
+  // AND-1011 (plan section 3.5): the first-redeem time, for the hub's balance card.
+  @Test
+  fun `The first-redeem time comes with the status`() = coScenario { scope ->
+    m Given "the backend says the account may first redeem tomorrow"
+    val tomorrow = Instant.parse("2026-12-21T10:00:00Z")
+    accountStatus.firstRedeemAt = tomorrow
+    val restriction = scope.restriction()
+
+    m When "the status is asked"
+    restriction.refresh()
+
+    m Then "the time is kept"
+    assertEquals(tomorrow, restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `A refused redeem's retry_at stands when the status has no time`() = coScenario { scope ->
+    m Given "a backend whose status has no first-redeem time (older), and a known account"
+    val retryAt = Instant.parse("2026-12-21T10:00:00Z")
+    val restriction = scope.restriction()
+    restriction.refresh()
+    assertNull(restriction.firstRedeemAt.value)
+
+    m When "a redeem is refused for the first-redeem wait, then the status is asked again"
+    refusals.emit(
+      PaERefusal(PaERefusalCode.REDEEM_LIMIT, retryAt, PaERefusalReason.FIRST_REDEEM_WAIT)
+    )
+    now += REFRESH_INTERVAL_MS
+    restriction.refresh()
+
+    m Then "the refusal's time is what the card reads, even after the status answer"
+    assertEquals(2, accountStatus.calls)
+    assertEquals(retryAt, restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `Other limits do not set the first-redeem time`() = coScenario { scope ->
+    m Given "a signed-in account"
+    val restriction = scope.restriction()
+
+    m When "a redeem is refused for the daily limit, with a retry time"
+    refusals.emit(PaERefusal(PaERefusalCode.REDEEM_LIMIT, Instant.parse("2026-12-21T10:00:00Z")))
+
+    m Then "there is no first-redeem time"
+    assertNull(restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `The first-redeem time is forgotten with the account`() = coScenario { scope ->
+    m Given "an account with a first-redeem time"
+    accountStatus.firstRedeemAt = Instant.parse("2026-12-21T10:00:00Z")
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the account changes"
+    restriction.forget()
+
+    m Then "nothing is known about the next one's"
+    assertNull(restriction.firstRedeemAt.value)
   }
 
   private fun TestScope.restriction() = PaEAccountRestriction(

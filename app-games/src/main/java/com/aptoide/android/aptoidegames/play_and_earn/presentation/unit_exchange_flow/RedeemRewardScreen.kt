@@ -45,11 +45,13 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.Pa
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.iconRes
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.rememberPreferredPaEReward
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.REDEEM_AMOUNT
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiStateProvider
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberRedeemRewardAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsExchangeThreshold
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.FixedColors
@@ -59,9 +61,6 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 const val redeemRewardRoute = "redeemReward"
-
-/** What one redeem is worth. Level Up's card shows the same amount (AND-963). */
-internal val REDEEM_AMOUNT: BigDecimal = BigDecimal("5.00")
 
 /** The amount as the redeem flow writes it, e.g. "$5.00". */
 internal fun formattedRedeemAmount(amount: BigDecimal): String =
@@ -96,7 +95,8 @@ fun redeemRewardScreen(
       rewardType = rewardType,
       uiState = uiState,
       targetUnits = rememberUnitsExchangeThreshold(),
-      redeemAmount = REDEEM_AMOUNT,
+      // AND-1011: the client config's amount, or the constant (P6). Level Up's card shows the same.
+      redeemAmount = rememberRedeemRewardAmount(),
       navigateBack = navigateBack,
       onRedeem = {
         paeAnalytics.sendPaERedeemClick()
