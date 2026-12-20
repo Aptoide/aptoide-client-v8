@@ -17,6 +17,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegr
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.hangingIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -75,6 +76,7 @@ internal class ExchangeByEmailViewModelTest {
   }
 
   private val repository = FakeExchangeRepository()
+  private val results = mutableListOf<Triple<Boolean, PaERewardType, String>>()
   private val exceptionHandler = RecordingExceptionHandler()
   private var idCount = 0
   private val pendingRedeems = PaEPendingRedeems(
@@ -101,6 +103,7 @@ internal class ExchangeByEmailViewModelTest {
       deviceReport = PaEDeviceReport.None,
       walletCoreDataSource = WalletCoreDataSource(InMemoryPreferencesDataStore()),
       integrityTokens = PaEIntegrityTokens.None,
+      analytics = silentPaEAnalytics(),
     )
     repository.results += Result.failure(IOException("offline"))
     viewModel.exchange(EMAIL, PaERewardType.ROBUX)
@@ -342,6 +345,7 @@ internal class ExchangeByEmailViewModelTest {
         deviceReport = PaEDeviceReport.None,
         walletAddress = { WALLET },
         integrityTokens = PaEIntegrityTokens.None,
+        exchangeResult = { _, _, _ -> },
       )
 
       m When "the redeem succeeds"
@@ -691,6 +695,80 @@ internal class ExchangeByEmailViewModelTest {
       assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
     }
 
+  // ------------------------------------------------- AND-1003: the result, from the view model
+
+  @Test
+  fun `Every redeem that ends tells its result once, with its code`() = coScenario {
+    m Given "a backend that answers a success, a refusal, an HTTP error, then a network error"
+    repository.results += Result.success(Unit)
+    repository.results += Result.failure(httpError(429, "REDEEM_LIMIT"))
+    repository.results += Result.failure(httpError(500, "REDEEM_LIMIT"))
+    repository.results += Result.failure(IOException("offline"))
+
+    m When "the user redeems four times"
+    repeat(4) {
+      viewModel().exchange(EMAIL, PaERewardType.ROBUX)
+    }
+
+    m Then "each redeem tells one result, with the code of how it ended"
+    assertEquals(
+      listOf(
+        Triple(true, PaERewardType.ROBUX, "none"),
+        Triple(false, PaERewardType.ROBUX, "redeem_limit"),
+        Triple(false, PaERewardType.ROBUX, "http"),
+        Triple(false, PaERewardType.ROBUX, "network"),
+      ),
+      results,
+    )
+  }
+
+  @Test
+  fun `A redeem whose id cannot be kept tells a failure of another kind`() = coScenario {
+    m Given "preferences that cannot be written"
+    val brokenRedeems = PaEPendingRedeems(
+      dataStore = InMemoryPreferencesDataStore(),
+      nowMillis = { 0L },
+      newRequestId = { throw IOException("disk full") },
+    )
+    val viewModel = ExchangeByEmailViewModel(
+      exchangeUnitsUseCase = ExchangeUnitsUseCase(repository),
+      exceptionHandler = exceptionHandler,
+      refreshWalletUnits = {},
+      pendingRedeems = brokenRedeems,
+      savedStateHandle = SavedStateHandle(),
+      deviceReport = PaEDeviceReport.None,
+      walletAddress = { wallet },
+      integrityTokens = PaEIntegrityTokens.None,
+      exchangeResult = ::recordResult,
+    )
+
+    m When "the user redeems"
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m Then "nothing was sent, and one failure is told as other"
+    assertEquals(0, repository.calls.size)
+    assertEquals(listOf(Triple(false, PaERewardType.ROBUX, "other")), results)
+  }
+
+  @Test
+  fun `The result is told by the redeem, not by whoever reads the state again`() = coScenario {
+    m Given "a redeem that failed on the network"
+    val viewModel = viewModel()
+    repository.results += Result.failure(IOException("offline"))
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m When "the screen is drawn again and reads the error state again"
+    viewModel.uiState.value
+    viewModel.uiState.value
+
+    m Then "the result was told once"
+    assertEquals(1, results.size)
+  }
+
+  private fun recordResult(success: Boolean, rewardType: PaERewardType, code: String) {
+    results += Triple(success, rewardType, code)
+  }
+
   private fun viewModel(
     savedStateHandle: SavedStateHandle = SavedStateHandle(),
     deviceReport: PaEDeviceReport = PaEDeviceReport.None,
@@ -705,6 +783,7 @@ internal class ExchangeByEmailViewModelTest {
       deviceReport = deviceReport,
       walletAddress = { wallet },
       integrityTokens = integrityTokens,
+      exchangeResult = ::recordResult,
     )
 
   private fun httpError(

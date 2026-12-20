@@ -20,6 +20,9 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.UserAccountPreference
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInReason
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInRewardRepository
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
@@ -50,8 +53,12 @@ class GoogleSignInViewModel @Inject constructor(
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
   private val integrityDays: PaEIntegrityDays,
+  private val paeAnalytics: PaEAnalytics,
 ) : ViewModel() {
   private var googleIdTokenCredential: GoogleIdTokenCredential? = null
+
+  // AND-1003: each attempt tells exactly one `pae_signin_result`, with where it started.
+  private val attempts = PaESignInAttempts(paeAnalytics::sendPaESignInResult)
 
   private val viewModelState = MutableStateFlow<GoogleSignInUiState>(GoogleSignInUiState.Idle)
 
@@ -62,7 +69,8 @@ class GoogleSignInViewModel @Inject constructor(
       viewModelState.value
     )
 
-  fun signIn(activityContext: Context) {
+  fun signIn(activityContext: Context, source: PaESignInSource) {
+    attempts.start(source)
     launchAuthentication(activityContext)
   }
 
@@ -86,6 +94,7 @@ class GoogleSignInViewModel @Inject constructor(
         handleAuthentication(result.credential)
       }.onFailure { e ->
         Timber.e("Couldn't retrieve user's credentials: ${e.message}")
+        tellEnded(credentialFailure(e))
         viewModelState.emit(GoogleSignInUiState.Error())
       }
     }
@@ -98,6 +107,7 @@ class GoogleSignInViewModel @Inject constructor(
       handleAuthorization()
     } else {
       Timber.w("Credential is not of type Google ID!")
+      tellEnded(failed(PaESignInReason.CREDENTIAL))
     }
   }
 
@@ -142,19 +152,36 @@ class GoogleSignInViewModel @Inject constructor(
           // about the new account, not the last one.
           accountRestriction.forget()
 
+          tellEnded(outcome = null)
           viewModelState.emit(GoogleSignInUiState.Success)
         } else {
+          tellEnded(backendFailure(result.exceptionOrNull()))
           viewModelState.emit(GoogleSignInUiState.Error(result.exceptionOrNull()))
         }
-      } ?: viewModelState.emit(GoogleSignInUiState.Error())
+      } ?: run {
+        tellEnded(failed(PaESignInReason.AUTHORIZATION))
+        viewModelState.emit(GoogleSignInUiState.Error())
+      }
     }
   }
 
   fun handleAuthError() {
+    tellEnded(failed(PaESignInReason.AUTHORIZATION))
     viewModelScope.launch {
       viewModelState.emit(GoogleSignInUiState.Error())
     }
   }
+
+  /**
+   * The user closed Google's consent screen (AND-1003). Only told to the analytics: what the
+   * screen shows then is unchanged here (C5 handles a cancelled sign-in).
+   */
+  fun handleAuthDeclined() {
+    tellEnded(cancelled(PaESignInReason.CONSENT))
+  }
+
+  /** Tells how the attempt in progress ended, once; [outcome] null for a success. */
+  private fun tellEnded(outcome: PaESignInOutcome?) = attempts.end(outcome)
 
   fun reset() {
     viewModelScope.launch {

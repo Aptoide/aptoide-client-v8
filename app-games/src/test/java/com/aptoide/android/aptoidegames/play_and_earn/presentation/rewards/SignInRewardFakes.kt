@@ -121,6 +121,7 @@ internal fun TestScope.signInRewardRepository(
   events: EventsRepository,
   bonusRefusal: PaESignInBonusRefusal,
   deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  bonusEvents: PaEBonusEvents = PaEBonusEvents { },
 ) = SignInRewardRepository(
   eventsRepository = events,
   paeMissionsRepository = FakeSignInMissionsRepository(),
@@ -131,4 +132,5 @@ internal fun TestScope.signInRewardRepository(
     backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
   ),
   deviceReport = deviceReport,
+  bonusEvents = bonusEvents,
 )

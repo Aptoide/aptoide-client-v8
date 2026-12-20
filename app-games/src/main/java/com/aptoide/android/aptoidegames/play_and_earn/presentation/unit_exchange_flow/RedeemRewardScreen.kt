@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -39,6 +38,7 @@ import com.aptoide.android.aptoidegames.drawables.backgrounds.getExchangeSuccess
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.iconRes
@@ -84,9 +84,8 @@ fun redeemRewardScreen(
     val rewardsDestination = rememberRewardsDestination()
     val paeAnalytics = rememberPaEAnalytics()
 
-    LaunchedEffect(Unit) {
-      paeAnalytics.sendPaEBalanceScreenShown()
-    }
+    // Once per visit: not again after a rotation (AND-1003).
+    rememberShownOnce { paeAnalytics.sendPaEBalanceScreenShown() }
 
     RedeemRewardScreen(
       rewardType = rewardType,

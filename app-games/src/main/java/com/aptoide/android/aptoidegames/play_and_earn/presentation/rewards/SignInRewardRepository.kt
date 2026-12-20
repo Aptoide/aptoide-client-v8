@@ -65,6 +65,7 @@ class SignInRewardRepository internal constructor(
   private val bonusRefusal: PaESignInBonusRefusal,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
+  private val bonusEvents: PaEBonusEvents,
 ) {
 
   @Inject
@@ -75,6 +76,7 @@ class SignInRewardRepository internal constructor(
     walletUnitsRefresher: WalletUnitsRefresher,
     bonusRefusal: PaESignInBonusRefusal,
     deviceReport: PaEDeviceReport,
+    bonusEvents: PaEBonusEvents,
   ) : this(
     eventsRepository = eventsRepository,
     paeMissionsRepository = paeMissionsRepository,
@@ -83,6 +85,7 @@ class SignInRewardRepository internal constructor(
     bonusRefusal = bonusRefusal,
     scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
     deviceReport = deviceReport,
+    bonusEvents = bonusEvents,
   )
 
   private val _rewardState = MutableStateFlow<RewardState>(RewardState.Loading)
@@ -203,7 +206,10 @@ class SignInRewardRepository internal constructor(
     eventsRepository.submitEvent(
       eventType = EventType.FIRST_SIGN_IN,
       integrity = null,
-    ).onSuccess {
+    ).also { result ->
+      // AND-1003: one result per request sent, whichever surface claimed.
+      bonusEvents.bonusEnded(result.exceptionOrNull())
+    }.onSuccess {
       // Claiming grants units on the backend — refresh the toolbar balance.
       walletUnitsRefresher.invalidate()
       _rewardState.value = RewardState.Claimed

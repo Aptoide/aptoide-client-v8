@@ -94,11 +94,12 @@ import com.aptoide.android.aptoidegames.gamegenie.presentation.rememberAskGameGe
 import com.aptoide.android.aptoidegames.network.presentation.NetworkPreferencesViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.di.rememberWalletAddress
 import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESmallTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.hasPaEPermissions
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEServicePreferencesViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInViewModel
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnSignInRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.buildPlayAndEarnSignInRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.rememberIsPaEUsageTrackingEnabled
 import com.aptoide.android.aptoidegames.play_and_earn.rememberShouldShowPlayAndEarn
@@ -178,7 +179,7 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
     },
     showGameGenie = askGameGenie != null,
     onGameGenieClick = { askGameGenie?.invoke(GameGenieEntryPoint.SETTINGS, "") },
-    onLetsGoClick = { navigate(playAndEarnSignInRoute) },
+    onLetsGoClick = { navigate(buildPlayAndEarnSignInRoute(PaESignInSource.ACCOUNT)) },
     // One sign out ends whatever is signed in, each in its own way
     onSignOutClick = {
       if (walletSignedIn) signInViewModel.signOut()

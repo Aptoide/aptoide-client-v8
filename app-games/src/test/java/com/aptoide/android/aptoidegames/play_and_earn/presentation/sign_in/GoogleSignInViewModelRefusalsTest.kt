@@ -24,6 +24,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.UserAccountPreference
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.RecordingPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.FakeEventsRepository
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.RewardState
@@ -67,6 +68,8 @@ internal class GoogleSignInViewModelRefusalsTest {
     CredentialManager::class.java.classLoader,
     arrayOf(CredentialManager::class.java)
   ) { _, _, _ -> Unit } as CredentialManager
+
+  private val recordedAnalytics = RecordingPaEAnalytics()
 
   private var authorization = Result.failure<UserWalletData>(UnsupportedOperationException())
   private var onClearWallet: () -> Unit = {}
@@ -274,6 +277,23 @@ internal class GoogleSignInViewModelRefusalsTest {
     assertEquals(PaEAccountRestrictionState.UNKNOWN, restriction.state.value)
   }
 
+  // ------------------------------- AND-1003: the attempts' rule is PaESignInAttemptsTest's
+
+  private val signInResults get() = recordedAnalytics.named("pae_signin_result")
+
+  @Test
+  fun `Results with no attempt in progress are not told`() = coScenario { scope ->
+    m Given "a screen where no sign-in was started"
+    val viewModel = scope.viewModel()
+
+    m When "a stray authorization error and a declined consent arrive"
+    viewModel.handleAuthError()
+    viewModel.handleAuthDeclined()
+
+    m Then "nothing is told"
+    assertEquals(emptyList<Map<String, Any?>?>(), signInResults)
+  }
+
   private fun TestScope.accountRestriction() = PaEAccountRestriction(
     accountStatus = object : PaEAccountStatusRepository {
       // Cannot tell: a refusal's word stands.
@@ -304,6 +324,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     signInRewardRepository = rewards,
     accountRestriction = restriction,
     integrityDays = integrityDays,
+    paeAnalytics = recordedAnalytics.analytics,
   )
 
   private companion object {
