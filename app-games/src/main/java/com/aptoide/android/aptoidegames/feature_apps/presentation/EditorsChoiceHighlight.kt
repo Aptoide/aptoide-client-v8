@@ -3,6 +3,8 @@ package com.aptoide.android.aptoidegames.feature_apps.presentation
 import cm.aptoide.pt.feature_apps.data.App
 import com.aptoide.android.aptoidegames.appview.showsRating
 import com.aptoide.android.aptoidegames.appview.showsSize
+import com.aptoide.android.aptoidegames.home.EDITORS_CHOICE_ROW
+import com.aptoide.android.aptoidegames.home.homeRowName
 
 // The rules of the highlight arm of the home_editors_choice test (APT-323): which pick is
 // shown, when it changes by itself, and what is said under its name. No Compose here.
@@ -10,11 +12,12 @@ import com.aptoide.android.aptoidegames.appview.showsSize
 /** The arm of home_editors_choice that draws one highlighted pick with a strip of icons. */
 internal const val EDITORS_CHOICE_HIGHLIGHT_ARM = "highlight"
 
-/** The tag of the row of the editors' picks, in whichever layout a store's home gives it. */
-internal const val EDITORS_CHOICE_TAG = "apps-group-editors-choice"
-
-/** Whether the row tagged [tag] is the Editor's Choice row, the one the test is on. */
-internal fun isEditorsChoiceRow(tag: String): Boolean = tag == EDITORS_CHOICE_TAG
+/**
+ * Whether the row tagged [tag] is the Editor's Choice row, the one the test is on: the row
+ * named `editors-choice`, on a home of v7 or of the new services, in whichever layout a
+ * store's home gives it.
+ */
+internal fun isEditorsChoiceRow(tag: String): Boolean = homeRowName(tag) == EDITORS_CHOICE_ROW
 
 /** How long a pick stays highlighted before the next one takes its place by itself. */
 internal const val EDITORS_CHOICE_ROTATION_MILLIS = 8_000L

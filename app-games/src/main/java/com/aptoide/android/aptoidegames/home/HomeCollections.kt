@@ -36,23 +36,19 @@ internal fun collectionColumns(width: Dp, minCellWidth: Dp): Int {
 private const val LINES_WITHOUT_SEE_ALL = 2
 
 // The grids that are charts or the editors' pick, not a theme
-private val NOT_COLLECTION_TAGS = setOf(
-  "apps-group-trending",
-  "apps-group-top-apps",
-  "apps-group-top-games",
-  "apps-group-editors-choice",
-)
+private val NOT_COLLECTION_ROWS = CHART_ROWS + EDITORS_CHOICE_ROW
 
 /**
- * Whether this is a themed row of the home: a grid of apps that is not a card of a home
- * answered whole, not a genre (the genre selector has those), and not a chart or the editors'
- * choice. The bonus row is no grid: v7 types it [Type.APPC_BANNER].
+ * Whether this is a themed row of the home, of v7 or of the new services: a grid of apps that
+ * is not a card of a home answered whole, not a genre (the genre selector has those), and not
+ * a chart or the editors' choice, by its name. The bonus row is no grid: v7 types it
+ * [Type.APPC_BANNER].
  */
 internal fun Bundle.isCollectionRow(): Boolean =
   type == Type.APP_GRID &&
     content !is BundleContent.Promo &&
     genreKey() == null &&
-    tag !in NOT_COLLECTION_TAGS
+    rowName !in NOT_COLLECTION_ROWS
 
 /**
  * The lines of up to [columns] apps the grid arm shows of [apps], in order: one full line for

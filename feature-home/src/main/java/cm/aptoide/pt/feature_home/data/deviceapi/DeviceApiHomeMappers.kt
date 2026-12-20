@@ -17,6 +17,7 @@ import cm.aptoide.pt.feature_editorial.domain.asWebAddress
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
+import cm.aptoide.pt.feature_home.domain.HomeRowLayouts
 import cm.aptoide.pt.feature_home.domain.PromoDestination
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.domain.WHOLE_HOME_TAG_PREFIX
@@ -40,15 +41,22 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
  * says where it is: the collection the row is the head of, or the listing a chart is. The
  * rest is shown on a screen titled as the row, so a row with no title offers none.
  *
+ * A row of apps is drawn as the kind of its section draws it, a collection as a grid and a
+ * chart as a carousel, unless [layouts] draws a row of its name another way: the way the
+ * build's home of v7 draws the row of that name.
+ *
  * A section that is the place of a row the app draws itself is that row, holding nothing:
  * the screen fills it, as it does on a home of v7. A row this build does not draw there is
  * skipped, and so is a row the home has placed before.
  */
-internal fun List<HomeSection?>.toSectionBundles(storeName: String): List<Bundle> {
+internal fun List<HomeSection?>.toSectionBundles(
+  storeName: String,
+  layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
+): List<Bundle> {
   val names = RowNames()
   val placed = mutableSetOf<Type>()
   return mapIndexedNotNull { index, section ->
-    section?.toBundle(place = index + 1, storeName, names, placed)
+    section?.toBundle(place = index + 1, storeName, names, placed, layouts)
   }
 }
 
@@ -57,11 +65,13 @@ private fun HomeSection.toBundle(
   storeName: String,
   names: RowNames,
   placed: MutableSet<Type>,
+  layouts: HomeRowLayouts,
 ): Bundle? = when (this) {
   is HomeSection.AppCollection -> section.apps.toApps(storeName)?.let {
+    val name = names.of(section.sectionSlug, "app_collection", place)
     row(
-      name = names.of(section.sectionSlug, "app_collection", place),
-      type = Type.APP_GRID,
+      name = name,
+      type = layouts.layoutOf(name, kindDefault = Type.APP_GRID),
       title = section.title,
       content = it,
       rest = section.collectionSlug?.let(DeviceApiList::Collection)
@@ -70,9 +80,10 @@ private fun HomeSection.toBundle(
   }
 
   is HomeSection.TopChart -> section.apps.toApps(storeName)?.let {
+    val name = names.of(section.sectionSlug, "top_chart", place)
     row(
-      name = names.of(section.sectionSlug, "top_chart", place),
-      type = Type.CAROUSEL,
+      name = name,
+      type = layouts.layoutOf(name, kindDefault = Type.CAROUSEL),
       title = section.title,
       content = it,
       rest = section.listing?.toList().takeIf { section.hasMore == true },
@@ -220,16 +231,18 @@ private class RowNames {
   // A section must not be taken for something else because of how a curator named it. The
   // app tells a row of ads by the letters "rtb" in its name, and opens no app view from one;
   // it tells the offer to see all of a row by the end of its name, and takes that end off to
-  // say where an install came from; and the promo cards are named "card-", by kind and place
+  // say where an install came from; and the promo cards are named "card-", by kind and place.
+  // A kind is one word: a name of more words after "card-" is no card's (card-and-board-games)
   private fun String.isARowName() = length <= MAX_NAME &&
     matches(NAME) &&
     AD_ROW_MARK !in this &&
     !endsWith(MORE_SUFFIX) &&
-    !startsWith(CARD_PREFIX)
+    !matches(CARD_NAME)
 
   private companion object {
     const val MAX_NAME = 64
     val NAME = Regex("[a-z0-9]+(-[a-z0-9]+)*")
+    val CARD_NAME = Regex("$CARD_PREFIX[a-z0-9]+(-[0-9]+)?")
   }
 }
 

@@ -46,7 +46,7 @@ internal class HomeSeasonalViewModel @Inject constructor(
 ) : ViewModel() {
   private val read = MutableStateFlow<Map<String, LocalDate>>(emptyMap())
 
-  /** The rows' last days by row tag: none until they are read. */
+  /** The rows' last days by row tag or name: none until they are read. */
   val ends: StateFlow<Map<String, LocalDate>> = read
 
   init {
@@ -61,8 +61,8 @@ internal class HomeSeasonalViewModel @Inject constructor(
 internal val LocalRowDeadline = compositionLocalOf<String?> { null }
 
 /**
- * What dates the rows of a home: their last days by row tag, none until read, and [today],
- * the phone's own date.
+ * What dates the rows of a home: their last days by row tag or name, none until read, and
+ * [today], the phone's own date.
  */
 internal data class HomeSeasons(
   val ends: Map<String, LocalDate>,

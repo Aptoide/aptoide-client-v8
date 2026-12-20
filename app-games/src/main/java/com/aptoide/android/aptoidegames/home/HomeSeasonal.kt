@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.home
 
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.WHOLE_HOME_TAG_PREFIX
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -23,7 +24,10 @@ internal const val SEASONAL_DATED = "dated"
 /** Where the rows are, as their exposure reports it. */
 internal const val SEASONAL_SURFACE = "home"
 
-/** The config key with the last day of each dated row: `{"<row tag>": "uuuu-MM-dd"}`. */
+/**
+ * The config key with the last day of each dated row: `{"<row>": "uuuu-MM-dd"}`, the row by
+ * its tag or its name (see [seasonalEnd]).
+ */
 internal const val ROW_ENDS_KEY = "home_row_ends"
 
 /** A row this many days or fewer from its last day says when it ends. */
@@ -111,8 +115,16 @@ internal fun seasonalLine(state: SeasonalState): SeasonalLine? = when (state) {
   SeasonalState.Far, SeasonalState.Ended -> null
 }
 
-/** This row's last day in [ends]: null for a row with none, which is not in the experiment. */
+/**
+ * This row's last day in [ends]: null for a row with none, which is not in the experiment.
+ * An entry names a row by its tag, which is looked for first, or by its name (see
+ * [homeRowName]): the name alone, or either tag of it, so one entry dates the row on a home
+ * of v7 and on one of the new services. A row with no name is dated by its tag alone.
+ */
 internal fun Bundle.seasonalEnd(ends: Map<String, LocalDate>): LocalDate? = ends[tag]
+  ?: rowName?.let { name ->
+    ends[name] ?: ends["$APPS_GROUP_PREFIX$name"] ?: ends["$WHOLE_HOME_TAG_PREFIX$name"]
+  }
 
 /** What the slot of a dated row draws. */
 internal sealed interface SeasonalDraw {

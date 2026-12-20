@@ -352,7 +352,7 @@ internal fun BundlesView(
         ) { navigate ->
           HomeRowMeta(bundle = bundle, seasons = seasons, navigate = navigate) { navigateTo ->
             when {
-              genreHome != null && bundle.tag == GENRES_TAG -> GenreSelectorSlot(
+              genreHome != null && bundle.isGenresModule() -> GenreSelectorSlot(
                 genres = genreHome.genres,
                 navigate = navigateTo,
               )
@@ -964,7 +964,7 @@ private fun BundlesViewUiState.filterHMD(): BundlesViewUiState {
   return if (isHmd && isHmdDevice) {
     this
   } else {
-    this.copy(bundles = bundles.filter { it.tag != "apps-group-hmd-controller" })
+    this.copy(bundles = bundles.filterNot { it.isHmdControllerRow() })
   }
 }
 
