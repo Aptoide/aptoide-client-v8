@@ -391,6 +391,12 @@
   <string name="new_badge">Yeni</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Kazanmaya Başlayın</string>
+  <string name="play_and_earn_sign_in_error_no_account">Bu telefonda Google hesabı bulunamadı.</string>
+  <string name="play_and_earn_sign_in_error_generic">Giriş yapılamadı.</string>
+  <string name="play_and_earn_sign_in_error_connection">Giriş yapılamadı. Bağlantınızı kontrol edin.</string>
+  <string name="play_and_earn_bonus_already_collected">Hoş geldin bonusu zaten alındı.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
+  <string name="play_and_earn_bonus_failed">Bonus alınamadı. Bağlantınızı kontrol edin.</string>
   <string name="play_and_earn_level_up_rewards_title">Ödüllerinizi bir üst seviyeye taşıyın!</string>
   <string name="play_and_earn_login_unlock_access_body">Oynarken inanılmaz ödüllere erişim hakkı kazanmak için giriş yapın!</string>
   <string name="play_and_earn_install_sign_in_title">Kazanmaya başlamak için giriş yapın</string>

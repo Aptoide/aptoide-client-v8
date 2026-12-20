@@ -12,6 +12,7 @@ import androidx.compose.material.Scaffold
 import androidx.compose.material.Snackbar
 import androidx.compose.material.SnackbarHost
 import androidx.compose.material.SnackbarHostState
+import androidx.compose.material.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -75,6 +76,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.leve
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.ClaimedRewardDialog
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInBonusNoticeSnack
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInBonusRefusedSnack
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnNotEligibleInfoScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsPausedInfoScreen
@@ -198,6 +200,17 @@ fun MainView(navController: NavHostController) {
               coroutineScope.launch {
                 snackBarHostState.showSnackbar(message = it)
               }
+            }
+          )
+
+          // AND-1009: a bonus claim that ended otherwise also says so, with Retry on a failure.
+          SignInBonusNoticeSnack(
+            showSnack = { message, actionLabel, duration ->
+              snackBarHostState.showSnackbar(
+                message = message,
+                actionLabel = actionLabel,
+                duration = duration,
+              ) == SnackbarResult.ActionPerformed
             }
           )
 

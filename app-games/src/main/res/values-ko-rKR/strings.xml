@@ -379,6 +379,12 @@
   <string name="new_badge">새로</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">수익 창출 시작하기</string>
+  <string name="play_and_earn_sign_in_error_no_account">이 휴대폰에서 Google 계정을 찾을 수 없습니다.</string>
+  <string name="play_and_earn_sign_in_error_generic">로그인할 수 없습니다.</string>
+  <string name="play_and_earn_sign_in_error_connection">로그인할 수 없습니다. 연결을 확인하세요.</string>
+  <string name="play_and_earn_bonus_already_collected">웰컴 보너스를 이미 받았습니다.</string>
+  <string name="play_and_earn_bonus_not_available">지금은 보너스를 받을 수 없습니다. 나중에 다시 시도하세요.</string>
+  <string name="play_and_earn_bonus_failed">보너스를 받을 수 없습니다. 연결을 확인하세요.</string>
   <string name="play_and_earn_level_up_rewards_title">보상을 업그레이드하세요!</string>
   <string name="play_and_earn_login_unlock_access_body">로그인하여 놀라운 상품을 획득하세요!</string>
   <string name="play_and_earn_install_sign_in_title">로그인하고 보상을 받으세요</string>

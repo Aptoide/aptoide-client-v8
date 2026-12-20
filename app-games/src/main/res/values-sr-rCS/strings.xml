@@ -403,6 +403,12 @@
   <string name="new_badge">Novo</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">Na ovom telefonu nije pronađen Google nalog.</string>
+  <string name="play_and_earn_sign_in_error_generic">Prijava nije uspela.</string>
+  <string name="play_and_earn_sign_in_error_connection">Prijava nije uspela. Proverite vezu.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus dobrodošlice je već preuzet.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus trenutno nije dostupan. Pokušajte ponovo kasnije.</string>
+  <string name="play_and_earn_bonus_failed">Preuzimanje bonusa nije uspelo. Proverite vezu.</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>

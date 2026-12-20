@@ -380,6 +380,12 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="new_badge">Baharu</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">Tiada akaun Google ditemui pada telefon ini.</string>
+  <string name="play_and_earn_sign_in_error_generic">Tidak dapat log masuk.</string>
+  <string name="play_and_earn_sign_in_error_connection">Tidak dapat log masuk. Semak sambungan anda.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus alu-aluan sudah dikutip.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus tidak tersedia buat masa ini. Cuba lagi nanti.</string>
+  <string name="play_and_earn_bonus_failed">Tidak dapat mengutip bonus. Semak sambungan anda.</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>

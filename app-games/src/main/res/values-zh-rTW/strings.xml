@@ -379,6 +379,12 @@
   <string name="new_badge">新</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">開始賺取</string>
+  <string name="play_and_earn_sign_in_error_no_account">此手機上找不到 Google 帳戶。</string>
+  <string name="play_and_earn_sign_in_error_generic">無法登入。</string>
+  <string name="play_and_earn_sign_in_error_connection">無法登入。請檢查您的網路連線。</string>
+  <string name="play_and_earn_bonus_already_collected">已領取過歡迎獎勵。</string>
+  <string name="play_and_earn_bonus_not_available">獎勵暫時無法使用。請稍後再試。</string>
+  <string name="play_and_earn_bonus_failed">無法領取獎勵。請檢查您的網路連線。</string>
   <string name="play_and_earn_level_up_rewards_title">升級您的獎勵！</string>
   <string name="play_and_earn_login_unlock_access_body">登入即可解鎖遊戲中的驚喜獎品！</string>
   <string name="play_and_earn_install_sign_in_title">登入即可開始賺取獎勵</string>

@@ -198,7 +198,7 @@ internal class SignInRewardRepositoryRefusalTest {
     repository.claimReward(repository.unclaimed.reward)
 
     m When "the user signs in with another account"
-    repository.forgetRefusal()
+    repository.accountChanged()
 
     m Then "the bonus is offered to that account, and nothing is stored"
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -208,14 +208,14 @@ internal class SignInRewardRepositoryRefusalTest {
   // ------------------------------------------------------------------------ the account changes
 
   @Test
-  fun `Forgetting the refusal offers the bonus again`() = coScenario { scope ->
+  fun `A change of account offers the bonus again`() = coScenario { scope ->
     m Given "a bonus refused by the backend"
     val repository = scope.repository()
     events.results += refusedFor(PaERefusalCode.ACCOUNT_RESTRICTED)
     repository.claimReward(repository.unclaimed.reward)
 
     m When "the user signs in or out"
-    repository.forgetRefusal()
+    repository.accountChanged()
 
     m Then "the bonus is offered again at once, and the stored refusal is gone"
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -223,7 +223,7 @@ internal class SignInRewardRepositoryRefusalTest {
   }
 
   @Test
-  fun `Forgetting the refusal offers the bonus again even when the store cannot be cleared`() =
+  fun `A change of account offers the bonus again even when the store cannot be cleared`() =
     coScenario { scope ->
       m Given "a bonus refused by the backend, and a store that cannot be written"
       val repository = scope.repository()
@@ -232,7 +232,7 @@ internal class SignInRewardRepositoryRefusalTest {
       dataStore.failWrites = true
 
       m When "the user signs in or out"
-      repository.forgetRefusal()
+      repository.accountChanged()
 
       m Then "the bonus is offered again, and nothing crashed"
       assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -255,7 +255,7 @@ internal class SignInRewardRepositoryRefusalTest {
       repository.claimReward(repository.unclaimed.reward)
 
       m When "the user signs out before the answer arrives"
-      repository.forgetRefusal()
+      repository.accountChanged()
       gate.complete(Unit)
 
       m Then "the bonus stays offered for the next account, unremembered and untold"
@@ -275,7 +275,7 @@ internal class SignInRewardRepositoryRefusalTest {
       repository.claimReward(repository.unclaimed.reward)
 
       m When "the user signs in with another account, then the held write lands"
-      repository.forgetRefusal()
+      repository.accountChanged()
       write.complete(Unit)
 
       m Then "the next account is offered the bonus, with nothing stored or told"

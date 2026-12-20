@@ -379,6 +379,12 @@
   <string name="new_badge">Mới</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Bắt đầu kiếm tiền</string>
+  <string name="play_and_earn_sign_in_error_no_account">Không tìm thấy tài khoản Google trên điện thoại này.</string>
+  <string name="play_and_earn_sign_in_error_generic">Không thể đăng nhập.</string>
+  <string name="play_and_earn_sign_in_error_connection">Không thể đăng nhập. Kiểm tra kết nối của bạn.</string>
+  <string name="play_and_earn_bonus_already_collected">Đã nhận phần thưởng chào mừng.</string>
+  <string name="play_and_earn_bonus_not_available">Phần thưởng hiện không khả dụng. Thử lại sau.</string>
+  <string name="play_and_earn_bonus_failed">Không thể nhận phần thưởng. Kiểm tra kết nối của bạn.</string>
   <string name="play_and_earn_level_up_rewards_title">Nâng cấp phần thưởng của bạn!</string>
   <string name="play_and_earn_login_unlock_access_body">Đăng nhập để mở khóa quyền truy cập vào những phần thưởng tuyệt vời trong khi bạn chơi!</string>
   <string name="play_and_earn_install_sign_in_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>

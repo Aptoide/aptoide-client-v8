@@ -13,6 +13,7 @@ import cm.aptoide.pt.campaigns.domain.PaEMissionType
 import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventException
+import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.PaERewardsShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -556,8 +557,9 @@ internal class PaEFunnelAnalyticsTest {
     bonus.bonusEnded(PaERefusalException(PaERefusal(PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT)))
     bonus.bonusEnded(IOException("offline"))
     bonus.bonusEnded(EventException("HTTP 500"))
+    bonus.bonusEnded(EventForbiddenException("Not available"))
 
-    m Then "each is one result with its code"
+    m Then "each is one result with its code; a 403 with no code is refused, unknown (AND-1009)"
     assertEquals(
       listOf(
         mapOf("result" to "collected", "code" to "none"),
@@ -565,6 +567,7 @@ internal class PaEFunnelAnalyticsTest {
         mapOf("result" to "refused", "code" to "sign_in_bonus_device_limit"),
         mapOf("result" to "failed", "code" to "network"),
         mapOf("result" to "failed", "code" to "http"),
+        mapOf("result" to "refused", "code" to "unknown"),
       ),
       logged.map { (name, params) -> params.also { assertEquals("pae_bonus_result", name) } },
     )

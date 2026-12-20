@@ -379,6 +379,12 @@
   <string name="new_badge">新着</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">今すぐ稼ぎ始めよう</string>
+  <string name="play_and_earn_sign_in_error_no_account">このスマートフォンにGoogleアカウントが見つかりません。</string>
+  <string name="play_and_earn_sign_in_error_generic">サインインできませんでした。</string>
+  <string name="play_and_earn_sign_in_error_connection">サインインできませんでした。接続を確認してください。</string>
+  <string name="play_and_earn_bonus_already_collected">ウェルカムボーナスはすでに受け取り済みです。</string>
+  <string name="play_and_earn_bonus_not_available">現在ボーナスは利用できません。後でもう一度お試しください。</string>
+  <string name="play_and_earn_bonus_failed">ボーナスを受け取れませんでした。接続を確認してください。</string>
   <string name="play_and_earn_level_up_rewards_title">報酬をレベルアップ！</string>
   <string name="play_and_earn_login_unlock_access_body">プレイしながらログインして、素晴らしい賞品へのアクセスをアンロックしよう！</string>
   <string name="play_and_earn_install_sign_in_title">ログインして報酬を獲得しよう</string>

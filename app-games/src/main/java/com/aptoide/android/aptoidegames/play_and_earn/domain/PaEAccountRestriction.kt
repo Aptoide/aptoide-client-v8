@@ -118,6 +118,12 @@ class PaEAccountRestriction internal constructor(
   fun refresh() = ask(force = false)
 
   /**
+   * Something that changes the account's status just happened (AND-1009: the sign-in bonus was
+   * collected, which starts the first-redeem wait): asks the backend now, whenever it was asked.
+   */
+  fun reload() = ask(force = true)
+
+  /**
    * The account changed (sign-in or sign-out): what was known belongs to the last one. The next
    * screen asks about the new account at once.
    */

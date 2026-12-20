@@ -379,6 +379,12 @@
   <string name="new_badge">Baru</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Mulai Menghasilkan</string>
+  <string name="play_and_earn_sign_in_error_no_account">Tidak ada akun Google di ponsel ini.</string>
+  <string name="play_and_earn_sign_in_error_generic">Tidak dapat masuk.</string>
+  <string name="play_and_earn_sign_in_error_connection">Tidak dapat masuk. Periksa koneksi Anda.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus sambutan sudah dikumpulkan.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus tidak tersedia saat ini. Coba lagi nanti.</string>
+  <string name="play_and_earn_bonus_failed">Tidak dapat mengumpulkan bonus. Periksa koneksi Anda.</string>
   <string name="play_and_earn_level_up_rewards_title">Tingkatkan hadiah Anda!</string>
   <string name="play_and_earn_login_unlock_access_body">Masuk untuk membuka akses ke hadiah-hadiah menakjubkan saat Anda bermain!</string>
   <string name="play_and_earn_install_sign_in_title">Masuk untuk mulai mendapatkan hadiah</string>
