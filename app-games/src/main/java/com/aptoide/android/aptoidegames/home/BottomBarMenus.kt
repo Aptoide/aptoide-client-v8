@@ -1,7 +1,9 @@
 package com.aptoide.android.aptoidegames.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -21,7 +23,10 @@ import com.aptoide.android.aptoidegames.drawables.icons.getCategories
 import com.aptoide.android.aptoidegames.drawables.icons.getDownloadIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getGamesIcon
 import com.aptoide.android.aptoidegames.drawables.icons.getSearch
+import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getRewardsNavIcon
+import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getSmallCoinIcon
 import com.aptoide.android.aptoidegames.gamegenie.presentation.genieSearchRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.search.presentation.buildSearchRoute
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.updates.presentation.updatesRoute
@@ -45,6 +50,12 @@ sealed class BottomBarMenus(
     titleId = R.string.search
   )
 
+  /** Play & Earn's hub (AND-1010), shown only when [shouldShowRewardsItem] says so. */
+  object Rewards : BottomBarMenus(
+    route = playAndEarnRewardsRoute,
+    titleId = R.string.tag_rewards
+  )
+
   object Categories : BottomBarMenus(
     route = buildAllCategoriesRoute()
       .withBundleMeta(BundleMeta("categories-more", "app")),
@@ -62,6 +73,20 @@ fun BottomBarMenus.Icon(isSelected: Boolean) = when (this) {
   BottomBarMenus.Games -> getGamesIcon(Palette.GreyLight).AsBottomBarIcon()
   BottomBarMenus.Search -> getSearch(Palette.GreyLight).AsBottomBarIcon()
   BottomBarMenus.GenieSearch -> getSearch(Palette.GreyLight).AsBottomBarIcon()
+  BottomBarMenus.Rewards -> Box {
+    getRewardsNavIcon(Palette.GreyLight).AsBottomBarIcon()
+    // The coin mark is always drawn (decision T17), where the Updates dot sits. Image, not Icon,
+    // so it keeps its own gold instead of the item's tint.
+    Image(
+      imageVector = getSmallCoinIcon(),
+      contentDescription = null,
+      modifier = Modifier
+        .offset(x = 4.dp, y = (-2).dp)
+        .size(width = 10.dp, height = 11.dp)
+        .align(Alignment.TopEnd)
+    )
+  }
+
   BottomBarMenus.Categories -> getCategories(Palette.GreyLight).AsBottomBarIcon()
   BottomBarMenus.Updates -> {
     val updatesUiState = rememberUpdates()

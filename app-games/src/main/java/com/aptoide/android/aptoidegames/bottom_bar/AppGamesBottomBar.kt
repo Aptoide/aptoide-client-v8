@@ -40,6 +40,10 @@ import com.aptoide.android.aptoidegames.home.BottomBarMenuHandler
 import com.aptoide.android.aptoidegames.home.BottomBarMenus
 import com.aptoide.android.aptoidegames.home.Icon
 import com.aptoide.android.aptoidegames.home.gamesRoutePattern
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.rememberIsSignedIn
+import com.aptoide.android.aptoidegames.play_and_earn.rememberPaERewardsNavEnabled
+import com.aptoide.android.aptoidegames.play_and_earn.rememberShouldShowPlayAndEarn
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -63,9 +67,15 @@ fun AppGamesBottomBarPreview() {
 @Composable
 fun AppGamesBottomBar(navController: NavController) {
   val generalAnalytics = rememberGeneralAnalytics()
+  val paeAnalytics = rememberPaEAnalytics()
   val shouldSearchGameGenie = rememberSearchGameGenie()
+  val showRewards = shouldShowRewardsItem(
+    showPlayAndEarn = rememberShouldShowPlayAndEarn(),
+    navEnabled = rememberPaERewardsNavEnabled(),
+  )
+  val isSignedIn = rememberIsSignedIn()
   val filteredBottomNavigationItems =
-    bottomNavigationItems.filter(shouldSearchGameGenie)
+    bottomNavigationItems.filter(shouldSearchGameGenie, showRewards)
   val selection =
     selectionIndex(items = filteredBottomNavigationItems, navController = navController)
   if (selection >= 0) {
@@ -87,6 +97,7 @@ fun AppGamesBottomBar(navController: NavController) {
                 BottomBarMenus.Games -> generalAnalytics.sendBottomBarHomeClick()
                 BottomBarMenus.Search -> generalAnalytics.sendBottomBarSearchClick()
                 BottomBarMenus.GenieSearch -> generalAnalytics.sendBottomBarSearchClick()
+                BottomBarMenus.Rewards -> paeAnalytics.sendPaENavRewardsClick(isSignedIn)
                 BottomBarMenus.Categories -> generalAnalytics.sendBottomBarCategoriesClick()
                 BottomBarMenus.Updates -> generalAnalytics.sendBottomBarUpdatesClick()
               }
@@ -106,11 +117,19 @@ fun AppGamesBottomBar(navController: NavController) {
   }
 }
 
-fun List<BottomBarMenus>.filter(shouldSearchGameGenie: Boolean) =
+/**
+ * The Rewards item (AND-1010) is shown to users who see Play & Earn (its flag and a country in
+ * pae_countries) once the pae_rewards_nav_enabled switch is on. Otherwise the bar is today's.
+ */
+fun shouldShowRewardsItem(showPlayAndEarn: Boolean, navEnabled: Boolean): Boolean =
+  showPlayAndEarn && navEnabled
+
+fun List<BottomBarMenus>.filter(shouldSearchGameGenie: Boolean, showRewards: Boolean) =
   filter {
     when (it) {
       BottomBarMenus.Search -> shouldSearchGameGenie.not()
       BottomBarMenus.GenieSearch -> shouldSearchGameGenie
+      BottomBarMenus.Rewards -> showRewards
       else -> true
     }
   }
@@ -172,6 +191,7 @@ val bottomNavigationItems = listOf(
   BottomBarMenus.Games,
   BottomBarMenus.Search,
   BottomBarMenus.GenieSearch,
+  BottomBarMenus.Rewards,
   BottomBarMenus.Categories,
   BottomBarMenus.Updates,
 )
