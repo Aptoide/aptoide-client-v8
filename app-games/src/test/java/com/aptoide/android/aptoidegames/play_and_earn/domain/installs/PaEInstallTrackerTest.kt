@@ -3,15 +3,18 @@ package com.aptoide.android.aptoidegames.play_and_earn.domain.installs
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
-import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEInstallAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEInstallsRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact.Entry
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstall.Click
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickCampaign
+import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutcome
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickSender
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickUrlSource
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
@@ -30,6 +33,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.EnumSource
 import org.junit.jupiter.params.provider.ValueSource
 import retrofit2.HttpException
 import retrofit2.Response
@@ -81,8 +85,31 @@ internal class PaEInstallTrackerTest {
     nowMillis = { 1_000_000L },
     newClickId = { "click-${++nextId}" },
   )
+  private val facts = PaEInstallFacts(dataStore = dataStore, nowMillis = { 1_000_000L })
+  private var trackerNow = 1_000_000L
+  private val events = mutableListOf<String>()
+  private var eventsFailure: Exception? = null
+  private val installEvents = object : PaEInstallEvents {
+    private fun tell(event: String) {
+      eventsFailure?.let { throw it }
+      events += event
+    }
+
+    override fun installStarted(packageName: String, entry: Entry) =
+      tell("started $packageName $entry")
+
+    override fun mmpClick(packageName: String, outcome: PaEMmpClickOutcome) =
+      tell("mmp $packageName $outcome")
+
+    override fun installRefused(packageName: String, reason: String) =
+      tell("refused $packageName $reason")
+
+    override fun installFinished(fact: PaEInstallFact) =
+      tell("finished ${fact.packageName} ${fact.entry} ${fact.mmpClick}")
+  }
   private val mmpClicks = mutableListOf<String>()
   private var mmpFailure: Exception? = null
+  private var mmpOutcome = PaEMmpClickOutcome.OK
   private var wallet: String? = OWNER
   private var paeAvailable = true
   private var trackingAllowed = true
@@ -92,11 +119,13 @@ internal class PaEInstallTrackerTest {
 
   private fun tracker(
     scope: TestScope = TestScope(),
-    mmpClick: suspend (String, String, Int?) -> Unit = { packageName, clickId, position ->
-      mmpFailure?.let { throw it }
-      mmpClicks += listOfNotNull(packageName, clickId, position?.let { "at $it" })
-        .joinToString(" ")
-    },
+    mmpClick: suspend (String, String, Int?) -> PaEMmpClickOutcome =
+      { packageName, clickId, position ->
+        mmpFailure?.let { throw it }
+        mmpClicks += listOfNotNull(packageName, clickId, position?.let { "at $it" })
+          .joinToString(" ")
+        mmpOutcome
+      },
     deviceReport: PaEDeviceReport = PaEDeviceReport.None,
   ) = PaEInstallTracker(
     repository = repository,
@@ -112,6 +141,9 @@ internal class PaEInstallTrackerTest {
     mmpClick = mmpClick,
     scope = scope,
     deviceReport = deviceReport,
+    facts = facts,
+    events = installEvents,
+    nowMillis = { trackerNow },
   )
 
   // AND-954 (decided 2026-11-30): the user's "Play & Earn tracking" switch stops the calls.
@@ -246,9 +278,7 @@ internal class PaEInstallTrackerTest {
         override suspend fun clickCampaign(packageName: String) =
           PaEMmpClickCampaign(id = "23", name = "Autumn launch")
       },
-      campaignRepository = object : CampaignRepository {
-        override suspend fun knock(url: String): Unit = throw IllegalArgumentException("bad url")
-      },
+      clickClient = { throw IllegalArgumentException("bad url") },
       baseUrl = "https://aptoide-mmp.aptoide.com/api/v1/",
       oemId = { "oem-1" },
       guestUid = { null },
@@ -285,10 +315,9 @@ internal class PaEInstallTrackerTest {
       urlSource = object : PaEMmpClickUrlSource {
         override suspend fun clickCampaign(packageName: String): PaEMmpClickCampaign? = null
       },
-      campaignRepository = object : CampaignRepository {
-        override suspend fun knock(url: String) {
-          knocked += url
-        }
+      clickClient = { url ->
+        knocked += url
+        PaEMmpClickOutcome.OK
       },
       baseUrl = "https://aptoide-mmp.aptoide.com/api/v1/",
       oemId = { "oem-1" },
@@ -767,9 +796,14 @@ internal class PaEInstallTrackerTest {
           override fun isInstalled(packageName: String): Boolean = error("package manager died")
           override fun evidence(packageName: String) = null
         },
-        mmpClick = { _, _, _ -> mmpClicks += "sent" },
+        mmpClick = { _, _, _ ->
+          mmpClicks += "sent"
+          PaEMmpClickOutcome.OK
+        },
         scope = scope,
         deviceReport = PaEDeviceReport.None,
+        facts = facts,
+        events = installEvents,
       )
 
       m When "an install start is told by a Play & Earn view and the background work runs"
@@ -888,6 +922,249 @@ internal class PaEInstallTrackerTest {
     m Then "nothing is sent and the install is kept"
     assertEquals(emptyList<List<String?>>(), repository.reports)
     assertEquals(listOf("click-1"), pendingInstalls.all().map { it.clickId })
+  }
+
+  // AND-1000: the analytics of where an install started and what became of its MMP click.
+
+  @Test
+  fun `An install told by its view and by the install manager starts once`() = coScenario {
+    m Given "a signed-in user and a game that is not installed"
+    val tracker = tracker()
+
+    m When "the Play & Earn view and then the install manager tell the same install"
+    tracker.start("com.game", fromPaEView = true)
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "it started once, from a Play & Earn view, and its MMP click was told"
+    assertEquals(listOf("started com.game PAE_VIEW", "mmp com.game OK"), events)
+    assertEquals(PaEMmpClickOutcome.OK, facts.get("com.game", OWNER)?.mmpClick)
+  }
+
+  @Test
+  fun `An install from anywhere else starts with no MMP click`() = coScenario {
+    m Given "a signed-in user and a Play & Earn game that is not installed"
+    val tracker = tracker()
+
+    m When "its install starts from search or the plain game page"
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "it started from another screen, and no MMP click is told or kept"
+    assertEquals(listOf("started com.game OTHER"), events)
+    assertEquals(Entry.OTHER, facts.get("com.game", OWNER)?.entry)
+    assertEquals(null, facts.get("com.game", OWNER)?.mmpClick)
+  }
+
+  @Test
+  fun `The install manager telling first still starts from the tapped Play and Earn view`() =
+    coScenario {
+      m Given "a tap on a Play & Earn install view, whose start has not run yet"
+      val tracker = tracker()
+      tracker.paeViewTapped("com.game")
+
+      m When "the install manager's start runs first, and the view's after it"
+      tracker.start("com.game", fromPaEView = false)
+      tracker.start("com.game", fromPaEView = true)
+
+      m Then "the install started once, from a Play & Earn view"
+      assertEquals(listOf("started com.game PAE_VIEW", "mmp com.game OK"), events)
+    }
+
+  @Test
+  fun `A tap is spent by the install it started`() = coScenario {
+    m Given "an install from a Play & Earn view that finished and was reported"
+    val tracker = tracker()
+    tracker.paeViewTapped("com.game")
+    tracker.start("com.game", fromPaEView = false)
+    tracker.start("com.game", fromPaEView = true)
+    installedGames.installed["com.game"] = evidence
+    tracker.reportPending()
+    events.clear()
+
+    m When "the game is removed and installed again from search"
+    installedGames.installed.remove("com.game")
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "the new install started from another screen"
+    assertEquals(listOf("started com.game OTHER"), events)
+  }
+
+  @Test
+  fun `A tap on a game that is already on the phone is not kept for a later install`() =
+    coScenario {
+      m Given "a tap on the Play & Earn view of a game that is already on the phone"
+      installedGames.installed["com.game"] = evidence
+      val tracker = tracker()
+      tracker.paeViewTapped("com.game")
+      tracker.start("com.game", fromPaEView = false)
+
+      m When "the game is removed and installed again from search"
+      installedGames.installed.remove("com.game")
+      tracker.start("com.game", fromPaEView = false)
+
+      m Then "that install started from another screen"
+      assertEquals(listOf("started com.game OTHER"), events)
+    }
+
+  @Test
+  fun `A tap whose install never started says nothing of a later install`() = coScenario {
+    m Given "a tap on a Play & Earn view whose install never started, two minutes ago"
+    val tracker = tracker()
+    tracker.paeViewTapped("com.game")
+    trackerNow += 120_000L
+
+    m When "the game's install starts from search"
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "it started from another screen"
+    assertEquals(listOf("started com.game OTHER"), events)
+  }
+
+  @Test
+  fun `With tracking switched off a finished install is still told finished, once`() =
+    coScenario {
+      m Given "tracking switched off, and an install from a Play & Earn view"
+      trackingAllowed = false
+      val tracker = tracker()
+      tracker.start("com.game", fromPaEView = true)
+      events.clear()
+
+      m When "the game is on the phone, and the app hears of it twice and starts again"
+      installedGames.installed["com.game"] = evidence
+      tracker.tellFinished("com.game")
+      tracker.tellFinished("com.game")
+      tracker().tellFinished()
+
+      m Then "it is told finished once, and our backend heard nothing"
+      assertEquals(listOf("finished com.game PAE_VIEW OK"), events)
+      assertEquals(emptyList<String>(), repository.calls)
+    }
+
+  @Test
+  fun `An install that is not on the phone is not told finished`() = coScenario {
+    m Given "an install that started and is still downloading"
+    val tracker = tracker()
+    tracker.start("com.game", fromPaEView = false)
+    events.clear()
+
+    m When "the app starts again, and another game finishes installing"
+    tracker.tellFinished()
+    tracker.tellFinished("com.other")
+
+    m Then "nothing is told"
+    assertEquals(emptyList<String>(), events)
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @EnumSource(PaEMmpClickOutcome::class)
+  fun `What became of the MMP click is told and kept`(outcome: PaEMmpClickOutcome) =
+    coScenario {
+      m Given "an MMP click that ends as given"
+      mmpOutcome = outcome
+      val tracker = tracker()
+
+      m When "the install starts from a Play & Earn install view"
+      tracker.start("com.game", fromPaEView = true)
+
+      m Then "the outcome is told, and kept with the install"
+      assertEquals(listOf("started com.game PAE_VIEW", "mmp com.game $outcome"), events)
+      assertEquals(outcome, facts.get("com.game", OWNER)?.mmpClick)
+    }
+
+  @Test
+  fun `With tracking switched off the start and the MMP click are still told`() = coScenario {
+    m Given "a signed-in user who switched Play & Earn tracking off in Settings"
+    trackingAllowed = false
+    val tracker = tracker()
+
+    m When "an install starts from a Play & Earn view"
+    tracker.start("com.game", fromPaEView = true)
+
+    m Then "both are told, as the install analytics always were, and our backend heard nothing"
+    assertEquals(listOf("started com.game PAE_VIEW", "mmp com.game OK"), events)
+    assertEquals(emptyList<String>(), repository.calls)
+  }
+
+  @Test
+  fun `A click the backend refuses is told with its reason`() = coScenario {
+    m Given "a backend that refuses the click for the day's install limit"
+    repository.clickResult = Result.failure(
+      PaERefusalException(PaERefusal(PaERefusalCode.INSTALL_LIMIT, Instant.EPOCH))
+    )
+    val tracker = tracker()
+
+    m When "an install starts from anywhere"
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "the refusal is told, with the backend's code"
+    assertEquals(listOf("started com.game OTHER", "refused com.game install_limit"), events)
+  }
+
+  @Test
+  fun `A finished install is told once, however often it is reported`() = coScenario {
+    m Given "an install from a Play & Earn view, on the phone, whose report fails"
+    tracker().start("com.game", fromPaEView = true)
+    installedGames.installed["com.game"] = evidence
+    repository.reportResult = Result.failure(IOException("offline"))
+    tracker().reportPending()
+    events.clear()
+
+    m When "the report goes again at the next app start, and succeeds"
+    repository.reportResult = Result.success(Unit)
+    tracker().reportPending()
+
+    m Then "it was reported twice, and told finished only the first time"
+    assertEquals(2, repository.reports.size)
+    assertEquals(emptyList<String>(), events)
+  }
+
+  @Test
+  fun `A finished install tells where it started and what became of its click`() = coScenario {
+    m Given "an install from a Play & Earn view whose MMP click failed for the network"
+    mmpOutcome = PaEMmpClickOutcome.NETWORK_ERROR
+    val tracker = tracker()
+    tracker.start("com.game", fromPaEView = true)
+    events.clear()
+
+    m When "the game is on the phone and the reports go"
+    installedGames.installed["com.game"] = evidence
+    tracker.reportPending()
+
+    m Then "it is told finished, with both"
+    assertEquals(listOf("finished com.game PAE_VIEW NETWORK_ERROR"), events)
+  }
+
+  @Test
+  fun `A game already on the phone tells nothing`() = coScenario {
+    m Given "the game is already on the phone"
+    installedGames.installed["com.game"] = evidence
+    val tracker = tracker()
+
+    m When "its install is told, from a Play & Earn view and from the install manager"
+    tracker.start("com.game", fromPaEView = true)
+    tracker.start("com.game", fromPaEView = false)
+
+    m Then "nothing is told or kept: it is not an install this app started"
+    assertEquals(emptyList<String>(), events)
+    assertEquals(null, facts.get("com.game", OWNER))
+  }
+
+  @Test
+  fun `Analytics that fail stop neither click nor report`() = coScenario {
+    m Given "analytics that throw"
+    eventsFailure = IllegalStateException("analytics down")
+    val tracker = tracker()
+
+    m When "an install starts from a Play & Earn view, finishes, and the reports go"
+    tracker.start("com.game", fromPaEView = true)
+    installedGames.installed["com.game"] = evidence
+    tracker.reportPending()
+
+    m Then "the backend click, the MMP click and the report all went"
+    assertEquals(
+      listOf("click com.game click-1", "report com.game click-1"),
+      repository.calls
+    )
+    assertEquals(listOf("com.game click-1"), mmpClicks)
   }
 
   private fun httpError(code: Int) = HttpException(

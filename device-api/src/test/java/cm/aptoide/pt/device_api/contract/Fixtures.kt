@@ -16,6 +16,14 @@ internal object Fixtures {
    */
   fun editorial(name: String): String = recorded("editorial", name)
 
+  /**
+   * The answers of the auth service, under `src/test/resources/auth`. `problem_401` was
+   * recorded from `auth.dev.aptoide.com` on 2026-12-14. The others are written from the
+   * contract and the code of the service, with made-up values: a real answer holds tokens,
+   * and none is kept here.
+   */
+  fun auth(name: String): String = recorded("auth", name)
+
   private fun recorded(folder: String, name: String): String =
     checkNotNull(Fixtures::class.java.getResource("/$folder/$name.json")) {
       "No recorded response named $name under $folder"

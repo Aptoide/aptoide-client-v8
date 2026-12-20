@@ -45,6 +45,15 @@ abstract class PrepareOpenApiSpecTask : DefaultTask() {
   @get:Input
   abstract val droppedHeaders: SetProperty<String>
 
+  @get:Input
+  abstract val droppedPaths: SetProperty<String>
+
+  @get:Input
+  abstract val responseUnions: MapProperty<String, String>
+
+  @get:Input
+  abstract val bearerSchemes: MapProperty<String, String>
+
   @get:OutputFile
   abstract val output: RegularFileProperty
 
@@ -63,6 +72,9 @@ abstract class PrepareOpenApiSpecTask : DefaultTask() {
           int64Properties = int64Properties.get(),
           undeclaredQueryParameters = undeclaredQueryParameters.get(),
           droppedHeaders = droppedHeaders.get().map(String::lowercase).toSet(),
+          droppedPaths = droppedPaths.get(),
+          responseUnions = responseUnions.get(),
+          bearerSchemes = bearerSchemes.get(),
         ),
       )
     } catch (e: OpenApiLensException) {

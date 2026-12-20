@@ -16,15 +16,12 @@
   <string name="settings_general_title">ทั่วไป</string>
   <string name="settings_title">การตั้งค่า</string>
   <string name="settings_support">สนับสนุน</string>
-  <string name="settings_feedback_button">ส่งฟี๊ดแบ็ค</string>
-  <string name="settings_feedback_title">ส่งฟี๊ดแบ็ค</string>
   <string name="settings_legal_title">กฎหมาย</string>
-  <string name="settings_send_feedback_body">โปรดแจ้งให้เราทราบว่าคุณคิดอย่างไรเกี่ยวกับเกมส์ของ Aptoide!\n\u2022 ฟีเจอร์ใหม่ใดที่คุณอยากเห็น\n\u2022 คุณคิดว่าเราจะปรับปรุงได้อย่างไร</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">คำบรรยาย(อย่างน้อย 50 อักขระ)</string>
   <string name="settings_storage_title">ล้างหน่วยความจำ</string>
   <string name="settings_storage_clear_cache_title">ล้างแคช</string>
   <string name="settings_storage_cache_size_title">ตั้งขนาดแคชสูงสุด (MB)</string>
-  <string name="settings_clear_cache_title">เคลียร์คลังเกมส์ใน Aptoide</string>
+  <string name="settings_clear_cache_title">ล้างพื้นที่จัดเก็บของ Aptoide Games</string>
   <string name="settings_clear_cache_body">คุณแน่ใจว่าคุณต้องการลบไอคอน รูปภาพ apk ดาวน์โหลด obb เว็ปเซอร์วิส ดาต้า ทั้งหมด…</string>
   <!-- MyGames -->
   <string name="my_games_empty">เราไม่พบเกมส์ใดๆ ที่ติดตั้งบนอุปกรณ์ของคุณ!</string>
@@ -42,6 +39,7 @@
   <string name="notifications_context_body">เราจะแจ้งให้คุณทราบเกี่ยวกับเทรนด์ล่าสุดในโลกของเกม!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">ตัวเลือก</string>
+  <string name="toolbar_logo_talkback">หน้าแรก</string>
   <string name="app_view_image_description_body">ภาพของ%1$s</string>
   <string name="app_view_screenshot_number">สกรีชอต%1$s</string>
   <string name="app_view_icon_description_body">ไอคอนของ%1$s</string>
@@ -104,6 +102,24 @@
   <string name="trusted_badge">เชื่อถือได้</string>
   <string name="official_game_badge">เกมส์อย่างเป็นทางการ</string>
   <string name="editorial_card_views_short">ดู %s</string>
+  <string name="editorial_kind_app_of_the_week">แอปประจำสัปดาห์</string>
+  <string name="editorial_kind_game_of_the_week">เกมประจำสัปดาห์</string>
+  <string name="editorial_kind_collection">คอลเลกชัน</string>
+  <string name="editorial_kind_news">ข่าว</string>
+  <string name="editorial_kind_new_app">แอปใหม่</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="other">%d ความคิดเห็น</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">ไม่ระบุชื่อ</string>
+  <string name="editorial_comment_edited">แก้ไขแล้ว</string>
+  <string name="editorial_comments_first_title">มาแสดงความคิดเห็นเป็นคนแรก</string>
+  <string name="editorial_comment_sign_in_button">เข้าสู่ระบบเพื่อแสดงความคิดเห็น</string>
+  <string name="editorial_comment_box_label">ความคิดเห็นของคุณ</string>
+  <string name="editorial_comment_box_hint">เขียนความคิดเห็น</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d จาก %2$d อักขระ</string>
+  <string name="editorial_comment_box_send_button">ส่ง</string>
+  <string name="editorial_comment_box_sent_message">โพสต์ความคิดเห็นของคุณแล้ว</string>
+  <string name="editorial_comment_failure_daily_limit_body">คุณแสดงความคิดเห็นครบจำนวนสูงสุดของวันนี้แล้ว โปรดลองอีกครั้งพรุ่งนี้</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">ไม่มีพื้นที่ว่าง</string>
   <string name="out_of_space_body">คุณต้องใช้ %s เพื่อดำเนินการติดตั้งต่อ</string>
@@ -114,6 +130,7 @@
   <string name="appview_status_installed_talkback">ติดตั้ง</string>
   <string name="appview_status_failed_talkback">ล้มเหลว</string>
   <string name="appview_action_cancel_talkback">ยกเลิก</string>
+  <string name="appview_related_apps_title">เกมที่คล้ายกัน</string>
   <string name="appview_installer_talkback">ตัวติดตั้ง%1$s</string>
   <string name="appview_action_double_tap_talkback">แตะสองครั้งที่ %1$s</string>
   <!-- Search -->
@@ -144,10 +161,23 @@
   <string name="settings_auto_update_button">อัปเดตเกมอัตโนมัติ</string>
   <string name="powered_by_title" comment="powered_by">สนับสนุนโดย</string>
   <string name="contact_support_title" comment="contact_support">ติดต่อฝ่ายสนับสนุน</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">โปรดให้รายละเอียดทั้งหมดแก่เรา:\n\u2022 ปัญหาเริ่มต้นเมื่อใด\n\u2022 คุณกำลังทำการซื้อเกมใด\n\nเมื่อคุณแตะส่ง แอปอีเมลของคุณจะเปิดขึ้น คุณสามารถแนบภาพหน้าจอหรือวิดีโอเกี่ยวกับปัญหานี้ได้เลย!</string>
+  <string name="support_field_body">บอกเราว่าเกิดอะไรขึ้น:\n\u2022 เกี่ยวกับแอปหรือเกมใด\n\u2022 คุณคาดหวังอะไร และเกิดอะไรขึ้นแทน\n\nเมื่อคุณแตะส่ง แอปอีเมลของคุณจะเปิดขึ้น คุณสามารถแนบภาพหน้าจอหรือวิดีโอเกี่ยวกับปัญหาได้</string>
+  <string name="support_category_title">หมวดหมู่*</string>
+  <string name="support_category_placeholder">เลือกหมวดหมู่</string>
+  <string name="support_category_app_request_title">ขอแอป</string>
+  <string name="support_category_app_request_body">ขอแอปที่ไม่มีใน %1$s หรือเป็นเวอร์ชันเก่า</string>
+  <string name="support_category_aptoide_app_title">แอป %1$s</string>
+  <string name="support_category_aptoide_app_body">ปัญหาเกี่ยวกับแอป %1$s สำหรับ Android</string>
+  <string name="support_category_apps_support_title">การสนับสนุนแอป</string>
+  <string name="support_category_apps_support_body">ปัญหาเกี่ยวกับแอปที่เผยแพร่ในสโตร์ %1$s</string>
+  <string name="support_category_account_delete_title">ลบบัญชี</string>
+  <string name="support_category_account_delete_body">คำขอลบบัญชี</string>
+  <string name="support_category_play_and_earn_body">ปัญหาเกี่ยวกับฟีเจอร์ Play &amp; Earn</string>
+  <string name="support_category_others_title">อื่นๆ</string>
+  <string name="support_category_others_body">เรื่องอื่นๆ ที่คุณต้องการแจ้งให้เราทราบ</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">คุณต้องการติดตั้งเกมส์นี้ไหม</string>
-  <string name="apkfy_whats_aptoide_games_title">เกมส์ Aptoide คืออะไร</string>
-  <string name="apkfy_install_body">รับเกมส์โปรดของคุณและอีกมากมายในแอปเกมส์ของแอป!</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games คืออะไร</string>
+  <string name="apkfy_install_body">รับเกมโปรดของคุณและอีกมากมายใน Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 เกมส์ยอดนิยมพร้อมการดูแลจัดการที่น่าทึ่ง\n\u2022 ไม่จำเป็นต้องเข้าสู่ระบบ!\n\u2022 โปรโมชั่นและรางวัลพิเศษในเกมส์ที่คุณชื่นชอบ</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">กำลังติดตั้ง</string>
@@ -159,7 +189,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">แอปที่ปลอดภัยและได้รับการตรวจสอบแล้ว</string>
   <string name="apkfy_aptoide_games_advantage_no_login">ไม่ต้องเข้าสู่ระบบ</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[ไม่มีเกม Aptoide?<1>ไม่มีการอัปเดต Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[ไม่มี Aptoide Games?<1>ไม่มีการอัปเดต Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">เก็บ Aptoide Games - รับอัปเดตก่อน เล่นก่อน</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">เพียง 10MB. คุณแทบไม่รู้สึกเลย.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">ชำระด้วย Aptoide Wallet</string>
@@ -271,8 +301,8 @@
   <string name="update_auto_update_slider">อัปเดตเกมโดยอัตโนมัติ</string>
   <string name="update_update_all_button">อัปเดตทั้งหมด</string>
   <string name="update_aptoide_games_title">เวอร์ชั่นใหม่มาแล้ว!</string>
-  <string name="update_aptoide_games_body">อัปเดตเกม Aptoide เป็นเวอร์ชันล่าสุดเพื่อเพลิดเพลินกับประสบการณ์การค้นพบเกมที่ดีที่สุดต่อไป</string>
-  <string name="update_aptoide_games_update_close_body">เกมส์ Aptoide จะปิดปรับปรุง แค่เปิดอีกครั้ง!</string>
+  <string name="update_aptoide_games_body">อัปเดต Aptoide Games เป็นเวอร์ชันล่าสุดเพื่อเพลิดเพลินกับประสบการณ์การค้นพบเกมที่ดีที่สุดต่อไป</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide Games จะปิดเพื่ออัปเดต แค่เปิดอีกครั้ง!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="other">%s เกมสามารถอัปเดตได้</item>
   </plurals>
@@ -280,7 +310,7 @@
     <item quantity="other">คุณมีการอัปเดต %s ที่พร้อมใช้งาน</item>
   </plurals>
   <string name="update_notification_body">แตะที่นี่เพื่อติดตั้ง</string>
-  <string name="update_aptoide_games_update_notification">มีเกมส์ Aptoide เวอร์ชันใหม่แล้ว</string>
+  <string name="update_aptoide_games_update_notification">มี Aptoide Games เวอร์ชันใหม่แล้ว</string>
   <string name="update_available_vip_update_notification">%s : มีเวอร์ชันใหม่พร้อมใช้งาน</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -297,7 +327,7 @@
   <string name="genai_history_body">ประวัติ GameGenie</string>
   <string name="genai_new_chat_button">แชทใหม่</string>
   <string name="gamegenie_companion_play">เล่น</string>
-  <string name="gamegenie_companion_play_smarter">หรือเล่นอย่างชาญฉลาดด้วยการใช้หน้าจอซ้อนในเกมของ GameGenie</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[หรือเล่นอย่างชาญฉลาดด้วยการใช้<1>หน้าจอซ้อนในเกม</1>ของ GameGenie]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[เปิด<1>ใช้งานสิทธิ์ซ้อนทับ</1>และให้ GameGenie นำทางคุณสู่ชัยชนะ!]]></string>
   <string name="gamegenie_overlay_permission_accept">มาทำกันเถอะ!</string>
   <string name="gamegenie_overlay_tooltip">เล่นในหน้าต่างซ้อนในเกม</string>
@@ -311,7 +341,7 @@
   <string name="promotional_new_notification_title">แอปที่คุณรอคอย!</string>
   <string name="promotional_new_notification_body">%sมีตอนนี้</string>
   <string name="promotional_new_active">คุณจะถูกแจ้งเมื่อมีพร้อม</string>
-  <string name="promotional_now_available_body">ตอนนี้มีที่ Apptoide!</string>
+  <string name="promotional_now_available_body">พร้อมให้ใช้งานแล้วใน Aptoide Games!</string>
   <string name="promotional_now_available_tag">มีในตอนนี้</string>
   <!-- Tags -->
   <string name="tag_for_you">สำหรับคุณ</string>
@@ -337,7 +367,7 @@
   <string name="apkfy_multi_install_intro_1">คุณต้องการติดตั้งเกมนี้หรือไม่</string>
   <string name="apkfy_multi_install_intro_2">ได้รับความนิยมในหมู่ผู้เล่น Roblox</string>
   <string name="apkfy_multi_install_intro_3">ผู้ที่เล่น Roblox ก็กำลังติดตั้งสิ่งเหล่านี้เช่นกัน</string>
-  <string name="apkfy_multi_install_highlighted_game">เกมยอดนิยมบน Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">เกมยอดนิยมบน Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">เล่นมากที่สุด</string>
   <string name="apkfy_multi_install_auto_open">เปิดโดยอัตโนมัติเมื่อการติดตั้งเสร็จสมบูรณ์</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -406,20 +436,20 @@
   <string name="play_and_earn_notification_status_body">คุณจะได้รับการแจ้งเตือนเมื่อเกมยืนยันภารกิจ</string>
   <string name="play_and_earn_mission_completed_notification_body">คุณได้รับ %1$d UT ใน %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide uses this setting to measure your in-app activity and credit you for time played and milestones reached. If disabled, rewards will not be tracked until you re-launch a game through Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide วัดกิจกรรมในแอปของคุณเพื่อให้เครดิตตามเวลาที่เล่น เมื่อปิดอยู่ การเล่นผ่าน Aptoide จะติดตามเฉพาะภารกิจที่ตัวเกมยืนยันเท่านั้น</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">สำเร็จ! การเดินทางสู่รางวัลของคุณเริ่มต้นขึ้นแล้ว 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[การหารายได้นอกร้านค้าของ Google นั้นค่อนข้างซับซ้อน โปรดอนุญาตสิทธิ์เหล่านี้<1>เพื่อให้เราสามารถตรวจสอบ</1> <2>การเล่นเกมและส่งรางวัลไปยังกระเป๋าเงินของคุณได้</2>]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">ปลดล็อกการตั้งค่า Android เพียงไม่กี่รายการ แล้วรางวัลของคุณจะเริ่มเข้ามา</string>
   <string name="play_and_earn_permissions_restricted_settings_title">อนุญาตการตั้งค่าที่ถูกจำกัด</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google ซ่อนปุ่มไว้ บนหน้าจอถัดไป:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android ซ่อนตัวเลือกนี้ไว้ในเมนู เราจะพาคุณไปที่นั่นโดยตรง</string>
   <string name="play_and_earn_permissions_settings_path">การตั้งค่า → แอป → Aptoide Games → ⋮ → อนุญาตการตั้งค่าที่ถูกจำกัด</string>
   <string name="play_and_earn_permissions_screenshot_description">ภาพหน้าจอแสดงตำแหน่งการตั้งค่าที่ถูกจำกัด</string>
-  <string name="play_and_earn_permissions_final_permissions_title">สิทธิ์การอนุญาตขั้นสุดท้าย</string>
-  <string name="play_and_earn_permissions_display_over_apps">อนุญาตให้ \'แสดงทับแอพอื่น\'</string>
-  <string name="play_and_earn_permissions_display_description">ดูรางวัลของคุณเพิ่มขึ้นแบบเรียลไทม์โดยไม่ต้องหยุดเกมของคุณ</string>
-  <string name="play_and_earn_permissions_app_usage_data">อนุญาต \'ข้อมูลการใช้งานแอป\'</string>
-  <string name="play_and_earn_permissions_usage_description">นี่เป็นการพิสูจน์ว่าคุณกำลังเล่นอยู่เพื่อที่เราจะสามารถปลดล็อกการจ่ายเงินของคุณได้</string>
-  <string name="play_and_earn_permissions_go_button">ไป!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">ให้สิทธิ์ขั้นสุดท้าย</string>
+  <string name="play_and_earn_permissions_display_over_apps">แสดงรางวัลทับบนเกมของคุณ</string>
+  <string name="play_and_earn_permissions_display_description">ดูรางวัลของคุณเพิ่มขึ้นแบบเรียลไทม์ โดยไม่ต้องออกจากเกม</string>
+  <string name="play_and_earn_permissions_app_usage_data">ติดตามเวลาเล่นของคุณ</string>
+  <string name="play_and_earn_permissions_usage_description">ช่วยให้เราวัดเซสชันของคุณได้ เพื่อให้รางวัลเข้ากระเป๋าเงินที่ถูกต้อง</string>
+  <string name="play_and_earn_permissions_go_button">เปิดใช้และเริ่มรับรางวัล</string>
   <string name="play_and_earn_permissions_trusted_app">แอปที่เชื่อถือได้</string>
   <string name="play_and_earn_permissions_denied_dialog_title">รางวัลถูกหยุดชั่วคราว ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">เรายังไม่สามารถนับเวลาเล่นของคุณได้ เปิดใช้งานการตั้งค่านี้เพื่อเริ่มรับรางวัล</string>
@@ -448,11 +478,95 @@
   <string name="promotional_bonus_up_to">สูงสุด</string>
   <string name="promotional_bonus_label">โบนัส</string>
   <string name="appview_auto_open_when_ready">เปิดอัตโนมัติเมื่อพร้อม</string>
+  <string name="appview_unavailable_removed_title">แอปนี้ไม่พร้อมให้บริการแล้ว</string>
+  <string name="appview_unavailable_country_title">แอปนี้ไม่พร้อมให้บริการในประเทศของคุณ</string>
+  <string name="appview_unavailable_age_title">แอปนี้สำหรับผู้ที่มีอายุ %1$d ปีขึ้นไป</string>
+  <string name="appview_unavailable_age_unknown_title">แอปนี้จำกัดอายุผู้ใช้</string>
+  <string name="appview_unavailable_not_found_title">เราไม่พบแอปนี้</string>
   <string name="play_and_earn_collect_button">แตะเพื่อรับ</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">ไว้ทีหลัง</string>
   <string name="play_and_earn_earn_amount_badge">รับ %1$s</string>
+  <string name="account_sign_in_title">เข้าสู่ระบบ</string>
+  <string name="account_sign_in_play_and_earn_body">เข้าสู่ระบบเพื่อเขียนรีวิวและความคิดเห็น หรือเพื่อรับรางวัลกับ Play &amp; Earn</string>
+  <string name="account_sign_in_email_button">ดำเนินการต่อด้วยอีเมล</string>
+  <string name="account_sign_in_google_talkback">เข้าสู่ระบบด้วย Google</string>
+  <string name="account_sign_in_google_body">การเข้าสู่ระบบด้วย Google ใช้สำหรับรางวัล Play &amp; Earn</string>
+  <string name="account_sign_in_email_title">อีเมลของคุณคืออะไร</string>
+  <string name="account_sign_in_email_body">เราจะส่งรหัส 6 หลักไปยังอีเมลของคุณเพื่อเข้าสู่ระบบ ไม่ต้องใช้รหัสผ่าน</string>
+  <string name="account_sign_in_email_label">อีเมล</string>
+  <string name="account_sign_in_email_send_button">ส่งรหัส</string>
+  <string name="account_sign_in_legal_body">เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ: %1$s และ %2$s</string>
+  <string name="account_sign_in_code_title">ป้อนรหัส</string>
+  <string name="account_sign_in_code_body">เราส่งรหัส 6 หลักไปที่ %1$s แล้ว รหัสจะหมดอายุใน 10 นาที</string>
+  <string name="account_sign_in_code_label">รหัส</string>
+  <string name="account_sign_in_code_confirm_button">เข้าสู่ระบบ</string>
+  <string name="account_sign_in_code_resend_button">ส่งรหัสใหม่</string>
+  <string name="account_sign_in_code_resend_wait_body">ส่งรหัสใหม่ได้ใน %1$d วินาที</string>
+  <string name="account_sign_in_code_change_email_button">ใช้อีเมลอื่น</string>
+  <string name="account_failure_invalid_email_body">อีเมลนี้ดูเหมือนจะไม่ถูกต้อง</string>
+  <string name="account_failure_too_many_requests_body">พยายามหลายครั้งเกินไป โปรดลองอีกครั้งในภายหลัง</string>
+  <string name="account_failure_delivery_failed_body">เราส่งรหัสไม่ได้ โปรดลองอีกครั้ง</string>
+  <string name="account_failure_wrong_code_body">รหัสนี้ไม่ถูกต้องหรือหมดอายุแล้ว</string>
+  <string name="account_failure_no_connection_body">ไม่มีการเชื่อมต่อ โปรดตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+  <string name="account_failure_signed_out_body">เซสชันของคุณสิ้นสุดแล้ว โปรดเข้าสู่ระบบอีกครั้ง</string>
+  <string name="account_failure_unexpected_body">มีบางอย่างผิดพลาด โปรดลองอีกครั้ง</string>
+  <string name="account_settings_sign_in_title">เข้าสู่ระบบ Aptoide</string>
+  <string name="account_settings_sign_in_body">เขียนรีวิวและความคิดเห็นด้วยบัญชีของคุณ</string>
+  <string name="account_settings_sign_in_button">เข้าสู่ระบบ</string>
+  <string name="account_settings_email_sign_in_button">เข้าสู่ระบบด้วยอีเมล</string>
+  <string name="account_settings_title">บัญชี Aptoide</string>
+  <string name="account_settings_manage_title">จัดการบัญชี</string>
+  <string name="account_settings_display_name_title">ชื่อที่แสดง</string>
+  <string name="account_settings_display_name_anonymous_body">ไม่ระบุชื่อ</string>
+  <string name="account_settings_display_name_not_set_body">ยังไม่ได้ตั้ง</string>
+  <string name="account_settings_delete_button">ลบบัญชี</string>
+  <string name="account_display_name_title">เลือกชื่อที่แสดง</string>
+  <string name="account_display_name_body">ชื่อนี้จะแสดงพร้อมกับรีวิวและความคิดเห็นของคุณ เว้นว่างไว้เพื่อโพสต์แบบไม่ระบุชื่อ</string>
+  <string name="account_display_name_label">ชื่อที่แสดง</string>
+  <string name="account_display_name_save_button">บันทึก</string>
+  <string name="account_delete_title">ลบบัญชี</string>
+  <string name="account_delete_explain_title">ลบบัญชี Aptoide ของคุณใช่ไหม</string>
+  <string name="account_delete_explain_body">ภายในหนึ่งวัน รีวิวของคุณจะถูกนำออก และความคิดเห็นของคุณจะไม่แสดงชื่อของคุณอีก การดำเนินการนี้ยกเลิกไม่ได้</string>
+  <string name="account_delete_explain_wallet_body">การเข้าสู่ระบบ Play &amp; Earn ด้วย Google ของคุณจะไม่ได้รับผลกระทบ</string>
+  <string name="account_delete_send_code_button">ส่งรหัสให้ฉันทางอีเมล</string>
+  <string name="account_delete_code_body">เราส่งรหัส 6 หลักไปยังอีเมลของบัญชีคุณแล้ว ป้อนรหัสเพื่อลบบัญชีของคุณอย่างถาวร</string>
+  <string name="account_delete_confirm_button">ลบบัญชีของฉัน</string>
+  <string name="account_delete_done_message">ลบบัญชีของคุณแล้ว</string>
+  <string name="appview_about_title">เกี่ยวกับเกมนี้</string>
+  <string name="appview_about_read_more_button">อ่านเพิ่มเติม</string>
+  <string name="appview_about_show_less_button">แสดงน้อยลง</string>
+  <string name="appview_reviews_title">คะแนนและรีวิว</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="other">%1$s คะแนน</item>
+  </plurals>
+  <string name="appview_reviews_none_body">ยังไม่มีรีวิว</string>
+  <string name="appview_reviews_see_all_button">ดูรีวิวทั้งหมด</string>
+  <string name="appview_review_anonymous">ไม่ระบุชื่อ</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="other">%1$d ดาว, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="other">%d ดาวจาก 5 ดาว</item>
+  </plurals>
+  <string name="appview_review_write_button">เขียนรีวิว</string>
+  <string name="appview_review_own_title">รีวิวของคุณ</string>
+  <string name="appview_review_edit_button">แก้ไข</string>
+  <string name="appview_review_delete_button">ลบ</string>
+  <string name="appview_review_delete_title">ลบรีวิวของคุณใช่ไหม</string>
+  <string name="appview_review_delete_body">คะแนนและข้อความที่คุณเขียนจะถูกนำออก</string>
+  <string name="appview_review_delete_failed_body">ลบรีวิวของคุณไม่ได้ โปรดลองอีกครั้ง</string>
+  <string name="appview_review_form_title">เขียนรีวิว</string>
+  <string name="appview_review_form_edit_title">แก้ไขรีวิวของคุณ</string>
+  <string name="appview_review_form_rating_label">คะแนนของคุณ (จำเป็น)</string>
+  <string name="appview_review_form_body_label">รีวิวของคุณ (ไม่บังคับ)</string>
+  <string name="appview_review_form_body_hint">บอกให้คนอื่นรู้ว่าคุณคิดอย่างไร</string>
+  <string name="appview_review_form_counter_talkback">%1$d จาก %2$d อักขระ</string>
+  <string name="appview_review_form_send_button">ส่ง</string>
+  <string name="appview_review_form_sent_message">ส่งรีวิวของคุณแล้ว</string>
+  <string name="appview_review_form_load_failed_body">เราตรวจสอบไม่ได้ว่าคุณเคยเขียนรีวิวแล้วหรือยัง โปรดลองอีกครั้ง</string>
+  <string name="appview_review_form_failure_daily_limit_body">คุณเขียนรีวิวครบจำนวนสูงสุดของวันนี้แล้ว โปรดลองอีกครั้งพรุ่งนี้</string>
   <string name="play_and_earn_earn_more_button">รับเพิ่ม</string>
   <string name="play_and_earn_earn_title">รับ %1$s</string>
   <string name="play_and_earn_exchange_almost_there">คุณใกล้จะถึงแล้ว!</string>

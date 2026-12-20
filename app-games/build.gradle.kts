@@ -357,17 +357,32 @@ fun playIntegrityCloudProject(): Long {
     ?: throw GradleException("Invalid $name '$value', expected a Google Cloud project number")
 }
 
-// The device API environment follows the mode flavor. The dev services hold no Google Play
-// catalog tokens, so -PnewServicesEnv=prod points a dev build at production to exercise
-// inline installs. There is no way to point a prod build at the dev services.
-fun deviceApiDomain(isProdMode: Boolean): String {
-  val prod = "https://api.aptoide.com/"
-  val dev = "https://api.dev.aptoide.com/"
-  return when (val env = project.findProperty("newServicesEnv")?.toString()) {
-    null, "" -> if (isProdMode) prod else dev
-    "prod" -> prod
+// The environment of the new services follows the mode flavor. The dev services hold no
+// Google Play catalog tokens, so -PnewServicesEnv=prod points a dev build at production to
+// exercise inline installs. There is no way to point a prod build at the dev services.
+fun newServicesInProd(isProdMode: Boolean): Boolean =
+  when (val env = project.findProperty("newServicesEnv")?.toString()) {
+    null, "" -> isProdMode
+    "prod" -> true
     else -> throw GradleException("Unknown newServicesEnv '$env', the only override is 'prod'")
   }
+
+fun deviceApiDomain(isProdMode: Boolean): String =
+  if (newServicesInProd(isProdMode)) "https://api.aptoide.com/"
+  else "https://api.dev.aptoide.com/"
+
+// Decided with the device API, by the same answer: a token of one environment means nothing
+// to the other, so a build must never sign in on one and write on the other
+fun authApiDomain(isProdMode: Boolean): String =
+  if (newServicesInProd(isProdMode)) "https://auth.aptoide.com/"
+  else "https://auth.dev.aptoide.com/"
+
+// Strict on purpose: a mistyped number must not quietly build with the hour of the service
+fun accountTokenTtl(): Long {
+  val told = project.findProperty("accountTokenTtl")?.toString().orEmpty().trim()
+  if (told.isEmpty()) return 0L
+  return told.toLongOrNull()?.takeIf { it > 0 }
+    ?: throw GradleException("Invalid accountTokenTtl '$told', expected a number of seconds")
 }
 
 androidComponents {
@@ -402,9 +417,37 @@ androidComponents {
         comment = "Host of the device API"
       )
     )
+    // The Aptoide account is of the direct builds alone: the Play build is not even told
+    // where the auth service is
+    if (variant.productFlavors.contains("distribution" to "direct")) {
+      variant.buildConfigFields?.put(
+        "AUTH_API_DOMAIN",
+        com.android.build.api.variant.BuildConfigField(
+          type = "String",
+          value = "\"${authApiDomain(isProdMode)}\"",
+          comment = "Host of the auth service, of the environment of the device API"
+        )
+      )
+      // Zero for CI and the releases, which take the lifetime of a token from the service.
+      // A local debug build passes -PaccountTokenTtl=90 to believe that a token lasts ninety
+      // seconds, so that a renewal can be seen on a device without waiting an hour: a short
+      // value shows the renewal ahead of time, a long one the refusal and the retry.
+      // A release build never takes it
+      val tokenTtl = if (variant.buildType == "debug") accountTokenTtl() else 0L
+      variant.buildConfigFields?.put(
+        "ACCOUNT_TOKEN_TTL",
+        com.android.build.api.variant.BuildConfigField(
+          type = "long",
+          value = "${tokenTtl}L",
+          comment = "Seconds a local build takes an access token to last, or 0"
+        )
+      )
+    }
     // Empty for CI and the releases, which leave each surface to the remote config. A local
     // debug build passes -Pv1Surfaces=appview,search (or none) to read those surfaces, and
     // only those, from the new services, so that either side can be checked on a device.
+    // The account and the reviews are named the same way (account, reviews), and such a
+    // build has them off unless it names them.
     // A release build never takes it: there the remote config must stay the one switch
     val v1Surfaces = project.findProperty("v1Surfaces")?.toString().orEmpty()
       .takeIf { variant.buildType == "debug" }
@@ -434,6 +477,7 @@ dependencies {
   implementation(projects.aptoideNetwork)
   implementation(projects.featureCampaigns)
   implementation(projects.deviceApi)
+  implementation(projects.featureAccount)
   implementation(projects.environmentInfo)
   implementation(projects.exceptionHandler)
   implementation(projects.extension)

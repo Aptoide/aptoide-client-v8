@@ -18,6 +18,7 @@ import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.theme.Palette
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -68,6 +69,17 @@ fun paERestrictedGateStateOf(
   // Asked, and the backend could not tell: the screen is not held for ever.
   settled -> PaERestrictedGateState.OPEN
   else -> PaERestrictedGateState.LOADING
+}
+
+/**
+ * Whether the account is restricted, for a surface that only reports it (the support form,
+ * AND-984): null while still being asked. Such a surface is not held for ever: once it has
+ * [waitedEnough] without an answer, the account counts as not restricted.
+ */
+fun PaERestrictedGateState.restrictedOrNull(waitedEnough: Boolean): Boolean? = when (this) {
+  PaERestrictedGateState.RESTRICTED -> true
+  PaERestrictedGateState.OPEN -> false
+  PaERestrictedGateState.LOADING -> if (waitedEnough) false else null
 }
 
 /**
@@ -162,11 +174,16 @@ fun PaERestrictedGate(
   val gateState = rememberPaERestrictedGateState()
   when {
     gateState.showsContent(holdWhileLoading) -> content()
-    gateState == PaERestrictedGateState.RESTRICTED -> PaERestrictedView(
-      fullBleed = fullBleed,
-      scrollable = scrollable,
-      navigateBack = navigateBack,
-    )
+    gateState == PaERestrictedGateState.RESTRICTED -> {
+      // AND-1000: tell the analytics, once per time the restricted screen comes up.
+      val paeAnalytics = rememberPaEAnalytics()
+      LaunchedEffect(Unit) { paeAnalytics.sendPaERestrictedShown() }
+      PaERestrictedView(
+        fullBleed = fullBleed,
+        scrollable = scrollable,
+        navigateBack = navigateBack,
+      )
+    }
 
     else -> Box(modifier = Modifier.fillMaxSize().background(Palette.Black)) { LoadingView() }
   }

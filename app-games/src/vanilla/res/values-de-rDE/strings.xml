@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Lass uns wissen, was du über Aptoide denkst!\n\u2022 Gibt es ein neues Feature, das du dir wünschst?\n\u2022 Wie können wir uns deiner Meinung nach verbessern?</string>
+  <string name="games">Startseite</string>
   <string name="settings_clear_cache_title">Aptoide Speicher löschen</string>
   <string name="error_install_permissions_body"><![CDATA[Bitte gehe zu „Einstellungen“ und erteile <1>Aptoide</1> die Berechtigung, Apps zu installieren!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Was ist Aptoide?</string>
   <string name="apkfy_install_body">Hol dir dein Lieblingsspiel und vieles mehr in Aptoide!</string>
-  <string name="apkfy_aptoide_games_intro">Sie verwenden Aptoide, um %1$s</string>
+  <string name="apkfy_aptoide_games_intro">Du verwendest Aptoide, um %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Warum Aptoide behalten?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Kein Aptoide? <1>Keine Roblox-Updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Behalte Aptoide – erhalte Updates als Erster und spiele als Erster.</string>
   <string name="bonus_page_body_2"><![CDATA[Du kannst einen zusätzlichen <1>%s%% Bonus</1> erhalten, indem du einen exklusiven Aptoide Promocode in bestimmten Spielen verwendest. Bleib dran und du wirst benachrichtigt!]]></string>
   <string name="update_aptoide_games_body">Aktualisiere Aptoide auf die neueste Version, um weiterhin das beste Spielerlebnis zu genießen.</string>
@@ -17,6 +18,7 @@
   <string name="apkfy_multi_install_highlighted_game">Meistgespielte Spiele auf Aptoide</string>
   <string name="play_and_earn_permissions_settings_path">Einstellungen → Apps → Aptoide → ⋮ → Eingeschränkte Einstellungen zulassen</string>
   <string name="notifications_context_body">Wir informieren dich über die neuesten Neuigkeiten und Updates!</string>
-  <string name="play_and_earn_rewards_paused_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen. Die Belohnungen dieser Kampagne beginnen, sobald es Ihre bestätigt, meist wenige Minuten nach dem ersten Öffnen des Spiels.\n\nLassen Sie das Spiel installiert und spielen Sie wie gewohnt. Was Sie in der Wartezeit im Spiel erreichen, zählt nach der Bestätigung Ihrer Installation.</string>
-  <string name="play_and_earn_not_eligible_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen, und entscheidet, welche berechtigt sind. Installationen, die von seinen Sicherheitsprüfungen markiert werden, zum Beispiel von Emulatoren oder automatisierten Tools, zählen nicht für die Kampagne.\n\nAndere Play &amp; Earn-Spiele sind möglicherweise weiterhin für Sie verfügbar.</string>
+  <string name="play_and_earn_rewards_paused_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen. Die Belohnungen dieser Kampagne beginnen, sobald es deine bestätigt, meist wenige Minuten nach dem ersten Öffnen des Spiels.\n\nLass das Spiel installiert und spiele wie gewohnt. Was du in der Wartezeit im Spiel erreichst, zählt nach der Bestätigung deiner Installation.</string>
+  <string name="play_and_earn_not_eligible_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide zu bestätigen, und entscheidet, welche berechtigt sind. Installationen, die von seinen Sicherheitsprüfungen markiert werden, zum Beispiel von Emulatoren oder automatisierten Tools, zählen nicht für die Kampagne.\n\nAndere Play &amp; Earn-Spiele sind möglicherweise weiterhin für dich verfügbar.</string>
+  <string name="appview_about_title">Über diese App</string>
 </resources>

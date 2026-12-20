@@ -1,10 +1,8 @@
 package com.aptoide.android.aptoidegames.play_and_earn.domain.mmp
 
 import cm.aptoide.pt.feature_campaigns.AptoideMMPCampaign
-import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.network.repository.AdvertisingIdsRepository
-import com.aptoide.android.aptoidegames.play_and_earn.di.PaEMmpClickRepository
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -13,12 +11,13 @@ import javax.inject.Singleton
  * Tells Aptoide-MMP that a Play & Earn game install started (AND-985), so it can redirect the
  * click to the developer's MMP, which credits the install to Aptoide and sends the postbacks
  * back with the click id. The click id is the install's own (AND-954), the one the backend's
- * install click carries too: that is how a postback finds its user.
+ * install click carries too: that is how a postback finds its user. What became of the click is
+ * the answer (AND-1000).
  */
 @Singleton
 class PaEMmpClickSender internal constructor(
   private val urlSource: PaEMmpClickUrlSource,
-  private val campaignRepository: CampaignRepository,
+  private val clickClient: PaEMmpClickClient,
   private val baseUrl: String,
   private val oemId: () -> String,
   private val guestUid: () -> String?,
@@ -28,11 +27,11 @@ class PaEMmpClickSender internal constructor(
   @Inject
   constructor(
     urlSource: PaEMmpClickUrlSource,
-    @PaEMmpClickRepository campaignRepository: CampaignRepository,
+    clickClient: PaEMmpClickClient,
     advertisingIdsRepository: AdvertisingIdsRepository,
   ) : this(
     urlSource = urlSource,
-    campaignRepository = campaignRepository,
+    clickClient = clickClient,
     baseUrl = BuildConfig.APTOIDE_WEB_SERVICES_MMP_HOST,
     // The same values every other Aptoide-MMP call carries.
     oemId = { AptoideMMPCampaign.oemid },
@@ -44,8 +43,12 @@ class PaEMmpClickSender internal constructor(
    * Sends the click of [packageName]'s campaign, when the developer's MMP tracks it, carrying
    * [clickId] and the [position] of the game in the list the install started on.
    */
-  suspend fun sendNow(packageName: String, clickId: String, position: Int? = null) {
-    val campaign = urlSource.clickCampaign(packageName) ?: return
+  suspend fun sendNow(
+    packageName: String,
+    clickId: String,
+    position: Int? = null,
+  ): PaEMmpClickOutcome {
+    val campaign = urlSource.clickCampaign(packageName) ?: return PaEMmpClickOutcome.NO_LINK
     val url = PaEMmpClickUrlBuilder.build(
       baseUrl = baseUrl,
       params = PaEMmpClickParams(
@@ -58,11 +61,11 @@ class PaEMmpClickSender internal constructor(
         advertisingId = advertisingId(),
         position = position,
       ),
-    ) ?: return
+    ) ?: return PaEMmpClickOutcome.BAD_LINK
     if (BuildConfig.DEBUG) {
       // Not the URL: it carries the install's click id and the advertising id.
       Timber.tag("PaEMmp").i("Aptoide-MMP click for $packageName")
     }
-    campaignRepository.knock(url)
+    return clickClient.call(url)
   }
 }

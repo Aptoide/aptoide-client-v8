@@ -24,6 +24,7 @@ import cm.aptoide.pt.feature_editorial.presentation.EditorialViewModel
 import cm.aptoide.pt.feature_editorial.presentation.EditorialsListViewModel
 import cm.aptoide.pt.feature_editorial.presentation.RelatedEditorialsCardViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.emptyFlow
 import javax.inject.Inject
 
 @HiltViewModel
@@ -109,6 +110,7 @@ internal fun rememberArticleComments(slug: String): Pair<ArticleCommentsUiState?
     preview = { null to {} },
     real = {
       val injectionsProvider = hiltViewModel<AGInjectionsProvider>()
+      val writer = hiltViewModel<CommentWritingInjectionsProvider>().writer
       val vm: ArticleCommentsViewModel = viewModel(
         key = "comments/$slug",
         factory = object : ViewModelProvider.Factory {
@@ -117,6 +119,8 @@ internal fun rememberArticleComments(slug: String): Pair<ArticleCommentsUiState?
             return ArticleCommentsViewModel(
               slug = slug,
               editorialRepository = injectionsProvider.editorialRepository,
+              // The comments are read again when the reader writes one under the article
+              changes = writer?.changes ?: emptyFlow(),
             ) as T
           }
         }

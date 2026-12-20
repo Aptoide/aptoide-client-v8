@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
-  <string name="settings_send_feedback_body">Aptoideについてのご意見をお聞かせください！\n\u2022 追加してほしい新機能はありますか？\n\u2022どのように改善できると思いますか？</string>
+  <string name="games">ホーム</string>
+  <string name="settings_clear_cache_title">Aptoideのストレージを消去</string>
   <string name="error_install_permissions_body"><![CDATA[設定から<1>Aptoide</1>にアプリのインストール許可を与えてください。]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoideとは？</string>
   <string name="apkfy_install_body">Aptoideでお気に入りのゲームやその他のものを手に入れよう！</string>
   <string name="apkfy_aptoide_games_intro">あなたはAptoideを使用して、 %1$sをインストールしています。</string>
+  <string name="apkfy_aptoide_games_advantages_title">なぜAptoideを続ける必要があるのでしょうか？</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Aptoideがない？<1>ロブロックスのアップデートもありません。</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Aptoideを継続してご利用ください - 最新のアップデートを最速で入手し、いち早くプレイできます。</string>
   <string name="bonus_page_body_2"><![CDATA[特定のゲームでAptoide限定プロモコードを使用すると、さらに<1>%s%%ボーナス</1>を獲得できます。ご期待ください！]]></string>
+  <string name="update_aptoide_games_body">Aptoideを最新バージョンに更新して、最高のゲーム体験をお楽しみください。</string>
   <string name="update_aptoide_games_update_close_body">Aptoideはアップデートのために終了します。再度開いてください！</string>
   <string name="update_aptoide_games_update_notification">Aptoide の新しいバージョンがあります。</string>
   <string name="promotional_now_available_body">Aptoideで利用可能に!</string>
+  <string name="apkfy_multi_install_highlighted_game">Aptoideで最もプレイされているゲーム</string>
   <string name="play_and_earn_permissions_settings_path">設定 → アプリ → Aptoide → ⋮ → 制限付き設定を許可</string>
   <string name="notifications_context_body">最新のニュースやアップデートをお知らせします！</string>
   <string name="play_and_earn_rewards_paused_info_body">各ゲームは、Aptoide 経由のインストールを確認するためにトラッキングツールを使用しています。このキャンペーンの報酬は、インストールが確認されると始まります。通常、ゲームを初めて開いてから数分ほどです。\n\nゲームをインストールしたまま、いつもどおりプレイしてください。待っている間のゲーム内の進行も、インストールが確認されるとカウントされます。</string>
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
+  <string name="appview_about_title">このアプリについて</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">ألعاب Aptoide</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">ألعاب</string>
   <string name="categories">الفئات</string>
@@ -16,10 +16,7 @@
   <string name="settings_general_title">عامة</string>
   <string name="settings_title">الإعدادات</string>
   <string name="settings_support">الدعم</string>
-  <string name="settings_feedback_button">إرسال الملاحظات</string>
-  <string name="settings_feedback_title">إرسال الملاحظات</string>
   <string name="settings_legal_title">قانوني</string>
-  <string name="settings_send_feedback_body">أخبرنا عن رأيك بتطبيق Aptoide Games!\n\u2022 هل هناك أي مزايا تحب أن تراها فيه؟\n\u2022 كيف يمكننا تطويره برأيك؟</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">الوصف (٥٠ رمزًا على الأقل.)</string>
   <string name="settings_storage_title">التخزين</string>
   <string name="settings_storage_clear_cache_title">حذف ذاكرة التخزين المؤقت</string>
@@ -42,6 +39,7 @@
   <string name="notifications_context_body">سنخبرك عن أحدث الترندات في عال الألعاب!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
+  <string name="toolbar_logo_talkback">الرئيسية</string>
   <string name="app_view_image_description_body">صورة %1$s</string>
   <string name="app_view_screenshot_number">لقطة شاشة لـ%1$s</string>
   <string name="app_view_icon_description_body">أيقوتة %1$s</string>
@@ -104,6 +102,29 @@
   <string name="trusted_badge">موثوق</string>
   <string name="official_game_badge">الألعاب الرسمية</string>
   <string name="editorial_card_views_short">%s مشاهدة</string>
+  <string name="editorial_kind_app_of_the_week">تطبيق الأسبوع</string>
+  <string name="editorial_kind_game_of_the_week">لعبة الأسبوع</string>
+  <string name="editorial_kind_collection">مجموعة</string>
+  <string name="editorial_kind_news">أخبار</string>
+  <string name="editorial_kind_new_app">تطبيق جديد</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="zero">%d تعليقات</item>
+    <item quantity="one">%d تعليق</item>
+    <item quantity="two">%d تعليق</item>
+    <item quantity="few">%d تعليقات</item>
+    <item quantity="many">%d تعليقًا</item>
+    <item quantity="other">%d تعليق</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">مجهول</string>
+  <string name="editorial_comment_edited">تم التعديل</string>
+  <string name="editorial_comments_first_title">كن أول من يعلّق</string>
+  <string name="editorial_comment_sign_in_button">سجّل الدخول للتعليق</string>
+  <string name="editorial_comment_box_label">تعليقك</string>
+  <string name="editorial_comment_box_hint">اكتب تعليقًا</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d من %2$d حرفًا</string>
+  <string name="editorial_comment_box_send_button">إرسال</string>
+  <string name="editorial_comment_box_sent_message">تم نشر تعليقك.</string>
+  <string name="editorial_comment_failure_daily_limit_body">لقد بلغت الحد اليومي للتعليقات. يُرجى المحاولة مرة أخرى غدًا.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">لا توجد مساحة</string>
   <string name="out_of_space_body">أنت بحاجة إلى %s لمتابعة التثبيت.</string>
@@ -114,6 +135,7 @@
   <string name="appview_status_installed_talkback">مثبت</string>
   <string name="appview_status_failed_talkback">فشل</string>
   <string name="appview_action_cancel_talkback">إلغاء</string>
+  <string name="appview_related_apps_title">ألعاب مشابهة</string>
   <string name="appview_installer_talkback">%1$s للتثبيت.</string>
   <string name="appview_action_double_tap_talkback">نقرة مزدوجة لـ%1$s</string>
   <!-- Search -->
@@ -144,7 +166,20 @@
   <string name="settings_auto_update_button">تحديث ألعاب تلقائي</string>
   <string name="powered_by_title" comment="powered_by">برعاية</string>
   <string name="contact_support_title" comment="contact_support">تواصل مع فريق الدعم</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">نرجو أن تمنحنا التفاصيل:\n\u2022 متى بدأت المشكلة\n\u2022 على أي لُعبة كنت تجري عملية الشراء\n\nحالما تضغط على إرسال، سيفتح تطبيق البريد الإلكتروني الذي لديك. نرجو أن ترفق لقطة الشاشة أو فيديو حول المشكلة.</string>
+  <string name="support_field_body">أخبرنا بما حدث:\n\u2022 ما التطبيق أو اللعبة المعنية؟\n\u2022 ماذا كنت تتوقع، وماذا حدث بدلًا من ذلك؟\n\nحالما تضغط على إرسال، سيفتح تطبيق البريد الإلكتروني الذي لديك. نرجو أن ترفق لقطة شاشة أو فيديو حول المشكلة.</string>
+  <string name="support_category_title">الفئة*</string>
+  <string name="support_category_placeholder">اختر فئة</string>
+  <string name="support_category_app_request_title">طلب تطبيق</string>
+  <string name="support_category_app_request_body">اطلب تطبيقًا غير متوفر على %1$s أو قديم الإصدار</string>
+  <string name="support_category_aptoide_app_title">تطبيق %1$s</string>
+  <string name="support_category_aptoide_app_body">مشاكل في تطبيق %1$s لنظام Android</string>
+  <string name="support_category_apps_support_title">دعم التطبيقات</string>
+  <string name="support_category_apps_support_body">مشاكل في التطبيقات الموزعة عبر متجر %1$s</string>
+  <string name="support_category_account_delete_title">حذف الحساب</string>
+  <string name="support_category_account_delete_body">طلبات حذف الحساب</string>
+  <string name="support_category_play_and_earn_body">مشاكل في ميزة Play &amp; Earn</string>
+  <string name="support_category_others_title">أخرى</string>
+  <string name="support_category_others_body">أي موضوع آخر تريد إخبارنا به</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">هل تريد تثبيت هذه اللعبة؟</string>
   <string name="apkfy_whats_aptoide_games_title">ما هو Aptoide Games؟</string>
   <string name="apkfy_install_body">استمتع بألعابك المفضلة والمزيد في Aptoide Games!</string>
@@ -154,13 +189,13 @@
   <string name="apkfy_install_button">تثبيت %1$s</string>
   <string name="apkfy_aptoide_games_intro">أنت تستخدم Aptoide Games لتثبيت %1$s</string>
   <string name="apkfy_aptoide_games_intro_2">دائماً أحدث إصدار، أسرع وأكثر أماناً</string>
-  <string name="apkfy_aptoide_games_advantages_title">لماذا تحتفظ بألعاب Aptoide؟</string>
+  <string name="apkfy_aptoide_games_advantages_title">لماذا تحتفظ بـ Aptoide Games؟</string>
   <string name="apkfy_aptoide_games_advantage_updates"><![CDATA[احصل على <1>%1$s</1> بالتحديثات أولاً]]></string>
   <string name="apkfy_aptoide_games_advantage_safety">ملفات APK آمنة وموثوقة</string>
   <string name="apkfy_aptoide_games_advantage_no_login">لا حاجة لتسجيل الدخول</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[لا توجد ألعاب Aptoide؟ <1>لا توجد تحديثات Roblox.</1>]]></string>
-  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">احتفظ بألعاب Aptoide - احصل على التحديثات أولاً، والعب أولاً.</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[لا يوجد Aptoide Games؟ <1>لا توجد تحديثات Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">احتفظ بـ Aptoide Games - احصل على التحديثات أولاً، والعب أولاً.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">10 ميغابايت فقط. لن تشعر بها حتى.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">ادفع باستخدام محفظة Aptoide</string>
   <string name="iap_appc_2_body" comment="it_ll_be_installed_automatically_and_you_ll_g">سيتم تثبيته تلقائيًا وستحصل على مكافأة على كل المشتريات!</string>
@@ -352,7 +387,7 @@
   <string name="genai_history_body">سِجِل GameGenie</string>
   <string name="genai_new_chat_button">محادثة جديدة</string>
   <string name="gamegenie_companion_play">العب</string>
-  <string name="gamegenie_companion_play_smarter">أو العب بذكاء أكبر باستخدام تراكب GameGenie داخل اللعبة.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[أو العب بذكاء أكبر باستخدام <1>التراكب داخل اللعبة</1> من GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[قم بتشغيل <1>إذن التراكب</1> ودع GameGenie يرشدك إلى النصر!]]></string>
   <string name="gamegenie_overlay_permission_accept">لنفعلها!</string>
   <string name="gamegenie_overlay_tooltip">اللعب في طبقة تراكب داخل اللعبة</string>
@@ -366,7 +401,7 @@
   <string name="promotional_new_notification_title">التطبيق الذي كنت تنتظره!</string>
   <string name="promotional_new_notification_body">%s متوفر الآن.</string>
   <string name="promotional_new_active">سنخبرك عندما يتوفر.</string>
-  <string name="promotional_now_available_body">متوفر الآن في ألعاب Aptoide!</string>
+  <string name="promotional_now_available_body">متوفر الآن في Aptoide Games!</string>
   <string name="promotional_now_available_tag">متوفر الآن</string>
   <!-- Tags -->
   <string name="tag_for_you">For You</string>
@@ -448,7 +483,7 @@
   <string name="play_and_earn_earning_now_title">اربح الآن</string>
   <string name="play_and_earn_missions_title">المهام</string>
   <string name="play_and_earn_checkpoints_title">نقاط التفتيش</string>
-  <string name="play_and_earn_bonus_percentage_label">%1$s[٪] مكافأة</string>
+  <string name="play_and_earn_bonus_percentage_label">%1$s%% مكافأة</string>
   <string name="play_and_earn_know_more_button">اعرف المزيد</string>
   <string name="play_and_earn_level_achieved_body">تم تحقيق مستوى %1$d !</string>
   <string name="play_and_earn_more_you_play_body">كلما لعبت أكثر، كلما ربحت أكثر! تحقق من مكافآتك وشاهد رصيدك ينمو.</string>
@@ -461,20 +496,20 @@
   <string name="play_and_earn_notification_status_body">ستصلك إشعارات عندما تؤكد اللعبة إحدى المهام.</string>
   <string name="play_and_earn_mission_completed_notification_body">لقد ربحت %1$d UT في %2$s</string>
   <string name="settings_play_and_earn_tracking">تتبع Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">تستخدم Aptoide هذا الإعداد لقياس نشاطك داخل التطبيق ومنحك رصيدًا مقابل الوقت الذي تلعب فيه والإنجازات التي تحققها. إذا تم التعطيل، لن يتم تتبع المكافآت حتى تعيد تشغيل اللعبة عبر Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">يقيس Aptoide نشاطك داخل التطبيقات ليحتسب لك وقت اللعب. عند الإيقاف، لا يتتبع اللعب عبر Aptoide سوى المهام التي تؤكدها اللعبة نفسها.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">نجاح! تبدأ رحلة مكافآتك الآن 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[يصعب تحقيق أرباح خارج متجر Google. امنحنا هذه الأذونات حتى نتمكن من <1>التحقق من اللعب</1> <2>وإرسال المكافآت إلى محفظتك</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">افتح بضعة إعدادات في Android وستبدأ مكافآتك بالتدفق.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">السماح بالإعدادات المقيدة</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">يخفي Google الزر. في الشاشة التالية:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">يخفي Android هذا الخيار داخل قائمة. سنأخذك إليه مباشرة.</string>
   <string name="play_and_earn_permissions_settings_path">الإعدادات → التطبيقات → Aptoide Games → ⋮ → السماح بالإعدادات المقيدة</string>
   <string name="play_and_earn_permissions_screenshot_description">لقطة شاشة تظهر موقع الإعدادات المقيدة</string>
-  <string name="play_and_earn_permissions_final_permissions_title">الأذونات النهائية</string>
-  <string name="play_and_earn_permissions_display_over_apps">السماح بـ \"العرض فوق التطبيقات الأخرى\"</string>
-  <string name="play_and_earn_permissions_display_description">شاهد مكافآتك تزداد في الوقت الفعلي دون توقف اللعبة.</string>
-  <string name="play_and_earn_permissions_app_usage_data">السماح بـ \"بيانات استخدام التطبيق\"</string>
-  <string name="play_and_earn_permissions_usage_description">هذا يثبت أنك تلعب حتى نتمكن من فتح رصيدك.</string>
-  <string name="play_and_earn_permissions_go_button">اذهب!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">امنح الأذونات الأخيرة</string>
+  <string name="play_and_earn_permissions_display_over_apps">عرض المكافآت فوق لعبتك</string>
+  <string name="play_and_earn_permissions_display_description">شاهد مكافآتك تزداد لحظة بلحظة، دون مغادرة لعبتك.</string>
+  <string name="play_and_earn_permissions_app_usage_data">تتبّع وقت لعبك</string>
+  <string name="play_and_earn_permissions_usage_description">يتيح لنا قياس جلساتك حتى تصل المكافآت إلى المحفظة الصحيحة.</string>
+  <string name="play_and_earn_permissions_go_button">فعّل وابدأ الكسب</string>
   <string name="play_and_earn_permissions_trusted_app">تطبيق موثوق</string>
   <string name="play_and_earn_permissions_denied_dialog_title">المكافآت متوقفة مؤقتًا ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">لا يمكننا حساب وقت اللعب الخاص بك بعد. قم بتمكين هذا الإعداد لبدء الكسب.</string>
@@ -503,11 +538,110 @@
   <string name="promotional_bonus_up_to">حتى</string>
   <string name="promotional_bonus_label">مكافأة</string>
   <string name="appview_auto_open_when_ready">فتح تلقائي عند الجاهزية</string>
+  <string name="appview_unavailable_removed_title">هذا التطبيق لم يعد متاحًا</string>
+  <string name="appview_unavailable_country_title">هذا التطبيق غير متاح في بلدك</string>
+  <string name="appview_unavailable_age_title">هذا التطبيق لمن يبلغون %1$d عامًا فأكثر</string>
+  <string name="appview_unavailable_age_unknown_title">هذا التطبيق مقيّد بحسب العمر</string>
+  <string name="appview_unavailable_not_found_title">لم نتمكن من العثور على هذا التطبيق</string>
   <string name="play_and_earn_collect_button">اضغط للتحصيل</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">ربما لاحقًا</string>
   <string name="play_and_earn_earn_amount_badge">اربح %1$s</string>
+  <string name="account_sign_in_title">تسجيل الدخول</string>
+  <string name="account_sign_in_play_and_earn_body">سجّل الدخول لكتابة المراجعات والتعليقات، أو لكسب المكافآت مع Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">المتابعة بالبريد الإلكتروني</string>
+  <string name="account_sign_in_google_talkback">تسجيل الدخول باستخدام Google</string>
+  <string name="account_sign_in_google_body">تسجيل الدخول باستخدام Google خاص بمكافآت Play &amp; Earn.</string>
+  <string name="account_sign_in_email_title">ما بريدك الإلكتروني؟</string>
+  <string name="account_sign_in_email_body">سنرسل إليك بالبريد الإلكتروني رمزًا من 6 أرقام لتسجيل الدخول. لا حاجة إلى كلمة مرور.</string>
+  <string name="account_sign_in_email_label">البريد الإلكتروني</string>
+  <string name="account_sign_in_email_send_button">إرسال الرمز</string>
+  <string name="account_sign_in_legal_body">بالمتابعة، أنت توافق على: %1$s و%2$s.</string>
+  <string name="account_sign_in_code_title">أدخل الرمز</string>
+  <string name="account_sign_in_code_body">أرسلنا رمزًا من 6 أرقام إلى %1$s. تنتهي صلاحيته خلال 10 دقائق.</string>
+  <string name="account_sign_in_code_label">الرمز</string>
+  <string name="account_sign_in_code_confirm_button">تسجيل الدخول</string>
+  <string name="account_sign_in_code_resend_button">إرسال رمز جديد</string>
+  <string name="account_sign_in_code_resend_wait_body">إرسال رمز جديد خلال %1$d ث</string>
+  <string name="account_sign_in_code_change_email_button">استخدام بريد إلكتروني آخر</string>
+  <string name="account_failure_invalid_email_body">لا يبدو هذا عنوان بريد إلكتروني صالحًا.</string>
+  <string name="account_failure_too_many_requests_body">محاولات كثيرة جدًا. يُرجى المحاولة مرة أخرى لاحقًا.</string>
+  <string name="account_failure_delivery_failed_body">لم نتمكن من إرسال الرمز. يُرجى المحاولة مرة أخرى.</string>
+  <string name="account_failure_wrong_code_body">هذا الرمز غير صحيح أو انتهت صلاحيته.</string>
+  <string name="account_failure_no_connection_body">لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.</string>
+  <string name="account_failure_signed_out_body">انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.</string>
+  <string name="account_failure_unexpected_body">حدث خطأ. يُرجى المحاولة مرة أخرى.</string>
+  <string name="account_settings_sign_in_title">تسجيل الدخول إلى Aptoide</string>
+  <string name="account_settings_sign_in_body">اكتب المراجعات والتعليقات بحسابك.</string>
+  <string name="account_settings_sign_in_button">تسجيل الدخول</string>
+  <string name="account_settings_email_sign_in_button">تسجيل الدخول بالبريد الإلكتروني</string>
+  <string name="account_settings_title">حساب Aptoide</string>
+  <string name="account_settings_manage_title">إدارة الحساب</string>
+  <string name="account_settings_display_name_title">الاسم المعروض</string>
+  <string name="account_settings_display_name_anonymous_body">مجهول</string>
+  <string name="account_settings_display_name_not_set_body">غير محدد</string>
+  <string name="account_settings_delete_button">حذف الحساب</string>
+  <string name="account_display_name_title">اختر اسمًا معروضًا</string>
+  <string name="account_display_name_body">يظهر مع مراجعاتك وتعليقاتك. اتركه فارغًا للنشر دون اسم.</string>
+  <string name="account_display_name_label">الاسم المعروض</string>
+  <string name="account_display_name_save_button">حفظ</string>
+  <string name="account_delete_title">حذف الحساب</string>
+  <string name="account_delete_explain_title">هل تريد حذف حسابك في Aptoide؟</string>
+  <string name="account_delete_explain_body">خلال يوم واحد ستُزال مراجعاتك ولن تُظهر تعليقاتك اسمك بعد الآن. لا يمكن التراجع عن هذا الإجراء.</string>
+  <string name="account_delete_explain_wallet_body">لن يتأثر تسجيل دخولك إلى Play &amp; Earn باستخدام Google.</string>
+  <string name="account_delete_send_code_button">أرسل لي رمزًا بالبريد الإلكتروني</string>
+  <string name="account_delete_code_body">أرسلنا رمزًا من 6 أرقام إلى البريد الإلكتروني لحسابك. أدخله لحذف حسابك نهائيًا.</string>
+  <string name="account_delete_confirm_button">حذف حسابي</string>
+  <string name="account_delete_done_message">تم حذف حسابك.</string>
+  <string name="appview_about_title">حول هذه اللعبة</string>
+  <string name="appview_about_read_more_button">قراءة المزيد</string>
+  <string name="appview_about_show_less_button">عرض أقل</string>
+  <string name="appview_reviews_title">التقييمات والمراجعات</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="zero">%1$s تقييمات</item>
+    <item quantity="one">%1$s تقييم</item>
+    <item quantity="two">%1$s تقييم</item>
+    <item quantity="few">%1$s تقييمات</item>
+    <item quantity="many">%1$s تقييمًا</item>
+    <item quantity="other">%1$s تقييم</item>
+  </plurals>
+  <string name="appview_reviews_none_body">لا توجد مراجعات بعد.</string>
+  <string name="appview_reviews_see_all_button">عرض كل المراجعات</string>
+  <string name="appview_review_anonymous">مجهول</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="zero">%1$d نجمة، %2$d%%</item>
+    <item quantity="one">%1$d نجمة، %2$d%%</item>
+    <item quantity="two">%1$d نجمة، %2$d%%</item>
+    <item quantity="few">%1$d نجوم، %2$d%%</item>
+    <item quantity="many">%1$d نجمة، %2$d%%</item>
+    <item quantity="other">%1$d نجمة، %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="zero">%d نجمة من 5</item>
+    <item quantity="one">%d نجمة من 5</item>
+    <item quantity="two">%d نجمة من 5</item>
+    <item quantity="few">%d نجوم من 5</item>
+    <item quantity="many">%d نجمة من 5</item>
+    <item quantity="other">%d نجمة من 5</item>
+  </plurals>
+  <string name="appview_review_write_button">كتابة مراجعة</string>
+  <string name="appview_review_own_title">مراجعتك</string>
+  <string name="appview_review_edit_button">تعديل</string>
+  <string name="appview_review_delete_button">حذف</string>
+  <string name="appview_review_delete_title">هل تريد حذف مراجعتك؟</string>
+  <string name="appview_review_delete_body">سيُزال تقييمك وما كتبته.</string>
+  <string name="appview_review_delete_failed_body">تعذّر حذف مراجعتك. يُرجى المحاولة مرة أخرى.</string>
+  <string name="appview_review_form_title">كتابة مراجعة</string>
+  <string name="appview_review_form_edit_title">تعديل مراجعتك</string>
+  <string name="appview_review_form_rating_label">تقييمك (مطلوب)</string>
+  <string name="appview_review_form_body_label">مراجعتك (اختياري)</string>
+  <string name="appview_review_form_body_hint">أخبر الآخرين برأيك</string>
+  <string name="appview_review_form_counter_talkback">%1$d من %2$d حرفًا</string>
+  <string name="appview_review_form_send_button">إرسال</string>
+  <string name="appview_review_form_sent_message">تم إرسال مراجعتك.</string>
+  <string name="appview_review_form_load_failed_body">لم نتمكن من التحقق مما إذا كنت قد كتبت مراجعة من قبل. يُرجى المحاولة مرة أخرى.</string>
+  <string name="appview_review_form_failure_daily_limit_body">لقد بلغت الحد اليومي للمراجعات. يُرجى المحاولة مرة أخرى غدًا.</string>
   <string name="play_and_earn_earn_more_button">اربح المزيد</string>
   <string name="play_and_earn_earn_title">اربح %1$s</string>
   <string name="play_and_earn_exchange_almost_there">لقد أوشكت على الوصول!</string>

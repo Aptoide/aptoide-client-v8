@@ -95,4 +95,19 @@ internal class PaERestrictedGateStateTest {
     assertEquals(PaERestrictedGateState.OPEN, gate)
     assertTrue(gate.showsContent(holdWhileLoading = true))
   }
+
+  @Test
+  fun `A surface that only reports the restriction waits, but not for ever`() = scenario {
+    m Given "the restriction check"
+    m When "a reporting surface reads its answer"
+    m Then "a restricted account is reported and an open one is not"
+    assertEquals(true, PaERestrictedGateState.RESTRICTED.restrictedOrNull(waitedEnough = false))
+    assertEquals(false, PaERestrictedGateState.OPEN.restrictedOrNull(waitedEnough = false))
+
+    m And "while it is loading the answer is not known"
+    assertEquals(null, PaERestrictedGateState.LOADING.restrictedOrNull(waitedEnough = false))
+
+    m And "after waiting long enough it counts as not restricted"
+    assertEquals(false, PaERestrictedGateState.LOADING.restrictedOrNull(waitedEnough = true))
+  }
 }

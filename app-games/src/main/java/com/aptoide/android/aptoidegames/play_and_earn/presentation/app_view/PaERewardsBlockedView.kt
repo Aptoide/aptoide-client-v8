@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.campaigns.domain.PaERewardsState
 import cm.aptoide.pt.extensions.PreviewDark
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnNotEligibleInfoRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsPausedInfoRoute
@@ -27,11 +28,13 @@ import com.aptoide.android.aptoidegames.theme.Palette
  */
 @Composable
 fun PaERewardsBlockedView(
+  packageName: String,
   state: PaERewardsState,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val notEligible = state == PaERewardsState.NOT_ELIGIBLE
+  val paeAnalytics = rememberPaEAnalytics()
   Column(
     modifier = modifier
       .fillMaxWidth()
@@ -60,6 +63,10 @@ fun PaERewardsBlockedView(
     PaELargeTextButton(
       title = stringResource(R.string.play_and_earn_rewards_blocked_learn_more_button),
       onClick = {
+        paeAnalytics.sendPaERewardsBlockedLearnMoreClick(
+          packageName = packageName,
+          state = if (notEligible) STATE_NOT_ELIGIBLE else STATE_PAUSED,
+        )
         navigate(
           if (notEligible) playAndEarnNotEligibleInfoRoute
           else playAndEarnRewardsPausedInfoRoute
@@ -74,7 +81,7 @@ fun PaERewardsBlockedView(
 @Composable
 private fun PaERewardsPausedPreview() {
   AptoideTheme {
-    PaERewardsBlockedView(state = PaERewardsState.PAUSED, navigate = {})
+    PaERewardsBlockedView(packageName = "", state = PaERewardsState.PAUSED, navigate = {})
   }
 }
 
@@ -82,6 +89,10 @@ private fun PaERewardsPausedPreview() {
 @Composable
 private fun PaENotEligiblePreview() {
   AptoideTheme {
-    PaERewardsBlockedView(state = PaERewardsState.NOT_ELIGIBLE, navigate = {})
+    PaERewardsBlockedView(
+      packageName = "",
+      state = PaERewardsState.NOT_ELIGIBLE,
+      navigate = {},
+    )
   }
 }
