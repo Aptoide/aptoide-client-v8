@@ -3545,6 +3545,122 @@
         ],
         "title": "EditorialCardSectionResponse"
       },
+      "EditorialListSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "editorial_list",
+            "title": "Type",
+            "default": "editorial_list"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialRowItemResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the article list holds more than the row shows: \"See all\" opens GET /editorials with the home's `variant`, `locale` and `country`. False means there is nothing more to show.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "items"
+        ],
+        "title": "EditorialListSectionResponse",
+        "description": "A row of the latest articles (APT-367): the first `items` of\n`GET /editorials` for the home's variant, locale and country, in the\nlist's order. Never sent empty."
+      },
+      "EditorialRowItemResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "locale": {
+            "type": "string",
+            "title": "Locale"
+          },
+          "subtype": {
+            "$ref": "#/components/schemas/Subtype"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "cover_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Image Url"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "view_count": {
+            "type": "integer",
+            "title": "View Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "locale",
+          "subtype",
+          "title",
+          "summary",
+          "cover_image_url",
+          "published_at",
+          "view_count"
+        ],
+        "title": "EditorialRowItemResponse",
+        "description": "One article of an `editorial_list` row: the `GET /editorials` list item,\nfield for field (APT-367). Open it with `GET /editorials/{slug}`."
+      },
       "EditorialTargetResponse": {
         "properties": {
           "type": {
@@ -3657,6 +3773,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ClientSlotSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/EditorialListSectionResponse"
                 }
               ],
               "discriminator": {
@@ -3666,6 +3785,7 @@
                   "category_grid": "#/components/schemas/CategoryGridSectionResponse",
                   "client_slot": "#/components/schemas/ClientSlotSectionResponse",
                   "editorial_card": "#/components/schemas/EditorialCardSectionResponse",
+                  "editorial_list": "#/components/schemas/EditorialListSectionResponse",
                   "featured_banner": "#/components/schemas/FeaturedBannerSectionResponse",
                   "top_chart": "#/components/schemas/TopChartSectionResponse"
                 }

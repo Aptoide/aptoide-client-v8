@@ -13,6 +13,8 @@ import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.device_api.generated.model.ChartListingResponse
 import cm.aptoide.pt.device_api.generated.model.ClientSlotSectionResponse
 import cm.aptoide.pt.device_api.generated.model.EditorialCardSectionResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialListSectionResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialRowItemResponse
 import cm.aptoide.pt.device_api.generated.model.EditorialTargetResponse
 import cm.aptoide.pt.device_api.generated.model.FeaturedBannerSectionResponse
 import cm.aptoide.pt.device_api.generated.model.HomeResponse
@@ -277,6 +279,132 @@ internal class DeviceApiHomeDataSourceTest {
       assertEquals("2026-10-30 00:04:05", article.date)
       m And "the row still has no title of its own"
       assertEquals("", row.title)
+    }
+
+  @Test
+  fun `A row of articles holds them in the order sent, under its title, with a See All`() =
+    coScenario { scope ->
+      m Given "a home with a row of two articles that has more to show"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Editorial",
+              sectionSlug = "editorial",
+              items = listOf(vikings, mechArena),
+              hasMore = true,
+            )
+          )
+        )
+      )
+
+      m When "the home is read on a phone in Tokyo"
+      val row = dataSource(service, scope, zone = { ZoneId.of("Asia/Tokyo") })
+        .home(refresh = false)
+        .single()
+
+      m Then "it is an editorial row with the title and the name of its section"
+      assertEquals(Type.EDITORIAL, row.type)
+      assertEquals("Editorial", row.title)
+      assertEquals("home-editorial", row.tag)
+      m And "it holds the two articles in that order, each as a card of the list shows it"
+      val articles = (row.content as BundleContent.Articles).articles
+      assertEquals(listOf("vikings-war-of-clans-pvp", "mech-arena"), articles.map { it.slug })
+      assertEquals(listOf("Vikings: War of Clans", "Mech Arena"), articles.map { it.title })
+      assertEquals(
+        listOf(ArticleType.NEWS, ArticleType.GAME_OF_THE_WEEK),
+        articles.map { it.subtype },
+      )
+      assertEquals("The new season is here.", articles[0].summary)
+      assertEquals("https://img.test/vikings.jpg", articles[0].image)
+      assertEquals("2026-10-30 00:04:05", articles[0].date)
+      assertEquals(1234, articles[0].views)
+      m And "it offers the rest: the list of articles, which is read by no address"
+      assertTrue(row.hasMoreAction)
+      assertEquals(
+        listOf(
+          WidgetAction(type = WidgetActionType.BUTTON, tag = "home-editorial-more", url = "")
+        ),
+        row.actions,
+      )
+    }
+
+  @Test
+  fun `A row of articles with no more to show, or with no title, offers no See All`() =
+    coScenario { scope ->
+      m Given "a row that shows all its articles, one that does not say, and one without a title"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "All of them",
+              sectionSlug = "all",
+              items = listOf(vikings),
+              hasMore = false,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Unsaid",
+              sectionSlug = "unsaid",
+              items = listOf(vikings),
+              hasMore = null,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = " ",
+              sectionSlug = "untitled",
+              items = listOf(vikings),
+              hasMore = true,
+            )
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "the three rows are there and none offers a See All"
+      assertEquals(listOf("home-all", "home-unsaid", "home-untitled"), rows.map { it.tag })
+      assertEquals(listOf("All of them", "Unsaid", ""), rows.map { it.title })
+      assertEquals(listOf(false, false, false), rows.map { it.hasMoreAction })
+    }
+
+  @Test
+  fun `An article that could not be opened is left out, and a row left with none is no row`() =
+    coScenario { scope ->
+      m Given "a row with an article without a slug and a null, a row of such alone, an empty row"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Some",
+              sectionSlug = "some",
+              items = withNull(vikings.copy(slug = " "), mechArena),
+              hasMore = true,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "None to open",
+              sectionSlug = "none-to-open",
+              items = listOf(vikings.copy(slug = null)),
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(title = "Empty", sectionSlug = "empty", items = null)
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "only the first is a row, with the article that can be opened"
+      assertEquals(listOf("home-some"), rows.map { it.tag })
+      val articles = (rows.single().content as BundleContent.Articles).articles
+      assertEquals(listOf("mech-arena"), articles.map { it.slug })
     }
 
   @Test
@@ -1231,6 +1359,32 @@ internal class DeviceApiHomeDataSourceTest {
     zone = zone,
   )
 }
+
+// A list as Gson reads one that has a null in it, whatever its type says
+@Suppress("UNCHECKED_CAST")
+private fun <T> withNull(vararg items: T): List<T> = (items.toList() + null) as List<T>
+
+private val vikings = EditorialRowItemResponse(
+  slug = "vikings-war-of-clans-pvp",
+  locale = "en",
+  subtype = Subtype.NEWS,
+  title = "Vikings: War of Clans",
+  summary = "The new season is here.",
+  coverImageUrl = "https://img.test/vikings.jpg",
+  publishedAt = "2026-10-29T15:04:05.123456Z",
+  viewCount = 1234,
+)
+
+private val mechArena = EditorialRowItemResponse(
+  slug = "mech-arena",
+  locale = "en",
+  subtype = Subtype.GAME_OF_THE_WEEK,
+  title = "Mech Arena",
+  summary = null,
+  coverImageUrl = null,
+  publishedAt = null,
+  viewCount = 0,
+)
 
 private val fortnite = AppSummaryResponse(
   packageName = "com.epicgames.fortnite",

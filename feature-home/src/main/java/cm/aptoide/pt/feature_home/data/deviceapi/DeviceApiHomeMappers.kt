@@ -47,6 +47,10 @@ import java.time.ZoneId
  * collection as a grid and a chart as a carousel, unless [layouts] draws a row of its name
  * another way: the way the build's home of v7 draws the row of that name.
  *
+ * A row of articles holds the articles the service sent with it, and offers the rest when
+ * the service says the list of articles has more: the rest is that list, which the app
+ * reads as it does anywhere else.
+ *
  * A section that is the place of a row the app draws itself is that row, holding nothing:
  * the screen fills it, as it does on a home of v7. A row this build does not draw there is
  * skipped, and so is a row the home has placed before.
@@ -142,6 +146,29 @@ private fun HomeSection.toBundle(
       type = Type.EDITORIAL,
       title = null,
       content = BundleContent.Article(article),
+    )
+  }
+
+  // The head of the list of articles, in its order. An article that could not be opened is
+  // left out, and so is a null the list was read with; a row left with none is no row
+  is HomeSection.EditorialList -> section.items.orEmpty().filterNotNull().mapNotNull { item ->
+    articleCard(
+      slug = item.slug,
+      title = item.title,
+      summary = item.summary,
+      coverImageUrl = item.coverImageUrl,
+      kind = item.subtype?.value,
+      publishedAt = item.publishedAt,
+      viewCount = item.viewCount?.toLong(),
+      zone = zone,
+    )
+  }.takeIf { it.isNotEmpty() }?.let { articles ->
+    row(
+      name = names.of(section.sectionSlug, "editorial_list", place),
+      type = Type.EDITORIAL,
+      title = section.title,
+      content = BundleContent.Articles(articles),
+      restUrl = ARTICLES_REST.takeIf { section.hasMore == true },
     )
   }
 
@@ -287,11 +314,13 @@ private fun row(
   title: String?,
   content: BundleContent?,
   rest: DeviceApiList? = null,
+  // Where the rest is, for a row whose rest is not a list of apps
+  restUrl: String? = rest?.let(DeviceApiListUrl::build),
   source: BundleSource = BundleSource.MANUAL,
 ) = Bundle(
   title = title.said().orEmpty(),
   actions = listOfNotNull(
-    rest?.takeIf { title.said() != null }?.let(DeviceApiListUrl::build)?.let { url ->
+    restUrl?.takeIf { title.said() != null }?.let { url ->
       WidgetAction(
         type = WidgetActionType.BUTTON,
         tag = "$WHOLE_HOME_TAG_PREFIX$name$MORE_SUFFIX",
@@ -312,6 +341,10 @@ private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 // What the tag of an offer to see all of a row ends with, which is how a row is found to
 // make one
 private const val MORE_SUFFIX = "-more"
+
+// Where the rest of a row of articles is: the app's own list of articles, which is read by
+// no address
+private const val ARTICLES_REST = ""
 
 // What the name of every promo card starts with
 private const val CARD_PREFIX = "card-"

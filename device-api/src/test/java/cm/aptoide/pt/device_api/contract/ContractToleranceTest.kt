@@ -124,6 +124,41 @@ internal class ContractToleranceTest {
   }
 
   @Test
+  fun `A row of articles is read with its articles, a kind this build does not know included`() =
+    scenario {
+      m Given "a home with a row of two articles, the second of a kind added after this build"
+      val home = """
+        {"variant":"aptoide-games","sections":[
+          {"type":"editorial_list","section_slug":"editorial","title":"Editorial",
+           "has_more":true,"items":[
+            {"slug":"vikings","locale":"en","subtype":"news","title":"Vikings",
+             "summary":"A new season.","cover_image_url":"https://img.test/v.jpg",
+             "published_at":"2026-10-29T15:00:57Z","view_count":6},
+            {"slug":"cast","locale":"en","subtype":"podcast","title":"Cast","summary":null,
+             "cover_image_url":null,"published_at":null,"view_count":0}
+          ]}
+        ]}
+      """
+
+      m When "it is read"
+      val row = gson.read<HomeResponse>(home).sections.orEmpty().single()
+        .let { assertInstanceOf(HomeSection.EditorialList::class.java, it).section }
+
+      m Then "the row says its title, its name and that it has more"
+      assertEquals("Editorial", row.title)
+      assertEquals("editorial", row.sectionSlug)
+      assertEquals(true, row.hasMore)
+      m And "its articles are whole and in order, the second without its unknown kind"
+      val items = row.items.orEmpty()
+      assertEquals(listOf("vikings", "cast"), items.map { it.slug })
+      assertEquals(Subtype.NEWS, items[0].subtype)
+      assertEquals("2026-10-29T15:00:57Z", items[0].publishedAt)
+      assertEquals(6, items[0].viewCount)
+      assertNull(items[1].subtype)
+      assertEquals("Cast", items[1].title)
+    }
+
+  @Test
   fun `A place for a row the app draws itself is read with the row it is for`() = scenario {
     m Given "a home that places two of the app's own rows, one of them unnamed, among its own"
     val home = """
