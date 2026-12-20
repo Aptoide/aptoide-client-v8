@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Precisa de ajuda? Encontra o Apoio nas Definições.</string>
   <string name="play_and_earn_stage_other_games_button">Ver outros jogos</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s já estava neste telemóvel antes de o Play &amp; Earn registar uma instalação. As recompensas são para novas instalações.</string>
+  <string name="play_and_earn_appview_hint_install">Instale e conclua as missões para ganhar até %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Abra %1$s para poder ganhar até %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Apenas para novas instalações.</string>
+  <string name="play_and_earn_appview_why_button">Porquê?</string>
+  <string name="play_and_earn_why_new_installs_title">Porquê apenas novas instalações?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s confirma cada instalação com a sua própria ferramenta de rastreio. Só consegue confirmar um telemóvel que nunca viu antes.\n\nSe %1$s já esteve neste telemóvel, a instalação pode não ser confirmada e as missões não darão recompensas. Os outros jogos em Recompensas continuam a dar.</string>
+  <string name="play_and_earn_sheet_got_it_button">Percebi</string>
+  <string name="play_and_earn_mission_open_details">Abrir detalhes</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d unidade</item>
+    <item quantity="other">%1$d unidades</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Porque é que o meu dispositivo não é elegível?</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo utiliza uma ferramenta de rastreamento para confirmar as instalações feitas através do Aptoide Games e decide quais são elegíveis. As instalações assinaladas pelas suas verificações de segurança, por exemplo a partir de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos Play &amp; Earn podem continuar disponíveis para si.</string>
   <string name="play_and_earn_waiting_title">Aguardando...</string>

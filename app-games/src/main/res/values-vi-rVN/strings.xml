@@ -463,6 +463,18 @@
   <string name="play_and_earn_stage_support">Cần trợ giúp? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>
   <string name="play_and_earn_stage_other_games_button">Xem trò chơi khác</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s đã có trên điện thoại này trước khi Play &amp; Earn ghi nhận lượt cài đặt. Phần thưởng dành cho lượt cài đặt mới.</string>
+  <string name="play_and_earn_appview_hint_install">Cài đặt và hoàn thành nhiệm vụ để nhận tối đa %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Mở %1$s để có thể nhận tối đa %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Chỉ dành cho lượt cài đặt mới.</string>
+  <string name="play_and_earn_appview_why_button">Tại sao?</string>
+  <string name="play_and_earn_why_new_installs_title">Tại sao chỉ dành cho lượt cài đặt mới?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s xác nhận mỗi lượt cài đặt bằng công cụ theo dõi riêng. Công cụ này chỉ có thể xác nhận điện thoại chưa từng thấy trước đây.\n\nNếu %1$s từng có trên điện thoại này, lượt cài đặt có thể không được xác nhận và nhiệm vụ của trò chơi sẽ không được trả thưởng. Các trò chơi khác trong Phần thưởng vẫn được trả.</string>
+  <string name="play_and_earn_sheet_got_it_button">Đã hiểu</string>
+  <string name="play_and_earn_mission_open_details">Mở chi tiết</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="other">%1$d đơn vị</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Tại sao thiết bị của tôi không đủ điều kiện?</string>
   <string name="play_and_earn_not_eligible_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide Games và quyết định lượt nào đủ điều kiện. Các lượt cài đặt bị kiểm tra bảo mật gắn cờ, ví dụ từ trình giả lập hoặc công cụ tự động, không được tính cho chiến dịch.\n\nCác trò chơi Play &amp; Earn khác có thể vẫn khả dụng cho bạn.</string>
   <string name="play_and_earn_waiting_title">Đang chờ...</string>

@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Χρειάζεστε βοήθεια; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_stage_other_games_button">Δείτε άλλα παιχνίδια</string>
   <string name="play_and_earn_stage_already_installed_body">Το %1$s υπήρχε σε αυτό το τηλέφωνο πριν το Play &amp; Earn καταγράψει μια εγκατάσταση. Οι ανταμοιβές του είναι για νέες εγκαταστάσεις.</string>
+  <string name="play_and_earn_appview_hint_install">Εγκαταστήστε και ολοκληρώστε τις αποστολές για να κερδίσετε έως %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Ανοίξτε το %1$s για να μπορείτε να κερδίσετε έως %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Μόνο για νέες εγκαταστάσεις.</string>
+  <string name="play_and_earn_appview_why_button">Γιατί;</string>
+  <string name="play_and_earn_why_new_installs_title">Γιατί μόνο νέες εγκαταστάσεις;</string>
+  <string name="play_and_earn_why_new_installs_body">Το %1$s επιβεβαιώνει κάθε εγκατάσταση με το δικό του εργαλείο παρακολούθησης. Μπορεί να επιβεβαιώσει μόνο ένα τηλέφωνο που δεν έχει ξαναδεί.\n\nΑν το %1$s υπήρχε σε αυτό το τηλέφωνο στο παρελθόν, η εγκατάσταση ίσως δεν επιβεβαιωθεί και οι αποστολές του δεν θα αποδώσουν ανταμοιβές. Τα άλλα παιχνίδια στις Ανταμοιβές εξακολουθούν να αποδίδουν.</string>
+  <string name="play_and_earn_sheet_got_it_button">Εντάξει</string>
+  <string name="play_and_earn_mission_open_details">Άνοιγμα λεπτομερειών</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d μονάδα</item>
+    <item quantity="other">%1$d μονάδες</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Γιατί η συσκευή μου δεν είναι επιλέξιμη;</string>
   <string name="play_and_earn_not_eligible_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide Games και αποφασίζει ποιες πληρούν τις προϋποθέσεις. Οι εγκαταστάσεις που επισημαίνουν οι έλεγχοι ασφαλείας του, για παράδειγμα από εξομοιωτές ή αυτοματοποιημένα εργαλεία, δεν μετράνε για την καμπάνια.\n\nΆλλα παιχνίδια Play &amp; Earn μπορεί να είναι ακόμα διαθέσιμα για εσάς.</string>
   <string name="play_and_earn_waiting_title">Αναμονή...</string>

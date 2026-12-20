@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Yardım mı gerekiyor? Destek, Ayarlar bölümündedir.</string>
   <string name="play_and_earn_stage_other_games_button">Diğer oyunları gör</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s, Play &amp; Earn bir kurulum kaydetmeden önce bu telefondaydı. Ödülleri yeni kurulumlar içindir.</string>
+  <string name="play_and_earn_appview_hint_install">%1$s tutarına kadar kazanmak için yükleyin ve görevleri tamamlayın.</string>
+  <string name="play_and_earn_appview_hint_open">%2$s tutarına kadar kazanabilmek için %1$s uygulamasını açın.</string>
+  <string name="play_and_earn_appview_new_installs_only">Yalnızca yeni kurulumlar için.</string>
+  <string name="play_and_earn_appview_why_button">Neden?</string>
+  <string name="play_and_earn_why_new_installs_title">Neden yalnızca yeni kurulumlar?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s her kurulumu kendi takip aracıyla onaylar. Yalnızca daha önce görmediği bir telefonu onaylayabilir.\n\n%1$s geçmişte bu telefonda bulunduysa kurulum onaylanmayabilir ve görevleri ödül vermez. Ödüller bölümündeki diğer oyunlar yine ödül verir.</string>
+  <string name="play_and_earn_sheet_got_it_button">Anladım</string>
+  <string name="play_and_earn_mission_open_details">Ayrıntıları aç</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d birim</item>
+    <item quantity="other">%1$d birim</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Cihazım neden uygun değil?</string>
   <string name="play_and_earn_not_eligible_info_body">Her oyun, Aptoide Games üzerinden yapılan kurulumları onaylamak için bir takip aracı kullanır ve hangilerinin uygun olduğuna karar verir. Güvenlik kontrollerinin işaretlediği kurulumlar, örneğin emülatörlerden veya otomatik araçlardan yapılanlar, kampanya için sayılmaz.\n\nDiğer Play &amp; Earn oyunları sizin için hâlâ kullanılabilir olabilir.</string>
   <string name="play_and_earn_waiting_title">Bekleniyor...</string>

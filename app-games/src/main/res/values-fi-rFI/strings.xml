@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Tarvitsetko apua? Tuki löytyy Asetuksista.</string>
   <string name="play_and_earn_stage_other_games_button">Katso muita pelejä</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s oli tässä puhelimessa ennen kuin Play &amp; Earn kirjasi asennuksen. Sen palkkiot ovat uusille asennuksille.</string>
+  <string name="play_and_earn_appview_hint_install">Asenna ja suorita tehtävät ansaitaksesi jopa %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Avaa %1$s, jotta voit ansaita jopa %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Vain uusille asennuksille.</string>
+  <string name="play_and_earn_appview_why_button">Miksi?</string>
+  <string name="play_and_earn_why_new_installs_title">Miksi vain uusille asennuksille?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s vahvistaa jokaisen asennuksen omalla seurantatyökalullaan. Se voi vahvistaa vain puhelimen, jota se ei ole nähnyt aiemmin.\n\nJos %1$s on ollut tässä puhelimessa aiemmin, asennusta ei ehkä vahvisteta eikä sen tehtävistä makseta. Muut Palkkiot-osion pelit maksavat silti.</string>
+  <string name="play_and_earn_sheet_got_it_button">Selvä</string>
+  <string name="play_and_earn_mission_open_details">Avaa tiedot</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d yksikkö</item>
+    <item quantity="other">%1$d yksikköä</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Miksi laitteeni ei ole kelvollinen?</string>
   <string name="play_and_earn_not_eligible_info_body">Jokainen peli käyttää seurantatyökalua Aptoide Gamesin kautta tehtyjen asennusten vahvistamiseen ja päättää, mitkä niistä hyväksytään. Asennukset, jotka sen turvatarkistukset merkitsevät, esimerkiksi emulaattoreista tai automatisoiduista työkaluista, eivät kelpaa kampanjaan.\n\nMuita Play &amp; Earn -pelejä voi silti olla saatavilla sinulle.</string>
   <string name="play_and_earn_waiting_title">Odotetaan...</string>

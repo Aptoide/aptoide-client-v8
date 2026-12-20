@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Hulp nodig? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_stage_other_games_button">Andere games bekijken</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s stond al op deze telefoon voordat Play &amp; Earn een installatie registreerde. De beloningen zijn voor nieuwe installaties.</string>
+  <string name="play_and_earn_appview_hint_install">Installeer en voltooi de missies om tot %1$s te verdienen.</string>
+  <string name="play_and_earn_appview_hint_open">Open %1$s om tot %2$s te kunnen verdienen.</string>
+  <string name="play_and_earn_appview_new_installs_only">Alleen voor nieuwe installaties.</string>
+  <string name="play_and_earn_appview_why_button">Waarom?</string>
+  <string name="play_and_earn_why_new_installs_title">Waarom alleen nieuwe installaties?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s bevestigt elke installatie met een eigen trackingtool. Die kan alleen een telefoon bevestigen die hij nog niet eerder heeft gezien.\n\nAls %1$s eerder op deze telefoon stond, wordt de installatie mogelijk niet bevestigd en leveren de missies niets op. Andere games in Beloningen wel.</string>
+  <string name="play_and_earn_sheet_got_it_button">Begrepen</string>
+  <string name="play_and_earn_mission_open_details">Details openen</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d eenheid</item>
+    <item quantity="other">%1$d eenheden</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Waarom komt mijn apparaat niet in aanmerking?</string>
   <string name="play_and_earn_not_eligible_info_body">Elke game gebruikt een trackingtool om installaties via Aptoide Games te bevestigen en bepaalt welke in aanmerking komen. Installaties die door de beveiligingscontroles worden gemarkeerd, bijvoorbeeld van emulators of geautomatiseerde tools, tellen niet mee voor de campagne.\n\nAndere Play &amp; Earn-games zijn mogelijk nog steeds beschikbaar voor je.</string>
   <string name="play_and_earn_waiting_title">Wachten...</string>

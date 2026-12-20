@@ -543,6 +543,23 @@
   <string name="play_and_earn_stage_support">تحتاج إلى مساعدة؟ تجد الدعم في الإعدادات.</string>
   <string name="play_and_earn_stage_other_games_button">عرض ألعاب أخرى</string>
   <string name="play_and_earn_stage_already_installed_body">كانت %1$s على هذا الهاتف قبل أن يسجّل Play &amp; Earn عملية تثبيت. مكافآتها مخصّصة لعمليات التثبيت الجديدة.</string>
+  <string name="play_and_earn_appview_hint_install">ثبّت اللعبة وأكمل المهام لتربح حتى %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">افتح %1$s لتتمكن من ربح حتى %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">للتثبيتات الجديدة فقط.</string>
+  <string name="play_and_earn_appview_why_button">لماذا؟</string>
+  <string name="play_and_earn_why_new_installs_title">لماذا للتثبيتات الجديدة فقط؟</string>
+  <string name="play_and_earn_why_new_installs_body">تؤكد %1$s كل عملية تثبيت باستخدام أداة التتبع الخاصة بها. ولا يمكنها تأكيد إلا هاتف لم ترَه من قبل.\n\nإذا كانت %1$s على هذا الهاتف في الماضي، فقد لا يتم تأكيد التثبيت ولن تُكافئ مهامها. لكن الألعاب الأخرى في المكافآت لا تزال تُكافئ.</string>
+  <string name="play_and_earn_sheet_got_it_button">حسنًا</string>
+  <string name="play_and_earn_mission_open_details">فتح التفاصيل</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="zero">%1$d وحدة</item>
+    <item quantity="one">وحدة واحدة (%1$d)</item>
+    <item quantity="two">وحدتان (%1$d)</item>
+    <item quantity="few">%1$d وحدات</item>
+    <item quantity="many">%1$d وحدة</item>
+    <item quantity="other">%1$d وحدة</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">لماذا جهازي غير مؤهل؟</string>
   <string name="play_and_earn_not_eligible_info_body">تستخدم كل لعبة أداة تتبع لتأكيد عمليات التثبيت عبر Aptoide Games، وتحدد أيها مؤهل. لا تُحتسب في الحملة عمليات التثبيت التي ترصدها فحوصات الأمان الخاصة بها، مثل التثبيت من المحاكيات أو الأدوات الآلية.\n\nقد تظل ألعاب Play &amp; Earn الأخرى متاحة لك.</string>
   <string name="play_and_earn_waiting_title">في انتظار...</string>

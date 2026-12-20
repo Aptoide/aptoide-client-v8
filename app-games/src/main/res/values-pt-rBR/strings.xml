@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Precisa de ajuda? O Suporte fica em Configurações.</string>
   <string name="play_and_earn_stage_other_games_button">Ver outros jogos</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s já estava neste celular antes de o Play &amp; Earn registrar uma instalação. As recompensas são para novas instalações.</string>
+  <string name="play_and_earn_appview_hint_install">Instale e conclua as missões para ganhar até %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Abra %1$s para poder ganhar até %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Somente para novas instalações.</string>
+  <string name="play_and_earn_appview_why_button">Por quê?</string>
+  <string name="play_and_earn_why_new_installs_title">Por que somente novas instalações?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s confirma cada instalação com a própria ferramenta de rastreamento. Ela só consegue confirmar um celular que nunca viu antes.\n\nSe %1$s já esteve neste celular, a instalação pode não ser confirmada e as missões não vão render recompensas. Os outros jogos em Recompensas continuam rendendo.</string>
+  <string name="play_and_earn_sheet_got_it_button">Entendi</string>
+  <string name="play_and_earn_mission_open_details">Abrir detalhes</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d unidade</item>
+    <item quantity="other">%1$d unidades</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Por que meu dispositivo não está qualificado?</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo usa uma ferramenta de rastreamento para confirmar as instalações feitas pelo Aptoide Games e decide quais se qualificam. Instalações sinalizadas pelas verificações de segurança, por exemplo de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos do Play &amp; Earn ainda podem estar disponíveis para você.</string>
   <string name="play_and_earn_waiting_title">Aguardando...</string>

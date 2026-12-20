@@ -495,6 +495,20 @@
   <string name="play_and_earn_stage_support">Ai nevoie de ajutor? Găsești Suportul în Setări.</string>
   <string name="play_and_earn_stage_other_games_button">Vezi alte jocuri</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s era deja pe acest telefon înainte ca Play &amp; Earn să înregistreze o instalare. Recompensele sale sunt pentru instalări noi.</string>
+  <string name="play_and_earn_appview_hint_install">Instalează și finalizează misiunile pentru a câștiga până la %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Deschide %1$s ca să poți câștiga până la %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Doar pentru instalări noi.</string>
+  <string name="play_and_earn_appview_why_button">De ce?</string>
+  <string name="play_and_earn_why_new_installs_title">De ce doar instalări noi?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s confirmă fiecare instalare cu propriul instrument de urmărire. Poate confirma doar un telefon pe care nu l-a mai văzut.\n\nDacă %1$s a mai fost pe acest telefon, este posibil ca instalarea să nu fie confirmată, iar misiunile sale nu vor oferi recompense. Celelalte jocuri din Recompense încă oferă.</string>
+  <string name="play_and_earn_sheet_got_it_button">Am înțeles</string>
+  <string name="play_and_earn_mission_open_details">Deschide detaliile</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d unitate</item>
+    <item quantity="few">%1$d unități</item>
+    <item quantity="other">%1$d de unități</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">De ce dispozitivul meu nu este eligibil?</string>
   <string name="play_and_earn_not_eligible_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide Games și decide care sunt eligibile. Instalările semnalate de verificările sale de securitate, de exemplu de pe emulatoare sau instrumente automatizate, nu contează pentru campanie.\n\nAlte jocuri Play &amp; Earn pot fi în continuare disponibile pentru tine.</string>
   <string name="play_and_earn_waiting_title">Așteptare...</string>

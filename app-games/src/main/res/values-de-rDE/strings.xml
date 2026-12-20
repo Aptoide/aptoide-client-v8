@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Brauchst du Hilfe? Den Support findest du in den Einstellungen.</string>
   <string name="play_and_earn_stage_other_games_button">Andere Spiele ansehen</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s war schon auf diesem Handy, bevor Play &amp; Earn eine Installation erfasst hat. Die Belohnungen gelten für neue Installationen.</string>
+  <string name="play_and_earn_appview_hint_install">Installiere das Spiel und schließe die Missionen ab, um bis zu %1$s zu verdienen.</string>
+  <string name="play_and_earn_appview_hint_open">Öffne %1$s, um bis zu %2$s verdienen zu können.</string>
+  <string name="play_and_earn_appview_new_installs_only">Nur für neue Installationen.</string>
+  <string name="play_and_earn_appview_why_button">Warum?</string>
+  <string name="play_and_earn_why_new_installs_title">Warum nur neue Installationen?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s bestätigt jede Installation mit einem eigenen Tracking-Tool. Es kann nur ein Handy bestätigen, das es noch nie gesehen hat.\n\nWar %1$s früher schon auf diesem Handy, wird die Installation möglicherweise nicht bestätigt und die Missionen werden nicht belohnt. Andere Spiele in Belohnungen schon.</string>
+  <string name="play_and_earn_sheet_got_it_button">Verstanden</string>
+  <string name="play_and_earn_mission_open_details">Details öffnen</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d Einheit</item>
+    <item quantity="other">%1$d Einheiten</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Warum ist mein Gerät nicht berechtigt?</string>
   <string name="play_and_earn_not_eligible_info_body">Jedes Spiel nutzt ein Tracking-Tool, um Installationen über Aptoide Games zu bestätigen, und entscheidet, welche berechtigt sind. Installationen, die von seinen Sicherheitsprüfungen markiert werden, zum Beispiel von Emulatoren oder automatisierten Tools, zählen nicht für die Kampagne.\n\nAndere Play &amp; Earn-Spiele sind möglicherweise weiterhin für dich verfügbar.</string>
   <string name="play_and_earn_waiting_title">Warten...</string>

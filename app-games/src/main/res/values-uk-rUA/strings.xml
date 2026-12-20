@@ -511,6 +511,21 @@
   <string name="play_and_earn_stage_support">Потрібна допомога? Підтримка є в Налаштуваннях.</string>
   <string name="play_and_earn_stage_other_games_button">Інші ігри</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s уже була на цьому телефоні до того, як Play &amp; Earn зафіксував інсталяцію. Винагороди призначені для нових інсталяцій.</string>
+  <string name="play_and_earn_appview_hint_install">Установіть гру й виконайте місії, щоб заробити до %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Відкрийте %1$s, щоб мати змогу заробити до %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Лише для нових установлень.</string>
+  <string name="play_and_earn_appview_why_button">Чому?</string>
+  <string name="play_and_earn_why_new_installs_title">Чому лише нові установлення?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s підтверджує кожне встановлення власним інструментом відстеження. Він може підтвердити лише телефон, якого раніше не бачив.\n\nЯкщо %1$s уже була на цьому телефоні, встановлення може не підтвердитися, і її місії не принесуть нагород. Інші ігри в розділі «Нагороди» й надалі приносять.</string>
+  <string name="play_and_earn_sheet_got_it_button">Зрозуміло</string>
+  <string name="play_and_earn_mission_open_details">Відкрити деталі</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d одиниця</item>
+    <item quantity="few">%1$d одиниці</item>
+    <item quantity="many">%1$d одиниць</item>
+    <item quantity="other">%1$d одиниці</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Чому мій пристрій не відповідає умовам?</string>
   <string name="play_and_earn_not_eligible_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide Games, і вирішує, які з них відповідають умовам. Інсталяції, позначені його перевірками безпеки, наприклад з емуляторів або автоматизованих інструментів, не зараховуються в кампанії.\n\nІнші ігри Play &amp; Earn можуть бути й надалі доступні вам.</string>
   <string name="play_and_earn_waiting_title">Очікування...</string>

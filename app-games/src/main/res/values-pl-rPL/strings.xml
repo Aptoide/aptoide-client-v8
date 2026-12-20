@@ -511,6 +511,21 @@
   <string name="play_and_earn_stage_support">Potrzebujesz pomocy? Wsparcie znajdziesz w Ustawieniach.</string>
   <string name="play_and_earn_stage_other_games_button">Zobacz inne gry</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s była na tym telefonie, zanim Play &amp; Earn zarejestrowało instalację. Nagrody dotyczą nowych instalacji.</string>
+  <string name="play_and_earn_appview_hint_install">Zainstaluj i ukończ misje, aby zarobić do %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Otwórz %1$s, aby móc zarobić do %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Tylko dla nowych instalacji.</string>
+  <string name="play_and_earn_appview_why_button">Dlaczego?</string>
+  <string name="play_and_earn_why_new_installs_title">Dlaczego tylko nowe instalacje?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s potwierdza każdą instalację własnym narzędziem śledzącym. Może potwierdzić tylko telefon, którego wcześniej nie widziało.\n\nJeśli %1$s było już kiedyś na tym telefonie, instalacja może nie zostać potwierdzona, a jej misje nie dadzą nagród. Inne gry w Nagrodach nadal dają.</string>
+  <string name="play_and_earn_sheet_got_it_button">Rozumiem</string>
+  <string name="play_and_earn_mission_open_details">Otwórz szczegóły</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d jednostka</item>
+    <item quantity="few">%1$d jednostki</item>
+    <item quantity="many">%1$d jednostek</item>
+    <item quantity="other">%1$d jednostki</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Dlaczego moje urządzenie się nie kwalifikuje?</string>
   <string name="play_and_earn_not_eligible_info_body">Każda gra używa narzędzia śledzącego do potwierdzania instalacji z Aptoide Games i decyduje, które się kwalifikują. Instalacje oznaczone przez jego kontrole bezpieczeństwa, na przykład z emulatorów lub narzędzi automatycznych, nie są zaliczane do kampanii.\n\nInne gry Play &amp; Earn mogą być nadal dla Ciebie dostępne.</string>
   <string name="play_and_earn_waiting_title">Czekam...</string>

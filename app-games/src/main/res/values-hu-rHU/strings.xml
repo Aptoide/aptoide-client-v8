@@ -479,6 +479,19 @@
   <string name="play_and_earn_stage_support">Segítség kell? A Támogatást a Beállításokban találod.</string>
   <string name="play_and_earn_stage_other_games_button">Más játékok</string>
   <string name="play_and_earn_stage_already_installed_body">A(z) %1$s már ezen a telefonon volt, mielőtt a Play &amp; Earn rögzített egy telepítést. A jutalmai új telepítésekre vonatkoznak.</string>
+  <string name="play_and_earn_appview_hint_install">Telepítsd, és teljesítsd a küldetéseket, hogy akár %1$s összeget is kereshess.</string>
+  <string name="play_and_earn_appview_hint_open">Nyisd meg a(z) %1$s játékot, hogy akár %2$s összeget is kereshess.</string>
+  <string name="play_and_earn_appview_new_installs_only">Csak új telepítésekre.</string>
+  <string name="play_and_earn_appview_why_button">Miért?</string>
+  <string name="play_and_earn_why_new_installs_title">Miért csak új telepítésekre?</string>
+  <string name="play_and_earn_why_new_installs_body">A(z) %1$s minden telepítést a saját követőeszközével erősít meg. Csak olyan telefont tud megerősíteni, amelyet korábban még nem látott.\n\nHa a(z) %1$s korábban már ezen a telefonon volt, előfordulhat, hogy a telepítés nem erősítődik meg, és a küldetései nem fizetnek. A Jutalmak többi játéka továbbra is fizet.</string>
+  <string name="play_and_earn_sheet_got_it_button">Értem</string>
+  <string name="play_and_earn_mission_open_details">Részletek megnyitása</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d egység</item>
+    <item quantity="other">%1$d egység</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Miért nem jogosult az eszközöm?</string>
   <string name="play_and_earn_not_eligible_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoide Gamesen keresztüli telepítéseket, és ez dönti el, melyik jogosult. A biztonsági ellenőrzései által megjelölt telepítések, például emulátorokról vagy automatizált eszközökről, nem számítanak a kampányba.\n\nMás Play &amp; Earn játékok továbbra is elérhetők lehetnek számodra.</string>
   <string name="play_and_earn_waiting_title">Várakozás...</string>

@@ -511,6 +511,21 @@
   <string name="play_and_earn_stage_support">Нужна помощь? Поддержка находится в Настройках.</string>
   <string name="play_and_earn_stage_other_games_button">Другие игры</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s уже была на этом телефоне до того, как Play &amp; Earn зафиксировал установку. Награды предназначены для новых установок.</string>
+  <string name="play_and_earn_appview_hint_install">Установите игру и выполните миссии, чтобы заработать до %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Откройте %1$s, чтобы получить возможность заработать до %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Только для новых установок.</string>
+  <string name="play_and_earn_appview_why_button">Почему?</string>
+  <string name="play_and_earn_why_new_installs_title">Почему только новые установки?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s подтверждает каждую установку своим инструментом отслеживания. Он может подтвердить только телефон, который раньше не встречал.\n\nЕсли %1$s уже была на этом телефоне, установка может не подтвердиться, и её миссии не принесут награды. Другие игры в разделе «Награды» по-прежнему приносят.</string>
+  <string name="play_and_earn_sheet_got_it_button">Понятно</string>
+  <string name="play_and_earn_mission_open_details">Открыть подробности</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d единица</item>
+    <item quantity="few">%1$d единицы</item>
+    <item quantity="many">%1$d единиц</item>
+    <item quantity="other">%1$d единицы</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Почему моё устройство не подходит?</string>
   <string name="play_and_earn_not_eligible_info_body">Каждая игра использует инструмент отслеживания, чтобы подтверждать установки через Aptoide Games, и решает, какие из них подходят. Установки, отмеченные его проверками безопасности, например с эмуляторов или автоматизированных инструментов, не засчитываются в кампании.\n\nДругие игры Play &amp; Earn могут быть по-прежнему доступны вам.</string>
   <string name="play_and_earn_waiting_title">Ожидание...</string>
