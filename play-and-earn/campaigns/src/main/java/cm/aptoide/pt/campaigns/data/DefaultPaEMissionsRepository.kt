@@ -26,6 +26,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.time.Instant
+import java.time.format.DateTimeParseException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -88,6 +90,7 @@ internal class DefaultPaEMissionsRepository @Inject constructor(
         checkpoints = checkpoints,
         missions = regularMissions,
         tracking = trackings[packageName],
+        fromCache = true,
       )
     }
   } catch (e: Throwable) {
@@ -154,7 +157,16 @@ private fun PaEMissionsJson.toDomainModel() = PaEMissions(
 private fun PaEAttributionJson.toDomainModel(): PaEAttribution? {
   val known = PaEAttributionStatus.fromApi(status)
   if (known == null && status != null) Timber.w("Unknown P&E attribution status: $status")
-  return known?.let { PaEAttribution(status = it, reason = reason) }
+  return known?.let {
+    PaEAttribution(status = it, reason = reason, confirmedAt = confirmedAt?.toEpochMillis())
+  }
+}
+
+private fun String.toEpochMillis(): Long? = try {
+  Instant.parse(trim()).toEpochMilli()
+} catch (e: DateTimeParseException) {
+  Timber.w("Unreadable P&E confirmed_at: $this")
+  null
 }
 
 private fun PaEMissionJson.toDomainModel() = PaEMission(

@@ -22,6 +22,9 @@ data class PaEMissions(
   // remembered for cached reads within the process; null after a process death or from an older
   // backend (see [tracking]).
   val tracking: PaETracking? = null,
+  // AND-1005: read from the cache, not the network, so the attribution is missing rather than
+  // absent: the Rewards tab keeps the install stage it last showed.
+  val fromCache: Boolean = false,
 )
 
 /**

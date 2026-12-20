@@ -16,7 +16,9 @@ import cm.aptoide.pt.campaigns.domain.PaEMissionStatus
 import cm.aptoide.pt.campaigns.domain.PaEMissions
 import cm.aptoide.pt.extensions.runPreviewable
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -74,6 +76,25 @@ class PaEAppMissionsViewModel(
         )
       }
     }
+  }
+
+  private var refreshing: Deferred<Result<PaEMissions>>? = null
+
+  /**
+   * Asks the backend again now (AND-1005: "Check now" and the Rewards tab's poll), one request
+   * at a time: a call while one runs gets that one's answer. A success replaces what the tab
+   * shows; a failure leaves it, with no fallback to the cache.
+   */
+  suspend fun refresh(): Result<PaEMissions> {
+    refreshing?.takeIf { it.isActive }?.let { return it.await() }
+    val request = viewModelScope.async {
+      paEMissionsRepository.getCampaignMissions(packageName, forceRefresh = true)
+        .onSuccess { missions ->
+          viewModelState.update { PaEMissionsUiState.Idle(paeMissions = missions.sortedByStatus()) }
+        }
+    }
+    refreshing = request
+    return request.await()
   }
 }
 
