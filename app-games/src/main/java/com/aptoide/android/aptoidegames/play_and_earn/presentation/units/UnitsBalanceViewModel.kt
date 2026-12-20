@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
 import javax.inject.Inject
 
 @HiltViewModel
@@ -34,7 +35,7 @@ class UnitsBalanceViewModel internal constructor(
   private val walletInfoRepository: WalletInfoRepository,
   private val walletCoreDataSource: WalletCoreDataSource,
   private val exceptionHandler: ExceptionHandler,
-  vpnCheck: PaEVpnCheck = PaEVpnCheck { PaEVpnCheckResult.UNKNOWN },
+  private val vpnCheck: PaEVpnCheck = PaEVpnCheck { PaEVpnCheckResult.UNKNOWN },
   blockedClicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit = { _, _, _ -> },
   blockedRetryEnded: (PaEBlockedSurface, String?, PaEBlockedRetryResult) -> Unit =
     { _, _, _ -> },
@@ -90,16 +91,30 @@ class UnitsBalanceViewModel internal constructor(
         onFailure = { error ->
           // AND-950: a refusal is expected: logged, not reported as a crash.
           reportUnlessPaERefusal(error, exceptionHandler::recordException)
+          val vpn = isVpnRefusal(error)
           _uiState.update {
             UnitsBalanceUiState.Error(
               message = error.message.orEmpty(),
               retry = ::reload,
-              vpn = error.toPaERefusal()?.code == PaERefusalCode.VPN_NOT_ALLOWED,
+              vpn = vpn,
             )
           }
         }
       )
     }
+  }
+
+  /**
+   * Whether the balance was refused because of a VPN (AND-1007): the Play & Earn code says so,
+   * or the wallet service refused it (403, no code of ours) while the phone reports a VPN. That
+   * service answers a VPN with a plain 403; if the VPN was not the reason, Try again with it
+   * off asks again and shows the real error.
+   */
+  private suspend fun isVpnRefusal(error: Throwable): Boolean {
+    val refusal = error.toPaERefusal()
+    if (refusal != null) return refusal.code == PaERefusalCode.VPN_NOT_ALLOWED
+    val forbidden = (error as? HttpException)?.code() == 403
+    return forbidden && runCatching { vpnCheck.check() }.getOrNull() == PaEVpnCheckResult.STILL_ON
   }
 
   /** Try again on a balance refused for a VPN: the balance is asked again once the VPN is off. */

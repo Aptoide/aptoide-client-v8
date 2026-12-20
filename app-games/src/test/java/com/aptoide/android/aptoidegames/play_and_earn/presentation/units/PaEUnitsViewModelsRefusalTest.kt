@@ -131,6 +131,43 @@ internal class PaEUnitsViewModelsRefusalTest {
   }
 
   @Test
+  fun `A balance the wallet service refuses while the phone has a VPN is the VPN error`() =
+    coScenario {
+      m Given "the wallet service refusing the balance with no code, and a VPN on the phone"
+      val refusal = plainHttpError(403)
+
+      m When "the units balance loads"
+      val state = balance(refusal, vpn = PaEVpnCheckResult.STILL_ON)
+
+      m Then "the error is the VPN one"
+      assertTrue((state as UnitsBalanceUiState.Error).vpn)
+    }
+
+  @Test
+  fun `A balance refused without a VPN on the phone is not the VPN error`() = coScenario {
+    m Given "the wallet service refusing the balance with no code, and no VPN on the phone"
+    val refusal = plainHttpError(403)
+
+    m When "the units balance loads"
+    val state = balance(refusal, vpn = PaEVpnCheckResult.OFF)
+
+    m Then "the error is the usual one"
+    assertFalse((state as UnitsBalanceUiState.Error).vpn)
+  }
+
+  @Test
+  fun `A balance that fails on the network is not the VPN error, VPN or not`() = coScenario {
+    m Given "the balance failing on the network, and a VPN on the phone"
+    val failure = IOException("offline")
+
+    m When "the units balance loads"
+    val state = balance(failure, vpn = PaEVpnCheckResult.STILL_ON)
+
+    m Then "the error is the usual one"
+    assertFalse((state as UnitsBalanceUiState.Error).vpn)
+  }
+
+  @Test
   fun `A balance refused for another reason is not the VPN error`() = coScenario {
     m Given "the backend refusing the balance for a restricted account"
     val refusal = httpError(403, "ACCOUNT_RESTRICTED")
@@ -211,10 +248,14 @@ internal class PaEUnitsViewModelsRefusalTest {
     assertEquals(ExchangeEmailUiState.Error(ExchangeErrorKind.Generic), state)
   }
 
-  private fun balance(failure: Throwable): UnitsBalanceUiState = UnitsBalanceViewModel(
+  private fun balance(
+    failure: Throwable,
+    vpn: PaEVpnCheckResult = PaEVpnCheckResult.UNKNOWN,
+  ): UnitsBalanceUiState = UnitsBalanceViewModel(
     walletInfoRepository = FailingWalletInfoRepository(failure),
     walletCoreDataSource = WalletCoreDataSource(walletDataStore),
     exceptionHandler = exceptionHandler,
+    vpnCheck = { vpn },
   ).uiState.value
 
   private fun redeemByEmail(failure: Throwable): ExchangeEmailUiState {
@@ -233,6 +274,11 @@ internal class PaEUnitsViewModelsRefusalTest {
     viewModel.exchange("user@example.com", PaERewardType.ROBUX)
     return viewModel.uiState.value
   }
+
+  /** The wallet service's own refusal: no Play & Earn code in it. */
+  private fun plainHttpError(status: Int) = HttpException(
+    Response.error<Any>(status, "Forbidden".toResponseBody("text/plain".toMediaType()))
+  )
 
   private fun httpError(status: Int, code: String) = HttpException(
     Response.error<Any>(
