@@ -10,6 +10,16 @@ import org.junit.jupiter.api.Test
 internal class HomeTabRowStateTest {
 
   @Test
+  fun `The default list holds a Rewards tab`() = scenario {
+    m Given "the default home tabs"
+    m When "they are read"
+    val tabs = defaultHomeTabs
+
+    m Then "they hold Rewards, so the cases below test its removal and not an absent tab"
+    assertTrue(tabs.any { it is HomeTab.Rewards })
+  }
+
+  @Test
   fun `No Rewards tab in the default list without Play & Earn`() = scenario {
     m Given "no tab list from Remote Config and Play & Earn hidden"
     m When "the home tabs are resolved"
