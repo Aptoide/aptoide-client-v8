@@ -2585,6 +2585,21 @@
             "title": "Has More",
             "description": "True when the collection holds more apps than the row shows (counted before the catalog lookup and policy, so the full list can occasionally add nothing). False means there is nothing more to show: hide \"See all\".",
             "default": false
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout",
+            "description": "How the curator wants this row of apps drawn: `grid`, `carousel`, `carousel_large` (a large hero carousel) or `brick`. A hint only: the app owns how each layout looks. Null when the curator set none: draw your default (a grid). New values can be added without notice: draw your default for a value you do not know.",
+            "examples": [
+              "carousel_large"
+            ]
           }
         },
         "type": "object",
@@ -2793,6 +2808,17 @@
               }
             ],
             "description": "The app's category: `slug` is one `/categories` lists and `/apps?category=` browses; `title` follows `?locale=`. null when the catalog has none for this app (APT-246)."
+          },
+          "tracking_urls": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackingUrlsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Attribution calls the client makes for this app (APT-273): on impression, click and download. null when the app is not tracked, which is most apps."
           }
         },
         "type": "object",
@@ -2982,6 +3008,17 @@
             ],
             "title": "First Released At",
             "description": "The date the APP was first released, as Google Play gives it: app-level, so a new version never changes it (unlike `updated_at`). Drives a \"New\" label. Served whenever Google Play has ever listed the app, also after it left Play; null when it never did, or the date was unavailable for this response."
+          },
+          "tracking_urls": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackingUrlsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Attribution calls the client makes for this app (APT-273): on impression, click and download. null when the app is not tracked, which is most apps."
           }
         },
         "type": "object",
@@ -4323,6 +4360,21 @@
             "title": "Has More",
             "description": "True when the ranking holds more apps than `apps` (only ever with a `listing`; counted before the catalog lookup and policy). False means there is nothing more to show.",
             "default": false
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout",
+            "description": "How the curator wants this row of apps drawn: `grid`, `carousel`, `carousel_large` (a large hero carousel) or `brick`. A hint only: the app owns how each layout looks. Null when the curator set none: draw your default (a grid). New values can be added without notice: draw your default for a value you do not know.",
+            "examples": [
+              "carousel_large"
+            ]
           }
         },
         "type": "object",
@@ -4331,6 +4383,61 @@
           "apps"
         ],
         "title": "TopChartSectionResponse"
+      },
+      "TrackingUrlResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Who receives the call. Known value: `aptoide-mmp`. A client ignores an entry whose name it does not know."
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The URL to call with a fire-and-forget GET (no retry, the answer is ignored). The client replaces the literal `{{OEMID}}` with its OEM id, and appends its `utm_*` parameters and `guest_uid` when it has them; on an impression it also replaces the `package_name` value with the package it reports. Use the URL otherwise as given."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "TrackingUrlResponse",
+        "description": "One attribution call (APT-273, D-143)."
+      },
+      "TrackingUrlsResponse": {
+        "properties": {
+          "impression": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Impression",
+            "description": "Called when the app is shown to the user.",
+            "default": []
+          },
+          "click": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Click",
+            "description": "Called when the user taps the app on a surface where the client reports clicks (ad and promo placements), not on every tap.",
+            "default": []
+          },
+          "download": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Download",
+            "description": "Called when a download of the app starts: every install and every update, automatic ones included.",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TrackingUrlsResponse",
+        "description": "Attribution calls for one app, by event (APT-273, D-143)."
       },
       "TrustResponse": {
         "properties": {
