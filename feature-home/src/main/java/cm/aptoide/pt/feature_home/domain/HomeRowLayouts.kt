@@ -15,9 +15,10 @@ class HomeRowLayouts(private val byName: Map<String, Type>) {
    * section, else the one this build gives that name, else [kindDefault], the type of its
    * kind of section.
    *
-   * This is the one place a row's layout is chosen. The experiments on the named rows tell
-   * their row by its name and its type: a row sent another layout than the build gives its
-   * name is drawn as sent and is in no experiment.
+   * This is the one place a row's layout is chosen. The experiments on the home's rows tell
+   * their row by its name, its type or both: a row sent another layout than the build gives
+   * its name is drawn as sent, and may then be in another experiment or in none. Where a row
+   * stays in its experiment, what is sent is what the control draws.
    */
   fun layoutOf(name: String, kindDefault: Type, sent: Type? = null): Type =
     sent ?: byName[name] ?: kindDefault

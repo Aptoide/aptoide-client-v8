@@ -19,8 +19,10 @@ internal class DeviceApiHomeSentLayoutsTest {
 
   private val app = AppSummaryResponse(packageName = "com.roblox.client", name = "Roblox")
 
-  // As an app gives them: the trending chart in a grid
-  private val layouts = HomeRowLayouts(mapOf("trending" to Type.APP_GRID))
+  // As an app gives them: the trending chart in a grid, Just Arrived large
+  private val layouts = HomeRowLayouts(
+    mapOf("trending" to Type.APP_GRID, "just-arrived" to Type.CAROUSEL_LARGE)
+  )
 
   private fun collection(name: String?, layout: String?) = HomeSection.AppCollection(
     AppCollectionSectionResponse(
@@ -59,19 +61,25 @@ internal class DeviceApiHomeSentLayoutsTest {
   }
 
   @ParameterizedTest
-  @CsvSource("carousel, CAROUSEL", "carousel_large, CAROUSEL_LARGE", "grid, APP_GRID")
+  @CsvSource(
+    "trending, carousel, CAROUSEL",
+    "trending, carousel_large, CAROUSEL_LARGE",
+    "just-arrived, grid, APP_GRID",
+    "just-arrived, carousel, CAROUSEL",
+  )
   fun `The layout sent wins over the one the build gives the row's name`(
+    name: String,
     sent: String,
     type: Type,
   ) = scenario {
-    m Given "the trending chart, which the build draws in a grid, sent as $sent"
-    val home = listOf(chart("trending", sent))
+    m Given "the row $name, which the build draws another way, sent as $sent"
+    val home = listOf(chart(name, sent), collection(name, sent))
 
     m When "the home is mapped"
-    val row = home.toSectionBundles(storeName = "apps", layouts = layouts).single()
+    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
 
-    m Then "it is drawn as $type"
-    assertEquals(type, row.type)
+    m Then "it is drawn as $type, as a chart and as a collection"
+    assertEquals(listOf(type, type), rows.map { it.type })
   }
 
   @ParameterizedTest
@@ -92,16 +100,26 @@ internal class DeviceApiHomeSentLayoutsTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = ["trending", "christmas-time"])
-  fun `A row sent no layout is drawn as the build draws it`(name: String) = scenario {
-    m Given "the chart $name with no layout"
-    val home = listOf(chart(name, layout = null))
+  @CsvSource(
+    "trending, APP_GRID, APP_GRID",
+    "just-arrived, CAROUSEL_LARGE, CAROUSEL_LARGE",
+    "christmas-time, CAROUSEL, APP_GRID",
+  )
+  fun `A row sent no layout is drawn as the build draws it`(
+    name: String,
+    asChart: Type,
+    asCollection: Type,
+  ) = scenario {
+    m Given "a chart and a collection named $name, with no layout"
+    val chart = listOf(chart(name, layout = null))
+    val collection = listOf(collection(name, layout = null))
 
-    m When "the home is mapped"
-    val row = home.toSectionBundles(storeName = "apps", layouts = layouts).single()
+    m When "each home is mapped"
+    val types = listOf(chart, collection).map {
+      it.toSectionBundles(storeName = "apps", layouts = layouts).single().type
+    }
 
-    m Then "it is drawn by its name, else by its kind"
-    val expected = if (name == "trending") Type.APP_GRID else Type.CAROUSEL
-    assertEquals(expected, row.type)
+    m Then "each is drawn by its name, else by the kind of its section"
+    assertEquals(listOf(asChart, asCollection), types)
   }
 }

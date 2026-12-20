@@ -13,9 +13,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 
-// A row of a home of the new services that today's home of the build draws its own way is
-// drawn that way, by its name: the service sends no layout. Every other row is drawn by the
-// kind of its section.
+// A row of a home of the new services sent no layout, that today's home of the build draws
+// its own way, is drawn that way, by its name. Every other such row is drawn by the kind of
+// its section.
 internal class DeviceApiHomeLayoutsTest {
 
   private val app = AppSummaryResponse(packageName = "com.roblox.client", name = "Roblox")
