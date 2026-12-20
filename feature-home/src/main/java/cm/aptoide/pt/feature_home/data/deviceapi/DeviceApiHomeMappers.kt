@@ -6,6 +6,7 @@ import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
 import cm.aptoide.pt.device_api.union.HomeSection
 import cm.aptoide.pt.device_api.union.PromoTarget
+import cm.aptoide.pt.extensions.asWebAddress
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiList
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
@@ -14,7 +15,6 @@ import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_categories.data.deviceapi.toCategory
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.ArticleType
-import cm.aptoide.pt.feature_editorial.domain.asWebAddress
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource

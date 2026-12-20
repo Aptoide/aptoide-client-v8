@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -88,6 +89,10 @@ fun AppIconImage(
   )
 }
 
+/**
+ * [error] is drawn when [data] cannot be loaded, in place of the grey block: for an image
+ * that has a drawing of the app to fall back to. A [colorFilter] colours it as well.
+ */
 @Composable
 fun AptoideAsyncImage(
   modifier: Modifier = Modifier,
@@ -97,6 +102,7 @@ fun AptoideAsyncImage(
   transformations: Transformation? = null,
   colorFilter: ColorFilter? = null,
   contentScale: ContentScale = ContentScale.Crop,
+  error: Painter? = null,
 ) = runPreviewable(
   preview = {
     Box(
@@ -109,7 +115,7 @@ fun AptoideAsyncImage(
   AsyncImage(
     model = buildModel(data, transformations),
     placeholder = if (placeholder) remember { ColorPainter(placeholderColor) } else null,
-    error = remember { ColorPainter(placeholderColor) },
+    error = error ?: remember { ColorPainter(placeholderColor) },
     contentDescription = contentDescription,
     contentScale = contentScale,
     colorFilter = colorFilter,

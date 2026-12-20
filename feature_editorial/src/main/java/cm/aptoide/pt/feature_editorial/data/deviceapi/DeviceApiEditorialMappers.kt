@@ -5,6 +5,7 @@ import cm.aptoide.pt.device_api.editorial.generated.model.EditorialListItemRespo
 import cm.aptoide.pt.device_api.editorial.generated.model.EditorialResponse
 import cm.aptoide.pt.device_api.editorial.generated.model.Subtype
 import cm.aptoide.pt.device_api.union.ArticleBlock
+import cm.aptoide.pt.extensions.asWebAddress
 import cm.aptoide.pt.feature_apps.data.deviceapi.deviceApiSummaryApp
 import cm.aptoide.pt.feature_editorial.data.model.Media
 import cm.aptoide.pt.feature_editorial.domain.Action
@@ -14,7 +15,6 @@ import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_editorial.domain.Paragraph
 import cm.aptoide.pt.feature_editorial.domain.RELATED_ARTICLE_CACHE_ID_PREFIX
-import cm.aptoide.pt.feature_editorial.domain.asWebAddress
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneId

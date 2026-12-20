@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.editorial
 
-import cm.aptoide.pt.feature_editorial.domain.asWebAddress
+import cm.aptoide.pt.extensions.asWebAddress
+
 
 /**
  * A line of an article as the new services write it: plain text with bold, italic and links
