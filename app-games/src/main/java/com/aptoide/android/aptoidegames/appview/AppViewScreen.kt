@@ -88,6 +88,7 @@ import com.aptoide.android.aptoidegames.AppIconImage
 import com.aptoide.android.aptoidegames.AptoideAsyncImageWithFullscreen
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.AptoideOutlinedText
+import com.aptoide.android.aptoidegames.BottomSheetContent
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
@@ -133,6 +134,7 @@ import com.aptoide.android.aptoidegames.installer.presentation.rememberIsPlayCat
 import com.aptoide.android.aptoidegames.mmp.LocalUTMInfo
 import com.aptoide.android.aptoidegames.mmp.WithUTM
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.AppRewardsView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.PaEInstallHintView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEInstallView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.animations.PaEAnimatedGift
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rememberIsPackageInPaE
@@ -195,7 +197,10 @@ private val allAppViewArguments = listOf(
 const val appViewRoute =
   "${APP_PATH}/{$SOURCE}?"
 
-fun appViewScreen() = ScreenData.withAnalytics(
+fun appViewScreen(
+  // AND-1006: the Play & Earn sheets (why new installs only, a mission's full text).
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
+) = ScreenData.withAnalytics(
   route = "$appViewRoute$UTM_MEDIUM={$UTM_MEDIUM}&$UTM_CONTENT={$UTM_CONTENT}&$UTM_SOURCE={$UTM_SOURCE}&$UTM_CAMPAIGN={$UTM_CAMPAIGN}&$IS_GAMIFIED={$IS_GAMIFIED}&$APP_PACKAGE={$APP_PACKAGE}",
   screenAnalyticsName = "AppView",
   arguments = allAppViewArguments,
@@ -246,7 +251,8 @@ fun appViewScreen() = ScreenData.withAnalytics(
         navigateBack = navigateBack,
         utmsMap = utmsMap,
         isRtb = isRtb,
-        isGamified = isGamified
+        isGamified = isGamified,
+        showBottomSheet = showBottomSheet,
       )
     }
   }
@@ -300,7 +306,8 @@ fun AppViewScreen(
   navigateBack: () -> Unit,
   utmsMap: Map<String, String>,
   isRtb: Boolean = false,
-  isGamified: Boolean
+  isGamified: Boolean,
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
 ) {
   val (baseUiState, reload) = rememberApp(source = source)
   // What was read is kept for as long as the app runs, and an app that was not to be had has
@@ -369,7 +376,8 @@ fun AppViewScreen(
     },
     tabsList = tabsList,
     utmsMap = utmsMap,
-    isGamified = isGamified
+    isGamified = isGamified,
+    showBottomSheet = showBottomSheet,
   )
 }
 
@@ -383,6 +391,7 @@ fun MainAppViewView(
   tabsList: List<AppViewTab>,
   utmsMap: Map<String, String>,
   isGamified: Boolean,
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
 ) {
   when (uiState) {
     is AppUiState.Idle ->
@@ -392,7 +401,8 @@ fun MainAppViewView(
         navigate = navigate,
         navigateBack = navigateBack,
         utmsMap = utmsMap,
-        isGamified = isGamified
+        isGamified = isGamified,
+        showBottomSheet = showBottomSheet,
       )
 
     is AppUiState.NoConnection -> NoConnectionView(onRetryClick = noNetworkReload)
@@ -426,7 +436,8 @@ fun AppViewContent(
   navigate: (String) -> Unit,
   navigateBack: () -> Unit,
   utmsMap: Map<String, String>,
-  isGamified: Boolean
+  isGamified: Boolean,
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
 ) {
   val bonusBundle = rememberBonusBundle()
 
@@ -522,12 +533,25 @@ fun AppViewContent(
         // Convert the prize units to their monetary value via the exchange rate.
         val rewardAmount = rememberExchangeRate((totalPrizes ?: 0).toLong())
           ?.takeIf { it.signum() > 0 }
+        // AND-1006: as the install button sees it, for the lines under it.
+        var paeInstalled by remember(app.packageName) { mutableStateOf<Boolean?>(null) }
         PaEInstallView(
           modifier = Modifier.padding(top = 24.dp, start = 16.dp, end = 16.dp),
           app = app,
           rewardAmount = rewardAmount,
           navigate = navigate,
           showUninstall = true,
+          onInstalledChange = { paeInstalled = it },
+        )
+        // The campaign total, the same amount as the Play button (decision P11).
+        PaEInstallHintView(
+          modifier = Modifier.padding(top = 12.dp, start = 16.dp, end = 16.dp),
+          packageName = app.packageName,
+          appName = app.name,
+          totalUnits = totalPrizes,
+          rewardAmount = rewardAmount,
+          isInstalled = paeInstalled,
+          showBottomSheet = showBottomSheet,
         )
       } else {
         val autoOpenUTMMedium = if (autoOpenBillingEligible) {
@@ -588,7 +612,8 @@ fun AppViewContent(
       ViewPagerContent(
         app = app,
         selectedTab = tabsList[selectedTab],
-        navigate = navigate
+        navigate = navigate,
+        showBottomSheet = showBottomSheet,
       )
     }
     if (app.isAppCoins) {
@@ -699,6 +724,7 @@ fun ViewPagerContent(
   app: App,
   selectedTab: AppViewTab,
   navigate: (String) -> Unit,
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
 ) {
   when (selectedTab) {
     AppViewTab.DETAILS -> DetailsView(app = app, navigate = navigate)
@@ -707,6 +733,7 @@ fun ViewPagerContent(
       packageName = app.packageName,
       appName = app.name,
       navigate = navigate,
+      showBottomSheet = showBottomSheet,
     )
 
     AppViewTab.RELATED -> RelatedContentView(
