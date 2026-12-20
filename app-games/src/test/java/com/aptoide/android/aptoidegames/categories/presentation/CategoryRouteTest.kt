@@ -1,11 +1,13 @@
 package com.aptoide.android.aptoidegames.categories.presentation
 
 import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.net.URLDecoder
 
-// The route a category is opened by, whatever the service calls it
+// The route a category is opened by, whatever the service calls it. What is read back here is
+// decoded by the JDK; that the navigation reads the same is seen on a device.
 internal class CategoryRouteTest {
 
   @Test
@@ -76,5 +78,20 @@ internal class CategoryRouteTest {
     m Then "it is the slug, which the category is then asked for by"
     assertEquals(buildCategoryDetailRoute(title = "Sports", name = "sports"), route)
     assertEquals("sports", read)
+  }
+
+  @Test
+  fun `A download from a category's list is placed by the category's slug`() = scenario {
+    m Given "the placement a category screen was opened with"
+    val opened = BundleMeta(tag = "categories", bundleSource = "manual")
+
+    m When "the list is one of the new services' sports, of the games or of the applications"
+    val placements = listOf("games/sports", "applications/sports", "sports")
+      .map { opened.ofCategory(it) }
+
+    m Then "each download is placed under the slug, with the source it had"
+    assertEquals(List(3) { BundleMeta(tag = "sports", bundleSource = "manual") }, placements)
+    m And "a screen opened with no placement gives none"
+    assertEquals(null, (null as BundleMeta?).ofCategory("games/sports"))
   }
 }

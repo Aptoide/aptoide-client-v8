@@ -56,8 +56,8 @@ internal class PlayHomeWidgetsRepository @Inject constructor(
     ),
   )
 
-  // Tagged by the slug, as reports and the rows' names always read it; the url names the
-  // genre whole, parent and slug, as the service is asked for it
+  // Tagged by the slug, which is what reports name a genre's row by; the url names the genre
+  // whole, parent and slug, as the service is asked for it
   private fun Category.toRow() = appsRow(
     tag = "apps-group-genre-${categorySlug(name)}",
     title = title,

@@ -42,13 +42,42 @@ internal class CategoryNameTest {
 
   @Test
   fun `Any other name is its own slug`() = scenario {
-    m Given "a bare slug, a half of the catalog, a v7 name and one with another slash"
-    val names = listOf("action", "games", "applications", "Game Action", "a/b")
+    m Given "a bare slug, a half of the catalog, alone and with nothing after its slash, " +
+      "a v7 name, one with another slash and one in capitals"
+    val names = listOf(
+      "action", "games", "applications", "games/", "applications/", "Game Action", "a/b",
+      "Games/Sports",
+    )
 
     m When "their slugs are asked"
     val slugs = names.map(::categorySlug)
 
     m Then "each is the name as it is"
     assertEquals(names, slugs)
+  }
+
+  @Test
+  fun `The slug of a category called as a half is that slug`() = scenario {
+    m Given "categories of each half whose slug is the name of a half"
+    m When "their slugs are asked"
+    val slugs = listOf("games/games", "applications/games", "games/applications")
+      .map(::categorySlug)
+
+    m Then "each is what follows its half"
+    assertEquals(listOf("games", "games", "applications"), slugs)
+  }
+
+  @Test
+  fun `A name that says no half is one of the half a build lists alone`() = scenario {
+    m Given "a build that lists the games alone"
+    m When "a bare slug, names that say their half and the halves themselves are asked for"
+    val names = listOf("sports", "games/sports", "applications/sports", "games", "applications")
+      .map { categoryUnder(parent = "games", name = it) }
+
+    m Then "only the bare slug is put among the games"
+    assertEquals(
+      listOf("games/sports", "games/sports", "applications/sports", "games", "applications"),
+      names,
+    )
   }
 }

@@ -35,12 +35,25 @@ fun newServicesCategoryName(slug: String, parent: String?): String =
 /**
  * The slug of the category called [name]: the name without the half of the catalog a name of
  * the new services starts with, `sports` for `games/sports`. What reports and placements name
- * a category by, as they did before the half was part of the name. Any other name, the v7
- * ones too, is its own slug.
+ * a category by. Any other name, the v7 ones too, is its own slug, and so is a half with
+ * nothing after it.
  */
 fun categorySlug(name: String): String =
   CATALOG_PARENTS.firstOrNull { name.startsWith("$it/") }
     ?.let { name.removePrefix("$it/") }
+    ?.ifEmpty { name }
     ?: name
+
+/**
+ * [name] as a category of [parent], a half of the catalog, for a build that lists that half
+ * alone: a name that says no half, such as a slug kept in a route, is one of [parent]'s. A
+ * name that says its half, or is a half itself, is left as it is.
+ */
+fun categoryUnder(parent: String, name: String): String =
+  if (categorySlug(name) != name || name in CATALOG_PARENTS) {
+    name
+  } else {
+    newServicesCategoryName(slug = name, parent = parent)
+  }
 
 private val CATALOG_PARENTS = listOf(CatalogParent.GAMES, CatalogParent.APPS)

@@ -27,8 +27,8 @@ import javax.inject.Singleton
  *
  * A category is asked for by the name it came with. The new services name theirs by parent
  * and slug (`games/sports`), which is what they are asked for; a name without a parent, such
- * as an old route's, is asked for as it is. v7 is given the slug alone, as it was before the
- * parent joined the name.
+ * as an old route's, is asked for as it is. v7 is given the slug alone, which is how it
+ * names its own.
  *
  * Nothing the new services answer is looked for in v7 afterwards.
  */

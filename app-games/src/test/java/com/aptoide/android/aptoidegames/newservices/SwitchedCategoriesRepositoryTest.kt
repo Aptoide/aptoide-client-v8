@@ -72,9 +72,9 @@ internal class SwitchedCategoriesRepositoryTest {
       m Then "both are the new services' list, and v7 is not asked for either"
       assertEquals(screen.map { it.name }, row.map { it.name })
       assertEquals(
-      listOf("applications/communication", "applications/tools", "games/action"),
-      row.map { it.name },
-    )
+        listOf("applications/communication", "applications/tools", "games/action"),
+        row.map { it.name },
+      )
       assertTrue(world.v7.calls.isEmpty())
     }
 

@@ -40,6 +40,7 @@ import com.aptoide.android.aptoidegames.ads.native_ads.rememberCategoryListNativ
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
@@ -158,6 +159,13 @@ private fun CategoryDetailFrame(
 }
 
 /**
+ * The placement a download from the list of the category called [categoryName] reports: the
+ * one its screen was opened with, tagged by the category's slug.
+ */
+internal fun BundleMeta?.ofCategory(categoryName: String): BundleMeta? =
+  this?.copy(tag = categorySlug(categoryName))
+
+/**
  * The games of the category called [categoryName] as its screen lists them, under whatever is
  * above: the list read on as it is scrolled, a native ad among the rows, and the loading,
  * empty, error and no connection states in its place. A screen that draws more than one such
@@ -185,8 +193,7 @@ internal fun CategoryAppsView(
     navigate(
       buildAppViewRoute(app)
         .withItemPosition(index)
-        // By the slug, as what is installed from a category always named it
-        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categorySlug(categoryName)))
+        .withBundleMeta(analyticsContext.bundleMeta.ofCategory(categoryName))
     )
   }
 

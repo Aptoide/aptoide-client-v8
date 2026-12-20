@@ -20,8 +20,8 @@ internal data class NewServicesListing(
  * It is written as path segments because shared code adds to the url it holds the same way,
  * appending a `limit` to see all of a bundle. The last of a repeated segment wins. It holds
  * `listApps/` because bundles only offer to see all of an url that does. A category named
- * with its parent (`games/sports`) is written percent-encoded, so that its slash parts no
- * segments.
+ * with its parent (`games/sports`) is written percent-encoded, so that its slash does not
+ * split the url into more segments.
  */
 internal object NewServicesListingUrl {
 

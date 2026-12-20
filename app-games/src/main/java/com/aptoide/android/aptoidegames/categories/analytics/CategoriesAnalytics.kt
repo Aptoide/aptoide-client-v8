@@ -9,8 +9,8 @@ import com.aptoide.android.aptoidegames.analytics.mapOfNonNull
 import com.aptoide.android.aptoidegames.analytics.toGenericParameters
 
 /**
- * What the category screens tell Firebase. A category is told by its slug, as it was before the
- * new services' parent joined its name: the same slug under both halves of a catalog is then
+ * What the category screens tell Firebase. A category is told by its slug, without the half of
+ * the catalog a name of the new services starts with: the same slug under both halves is
  * told alike.
  */
 class CategoriesAnalytics(

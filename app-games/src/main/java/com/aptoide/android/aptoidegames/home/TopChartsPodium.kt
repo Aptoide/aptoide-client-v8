@@ -66,7 +66,7 @@ internal fun ChartFilter.request(sort: String): ChartRequest =
 /**
  * The placement a download under this chip reports: Top Charts' own for the whole chart, and
  * that name followed by the chip's for the others, so that all of them read as Top Charts. A
- * genre is named by its slug there, as before the parent joined its name.
+ * genre is named by its slug there, without its half of the catalog.
  */
 internal fun ChartFilter.placement(): BundleMeta =
   category

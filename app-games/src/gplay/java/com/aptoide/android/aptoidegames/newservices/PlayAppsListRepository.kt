@@ -5,8 +5,7 @@ import cm.aptoide.pt.device_api.catalog.CatalogParent
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.AppsListRepository
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
-import cm.aptoide.pt.feature_categories.domain.categorySlug
-import cm.aptoide.pt.feature_categories.domain.newServicesCategoryName
+import cm.aptoide.pt.feature_categories.domain.categoryUnder
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -27,7 +26,7 @@ internal class PlayAppsListRepository @Inject constructor(
     NewServicesListingUrl.parse(url)
       ?.let {
         newServices.browse(
-          category = it.category,
+          category = it.category.amongTheGames(),
           sort = it.sort,
           limit = it.limit,
           refresh = bypassCache,
@@ -60,15 +59,10 @@ internal class PlayAppsListRepository @Inject constructor(
       )
     }
 
-  // The build lists the games alone, so a category named without its parent, as an old route
-  // names it, is one of them. Asked for by the slug alone it could be an app category: the
-  // service reads `sports` as the applications' one
-  private fun String.amongTheGames(): String =
-    if (categorySlug(this) != this || this == CatalogParent.GAMES) {
-      this
-    } else {
-      newServicesCategoryName(slug = this, parent = CatalogParent.GAMES)
-    }
+  // The build lists the games alone, so a category named without its parent, as a route
+  // kept from an earlier version names it, is one of them. Asked for by the slug alone it
+  // could be an app category: the service reads `sports` as the applications' one
+  private fun String.amongTheGames(): String = categoryUnder(CatalogParent.GAMES, this)
 
   // The package of a path that names nothing but one. Anything more, such as the AppCoins
   // section, is a v7 notion.

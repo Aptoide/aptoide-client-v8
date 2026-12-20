@@ -16,16 +16,16 @@ internal class PlayAppsListRepositoryTest {
 
   @Test
   fun `A listing of the new services is read from them`() = coScenario { scope ->
-    m Given "the url of a row of nine action games"
+    m Given "the url of a row of nine action games, naming the genre by its slug alone"
     val (repository, deviceApi, v7) = repository(scope)
     val url = "newservices/listApps/category=game_action/sort=downloads/limit=9"
 
     m When "its apps are read"
     val apps = repository.getAppsList(url = url)
 
-    m Then "the new services are asked for that listing and v7 is not"
+    m Then "the new services are asked for that listing, among the games, and v7 is not"
     assertEquals(
-      listOf(ListingRequest(null, "game_action", "downloads", limit = 9, refresh = null)),
+      listOf(ListingRequest(null, "games/game_action", "downloads", limit = 9, refresh = null)),
       deviceApi.listings
     )
     assertTrue(v7.calls.isEmpty())
