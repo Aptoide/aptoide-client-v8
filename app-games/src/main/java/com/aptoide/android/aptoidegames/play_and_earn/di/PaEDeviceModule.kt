@@ -5,6 +5,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegr
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PlayIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaERiskReporter
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.NetworkStatePaEVpnCheck
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEDeviceRiskReporter
 import dagger.Binds
 import dagger.Module
@@ -23,4 +25,7 @@ interface PaEDeviceModule {
 
   @Binds
   fun bindIntegrityTokens(tokens: PlayIntegrityTokens): PaEIntegrityTokens
+
+  @Binds
+  fun bindVpnCheck(check: NetworkStatePaEVpnCheck): PaEVpnCheck
 }

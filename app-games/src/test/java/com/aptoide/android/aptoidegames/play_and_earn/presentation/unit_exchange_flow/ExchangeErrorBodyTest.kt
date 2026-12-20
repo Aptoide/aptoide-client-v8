@@ -162,9 +162,10 @@ internal class ExchangeErrorBodyTest {
           title = R.string.play_and_earn_exchange_error_being_checked_title,
           body = R.string.play_and_earn_exchange_error_being_checked_body,
         ),
+        // AND-1007: the hold screen's words.
         ExchangeErrorText(
-          title = R.string.play_and_earn_exchange_error_restricted_title,
-          body = R.string.play_and_earn_exchange_error_restricted_body,
+          title = R.string.play_and_earn_hold_title,
+          body = R.string.play_and_earn_hold_generic_body,
         ),
       ),
       texts
@@ -179,11 +180,11 @@ internal class ExchangeErrorBodyTest {
     m When "its fixed text is asked for"
     val text = exchangeFixedErrorText(kind)
 
-    m Then "it is the Play & Earn refusal title over the VPN message"
+    m Then "it is the Rewards tab's VPN title and message (AND-1007)"
     assertEquals(
       ExchangeErrorText(
-        title = R.string.play_and_earn_refused_title,
-        body = R.string.play_and_earn_refused_vpn_body,
+        title = R.string.play_and_earn_blocked_vpn_title,
+        body = R.string.play_and_earn_blocked_vpn_body,
       ),
       text
     )

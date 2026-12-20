@@ -26,6 +26,11 @@ import java.time.ZoneOffset
  * [VPN_NOT_ALLOWED] (AND-964) blocks play while the phone reports a VPN; nobody is banned, it
  * goes away as soon as the VPN is off. [SIGN_IN_BONUS_DEVICE_LIMIT] (AND-964) only answers the
  * sign-in bonus claim: another account on this phone already got it.
+ * [SIGN_IN_BONUS_NETWORK_LIMIT] (AND-1007, backend B3) also only answers the bonus claim: too
+ * many bonuses were collected from this network today.
+ *
+ * A code this app does not know is not a refusal ([PaERefusals.fromErrorBody]): the caller keeps
+ * its generic error. That is what lets the backend add codes without breaking older apps.
  */
 enum class PaERefusalCode(val httpStatus: Int, val blocksPlay: Boolean) {
   ACCOUNT_RESTRICTED(403, blocksPlay = true),
@@ -41,6 +46,7 @@ enum class PaERefusalCode(val httpStatus: Int, val blocksPlay: Boolean) {
   REDEEM_OUTCOME_UNKNOWN(504, blocksPlay = false),
   VPN_NOT_ALLOWED(403, blocksPlay = true),
   SIGN_IN_BONUS_DEVICE_LIMIT(403, blocksPlay = false),
+  SIGN_IN_BONUS_NETWORK_LIMIT(403, blocksPlay = false),
 }
 
 /**

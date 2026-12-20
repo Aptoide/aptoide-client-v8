@@ -17,6 +17,9 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegr
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.hangingIntegrityTokens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedRetryResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import kotlinx.coroutines.CompletableDeferred
@@ -76,6 +79,9 @@ internal class ExchangeByEmailViewModelTest {
   }
 
   private val repository = FakeExchangeRepository()
+  private var vpn = PaEVpnCheckResult.OFF
+  private val clicks = mutableListOf<PaEBlockedAction>()
+  private val retryResults = mutableListOf<PaEBlockedRetryResult>()
   private val results = mutableListOf<Triple<Boolean, PaERewardType, String>>()
   private val exceptionHandler = RecordingExceptionHandler()
   private var idCount = 0
@@ -104,6 +110,7 @@ internal class ExchangeByEmailViewModelTest {
       walletCoreDataSource = WalletCoreDataSource(InMemoryPreferencesDataStore()),
       integrityTokens = PaEIntegrityTokens.None,
       analytics = silentPaEAnalytics(),
+      vpnCheck = { PaEVpnCheckResult.OFF },
     )
     repository.results += Result.failure(IOException("offline"))
     viewModel.exchange(EMAIL, PaERewardType.ROBUX)
@@ -241,6 +248,43 @@ internal class ExchangeByEmailViewModelTest {
       assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
     }
 
+  // AND-1007 (T8): Try again on a VPN error checks the phone first. A redeem sent with the
+  // VPN still on would be refused again and count toward the ten attempts an hour.
+  @Test
+  fun `Try again with the VPN still on sends no redeem`() = coScenario {
+    m Given "a redeem refused for a VPN, and the phone still reporting one"
+    vpn = PaEVpnCheckResult.STILL_ON
+    val viewModel = viewModel()
+    repository.results += Result.failure(httpError(403, "VPN_NOT_ALLOWED"))
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m When "the user taps Try again"
+    viewModel.tryAgainVpn()
+
+    m Then "nothing more is sent, the VPN error stays with its note"
+    assertEquals(1, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Error(ExchangeErrorKind.Vpn), viewModel.uiState.value)
+    assertEquals(PaEVpnCheckResult.STILL_ON, viewModel.tryAgainState.value.lastResult)
+    assertEquals(listOf(PaEBlockedRetryResult.STILL_BLOCKED), retryResults)
+  }
+
+  @Test
+  fun `Try again with the VPN off sends the redeem again`() = coScenario {
+    m Given "a redeem refused for a VPN, and the VPN now off"
+    val viewModel = viewModel()
+    repository.results += Result.failure(httpError(403, "VPN_NOT_ALLOWED"))
+    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
+
+    m When "the user taps Try again"
+    viewModel.tryAgainVpn()
+
+    m Then "the redeem goes through, with one click and one cleared result"
+    assertEquals(2, repository.calls.size)
+    assertEquals(ExchangeEmailUiState.Success, viewModel.uiState.value)
+    assertEquals(listOf(PaEBlockedAction.TRY_AGAIN), clicks)
+    assertEquals(listOf(PaEBlockedRetryResult.CLEARED), retryResults)
+  }
+
   @Test
   fun `An unknown outcome, a redeem in progress or under review keep the request id`() =
     coScenario {
@@ -345,6 +389,7 @@ internal class ExchangeByEmailViewModelTest {
         deviceReport = PaEDeviceReport.None,
         walletAddress = { WALLET },
         integrityTokens = PaEIntegrityTokens.None,
+        vpnCheck = { PaEVpnCheckResult.OFF },
         exchangeResult = { _, _, _ -> },
       )
 
@@ -739,6 +784,7 @@ internal class ExchangeByEmailViewModelTest {
       deviceReport = PaEDeviceReport.None,
       walletAddress = { wallet },
       integrityTokens = PaEIntegrityTokens.None,
+      vpnCheck = { PaEVpnCheckResult.OFF },
       exchangeResult = ::recordResult,
     )
 
@@ -769,6 +815,9 @@ internal class ExchangeByEmailViewModelTest {
       walletAddress = { wallet },
       integrityTokens = integrityTokens,
       exchangeResult = ::recordResult,
+      vpnCheck = { vpn },
+      blockedClicked = { _, _, action -> clicks += action },
+      blockedRetryEnded = { _, _, result -> retryResults += result },
     )
 
   private fun httpError(

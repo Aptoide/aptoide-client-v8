@@ -1,29 +1,30 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedLayout
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -31,7 +32,8 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
 /**
  * Shown instead of a Play & Earn screen to an account the backend restricted for fraud
- * (AND-951). It has no button: its text sends the user to Settings.
+ * (AND-951): the rewards are on hold (AND-1007), the app is not. It has no button: its text
+ * sends the user to Support in Settings.
  *
  * It paints its own background, the theme's screen colour ([Palette.Black]), and writes on it in
  * the theme's text colours ([Palette.White], [Palette.AccentText]): it replaces screens drawn on
@@ -76,30 +78,60 @@ fun PaERestrictedView(
 
 @Composable
 private fun RestrictedContent(modifier: Modifier = Modifier) {
-  Column(
-    modifier = modifier
-      .fillMaxWidth()
-      .padding(horizontal = 16.dp, vertical = 32.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.Center,
+  val units = (rememberUnitsBalanceUiState() as? UnitsBalanceUiState.Idle)?.availableUnits
+  PaERestrictedHold(units = units, modifier = modifier)
+}
+
+/**
+ * The hold itself (AND-1007, mock-up 7): the rewards are on hold, why (the generic sentence
+ * until the backend says the reason, C4b), that the units are kept and every game can still be
+ * installed and played. No button (decided 2026-11-30): the last line sends the user to Support
+ * in Settings, whose form marks a restricted account's e-mail (AND-984).
+ *
+ * @param units the balance; while not known the line says the units are kept without a number.
+ * @param onSeeHistory the "See your history" link (P10), once History exists (C8).
+ */
+@Composable
+fun PaERestrictedHold(
+  units: Long?,
+  modifier: Modifier = Modifier,
+  onSeeHistory: (() -> Unit)? = null,
+) {
+  PaEBlockedLayout(
+    title = stringResource(R.string.play_and_earn_hold_title),
+    body = stringResource(R.string.play_and_earn_hold_generic_body),
+    support = stringResource(R.string.play_and_earn_hold_support),
+    modifier = modifier,
   ) {
-    // No illustration: the error one is a bug, and this is a decision, not the app failing.
-    Text(
-      text = stringResource(R.string.play_and_earn_exchange_error_restricted_title),
-      modifier = Modifier.semantics { heading() },
-      style = AGTypography.Title,
-      color = Palette.AccentText,
-      textAlign = TextAlign.Center,
-    )
-    Spacer(modifier = Modifier.height(16.dp))
-    Text(
-      text = stringResource(R.string.play_and_earn_exchange_error_restricted_body),
-      style = AGTypography.DescriptionGames,
-      color = Palette.White,
-      textAlign = TextAlign.Center,
-    )
-    // No button (decided 2026-11-30): the text sends the user to Settings, whose "contact
-    // support" entry opens the form that marks a restricted account's e-mail (AND-984).
+    PaEBlockedBox {
+      Text(
+        text = units
+          ?.let {
+            pluralStringResource(R.plurals.play_and_earn_hold_units_kept, it.toPluralCount(), it)
+          }
+          ?: stringResource(R.string.play_and_earn_hold_units_kept_no_count),
+        style = AGTypography.DescriptionGames,
+        color = Palette.White,
+      )
+      Text(
+        text = stringResource(R.string.play_and_earn_hold_can_still_play),
+        style = AGTypography.DescriptionGames,
+        color = Palette.White,
+      )
+    }
+    onSeeHistory?.let {
+      Text(
+        text = stringResource(R.string.play_and_earn_hold_see_history),
+        // A full touch target, the text centred in it.
+        modifier = Modifier
+          .clickable(role = Role.Button, onClick = it)
+          .heightIn(min = 48.dp)
+          .wrapContentHeight(),
+        style = AGTypography.DescriptionGames,
+        color = Palette.Primary,
+        textDecoration = TextDecoration.Underline,
+      )
+    }
   }
 }
 

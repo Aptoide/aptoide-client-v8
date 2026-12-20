@@ -13,7 +13,12 @@ sealed interface UnitsBalanceUiState {
 
   data object Loading : UnitsBalanceUiState
 
-  data class Error(val message: String = "", val retry: () -> Unit) : UnitsBalanceUiState
+  /** @param vpn the backend refused the balance because of a VPN (AND-1007). */
+  data class Error(
+    val message: String = "",
+    val retry: () -> Unit,
+    val vpn: Boolean = false,
+  ) : UnitsBalanceUiState
 }
 
 class UnitsBalanceUiStateProvider : PreviewParameterProvider<UnitsBalanceUiState.Idle> {

@@ -233,8 +233,10 @@ class SignInRewardRepository internal constructor(
 
   private suspend fun onRefused(code: PaERefusalCode, generation: Int) {
     val told = when {
-      // Told, but the offer stays: with the VPN off, the next tap goes through.
+      // Told, but the offer stays: with the VPN off, the next tap goes through. The network
+      // limit (AND-1007) is for today only: told, and offered again.
       code == PaERefusalCode.VPN_NOT_ALLOWED -> true
+      code == PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT -> true
       code == PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT ->
         endBonus(generation) { bonusRefusal.recordDeviceLimit() }
 

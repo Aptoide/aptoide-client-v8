@@ -339,4 +339,33 @@ internal class PaERefusalsTest {
   private fun httpError(code: Int, body: String) = HttpException(
     Response.error<Any>(code, body.toResponseBody("application/json".toMediaType()))
   )
+
+  // AND-1007: the backend's limit on sign-in bonuses from one network (B3).
+  @Test
+  fun `Reads the bonus network limit on 403, and it does not block play`() = scenario {
+    m Given "a bonus claim refused for too many bonuses on the network"
+    val error = httpError(403, """{"detail":{"code":"SIGN_IN_BONUS_NETWORK_LIMIT"}}""")
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "it is that code, which only answers the bonus"
+    assertEquals(PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT, refusal?.code)
+    assertEquals(false, refusal?.code?.blocksPlay)
+  }
+
+  // AND-1007: what lets the backend add codes (B3) without breaking the apps already out.
+  @ParameterizedTest(name = "{0}")
+  @ValueSource(ints = [403, 429])
+  fun `A code the app does not know is not a refusal`(status: Int) = scenario {
+    m Given "a refusal whose code this app does not know, on $status"
+    val error = httpError(status, """{"detail":{"code":"SOME_FUTURE_CODE","message":"No"}}""")
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "it is not a refusal: the caller keeps its generic error"
+    assertNull(refusal)
+  }
+
 }
