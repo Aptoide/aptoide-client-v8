@@ -3,7 +3,7 @@ package com.aptoide.android.aptoidegames.bottom_bar
 import android.annotation.SuppressLint
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -20,11 +20,15 @@ import androidx.compose.material.contentColorFor
 import androidx.compose.material.primarySurface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -78,12 +82,28 @@ fun AppGamesBottomBar(navController: NavController) {
     bottomNavigationItems.filter(shouldSearchGameGenie, showRewards)
   val selection =
     selectionIndex(items = filteredBottomNavigationItems, navController = navController)
+  val labels = filteredBottomNavigationItems.map { stringResource(id = it.titleId) }
+  val textMeasurer = rememberTextMeasurer()
+  val density = LocalDensity.current
   if (selection >= 0) {
-    Box(
+    BoxWithConstraints(
       modifier = Modifier
         .fillMaxWidth()
         .navigationBarsPadding()
     ) {
+      val barWidthPx = constraints.maxWidth
+      val labelScale = remember(labels, barWidthPx, density) {
+        val itemCount = labels.size.coerceAtLeast(1)
+        val labelMarginPx = with(density) { (LabelMinGap * 2).roundToPx() }
+        bottomBarLabelScale(
+          widestLabelPx = labels.maxOfOrNull { label ->
+            // Measured bold: the selected label is the widest form of each label.
+            textMeasurer.measure(label, AGTypography.BodyBold, maxLines = 1, softWrap = false)
+              .size.width
+          } ?: 0,
+          availablePx = barWidthPx / itemCount - labelMarginPx,
+        )
+      }
       AppGamesBottomNavigation(backgroundColor = Color.Transparent) {
         filteredBottomNavigationItems.forEachIndexed { index, item ->
           val isSelected = selection == index
@@ -109,6 +129,7 @@ fun AppGamesBottomBar(navController: NavController) {
               }
               BottomBarMenuHandler.menuSelected(item)
             },
+            labelScale = labelScale,
             modifier = Modifier.weight(1f)
           )
         }
@@ -123,6 +144,38 @@ fun AppGamesBottomBar(navController: NavController) {
  */
 fun shouldShowRewardsItem(showPlayAndEarn: Boolean, navEnabled: Boolean): Boolean =
   showPlayAndEarn && navEnabled
+
+/**
+ * The factor every bar label is drawn at (AND-1010). With five items, long labels ("Categories",
+ * "Belohnungen", "Ενημερώσεις") no longer fit an item on narrow screens, so all labels shrink
+ * together, just enough for the widest, never below [MIN_LABEL_SCALE]: past that a label is cut
+ * with an ellipsis as before. Labels that fit are drawn at full size, so a bar of four items is
+ * unchanged. An unmeasured width (0) leaves the size alone.
+ */
+fun bottomBarLabelScale(widestLabelPx: Int, availablePx: Int): Float = when {
+  widestLabelPx <= 0 || availablePx <= 0 || widestLabelPx <= availablePx -> 1f
+  else -> (availablePx.toFloat() / widestLabelPx).coerceAtLeast(MIN_LABEL_SCALE)
+}
+
+private const val MIN_LABEL_SCALE = 0.75f
+
+// Material's BottomNavigationItem pads its content by 12 dp on each side, inside the item's width.
+// With five items that is a third of an item at 360 dp, so a label may draw into it
+// ([labelOverMaterialPadding]) up to a gap of 2 dp on each side.
+private val MaterialItemPadding = 12.dp
+private val LabelMinGap = 2.dp
+
+/**
+ * Lets the label be measured wider than the slot Material gives it, by the item padding less
+ * [LabelMinGap] on each side, and centres it over the slot. A label that fits is unchanged.
+ */
+private fun Modifier.labelOverMaterialPadding() = layout { measurable, constraints ->
+  val extraPx = ((MaterialItemPadding - LabelMinGap) * 2).roundToPx()
+  val maxWidth = if (constraints.hasBoundedWidth) constraints.maxWidth + extraPx else Int.MAX_VALUE
+  val placeable = measurable.measure(constraints.copy(maxWidth = maxWidth))
+  val width = placeable.width.coerceIn(constraints.minWidth, constraints.maxWidth)
+  layout(width, placeable.height) { placeable.place((width - placeable.width) / 2, 0) }
+}
 
 fun List<BottomBarMenus>.filter(shouldSearchGameGenie: Boolean, showRewards: Boolean) =
   filter {
@@ -139,7 +192,8 @@ fun RowScope.AddBottomNavigationItem(
   item: BottomBarMenus,
   isSelected: Boolean,
   onItemClicked: () -> Unit,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  labelScale: Float = 1f,
 ) {
   BottomNavigationItem(
     modifier = modifier
@@ -151,12 +205,11 @@ fun RowScope.AddBottomNavigationItem(
     label = {
       Text(
         text = stringResource(id = item.titleId),
+        modifier = Modifier.labelOverMaterialPadding(),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        style = if (isSelected) {
-          AGTypography.BodyBold
-        } else {
-          AGTypography.Body
+        style = (if (isSelected) AGTypography.BodyBold else AGTypography.Body).let {
+          if (labelScale < 1f) it.copy(fontSize = it.fontSize * labelScale) else it
         },
         color = if (isSelected) {
           Palette.Primary
