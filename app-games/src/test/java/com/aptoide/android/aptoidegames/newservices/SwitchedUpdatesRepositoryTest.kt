@@ -194,6 +194,7 @@ internal class SwitchedUpdatesRepositoryTest {
         dao = dao,
         variant = CatalogVariant.Whole,
         storeName = "a-store",
+        campaignRepository = null,
         deviceProfile = { DeviceProfile(sdk = 34, abis = emptyList(), tv = false, density = 480) },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       )

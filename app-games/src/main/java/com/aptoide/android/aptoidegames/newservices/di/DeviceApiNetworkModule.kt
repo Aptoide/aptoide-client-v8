@@ -20,6 +20,7 @@ import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiCollectionsDataSource
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiUnamesDataSource
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
 import cm.aptoide.pt.feature_editorial.data.deviceapi.DeviceApiEditorialDataSource
 import cm.aptoide.pt.feature_home.data.deviceapi.DeviceApiHomeDataSource
@@ -89,19 +90,22 @@ internal object DeviceApiNetworkModule {
     .addConverterFactory(GsonConverterFactory.create())
     .build()
 
-  // The apps of the catalog of this build
+  // The apps of the catalog of this build, with the attribution calls each distribution makes
+  // for them (deviceApiCampaigns, in its source set), as are the apps of every source below
   @Provides
   @Singleton
   fun provideDeviceApiAppsDataSource(
     @DeviceApiRetrofit retrofit: Retrofit,
     variant: CatalogVariant,
     @StoreName storeName: String,
+    campaignRepository: CampaignRepository,
     deviceProfileProvider: DeviceProfileProvider,
     localeProvider: DeviceLocaleProvider,
   ): DeviceApiAppsDataSource = DeviceApiAppsDataSource(
     api = retrofit.create(AppsApi::class.java),
     variant = variant,
     storeName = storeName,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     deviceProfile = deviceProfileProvider::get,
     locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
@@ -114,11 +118,13 @@ internal object DeviceApiNetworkModule {
     @DeviceApiRetrofit retrofit: Retrofit,
     variant: CatalogVariant,
     @StoreName storeName: String,
+    campaignRepository: CampaignRepository,
     localeProvider: DeviceLocaleProvider,
   ): DeviceApiCollectionsDataSource = DeviceApiCollectionsDataSource(
     api = retrofit.create(CollectionsApi::class.java),
     variant = variant,
     storeName = storeName,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
   )
@@ -168,12 +174,14 @@ internal object DeviceApiNetworkModule {
     @DeviceApiRetrofit retrofit: Retrofit,
     variant: CatalogVariant,
     @StoreName storeName: String,
+    campaignRepository: CampaignRepository,
     localeProvider: DeviceLocaleProvider,
   ): DeviceApiHomeDataSource = DeviceApiHomeDataSource(
     home = retrofit.create(HomeApi::class.java),
     cards = retrofit.create(CardsApi::class.java),
     variant = variant,
     storeName = storeName,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     locale = localeProvider::get,
     dispatcher = Dispatchers.IO,
     // The rows the home of v7 of this brand draws its own way are drawn the same
@@ -200,12 +208,14 @@ internal object DeviceApiNetworkModule {
     dao: DeviceApiAppUpdateDao,
     variant: CatalogVariant,
     @StoreName storeName: String,
+    campaignRepository: CampaignRepository,
     deviceProfileProvider: DeviceProfileProvider,
   ): DeviceApiUpdatesRepository = DeviceApiUpdatesRepository(
     api = retrofit.create(AppsApi::class.java),
     dao = dao,
     variant = variant,
     storeName = storeName,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     deviceProfile = deviceProfileProvider::get,
     dispatcher = Dispatchers.IO,
   )

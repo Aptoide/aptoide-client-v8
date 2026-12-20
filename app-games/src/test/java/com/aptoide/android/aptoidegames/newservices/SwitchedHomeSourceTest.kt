@@ -204,6 +204,7 @@ internal class SwitchedHomeSourceTest {
           cards = service.cards,
           variant = catalog,
           storeName = "aptoide-games",
+          campaignRepository = null,
           locale = { null },
           dispatcher = StandardTestDispatcher(scope.testScheduler),
         )

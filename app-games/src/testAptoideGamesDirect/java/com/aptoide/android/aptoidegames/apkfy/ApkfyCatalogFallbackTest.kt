@@ -39,6 +39,7 @@ internal class ApkfyCatalogFallbackTest {
       .build()
       .create(AppsApi::class.java),
     storeName = "a-store",
+    campaignRepository = null,
     deviceProfile = {
       DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
     },

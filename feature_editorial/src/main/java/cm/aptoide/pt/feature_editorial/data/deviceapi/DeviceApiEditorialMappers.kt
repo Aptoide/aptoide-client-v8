@@ -85,6 +85,9 @@ private fun ArticleBlock.toParagraph(storeName: String): Paragraph? = when (this
     name = block.name,
     icon = block.iconUrl.asWebAddress(),
     storeName = storeName,
+    // An article names an app without the attribution calls of one: the editorial contract
+    // has no tracking urls. Its page, once opened, reads the app with them
+    campaigns = null,
   )?.let { paragraph().copy(app = it) }
 
   is ArticleBlock.CtaAction -> block.url.asWebAddress()?.let { url ->

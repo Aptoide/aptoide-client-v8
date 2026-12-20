@@ -48,7 +48,7 @@ internal class DeviceApiMappersTest {
     m Given "a complete summary"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "name, package and images are carried over"
     assertEquals("Subway Surfers", app.name)
@@ -63,7 +63,7 @@ internal class DeviceApiMappersTest {
     m Given "any summary"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "its origin says so, and it is addressed by package as it has no v7 id"
     assertEquals(AppOrigin.DEVICE_API, app.origin)
@@ -76,7 +76,7 @@ internal class DeviceApiMappersTest {
     val flagged = summary.copy(aptoideBilling = true)
 
     m When "it is mapped"
-    val app = flagged.toApp(storeName = "a-store")!!
+    val app = flagged.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "it is an AppCoins app, without pretending to carry v7 store flags"
     assertTrue(app.isAppCoins)
@@ -89,18 +89,18 @@ internal class DeviceApiMappersTest {
     val unflagged = summary.copy(aptoideBilling = null)
 
     m When "it is mapped"
-    val app = unflagged.toApp(storeName = "a-store")!!
+    val app = unflagged.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "it is not an AppCoins app"
     assertFalse(app.isAppCoins)
   }
 
   @Test
-  fun `A mapped app carries no campaigns`() = scenario {
-    m Given "any summary, as the device API sends no campaign urls"
+  fun `A summary the service does not track carries no campaigns`() = scenario {
+    m Given "a summary with no tracking urls, as most apps are"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "there is nothing to report campaign events with"
     assertNull(app.campaigns)
@@ -118,7 +118,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = rated.toApp(storeName = "a-store")!!
+    val app = rated.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "both ratings hold the same values"
     val expected = Rating(avgRating = 4.5, totalVotes = 10, votes = listOf(Votes(5, 7)))
@@ -132,7 +132,7 @@ internal class DeviceApiMappersTest {
     val unrated = summary.copy(rating = null)
 
     m When "it is mapped"
-    val app = unrated.toApp(storeName = "a-store")!!
+    val app = unrated.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the rating has no votes, which is how its absence is told"
     assertEquals(Rating(avgRating = 0.0, totalVotes = 0, votes = null), app.rating)
@@ -144,7 +144,7 @@ internal class DeviceApiMappersTest {
     val popular = summary.copy(downloads = 5_000_000_000L)
 
     m When "it is mapped"
-    val app = popular.toApp(storeName = "a-store")!!
+    val app = popular.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "they are capped instead of wrapping around to a negative number"
     assertEquals(Int.MAX_VALUE, app.downloads)
@@ -157,7 +157,7 @@ internal class DeviceApiMappersTest {
     val unknown = summary.copy(downloads = null)
 
     m When "it is mapped"
-    val app = unknown.toApp(storeName = "a-store")!!
+    val app = unknown.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "they are zero, which is how their absence is told"
     assertEquals(0, app.downloads)
@@ -169,7 +169,7 @@ internal class DeviceApiMappersTest {
     m Given "a summary updated at an ISO-8601 instant"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the dates are in the v7 format, in UTC"
     assertEquals("2026-08-13 12:02:28", app.updateDate)
@@ -182,7 +182,7 @@ internal class DeviceApiMappersTest {
     val broken = summary.copy(updatedAt = "yesterday")
 
     m When "it is mapped"
-    val app = broken.toApp(storeName = "a-store")!!
+    val app = broken.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "there is no date rather than a wrong one"
     assertNull(app.updateDate)
@@ -194,7 +194,7 @@ internal class DeviceApiMappersTest {
     m Given "a summary with no version, size, publisher, trust, summary nor first release"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "they are empty rather than made up, and it still needs its details fetched"
     assertEquals("", app.versionName)
@@ -214,7 +214,7 @@ internal class DeviceApiMappersTest {
     val sized = summary.copy(sizeBytes = 600_000_000L, versionName = "3.2.1")
 
     m When "it is mapped"
-    val app = sized.toApp(storeName = "a-store")!!
+    val app = sized.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the row knows the size and the version, as a v7 row does"
     assertEquals(600_000_000L, app.file.size)
@@ -231,7 +231,7 @@ internal class DeviceApiMappersTest {
     val described = summary.copy(versionName = "3.41.0", sizeBytes = 187_695_104L)
 
     m When "it is mapped"
-    val app = described.toApp(storeName = "a-store")!!
+    val app = described.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has that version and that size"
     assertEquals("3.41.0", app.versionName)
@@ -254,7 +254,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = categorised.toApp(storeName = "a-store")!!
+    val app = categorised.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the row names the category, its title and its parent"
     assertEquals(
@@ -268,7 +268,7 @@ internal class DeviceApiMappersTest {
     m Given "a summary that names no category"
 
     m When "it is mapped"
-    val app = summary.toApp(storeName = "a-store")!!
+    val app = summary.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the category is unknown"
     assertNull(app.category)
@@ -282,7 +282,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = partial.toApp(storeName = "a-store")!!
+    val app = partial.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the slug stands in for the title, and the parent stays unknown"
     assertEquals(AppCatalogCategory(name = "tools", title = "tools", parent = null), app.category)
@@ -294,7 +294,7 @@ internal class DeviceApiMappersTest {
     val huge = summary.copy(sizeBytes = 3_000_000_000L)
 
     m When "it is mapped"
-    val app = huge.toApp(storeName = "a-store")!!
+    val app = huge.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the size is whole"
     assertEquals(3_000_000_000L, app.appSize)
@@ -307,7 +307,7 @@ internal class DeviceApiMappersTest {
     val odd = summary.copy(sizeBytes = sizeBytes)
 
     m When "it is mapped"
-    val app = odd.toApp(storeName = "a-store")!!
+    val app = odd.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has no size, which screens hide, rather than a negative one"
     assertEquals(0L, app.appSize)
@@ -320,7 +320,7 @@ internal class DeviceApiMappersTest {
     val odd = summary.copy(versionName = versionName)
 
     m When "it is mapped"
-    val app = odd.toApp(storeName = "a-store")!!
+    val app = odd.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has no version name, so a row prints no empty line for it"
     assertEquals("", app.versionName)
@@ -335,7 +335,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = odd.toApp(storeName = "a-store")!!
+    val app = odd.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the category is kept, without a parent"
     assertEquals(AppCatalogCategory("game_action", "Action", parent = null), app.category)
@@ -350,7 +350,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = odd.toApp(storeName = "a-store")!!
+    val app = odd.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "there is no category rather than one that leads nowhere"
     assertNull(app.category)
@@ -362,7 +362,7 @@ internal class DeviceApiMappersTest {
     val blank = summary.copy(versionName = "  ")
 
     m When "it is mapped"
-    val app = blank.toApp(storeName = "a-store")!!
+    val app = blank.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has no version, as when the row says none"
     assertEquals("", app.versionName)
@@ -377,7 +377,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = described.toApp(storeName = "a-store")!!
+    val app = described.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has them, trimmed"
     assertEquals("SYBO Games", app.developerName)
@@ -394,7 +394,7 @@ internal class DeviceApiMappersTest {
     val described = summary.copy(publisherName = blank, summary = blank)
 
     m When "it is mapped"
-    val app = described.toApp(storeName = "a-store")!!
+    val app = described.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has neither"
     assertNull(app.developerName)
@@ -411,7 +411,7 @@ internal class DeviceApiMappersTest {
     val scanned = summary.copy(trust = AppSummaryTrustResponse(scanVerdict = verdict))
 
     m When "it is mapped"
-    val app = scanned.toApp(storeName = "a-store")!!
+    val app = scanned.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has the rank install events report"
     assertEquals(rank, app.malware)
@@ -423,7 +423,7 @@ internal class DeviceApiMappersTest {
     val scanned = summary.copy(trust = AppSummaryTrustResponse(scanVerdict = null))
 
     m When "it is mapped"
-    val app = scanned.toApp(storeName = "a-store")!!
+    val app = scanned.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has no rank"
     assertNull(app.malware)
@@ -435,7 +435,7 @@ internal class DeviceApiMappersTest {
     val dated = summary.copy(firstReleasedAt = "2012-05-24")
 
     m When "it is mapped"
-    val app = dated.toApp(storeName = "a-store")!!
+    val app = dated.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has that day"
     assertEquals("2012-05-24", app.firstReleasedAt)
@@ -451,7 +451,7 @@ internal class DeviceApiMappersTest {
     val dated = summary.copy(firstReleasedAt = odd)
 
     m When "it is mapped"
-    val app = dated.toApp(storeName = "a-store")!!
+    val app = dated.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has none rather than a wrong one"
     assertNull(app.firstReleasedAt)
@@ -463,7 +463,7 @@ internal class DeviceApiMappersTest {
     val anonymous = summary.copy(packageName = null)
 
     m When "it is mapped"
-    val app = anonymous.toApp(storeName = "a-store")
+    val app = anonymous.toApp(storeName = "a-store", campaignRepository = null)
 
     m Then "there is no app"
     assertNull(app)
@@ -511,7 +511,7 @@ internal class DeviceApiMappersTest {
     m Given "a complete detail"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "description, news, developer and links are carried over"
     assertEquals("A long description", app.description)
@@ -532,7 +532,7 @@ internal class DeviceApiMappersTest {
     val scanned = detail.copy(trust = TrustResponse(scanVerdict = ScanVerdict.TRUSTED))
 
     m When "it is mapped"
-    val app = scanned.toApp(storeName = "a-store")!!
+    val app = scanned.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has the rank install events report"
     assertEquals("TRUSTED", app.malware)
@@ -543,7 +543,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail that says nothing of trust"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has no rank"
     assertNull(app.malware)
@@ -556,7 +556,7 @@ internal class DeviceApiMappersTest {
     val unnamed = detail.copy(publisherName = blank)
 
     m When "it is mapped"
-    val app = unnamed.toApp(storeName = "a-store")!!
+    val app = unnamed.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app names no developer, so its page shows no empty line for one"
     assertNull(app.developerName)
@@ -568,7 +568,7 @@ internal class DeviceApiMappersTest {
     val named = detail.copy(publisherName = " SYBO Games ")
 
     m When "it is mapped"
-    val app = named.toApp(storeName = "a-store")!!
+    val app = named.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the developer is the publisher, as its row names it"
     assertEquals("SYBO Games", app.developerName)
@@ -579,7 +579,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail with a summary and a description"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app has both"
     assertEquals("Tower defense", app.summary)
@@ -594,7 +594,8 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val screenshot = undimensioned.toApp(storeName = "a-store")!!.screenshots!!.single()
+    val screenshot = undimensioned.toApp(storeName = "a-store", campaignRepository = null)!!
+      .screenshots!!.single()
 
     m Then "it has a landscape shape to be laid out with, as a zero one cannot be"
     assertEquals(16, screenshot.width / (screenshot.height / 9))
@@ -606,7 +607,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail with a release"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the version and the dates are those of the release"
     assertEquals("37.1.135194", app.versionName)
@@ -621,7 +622,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail whose release has an apk artifact"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the file points at it, with its size and checksum"
     assertEquals("https://dl/app.apk", app.file.path)
@@ -654,7 +655,7 @@ internal class DeviceApiMappersTest {
       )
 
       m When "it is mapped"
-      val app = bundled.toApp(storeName = "a-store")!!
+      val app = bundled.toApp(storeName = "a-store", campaignRepository = null)!!
 
       m Then "the splits, the expansion files and the size follow"
       assertEquals(listOf("arm64", "xxhdpi"), app.aab?.baseSplits?.map { it.type })
@@ -688,7 +689,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = expanded.toApp(storeName = "a-store")!!
+    val app = expanded.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "each expansion file is called what the service calls it"
     assertEquals("main.135194.com.my.defense.obb", app.obb?.main?.fileName)
@@ -713,7 +714,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = named.toApp(storeName = "a-store")!!
+    val app = named.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "both are named by the checksum the installer checks them by"
     assertEquals("0".repeat(32), app.file.fileName)
@@ -747,7 +748,7 @@ internal class DeviceApiMappersTest {
       )
 
       m When "it is mapped"
-      val app = odd.toApp(storeName = "a-store")!!
+      val app = odd.toApp(storeName = "a-store", campaignRepository = null)!!
 
       m Then "the name is dropped, and the file is known by its checksum alone"
       assertEquals("1".repeat(32), app.obb?.main?.fileName)
@@ -763,8 +764,8 @@ internal class DeviceApiMappersTest {
     val oddSummary = summary.copy(packageName = packageName)
 
     m When "they are mapped"
-    val app = odd.toApp(storeName = "a-store")
-    val listed = oddSummary.toApp(storeName = "a-store")
+    val app = odd.toApp(storeName = "a-store", campaignRepository = null)
+    val listed = oddSummary.toApp(storeName = "a-store", campaignRepository = null)
 
     m Then "there is no app"
     assertNull(app)
@@ -785,7 +786,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = playCatalog.toApp(storeName = "a-store")!!
+    val app = playCatalog.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "version, size and file are empty, and it still needs no further details"
     assertEquals("", app.versionName)
@@ -803,7 +804,7 @@ internal class DeviceApiMappersTest {
     )
 
     m When "it is mapped"
-    val app = categorised.toApp(storeName = "a-store")!!
+    val app = categorised.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app keeps the category its row had"
     assertEquals(
@@ -817,7 +818,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail whose release runs from Android 7"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the app knows its minimum, which apkfy checks against the device"
     assertEquals(24, app.minSdk)
@@ -829,7 +830,7 @@ internal class DeviceApiMappersTest {
     val unstated = detail.copy(release = detail.release?.copy(minSdk = null))
 
     m When "it is mapped"
-    val app = unstated.toApp(storeName = "a-store")!!
+    val app = unstated.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "the minimum is unknown"
     assertNull(app.minSdk)
@@ -856,7 +857,7 @@ internal class DeviceApiMappersTest {
       )
 
       m When "it is mapped"
-      val app = bundled.toApp(storeName = "a-store")!!
+      val app = bundled.toApp(storeName = "a-store", campaignRepository = null)!!
 
       m Then "the base and each split have distinct checksums and file names"
       val files = listOf(app.file) + app.aab!!.baseSplits.map { it.file }
@@ -870,7 +871,7 @@ internal class DeviceApiMappersTest {
     val bare = detail.copy(release = detail.release?.copy(permissions = emptyList()))
 
     m When "it is mapped"
-    val app = bare.toApp(storeName = "a-store")!!
+    val app = bare.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "there is no list, as the app view hides an absent one"
     assertNull(app.permissions)
@@ -881,7 +882,7 @@ internal class DeviceApiMappersTest {
     m Given "a detail with the billing flag on"
 
     m When "it is mapped"
-    val app = detail.toApp(storeName = "a-store")!!
+    val app = detail.toApp(storeName = "a-store", campaignRepository = null)!!
 
     m Then "it is an AppCoins app"
     assertTrue(app.isAppCoins)
@@ -926,7 +927,7 @@ internal class DeviceApiMappersTest {
       )
 
       m When "it is mapped"
-      val app = response.toApp("a-store")
+      val app = response.toApp("a-store", campaignRepository = null)
 
       m Then "there is an app, with its version and nothing to install it with"
       assertEquals(3, app?.versionCode)

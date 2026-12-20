@@ -591,6 +591,7 @@ internal class SwitchedAppsListRepositoryTest {
         api = this.catalog,
         variant = catalog,
         storeName = "a-store",
+        campaignRepository = null,
         deviceProfile = {
           DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
         },
@@ -601,6 +602,7 @@ internal class SwitchedAppsListRepositoryTest {
         api = collections,
         variant = catalog,
         storeName = "a-store",
+        campaignRepository = null,
         locale = { null },
         dispatcher = StandardTestDispatcher(scope.testScheduler),
       ),
