@@ -230,4 +230,133 @@ internal class PaEInstallFactsTest {
     m Then "the confirmed install says it was paused"
     assertEquals(true, confirmed?.seenPaused)
   }
+
+  // ---------------------------------------------------------------------------- AND-1005
+
+  @Test
+  fun `A fact stored by 1_23_4 is read, its card seen when it was confirmed`() = coScenario {
+    m Given "two facts as 1.23.4 stored them, one confirmed and one not, with no new field"
+    val dataStore = InMemoryPreferencesDataStore()
+    dataStore.edit {
+      it[stringPreferencesKey("pae_install_facts")] = """[
+        |{"package":"com.old","owner":"0xW","entry":"PAE_VIEW","started_at":1,"finished_at":2,
+        |"confirmed":true,"seen_paused":true},
+        |{"package":"com.new","owner":"0xW","entry":"OTHER","started_at":1,"finished_at":null,
+        |"confirmed":false}]""".trimMargin()
+    }
+    val facts = PaEInstallFacts(dataStore, nowMillis = { 10L })
+
+    m When "they are read"
+    val confirmed = facts.get("com.old", "0xW")
+    val waiting = facts.get("com.new", "0xW")
+
+    m Then "both decode; the confirmed one counts its card as seen, with no open nor stage"
+    assertEquals(true, confirmed?.isConfirmedSeen)
+    assertEquals(false, waiting?.isConfirmedSeen)
+    assertNull(confirmed?.openedAt)
+    assertNull(confirmed?.lastStage)
+  }
+
+  @Test
+  fun `A new install's card is not seen, even once it is told confirmed`() = coScenario {
+    m Given "an install started by this version"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.game", OWNER, fromPaEView = true)
+
+    m When "the analytics are told it is confirmed"
+    facts.confirmed("com.game", OWNER)
+
+    m Then "its card still has to be shown"
+    assertEquals(false, facts.get("com.game", OWNER)?.isConfirmedSeen)
+  }
+
+  @Test
+  fun `The card once consumed stays consumed`() = coScenario {
+    m Given "a confirmed install"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.game", OWNER, fromPaEView = true)
+
+    m When "its card is consumed"
+    facts.markConfirmedSeen("com.game", OWNER)
+
+    m Then "it reads consumed"
+    assertEquals(true, facts.get("com.game", OWNER)?.isConfirmedSeen)
+  }
+
+  @Test
+  fun `An open keeps the latest time`() = coScenario {
+    m Given "an install opened at time 50"
+    var clock = 50L
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { clock })
+    facts.started("com.game", OWNER, fromPaEView = true)
+    facts.markOpened("com.game", OWNER)
+
+    m When "it is opened again at 80, and an open is told with a clock set back to 20"
+    clock = 80L
+    facts.markOpened("com.game", OWNER)
+    clock = 20L
+    facts.markOpened("com.game", OWNER)
+
+    m Then "the latest open is kept"
+    assertEquals(80L, facts.get("com.game", OWNER)?.openedAt)
+  }
+
+  @Test
+  fun `An open of a game with no install of ours writes nothing`() = coScenario {
+    m Given "nothing known of the game"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+
+    m When "an open is told"
+    facts.markOpened("com.game", OWNER)
+
+    m Then "nothing is kept"
+    assertNull(facts.get("com.game", OWNER))
+  }
+
+  @Test
+  fun `A stage change is told once, from the stage before`() = coScenario {
+    m Given "an install with no stage yet"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+    facts.started("com.game", OWNER, fromPaEView = true)
+
+    m When "the same stage is marked twice, then another"
+    val first = facts.markStage("com.game", OWNER, "waiting_user")
+    val again = facts.markStage("com.game", OWNER, "waiting_user")
+    val next = facts.markStage("com.game", OWNER, "waiting_game")
+
+    m Then "the first change comes from no stage, the repeat is no change, the next names it"
+    assertEquals(PaEStageChange(from = null), first)
+    assertNull(again)
+    assertEquals(PaEStageChange(from = "waiting_user"), next)
+    assertEquals("waiting_game", facts.get("com.game", OWNER)?.lastStage)
+  }
+
+  @Test
+  fun `A stage of a game with no install of ours is no change`() = coScenario {
+    m Given "nothing known of the game"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
+
+    m When "a stage is marked"
+    m Then "nothing is told"
+    assertNull(facts.markStage("com.game", OWNER, "already_installed"))
+  }
+
+  @Test
+  fun `A new install starts a new cycle - no open, card not seen, no stage`() = coScenario {
+    m Given "an install opened, confirmed, its card seen, its stage marked, and finished"
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 5L })
+    facts.started("com.game", OWNER, fromPaEView = true)
+    facts.finished("com.game", OWNER)
+    facts.markOpened("com.game", OWNER)
+    facts.markConfirmedSeen("com.game", OWNER)
+    facts.markStage("com.game", OWNER, "confirmed")
+
+    m When "the game is installed again from the app"
+    val again = facts.started("com.game", OWNER, fromPaEView = true).fact
+
+    m Then "the evidence of the old install is gone"
+    assertNull(again.openedAt)
+    assertEquals(false, again.isConfirmedSeen)
+    assertNull(again.lastStage)
+  }
 }

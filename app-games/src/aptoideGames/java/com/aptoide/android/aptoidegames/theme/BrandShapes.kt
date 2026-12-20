@@ -14,3 +14,6 @@ internal val RewardBadgeShape: Shape = RectangleShape
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RectangleShape
+
+/** Shape of the install stage cards on a game's Rewards tab (AND-1005). */
+internal val PaEStageCardShape: Shape = RectangleShape

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.campaigns.domain.PaEAttribution
 import cm.aptoide.pt.campaigns.domain.PaEAttributionStatus
+import cm.aptoide.pt.campaigns.domain.PaEInstallStageResult
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
@@ -51,11 +52,14 @@ class PaERewardsFunnel internal constructor(
     attribution: PaEAttribution?,
     isInstalled: Boolean,
     refusal: PaERefusalCode?,
+    stage: PaEInstallStageResult? = null,
   ) {
     val owner = walletAddress()?.takeUnless { it.isBlank() }
     val fact = owner?.let { facts.get(packageName, it) }
-    val shown = paeRewardsShown(attribution, isInstalled, refusal, fact, nowMillis())
-    if (lastShown.put(packageName, shown) != shown) stateShown(packageName, shown)
+    val shown = paeRewardsShown(attribution, isInstalled, refusal, fact, nowMillis(), stage)
+    // The hours since the install grow while the tab is open: they alone are no new state.
+    val distinct = shown.copy(waitHours = null)
+    if (lastShown.put(packageName, distinct) != distinct) stateShown(packageName, shown)
     if (owner == null || fact == null || !isInstalled) return
     if (shown.state == STATE_PAUSED) facts.seenPaused(packageName, owner)
     if (attribution?.status in CONFIRMED) {

@@ -13,6 +13,7 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

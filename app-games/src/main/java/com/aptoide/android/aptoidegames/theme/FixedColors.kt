@@ -21,4 +21,10 @@ object FixedColors {
   // Muted purple of the P&E exchange-flow header band (the gradient top, solid). Fixed in both
   // flavors because that gradient is hardcoded purple regardless of brand.
   val PaeExchangePurple = Color(0xFF633191)
+
+  // The Play & Earn coin (getSmallCoinIcon): its face and its two edges. The coin is gold in every
+  // brand and theme, also as the mark on the Rewards bottom bar icon.
+  val PaeCoinFace = Color(0xFFFFEA04)
+  val PaeCoinEdgeLight = Color(0xFFFFC93E)
+  val PaeCoinEdgeShade = Color(0xFFD6A422)
 }

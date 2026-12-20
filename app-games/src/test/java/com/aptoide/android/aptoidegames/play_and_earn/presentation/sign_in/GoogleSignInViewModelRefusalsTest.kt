@@ -659,7 +659,7 @@ internal class GoogleSignInViewModelRefusalsTest {
     signInRewardRepository = rewards,
     accountRestriction = restriction,
     integrityDays = integrityDays,
-    paeAnalytics = recordedAnalytics.analytics,
+    signInResult = recordedAnalytics.analytics::sendPaESignInResult,
   )
 
   private companion object {

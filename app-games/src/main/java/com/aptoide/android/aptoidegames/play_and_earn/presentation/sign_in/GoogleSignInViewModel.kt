@@ -44,6 +44,8 @@ import javax.inject.Inject
  * @param pickCredential shows Google's account picker and gives the chosen account. A parameter
  * so tests can stand in for the picker (AND-1003): neither its request nor a Google credential
  * can be built on the JVM.
+ * @param signInResult tells how each attempt ended, once (AND-1003); a parameter as in
+ * ExchangeByEmailViewModel, so tests can keep the results.
  */
 @HiltViewModel
 class GoogleSignInViewModel internal constructor(
@@ -59,7 +61,7 @@ class GoogleSignInViewModel internal constructor(
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
   private val integrityDays: PaEIntegrityDays,
-  private val paeAnalytics: PaEAnalytics,
+  private val signInResult: (PaESignInResult, PaESignInReason?, PaESignInSource) -> Unit,
 ) : ViewModel() {
 
   @Inject
@@ -93,13 +95,13 @@ class GoogleSignInViewModel internal constructor(
     signInRewardRepository = signInRewardRepository,
     accountRestriction = accountRestriction,
     integrityDays = integrityDays,
-    paeAnalytics = paeAnalytics,
+    signInResult = paeAnalytics::sendPaESignInResult,
   )
 
   private var pickedAccount: PickedGoogleAccount? = null
 
   // AND-1003: each attempt tells exactly one `pae_signin_result`, with where it started.
-  private val attempts = PaESignInAttempts(paeAnalytics::sendPaESignInResult)
+  private val attempts = PaESignInAttempts(signInResult)
 
   private val viewModelState = MutableStateFlow<GoogleSignInUiState>(GoogleSignInUiState.Idle)
 

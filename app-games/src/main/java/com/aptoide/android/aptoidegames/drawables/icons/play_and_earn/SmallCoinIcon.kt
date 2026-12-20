@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.aptoide.android.aptoidegames.theme.FixedColors
 
 @Preview
 @Composable
@@ -24,7 +25,15 @@ private fun TestSmallCoinIcon() {
   )
 }
 
-fun getSmallCoinIcon(): ImageVector = ImageVector.Builder(
+/**
+ * The Play & Earn coin. The colours are parameters (AND-1010) with the coin's own gold as default,
+ * from [FixedColors]: the coin is the same in every brand and theme.
+ */
+fun getSmallCoinIcon(
+  faceColor: Color = FixedColors.PaeCoinFace,
+  leftEdgeColor: Color = FixedColors.PaeCoinEdgeLight,
+  rightEdgeColor: Color = FixedColors.PaeCoinEdgeShade,
+): ImageVector = ImageVector.Builder(
   name = "SmallCoin",
   defaultWidth = 11.0.dp,
   defaultHeight = 12.0.dp,
@@ -32,7 +41,7 @@ fun getSmallCoinIcon(): ImageVector = ImageVector.Builder(
   viewportHeight = 12.0f
 ).apply {
   path(
-    fill = SolidColor(Color(0xFFFFEA04)),
+    fill = SolidColor(faceColor),
     stroke = null,
     strokeLineWidth = 0.0f,
     strokeLineCap = Butt,
@@ -50,7 +59,7 @@ fun getSmallCoinIcon(): ImageVector = ImageVector.Builder(
     close()
   }
   path(
-    fill = SolidColor(Color(0xFFFFC93E)),
+    fill = SolidColor(leftEdgeColor),
     stroke = null,
     strokeLineWidth = 0.0f,
     strokeLineCap = Butt,
@@ -70,7 +79,7 @@ fun getSmallCoinIcon(): ImageVector = ImageVector.Builder(
     close()
   }
   path(
-    fill = SolidColor(Color(0xFFD6A422)),
+    fill = SolidColor(rightEdgeColor),
     stroke = null,
     strokeLineWidth = 0.0f,
     strokeLineCap = Butt,

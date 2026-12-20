@@ -7,6 +7,9 @@ package cm.aptoide.pt.campaigns.domain
 data class PaEAttribution(
   val status: PaEAttributionStatus,
   val reason: String? = null,
+  // AND-1005: when the backend saw the install confirmed, in epoch milliseconds; null before,
+  // on an older backend, or when unreadable.
+  val confirmedAt: Long? = null,
 )
 
 enum class PaEAttributionStatus {
