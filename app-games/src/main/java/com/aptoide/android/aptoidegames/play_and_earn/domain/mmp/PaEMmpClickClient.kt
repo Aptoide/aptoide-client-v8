@@ -28,7 +28,10 @@ enum class PaEMmpClickOutcome {
   /** The link cannot be sent safely (plain http, a placeholder left in its path, not a URL). */
   BAD_LINK,
 
-  /** No signed-in account to credit: the click would be useless. */
+  /**
+   * No signed-in account to credit: the click would be useless. Not answered since AND-985 (the
+   * Aptoide-MMP link carries no wallet); kept so the facts stored before still read.
+   */
   NO_WALLET,
 }
 

@@ -16,10 +16,7 @@
   <string name="settings_general_title">Umum</string>
   <string name="settings_title">Pengaturan</string>
   <string name="settings_support">Dukungan</string>
-  <string name="settings_feedback_button">Kirim tanggapan</string>
-  <string name="settings_feedback_title">Kirim Umpan Balik</string>
   <string name="settings_legal_title">Legal</string>
-  <string name="settings_send_feedback_body">Sampaikan pendapat Anda tentang Aptoide Games!\n\u2022 Adakah fitur baru yang ingin Anda lihat?\n\u2022 Menurut Anda, bagaimana kami bisa meningkatkannya?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Deskripsi (minimal 50 karakter)</string>
   <string name="settings_storage_title">Penyimpanan</string>
   <string name="settings_storage_clear_cache_title">Bersihkan cache</string>
@@ -195,7 +192,20 @@
   <string name="settings_auto_update_button">Game yang diperbarui otomatis</string>
   <string name="powered_by_title" comment="powered_by">Diberdayakan oleh</string>
   <string name="contact_support_title" comment="contact_support">Hubungi Dukungan</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Harap sampaikan kepada kami semua detailnya:\n\u2022 Kapan masalahnya muncul\n\u2022 Di game mana Anda melakukan pembelian\n\nSetelah Anda mengetuk Kirim, aplikasi email Anda akan terbuka. Jangan ragu untuk melampirkan screenshot atau video terkait masalah ini!</string>
+  <string name="support_field_body">Ceritakan apa yang terjadi:\n\u2022 Aplikasi atau game mana yang dimaksud?\n\u2022 Apa yang Anda harapkan, dan apa yang justru terjadi?\n\nSetelah Anda mengetuk Kirim, aplikasi email Anda akan terbuka. Jangan ragu untuk melampirkan screenshot atau video terkait masalah ini!</string>
+  <string name="support_category_title">Kategori*</string>
+  <string name="support_category_placeholder">Pilih kategori</string>
+  <string name="support_category_app_request_title">Permintaan Aplikasi</string>
+  <string name="support_category_app_request_body">Minta aplikasi yang tidak tersedia di %1$s atau yang sudah usang</string>
+  <string name="support_category_aptoide_app_title">Aplikasi %1$s</string>
+  <string name="support_category_aptoide_app_body">Masalah dengan aplikasi Android %1$s kami</string>
+  <string name="support_category_apps_support_title">Dukungan Aplikasi</string>
+  <string name="support_category_apps_support_body">Masalah dengan aplikasi yang didistribusikan di toko %1$s</string>
+  <string name="support_category_account_delete_title">Hapus Akun</string>
+  <string name="support_category_account_delete_body">Permintaan penghapusan akun</string>
+  <string name="support_category_play_and_earn_body">Masalah dengan fitur Play &amp; Earn</string>
+  <string name="support_category_others_title">Lainnya</string>
+  <string name="support_category_others_body">Topik lain yang ingin Anda sampaikan kepada kami</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Apakah Anda ingin memasang game ini?</string>
   <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide Games?</string>
   <string name="apkfy_install_body">Dapatkan game favorit Anda dan banyak lagi di Aptoide Games!</string>
@@ -419,6 +429,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Pelajari Lebih Lanjut</string>
   <string name="play_and_earn_rewards_paused_info_title">Mengapa hadiah saya dijeda?</string>
   <string name="play_and_earn_rewards_paused_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide Games. Hadiah kampanye ini dimulai setelah alat tersebut mengonfirmasi instalasi Anda, biasanya beberapa menit setelah Anda membuka game pertama kali.\n\nBiarkan game tetap terinstal dan bermainlah seperti biasa. Apa yang Anda lakukan di game selama menunggu tetap dihitung setelah instalasi Anda dikonfirmasi.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Pastikan bahwa:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Anda menginstal game dengan tombol Play &amp; Earn di aplikasi ini. Game yang diinstal dari toko lain, atau yang sudah ada di ponsel Anda, tidak dapat dikonfirmasi.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Anda membuka game dan menyetujui permintaan persetujuan atau privasi yang ditampilkan. Tanpa itu, game tidak dapat mengonfirmasi instalasi Anda.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Anda online dan game masih terinstal.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Masih dijeda setelah sehari? Hubungi kami di Pengaturan → Dukungan.</string>
   <string name="play_and_earn_not_eligible_info_title">Mengapa perangkat saya tidak memenuhi syarat?</string>
   <string name="play_and_earn_not_eligible_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide Games dan menentukan mana yang memenuhi syarat. Instalasi yang ditandai oleh pemeriksaan keamanannya, misalnya dari emulator atau alat otomatis, tidak dihitung untuk kampanye.\n\nGame Play &amp; Earn lainnya mungkin masih tersedia untuk Anda.</string>
   <string name="play_and_earn_waiting_title">Menunggu...</string>
@@ -607,6 +622,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Akun Anda dibatasi karena mekanisme anti-penipuan. Hubungi Dukungan di Pengaturan.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda bisa menukar lagi pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percobaan. Coba lagi setelah %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Hadiah Anda segera terbuka</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Penukaran pertama terbuka 24 jam setelah hadiah pertama Anda. Anda bisa menukar dalam:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d j %2$d mnt</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d mnt</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Terus Hasilkan</string>
   <string name="play_and_earn_install_limit_body">Anda telah mencapai batas pemasangan Play &amp; Earn hari ini. Game Anda tetap akan diunduh.</string>
   <string name="play_and_earn_install_limit_body_until">Anda telah mencapai batas pemasangan Play &amp; Earn hari ini. Game Anda tetap akan diunduh. Batas diatur ulang pada %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Email Anda aman bersama kami. Kami hanya menggunakannya untuk mengirimkan hadiah ini.</string>

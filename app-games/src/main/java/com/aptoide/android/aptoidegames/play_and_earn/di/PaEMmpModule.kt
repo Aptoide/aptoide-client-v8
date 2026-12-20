@@ -31,7 +31,7 @@ interface PaEMmpModule {
   companion object {
 
     /**
-     * The plain client without its HTTP logging: the click URL carries the wallet and the
+     * The plain client without its HTTP logging: the click URL carries the click id and the
      * advertising id, and that logger prints full URLs in release builds too.
      */
     @Provides

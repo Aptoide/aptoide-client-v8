@@ -2,11 +2,13 @@ package com.aptoide.android.aptoidegames.attribution.domain
 
 import android.content.Context
 import cm.aptoide.pt.feature_campaigns.AptoideMMPCampaign
+import cm.aptoide.pt.feature_campaigns.usableAdvertisingId
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.LocalIdsRepository
 import com.aptoide.android.aptoidegames.attribution.AttributionSessionPreferences
 import com.aptoide.android.aptoidegames.attribution.analytics.AttributionAnalytics
 import com.aptoide.android.aptoidegames.getInstallerPackageNameCompat
+import com.aptoide.android.aptoidegames.network.repository.AdvertisingIdsRepository
 import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
@@ -39,11 +41,18 @@ class AttributionManagerImpl @Inject constructor(
   private val idsRepository: LocalIdsRepository,
   private val attributionAnalytics: AttributionAnalytics,
   private val attributionSessionPreferences: AttributionSessionPreferences,
+  private val advertisingIdsRepository: AdvertisingIdsRepository,
 ) : AttributionManager {
 
   private val mutex = Mutex()
 
   override suspend fun resolve(): Unit = mutex.withLock {
+    // Every Aptoide-MMP call carries the advertising id (AND-985). Reading it can't run on the
+    // main thread and may fail (no Play services): the calls then go without it.
+    val advertisingId = runCatching { advertisingIdsRepository.advertisingId }.getOrNull()
+      .usableAdvertisingId()
+    AptoideMMPCampaign.advertisingId = advertisingId
+
     if (attributionSessionPreferences.hasResolvedAttribution()) {
       rehydrateGuestUid()
       return@withLock
@@ -74,6 +83,7 @@ class AttributionManagerImpl @Inject constructor(
           vercode = BuildConfig.VERSION_CODE.toLong(),
           installerPackageName = context.packageManager
             .getInstallerPackageNameCompat(context.packageName),
+          advertisingId = advertisingId,
         )
         applyAttribution(model)
         attributionAnalytics.sendAttributionSuccessEvent(

@@ -202,9 +202,123 @@ internal class ExchangeErrorBodyTest {
       listOf(
         ExchangeErrorKind.Generic,
         ExchangeErrorKind.Limit,
+        ExchangeErrorKind.FirstRedeemWait,
         ExchangeErrorKind.TooManyAttempts,
       ),
       withoutText
+    )
+  }
+
+  // AND-982: the 24h wait before a first redeem counts down on a card.
+  @Test
+  fun `The first-redeem wait card counts the hours and minutes left`() = scenario {
+    m Given "a first-redeem wait ending tomorrow, 19 hours and 42 minutes from now"
+    val waitEnd = Instant.parse("2026-12-02T05:42:00Z")
+
+    m When "its card is made"
+    val card = firstRedeemWaitCard(waitEnd, now, lisbon, Locale.UK)
+
+    m Then "it says 19h 42m, and the day and time it ends where the phone is"
+    assertEquals(FirstRedeemWaitCard(hours = 19, minutes = 42, endsAt = "2 Dec 2026, 05:42"), card)
+  }
+
+  @Test
+  fun `A wait ending today shows only the time under the countdown`() = scenario {
+    m Given "a first-redeem wait ending later today"
+
+    m When "its card is made"
+    val card = firstRedeemWaitCard(end, now, lisbon, Locale.UK)
+
+    m Then "it is 4h 30m, until 14:30"
+    assertEquals(FirstRedeemWaitCard(hours = 4, minutes = 30, endsAt = "14:30"), card)
+  }
+
+  @Test
+  fun `The countdown never shows less time than is left`() = scenario {
+    m Given "waits ending 1 second, 60 seconds, 61 seconds and just under an hour from now"
+    val ends = listOf(1_000L, 60_000L, 61_000L, 3_599_500L).map { now.plusMillis(it) }
+
+    m When "their cards are made"
+    val left = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+      .map { it?.hours to it?.minutes }
+
+    m Then "a started minute counts as a whole one, so 0m is never shown while waiting"
+    assertEquals(listOf(0 to 1, 0 to 1, 0 to 2, 1 to 0), left)
+  }
+
+  @Test
+  fun `The countdown rolls minutes into hours`() = scenario {
+    m Given "waits of exactly 1 hour, 1 hour and a second, 24 hours, and 24 hours and a second"
+    val ends = listOf(3_600L, 3_601L, 86_400L, 86_401L).map { now.plusSeconds(it) }
+
+    m When "their cards are made"
+    val left = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+      .map { it?.hours to it?.minutes }
+
+    m Then "they are 1h 0m, 1h 1m, 24h 0m and 24h 1m"
+    assertEquals(listOf(1 to 0, 1 to 1, 24 to 0, 24 to 1), left)
+  }
+
+  @Test
+  fun `An end absurdly far away has no card and breaks nothing`() = scenario {
+    m Given "ends a week and a second away, and as far as a date can be written"
+    val ends = listOf(now.plusSeconds(7 * 86_400L + 1), Instant.MAX)
+
+    m When "their cards and the time to the next change are asked for"
+    val cards = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "there are none: the wait is a day, so such an end is not one to count down to"
+    assertEquals(listOf<Any?>(null, null, null, null), cards + waits)
+  }
+
+  @Test
+  fun `The card is looked at again exactly when its minutes change`() = scenario {
+    m Given "waits with 1 ms, a minute, a minute and a millisecond and 2.5 minutes left"
+    val ends = listOf(1L, 60_000L, 60_001L, 150_000L).map { now.plusMillis(it) }
+
+    m When "the time until each card changes is asked for"
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "it is what is left of the minute that has started"
+    assertEquals(listOf<Long?>(1L, 60_000L, 1L, 30_000L), waits)
+  }
+
+  @Test
+  fun `A wait that is over has nothing left to look at`() = scenario {
+    m Given "a wait with no end, one ending now and one already over"
+    val ends = listOf(null, now, now.minusMillis(1))
+
+    m When "the time until each card changes is asked for"
+    val waits = ends.map { millisUntilFirstRedeemWaitChanges(it, now) }
+
+    m Then "there is none"
+    assertEquals(listOf<Long?>(null, null, null), waits)
+  }
+
+  @Test
+  fun `A wait with no end or an end already gone has no card`() = scenario {
+    m Given "a first-redeem wait without an end, one ending now and one already over"
+    val ends = listOf(null, now, now.minusSeconds(60))
+
+    m When "their cards are asked for"
+    val cards = ends.map { firstRedeemWaitCard(it, now, lisbon, Locale.UK) }
+
+    m Then "there are none"
+    cards.forEach { assertNull(it) }
+  }
+
+  @Test
+  fun `A first-redeem wait without a card reads as the redeem limit`() = scenario {
+    m Given "a first-redeem wait whose end is unknown, and one with an end"
+
+    m When "the plain limit bodies are chosen for them"
+    val bodies = listOf(null, end).map { body(ExchangeErrorKind.FirstRedeemWait, it) }
+
+    m Then "they are the redeem limit's own, so the screen falls back to today's message"
+    assertEquals(
+      listOf(body(ExchangeErrorKind.Limit, null), body(ExchangeErrorKind.Limit, end)),
+      bodies
     )
   }
 

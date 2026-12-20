@@ -43,10 +43,24 @@ enum class PaERefusalCode(val httpStatus: Int, val blocksPlay: Boolean) {
   SIGN_IN_BONUS_DEVICE_LIMIT(403, blocksPlay = false),
 }
 
-/** @param retryAt when the request may be tried again, for the limits that say so. */
+/**
+ * What a refusal adds to its code (AND-982): its `detail.reason`. Optional, and a reason this
+ * app does not know reads as none, so the backend can add reasons without breaking older apps.
+ */
+enum class PaERefusalReason {
+  /** A [PaERefusalCode.REDEEM_LIMIT] that is the wait after the account's first reward. */
+  FIRST_REDEEM_WAIT,
+}
+
+/**
+ * @param retryAt when the request may be tried again, for the limits that say so.
+ * @param reason what the backend adds to the code, for the few refusals with a screen of
+ * their own.
+ */
 data class PaERefusal(
   val code: PaERefusalCode,
   val retryAt: Instant? = null,
+  val reason: PaERefusalReason? = null,
 )
 
 /** A refusal already read from its HTTP error, for repositories that return typed failures. */
@@ -59,10 +73,11 @@ class PaERefusalException(
  * The one parser of Play & Earn refusals. A refusal is the only error of that API whose `detail`
  * is an object:
  * `{"detail": {"code": "REDEEM_LIMIT", "message": "...", "retry_at": "2026-11-20T14:05:00Z"}}`,
- * on the HTTP status [PaERefusalCode.httpStatus] documents for its code. Every other error (a
- * string or validation-list `detail`, an unknown or missing code, a code on another status, a
- * body that is not JSON, a network failure) is not a refusal and keeps the caller's generic
- * error. Never throws, reads at most [MAX_BODY_BYTES] of the body and does not consume it.
+ * with an optional `"reason"` ([PaERefusalReason]), on the HTTP status
+ * [PaERefusalCode.httpStatus] documents for its code. Every other error (a string or
+ * validation-list `detail`, an unknown or missing code, a code on another status, a body that
+ * is not JSON, a network failure) is not a refusal and keeps the caller's generic error. Never
+ * throws, reads at most [MAX_BODY_BYTES] of the body and does not consume it.
  */
 object PaERefusals {
 
@@ -92,6 +107,8 @@ object PaERefusals {
       PaERefusal(
         code = refusalCode,
         retryAt = detail.stringOrNull("retry_at")?.toInstantOrNull(),
+        reason = detail.stringOrNull("reason")
+          ?.let { reason -> PaERefusalReason.entries.firstOrNull { it.name == reason } },
       )
     } catch (e: Exception) {
       null

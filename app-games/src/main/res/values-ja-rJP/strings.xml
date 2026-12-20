@@ -16,10 +16,7 @@
   <string name="settings_general_title">全般</string>
   <string name="settings_title">設定</string>
   <string name="settings_support">サポート</string>
-  <string name="settings_feedback_button">フィードバックを送る</string>
-  <string name="settings_feedback_title">フィードバックを送る</string>
   <string name="settings_legal_title">規約</string>
-  <string name="settings_send_feedback_body">Aptoide Gamesについてのご意見をお聞かせください！\n\u2022 追加してほしい新機能はありますか？\n\u2022どのように改善できると思いますか？</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">説明（50文字以上）</string>
   <string name="settings_storage_title">ストレージ</string>
   <string name="settings_storage_clear_cache_title">キャッシュを消去</string>
@@ -195,8 +192,20 @@
   <string name="settings_auto_update_button">ゲームの自動更新</string>
   <string name="powered_by_title" comment="powered_by">Powered by</string>
   <string name="contact_support_title" comment="contact_support">サポートに問い合わせ</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">詳細を教えてください：\n\u2022問題はいつ発生しましたか？\n\u2022どのゲームで購入されましたか？\n\n
-送信をタップすると、メールアプリが開きます。問題のスクリーンショットや動画を添付してください。</string>
+  <string name="support_field_body">何が起きたか教えてください：\n\u2022どのアプリまたはゲームについてですか？\n\u2022期待していた動作と、実際に起きたことは何ですか？\n\n送信をタップすると、メールアプリが開きます。問題のスクリーンショットや動画を添付してください。</string>
+  <string name="support_category_title">カテゴリ*</string>
+  <string name="support_category_placeholder">カテゴリを選択</string>
+  <string name="support_category_app_request_title">アプリのリクエスト</string>
+  <string name="support_category_app_request_body">%1$sにないアプリ、または古いバージョンのアプリをリクエスト</string>
+  <string name="support_category_aptoide_app_title">%1$sアプリ</string>
+  <string name="support_category_aptoide_app_body">%1$sのAndroidアプリに関する問題</string>
+  <string name="support_category_apps_support_title">アプリのサポート</string>
+  <string name="support_category_apps_support_body">%1$sストアで配信されているアプリに関する問題</string>
+  <string name="support_category_account_delete_title">アカウント削除</string>
+  <string name="support_category_account_delete_body">アカウント削除のリクエスト</string>
+  <string name="support_category_play_and_earn_body">Play &amp; Earn機能に関する問題</string>
+  <string name="support_category_others_title">その他</string>
+  <string name="support_category_others_body">その他お伝えになりたいこと</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">このゲームをインストールしますか？</string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide Gamesとは？</string>
   <string name="apkfy_install_body">Aptoide Gamesでお気に入りのゲームやその他のものを手に入れよう！</string>
@@ -420,6 +429,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">もっと知る</string>
   <string name="play_and_earn_rewards_paused_info_title">報酬が一時停止しているのはなぜですか？</string>
   <string name="play_and_earn_rewards_paused_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用しています。このキャンペーンの報酬は、インストールが確認されると始まります。通常、ゲームを初めて開いてから数分ほどです。\n\nゲームをインストールしたまま、いつもどおりプレイしてください。待っている間のゲーム内の進行も、インストールが確認されるとカウントされます。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">次の点をご確認ください。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">このアプリ内の Play &amp; Earn ボタンからゲームをインストールした。他のストアからインストールしたゲームや、すでに端末にあったゲームは確認できません。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">ゲームを開き、表示される同意またはプライバシーの確認を承認した。承認しないと、ゲームはインストールを確認できません。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">オンラインで、ゲームがインストールされたままになっている。</string>
+  <string name="play_and_earn_rewards_paused_info_support">1 日経っても一時停止のままですか？［設定］→［サポート］からお問い合わせください。</string>
   <string name="play_and_earn_not_eligible_info_title">このデバイスが対象外なのはなぜですか？</string>
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
   <string name="play_and_earn_waiting_title">待機中...</string>
@@ -608,6 +622,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">不正防止の仕組みにより、アカウントが制限されました。設定からサポートにお問い合わせください。</string>
   <string name="play_and_earn_exchange_error_limit_body_until">次の交換は%1$sから可能です。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">試行回数が多すぎます。%1$s以降にもう一度お試しください。</string>
+  <string name="play_and_earn_exchange_first_redeem_title">報酬はまもなく交換可能になります</string>
+  <string name="play_and_earn_exchange_first_redeem_body">初回の交換は、最初の報酬から24時間後に可能になります。交換可能になるまで：</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d時間%2$d分</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d分</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">稼ぎ続ける</string>
   <string name="play_and_earn_install_limit_body">本日のPlay &amp; Earnのインストール上限に達しました。ゲームのダウンロードはそのまま続きます。</string>
   <string name="play_and_earn_install_limit_body_until">本日のPlay &amp; Earnのインストール上限に達しました。ゲームのダウンロードはそのまま続きます。上限は%1$sにリセットされます。</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 メールアドレスは安全に管理されます。この報酬の送信にのみ使用します。</string>

@@ -16,10 +16,7 @@
   <string name="settings_general_title">Загальні</string>
   <string name="settings_title">Налаштування</string>
   <string name="settings_support">Підтримка</string>
-  <string name="settings_feedback_button">Надіслати відгук</string>
-  <string name="settings_feedback_title">Надіслати відгук</string>
   <string name="settings_legal_title">Правова інформація</string>
-  <string name="settings_send_feedback_body">Розкажіть нам, що ви думаєте про Aptoide Games!\n\u2022 Які нові функції ви хотіли б бачити?\n\u2022 Що, на вашу думку, ми можемо покращити?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Опис (50 символів мінімум)</string>
   <string name="settings_storage_title">Сховище</string>
   <string name="settings_storage_clear_cache_title">Очистити кеш</string>
@@ -207,7 +204,20 @@
   <string name="settings_auto_update_button">Автоматичне оновлення ігор</string>
   <string name="powered_by_title" comment="powered_by">За підтримки</string>
   <string name="contact_support_title" comment="contact_support">Зв\'язатися зі службою підтримки</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Будь ласка, повідомте нам усі подробиці:\n\u2022 Коли виникла проблема\n\u2022 У якій грі ви здійснюєте покупку\n\nПісля натискання на кнопку \"Надіслати\" відкриється ваш поштовий додаток. Ви також можете прикріпити скріншот або відео з проблемою!</string>
+  <string name="support_field_body">Розкажіть, що сталося:\n\u2022 Про який додаток або гру йдеться?\n\u2022 Чого ви очікували і що сталося натомість?\n\nПісля натискання на кнопку «Надіслати» відкриється ваш поштовий додаток. Ви також можете прикріпити скріншот або відео проблеми!</string>
+  <string name="support_category_title">Категорія*</string>
+  <string name="support_category_placeholder">Виберіть категорію</string>
+  <string name="support_category_app_request_title">Запит додатка</string>
+  <string name="support_category_app_request_body">Запросіть додаток, якого немає в %1$s або який застарів</string>
+  <string name="support_category_aptoide_app_title">Додаток %1$s</string>
+  <string name="support_category_aptoide_app_body">Проблеми з нашим додатком %1$s для Android</string>
+  <string name="support_category_apps_support_title">Підтримка додатків</string>
+  <string name="support_category_apps_support_body">Проблеми з додатками з магазину %1$s</string>
+  <string name="support_category_account_delete_title">Видалення облікового запису</string>
+  <string name="support_category_account_delete_body">Запити на видалення облікового запису</string>
+  <string name="support_category_play_and_earn_body">Проблеми з функцією Play &amp; Earn</string>
+  <string name="support_category_others_title">Інше</string>
+  <string name="support_category_others_body">Будь-яка інша тема, про яку ви хочете нам повідомити</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Бажаєте встановити цю гру?</string>
   <string name="apkfy_whats_aptoide_games_title">Що таке Aptoide Games?</string>
   <string name="apkfy_install_body">Знайдіть свою улюблену гру та багато іншого в Aptoide Games!</string>
@@ -464,6 +474,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Дізнатися більше</string>
   <string name="play_and_earn_rewards_paused_info_title">Чому мої винагороди призупинено?</string>
   <string name="play_and_earn_rewards_paused_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide Games. Винагороди цієї кампанії почнуться, коли він підтвердить вашу інсталяцію, зазвичай за кілька хвилин після першого запуску гри.\n\nНе видаляйте гру та грайте як завжди. Усе, що ви робите в грі під час очікування, буде зараховано після підтвердження інсталяції.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Переконайтеся, що:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Ви інсталювали гру за допомогою її кнопки Play &amp; Earn у цьому застосунку. Ігри, інстальовані з іншого магазину або ті, що вже були на телефоні, підтвердити неможливо.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Ви відкрили гру та прийняли запити на згоду або щодо конфіденційності, які вона показує. Без них гра не зможе підтвердити вашу інсталяцію.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Ви в мережі, а гра досі інстальована.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Винагороди досі призупинено через день? Напишіть нам: Налаштування → Підтримка.</string>
   <string name="play_and_earn_not_eligible_info_title">Чому мій пристрій не відповідає умовам?</string>
   <string name="play_and_earn_not_eligible_info_body">Кожна гра використовує інструмент відстеження, щоб підтверджувати інсталяції через Aptoide Games, і вирішує, які з них відповідають умовам. Інсталяції, позначені його перевірками безпеки, наприклад з емуляторів або автоматизованих інструментів, не зараховуються в кампанії.\n\nІнші ігри Play &amp; Earn можуть бути й надалі доступні вам.</string>
   <string name="play_and_earn_waiting_title">Очікування...</string>
@@ -661,6 +676,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Ваш обліковий запис обмежено механізмами захисту від шахрайства. Напишіть нам: Налаштування &gt; Підтримка.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Наступний обмін буде доступний %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Забагато спроб. Повторіть спробу після %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Винагорода скоро стане доступною</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Перший обмін відкривається через 24 год після першої винагороди. Обмін буде доступний через:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d год %2$d хв</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d хв</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Заробляти далі</string>
   <string name="play_and_earn_install_limit_body">Досягнуто денного ліміту встановлень Play &amp; Earn. Гру все одно буде завантажено.</string>
   <string name="play_and_earn_install_limit_body_until">Досягнуто денного ліміту встановлень Play &amp; Earn. Гру все одно буде завантажено. Ліміт оновиться %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Ваша електронна пошта в безпеці. Ми використаємо її лише для надсилання цієї винагороди.</string>

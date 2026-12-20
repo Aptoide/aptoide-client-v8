@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">Trang chủ</string>
-  <string name="settings_send_feedback_body">Hãy cho chúng tôi biết suy nghĩ của bạn về Aptoide!\n\u2022 Bạn có muốn xem tính năng mới nào không?\n\u2022 Bạn nghĩ chúng tôi có thể cải thiện thêm gì nữa không?</string>
   <string name="settings_clear_cache_title">Xóa bộ nhớ của Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Vui lòng vào Cài đặt và cấp quyền cho <1>Aptoide</1> để cài đặt ứng dụng!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Aptoide là gì?</string>

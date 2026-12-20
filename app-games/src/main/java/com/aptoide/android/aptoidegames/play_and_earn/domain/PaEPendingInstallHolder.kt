@@ -9,8 +9,8 @@ import javax.inject.Singleton
 /**
  * Remembers a Play & Earn install the user asked for while logged out (AND-876).
  *
- * A Play & Earn game may only be downloaded by a signed-in user, because the developer's MMP click
- * link must carry the wallet id. When a logged-out user taps Install, the tap is stored here, the
+ * A Play & Earn game may only be downloaded by a signed-in user: the install's click is told to
+ * the backend under the user's wallet, which is how the MMP's postbacks find them. When a logged-out user taps Install, the tap is stored here, the
  * sign-in screen opens, and the install view that owns the package starts the download once the
  * user is back and signed in. There is at most one pending install at a time.
  */

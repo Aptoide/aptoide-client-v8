@@ -16,10 +16,7 @@
   <string name="settings_general_title">Opšte</string>
   <string name="settings_title">Podešavanja</string>
   <string name="settings_support">Podrška</string>
-  <string name="settings_feedback_button">Pošaljite povratne informacije</string>
-  <string name="settings_feedback_title">Pošaljite povratne informacije</string>
   <string name="settings_legal_title">Pravne informacije</string>
-  <string name="settings_send_feedback_body">Recite nam šta mislite o Aptoide Games!\n\u2022 Da li postoje neke nove funkcije koje biste želeli da vidite?\n\u2022 Šta možemo unaprediti po vašem mišljenju?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Opis (50 znakova najmanje)</string>
   <string name="settings_storage_title">Skladište</string>
   <string name="settings_storage_clear_cache_title">Obriši keš</string>
@@ -203,7 +200,20 @@
   <string name="settings_auto_update_button">Ažuriraj igre automatski</string>
   <string name="powered_by_title" comment="powered_by">Pokreće</string>
   <string name="contact_support_title" comment="contact_support">Obratite se podršci</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Pružite nam sve detalje:\n\u2022 Kada je došlo do problema\n\u2022 U kojoj igri ste obavili kupovinu\n\nKada dodirnite opciju Pošalji, otvoriće se vaša aplikacija za slanje e-pošte. Slobodno nam pošaljite snimak ekrana ili video u kome se vidi problem!</string>
+  <string name="support_field_body">Recite nam šta se dogodilo:\n\u2022 O kojoj aplikaciji ili igri je reč?\n\u2022 Šta ste očekivali, a šta se dogodilo?\n\nKada dodirnete opciju Pošalji, otvoriće se vaša aplikacija za slanje e-pošte. Slobodno nam pošaljite snimak ekrana ili video u kome se vidi problem!</string>
+  <string name="support_category_title">Kategorija*</string>
+  <string name="support_category_placeholder">Izaberite kategoriju</string>
+  <string name="support_category_app_request_title">Zahtev za aplikaciju</string>
+  <string name="support_category_app_request_body">Zatražite aplikaciju koja nije dostupna na %1$s ili je zastarela</string>
+  <string name="support_category_aptoide_app_title">Aplikacija %1$s</string>
+  <string name="support_category_aptoide_app_body">Problemi sa našom %1$s aplikacijom za Android</string>
+  <string name="support_category_apps_support_title">Podrška za aplikacije</string>
+  <string name="support_category_apps_support_body">Problemi sa aplikacijama koje se distribuiraju u prodavnici %1$s</string>
+  <string name="support_category_account_delete_title">Brisanje naloga</string>
+  <string name="support_category_account_delete_body">Zahtevi za brisanje naloga</string>
+  <string name="support_category_play_and_earn_body">Problemi sa funkcijom Play &amp; Earn</string>
+  <string name="support_category_others_title">Ostalo</string>
+  <string name="support_category_others_body">Bilo koja druga tema o kojoj želite da nam pišete</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Želite li da instalirate ovu igru?</string>
   <string name="apkfy_whats_aptoide_games_title">Šta je to Aptoide Games?</string>
   <string name="apkfy_install_body">Preuzmite svoje omiljene igre i još mnogo toga u Aptoide Games!</string>
@@ -449,6 +459,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Learn more</string>
   <string name="play_and_earn_rewards_paused_info_title">Why are my rewards paused?</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Make sure that:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">You installed the game with its Play &amp; Earn button in this app. Games installed from another store, or already on your phone, can\'t be confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">You opened the game and accepted the consent or privacy prompts it shows. The game can\'t confirm your install without them.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
   <string name="play_and_earn_not_eligible_info_title">Why isn\'t my device eligible?</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="play_and_earn_waiting_title">Waiting...</string>
@@ -643,6 +658,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Vaš nalog je ograničen zbog mehanizama za sprečavanje prevara. Obratite nam se: Podešavanja &gt; Podrška.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Sledeće iskorišćavanje moguće je: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Previše pokušaja. Pokušajte ponovo posle %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Nagrada će uskoro biti dostupna</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Prvo iskorišćavanje moguće je 24 h posle prve nagrade. Iskorišćavanje će biti moguće za:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d h %2$d min</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d min</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Nastavite da zarađujete</string>
   <string name="play_and_earn_install_limit_body">Dostignuto je današnje ograničenje instalacija za Play &amp; Earn. Igra će se ipak preuzeti.</string>
   <string name="play_and_earn_install_limit_body_until">Dostignuto je današnje ograničenje instalacija za Play &amp; Earn. Igra će se ipak preuzeti. Ograničenje se resetuje: %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Vaš imejl je bezbedan kod nas. Koristićemo ga samo da vam pošaljemo ovu nagradu.</string>

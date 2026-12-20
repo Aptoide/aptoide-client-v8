@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">Etusivu</string>
-  <string name="settings_send_feedback_body">Kerro meille, mitä mieltä olet Aptoideista!\n\u2022 Haluaisitko nähdä jonkin uuden ominaisuuden?\n\u2022 Miten voisimme mielestäsi parantaa?</string>
   <string name="settings_clear_cache_title">Tyhjennä Aptoidein tallennus</string>
   <string name="error_install_permissions_body"><![CDATA[Mene Asetuksiin ja anna <1>Aptoideille</1> oikeudet asentaa sovelluksia!]]></string>
   <string name="apkfy_whats_aptoide_games_title">Mikä on Aptoide?</string>

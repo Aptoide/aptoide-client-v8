@@ -16,10 +16,7 @@
   <string name="settings_general_title">Általános</string>
   <string name="settings_title">Beállítások</string>
   <string name="settings_support">Támogatás</string>
-  <string name="settings_feedback_button">Visszajelzés küldése</string>
-  <string name="settings_feedback_title">Visszajelzés küldése</string>
   <string name="settings_legal_title">Jogi</string>
-  <string name="settings_send_feedback_body">Mondd el nekünk, mi a véleményed az Aptoide Games-ről!\n\u2022 Van olyan funkció, aminek örülnél?\n\u2022 Hogyan tehetnénk jobbá?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Leírás (Min. 50 karakter)</string>
   <string name="settings_storage_title">Memória</string>
   <string name="settings_storage_clear_cache_title">Gyorsítótár törlése</string>
@@ -199,7 +196,20 @@
   <string name="settings_auto_update_button">Játékok autom. frissítése</string>
   <string name="powered_by_title" comment="powered_by">Működteti:</string>
   <string name="contact_support_title" comment="contact_support">Kapcsolatfelvétel az ügyfélszolgálattal</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Kérjük, add meg az összes adatot:\n\u2022 Mikor lépett fel a probléma először\n\u2022 Melyik játékoknál vásároltál\n\nHa a Küldésre pöccintesz, akkor megjelenik egy mail alkalmazás. Szabadon mellékelj képernyőképet vagy videót a problémáról!</string>
+  <string name="support_field_body">Írd le, mi történt:\n\u2022 Melyik alkalmazásról vagy játékról van szó?\n\u2022 Mire számítottál, és mi történt helyette?\n\nHa a Küldésre koppintasz, megnyílik a levelezőalkalmazásod. Nyugodtan mellékelj képernyőképet vagy videót a problémáról!</string>
+  <string name="support_category_title">Kategória*</string>
+  <string name="support_category_placeholder">Válassz kategóriát</string>
+  <string name="support_category_app_request_title">Alkalmazás kérése</string>
+  <string name="support_category_app_request_body">Kérj olyan alkalmazást, amely nem érhető el a(z) %1$s kínálatában, vagy elavult</string>
+  <string name="support_category_aptoide_app_title">%1$s alkalmazás</string>
+  <string name="support_category_aptoide_app_body">Problémák a(z) %1$s androidos alkalmazással</string>
+  <string name="support_category_apps_support_title">Alkalmazástámogatás</string>
+  <string name="support_category_apps_support_body">Problémák a(z) %1$s áruházban terjesztett alkalmazásokkal</string>
+  <string name="support_category_account_delete_title">Fiók törlése</string>
+  <string name="support_category_account_delete_body">Fióktörlési kérelmek</string>
+  <string name="support_category_play_and_earn_body">Problémák a Play &amp; Earn funkcióval</string>
+  <string name="support_category_others_title">Egyéb</string>
+  <string name="support_category_others_body">Bármilyen más téma, amelyről írni szeretnél nekünk</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Szeretnéd telepíteni ezt a játékot?</string>
   <string name="apkfy_whats_aptoide_games_title">Mi az Aptoide Games?</string>
   <string name="apkfy_install_body">Szerezd meg a kedvenc játékod és még sok mást az Aptoide Gamesen!</string>
@@ -434,6 +444,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">További információk</string>
   <string name="play_and_earn_rewards_paused_info_title">Miért szünetelnek a jutalmaim?</string>
   <string name="play_and_earn_rewards_paused_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoide Gamesen keresztüli telepítéseket. A kampány jutalmai akkor indulnak, amikor megerősíti a tiédet, általában néhány perccel a játék első megnyitása után.\n\nTartsd telepítve a játékot, és játssz a szokásos módon. Amit várakozás közben a játékban teszel, a telepítés megerősítése után beszámít.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Ellenőrizd a következőket:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">A játékot a saját Play &amp; Earn gombjával telepítetted ebben az alkalmazásban. A más áruházból telepített vagy a telefonodon már meglévő játékok nem erősíthetők meg.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Megnyitottad a játékot, és elfogadtad a megjelenő hozzájárulási vagy adatvédelmi kéréseket. Ezek nélkül a játék nem tudja megerősíteni a telepítésedet.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Online vagy, és a játék továbbra is telepítve van.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Egy nap után is szünetel? Írj nekünk: Beállítások → Támogatás.</string>
   <string name="play_and_earn_not_eligible_info_title">Miért nem jogosult az eszközöm?</string>
   <string name="play_and_earn_not_eligible_info_body">Minden játék egy követőeszközzel erősíti meg az Aptoide Gamesen keresztüli telepítéseket, és ez dönti el, melyik jogosult. A biztonsági ellenőrzései által megjelölt telepítések, például emulátorokról vagy automatizált eszközökről, nem számítanak a kampányba.\n\nMás Play &amp; Earn játékok továbbra is elérhetők lehetnek számodra.</string>
   <string name="play_and_earn_waiting_title">Várakozás...</string>
@@ -625,6 +640,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">A fiókodat csalásellenes mechanizmusok miatt korlátoztuk. Írj nekünk: Beállítások &gt; Támogatás.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Legközelebb ekkor válthatsz be: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Túl sok próbálkozás. Próbáld újra %1$s után.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">A jutalmad hamarosan elérhető</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Az első beváltás az első jutalmad után 24 órával nyílik meg. Ennyi idő múlva válthatsz be:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d ó %2$d p</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d p</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Szerezz tovább</string>
   <string name="play_and_earn_install_limit_body">Elérted a mai Play &amp; Earn telepítési korlátot. A játékod ettől még letöltődik.</string>
   <string name="play_and_earn_install_limit_body_until">Elérted a mai Play &amp; Earn telepítési korlátot. A játékod ettől még letöltődik. A korlát visszaállása: %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Az e-mail-címed biztonságban van nálunk. Csak ennek a jutalomnak a küldésére használjuk.</string>

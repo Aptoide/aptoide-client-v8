@@ -2,7 +2,6 @@
 <resources>
   <string name="app_name">Aptoide</string>
   <string name="games">होम</string>
-  <string name="settings_send_feedback_body">Let us know what you think about Aptoide!\n\u2022 Any new feature you would like to see?\n\u2022 How do you think we can improve?</string>
   <string name="settings_clear_cache_title">Clear Aptoide storage</string>
   <string name="error_install_permissions_body"><![CDATA[Please go to Settings and grant <1>Aptoide</1> permissions to install apps!]]></string>
   <string name="apkfy_whats_aptoide_games_title">What\'s Aptoide?</string>

@@ -16,12 +16,14 @@ internal class AptoideAttributionRepository @Inject constructor(
     timestamp: Long,
     vercode: Long,
     installerPackageName: String?,
+    advertisingId: String?,
   ): AttributionModel = mmpRemoteDataSource.getAttribution(
     packageName = packageName,
     guestUid = guestUid,
     timestamp = timestamp,
     vercode = vercode,
     installerPackageName = installerPackageName,
+    advertisingId = advertisingId,
   ).toDomainModel()
 
   interface Service {
@@ -32,6 +34,7 @@ internal class AptoideAttributionRepository @Inject constructor(
       @Query("timestamp") timestamp: Long,
       @Query("vercode") vercode: Long,
       @Query("installer_package_name") installerPackageName: String?,
+      @Query("advertising_id") advertisingId: String?,
     ): AttributionJSON
   }
 }

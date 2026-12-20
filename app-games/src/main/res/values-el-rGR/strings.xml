@@ -16,10 +16,7 @@
   <string name="settings_general_title">Γενικά</string>
   <string name="settings_title">Ρυθμίσεις</string>
   <string name="settings_support">Υποστήριξη</string>
-  <string name="settings_feedback_button">Στείλτε σχόλια</string>
-  <string name="settings_feedback_title">Στείλτε Σχόλια</string>
   <string name="settings_legal_title">Νομικά</string>
-  <string name="settings_send_feedback_body">Πείτε μας τη γνώμη σας για το Aptoide Games!\n\u2022 Θέλετε να δείτε κάποια νέα λειτουργία;\n\u2022 Πώς νομίζετε ότι μπορούμε να βελτιωθούμε;</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Περιγραφή (Το λιγότερο 50 χαρακτήρες)</string>
   <string name="settings_storage_title">Αποθηκευτικός χώρος</string>
   <string name="settings_storage_clear_cache_title">Διαγραφή μνήμης cache</string>
@@ -199,7 +196,20 @@
   <string name="settings_auto_update_button">Αυτόματη ενημέρωση παιχνιδιών</string>
   <string name="powered_by_title" comment="powered_by">Υποστηρίζεται από</string>
   <string name="contact_support_title" comment="contact_support">Επικοινωνία με την Υποστήριξη</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Παρακαλούμε δώστε μας όλες τις λεπτομέρειες:\n\u2022 Πότε εμφανίστηκε το πρόβλημα\n\u2022 Σε ποιο παιχνίδι κάνετε μια αγορά\n\nΜόλις πατήσετε το Αποστολή, θα ανοίξει η εφαρμογή που χρησιμοποιείτε για e-mail. Αν θέλετε επισυνάψτε ένα στιγμιότυπο οθόνης ή βίντεο σχετικά με το ζήτημα!</string>
+  <string name="support_field_body">Πείτε μας τι συνέβη:\n\u2022 Ποια εφαρμογή ή ποιο παιχνίδι αφορά;\n\u2022 Τι περιμένατε και τι συνέβη τελικά;\n\nΜόλις πατήσετε το Αποστολή, θα ανοίξει η εφαρμογή που χρησιμοποιείτε για e-mail. Μπορείτε να επισυνάψετε ένα στιγμιότυπο οθόνης ή ένα βίντεο του προβλήματος!</string>
+  <string name="support_category_title">Κατηγορία*</string>
+  <string name="support_category_placeholder">Επιλέξτε κατηγορία</string>
+  <string name="support_category_app_request_title">Αίτημα εφαρμογής</string>
+  <string name="support_category_app_request_body">Ζητήστε μια εφαρμογή που δεν είναι διαθέσιμη στο %1$s ή δεν είναι ενημερωμένη</string>
+  <string name="support_category_aptoide_app_title">Εφαρμογή %1$s</string>
+  <string name="support_category_aptoide_app_body">Προβλήματα με την εφαρμογή %1$s για Android</string>
+  <string name="support_category_apps_support_title">Υποστήριξη εφαρμογών</string>
+  <string name="support_category_apps_support_body">Προβλήματα με εφαρμογές που διανέμονται στο κατάστημα %1$s</string>
+  <string name="support_category_account_delete_title">Διαγραφή λογαριασμού</string>
+  <string name="support_category_account_delete_body">Αιτήματα διαγραφής λογαριασμού</string>
+  <string name="support_category_play_and_earn_body">Προβλήματα με τη λειτουργία Play &amp; Earn</string>
+  <string name="support_category_others_title">Άλλο</string>
+  <string name="support_category_others_body">Οποιοδήποτε άλλο θέμα θέλετε να μας αναφέρετε</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Θέλετε να εγκαταστήσετε αυτό το παιχνίδι;</string>
   <string name="apkfy_whats_aptoide_games_title">Τι είναι το Aptoide Games;</string>
   <string name="apkfy_install_body">Κατεβάστε το αγαπημένο σας παιχνίδι και πολλά περισσότερα από το Aptoide Games!</string>
@@ -434,6 +444,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Μάθετε περισσότερα</string>
   <string name="play_and_earn_rewards_paused_info_title">Γιατί είναι σε παύση οι ανταμοιβές μου;</string>
   <string name="play_and_earn_rewards_paused_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide Games. Οι ανταμοιβές αυτής της καμπάνιας ξεκινούν μόλις επιβεβαιώσει τη δική σας, συνήθως λίγα λεπτά αφού ανοίξετε το παιχνίδι για πρώτη φορά.\n\nΚρατήστε το παιχνίδι εγκατεστημένο και παίξτε κανονικά. Ό,τι κάνετε στο παιχνίδι όσο περιμένετε μετράει μόλις επιβεβαιωθεί η εγκατάστασή σας.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Βεβαιωθείτε ότι:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Εγκαταστήσατε το παιχνίδι με το κουμπί Play &amp; Earn σε αυτήν την εφαρμογή. Παιχνίδια από άλλο κατάστημα ή που υπήρχαν ήδη στο τηλέφωνό σας δεν μπορούν να επιβεβαιωθούν.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Ανοίξατε το παιχνίδι και αποδεχτήκατε τα μηνύματα συγκατάθεσης ή απορρήτου που εμφανίζει. Χωρίς αυτά, το παιχνίδι δεν μπορεί να επιβεβαιώσει την εγκατάστασή σας.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Είστε συνδεδεμένοι στο διαδίκτυο και το παιχνίδι παραμένει εγκατεστημένο.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Ακόμα σε παύση μετά από μία ημέρα; Επικοινωνήστε μαζί μας από Ρυθμίσεις → Υποστήριξη.</string>
   <string name="play_and_earn_not_eligible_info_title">Γιατί η συσκευή μου δεν είναι επιλέξιμη;</string>
   <string name="play_and_earn_not_eligible_info_body">Κάθε παιχνίδι χρησιμοποιεί ένα εργαλείο παρακολούθησης για να επιβεβαιώνει τις εγκαταστάσεις μέσω του Aptoide Games και αποφασίζει ποιες πληρούν τις προϋποθέσεις. Οι εγκαταστάσεις που επισημαίνουν οι έλεγχοι ασφαλείας του, για παράδειγμα από εξομοιωτές ή αυτοματοποιημένα εργαλεία, δεν μετράνε για την καμπάνια.\n\nΆλλα παιχνίδια Play &amp; Earn μπορεί να είναι ακόμα διαθέσιμα για εσάς.</string>
   <string name="play_and_earn_waiting_title">Αναμονή...</string>
@@ -625,6 +640,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Ο λογαριασμός σας περιορίστηκε λόγω μηχανισμών κατά της απάτης. Επικοινωνήστε με την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Μπορείτε να εξαργυρώσετε ξανά από %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Η ανταμοιβή σας ξεκλειδώνει σύντομα</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Η πρώτη εξαργύρωση είναι διαθέσιμη 24 ώρες μετά την πρώτη σας ανταμοιβή. Μπορείτε να εξαργυρώσετε σε:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d ώ. %2$d λ.</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d λ.</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Συνεχίστε να κερδίζετε</string>
   <string name="play_and_earn_install_limit_body">Συμπληρώσατε το σημερινό όριο εγκαταστάσεων του Play &amp; Earn. Η λήψη του παιχνιδιού σας θα συνεχιστεί κανονικά.</string>
   <string name="play_and_earn_install_limit_body_until">Συμπληρώσατε το σημερινό όριο εγκαταστάσεων του Play &amp; Earn. Η λήψη του παιχνιδιού σας θα συνεχιστεί κανονικά. Το όριο επαναφέρεται στις %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Το email σας είναι ασφαλές. Θα το χρησιμοποιήσουμε μόνο για να σας στείλουμε αυτή την ανταμοιβή.</string>

@@ -16,10 +16,7 @@
   <string name="settings_general_title">عامة</string>
   <string name="settings_title">الإعدادات</string>
   <string name="settings_support">الدعم</string>
-  <string name="settings_feedback_button">إرسال الملاحظات</string>
-  <string name="settings_feedback_title">إرسال الملاحظات</string>
   <string name="settings_legal_title">قانوني</string>
-  <string name="settings_send_feedback_body">أخبرنا عن رأيك بتطبيق Aptoide Games!\n\u2022 هل هناك أي مزايا تحب أن تراها فيه؟\n\u2022 كيف يمكننا تطويره برأيك؟</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">الوصف (٥٠ رمزًا على الأقل.)</string>
   <string name="settings_storage_title">التخزين</string>
   <string name="settings_storage_clear_cache_title">حذف ذاكرة التخزين المؤقت</string>
@@ -215,7 +212,20 @@
   <string name="settings_auto_update_button">تحديث ألعاب تلقائي</string>
   <string name="powered_by_title" comment="powered_by">برعاية</string>
   <string name="contact_support_title" comment="contact_support">تواصل مع فريق الدعم</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">نرجو أن تمنحنا التفاصيل:\n\u2022 متى بدأت المشكلة\n\u2022 على أي لُعبة كنت تجري عملية الشراء\n\nحالما تضغط على إرسال، سيفتح تطبيق البريد الإلكتروني الذي لديك. نرجو أن ترفق لقطة الشاشة أو فيديو حول المشكلة.</string>
+  <string name="support_field_body">أخبرنا بما حدث:\n\u2022 ما التطبيق أو اللعبة المعنية؟\n\u2022 ماذا كنت تتوقع، وماذا حدث بدلًا من ذلك؟\n\nحالما تضغط على إرسال، سيفتح تطبيق البريد الإلكتروني الذي لديك. نرجو أن ترفق لقطة شاشة أو فيديو حول المشكلة.</string>
+  <string name="support_category_title">الفئة*</string>
+  <string name="support_category_placeholder">اختر فئة</string>
+  <string name="support_category_app_request_title">طلب تطبيق</string>
+  <string name="support_category_app_request_body">اطلب تطبيقًا غير متوفر على %1$s أو قديم الإصدار</string>
+  <string name="support_category_aptoide_app_title">تطبيق %1$s</string>
+  <string name="support_category_aptoide_app_body">مشاكل في تطبيق %1$s لنظام Android</string>
+  <string name="support_category_apps_support_title">دعم التطبيقات</string>
+  <string name="support_category_apps_support_body">مشاكل في التطبيقات الموزعة عبر متجر %1$s</string>
+  <string name="support_category_account_delete_title">حذف الحساب</string>
+  <string name="support_category_account_delete_body">طلبات حذف الحساب</string>
+  <string name="support_category_play_and_earn_body">مشاكل في ميزة Play &amp; Earn</string>
+  <string name="support_category_others_title">أخرى</string>
+  <string name="support_category_others_body">أي موضوع آخر تريد إخبارنا به</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">هل تريد تثبيت هذه اللعبة؟</string>
   <string name="apkfy_whats_aptoide_games_title">ما هو Aptoide Games؟</string>
   <string name="apkfy_install_body">استمتع بألعابك المفضلة والمزيد في Aptoide Games!</string>
@@ -494,6 +504,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">اعرف المزيد</string>
   <string name="play_and_earn_rewards_paused_info_title">لماذا توقفت مكافآتي مؤقتًا؟</string>
   <string name="play_and_earn_rewards_paused_info_body">تستخدم كل لعبة أداة تتبع لتأكيد عمليات التثبيت عبر Aptoide Games. تبدأ مكافآت هذه الحملة بعد أن تؤكد تثبيتك، عادةً بعد بضع دقائق من فتح اللعبة لأول مرة.\n\nأبقِ اللعبة مثبتة والعب كالمعتاد. ما تفعله في اللعبة أثناء الانتظار يُحتسب بعد تأكيد تثبيتك.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">تأكد مما يلي:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">ثبّتَّ اللعبة عبر زر Play &amp; Earn الخاص بها في هذا التطبيق. لا يمكن تأكيد الألعاب المثبتة من متجر آخر أو الموجودة مسبقًا على هاتفك.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">فتحتَ اللعبة وقبلتَ طلبات الموافقة أو الخصوصية التي تعرضها. لا يمكن للعبة تأكيد تثبيتك بدونها.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">أنت متصل بالإنترنت واللعبة ما زالت مثبتة.</string>
+  <string name="play_and_earn_rewards_paused_info_support">ما زالت متوقفة بعد يوم؟ تواصل معنا من الإعدادات ← الدعم.</string>
   <string name="play_and_earn_not_eligible_info_title">لماذا جهازي غير مؤهل؟</string>
   <string name="play_and_earn_not_eligible_info_body">تستخدم كل لعبة أداة تتبع لتأكيد عمليات التثبيت عبر Aptoide Games، وتحدد أيها مؤهل. لا تُحتسب في الحملة عمليات التثبيت التي ترصدها فحوصات الأمان الخاصة بها، مثل التثبيت من المحاكيات أو الأدوات الآلية.\n\nقد تظل ألعاب Play &amp; Earn الأخرى متاحة لك.</string>
   <string name="play_and_earn_waiting_title">في انتظار...</string>
@@ -697,6 +712,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">تم تقييد حسابك بسبب آليات مكافحة الاحتيال. تواصل مع الدعم في الإعدادات.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">يمكنك الاستبدال مجددًا في %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">محاولات كثيرة جدًا. حاول مرة أخرى بعد %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">مكافأتك ستتاح قريبًا</string>
+  <string name="play_and_earn_exchange_first_redeem_body">يتاح أول استبدال بعد 24 ساعة من أول مكافأة لك. يمكنك الاستبدال خلال:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d س %2$d د</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d د</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">واصل الربح</string>
   <string name="play_and_earn_install_limit_body">لقد بلغت حد تثبيتات Play &amp; Earn لهذا اليوم. سيستمر تنزيل لعبتك.</string>
   <string name="play_and_earn_install_limit_body_until">لقد بلغت حد تثبيتات Play &amp; Earn لهذا اليوم. سيستمر تنزيل لعبتك. يُعاد ضبط الحد في %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 بريدك الإلكتروني آمن معنا. سنستخدمه فقط لإرسال هذه المكافأة إليك.</string>

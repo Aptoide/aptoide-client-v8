@@ -16,10 +16,7 @@
   <string name="settings_general_title">通用</string>
   <string name="settings_title">设置</string>
   <string name="settings_support">支持</string>
-  <string name="settings_feedback_button">发送反馈</string>
-  <string name="settings_feedback_title">发送反馈</string>
   <string name="settings_legal_title">法律</string>
-  <string name="settings_send_feedback_body">请让我们知道您对 Aptoide Games 的看法！\n\u2022您想看到什么新功能吗？\n\u2022您认为我们可以如何改进？</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">描述（最少50个字符）</string>
   <string name="settings_storage_title">存储空间</string>
   <string name="settings_storage_clear_cache_title">清除缓存</string>
@@ -195,7 +192,20 @@
   <string name="settings_auto_update_button">自动更新游戏</string>
   <string name="powered_by_title" comment="powered_by">技术支持方：</string>
   <string name="contact_support_title" comment="contact_support">联系支持人员</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">请提供所有相关详情：\n\u2022问题何时开始出现？\n\u2022您是在哪个游戏中进行购买的？\n\n当您点击“发送”后，您的邮件应用 (app) 就会自动打开。当然，您可以按需附上一张截图或视频，以详细说明问题！</string>
+  <string name="support_field_body">请告诉我们发生了什么：\n\u2022涉及哪个应用或游戏？\n\u2022您期望的结果是什么，实际发生了什么？\n\n当您点击“发送”后，您的邮件应用就会自动打开。您可以按需附上截图或视频，以详细说明问题！</string>
+  <string name="support_category_title">类别*</string>
+  <string name="support_category_placeholder">选择类别</string>
+  <string name="support_category_app_request_title">应用请求</string>
+  <string name="support_category_app_request_body">请求 %1$s 上没有或版本过旧的应用</string>
+  <string name="support_category_aptoide_app_title">%1$s 应用</string>
+  <string name="support_category_aptoide_app_body">%1$s Android 应用的问题</string>
+  <string name="support_category_apps_support_title">应用支持</string>
+  <string name="support_category_apps_support_body">%1$s 商店中分发的应用的问题</string>
+  <string name="support_category_account_delete_title">删除账户</string>
+  <string name="support_category_account_delete_body">账户删除请求</string>
+  <string name="support_category_play_and_earn_body">Play &amp; Earn 功能的问题</string>
+  <string name="support_category_others_title">其他</string>
+  <string name="support_category_others_body">您想告诉我们的任何其他事项</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">您想安装这款游戏吗？</string>
   <string name="apkfy_whats_aptoide_games_title">什么是 Aptoide Games？</string>
   <string name="apkfy_install_body">在 Aptoide Games 获取您最喜爱的游戏和更多精彩内容！</string>
@@ -419,6 +429,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">了解更多</string>
   <string name="play_and_earn_rewards_paused_info_title">为什么我的奖励已暂停？</string>
   <string name="play_and_earn_rewards_paused_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide Games 完成的安装。该活动的奖励会在确认您的安装后开始，通常在您首次打开游戏后几分钟内。\n\n请保持游戏已安装并照常游玩。等待期间您在游戏中的进度，在安装确认后仍会计入。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">请确认：</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">您是通过本应用中的 Play &amp; Earn 按钮安装的游戏。从其他商店安装或手机上已有的游戏无法确认。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">您已打开游戏并接受其显示的同意或隐私提示。否则游戏无法确认您的安装。</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">您已联网，且游戏仍处于已安装状态。</string>
+  <string name="play_and_earn_rewards_paused_info_support">一天后仍处于暂停状态？请在“设置 → 支持”中联系我们。</string>
   <string name="play_and_earn_not_eligible_info_title">为什么我的设备不符合条件？</string>
   <string name="play_and_earn_not_eligible_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide Games 完成的安装，并决定哪些安装符合条件。被其安全检查标记的安装（例如来自模拟器或自动化工具的安装）不计入该活动。\n\n其他 Play &amp; Earn 游戏可能仍对您开放。</string>
   <string name="play_and_earn_waiting_title">等待中...</string>
@@ -607,6 +622,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">由于反欺诈机制，您的账户已受限。请在设置中联系支持。</string>
   <string name="play_and_earn_exchange_error_limit_body_until">您可于 %1$s 再次兑换。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">尝试次数过多，请在 %1$s 后重试。</string>
+  <string name="play_and_earn_exchange_first_redeem_title">您的奖励即将解锁</string>
+  <string name="play_and_earn_exchange_first_redeem_body">首次兑换将在您获得首个奖励 24 小时后开放。距可兑换还有：</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d 小时 %2$d 分钟</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d 分钟</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">继续赚取</string>
   <string name="play_and_earn_install_limit_body">您已达到今日 Play &amp; Earn 安装上限。您的游戏仍会继续下载。</string>
   <string name="play_and_earn_install_limit_body_until">您已达到今日 Play &amp; Earn 安装上限。您的游戏仍会继续下载。上限将于 %1$s 重置。</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 您的电子邮件很安全。我们仅用它向您发送此奖励。</string>

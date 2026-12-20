@@ -49,8 +49,8 @@ data class PaEInstallLimit(val retryAt: Instant?)
  * install from another account installing the same game on this phone.
  *
  * One click id per install, kept in [PaEPendingInstalls] from the moment the click is tried:
- * the backend click carries it, and so does the developer's MMP click when the install starts
- * from a Play & Earn install view. Neither waits for the other, and neither holds the install.
+ * the backend click carries it, and so does the MMP click, sent through Aptoide-MMP (AND-985),
+ * when the install starts from a Play & Earn install view. Neither waits for the other, and neither holds the install.
  *
  * Nothing is sent while Play & Earn is not available to the user (region, device, remote flag);
  * the installs on record wait, and expire on their own. A start is told for a signed-in user, a
@@ -72,7 +72,11 @@ class PaEInstallTracker internal constructor(
   private val isTrackingAllowed: suspend () -> Boolean,
   private val isPaEGame: suspend (packageName: String) -> Boolean,
   private val installedGames: PaEInstalledGames,
-  private val mmpClick: suspend (packageName: String, clickId: String) -> PaEMmpClickOutcome,
+  private val mmpClick: suspend (
+    packageName: String,
+    clickId: String,
+    position: Int?,
+  ) -> PaEMmpClickOutcome,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
   private val facts: PaEInstallFacts,
@@ -140,10 +144,15 @@ class PaEInstallTracker internal constructor(
    */
   private val paeViewTaps = ConcurrentHashMap<String, Long>()
 
-  /** An install started from a Play & Earn install view: the MMP click goes too. */
-  fun onPaEViewInstallStarted(packageName: String) {
+  /**
+   * An install started from a Play & Earn install view: the MMP click goes too, with the
+   * [position] of the game in the list it started on, when there is one.
+   */
+  fun onPaEViewInstallStarted(packageName: String, position: Int? = null) {
     paeViewTapped(packageName)
-    scope.launch { contained("install start") { start(packageName, fromPaEView = true) } }
+    scope.launch {
+      contained("install start") { start(packageName, fromPaEView = true, position = position) }
+    }
   }
 
   /** An install started anywhere (the install manager queued it, or Google Play took it). */
@@ -181,7 +190,11 @@ class PaEInstallTracker internal constructor(
     paeViewTaps[packageName] = nowMillis()
   }
 
-  internal suspend fun start(packageName: String, fromPaEView: Boolean) {
+  internal suspend fun start(
+    packageName: String,
+    fromPaEView: Boolean,
+    position: Int? = null,
+  ) {
     // The install manager's start spends the view's tap, whatever comes of this start: the
     // next install of this game, from another screen, is not the view's.
     val tapped = !fromPaEView &&
@@ -195,11 +208,13 @@ class PaEInstallTracker internal constructor(
     contained("install start event") { tellStart(packageName, owner, fromPaEView || tapped) }
     if (!isTrackingAllowed()) {
       // The user switched Play & Earn tracking off (AND-954): our backend is told nothing of
-      // their installs. The MMP's click still goes, with an id of its own: without it a game
-      // whose missions the MMP confirms could never pay this user, and those missions do not
-      // need tracking.
+      // their installs. The MMP's click still goes, with an id of its own, so the MMP still
+      // credits the install to Aptoide. Since AND-985 the link has no wallet, so the backend
+      // can't tell whose install that id is: those postbacks name nobody.
       if (fromPaEView) {
-        contained("MMP click") { sendMmpClick(packageName, owner, newUntrackedClickId()) }
+        contained("MMP click") {
+          sendMmpClick(packageName, owner, newUntrackedClickId(), position)
+        }
       }
       return
     }
@@ -210,7 +225,9 @@ class PaEInstallTracker internal constructor(
     }
     coroutineScope {
       if (fromPaEView) {
-        launch { contained("MMP click") { sendMmpClick(packageName, owner, install.clickId) } }
+        launch {
+          contained("MMP click") { sendMmpClick(packageName, owner, install.clickId, position) }
+        }
       }
       if (sendClick) {
         launch {
@@ -246,8 +263,13 @@ class PaEInstallTracker internal constructor(
     }
   }
 
-  private suspend fun sendMmpClick(packageName: String, owner: String, clickId: String) {
-    val outcome = mmpClick(packageName, clickId)
+  private suspend fun sendMmpClick(
+    packageName: String,
+    owner: String,
+    clickId: String,
+    position: Int?,
+  ) {
+    val outcome = mmpClick(packageName, clickId, position)
     contained("MMP click event") {
       facts.setMmpClick(packageName, owner, outcome)
       events.mmpClick(packageName, outcome)

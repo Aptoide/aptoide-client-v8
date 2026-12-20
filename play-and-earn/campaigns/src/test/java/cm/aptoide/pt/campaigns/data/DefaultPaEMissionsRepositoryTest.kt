@@ -11,6 +11,7 @@ import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.campaigns.domain.PaEMmpPlatform
 import cm.aptoide.pt.campaigns.domain.PaEMissionStatus
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Dispatchers
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -67,10 +68,15 @@ internal class DefaultPaEMissionsRepositoryTest {
     progress = null,
   )
 
-  private fun responseJson(tracking: String?, mmp: String? = null) = PaEMissionsJson(
+  private fun responseJson(
+    tracking: String?,
+    mmp: String? = null,
+    campaignName: String? = null,
+  ) = PaEMissionsJson(
     checkpoints = emptyList(),
     missions = listOf(missionJson("Level 5")),
     campaignId = 17,
+    campaignName = campaignName,
     mmpClickUrl = null,
     attribution = null,
     tracking = tracking,
@@ -196,5 +202,45 @@ internal class DefaultPaEMissionsRepositoryTest {
     assertNull(older.mmp)
     assertNull(newer.mmp)
     assertTrue(newer.missions.isNotEmpty())
+  }
+
+  @Test
+  fun `A fetch carries the campaign's name`() = coScenario {
+    m Given "a backend that names the campaign"
+    val api = FakeApi(responseJson(tracking = "MMP", campaignName = "Autumn launch"))
+
+    m When "the missions are fetched"
+    val missions = fetch(api)
+
+    m Then "the name is in the domain model"
+    assertEquals("Autumn launch", missions.campaignName)
+  }
+
+  @Test
+  fun `A campaign without a name, or an older backend, leaves the name unknown`() = coScenario {
+    m Given "a backend that sends no name, and one that sends a blank one"
+    val none = FakeApi(responseJson(tracking = "MMP"))
+    val blank = FakeApi(responseJson(tracking = "MMP", campaignName = "  "))
+
+    m When "the missions are fetched"
+    val names = listOf(fetch(none).campaignName, fetch(blank).campaignName)
+
+    m Then "no name is made up"
+    assertEquals(listOf<String?>(null, null), names)
+  }
+
+  @Test
+  fun `The campaign's name is read from the backend's JSON, when it is there`() = coScenario {
+    m Given "the answer of a backend that names the campaign, and of one that doesn't"
+    val named = """{"checkpoints":[],"missions":[],"campaign_id":17,"campaign_name":"Autumn"}"""
+    val older = """{"checkpoints":[],"missions":[],"campaign_id":17}"""
+    val nameless = """{"checkpoints":[],"missions":[],"campaign_id":17,"campaign_name":null}"""
+
+    m When "each is parsed"
+    val names = listOf(named, older, nameless)
+      .map { Gson().fromJson(it, PaEMissionsJson::class.java).campaignName }
+
+    m Then "the name is read, and its absence is no name"
+    assertEquals(listOf("Autumn", null, null), names)
   }
 }

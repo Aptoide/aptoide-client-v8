@@ -16,10 +16,7 @@
   <string name="settings_general_title">Geral</string>
   <string name="settings_title">Configurações</string>
   <string name="settings_support">Suporte</string>
-  <string name="settings_feedback_button">Enviar feedback</string>
-  <string name="settings_feedback_title">Enviar Avaliação</string>
   <string name="settings_legal_title">Informações Legais</string>
-  <string name="settings_send_feedback_body">Diga-nos o que achou do Aptoide Games!\n\u2022 Algum novo recurso que você gostaria de ver?\n\u2022 Como você acha que podemos melhorar?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Descrição (Mín. 50 caracteres)</string>
   <string name="settings_storage_title">Armazenamento</string>
   <string name="settings_storage_clear_cache_title">Limpar cache</string>
@@ -202,7 +199,20 @@
   <string name="settings_auto_update_button">Atualizar jogos automaticamente</string>
   <string name="powered_by_title" comment="powered_by">Desenvolvido por</string>
   <string name="contact_support_title" comment="contact_support">Falar com a Equipe de Suporte</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Por favor, nos forneça todos os detalhes:\n\u2022 Quando o problema começou\n\u2022 Em qual jogo você está fazendo uma compra\n\nDepois de tocar em Enviar, seu aplicativo de e-mail será aberto. Sinta-se à vontade para anexar uma captura de tela ou vídeo sobre o problema!</string>
+  <string name="support_field_body">Conte o que aconteceu:\n\u2022 É sobre qual aplicativo ou jogo?\n\u2022 O que você esperava e o que aconteceu?\n\nDepois de tocar em Enviar, seu aplicativo de e-mail será aberto. Sinta-se à vontade para anexar uma captura de tela ou vídeo sobre o problema!</string>
+  <string name="support_category_title">Categoria*</string>
+  <string name="support_category_placeholder">Selecione uma categoria</string>
+  <string name="support_category_app_request_title">Pedido de aplicativo</string>
+  <string name="support_category_app_request_body">Peça um aplicativo que não está disponível no %1$s ou que está desatualizado</string>
+  <string name="support_category_aptoide_app_title">Aplicativo %1$s</string>
+  <string name="support_category_aptoide_app_body">Problemas com nosso aplicativo %1$s para Android</string>
+  <string name="support_category_apps_support_title">Suporte de aplicativos</string>
+  <string name="support_category_apps_support_body">Problemas com aplicativos distribuídos na loja %1$s</string>
+  <string name="support_category_account_delete_title">Exclusão de conta</string>
+  <string name="support_category_account_delete_body">Pedidos de exclusão de conta</string>
+  <string name="support_category_play_and_earn_body">Problemas com o recurso Play &amp; Earn</string>
+  <string name="support_category_others_title">Outros</string>
+  <string name="support_category_others_body">Qualquer outro assunto que você queira nos contar</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Deseja instalar este jogo?</string>
   <string name="apkfy_whats_aptoide_games_title">O que é a Aptoide Games?</string>
   <string name="apkfy_install_body">Baixe seu jogo favorito e muito mais na Aptoide Games!</string>
@@ -437,6 +447,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Saiba mais</string>
   <string name="play_and_earn_rewards_paused_info_title">Por que minhas recompensas estão pausadas?</string>
   <string name="play_and_earn_rewards_paused_info_body">Cada jogo usa uma ferramenta de rastreamento para confirmar as instalações feitas pelo Aptoide Games. As recompensas desta campanha começam quando ela confirma a sua, geralmente poucos minutos depois de você abrir o jogo pela primeira vez.\n\nMantenha o jogo instalado e jogue normalmente. O que você fizer no jogo enquanto espera ainda conta quando sua instalação for confirmada.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Confira se:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">Você instalou o jogo pelo botão Play &amp; Earn neste app. Jogos instalados por outra loja, ou que já estavam no seu celular, não podem ser confirmados.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">Você abriu o jogo e aceitou os pedidos de consentimento ou privacidade que ele mostra. Sem eles, o jogo não consegue confirmar sua instalação.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">Você está online e o jogo continua instalado.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Ainda pausadas depois de um dia? Fale conosco em Configurações → Suporte.</string>
   <string name="play_and_earn_not_eligible_info_title">Por que meu dispositivo não está qualificado?</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo usa uma ferramenta de rastreamento para confirmar as instalações feitas pelo Aptoide Games e decide quais se qualificam. Instalações sinalizadas pelas verificações de segurança, por exemplo de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos do Play &amp; Earn ainda podem estar disponíveis para você.</string>
   <string name="play_and_earn_waiting_title">Aguardando...</string>
@@ -628,6 +643,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Sua conta foi restrita por mecanismos antifraude. Entre em contato com o Suporte em Configurações.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Você poderá resgatar de novo em %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Muitas tentativas. Tente novamente após %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Sua recompensa será liberada em breve</string>
+  <string name="play_and_earn_exchange_first_redeem_body">O primeiro resgate abre 24h após sua primeira recompensa. Você poderá resgatar em:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$dh %2$dmin</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$dmin</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Continuar ganhando</string>
   <string name="play_and_earn_install_limit_body">Você atingiu o limite de instalações do Play &amp; Earn de hoje. Seu jogo será baixado normalmente.</string>
   <string name="play_and_earn_install_limit_body_until">Você atingiu o limite de instalações do Play &amp; Earn de hoje. Seu jogo será baixado normalmente. O limite será redefinido em %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Seu e-mail está seguro conosco. Só o usaremos para enviar esta recompensa.</string>

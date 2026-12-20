@@ -16,10 +16,7 @@
   <string name="settings_general_title">सामान्य</string>
   <string name="settings_title">सेटिंग्स</string>
   <string name="settings_support">सपोर्ट</string>
-  <string name="settings_feedback_button">प्रतिक्रिया भेजें</string>
-  <string name="settings_feedback_title">प्रतिक्रिया भेजें</string>
   <string name="settings_legal_title">Legal</string>
-  <string name="settings_send_feedback_body">Let us know what you think about Aptoide Games!\n\u2022 Any new feature you would like to see?\n\u2022 How do you think we can improve?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Description (50 characters min.)</string>
   <string name="settings_storage_title">स्टोरेज</string>
   <string name="settings_storage_clear_cache_title">कैश साफ करें</string>
@@ -199,7 +196,20 @@
   <string name="settings_auto_update_button">Auto-update games</string>
   <string name="powered_by_title" comment="powered_by">Powered by</string>
   <string name="contact_support_title" comment="contact_support">सपोर्ट से संपर्क करें</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Please give us all the details:\n\u2022 When did the problem start\n\u2022 On which game are you making a purchase\n\nOnce you tap on Send, your mail app will open. Feel free to attach a screenshot or video about the issue!</string>
+  <string name="support_field_body">Tell us what happened:\n\u2022 Which app or game is it about?\n\u2022 What did you expect, and what happened instead?\n\nOnce you tap on Send, your mail app will open. Feel free to attach a screenshot or video about the issue!</string>
+  <string name="support_category_title">Category*</string>
+  <string name="support_category_placeholder">Select a category</string>
+  <string name="support_category_app_request_title">App Request</string>
+  <string name="support_category_app_request_body">Request an app that is not available on %1$s or that is outdated</string>
+  <string name="support_category_aptoide_app_title">%1$s App</string>
+  <string name="support_category_aptoide_app_body">Issues with our %1$s Android app</string>
+  <string name="support_category_apps_support_title">Apps Support</string>
+  <string name="support_category_apps_support_body">Issues with apps distributed in the %1$s store</string>
+  <string name="support_category_account_delete_title">Account Delete</string>
+  <string name="support_category_account_delete_body">Account delete requests</string>
+  <string name="support_category_play_and_earn_body">Issues with the Play &amp; Earn feature</string>
+  <string name="support_category_others_title">Others</string>
+  <string name="support_category_others_body">Any other subject you want to tell us about</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Do you want to install this game?</string>
   <string name="apkfy_whats_aptoide_games_title">What\'s Aptoide Games?</string>
   <string name="apkfy_install_body">Get your favorite game and much more in Aptoide Games!</string>
@@ -434,6 +444,11 @@
   <string name="play_and_earn_rewards_blocked_learn_more_button">Learn more</string>
   <string name="play_and_earn_rewards_paused_info_title">Why are my rewards paused?</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_title">Make sure that:</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_install">You installed the game with its Play &amp; Earn button in this app. Games installed from another store, or already on your phone, can\'t be confirmed.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_consent">You opened the game and accepted the consent or privacy prompts it shows. The game can\'t confirm your install without them.</string>
+  <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
+  <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
   <string name="play_and_earn_not_eligible_info_title">Why isn\'t my device eligible?</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="play_and_earn_waiting_title">Waiting...</string>
@@ -625,6 +640,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">धोखाधड़ी-रोधी तंत्र के कारण आपका अकाउंट प्रतिबंधित कर दिया गया है। सेटिंग्स में सपोर्ट से संपर्क करें।</string>
   <string name="play_and_earn_exchange_error_limit_body_until">आप %1$s से फिर से रिडीम कर सकते हैं।</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">बहुत ज़्यादा कोशिशें। %1$s के बाद फिर से कोशिश करें।</string>
+  <string name="play_and_earn_exchange_first_redeem_title">आपका रिवॉर्ड जल्द अनलॉक होगा</string>
+  <string name="play_and_earn_exchange_first_redeem_body">पहला रिडीम आपके पहले रिवॉर्ड के 24 घंटे बाद खुलता है। आप इतने समय में रिडीम कर सकते हैं:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d घं %2$d मि</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d मि</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">कमाना जारी रखें</string>
   <string name="play_and_earn_install_limit_body">आप आज की Play &amp; Earn इंस्टॉल लिमिट तक पहुँच गए हैं। आपका गेम फिर भी डाउनलोड होगा।</string>
   <string name="play_and_earn_install_limit_body_until">आप आज की Play &amp; Earn इंस्टॉल लिमिट तक पहुँच गए हैं। आपका गेम फिर भी डाउनलोड होगा। लिमिट %1$s को रीसेट होगी।</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 आपका ईमेल हमारे पास सुरक्षित है. हम इसका उपयोग केवल आपको यह रिवॉर्ड भेजने के लिए करेंगे.</string>
