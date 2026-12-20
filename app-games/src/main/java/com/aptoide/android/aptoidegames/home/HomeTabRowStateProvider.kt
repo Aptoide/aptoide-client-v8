@@ -61,11 +61,19 @@ fun rememberHomeTabRowState(): Pair<Boolean, List<HomeTab>> = runPreviewable(
       }
     }
 
-    val filteredTabs = unfilteredTabs?.filterNot { it is HomeTab.Rewards && !showPlayAndEarn }
-
-    showHomeTabRow to (filteredTabs.takeIf { !it.isNullOrEmpty() } ?: defaultHomeTabs)
+    showHomeTabRow to resolveHomeTabs(unfilteredTabs, showPlayAndEarn)
   }
 )
+
+/**
+ * The home tabs: the list from Remote Config, or the default list when it is missing or left
+ * empty. The Rewards tab is shown only to users who see Play & Earn, in both lists (AND-1010:
+ * before, the default list showed it to everyone).
+ */
+internal fun resolveHomeTabs(remoteTabs: List<HomeTab>?, showPlayAndEarn: Boolean): List<HomeTab> {
+  fun List<HomeTab>.forUser() = filterNot { it is HomeTab.Rewards && !showPlayAndEarn }
+  return remoteTabs?.forUser()?.takeIf { it.isNotEmpty() } ?: defaultHomeTabs.forUser()
+}
 
 @Keep
 data class FeatureFlagTabRow(
