@@ -37,7 +37,8 @@ private const val MORE_SUFFIX = "-more"
 private const val AD_ROW_NAME = "rtb-promo"
 
 // What the new home names a promo card, `card-<kind>-<place>`, and what could be read as one:
-// a kind is one word. A name of more words after `card-` is a row's (`card-and-board-games`)
+// a kind is one word, which may have underscores (`new_app`). A name of more words after
+// `card-` is a row's (`card-and-board-games`)
 private val CARD_NAME = Regex("card-[a-z0-9_]+(-[0-9]+)?")
 
 // A name as both homes write one: lowercase letters and digits in words joined by hyphens.

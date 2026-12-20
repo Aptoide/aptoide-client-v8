@@ -192,6 +192,22 @@ internal class NewServicesHomeRowsTest {
     assertNull(key)
   }
 
+  @ParameterizedTest
+  @CsvSource("2048-games, 2048", "match-3-games, match-3", "top-10-games, top-10")
+  fun `A genre named with a number is one on both homes, as it was on v7`(
+    name: String,
+    genre: String,
+  ) = scenario {
+    m Given "the row $name of a home of v7 and of one of the new services"
+    val rows = listOf(oldRow(name), newRow(name))
+
+    m When "the genre of each is read"
+    val keys = rows.map { it.genreKey() }
+
+    m Then "both read $genre"
+    assertEquals(listOf(genre, genre), keys)
+  }
+
   @Test
   fun `The top games chart reads as a genre on both homes, as it does on v7`() = scenario {
     m Given "the top games grid of a home of v7 and of one of the new services"

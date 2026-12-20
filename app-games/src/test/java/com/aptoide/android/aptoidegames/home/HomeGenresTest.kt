@@ -111,7 +111,7 @@ internal class HomeGenresTest {
     strings = [
       "apps-group-trending", "apps-group-just-arrived", "apps-group-editors-choice",
       "apps-group-looking-for-this", "apps-group-featured-appcoins",
-      "apps-group-appcoins-group-for-banner", "apps-group--games", "home-carousel-3-games",
+      "apps-group-appcoins-group-for-banner", "apps-group--games", "home-carousel_3-games",
       "home-apps-group-action-games", "apps-group-action-games-more", "apps-group-games",
       "apps-group-Action-games", "apps-group-sci_fi-games",
     ]

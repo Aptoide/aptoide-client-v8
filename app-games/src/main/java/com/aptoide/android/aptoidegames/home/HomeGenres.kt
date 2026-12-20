@@ -26,9 +26,8 @@ private const val MIN_GENRE_ROWS = 3
 // The rows that show a list of apps read by their tag: what a genre row is
 private val GENRE_ROW_TYPES = setOf(Type.APP_GRID, Type.CAROUSEL, Type.CAROUSEL_LARGE)
 
-// <genre>-games, the genre in lowercase words joined by hyphens. A word is not a number alone:
-// a number is a place, as in the names the new home gives by kind and place
-private val GENRE_NAME = Regex("((?:[a-z0-9]*[a-z][a-z0-9]*)(?:-[a-z0-9]*[a-z][a-z0-9]*)*)-games")
+// <genre>-games, the genre in lowercase words joined by hyphens
+private val GENRE_NAME = Regex("([a-z0-9]+(?:-[a-z0-9]+)*)-games")
 
 /**
  * The genre of this row, as its name says it (`<genre>-games`, on a home of v7

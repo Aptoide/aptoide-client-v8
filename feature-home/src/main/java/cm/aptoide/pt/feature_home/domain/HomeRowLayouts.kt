@@ -15,7 +15,9 @@ class HomeRowLayouts(private val byName: Map<String, Type>) {
    * [kindDefault], the type of its kind of section.
    *
    * This is the one place a row's layout is chosen. When the service sends a layout with a
-   * section, it is to win here, over the build's and the kind's.
+   * section, it is to win here, over the build's and the kind's. The experiments on the named
+   * rows tell their row by its name and its type: a row sent another layout than the build
+   * gives its name is drawn as sent and is in no experiment.
    */
   fun layoutOf(name: String, kindDefault: Type): Type = byName[name] ?: kindDefault
 
