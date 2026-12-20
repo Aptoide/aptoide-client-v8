@@ -432,6 +432,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">คุณเปิดเกมและยอมรับคำขอความยินยอมหรือความเป็นส่วนตัวที่เกมแสดง หากไม่ยอมรับ เกมจะยืนยันการติดตั้งของคุณไม่ได้</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">คุณออนไลน์อยู่และเกมยังติดตั้งอยู่</string>
   <string name="play_and_earn_rewards_paused_info_support">ยังหยุดชั่วคราวหลังผ่านไปหนึ่งวันใช่ไหม ติดต่อเราที่ การตั้งค่า → สนับสนุน</string>
+  <string name="play_and_earn_stage_waiting_user_label">รอคุณดำเนินการ</string>
+  <string name="play_and_earn_stage_waiting_user_title">เปิด %1$s เพื่อเริ่ม</string>
+  <string name="play_and_earn_stage_waiting_user_body">เปิดเกมและผ่านหน้าจอแรก นี่คือวิธีที่ %1$s ยืนยันการติดตั้งของคุณ</string>
+  <string name="play_and_earn_stage_consent_note">บางเกมจะยืนยันความคืบหน้าก็ต่อเมื่อคุณยอมรับคำขอข้อมูลของเกม</string>
+  <string name="play_and_earn_stage_open_button">เปิด %1$s</string>
+  <string name="play_and_earn_stage_waiting_game_label">รอเกมยืนยัน</string>
+  <string name="play_and_earn_stage_waiting_game_title">กำลังยืนยันการติดตั้ง</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s กำลังยืนยันการติดตั้งของคุณ โดยปกติใช้เวลาไม่กี่นาที เล่นต่อได้เลย สิ่งที่คุณทำจะยังนับเมื่อยืนยันแล้ว</string>
+  <string name="play_and_earn_stage_waiting_game_started">เริ่มเมื่อ %1$s</string>
+  <string name="play_and_earn_stage_check_now_button">ตรวจสอบตอนนี้</string>
+  <string name="play_and_earn_stage_check_failed">ไม่สามารถตรวจสอบได้ในขณะนี้ ลองอีกครั้งในอีกสักครู่</string>
+  <string name="play_and_earn_stage_confirmed_label">ยืนยันแล้ว</string>
+  <string name="play_and_earn_stage_confirmed_title">ยืนยันการติดตั้งแล้ว</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">ภารกิจเริ่มแล้ว ภารกิจแรกของคุณ: %1$s</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">ภารกิจเริ่มแล้ว</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">ยืนยันไม่ได้</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s ไม่ได้ยืนยันการติดตั้งนี้</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">หลังผ่านไป %1$d ชั่วโมง %2$s ยังไม่ได้ยืนยัน สาเหตุที่พบบ่อย:</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">ไม่ได้เปิด %1$s จาก Play &amp; Earn หลังติดตั้ง</string>
+  <string name="play_and_earn_stage_reason_installed_before">เคยติดตั้ง %1$s บนโทรศัพท์เครื่องนี้มาก่อน</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">คำขอข้อมูลของ %1$s ถูกปฏิเสธ</string>
+  <string name="play_and_earn_stage_reason_vpn">มีการเปิด VPN หรือตัวบล็อกโฆษณา</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">%1$d หน่วยของคุณยังปลอดภัย</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">ต้องการความช่วยเหลือ? ไปที่ สนับสนุน ในการตั้งค่า</string>
+  <string name="play_and_earn_stage_other_games_button">ดูเกมอื่น</string>
+  <string name="play_and_earn_stage_already_installed_body">%1$s อยู่บนโทรศัพท์เครื่องนี้ก่อนที่ Play &amp; Earn จะบันทึกการติดตั้ง รางวัลมีไว้สำหรับการติดตั้งใหม่</string>
   <string name="play_and_earn_not_eligible_info_title">ทำไมอุปกรณ์ของฉันถึงไม่มีสิทธิ์</string>
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide Games และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
   <string name="play_and_earn_waiting_title">กำลังรอ...</string>

@@ -1,4 +1,4 @@
-package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards
+package com.aptoide.android.aptoidegames.play_and_earn.domain.rewards
 
 /**
  * How each sign-in bonus request ended (AND-1003), for the analytics. Told once per request that

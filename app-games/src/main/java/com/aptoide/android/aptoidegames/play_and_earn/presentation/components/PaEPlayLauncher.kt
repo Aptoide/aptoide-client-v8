@@ -15,6 +15,7 @@ import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallOpens
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEForegroundService
@@ -82,26 +83,30 @@ class PaEPlayLauncher internal constructor(
     else -> PaEPlayMode.STATUS
   }
 
-  /** Runs the mode picked now: the service start and the game, or the permission screens. */
+  /**
+   * Runs the mode picked now: the service start and the game, or the permission screens.
+   * [opened] is told only once [open] returned (AND-1005): it is the Rewards tab's proof that the
+   * game was opened from Play & Earn. A launch that throws (the game has no launch screen any
+   * more) is logged and proves nothing.
+   */
   fun launch(
     packageName: String,
     open: () -> Unit,
     startTracking: () -> Unit,
     startStatus: (packageName: String) -> Unit,
     requestPermissions: () -> Unit,
-  ) = when (mode()) {
-    PaEPlayMode.TRACKING -> {
-      startTracking()
-      open()
+    opened: (packageName: String) -> Unit,
+  ) {
+    when (mode()) {
+      PaEPlayMode.TRACKING -> startTracking()
+      PaEPlayMode.STATUS -> startStatus(packageName)
+      PaEPlayMode.REQUEST_PERMISSIONS -> return requestPermissions()
+      // A restricted account plays without earning: no service, just the game.
+      PaEPlayMode.OPEN_ONLY -> Unit
     }
-
-    PaEPlayMode.STATUS -> {
-      startStatus(packageName)
-      open()
-    }
-
-    PaEPlayMode.REQUEST_PERMISSIONS -> requestPermissions()
-    PaEPlayMode.OPEN_ONLY -> open()
+    runCatching(open)
+      .onSuccess { opened(packageName) }
+      .onFailure { Timber.w(it, "P&E launch of $packageName failed") }
   }
 }
 
@@ -137,6 +142,7 @@ class PaEPlayLauncherViewModel @Inject constructor(
   private val playAndEarnManager: PlayAndEarnManager,
   private val missionsRepository: PaEMissionsRepository,
   private val accountRestriction: PaEAccountRestriction,
+  private val installOpens: PaEInstallOpens,
 ) : ViewModel() {
 
   /** null until the first value arrives. */
@@ -174,6 +180,7 @@ class PaEPlayLauncherViewModel @Inject constructor(
         startTracking = { PaEForegroundService.start(context) },
         startStatus = { PaEForegroundService.startStatusHeartbeat(context, it) },
         requestPermissions = { requestPermissions?.invoke() },
+        opened = { launch { installOpens.opened(it) } },
       )
     }
   }

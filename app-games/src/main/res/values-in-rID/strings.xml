@@ -432,6 +432,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Anda membuka game dan menyetujui permintaan persetujuan atau privasi yang ditampilkan. Tanpa itu, game tidak dapat mengonfirmasi instalasi Anda.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Anda online dan game masih terinstal.</string>
   <string name="play_and_earn_rewards_paused_info_support">Masih dijeda setelah sehari? Hubungi kami di Pengaturan → Dukungan.</string>
+  <string name="play_and_earn_stage_waiting_user_label">Menunggu Anda</string>
+  <string name="play_and_earn_stage_waiting_user_title">Buka %1$s untuk memulai</string>
+  <string name="play_and_earn_stage_waiting_user_body">Buka game dan lewati layar pertamanya. Dengan begitu %1$s mengonfirmasi instalasi Anda.</string>
+  <string name="play_and_earn_stage_consent_note">Beberapa game hanya mengonfirmasi progres jika Anda menyetujui permintaan datanya.</string>
+  <string name="play_and_earn_stage_open_button">Buka %1$s</string>
+  <string name="play_and_earn_stage_waiting_game_label">Menunggu game</string>
+  <string name="play_and_earn_stage_waiting_game_title">Mengonfirmasi instalasi Anda</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s sedang mengonfirmasi instalasi Anda. Biasanya ini memerlukan beberapa menit. Terus bermain: yang Anda lakukan tetap dihitung setelah dikonfirmasi.</string>
+  <string name="play_and_earn_stage_waiting_game_started">Dimulai pukul %1$s</string>
+  <string name="play_and_earn_stage_check_now_button">Periksa sekarang</string>
+  <string name="play_and_earn_stage_check_failed">Tidak dapat memeriksa saat ini. Coba lagi sebentar lagi.</string>
+  <string name="play_and_earn_stage_confirmed_label">Dikonfirmasi</string>
+  <string name="play_and_earn_stage_confirmed_title">Instalasi dikonfirmasi</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">Misi sudah aktif. Misi pertama Anda: %1$s.</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">Misi sudah aktif.</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">Tidak dapat dikonfirmasi</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s tidak mengonfirmasi instalasi ini</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">Setelah %1$d jam, %2$s belum mengonfirmasinya. Alasan yang umum:</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">%1$s tidak dibuka dari Play &amp; Earn setelah diinstal</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s pernah diinstal di ponsel ini sebelumnya</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">permintaan data %1$s ditolak</string>
+  <string name="play_and_earn_stage_reason_vpn">VPN atau pemblokir iklan sedang aktif</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">%1$d unit Anda aman.</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">Perlu bantuan? Dukungan ada di Pengaturan.</string>
+  <string name="play_and_earn_stage_other_games_button">Lihat game lain</string>
+  <string name="play_and_earn_stage_already_installed_body">%1$s sudah ada di ponsel ini sebelum Play &amp; Earn mencatat instalasi. Hadiahnya untuk instalasi baru.</string>
   <string name="play_and_earn_not_eligible_info_title">Mengapa perangkat saya tidak memenuhi syarat?</string>
   <string name="play_and_earn_not_eligible_info_body">Setiap game menggunakan alat pelacak untuk mengonfirmasi instalasi melalui Aptoide Games dan menentukan mana yang memenuhi syarat. Instalasi yang ditandai oleh pemeriksaan keamanannya, misalnya dari emulator atau alat otomatis, tidak dihitung untuk kampanye.\n\nGame Play &amp; Earn lainnya mungkin masih tersedia untuk Anda.</string>
   <string name="play_and_earn_waiting_title">Menunggu...</string>

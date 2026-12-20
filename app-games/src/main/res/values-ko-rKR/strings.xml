@@ -432,6 +432,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">게임을 열고 표시되는 동의 또는 개인정보 요청을 수락했습니다. 수락하지 않으면 게임에서 설치를 확인할 수 없습니다.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">온라인 상태이며 게임이 계속 설치되어 있습니다.</string>
   <string name="play_and_earn_rewards_paused_info_support">하루가 지나도 일시 중지 상태인가요? 설정 → 지원에서 문의하세요.</string>
+  <string name="play_and_earn_stage_waiting_user_label">내 차례</string>
+  <string name="play_and_earn_stage_waiting_user_title">%1$s 열어서 시작하기</string>
+  <string name="play_and_earn_stage_waiting_user_body">게임을 열고 첫 화면을 넘기세요. 그러면 %1$s에서 설치를 확인합니다.</string>
+  <string name="play_and_earn_stage_consent_note">일부 게임은 데이터 요청을 수락해야만 진행 상황을 확인합니다.</string>
+  <string name="play_and_earn_stage_open_button">%1$s 열기</string>
+  <string name="play_and_earn_stage_waiting_game_label">게임 확인 대기 중</string>
+  <string name="play_and_earn_stage_waiting_game_title">설치 확인 중</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s에서 설치를 확인하고 있습니다. 보통 몇 분 정도 걸립니다. 계속 플레이하세요. 확인 후에도 진행 내용이 반영됩니다.</string>
+  <string name="play_and_earn_stage_waiting_game_started">%1$s에 시작됨</string>
+  <string name="play_and_earn_stage_check_now_button">지금 확인</string>
+  <string name="play_and_earn_stage_check_failed">지금은 확인할 수 없습니다. 잠시 후 다시 시도하세요.</string>
+  <string name="play_and_earn_stage_confirmed_label">확인됨</string>
+  <string name="play_and_earn_stage_confirmed_title">설치 확인됨</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">미션이 시작되었습니다. 첫 미션: %1$s.</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">미션이 시작되었습니다.</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">확인할 수 없음</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s에서 이 설치를 확인하지 않았습니다</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">%1$d시간이 지나도 %2$s에서 확인하지 않았습니다. 일반적인 이유:</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">설치 후 Play &amp; Earn에서 %1$s을(를) 열지 않음</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s이(가) 이전에 이 휴대폰에 설치된 적 있음</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">%1$s의 데이터 요청을 거부함</string>
+  <string name="play_and_earn_stage_reason_vpn">VPN 또는 광고 차단기가 켜져 있었음</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">내 %1$d 유닛은 안전합니다.</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">도움이 필요하신가요? 설정에서 지원을 찾을 수 있습니다.</string>
+  <string name="play_and_earn_stage_other_games_button">다른 게임 보기</string>
+  <string name="play_and_earn_stage_already_installed_body">%1$s은(는) Play &amp; Earn이 설치를 기록하기 전부터 이 휴대폰에 있었습니다. 보상은 새 설치에만 적용됩니다.</string>
   <string name="play_and_earn_not_eligible_info_title">이 기기가 대상이 아닌 이유는 무엇인가요?</string>
   <string name="play_and_earn_not_eligible_info_body">각 게임은 Aptoide Games를 통한 설치를 확인하기 위해 추적 도구를 사용하며, 어떤 설치가 대상인지 결정합니다. 에뮬레이터나 자동화 도구 등 보안 검사에서 감지된 설치는 캠페인에 포함되지 않습니다.\n\n다른 Play &amp; Earn 게임은 계속 이용할 수 있습니다.</string>
   <string name="play_and_earn_waiting_title">기다림...</string>

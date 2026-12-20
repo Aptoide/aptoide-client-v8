@@ -432,6 +432,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">ゲームを開き、表示される同意またはプライバシーの確認を承認した。承認しないと、ゲームはインストールを確認できません。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">オンラインで、ゲームがインストールされたままになっている。</string>
   <string name="play_and_earn_rewards_paused_info_support">1 日経っても一時停止のままですか？［設定］→［サポート］からお問い合わせください。</string>
+  <string name="play_and_earn_stage_waiting_user_label">あなたの操作待ち</string>
+  <string name="play_and_earn_stage_waiting_user_title">%1$s を開いて開始</string>
+  <string name="play_and_earn_stage_waiting_user_body">ゲームを開いて最初の画面を進めてください。これで %1$s がインストールを確認します。</string>
+  <string name="play_and_earn_stage_consent_note">一部のゲームは、データに関する確認に同意した場合にのみ進行状況を確認します。</string>
+  <string name="play_and_earn_stage_open_button">%1$s を開く</string>
+  <string name="play_and_earn_stage_waiting_game_label">ゲームの確認待ち</string>
+  <string name="play_and_earn_stage_waiting_game_title">インストールを確認中</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s がインストールを確認しています。通常は数分かかります。プレイを続けてください。確認後もプレイ内容はカウントされます。</string>
+  <string name="play_and_earn_stage_waiting_game_started">%1$s に開始</string>
+  <string name="play_and_earn_stage_check_now_button">今すぐ確認</string>
+  <string name="play_and_earn_stage_check_failed">現在確認できません。しばらくしてからもう一度お試しください。</string>
+  <string name="play_and_earn_stage_confirmed_label">確認済み</string>
+  <string name="play_and_earn_stage_confirmed_title">インストールを確認しました</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">ミッションが開始されました。最初のミッション：%1$s。</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">ミッションが開始されました。</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">確認できませんでした</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s はこのインストールを確認しませんでした</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">%1$d 時間経っても %2$s による確認がありませんでした。主な理由：</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">インストール後に %1$s を Play &amp; Earn から開かなかった</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s が以前にこのスマートフォンにインストールされていた</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">%1$s のデータに関する確認が拒否された</string>
+  <string name="play_and_earn_stage_reason_vpn">VPN または広告ブロッカーがオンになっていた</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">あなたの %1$d ユニットは保持されています。</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">お困りですか？［設定］から［サポート］をご利用ください。</string>
+  <string name="play_and_earn_stage_other_games_button">他のゲームを見る</string>
+  <string name="play_and_earn_stage_already_installed_body">%1$s は、Play &amp; Earn がインストールを記録する前からこのスマートフォンにありました。報酬は新規インストールが対象です。</string>
   <string name="play_and_earn_not_eligible_info_title">このデバイスが対象外なのはなぜですか？</string>
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
   <string name="play_and_earn_waiting_title">待機中...</string>

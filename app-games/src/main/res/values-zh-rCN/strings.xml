@@ -432,6 +432,37 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">您已打开游戏并接受其显示的同意或隐私提示。否则游戏无法确认您的安装。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">您已联网，且游戏仍处于已安装状态。</string>
   <string name="play_and_earn_rewards_paused_info_support">一天后仍处于暂停状态？请在“设置 → 支持”中联系我们。</string>
+  <string name="play_and_earn_stage_waiting_user_label">等待您操作</string>
+  <string name="play_and_earn_stage_waiting_user_title">打开 %1$s 开始</string>
+  <string name="play_and_earn_stage_waiting_user_body">打开游戏并通过第一个界面。%1$s 会以此确认您的安装。</string>
+  <string name="play_and_earn_stage_consent_note">部分游戏只有在您接受其数据请求后才会确认进度。</string>
+  <string name="play_and_earn_stage_open_button">打开 %1$s</string>
+  <string name="play_and_earn_stage_waiting_game_label">等待游戏确认</string>
+  <string name="play_and_earn_stage_waiting_game_title">正在确认您的安装</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s 正在确认您的安装，通常需要几分钟。请继续游玩：确认后您的进度仍会计入。</string>
+  <string name="play_and_earn_stage_waiting_game_started">开始于 %1$s</string>
+  <string name="play_and_earn_stage_check_now_button">立即检查</string>
+  <string name="play_and_earn_stage_check_failed">暂时无法检查，请稍后重试。</string>
+  <string name="play_and_earn_stage_confirmed_label">已确认</string>
+  <string name="play_and_earn_stage_confirmed_title">安装已确认</string>
+  <string name="play_and_earn_stage_confirmed_first_mission">任务已开启。您的第一个任务：%1$s。</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">任务已开启。</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; Earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">无法确认</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s 未确认此次安装</string>
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="other">%1$d 小时后 %2$s 仍未确认。常见原因：</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">安装后未通过 Play &amp; Earn 打开 %1$s</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s 之前已在此手机上安装过</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">%1$s 的数据请求被拒绝</string>
+  <string name="play_and_earn_stage_reason_vpn">开启了 VPN 或广告拦截器</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="other">您的 %1$d 个单位是安全的。</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">需要帮助？可在“设置”中找到“支持”。</string>
+  <string name="play_and_earn_stage_other_games_button">查看其他游戏</string>
+  <string name="play_and_earn_stage_already_installed_body">在 Play &amp; Earn 记录安装之前，%1$s 已在此手机上。其奖励仅适用于新安装。</string>
   <string name="play_and_earn_not_eligible_info_title">为什么我的设备不符合条件？</string>
   <string name="play_and_earn_not_eligible_info_body">每款游戏都会使用追踪工具来确认通过 Aptoide Games 完成的安装，并决定哪些安装符合条件。被其安全检查标记的安装（例如来自模拟器或自动化工具的安装）不计入该活动。\n\n其他 Play &amp; Earn 游戏可能仍对您开放。</string>
   <string name="play_and_earn_waiting_title">等待中...</string>

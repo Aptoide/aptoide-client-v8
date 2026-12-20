@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.campaigns.domain.PaEAttribution
+import cm.aptoide.pt.campaigns.domain.PaEInstallStageResult
 import cm.aptoide.pt.campaigns.domain.PaERewardsState
 import cm.aptoide.pt.campaigns.domain.paeRewardsState
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
@@ -19,8 +20,8 @@ import java.util.concurrent.TimeUnit
  * when it started none (the game was already on the phone, or came from elsewhere).
  * @param mmpClick what became of that install's MMP click: an outcome, `not_sent`, or `unknown`.
  * @param wait how long ago that install finished, as a bucket.
- * @param stage the revamp's stage of the install (C2, AND-1003); [state] stays its
- * [PaEStageParam.legacyState]. Null, and not sent, until C2 computes it.
+ * @param stage the revamp's stage of the install (C2, AND-1003); [state] keeps
+ * the value the 1.23.4 reports read. Null, and not sent, with the install states switched off.
  * @param opened whether the game was opened from Play & Earn since its install; with [stage].
  * @param waitHours whole hours since the install; with [stage], when the install time is known.
  */
@@ -38,6 +39,8 @@ data class PaERewardsShown(
 /**
  * @param refusal the code of the session refusal the tab shows instead of the missions.
  * @param fact this account's install of the game, when this app started one.
+ * @param stage the revamp's install stage (AND-1005), when its switch is on. [PaERewardsShown.state]
+ * keeps the value 1.23.4 sent (decision T5); a refusal on the tab has no stage.
  */
 fun paeRewardsShown(
   attribution: PaEAttribution?,
@@ -45,6 +48,7 @@ fun paeRewardsShown(
   refusal: PaERefusalCode?,
   fact: PaEInstallFact?,
   nowMillis: Long,
+  stage: PaEInstallStageResult? = null,
 ): PaERewardsShown {
   val rewardsState = paeRewardsState(attribution, isInstalled)
   val state = when {
@@ -67,7 +71,14 @@ fun paeRewardsShown(
     entry = install.entryParam(),
     mmpClick = install.mmpClickParam(),
     wait = waitBucket(install?.let { it.finishedAt ?: it.startedAt }, nowMillis),
-  )
+  ).let { shown ->
+    val shownStage = stage?.takeIf { state != STATE_REFUSED } ?: return@let shown
+    shown.copy(
+      stage = shownStage.stage.toParam(),
+      opened = shownStage.opened,
+      waitHours = shownStage.waitHours(nowMillis),
+    )
+  }
 }
 
 /** How long ago [sinceMillis] was, as a bucket; unknown without it, or with a clock set back. */

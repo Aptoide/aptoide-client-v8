@@ -15,3 +15,6 @@ internal val RewardBadgeShape: Shape = RoundedCornerShape(8.dp)
 
 /** Shape of the Play & Earn progress bars, same brand rule as [FeatureGraphicShape]. */
 internal val ProgressBarShape: Shape = RoundedCornerShape(percent = 50)
+
+/** Shape of the install stage cards on a game's Rewards tab (AND-1005). */
+internal val PaEStageCardShape: Shape = RoundedCornerShape(16.dp)

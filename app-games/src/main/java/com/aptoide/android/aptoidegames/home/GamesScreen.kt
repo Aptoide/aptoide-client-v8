@@ -22,6 +22,8 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.MoreBonusBundl
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PlayAndEarnRewardsScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
+import com.aptoide.android.aptoidegames.play_and_earn.rememberPaERewardsNavEnabled
+import com.aptoide.android.aptoidegames.play_and_earn.rememberShouldShowPlayAndEarn
 
 const val gamesRoute = "games"
 const val INITIAL_HOME_TAB_PARAM = "initialHomeTab"
@@ -38,18 +40,32 @@ fun buildGamesRoute(initialTab: HomeTab? = null): String =
   if (initialTab == null) gamesRoute
   else "$gamesRoute?$INITIAL_HOME_TAB_PARAM=${initialTab.id}"
 
-/**
- * Resolves where a "go to rewards" action should navigate: the Rewards home tab when it is
- * available, otherwise the standalone rewards screen as a fallback.
- */
+/** Where a "go to rewards" action navigates; see [rewardsDestination]. */
 @Composable
 fun rememberRewardsDestination(): String {
   val (showHomeTabRow, tabs) = rememberHomeTabRowState()
-  return if (showHomeTabRow && tabs.any { it is HomeTab.Rewards }) {
-    buildGamesRoute(HomeTab.Rewards)
-  } else {
-    playAndEarnRewardsRoute
-  }
+  return rewardsDestination(
+    navEnabled = rememberPaERewardsNavEnabled(),
+    showPlayAndEarn = rememberShouldShowPlayAndEarn(),
+    showHomeTabRow = showHomeTabRow,
+    tabs = tabs,
+  )
+}
+
+/**
+ * With the pae_rewards_nav_enabled switch on and Play & Earn shown, the Rewards route: the
+ * destination of the bottom bar's Rewards item (AND-1010). Otherwise as before:
+ * the Rewards home tab when the tab row shows it, else the Rewards route.
+ */
+internal fun rewardsDestination(
+  navEnabled: Boolean,
+  showPlayAndEarn: Boolean,
+  showHomeTabRow: Boolean,
+  tabs: List<HomeTab>,
+): String = when {
+  navEnabled && showPlayAndEarn -> playAndEarnRewardsRoute
+  showHomeTabRow && tabs.any { it is HomeTab.Rewards } -> buildGamesRoute(HomeTab.Rewards)
+  else -> playAndEarnRewardsRoute
 }
 
 fun gamesScreen() = ScreenData(
@@ -78,7 +94,11 @@ private fun GamesScreenContent(
   initialHomeTabId: String? = null,
 ) {
   val (showHomeTabRow, tabs) = rememberHomeTabRowState()
-  var selectedTab by rememberSaveable(key = tabs.size.toString()) { mutableIntStateOf(0) }
+  // Keyed on the tabs themselves, not their count: the list can change once Play & Earn's
+  // visibility is known, and a list of the same size but other tabs must not keep the index.
+  var selectedTab by rememberSaveable(key = tabs.joinToString(",") { it.id }) {
+    mutableIntStateOf(0)
+  }
 
   LaunchedEffect(initialHomeTabId, tabs) {
     initialHomeTabId
