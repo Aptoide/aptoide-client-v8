@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.newservices
 
 import cm.aptoide.pt.aptoide_network.di.StoreName
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.feature_categories.domain.storeCategoriesUrl
 import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_home.data.deviceapi.DeviceApiHomeDataSource
@@ -16,8 +17,9 @@ import javax.inject.Singleton
  * asked on every read. Sent back to v7 this serves nothing, and the rows of v7 are read.
  *
  * A row of categories shows the categories its section lists where the categories read the
- * new services. Where they were sent back to v7, the row keeps the place the service gave
- * it and reads the categories of the store from v7, which are the ones that open there.
+ * new services: all of them, or the games' alone in a games store, as its categories screen
+ * does ([shownIn]). Where they were sent back to v7, the row keeps the place the service
+ * gave it and reads the categories of the store from v7, which are the ones that open there.
  *
  * There is no falling back: a home the new services fail to answer fails.
  *
@@ -28,6 +30,7 @@ import javax.inject.Singleton
 internal class SwitchedHomeSource @Inject constructor(
   private val home: Provider<DeviceApiHomeDataSource>,
   private val surfaces: SurfaceBackend,
+  private val catalog: CatalogVariant,
   @StoreName private val storeName: String,
 ) : HomeSource {
 
@@ -36,10 +39,16 @@ internal class SwitchedHomeSource @Inject constructor(
     val rows = home.get().home(refresh)
     if (rows.none { it.type == Type.CATEGORIES }) return rows
     return if (surfaces.readsV1(Surface.CATEGORIES)) {
-      rows.filterNot { it.listsNoCategory() }
+      rows.map { it.listingWhatTheBuildShows() }.filterNot { it.listsNoCategory() }
     } else {
       rows.map { it.readingCategoriesFromV7() }
     }
+  }
+
+  private fun Bundle.listingWhatTheBuildShows(): Bundle {
+    val grid = content as? BundleContent.Categories ?: return this
+    val shown = grid.categories.shownIn(catalog)
+    return if (shown.size == grid.categories.size) this else copy(content = grid.copy(shown))
   }
 
   // A grid with nothing to list is no row, where what it lists is what is shown

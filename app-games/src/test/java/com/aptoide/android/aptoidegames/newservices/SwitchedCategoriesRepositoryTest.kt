@@ -21,6 +21,8 @@ import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import retrofit2.HttpException
 import retrofit2.Response
 
@@ -106,11 +108,21 @@ internal class SwitchedCategoriesRepositoryTest {
     assertTrue(world.service.variants.isEmpty())
   }
 
-  @Test
-  fun `Aptoide Games lists the game categories only`() = coScenario { scope ->
-    // Its catalog holds some applications, and the service lists their categories too
-    m Given "the catalog curated for Aptoide Games, with everything on the new services"
-    val world = World(scope, catalog = CatalogVariant.AptoideGames, listed = listed)
+  @ParameterizedTest(name = "in the {0} catalog")
+  @ValueSource(strings = ["aptoide-games", "google-certified"])
+  fun `A games store lists the game categories only`(catalog: String) = coScenario { scope ->
+    // Its catalog holds some applications, and the service lists their categories too.
+    // Aptoide Games on Google Play has a repository of its own and the same rule
+    m Given "the catalog of a games store, with everything on the new services"
+    val variant = when (catalog) {
+      "aptoide-games" -> CatalogVariant.AptoideGames
+      else -> CatalogVariant.GoogleCertified
+    }
+    val world = World(
+      scope,
+      catalog = variant,
+      listed = listed + CategoryResponse(slug = "misc", title = "Misc"),
+    )
 
     m When "the categories are read"
     val categories = world.repository.getCategoriesList(V7_URL)
@@ -118,7 +130,7 @@ internal class SwitchedCategoriesRepositoryTest {
     m Then "the new services answer, asked within that catalog, with the games' half alone"
     assertEquals(listOf("games/action"), categories.map { it.name })
     assertEquals(listOf("Action"), categories.map { it.title })
-    assertEquals(listOf<String?>("aptoide-games"), world.service.variants)
+    assertEquals(listOf<String?>(catalog), world.service.variants)
     m And "v7 is not asked"
     assertTrue(world.v7.calls.isEmpty())
   }
@@ -190,8 +202,9 @@ internal class SwitchedCategoriesRepositoryTest {
     m When "the categories are read"
     val categories = world.repository.getCategoriesList(V7_URL)
 
-    m Then "v7 answers and the new services are not asked"
+    m Then "v7 answers, by the url asked, and the new services are not asked"
     assertSame(world.v7.categories, categories)
+    assertEquals(listOf("list:$V7_URL"), world.v7.calls)
     assertTrue(world.service.variants.isEmpty())
   }
 
