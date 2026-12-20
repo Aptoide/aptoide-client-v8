@@ -24,6 +24,7 @@ import cm.aptoide.pt.feature_apps.domain.Votes
 import cm.aptoide.pt.feature_campaigns.CampaignImpl
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_campaigns.CampaignTuple
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
@@ -228,8 +229,9 @@ fun AppResponse.toApp(storeName: String, campaignRepository: CampaignRepository?
  *
  * The urls are kept as sent, their placeholders (`{{OEMID}}`) filled where they are reported.
  * Gson applies none of the contract's defaults, so a list or a field may be missing whatever
- * the model says; an entry without a name, or without a web address to call, is dropped:
- * calling it could only fail.
+ * the model says. An entry is kept only with a name and an https address the HTTP client can
+ * call: anything else would make the call throw where it is fired, and a call in clear text
+ * is refused by the platform anyway.
  */
 internal fun TrackingUrlsResponse?.toCampaign(repository: CampaignRepository?): CampaignImpl? {
   if (this == null || repository == null) return null
@@ -249,11 +251,10 @@ internal fun TrackingUrlsResponse?.toCampaign(repository: CampaignRepository?): 
 private fun List<TrackingUrlResponse>?.toCampaignTuples(): List<CampaignTuple> =
   orEmpty().filterIsInstance<TrackingUrlResponse>().mapNotNull { entry ->
     val name = entry.name.said() ?: return@mapNotNull null
-    val url = entry.url?.trim()?.takeIf { it.matches(A_WEB_ADDRESS) } ?: return@mapNotNull null
+    val url = entry.url?.trim()?.takeIf { it.toHttpUrlOrNull()?.isHttps == true }
+      ?: return@mapNotNull null
     CampaignTuple(name = name, url = url)
   }
-
-private val A_WEB_ADDRESS = Regex("https?://\\S+", RegexOption.IGNORE_CASE)
 
 /**
  * The category an app is listed under, named by its slug as categories are browsed by it.

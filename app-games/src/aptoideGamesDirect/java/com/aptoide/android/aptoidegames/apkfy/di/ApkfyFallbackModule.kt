@@ -39,7 +39,7 @@ internal object ApkfyFallbackModule {
   ): ApkfyCatalogFallback = apkfyCatalogFallback(
     api = retrofit.create(AppsApi::class.java),
     storeName = storeName,
-    campaignRepository = deviceApiCampaigns(campaignRepository),
+    campaignRepository = campaignRepository,
     deviceProfile = deviceProfileProvider::get,
     locale = localeProvider::get,
   )
@@ -52,7 +52,7 @@ internal object ApkfyFallbackModule {
 internal fun apkfyCatalogFallback(
   api: AppsApi,
   storeName: String,
-  campaignRepository: CampaignRepository?,
+  campaignRepository: CampaignRepository,
   deviceProfile: () -> DeviceProfile,
   locale: () -> String?,
 ): ApkfyCatalogFallback {
@@ -60,7 +60,7 @@ internal fun apkfyCatalogFallback(
     api = api,
     variant = CatalogVariant.GoogleCertified,
     storeName = storeName,
-    campaignRepository = campaignRepository,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     deviceProfile = deviceProfile,
     locale = locale,
     dispatcher = Dispatchers.IO,

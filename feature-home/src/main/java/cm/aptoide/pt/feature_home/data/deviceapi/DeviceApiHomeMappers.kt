@@ -54,8 +54,8 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
 internal fun List<HomeSection?>.toSectionBundles(
   storeName: String,
   layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
-  // The attribution calls of the apps: see DeviceApiHomeDataSource, which always passes them
-  campaignRepository: CampaignRepository? = null,
+  // What makes the attribution calls of the apps: see DeviceApiHomeDataSource
+  campaignRepository: CampaignRepository?,
 ): List<Bundle> {
   val names = RowNames()
   val placed = mutableSetOf<Type>()
@@ -206,7 +206,7 @@ private class ShownApps(
 internal fun List<PromoCardResponse?>.toCardBundles(
   storeName: String,
   // As for the rows of a home
-  campaignRepository: CampaignRepository? = null,
+  campaignRepository: CampaignRepository?,
 ): List<Bundle> {
   val apps = ShownApps(storeName, campaignRepository)
   return mapIndexedNotNull { index, card -> card?.toBundle(place = index + 1, apps) }

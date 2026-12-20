@@ -4,18 +4,24 @@ import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
+import cm.aptoide.pt.device_api.generated.model.UpdateVerdictResponse
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.test.gherkin.scenario
 import com.google.gson.Gson
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 // An app the new services track comes with the attribution calls to make for it. They are the
 // campaign an app of v7 carries, so that every place that reports a download, a click or an
 // impression of an app does it for this one too, unchanged. The urls below are made up: no
 // test ever calls the attribution service.
+@ExperimentalCoroutinesApi
 internal class DeviceApiTrackingTest {
 
   private val tracked = TrackingUrlsResponse(
@@ -35,7 +41,7 @@ internal class DeviceApiTrackingTest {
     m Given "a summary the service tracks, and what makes the calls"
     val calls = RecordedCalls()
 
-    m When "it is mapped and its download is reported as the install buttons do"
+    m When "it is mapped and its download is reported with a replacement and an append"
     summary.toApp(storeName = "a-store", campaignRepository = calls)!!
       .campaigns!!.sendDownloadEvent(
         type = "aptoide-mmp",
@@ -51,6 +57,8 @@ internal class DeviceApiTrackingTest {
       ),
       calls.made,
     )
+    m And "no placeholder is left in it"
+    assertFalse(calls.made.single().contains("{{"))
   }
 
   @Test
@@ -58,7 +66,7 @@ internal class DeviceApiTrackingTest {
     m Given "the details of an app the service tracks"
     val calls = RecordedCalls()
 
-    m When "they are mapped and the download is reported"
+    m When "they are mapped and the download is reported with the OEM id to fill"
     detail.toApp(storeName = "a-store", campaignRepository = calls)!!
       .campaigns!!.sendDownloadEvent(type = "aptoide-mmp", toReplace = mapOf("{{OEMID}}" to "0"))
 
@@ -194,6 +202,57 @@ internal class DeviceApiTrackingTest {
       assertEquals(List(2) { "https://mmp.test/d?oemid=3" }, calls.made)
     }
 
+  @ParameterizedTest
+  @ValueSource(strings = ["https://", "http://:80", "http://mmp.test/x"])
+  fun `An address the client cannot call over https is dropped`(url: String) = scenario {
+    m Given "a summary whose only download call is at $url"
+    val app = summary.copy(trackingUrls = TrackingUrlsResponse(download = listOf(mmp(url))))
+
+    m When "it is mapped"
+    val mapped = app.toApp(storeName = "a-store", campaignRepository = RecordedCalls())!!
+
+    m Then "there is nothing to call, so no campaign"
+    assertNull(mapped.campaigns)
+  }
+
+  @Test
+  fun `An address the client can call is kept as sent, a space in it too`() = coScenario {
+    m Given "a summary whose download address has a space in its query, as v7 would call it"
+    val app = summary.copy(
+      trackingUrls = TrackingUrlsResponse(download = listOf(mmp("https://mmp.test/x?a=b c")))
+    )
+    val calls = RecordedCalls()
+
+    m When "it is mapped and the download reported"
+    app.toApp(storeName = "a-store", campaignRepository = calls)!!
+      .campaigns!!.sendDownloadEvent(type = "aptoide-mmp")
+
+    m Then "the address is called as it was sent"
+    assertEquals(listOf("https://mmp.test/x?a=b c"), calls.made)
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["", "\"tracking_urls\":null,", "\"tracking_urls\":{},"])
+  fun `An app read from the wire without tracking urls carries no campaign`(field: String) =
+    scenario {
+      m Given "a summary, a detail and an update as the service writes them, with '$field'"
+      val app = """{$field"package_name":"com.app"}"""
+      val update = """{"package_name":"com.app","status":"update_available","update":$app}"""
+      val gson = Gson()
+
+      m When "each is read and mapped"
+      val calls = RecordedCalls()
+      val apps = listOf(
+        gson.fromJson(app, AppSummaryResponse::class.java).toApp("a-store", calls),
+        gson.fromJson(app, AppResponse::class.java).toApp("a-store", calls),
+        gson.fromJson(update, UpdateVerdictResponse::class.java).update?.toApp("a-store", calls),
+      )
+
+      m Then "each is an app, none with a campaign"
+      assertEquals(listOf("com.app", "com.app", "com.app"), apps.map { it?.packageName })
+      assertEquals(listOf(null, null, null), apps.map { it?.campaigns })
+    }
+
   private fun mmp(url: String) = TrackingUrlResponse(name = "aptoide-mmp", url = url)
 }
 
@@ -205,3 +264,4 @@ internal class RecordedCalls : CampaignRepository {
     made += url
   }
 }
+

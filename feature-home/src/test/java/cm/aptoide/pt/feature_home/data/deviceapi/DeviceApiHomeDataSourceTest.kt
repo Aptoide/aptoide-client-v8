@@ -1101,7 +1101,7 @@ internal class DeviceApiHomeDataSourceTest {
   }
 
   @Test
-  fun `Every app a home shows carries the attribution calls the service asks for it`() =
+  fun `The apps of a card, a banner, a collection and a chart carry the calls sent for them`() =
     coScenario { scope ->
       m Given "a home whose card, banner, collection and chart each show an app it tracks"
       fun tracked(name: String) = roblox.copy(

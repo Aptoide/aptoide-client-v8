@@ -398,6 +398,29 @@ internal class DeviceApiUpdatesRepositoryTest {
     }
 
   @Test
+  fun `An update kept before the service sent attribution calls is read with none`() =
+    coScenario { scope ->
+      m Given "an update kept by an earlier version of the app, its payload without tracking urls"
+      val dao = FakeDao()
+      dao.save(
+        listOf(
+          DeviceApiAppUpdateData(
+            packageName = "a.b",
+            data = """{"package_name":"a.b","name":"a.b","release":{"version_code":2}}""",
+          )
+        )
+      )
+
+      m When "this version reads what is kept, with what makes the calls"
+      val kept = World(scope, dao = dao, campaignRepository = RecordedCalls())
+        .repository.getUpdates().first()
+
+      m Then "the update is there, with no campaign"
+      assertEquals(listOf("a.b" to 2), kept.map { it.packageName to it.versionCode })
+      assertEquals(listOf(null), kept.map { it.campaigns })
+    }
+
+  @Test
   fun `Removing an update forgets it by package`() = coScenario { scope ->
     m Given "two kept updates"
     val world = World(scope) { listOf(update("a.b", 2), update("c.d", 3)) }

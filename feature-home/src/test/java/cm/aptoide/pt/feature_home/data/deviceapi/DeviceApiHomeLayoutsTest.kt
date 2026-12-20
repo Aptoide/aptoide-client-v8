@@ -51,7 +51,11 @@ internal class DeviceApiHomeLayoutsTest {
       val home = listOf(chart(name))
 
       m When "it is mapped with the layouts of the build"
-      val row = home.toSectionBundles(storeName = "apps", layouts = layouts).single()
+      val row = home.toSectionBundles(
+        storeName = "apps",
+        layouts = layouts,
+        campaignRepository = null,
+      ).single()
 
       m Then "the row is drawn as $type, tagged by its name and holding its apps"
       assertEquals(type, row.type)
@@ -75,7 +79,11 @@ internal class DeviceApiHomeLayoutsTest {
     val home = listOf(collection(name))
 
     m When "it is mapped with the layouts of the build"
-    val row = home.toSectionBundles(storeName = "apps", layouts = layouts).single()
+    val row = home.toSectionBundles(
+      storeName = "apps",
+      layouts = layouts,
+      campaignRepository = null,
+    ).single()
 
     m Then "the row is drawn as $type"
     assertEquals(type, row.type)
@@ -87,7 +95,11 @@ internal class DeviceApiHomeLayoutsTest {
     val home = listOf(collection("christmas-time"), chart("top-royale"))
 
     m When "it is mapped with the layouts of the build"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles(
+      storeName = "apps",
+      layouts = layouts,
+      campaignRepository = null,
+    )
 
     m Then "the collection is a grid and the chart a carousel"
     assertEquals(listOf(Type.APP_GRID, Type.CAROUSEL), rows.map { it.type })
@@ -99,7 +111,11 @@ internal class DeviceApiHomeLayoutsTest {
     val home = listOf(chart(null), collection("trending"), chart("trending"))
 
     m When "it is mapped with the layouts of the build"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles(
+      storeName = "apps",
+      layouts = layouts,
+      campaignRepository = null,
+    )
 
     m Then "only the first trending takes the name, and its layout; the others are by kind"
     assertEquals(
@@ -115,7 +131,7 @@ internal class DeviceApiHomeLayoutsTest {
     val home = listOf(chart("trending"), collection("editors-choice"))
 
     m When "it is mapped as a build that gives no layouts maps it"
-    val rows = home.toSectionBundles(storeName = "apps")
+    val rows = home.toSectionBundles(storeName = "apps", campaignRepository = null)
 
     m Then "the chart is a carousel and the collection a grid, as before"
     assertEquals(listOf(Type.CAROUSEL, Type.APP_GRID), rows.map { it.type })
@@ -140,7 +156,11 @@ internal class DeviceApiHomeLayoutsTest {
     val home = listOf(collection("card-and-board-games"), collection("card-news-1"))
 
     m When "it is mapped"
-    val rows = home.toSectionBundles(storeName = "apps", layouts = layouts)
+    val rows = home.toSectionBundles(
+      storeName = "apps",
+      layouts = layouts,
+      campaignRepository = null,
+    )
 
     m Then "the genre keeps its name, and the other is named by its kind and place"
     assertEquals(
