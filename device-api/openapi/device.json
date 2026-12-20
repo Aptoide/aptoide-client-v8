@@ -2798,6 +2798,18 @@
           "trust": {
             "$ref": "#/components/schemas/TrustResponse"
           },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason",
+            "description": "Why `release` has nothing to install. Set exactly when `release.artifacts` is empty, null otherwise (APT-279). Known values: `incompatible_device`: we hold files for this app, but none fits the phone this request describes (`sdk`, `abi`). `not_downloadable`: we hold nothing installable for it, no base APK (a split alone installs nothing; also the Google Play variant's listing-only apps). With either value `release` is the release the page serves with no phone (on the Google Play variant, the listing's), without its files, and `size_bytes` is that page's size, so the version can be one this phone cannot install. Show the app; offer no install. Open string: new values may be added, treat an unknown one like `not_downloadable`."
+          },
           "category": {
             "anyOf": [
               {
@@ -3479,6 +3491,50 @@
             ],
             "title": "Section Slug",
             "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "subtype": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subtype"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "view_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "View Count"
           }
         },
         "type": "object",
@@ -4282,6 +4338,18 @@
           "unknown"
         ],
         "title": "SignerConsistency"
+      },
+      "Subtype": {
+        "type": "string",
+        "enum": [
+          "app_of_the_week",
+          "game_of_the_week",
+          "collection",
+          "news",
+          "new_app"
+        ],
+        "title": "Subtype",
+        "description": "Editorial article category \u2014 a clean, closed vocabulary aligned with the\nsubtypes the Android client renders."
       },
       "SuggestResponse": {
         "properties": {
