@@ -61,9 +61,18 @@ fun CategoryResponse.toCategory(): Category? {
     id = name.hashCode().toLong(),
     name = name,
     title = title?.takeIf { it.isNotBlank() } ?: slug,
+    // A one-colour shape the tile tints. Without one the tile draws its default
+    icon = iconUrl?.trim()?.takeIf { WEB_IMAGE.matches(it) },
     parent = parent,
     appCount = appCount,
   )
 }
 
 private val SLUG = Regex("[a-z0-9_-]+")
+
+// Only an address of the web is handed to the image loader, which would read a file or
+// another app's content as readily: a host, and then nothing or a path
+private val WEB_IMAGE = Regex(
+  "https?://[^\\s/\\\\@?#\\p{Cntrl}]+([/?#][^\\s\\p{Cntrl}]*)?",
+  RegexOption.IGNORE_CASE,
+)
