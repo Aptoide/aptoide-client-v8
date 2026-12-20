@@ -6,6 +6,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
@@ -55,6 +56,24 @@ internal class SignInRewardRepositoryBonusResultTest {
     assertSame(vpn, ended[0])
     assertSame(offline, ended[1])
     assertSame(already, ended[2])
+  }
+
+  @Test
+  fun `A second tap while the claim is answered tells nothing more`() = coScenario { scope ->
+    m Given "an offered bonus whose claim is waiting for its answer"
+    val answer = CompletableDeferred<Unit>()
+    events.gate = answer
+    val repository = scope.signInRewardRepository(events, bonusRefusal, bonusEvents = ended::add)
+    val reward = (repository.rewardState.value as RewardState.Unclaimed).reward
+    repository.claimReward(reward)
+
+    m When "the user taps again, then the answer arrives"
+    repository.claimReward(reward)
+    answer.complete(Unit)
+
+    m Then "one request was sent and one result is told"
+    assertEquals(1, events.sent)
+    assertEquals(listOf<Throwable?>(null), ended)
   }
 
   @Test

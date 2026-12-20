@@ -220,7 +220,7 @@ class PaEAnalytics @Inject constructor(
       params = mapOfNonNull(
         P_STATUS to if (success) STATUS_SUCCESS else STATUS_FAIL,
         P_REWARD_TYPE to rewardType.analyticsName,
-        P_CODE to code,
+        P_CODE to paeResultCodeParam(code),
       )
     )
   }
@@ -303,9 +303,10 @@ class PaEAnalytics @Inject constructor(
         P_MMP_CLICK to shown.mmpClick,
         P_WAIT to shown.wait,
         // AND-1003: the revamp's stage, beside the state the baseline reads; set from C2 on.
+        // Without a stage none of the three is sent, so the event stays as in 1.23.4.
         P_STAGE to shown.stage?.param,
-        P_OPENED to shown.opened?.yesNo(),
-        P_WAIT_HOURS to shown.waitHours?.let(::waitHoursParam),
+        P_OPENED to shown.stage?.let { shown.opened?.yesNo() },
+        P_WAIT_HOURS to shown.stage?.let { shown.waitHours?.let(::waitHoursParam) },
       )
     )
   }
@@ -416,7 +417,7 @@ class PaEAnalytics @Inject constructor(
   fun sendPaEBonusResult(result: PaEBonusResult, code: String) {
     genericAnalytics.logEvent(
       name = "pae_bonus_result",
-      params = mapOfNonNull(P_RESULT to result.param, P_CODE to code)
+      params = mapOfNonNull(P_RESULT to result.param, P_CODE to paeResultCodeParam(code))
     )
   }
 

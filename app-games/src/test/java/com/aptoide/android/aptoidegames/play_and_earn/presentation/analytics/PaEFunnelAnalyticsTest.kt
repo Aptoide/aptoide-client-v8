@@ -20,7 +20,12 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
+import java.net.SocketTimeoutException
 
 // AND-1000: the names and parameters of the funnel events, as the reports will read them.
 internal class PaEFunnelAnalyticsTest {
@@ -426,7 +431,58 @@ internal class PaEFunnelAnalyticsTest {
   }
 
   @Test
+  fun `Unknown backend words reach the events as other`() = scenario {
+    m Given "analytics that keep what they are sent"
+
+    m When "a restriction and two blocks come with words this app does not know"
+    analytics.sendPaERestrictedShown(reason = "velocity_rule_7", permanent = true)
+    analytics.sendPaEBlockedActionClick(
+      PaEBlockedSurface.REWARDS_TAB, "NEW_CODE", PaEBlockedAction.OTHER_GAMES
+    )
+    analytics.sendPaEBlockedRetryResult(
+      PaEBlockedSurface.REDEEM, null, PaEBlockedRetryResult.CLEARED
+    )
+    analytics.sendPaEExchangeResult(false, PaERewardType.ROBUX, code = "HTTP 500 at 10.0.0.1")
+    analytics.sendPaEBonusResult(PaEBonusResult.FAILED, code = "0xWallet")
+
+    m Then "an unknown word is other, a missing one none, and free text never goes out"
+    assertEquals(
+      listOf(
+        mapOf("reason" to "other", "permanent" to "yes"),
+        mapOf("surface" to "rewards_tab", "code" to "other", "action" to "other_games"),
+        mapOf("surface" to "redeem", "code" to "none", "result" to "cleared"),
+        mapOf("status" to "fail", "reward_type" to "robux", "code" to "other"),
+        mapOf("result" to "failed", "code" to "other"),
+      ),
+      logged.map { it.second },
+    )
+  }
+
+  @Test
+  fun `Without a stage, no stage detail is sent`() = scenario {
+    m Given "analytics that keep what they are sent"
+
+    m When "a state is shown with opened and hours but no stage"
+    analytics.sendPaERewardsStateShown(
+      "com.game",
+      PaERewardsShown("paused", null, "pae_view", "ok", "lt_1h", opened = true, waitHours = 3),
+    )
+
+    m Then "the event is the 1.23.4 one"
+    assertEquals(
+      setOf("package_name", "state", "entry", "mmp_click", "wait"),
+      logged.single().second?.keys,
+    )
+  }
+
+  @Test
   fun `A failed request is told by its kind, never by its message`() {
+    val http = HttpException(
+      Response.error<Any>(500, "{}".toResponseBody("application/json".toMediaType()))
+    )
+    assertEquals("http", paeErrorCode(http))
+    assertEquals("http", paeErrorCode(RuntimeException(http)))
+    assertEquals("network", paeErrorCode(SocketTimeoutException()))
     val refusal = PaERefusalException(PaERefusal(PaERefusalCode.REDEEM_LIMIT))
     assertEquals("redeem_limit", paeErrorCode(refusal))
     assertEquals("network", paeErrorCode(IOException("offline at 10.0.0.1")))

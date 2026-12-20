@@ -40,9 +40,15 @@ import java.security.SecureRandom
 import java.util.Base64
 import javax.inject.Inject
 
+/**
+ * @param pickCredential shows Google's account picker and gives the chosen credential. A
+ * parameter so tests can stand in for the picker (AND-1003): its request cannot be built on the
+ * JVM.
+ */
 @HiltViewModel
-class GoogleSignInViewModel @Inject constructor(
+class GoogleSignInViewModel internal constructor(
   private val credentialManager: CredentialManager,
+  private val pickCredential: suspend (activityContext: Context) -> Credential,
   private val userAuthRepository: WalletAuthRepository,
   private val userAccountPreferencesRepository: UserAccountPreferencesRepository,
   private val exceptionHandler: ExceptionHandler,
@@ -55,6 +61,40 @@ class GoogleSignInViewModel @Inject constructor(
   private val integrityDays: PaEIntegrityDays,
   private val paeAnalytics: PaEAnalytics,
 ) : ViewModel() {
+
+  @Inject
+  constructor(
+    credentialManager: CredentialManager,
+    userAuthRepository: WalletAuthRepository,
+    userAccountPreferencesRepository: UserAccountPreferencesRepository,
+    exceptionHandler: ExceptionHandler,
+    paESessionRefusals: PaESessionRefusals,
+    pendingRedeems: PaEPendingRedeems,
+    pendingInstalls: PaEPendingInstalls,
+    installFacts: PaEInstallFacts,
+    signInRewardRepository: SignInRewardRepository,
+    accountRestriction: PaEAccountRestriction,
+    integrityDays: PaEIntegrityDays,
+    paeAnalytics: PaEAnalytics,
+  ) : this(
+    credentialManager = credentialManager,
+    pickCredential = { context ->
+      credentialManager.getCredential(context = context, request = googleSignInRequest())
+        .credential
+    },
+    userAuthRepository = userAuthRepository,
+    userAccountPreferencesRepository = userAccountPreferencesRepository,
+    exceptionHandler = exceptionHandler,
+    paESessionRefusals = paESessionRefusals,
+    pendingRedeems = pendingRedeems,
+    pendingInstalls = pendingInstalls,
+    installFacts = installFacts,
+    signInRewardRepository = signInRewardRepository,
+    accountRestriction = accountRestriction,
+    integrityDays = integrityDays,
+    paeAnalytics = paeAnalytics,
+  )
+
   private var googleIdTokenCredential: GoogleIdTokenCredential? = null
 
   // AND-1003: each attempt tells exactly one `pae_signin_result`, with where it started.
@@ -75,23 +115,9 @@ class GoogleSignInViewModel @Inject constructor(
   }
 
   private fun launchAuthentication(activityContext: Context) {
-    val googleIdOption = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_AUTH_CLIENT_ID)
-      .setNonce(generateSecureRandomNonce())
-      .build()
-
-    val request = GetCredentialRequest.Builder()
-      .addCredentialOption(googleIdOption)
-      .build()
-
-
     viewModelScope.launch {
       runCatchingAndRecord(exceptionHandler) {
-        val result = credentialManager.getCredential(
-          context = activityContext,
-          request = request
-        )
-
-        handleAuthentication(result.credential)
+        handleAuthentication(pickCredential(activityContext))
       }.onFailure { e ->
         Timber.e("Couldn't retrieve user's credentials: ${e.message}")
         tellEnded(credentialFailure(e))
@@ -225,11 +251,22 @@ class GoogleSignInViewModel @Inject constructor(
     runCatchingAndRecord(exceptionHandler) { installFacts.clearAll() }
   }
 
-  private fun generateSecureRandomNonce(byteLength: Int = 32): String {
-    val randomBytes = ByteArray(byteLength)
-    SecureRandom.getInstanceStrong().nextBytes(randomBytes)
-    return Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes)
-  }
+}
+
+/** The "Sign in with Google" request, with a new nonce each time. */
+private fun googleSignInRequest(): GetCredentialRequest {
+  val googleIdOption = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_AUTH_CLIENT_ID)
+    .setNonce(generateSecureRandomNonce())
+    .build()
+  return GetCredentialRequest.Builder()
+    .addCredentialOption(googleIdOption)
+    .build()
+}
+
+private fun generateSecureRandomNonce(byteLength: Int = 32): String {
+  val randomBytes = ByteArray(byteLength)
+  SecureRandom.getInstanceStrong().nextBytes(randomBytes)
+  return Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes)
 }
 
 sealed interface GoogleSignInUiState {

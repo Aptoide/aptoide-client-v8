@@ -140,6 +140,16 @@ private val RESTRICTION_REASONS = setOf(
 /** A backend refusal code: lowercase when known, `other` when not, `none` without one. */
 fun paeCodeParam(raw: String?): String = knownOrOther(raw, REFUSAL_CODES)
 
+/**
+ * A request's result code as sent: one of the words [paeErrorCode] or `none` gives; anything
+ * else, which only a wrong caller could pass, is `other`. So no caller can send free text.
+ */
+fun paeResultCodeParam(code: String): String =
+  if (code in RESULT_CODES) code else CODE_OTHER
+
+private val RESULT_CODES = REFUSAL_CODES.map { it.lowercase() }.toSet() +
+  setOf(CODE_NONE, CODE_OTHER, CODE_HTTP, CODE_NETWORK)
+
 /** A restriction's public reason: lowercase when known, `other` when not, `none` without one. */
 fun paeRestrictionReasonParam(raw: String?): String = knownOrOther(raw, RESTRICTION_REASONS)
 

@@ -65,6 +65,19 @@ internal class PaESignInAttemptsTest {
   }
 
   @Test
+  fun `A new attempt replaces one that never ended, which tells nothing`() = scenario {
+    m Given "a sign-in left with no callback, from the bonus offer"
+    attempts.start(PaESignInSource.REWARD)
+
+    m When "the user starts again from the account screen, and that one succeeds"
+    attempts.start(PaESignInSource.ACCOUNT)
+    attempts.end(null)
+
+    m Then "only the second is told: an abandon is under-counted, never counted twice"
+    assertEquals(listOf(mapOf("result" to "success", "source" to "account")), results)
+  }
+
+  @Test
   fun `With no attempt in progress nothing is told`() = scenario {
     m Given "no sign-in started"
 

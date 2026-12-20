@@ -27,8 +27,10 @@ internal fun cancelled(reason: PaESignInReason) =
 internal fun failed(reason: PaESignInReason) = PaESignInOutcome(PaESignInResult.FAILED, reason)
 
 /**
- * The sign-in attempts of one screen (AND-1003): each tells exactly one result, with where it
- * started. A result with no attempt in progress (a late callback, one already told) tells nothing.
+ * The sign-in attempts of one screen (AND-1003): an attempt tells at most one result, with where
+ * it started. A result with no attempt in progress (a late callback, one already told) tells
+ * nothing. A new attempt replaces one that never ended (its screen was left with no callback):
+ * the abandoned one tells nothing, so abandons are under-counted, never counted twice.
  */
 internal class PaESignInAttempts(
   private val tell: (PaESignInResult, PaESignInReason?, PaESignInSource) -> Unit,

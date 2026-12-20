@@ -1,6 +1,11 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in
 
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.credentials.Credential
 import androidx.credentials.CredentialManager
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
@@ -24,6 +29,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.data.UserAccountPreference
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.RecordingPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.FakeEventsRepository
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
@@ -34,6 +40,7 @@ import com.google.android.gms.auth.api.identity.AuthorizationResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
@@ -277,9 +284,120 @@ internal class GoogleSignInViewModelRefusalsTest {
     assertEquals(PaEAccountRestrictionState.UNKNOWN, restriction.state.value)
   }
 
-  // ------------------------------- AND-1003: the attempts' rule is PaESignInAttemptsTest's
+  // ---------------------------------------------- AND-1003: one result per sign-in attempt
 
   private val signInResults get() = recordedAnalytics.named("pae_signin_result")
+
+  // The account picker as a test stands in for it: it never answers (the user is past it), or
+  // it fails with the given error.
+  private val pickerOpen: suspend (Context) -> Credential = { awaitCancellation() }
+
+  private fun pickerFailing(error: Throwable): suspend (Context) -> Credential = { throw error }
+
+  private fun authorized(code: String? = "code") =
+    AuthorizationResult(code, null, null, emptyList(), null, null)
+
+  @Test
+  fun `A sign-in that succeeds tells one success, with where it started`() = coScenario { scope ->
+    m Given "a sign-in started from the bonus offer, past the account picker"
+    authorization = Result.success(UserWalletData("0xWallet", "token", EMAIL))
+    val viewModel = scope.viewModel(pickCredential = pickerOpen)
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.REWARD)
+
+    m When "Google authorizes it, and the answer is handled twice"
+    viewModel.handleAuthorizationResult(authorized())
+    viewModel.handleAuthorizationResult(authorized())
+
+    m Then "one success is told, from the reward source"
+    assertEquals(listOf(mapOf("result" to "success", "source" to "reward")), signInResults)
+  }
+
+  @Test
+  fun `Each way past the picker tells its own result`() = coScenario { scope ->
+    m Given "four sign-ins, each past the account picker, that end in four ways"
+    val ends = listOf<Pair<String, (GoogleSignInViewModel) -> Unit>>(
+      "consent" to { it.handleAuthDeclined() },
+      "authorization" to { it.handleAuthError() },
+      "authorization" to { it.handleAuthorizationResult(authorized(code = null)) },
+      "network" to {
+        authorization = Result.failure(java.io.IOException("offline"))
+        it.handleAuthorizationResult(authorized())
+      },
+    )
+
+    m When "each ends"
+    ends.forEach { (_, end) ->
+      val viewModel = scope.viewModel(pickCredential = pickerOpen)
+      viewModel.signIn(ContextWrapper(null), PaESignInSource.INSTALL)
+      end(viewModel)
+    }
+
+    m Then "each told one result with its step; only the closed consent is a cancel"
+    assertEquals(
+      listOf(
+        mapOf("result" to "cancelled", "reason" to "consent", "source" to "install"),
+        mapOf("result" to "failed", "reason" to "authorization", "source" to "install"),
+        mapOf("result" to "failed", "reason" to "authorization", "source" to "install"),
+        mapOf("result" to "failed", "reason" to "network", "source" to "install"),
+      ),
+      signInResults,
+    )
+  }
+
+  @Test
+  fun `A backend that refuses the authorization tells one backend failure`() =
+    coScenario { scope ->
+      m Given "a sign-in from the account screen that our backend does not accept"
+      authorization = Result.failure(IllegalStateException("HTTP 500"))
+      val viewModel = scope.viewModel(pickCredential = pickerOpen)
+      viewModel.signIn(ContextWrapper(null), PaESignInSource.ACCOUNT)
+
+      m When "Google authorizes it"
+      viewModel.handleAuthorizationResult(authorized())
+
+      m Then "one backend failure is told, and the screen shows the error"
+      assertEquals(
+        listOf(mapOf("result" to "failed", "reason" to "backend", "source" to "account")),
+        signInResults,
+      )
+      assertTrue(viewModel.uiState.value is GoogleSignInUiState.Error)
+    }
+
+  @Test
+  fun `A closed account picker tells one cancel, and the screen is as before`() =
+    coScenario { scope ->
+      m Given "a sign-in whose account picker the user closes"
+      val viewModel = scope.viewModel(
+        pickCredential = pickerFailing(GetCredentialCancellationException("closed"))
+      )
+
+      m When "the user starts it"
+      viewModel.signIn(ContextWrapper(null), PaESignInSource.REWARD)
+
+      m Then "one cancel at the picker is told, and the screen shows today's error"
+      assertEquals(
+        listOf(mapOf("result" to "cancelled", "reason" to "picker", "source" to "reward")),
+        signInResults,
+      )
+      assertTrue(viewModel.uiState.value is GoogleSignInUiState.Error)
+    }
+
+  @Test
+  fun `A phone with no Google account tells one failure per attempt`() = coScenario { scope ->
+    m Given "a phone with no Google account"
+    val viewModel = scope.viewModel(pickCredential = pickerFailing(NoCredentialException("none")))
+
+    m When "the user tries twice, and a late authorization error arrives"
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.ACCOUNT)
+    viewModel.signIn(ContextWrapper(null), PaESignInSource.ACCOUNT)
+    viewModel.handleAuthError()
+
+    m Then "each attempt told one failure, and the late error nothing"
+    assertEquals(
+      List(2) { mapOf("result" to "failed", "reason" to "no_account", "source" to "account") },
+      signInResults,
+    )
+  }
 
   @Test
   fun `Results with no attempt in progress are not told`() = coScenario { scope ->
@@ -310,8 +428,10 @@ internal class GoogleSignInViewModelRefusalsTest {
   private fun TestScope.viewModel(
     rewards: SignInRewardRepository = signInRewardRepository(bonusEvents, signInBonusRefusal),
     restriction: PaEAccountRestriction = accountRestriction(),
+    pickCredential: suspend (Context) -> Credential = { throw UnsupportedOperationException() },
   ) = GoogleSignInViewModel(
     credentialManager = credentialManager,
+    pickCredential = pickCredential,
     userAuthRepository = walletAuthRepository,
     userAccountPreferencesRepository = UserAccountPreferencesRepository(emptyDataStore),
     exceptionHandler = object : ExceptionHandler {

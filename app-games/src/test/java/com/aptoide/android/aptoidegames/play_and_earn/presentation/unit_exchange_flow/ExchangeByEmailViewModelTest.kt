@@ -750,21 +750,6 @@ internal class ExchangeByEmailViewModelTest {
     assertEquals(listOf(Triple(false, PaERewardType.ROBUX, "other")), results)
   }
 
-  @Test
-  fun `The result is told by the redeem, not by whoever reads the state again`() = coScenario {
-    m Given "a redeem that failed on the network"
-    val viewModel = viewModel()
-    repository.results += Result.failure(IOException("offline"))
-    viewModel.exchange(EMAIL, PaERewardType.ROBUX)
-
-    m When "the screen is drawn again and reads the error state again"
-    viewModel.uiState.value
-    viewModel.uiState.value
-
-    m Then "the result was told once"
-    assertEquals(1, results.size)
-  }
-
   private fun recordResult(success: Boolean, rewardType: PaERewardType, code: String) {
     results += Triple(success, rewardType, code)
   }

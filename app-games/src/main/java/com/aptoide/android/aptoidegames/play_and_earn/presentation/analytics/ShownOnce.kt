@@ -24,8 +24,10 @@ class ShownOnce(told: Boolean = false) {
 }
 
 /**
- * Tells an impression once per visit of the screen it is drawn in (plan section 4.1): not again
- * on a recomposition or after a rotation, again on a new visit. A different [key] is a different
+ * Tells an impression once while the composable calling it stays on screen (plan section 4.1):
+ * not again on a recomposition or after a rotation, again on a new visit. Called from a branch
+ * that leaves the composition and comes back (a gate that hides and shows again), it is told
+ * again: that is a new time the impression comes up. A different [key] is a different
  * impression, told once too.
  */
 @Composable
