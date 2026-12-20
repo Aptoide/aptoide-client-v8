@@ -77,15 +77,16 @@ class PaEInstallStageModel internal constructor(
     stageChanged = analytics::sendPaEInstallStageChanged,
   )
 
-  private val last = ConcurrentHashMap<String, PaEInstallStageResult>()
+  // Keyed by wallet and game: another account on the phone never sees this one's stage.
+  private val last = ConcurrentHashMap<Pair<String?, String>, PaEInstallStageResult>()
 
   suspend fun compute(
     packageName: String,
     missions: PaEMissions,
     isInstalled: Boolean,
   ): PaEInstallStageResult {
-    if (missions.fromCache) last[packageName]?.let { return it }
     val owner = owner()
+    if (missions.fromCache) last[owner to packageName]?.let { return it }
     val fact = owner?.let { facts.get(packageName, it) }
     val now = nowMillis()
     val evidence = PaEInstallEvidence(
@@ -108,7 +109,9 @@ class PaEInstallStageModel internal constructor(
       waitHours = waitHours(),
       graceMinutes = graceMinutes(),
     )
-    last[packageName] = result
+    // A cold cached read has no attribution: it is shown, never recorded nor told as a change.
+    if (missions.fromCache) return result
+    last[owner to packageName] = result
     if (owner != null && fact != null) {
       val stage = result.stage.toParam()
       facts.markStage(packageName, owner, stage.param)?.let { change ->

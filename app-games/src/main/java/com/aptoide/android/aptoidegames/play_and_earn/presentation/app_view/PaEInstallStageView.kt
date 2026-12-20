@@ -130,8 +130,9 @@ fun rememberPaEInstallStage(
     val result by produceState<PaEInstallStageResult?>(null, packageName, missions, isInstalled, tick) {
       missions?.let { value = vm.model.compute(packageName, it, isInstalled) }
     }
-    // The limit passes while the screen is open: computed again at that instant.
-    LaunchedEffect(result?.changesAt) {
+    // The limit passes while the screen is open: computed again at that instant. Keyed on the
+    // tick too, so a wake-up that came early (the clock moved) waits again for what is left.
+    LaunchedEffect(result?.changesAt, tick) {
       val changesAt = result?.changesAt ?: return@LaunchedEffect
       delay((changesAt - System.currentTimeMillis()).coerceAtLeast(0))
       tick++

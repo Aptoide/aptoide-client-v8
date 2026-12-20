@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.time.Instant
-import java.time.format.DateTimeParseException
+import java.time.DateTimeException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -164,7 +164,10 @@ private fun PaEAttributionJson.toDomainModel(): PaEAttribution? {
 
 private fun String.toEpochMillis(): Long? = try {
   Instant.parse(trim()).toEpochMilli()
-} catch (e: DateTimeParseException) {
+} catch (e: DateTimeException) {
+  Timber.w("Unreadable P&E confirmed_at: $this")
+  null
+} catch (e: ArithmeticException) { // a valid instant too far out for epoch millis
   Timber.w("Unreadable P&E confirmed_at: $this")
   null
 }

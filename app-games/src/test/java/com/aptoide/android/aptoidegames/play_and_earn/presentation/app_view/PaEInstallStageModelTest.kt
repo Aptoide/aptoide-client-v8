@@ -151,6 +151,37 @@ internal class PaEInstallStageModelTest {
   }
 
   @Test
+  fun `A cached read with nothing kept is shown but never recorded nor told`() = coScenario {
+    m Given "an install of ours already seen waiting on the user, and a fresh process"
+    installedByUs()
+    model().compute(GAME, missions(NOT_STARTED), isInstalled = true)
+    changes.clear()
+    val fresh = model()
+
+    m When "the first read of the new process comes from the cache, with no attribution"
+    fresh.compute(GAME, missions(null, fromCache = true), isInstalled = true)
+
+    m Then "no change is told, and the next good answer is no change either"
+    fresh.compute(GAME, missions(NOT_STARTED), isInstalled = true)
+    assertTrue(changes.isEmpty())
+  }
+
+  @Test
+  fun `Another account never gets the stage kept for the last one`() = coScenario {
+    m Given "a tab showing waiting on the user for one wallet"
+    installedByUs()
+    val model = model()
+    model.compute(GAME, missions(NOT_STARTED), isInstalled = true)
+
+    m When "another wallet signs in and the missions come from the cache"
+    wallet = "0xOtherWallet"
+    val result = model.compute(GAME, missions(null, fromCache = true), isInstalled = true)
+
+    m Then "nothing is carried over: with no answer, that wallet sees the missions"
+    assertEquals(PaEInstallStage.MISSIONS, result.stage)
+  }
+
+  @Test
   fun `The confirmed card shows until it is consumed`() = coScenario {
     m Given "an install of ours the backend confirmed"
     installedByUs()

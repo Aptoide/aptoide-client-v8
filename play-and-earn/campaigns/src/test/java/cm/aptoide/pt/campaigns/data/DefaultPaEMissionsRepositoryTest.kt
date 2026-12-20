@@ -248,7 +248,7 @@ internal class DefaultPaEMissionsRepositoryTest {
 
   @Test
   fun `The confirmation time is read from the backend's attribution`() = coScenario {
-    m Given "an answer confirmed at a given second, one without a time, and one with garbage"
+    m Given "an answer confirmed at a given second, one without a time, one with garbage, and one too far out"
     fun answer(confirmedAt: String) = Gson().fromJson(
       """{"checkpoints":[],"missions":[],"campaign_id":17,
         |"attribution":{"status":"active","reason":null$confirmedAt}}""".trimMargin(),
@@ -260,10 +260,11 @@ internal class DefaultPaEMissionsRepositoryTest {
       ""","confirmed_at":"2026-12-20T10:15:30Z"""",
       "",
       ""","confirmed_at":"yesterday"""",
+      ""","confirmed_at":"+999999999-12-31T23:59:59Z"""",
     ).map { fetch(FakeApi(answer(it))).attribution?.confirmedAt }
 
     m Then "the time is kept in epoch milliseconds, and nothing is made up"
-    assertEquals(listOf(1_797_761_730_000L, null, null), times)
+    assertEquals(listOf(1_797_761_730_000L, null, null, null), times)
   }
 
   @Test
