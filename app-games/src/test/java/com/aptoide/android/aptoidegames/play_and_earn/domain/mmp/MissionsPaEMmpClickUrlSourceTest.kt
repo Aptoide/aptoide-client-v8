@@ -31,92 +31,77 @@ internal class MissionsPaEMmpClickUrlSourceTest {
   private fun missions(
     campaignId: String?,
     url: String?,
-    mmp: PaEMmpPlatform? = PaEMmpPlatform.APPSFLYER,
+    campaignName: String? = "Autumn launch",
   ) = PaEMissions(
     checkpoints = emptyList(),
     missions = emptyList(),
     campaignId = campaignId,
+    campaignName = campaignName,
     mmpClickUrl = url,
-    mmp = mmp,
+    mmp = PaEMmpPlatform.APPSFLYER,
   )
 
   private val url = "https://app.appsflyer.com/com.game?pid=aptoide_int"
 
   @Test
-  fun `Uses the click link the missions carry`() = coScenario {
+  fun `Uses the campaign the missions carry`() = coScenario {
     m Given "missions for the game with a click link"
     val repository = FakeMissionsRepository(Result.success(missions("7", url)))
 
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
+    m When "the click campaign is asked"
+    val campaign = MissionsPaEMmpClickUrlSource(repository).clickCampaign("com.game")
 
-    m Then "it is the link, campaign and MMP of the missions, fetched fresh from the network"
-    assertEquals(
-      PaEMmpClickTemplate(url = url, campaignId = "7", mmp = PaEMmpPlatform.APPSFLYER),
-      template
-    )
+    m Then "it is the id and name of the missions' campaign, fetched fresh from the network"
+    assertEquals(PaEMmpClickCampaign(id = "7", name = "Autumn launch"), campaign)
     assertEquals(listOf("com.game" to true), repository.requests)
   }
 
   @Test
-  fun `No template when the campaign has no click link`() = coScenario {
+  fun `A campaign without a name is still a click campaign`() = coScenario {
+    m Given "missions of a campaign with a click link and no name"
+    val repository =
+      FakeMissionsRepository(Result.success(missions("7", url, campaignName = null)))
+
+    m When "the click campaign is asked"
+    val campaign = MissionsPaEMmpClickUrlSource(repository).clickCampaign("com.game")
+
+    m Then "it has the id and no name"
+    assertEquals(PaEMmpClickCampaign(id = "7", name = null), campaign)
+  }
+
+  @Test
+  fun `No click campaign when the campaign has no click link`() = coScenario {
     m Given "missions without a click link"
     val repository = FakeMissionsRepository(Result.success(missions("7", null)))
 
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
+    m When "the click campaign is asked"
+    val campaign = MissionsPaEMmpClickUrlSource(repository).clickCampaign("com.game")
 
     m Then "there is none"
-    assertNull(template)
+    assertNull(campaign)
   }
 
   @Test
-  fun `No template without a campaign id`() = coScenario {
+  fun `No click campaign without a campaign id`() = coScenario {
     m Given "missions with a link but no campaign"
     val repository = FakeMissionsRepository(Result.success(missions(null, url)))
 
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
+    m When "the click campaign is asked"
+    val campaign = MissionsPaEMmpClickUrlSource(repository).clickCampaign("com.game")
 
     m Then "there is none"
-    assertNull(template)
+    assertNull(campaign)
   }
 
   @Test
-  fun `No template when the missions can't be loaded`() = coScenario {
+  fun `No click campaign when the missions can't be loaded`() = coScenario {
     m Given "the missions request fails"
     val repository = FakeMissionsRepository(Result.failure(RuntimeException("offline")))
 
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
+    m When "the click campaign is asked"
+    val campaign = MissionsPaEMmpClickUrlSource(repository).clickCampaign("com.game")
 
     m Then "there is none"
-    assertNull(template)
-  }
-
-  // AND-912: the platform decides which link parameter carries the wallet.
-  @Test
-  fun `The template says which MMP the link belongs to`() = coScenario {
-    m Given "missions of an Adjust campaign"
-    val repository =
-      FakeMissionsRepository(Result.success(missions("7", url, PaEMmpPlatform.ADJUST)))
-
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
-
-    m Then "it is an Adjust template"
-    assertEquals(PaEMmpPlatform.ADJUST, template?.mmp)
-  }
-
-  @Test
-  fun `Without an MMP the template is AppsFlyer, as before AND-916`() = coScenario {
-    m Given "missions from an older backend, with a link but no mmp"
-    val repository = FakeMissionsRepository(Result.success(missions("7", url, mmp = null)))
-
-    m When "the click template is asked"
-    val template = MissionsPaEMmpClickUrlSource(repository).clickTemplate("com.game")
-
-    m Then "it is an AppsFlyer template"
-    assertEquals(PaEMmpPlatform.APPSFLYER, template?.mmp)
+    assertNull(campaign)
   }
 }

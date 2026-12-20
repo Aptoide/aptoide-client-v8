@@ -9,7 +9,9 @@ internal class PaEMmpInstallClickTest {
 
   private val sent = mutableListOf<String>()
   private var started = 0
-  private val click = PaEMmpInstallClick("com.game") { sent += it }
+  private val click = PaEMmpInstallClick("com.game", position = 3) { packageName, position ->
+    sent += "$packageName $position"
+  }
 
   @Test
   fun `A fresh install sends the MMP click and still reports the start`() = scenario {
@@ -19,8 +21,8 @@ internal class PaEMmpInstallClickTest {
     m When "the install starts"
     click.onInstallStarted { started++ }()
 
-    m Then "the click is sent once for the game and the start is reported"
-    assertEquals(listOf("com.game"), sent)
+    m Then "the click is sent once for the game, with its position, and the start is reported"
+    assertEquals(listOf("com.game 3"), sent)
     assertEquals(1, started)
   }
 

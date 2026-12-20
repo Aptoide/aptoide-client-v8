@@ -62,9 +62,13 @@ fun PaEInstallViewShort(
   cancelable: Boolean = true,
   navigate: ((String) -> Unit)? = null,
   onNavigateToAppView: (() -> Unit)? = null,
+  position: Int? = null,
 ) {
   val normalApp = app.asNormalApp()
-  val mmpInstallClick = rememberPaEMmpInstallClick(packageName = normalApp.packageName)
+  val mmpInstallClick = rememberPaEMmpInstallClick(
+    packageName = normalApp.packageName,
+    position = position,
+  )
   val installViewState = installViewStates(
     app = normalApp,
     onInstallStarted = mmpInstallClick.onInstallStarted(onInstallStarted),

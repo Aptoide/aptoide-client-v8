@@ -5,12 +5,16 @@ import com.google.gson.JsonObject
 data class PaEMissions(
   val checkpoints: List<PaEMission>,
   val missions: List<PaEMission>,
-  // The serving campaign's MMP click link, called when the game is installed. Only from the
-  // network: the cached missions don't keep it.
+  // The serving campaign, when the developer's MMP tracks it. Only from the network: the cached
+  // missions don't keep it.
   val campaignId: String? = null,
+  // AND-985: that campaign's name, when it has one. Network only, like its id.
+  val campaignName: String? = null,
+  // That campaign's MMP click link. The app no longer calls it (AND-985: Aptoide-MMP redirects
+  // to the developer's MMP); having one is what says the developer's MMP tracks the campaign.
   val mmpClickUrl: String? = null,
   // AND-912: which MMP that link belongs to, as the backend says it (AND-916). Null from the
-  // cache, an older backend, or a platform this app doesn't know: AppsFlyer behaviour then.
+  // cache, an older backend, or a platform this app doesn't know. Not read since AND-985.
   val mmp: PaEMmpPlatform? = null,
   // Network only too: null from the cache, which keeps the missions showing.
   val attribution: PaEAttribution? = null,

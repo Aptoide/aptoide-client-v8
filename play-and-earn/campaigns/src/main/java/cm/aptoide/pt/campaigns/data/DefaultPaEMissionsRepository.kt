@@ -136,6 +136,7 @@ private fun PaEMissionsJson.toDomainModel() = PaEMissions(
   checkpoints = checkpoints.map(PaEMissionJson::toDomainModel),
   missions = missions.map(PaEMissionJson::toDomainModel),
   campaignId = campaignId?.toString(),
+  campaignName = campaignName?.trim()?.takeIf { it.isNotEmpty() },
   mmpClickUrl = mmpClickUrl?.takeIf { it.isNotBlank() },
   attribution = attribution?.toDomainModel(),
   tracking = tracking?.let { value ->
