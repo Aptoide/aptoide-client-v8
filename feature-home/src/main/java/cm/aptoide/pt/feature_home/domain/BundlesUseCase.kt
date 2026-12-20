@@ -145,8 +145,9 @@ val List<Widget>.tagsUrls: Map<String, String>
     .filterNotNull()
     .toMap()
 
+// An offer with no address has none to keep: the screen it opens reads what it shows itself
 val List<WidgetAction>.tagsUrls: List<Pair<String, String>>
-  get() = map {
+  get() = filter { it.url.isNotBlank() }.map {
     if (it.tag.endsWith("-more")) {
       it.tag to it.url + "/limit=50"
     } else {

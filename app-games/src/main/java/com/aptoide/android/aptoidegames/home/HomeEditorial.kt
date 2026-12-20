@@ -30,10 +30,10 @@ internal const val HOME_EDITORIAL_SURFACE = "home"
 
 /**
  * Whether this is the Editorial row of the experiment: a row of articles with a title and a
- * See All, that is not a card of a home answered whole. With one card the other articles stay
- * reachable only through the See All, which is part of the title's line: a row without a See
- * All, or drawn without its title, is drawn as it is, with no experiment. Asked of the row as
- * it is drawn, so after a title is hidden.
+ * See All, of v7 or of a home answered whole, and not a promo card or a single article placed
+ * as a card. With one card the other articles stay reachable only through the See All, which
+ * is part of the title's line: a row without a See All, or drawn without its title, is drawn
+ * as it is, with no experiment. Asked of the row as it is drawn, so after a title is hidden.
  */
 internal fun Bundle.isEditorialCardRow(): Boolean =
   type == Type.EDITORIAL &&

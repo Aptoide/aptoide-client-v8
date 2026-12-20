@@ -38,6 +38,7 @@ import cm.aptoide.pt.feature_home.domain.PromoDestination
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.domain.WidgetAction
 import cm.aptoide.pt.feature_home.domain.WidgetActionType
+import cm.aptoide.pt.feature_home.domain.actionsUrls
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
@@ -327,6 +328,8 @@ internal class DeviceApiHomeDataSourceTest {
         ),
         row.actions,
       )
+      m And "it gives the addresses kept for the lists of apps none to keep"
+      assertEquals(emptyMap<String, String>(), listOf(row).actionsUrls)
     }
 
   @Test

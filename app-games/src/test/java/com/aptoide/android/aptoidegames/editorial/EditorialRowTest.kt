@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.net.URLDecoder
 
 // The articles a row of the home shows without asking for them: a home answered whole says
 // them, one card or a row of several, and a row of v7 says none and reads its own.
@@ -113,5 +114,47 @@ internal class EditorialRowTest {
 
       m Then "it is, as today's row is"
       assertTrue(isRow)
+    }
+
+  @Test
+  fun `A row of articles with no title, or with no See All, is not the row of the experiment`() =
+    scenario {
+      m Given "an articles row with no title, and one with a title that offers no more"
+      val seeAll = WidgetAction(
+        type = WidgetActionType.BUTTON,
+        tag = "home-editorial-more",
+        url = "",
+      )
+      val articles = BundleContent.Articles(listOf(meta("mech-arena")))
+      val untitled = row(content = articles, title = "", actions = listOf(seeAll))
+      val whole = row(content = articles)
+
+      m When "each is asked whether it is the editorial row of the experiment"
+      val areRows = listOf(untitled, whole).map { it.isEditorialCardRow() }
+
+      m Then "neither is: each is drawn as it is"
+      assertEquals(listOf(false, false), areRows)
+    }
+
+  @Test
+  fun `The See All of a row keeps a title the service wrote whole on its way to the list`() =
+    scenario {
+      m Given "a row whose title has the characters a route gives a meaning to"
+      val title = "Tips / Tricks? 100% #1"
+
+      m When "the route of its See All is built"
+      val route = buildSeeMoreEditorialsRoute(
+        title = title,
+        bundleTag = "home-editorial-more",
+        subtype = null,
+      )
+
+      m Then "the title travels encoded, so the route is still the list's, with that title"
+      assertEquals(
+        "seeMoreEditorials/Tips%20%2F%20Tricks%3F%20100%25%20%231/home-editorial-more" +
+          "?subtype=null",
+        route,
+      )
+      assertEquals(title, URLDecoder.decode(route.split("/")[1], Charsets.UTF_8.name()))
     }
 }

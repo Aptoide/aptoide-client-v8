@@ -90,8 +90,9 @@ private fun HomeSection.toBundle(
       ),
       title = section.title,
       content = it,
-      rest = section.collectionSlug?.let(DeviceApiList::Collection)
-        .takeIf { section.hasMore == true },
+      restUrl = section.collectionSlug?.let(DeviceApiList::Collection)
+        .takeIf { section.hasMore == true }
+        ?.let(DeviceApiListUrl::build),
     )
   }
 
@@ -106,7 +107,8 @@ private fun HomeSection.toBundle(
       ),
       title = section.title,
       content = it,
-      rest = section.listing?.toList().takeIf { section.hasMore == true },
+      restUrl = section.listing?.toList().takeIf { section.hasMore == true }
+        ?.let(DeviceApiListUrl::build),
     )
   }
 
@@ -168,7 +170,7 @@ private fun HomeSection.toBundle(
       type = Type.EDITORIAL,
       title = section.title,
       content = BundleContent.Articles(articles),
-      restUrl = ARTICLES_REST.takeIf { section.hasMore == true },
+      restUrl = NO_ADDRESS.takeIf { section.hasMore == true },
     )
   }
 
@@ -303,19 +305,17 @@ private class RowNames {
 }
 
 /**
- * A row named [name], holding [content]: nothing, when the app fills the row itself. [rest]
- * is the list the row is the head of when it offers to show all of it: the offer is made
- * the way a row of v7 makes it, with the url the list is kept as, and is not made for a
- * list that has no url, nor by a row with no title.
+ * A row named [name], holding [content]: nothing, when the app fills the row itself.
+ * [restUrl] is where the rest is when the row offers to show all of it: the url a list of
+ * apps is kept as, the way a row of v7 says it, or [NO_ADDRESS] for the list of articles.
+ * The offer is not made without one, nor by a row with no title.
  */
 private fun row(
   name: String,
   type: Type,
   title: String?,
   content: BundleContent?,
-  rest: DeviceApiList? = null,
-  // Where the rest is, for a row whose rest is not a list of apps
-  restUrl: String? = rest?.let(DeviceApiListUrl::build),
+  restUrl: String? = null,
   source: BundleSource = BundleSource.MANUAL,
 ) = Bundle(
   title = title.said().orEmpty(),
@@ -342,9 +342,9 @@ private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 // make one
 private const val MORE_SUFFIX = "-more"
 
-// Where the rest of a row of articles is: the app's own list of articles, which is read by
-// no address
-private const val ARTICLES_REST = ""
+// Where the rest of a row of articles is: the app's own list of articles, which its screen
+// reads by no address. Kept out of the addresses the lists of apps are read by
+private const val NO_ADDRESS = ""
 
 // What the name of every promo card starts with
 private const val CARD_PREFIX = "card-"
