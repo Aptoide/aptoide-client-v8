@@ -261,6 +261,21 @@ internal class TopChartsPodiumTest {
   }
 
   @Test
+  fun `The chip of a genre named with its half reports its slug, as before`() = scenario {
+    m Given "the chips of genres named by the half of the catalog and the slug"
+    val chips = genreFilters(listOf(genre("games/action", "Action"), genre("games/sports", "S")))
+
+    m When "the placement each reports is asked"
+    val tags = chips.drop(1).map { it.placement().tag }
+
+    m Then "it ends with the slug alone"
+    assertEquals(listOf("top-charts-action", "top-charts-sports"), tags)
+    m And "each chip still asks for its genre by its whole name, under an id of its own"
+    assertEquals(listOf("games/action", "games/sports"), chips.drop(1).map { it.category })
+    assertEquals(listOf("games/action", "games/sports"), chips.drop(1).map { it.id })
+  }
+
+  @Test
   fun `No chip reads as a sponsored row`() = scenario {
     m Given "the chips of Aptoide and of a few genres of Aptoide Games"
     val chips = listOf("applications", "games", "action", "strategy", "sports-games", "arcade")

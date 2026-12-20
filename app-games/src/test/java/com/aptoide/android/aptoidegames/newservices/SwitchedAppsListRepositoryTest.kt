@@ -410,6 +410,98 @@ internal class SwitchedAppsListRepositoryTest {
       assertTrue(world.catalog.listings.isEmpty())
     }
 
+  // A category named by its half of the catalog, as the new services list it: one slug can be
+  // listed under both halves, and the bare slug asks the service for one of them only
+
+  @Test
+  fun `A category named with its half is asked for by both, page after page`() =
+    coScenario { scope ->
+      m Given "the sports of the games, in two pages"
+      val world = World(
+        scope,
+        pages = mapOf(
+          null to page("a.first", next = "cursor-2"),
+          "cursor-2" to page("b.second"),
+        ),
+      )
+
+      m When "its first apps are read, then its pages walked"
+      world.repository.getCategoryAppsList("games/sports")
+      val pager = world.repository.categoryAppsPager("games/sports")
+      pager?.next()
+      pager?.next()
+
+      m Then "every request names the games' sports, the later page by its cursor"
+      assertEquals(
+        List(3) { Listing(category = "games/sports", sort = "downloads", limit = 50) },
+        world.catalog.listings,
+      )
+      assertEquals(listOf(null, null, "cursor-2"), world.catalog.cursors)
+    }
+
+  @Test
+  fun `A category named with its half keeps it in the order picked`() = coScenario { scope ->
+    m Given "the sports of the applications, in two pages"
+    val world = World(
+      scope,
+      pages = mapOf(
+        null to page("a.first", next = "cursor-2"),
+        "cursor-2" to page("b.second"),
+      ),
+    )
+
+    m When "its newest apps are read, then its pages from A to Z walked"
+    world.repository.getCategoryAppsList("applications/sports", sort = "latest")
+    val pager = world.repository.categoryAppsPager("applications/sports", sort = "alpha")
+    pager?.next()
+    pager?.next()
+
+    m Then "every request names the applications' sports, in the sort picked"
+    assertEquals(
+      listOf(
+        Listing(category = "applications/sports", sort = "latest", limit = 50),
+        Listing(category = "applications/sports", sort = "alpha", limit = 50),
+        Listing(category = "applications/sports", sort = "alpha", limit = 50),
+      ),
+      world.catalog.listings,
+    )
+  }
+
+  @Test
+  fun `A category named by its slug alone is asked for by it, as before`() =
+    coScenario { scope ->
+      // An old route, or a name from anywhere that does not say the half
+      m Given "a catalog with everything on the new services"
+      val world = World(scope, listing = listOf("a.first"))
+
+      m When "the apps of sports are read by the slug alone"
+      world.repository.getCategoryAppsList("sports")
+
+      m Then "the service is asked for the slug as it is"
+      assertEquals(listOf("sports"), world.catalog.listings.map { it.category })
+    }
+
+  @Test
+  fun `Sent back to v7, a category named with its half reaches v7 by its slug`() =
+    coScenario { scope ->
+      // A screen opened from the new services' categories, read after the switch went off:
+      // v7 gets what it got before the half was part of the name
+      m Given "the categories sent back to v7"
+      val world = World(scope, flags = mapOf("v1_categories" to false))
+
+      m When "the games' sports is read, all at once, in the order picked and in pages"
+      world.repository.getCategoryAppsList("games/sports")
+      world.repository.getCategoryAppsList("games/sports", sort = "latest")
+      world.repository.categoryAppsPager("games/sports", sort = "latest")
+
+      m Then "v7 is asked for the slug alone, and the new services are not asked"
+      assertEquals(
+        listOf("category:sports", "category:sports:latest", "pager:sports:latest"),
+        world.v7.calls,
+      )
+      assertTrue(world.catalog.listings.isEmpty())
+    }
+
   // What a row of a home of the new services offers to see all of
 
   @Test

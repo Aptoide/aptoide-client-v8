@@ -102,7 +102,10 @@ internal class PlayHomeWidgetsRepositoryTest {
     assertEquals("Action", action.title)
     assertEquals(WidgetType.APPS_GROUP, action.type)
     assertEquals(WidgetLayout.GRID, action.layout)
-    assertEquals("newservices/listApps/category=game_action/sort=downloads/limit=9", action.view)
+    assertEquals(
+      "newservices/listApps/category=games%2Fgame_action/sort=downloads/limit=9",
+      action.view,
+    )
   }
 
   @Test

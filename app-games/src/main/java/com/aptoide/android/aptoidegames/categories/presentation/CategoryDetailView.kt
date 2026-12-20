@@ -30,6 +30,7 @@ import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiStateProvider
 import cm.aptoide.pt.feature_apps.presentation.pagedCategoryApps
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListCard
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdListPlan
@@ -39,6 +40,7 @@ import com.aptoide.android.aptoidegames.ads.native_ads.rememberCategoryListNativ
 import com.aptoide.android.aptoidegames.analytics.presentation.AnalyticsContext
 import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
@@ -157,6 +159,13 @@ private fun CategoryDetailFrame(
 }
 
 /**
+ * The placement a download from the list of the category called [categoryName] reports: the
+ * one its screen was opened with, tagged by the category's slug.
+ */
+internal fun BundleMeta?.ofCategory(categoryName: String): BundleMeta? =
+  this?.copy(tag = categorySlug(categoryName))
+
+/**
  * The games of the category called [categoryName] as its screen lists them, under whatever is
  * above: the list read on as it is scrolled, a native ad among the rows, and the loading,
  * empty, error and no connection states in its place. A screen that draws more than one such
@@ -184,7 +193,7 @@ internal fun CategoryAppsView(
     navigate(
       buildAppViewRoute(app)
         .withItemPosition(index)
-        .withBundleMeta(analyticsContext.bundleMeta?.copy(tag = categoryName))
+        .withBundleMeta(analyticsContext.bundleMeta.ofCategory(categoryName))
     )
   }
 

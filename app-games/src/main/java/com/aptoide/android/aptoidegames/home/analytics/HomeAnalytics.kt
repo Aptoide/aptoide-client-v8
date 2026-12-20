@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.home.analytics
 
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_CATEGORY
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_NAME
@@ -34,7 +35,7 @@ class HomeAnalytics(
   ) = genericAnalytics.logEvent(
     name = "top_charts_filter_clicked",
     params = analyticsContext.copy(itemPosition = position)
-      .toGenericParameters(P_CATEGORY to filter)
+      .toGenericParameters(P_CATEGORY to categorySlug(filter))
   )
 
   /**

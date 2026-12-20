@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.home
 import androidx.annotation.StringRes
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_categories.domain.Category
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 
@@ -64,10 +65,13 @@ internal fun ChartFilter.request(sort: String): ChartRequest =
 
 /**
  * The placement a download under this chip reports: Top Charts' own for the whole chart, and
- * that name followed by the chip's for the others, so that all of them read as Top Charts.
+ * that name followed by the chip's for the others, so that all of them read as Top Charts. A
+ * genre is named by its slug there, without its half of the catalog.
  */
 internal fun ChartFilter.placement(): BundleMeta =
-  category?.let { TOP_CHARTS_META.copy(tag = "${TOP_CHARTS_META.tag}-$id") } ?: TOP_CHARTS_META
+  category
+    ?.let { TOP_CHARTS_META.copy(tag = "${TOP_CHARTS_META.tag}-${categorySlug(id)}") }
+    ?: TOP_CHARTS_META
 
 /** An app with the place it is shown at, from 1. Its position in reports is one less. */
 internal data class RankedApp(val rank: Int, val app: App) {

@@ -49,6 +49,19 @@ internal class CategoriesAnalyticsTest {
   }
 
   @Test
+  fun `A category named with its half is reported by its slug, as before`() = scenario {
+    // Reports kept naming categories by their slug when the half joined the name. The two
+    // sports of a catalog that lists both are then reported alike
+    m Given "a user on the games' sports"
+    m When "the category is tapped and its order changed"
+    analytics.sendCategoryClick(categoryName = "games/sports", analyticsContext = onCategory)
+    analytics.sendCategorySortClick("games/sports", "az", 2, onCategory)
+
+    m Then "both events name the category by its slug"
+    assertEquals(listOf("sports", "sports"), firebase.events.map { it.second?.get("category") })
+  }
+
+  @Test
   fun `The names of the event fit what Firebase takes`() = scenario {
     m Given "the event sent once"
     analytics.sendCategorySortClick("action", "new", 1, onCategory)

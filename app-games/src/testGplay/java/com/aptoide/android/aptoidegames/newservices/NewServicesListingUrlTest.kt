@@ -24,6 +24,25 @@ internal class NewServicesListingUrlTest {
   }
 
   @Test
+  fun `A category named with its half survives being written, added to and read back`() =
+    scenario {
+      // The half is joined to the slug by a slash, which also parts the url's segments
+      m Given "a listing of nine of the games' sports, with the limit bundles add to see all"
+      val listing = NewServicesListing(category = "games/sports", sort = "downloads", limit = 9)
+      val url = NewServicesListingUrl.build(listing)
+
+      m When "it is read back, as it is and with the limit added"
+      val read = NewServicesListingUrl.parse(url)
+      val seeAll = NewServicesListingUrl.parse("$url/limit=50")
+
+      m Then "the category is whole in both"
+      assertEquals(listing, read)
+      assertEquals(listing.copy(limit = 50), seeAll)
+      m And "the url still has one segment per value"
+      assertEquals("newservices/listApps/category=games%2Fsports/sort=downloads/limit=9", url)
+    }
+
+  @Test
   fun `A listing without a limit is written without one`() = scenario {
     m Given "a listing with no limit"
     val listing = NewServicesListing(category = "games", sort = "downloads", limit = null)
