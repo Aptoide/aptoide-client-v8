@@ -2,7 +2,6 @@ package com.aptoide.android.aptoidegames.editorial
 
 import cm.aptoide.pt.extensions.asWebAddress
 
-
 /**
  * A line of an article as the new services write it: plain text with bold, italic and links
  * marked the way markdown marks them, and nothing else of markdown.
