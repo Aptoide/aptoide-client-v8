@@ -465,6 +465,13 @@
   <string name="play_and_earn_blocked_update_button">حدّث الآن</string>
   <string name="play_and_earn_hold_title">مكافآتك معلّقة</string>
   <string name="play_and_earn_hold_generic_body">تم تقييد حسابك بواسطة عمليات التحقق الأمني لدينا.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">تم رصد أكثر من حساب واحد على هذا الهاتف. يسمح Play &amp; Earn بحساب واحد لكل هاتف.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">تم استخدام هذا الحساب على عدد كبير جدًا من الهواتف.</string>
+  <string name="play_and_earn_hold_reason_country_changes">تم استخدام هذا الحساب من عدة دول خلال فترة قصيرة.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">تم رصد اتصال يُخفي موقعك.</string>
+  <string name="play_and_earn_hold_reason_manual">قام فريقنا بتقييد هذا الحساب.</string>
+  <string name="play_and_earn_hold_until">حتى %1$s</string>
+  <string name="play_and_earn_hold_permanent">هذا التقييد دائم.</string>
   <string name="play_and_earn_hold_units_kept_no_count">وحداتك محفوظة.</string>
   <string name="play_and_earn_hold_can_still_play">لا يزال بإمكانك تثبيت جميع الألعاب واللعب بها.</string>
   <string name="play_and_earn_hold_support">هل تعتقد أن هذا خطأ؟ تجد الدعم في الإعدادات.</string>

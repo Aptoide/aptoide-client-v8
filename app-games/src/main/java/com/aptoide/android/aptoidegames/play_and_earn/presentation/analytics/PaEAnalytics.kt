@@ -331,10 +331,6 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  fun sendPaERestrictedShown() {
-    genericAnalytics.logEvent(name = "pae_restricted_shown", params = null)
-  }
-
   /**
    * The restricted screen with what is known of the restriction (C4b): its public reason, or
    * `none`, and whether it is permanent.

@@ -405,6 +405,13 @@
   <string name="play_and_earn_blocked_update_button">อัปเดตเลย</string>
   <string name="play_and_earn_hold_title">รางวัลของคุณถูกระงับไว้</string>
   <string name="play_and_earn_hold_generic_body">บัญชีของคุณถูกจำกัดโดยการตรวจสอบความปลอดภัยของเรา</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ตรวจพบบัญชีมากกว่าหนึ่งบัญชีในโทรศัพท์เครื่องนี้ Play &amp; Earn อนุญาตหนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">บัญชีนี้ถูกใช้ในโทรศัพท์หลายเครื่องเกินไป</string>
+  <string name="play_and_earn_hold_reason_country_changes">บัญชีนี้ถูกใช้จากหลายประเทศในเวลาอันสั้น</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">ตรวจพบการเชื่อมต่อที่ซ่อนตำแหน่งของคุณ</string>
+  <string name="play_and_earn_hold_reason_manual">ทีมงานของเราได้จำกัดบัญชีนี้</string>
+  <string name="play_and_earn_hold_until">จนถึง %1$s</string>
+  <string name="play_and_earn_hold_permanent">ข้อจำกัดนี้เป็นแบบถาวร</string>
   <string name="play_and_earn_hold_units_kept_no_count">หน่วยของคุณยังคงอยู่</string>
   <string name="play_and_earn_hold_can_still_play">คุณยังติดตั้งและเล่นเกมทั้งหมดได้</string>
   <string name="play_and_earn_hold_support">คิดว่าเป็นข้อผิดพลาดใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>

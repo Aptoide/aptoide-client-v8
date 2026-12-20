@@ -417,6 +417,13 @@
   <string name="play_and_earn_blocked_update_button">अभी अपडेट करें</string>
   <string name="play_and_earn_hold_title">आपके रिवॉर्ड होल्ड पर हैं</string>
   <string name="play_and_earn_hold_generic_body">हमारी सुरक्षा जाँचों ने आपके अकाउंट को प्रतिबंधित कर दिया है।</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">इस फ़ोन पर एक से ज़्यादा अकाउंट मिले हैं। Play &amp; Earn में हर फ़ोन पर एक ही अकाउंट की अनुमति है।</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">इस अकाउंट का इस्तेमाल बहुत ज़्यादा फ़ोन पर किया गया है।</string>
+  <string name="play_and_earn_hold_reason_country_changes">इस अकाउंट का इस्तेमाल कम समय में कई देशों से किया गया है।</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">आपकी लोकेशन छिपाने वाला कनेक्शन मिला है।</string>
+  <string name="play_and_earn_hold_reason_manual">हमारी टीम ने इस अकाउंट को प्रतिबंधित किया है।</string>
+  <string name="play_and_earn_hold_until">%1$s तक</string>
+  <string name="play_and_earn_hold_permanent">यह प्रतिबंध स्थायी है।</string>
   <string name="play_and_earn_hold_units_kept_no_count">आपकी यूनिट्स सुरक्षित रखी गई हैं।</string>
   <string name="play_and_earn_hold_can_still_play">आप अब भी हर गेम इंस्टॉल करके खेल सकते हैं।</string>
   <string name="play_and_earn_hold_support">लगता है यह गलती है? सपोर्ट आपको सेटिंग्स में मिलेगा।</string>

@@ -181,14 +181,14 @@ internal class PaEFunnelAnalyticsTest {
 
     m When "Learn more is tapped on a paused game, and the restricted screen is shown"
     analytics.sendPaERewardsBlockedLearnMoreClick("com.game", "paused")
-    analytics.sendPaERestrictedShown()
+    analytics.sendPaERestrictedShown(reason = null, permanent = false)
 
-    m Then "both are logged"
+    m Then "both are logged, the restriction without a known reason as none (AND-1008)"
     assertEquals(
       listOf(
         "pae_rewards_blocked_click_learnmore" to
           mapOf("package_name" to "com.game", "state" to "paused"),
-        "pae_restricted_shown" to null,
+        "pae_restricted_shown" to mapOf("reason" to "none", "permanent" to "no"),
       ),
       logged,
     )
@@ -207,7 +207,7 @@ internal class PaEFunnelAnalyticsTest {
     analytics.sendPaERewardsStateShown("com.game", shown)
     analytics.sendPaEInstallConfirmed("com.game", shown)
     analytics.sendPaERewardsBlockedLearnMoreClick("com.game", "paused")
-    analytics.sendPaERestrictedShown()
+    analytics.sendPaERestrictedShown(reason = null, permanent = false)
 
     m Then "no name is longer than 40 characters"
     assertEquals(8, logged.size)

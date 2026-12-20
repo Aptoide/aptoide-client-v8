@@ -62,11 +62,14 @@ enum class PaERefusalReason {
  * @param retryAt when the request may be tried again, for the limits that say so.
  * @param reason what the backend adds to the code, for the few refusals with a screen of
  * their own.
+ * @param restriction why and until when, for [PaERefusalCode.ACCOUNT_RESTRICTED] only
+ * (AND-1008): null when the backend did not say.
  */
 data class PaERefusal(
   val code: PaERefusalCode,
   val retryAt: Instant? = null,
   val reason: PaERefusalReason? = null,
+  val restriction: PaERestrictionInfo? = null,
 )
 
 /** A refusal already read from its HTTP error, for repositories that return typed failures. */
@@ -110,12 +113,25 @@ object PaERefusals {
       val refusalCode = PaERefusalCode.entries
         .firstOrNull { it.name == code && it.httpStatus == httpStatus }
         ?: return null
-      PaERefusal(
-        code = refusalCode,
-        retryAt = detail.stringOrNull("retry_at")?.toInstantOrNull(),
-        reason = detail.stringOrNull("reason")
-          ?.let { reason -> PaERefusalReason.entries.firstOrNull { it.name == reason } },
-      )
+      if (refusalCode == PaERefusalCode.ACCOUNT_RESTRICTED) {
+        // Its reason is one of the restriction's public words, not a [PaERefusalReason].
+        PaERefusal(
+          code = refusalCode,
+          retryAt = detail.stringOrNull("retry_at")?.toInstantOrNull(),
+          restriction = paERestrictionInfoOf(
+            reason = detail.stringOrNull("reason"),
+            endsAt = detail.stringOrNull("ends_at"),
+            permanent = detail.booleanOrNull("permanent"),
+          ),
+        )
+      } else {
+        PaERefusal(
+          code = refusalCode,
+          retryAt = detail.stringOrNull("retry_at")?.toInstantOrNull(),
+          reason = detail.stringOrNull("reason")
+            ?.let { reason -> PaERefusalReason.entries.firstOrNull { it.name == reason } },
+        )
+      }
     } catch (e: Exception) {
       null
     }
@@ -181,7 +197,12 @@ private fun JsonObject.stringOrNull(name: String): String? = get(name)
   ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
   ?.asString
 
-private fun String.toInstantOrNull(): Instant? =
+private fun JsonObject.booleanOrNull(name: String): Boolean? = get(name)
+  ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }
+  ?.asBoolean
+
+/** A backend time: UTC when it carries no zone. Null when it cannot be read. */
+internal fun String.toInstantOrNull(): Instant? =
   runCatching { Instant.parse(this) }.getOrNull()
     ?: runCatching { OffsetDateTime.parse(this).toInstant() }.getOrNull()
     // No zone given: the backend's times are UTC.

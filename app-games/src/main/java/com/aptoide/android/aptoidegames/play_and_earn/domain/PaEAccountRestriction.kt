@@ -4,6 +4,7 @@ import android.os.SystemClock
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
@@ -13,12 +14,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.time.Duration
+import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -48,6 +52,9 @@ enum class PaEAccountRestrictionState {
  *   current account is the authority (a refusal may still belong to the last account), and
  *   when it cannot tell, the refusal's word stands.
  * - Forgotten when the account changes ([forget]); never asked nor set for a signed-out user.
+ * - With the restriction, what the backend says of it ([info], AND-1008): why and until when.
+ *   At that end the backend is asked once more on its own, so the hold lifts when the ban ends
+ *   even if no screen comes back to the front.
  */
 @Singleton
 class PaEAccountRestriction internal constructor(
@@ -56,6 +63,7 @@ class PaEAccountRestriction internal constructor(
   refusals: Flow<PaERefusal>,
   private val nowMillis: () -> Long,
   private val scope: CoroutineScope,
+  private val wallNow: () -> Instant = Instant::now,
 ) {
 
   @Inject
@@ -86,6 +94,15 @@ class PaEAccountRestriction internal constructor(
    */
   val settled: StateFlow<Boolean> = _settled.asStateFlow()
 
+  private val _info = MutableStateFlow<PaERestrictionInfo?>(null)
+
+  /**
+   * Why the account is restricted and until when, while it is (AND-1008). Null when not
+   * restricted, not known, or when the backend did not say (its switch is off): the hold screen
+   * then shows its generic sentence.
+   */
+  val info: StateFlow<PaERestrictionInfo?> = _info.asStateFlow()
+
   // Bumped when the account changes: a refusal handled across that change is not this account's.
   private val accountGeneration = AtomicInteger()
 
@@ -95,12 +112,13 @@ class PaEAccountRestriction internal constructor(
   private var latestRequest = 0
   private var refreshJob: Job? = null
   private var nextAskAtMillis: Long? = null
+  private var endJob: Job? = null
 
   init {
     scope.launch {
       refusals.collect { refusal ->
         try {
-          if (refusal.code == PaERefusalCode.ACCOUNT_RESTRICTED) onAccountRefusal()
+          if (refusal.code == PaERefusalCode.ACCOUNT_RESTRICTED) onAccountRefusal(refusal)
         } catch (e: CancellationException) {
           throw e
         } catch (e: Exception) {
@@ -127,6 +145,7 @@ class PaEAccountRestriction internal constructor(
     refreshJob?.cancel()
     refreshJob = null
     nextAskAtMillis = null
+    setInfo(null)
     _state.value = PaEAccountRestrictionState.UNKNOWN
     _settled.value = false
   }
@@ -144,12 +163,19 @@ class PaEAccountRestriction internal constructor(
       // Signed out: nothing to ask, and nothing counted, so signing in asks at once.
       if (!signedIn() || request != latestRequest) return@launch
       nextAskAtMillis = nowMillis() + REFRESH_INTERVAL_MS
-      val status = accountStatus.getStatus()
+      val answer = accountStatus.getStatus()
       if (request != latestRequest) return@launch
-      when (status) {
-        PaEAccountStatus.RESTRICTED -> _state.value = PaEAccountRestrictionState.RESTRICTED
-        PaEAccountStatus.NOT_RESTRICTED ->
+      when (answer.status) {
+        PaEAccountStatus.RESTRICTED -> {
+          setInfo(answer.restriction)
+          _state.value = PaEAccountRestrictionState.RESTRICTED
+        }
+
+        PaEAccountStatus.NOT_RESTRICTED -> {
+          setInfo(null)
           _state.value = PaEAccountRestrictionState.NOT_RESTRICTED
+        }
+
         // What was known stays known; the next screen may try again soon.
         PaEAccountStatus.UNKNOWN -> nextAskAtMillis = nowMillis() + RETRY_AFTER_FAILURE_MS
       }
@@ -157,12 +183,33 @@ class PaEAccountRestriction internal constructor(
     }
   }
 
-  private suspend fun onAccountRefusal() {
+  private suspend fun onAccountRefusal(refusal: PaERefusal) {
     val generation = accountGeneration.get()
     if (!signedIn() || generation != accountGeneration.get()) return
+    // A refusal that does not say why keeps what is known; the status asked below decides.
+    refusal.restriction?.let(::setInfo)
     _state.value = PaEAccountRestrictionState.RESTRICTED
     _settled.value = true
     ask(force = true)
+  }
+
+  /**
+   * Keeps [newInfo] and, when it ends at a time still to come, asks the backend again just
+   * after that time. One wait at a time: a new answer, a lift or an account change replaces it.
+   * An end already past asks nothing: the screens' own recheck (every minute while the hold is
+   * shown) takes over, so a phone clock or a backend still holding the ban never makes a loop.
+   */
+  private fun setInfo(newInfo: PaERestrictionInfo?) {
+    _info.value = newInfo
+    endJob?.cancel()
+    endJob = null
+    val endsAt = newInfo?.endsAt?.takeUnless { newInfo.permanent } ?: return
+    val waitMillis = Duration.between(wallNow(), endsAt).toMillis()
+    if (waitMillis < 0) return
+    endJob = scope.launch {
+      delay(waitMillis + END_MARGIN_MS)
+      ask(force = true)
+    }
   }
 
   // A wallet that cannot be read is no one signed in: nothing is asked nor restricted.
@@ -178,5 +225,8 @@ class PaEAccountRestriction internal constructor(
   companion object {
     const val REFRESH_INTERVAL_MS = 60_000L
     const val RETRY_AFTER_FAILURE_MS = 10_000L
+
+    /** Asked this long after a restriction's end: the backend lifts a ban once past its end. */
+    const val END_MARGIN_MS = 1_000L
   }
 }

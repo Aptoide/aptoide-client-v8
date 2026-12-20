@@ -419,6 +419,13 @@
   <string name="play_and_earn_blocked_update_button">ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ</string>
   <string name="play_and_earn_hold_title">ਤੁਹਾਡੇ ਇਨਾਮ ਰੋਕੇ ਗਏ ਹਨ</string>
   <string name="play_and_earn_hold_generic_body">ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਜਾਂਚਾਂ ਨੇ ਤੁਹਾਡੇ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾ ਦਿੱਤੀ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ਇਸ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਤੋਂ ਵੱਧ ਖਾਤੇ ਮਿਲੇ ਹਨ। Play &amp; Earn ਵਿੱਚ ਹਰ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਖਾਤੇ ਦੀ ਇਜਾਜ਼ਤ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">ਇਹ ਖਾਤਾ ਬਹੁਤ ਸਾਰੇ ਫ਼ੋਨਾਂ ’ਤੇ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_country_changes">ਇਹ ਖਾਤਾ ਥੋੜ੍ਹੇ ਸਮੇਂ ਵਿੱਚ ਕਈ ਦੇਸ਼ਾਂ ਤੋਂ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">ਤੁਹਾਡੀ ਟਿਕਾਣਾ ਲੁਕਾਉਣ ਵਾਲਾ ਕਨੈਕਸ਼ਨ ਮਿਲਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_manual">ਸਾਡੀ ਟੀਮ ਨੇ ਇਸ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾਈ ਹੈ।</string>
+  <string name="play_and_earn_hold_until">%1$s ਤੱਕ</string>
+  <string name="play_and_earn_hold_permanent">ਇਹ ਪਾਬੰਦੀ ਸਥਾਈ ਹੈ।</string>
   <string name="play_and_earn_hold_units_kept_no_count">ਤੁਹਾਡੇ ਯੂਨਿਟ ਸੰਭਾਲੇ ਹੋਏ ਹਨ।</string>
   <string name="play_and_earn_hold_can_still_play">ਤੁਸੀਂ ਅਜੇ ਵੀ ਹਰ ਗੇਮ ਇੰਸਟਾਲ ਕਰਕੇ ਖੇਡ ਸਕਦੇ ਹੋ।</string>
   <string name="play_and_earn_hold_support">ਲੱਗਦਾ ਹੈ ਇਹ ਗਲਤੀ ਹੈ? ਸਹਿਯੋਗ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗ ਵਿੱਚ ਮਿਲੇਗਾ।</string>

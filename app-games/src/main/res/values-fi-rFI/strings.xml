@@ -417,6 +417,13 @@
   <string name="play_and_earn_blocked_update_button">Päivitä nyt</string>
   <string name="play_and_earn_hold_title">Palkkiosi on jäädytetty</string>
   <string name="play_and_earn_hold_generic_body">Tilisi on rajoitettu turvatarkistustemme vuoksi.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Tässä puhelimessa havaittiin useampi kuin yksi tili. Play &amp; Earn sallii yhden tilin puhelinta kohden.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Tiliä on käytetty liian monessa puhelimessa.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Tiliä on käytetty useista maista lyhyessä ajassa.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Havaittiin yhteys, joka piilottaa sijaintisi.</string>
+  <string name="play_and_earn_hold_reason_manual">Tiimimme rajoitti tätä tiliä.</string>
+  <string name="play_and_earn_hold_until">%1$s asti</string>
+  <string name="play_and_earn_hold_permanent">Tämä rajoitus on pysyvä.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Yksikkösi säilyvät.</string>
   <string name="play_and_earn_hold_can_still_play">Voit yhä asentaa ja pelata kaikkia pelejä.</string>
   <string name="play_and_earn_hold_support">Onko tämä mielestäsi virhe? Tuki löytyy Asetuksista.</string>

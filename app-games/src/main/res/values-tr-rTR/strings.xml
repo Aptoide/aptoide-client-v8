@@ -417,6 +417,13 @@
   <string name="play_and_earn_blocked_update_button">Şimdi güncelle</string>
   <string name="play_and_earn_hold_title">Ödülleriniz beklemede</string>
   <string name="play_and_earn_hold_generic_body">Hesabınız güvenlik kontrollerimiz tarafından kısıtlandı.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Bu telefonda birden fazla hesap tespit edildi. Play &amp; Earn, telefon başına bir hesaba izin verir.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Bu hesap çok fazla telefonda kullanıldı.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Bu hesap kısa sürede birden fazla ülkeden kullanıldı.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Konumunuzu gizleyen bir bağlantı tespit edildi.</string>
+  <string name="play_and_earn_hold_reason_manual">Ekibimiz bu hesabı kısıtladı.</string>
+  <string name="play_and_earn_hold_until">%1$s tarihine kadar</string>
+  <string name="play_and_earn_hold_permanent">Bu kısıtlama kalıcıdır.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Birimleriniz korunuyor.</string>
   <string name="play_and_earn_hold_can_still_play">Tüm oyunları yüklemeye ve oynamaya devam edebilirsiniz.</string>
   <string name="play_and_earn_hold_support">Bunun bir hata olduğunu mu düşünüyorsunuz? Destek bölümünü Ayarlar\'da bulabilirsiniz.</string>

@@ -14,6 +14,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
@@ -415,7 +416,7 @@ internal class GoogleSignInViewModelRefusalsTest {
   private fun TestScope.accountRestriction() = PaEAccountRestriction(
     accountStatus = object : PaEAccountStatusRepository {
       // Cannot tell: a refusal's word stands.
-      override suspend fun getStatus() = PaEAccountStatus.UNKNOWN
+      override suspend fun getStatus() = PaEAccountStatusAnswer(PaEAccountStatus.UNKNOWN)
     },
     isSignedIn = { true },
     refusals = restrictedRefusals,
