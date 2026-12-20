@@ -30,6 +30,9 @@ sealed interface BundleContent {
   /** One article, as a card. */
   data class Article(val article: ArticleMeta) : BundleContent
 
+  /** The articles of a row of articles, in the order to show them. */
+  data class Articles(val articles: List<ArticleMeta>) : BundleContent
+
   /** A promo card: what it tells, its picture when it has one, and where it leads. */
   data class Promo(
     val headline: String,

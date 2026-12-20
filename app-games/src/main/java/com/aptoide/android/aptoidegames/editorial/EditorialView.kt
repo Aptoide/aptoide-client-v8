@@ -85,7 +85,18 @@ fun EditorialBundle(
 }
 
 /**
- * The articles of a row of [bundle]: the one its home said, when it was answered whole, else
+ * The articles the home already said of this row, when it was answered whole: the one of a
+ * card, or the several of a row. Null for a row that says none and reads its own, as every
+ * row of v7 does.
+ */
+internal fun Bundle.saidArticles(): List<ArticleMeta>? = when (val held = content) {
+  is BundleContent.Article -> listOf(held.article)
+  is BundleContent.Articles -> held.articles
+  else -> null
+}
+
+/**
+ * The articles of a row of [bundle]: those its home said, when it was answered whole, else
  * the list the row reads.
  */
 @Composable
@@ -94,9 +105,9 @@ internal fun rememberEditorialRow(
   subtype: String?,
   readsV7: Boolean,
 ): ArticleListUiState {
-  val held = bundle.content as? BundleContent.Article
-  return if (held != null) {
-    remember(held) { ArticleListUiState.Idle(articles = listOf(held.article)) }
+  val said = bundle.saidArticles()
+  return if (said != null) {
+    remember(said) { ArticleListUiState.Idle(articles = said) }
   } else {
     rememberEditorialListState(
       tag = bundle.tag,
