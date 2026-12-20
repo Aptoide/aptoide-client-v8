@@ -16,10 +16,7 @@
   <string name="settings_general_title">Algemeen</string>
   <string name="settings_title">Instellingen</string>
   <string name="settings_support">Ondersteuning</string>
-  <string name="settings_feedback_button">Feedback verzenden</string>
-  <string name="settings_feedback_title">Feedback verzenden</string>
   <string name="settings_legal_title">Juridisch</string>
-  <string name="settings_send_feedback_body">Laat ons weten wat je van Aptoide Games vindt!\n\u2022 Mis je een functie die je graag zou gebruiken?\n\u2022 Wat kunnen we verbeteren?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Beschrijving (minimaal 50 tekens)</string>
   <string name="settings_storage_title">Opslag</string>
   <string name="settings_storage_clear_cache_title">Wis cache</string>
@@ -42,6 +39,7 @@
   <string name="notifications_context_body">We houden je op de hoogte van de nieuwste trends in de gamewereld!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opties</string>
+  <string name="toolbar_logo_talkback">Home</string>
   <string name="app_view_image_description_body">Afbeelding van %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Pictogram van %1$s</string>
@@ -104,6 +102,25 @@
   <string name="trusted_badge">Betrouwbaar</string>
   <string name="official_game_badge">Officiële game</string>
   <string name="editorial_card_views_short">%s weergaven</string>
+  <string name="editorial_kind_app_of_the_week">App van de week</string>
+  <string name="editorial_kind_game_of_the_week">Game van de week</string>
+  <string name="editorial_kind_collection">Collectie</string>
+  <string name="editorial_kind_news">Nieuws</string>
+  <string name="editorial_kind_new_app">Nieuwe app</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d reactie</item>
+    <item quantity="other">%d reacties</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Anoniem</string>
+  <string name="editorial_comment_edited">bewerkt</string>
+  <string name="editorial_comments_first_title">Reageer als eerste</string>
+  <string name="editorial_comment_sign_in_button">Log in om te reageren</string>
+  <string name="editorial_comment_box_label">Je reactie</string>
+  <string name="editorial_comment_box_hint">Schrijf een reactie</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d van %2$d tekens</string>
+  <string name="editorial_comment_box_send_button">Verzenden</string>
+  <string name="editorial_comment_box_sent_message">Je reactie is geplaatst.</string>
+  <string name="editorial_comment_failure_daily_limit_body">Je hebt de limiet voor reacties van vandaag bereikt. Probeer het morgen opnieuw.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Geen opslagruimte</string>
   <string name="out_of_space_body">Je hebt %s nodig om met de installatie door te gaan.</string>
@@ -114,6 +131,7 @@
   <string name="appview_status_installed_talkback">Geïnstalleerd</string>
   <string name="appview_status_failed_talkback">Niet gelukt</string>
   <string name="appview_action_cancel_talkback">Annuleren</string>
+  <string name="appview_related_apps_title">Vergelijkbare games</string>
   <string name="appview_installer_talkback">%1$s-installatieprogramma.</string>
   <string name="appview_action_double_tap_talkback">Dubbeltik voor %1$s</string>
   <!-- Search -->
@@ -144,7 +162,20 @@
   <string name="settings_auto_update_button">Games automatisch bijwerken</string>
   <string name="powered_by_title" comment="powered_by">Aangeboden door</string>
   <string name="contact_support_title" comment="contact_support">Neem contact op met support</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">We vragen je de volgende informatie te verstrekken:\n\u2022 Wanneer je het probleem voor de eerste keer hebt ervaren\n\u2022 In welke game je de aankoop hebt gedaan\n\nZodra je op Sturen tikt, wordt je e-mailapp geopend. Je kunt een screenshot of video over het probleem toevoegen!</string>
+  <string name="support_field_body">Vertel ons wat er is gebeurd:\n\u2022 Om welke app of game gaat het?\n\u2022 Wat verwachtte je en wat gebeurde er in plaats daarvan?\n\nZodra je op Sturen tikt, wordt je e-mailapp geopend. Je kunt een screenshot of video over het probleem toevoegen!</string>
+  <string name="support_category_title">Categorie*</string>
+  <string name="support_category_placeholder">Selecteer een categorie</string>
+  <string name="support_category_app_request_title">App-verzoek</string>
+  <string name="support_category_app_request_body">Vraag een app aan die niet beschikbaar is op %1$s of die verouderd is</string>
+  <string name="support_category_aptoide_app_title">%1$s-app</string>
+  <string name="support_category_aptoide_app_body">Problemen met onze %1$s-app voor Android</string>
+  <string name="support_category_apps_support_title">App-ondersteuning</string>
+  <string name="support_category_apps_support_body">Problemen met apps die in de %1$s-store worden aangeboden</string>
+  <string name="support_category_account_delete_title">Account verwijderen</string>
+  <string name="support_category_account_delete_body">Verzoeken om accountverwijdering</string>
+  <string name="support_category_play_and_earn_body">Problemen met de functie Play &amp; Earn</string>
+  <string name="support_category_others_title">Overig</string>
+  <string name="support_category_others_body">Elk ander onderwerp dat je met ons wilt delen</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Wil je deze game installeren?</string>
   <string name="apkfy_whats_aptoide_games_title">Wat is Aptoide Games?</string>
   <string name="apkfy_install_body">Vind je favoriete game en nog veel meer in Aptoide Games!</string>
@@ -159,7 +190,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Veilige en geverifieerde APK\'s</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Inloggen niet nodig</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Geen Aptoide-games? <1>Geen Roblox-updates.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Geen Aptoide Games? <1>Geen Roblox-updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Houd Aptoide Games - ontvang updates als eerste, speel als eerste.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Slechts 10 MB. Je merkt er niets van.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Betaal met de Aptoide Wallet</string>
@@ -308,7 +339,7 @@
   <string name="genai_history_body">Eerdere chats met GameGenie</string>
   <string name="genai_new_chat_button">Nieuwe chat</string>
   <string name="gamegenie_companion_play">Spelen</string>
-  <string name="gamegenie_companion_play_smarter">Of speel slimmer met behulp van GameGenie\'s in-game overlay.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Of speel slimmer met behulp van GameGenie\'s <1>in-game overlay</1>.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Schakel <1>overlay-toestemming</1> in en laat GameGenie je naar de overwinning leiden!]]></string>
   <string name="gamegenie_overlay_permission_accept">Laten we het doen!</string>
   <string name="gamegenie_overlay_tooltip">Speel in-game overlay</string>
@@ -417,20 +448,20 @@
   <string name="play_and_earn_notification_status_body">Je krijgt een melding zodra de game een missie bevestigt.</string>
   <string name="play_and_earn_mission_completed_notification_body">Je hebt %1$d UT verdiend in %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn-tracking</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide gebruikt deze instelling om je in-app-activiteit te meten en je te belonen voor speeltijd en behaalde mijlpalen. Als je dit uitschakelt, worden beloningen niet bijgehouden totdat je een spel opnieuw via Aptoide start.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide meet je activiteit in apps om je speeltijd bij te schrijven. Als dit uit staat, worden bij spelen via Aptoide alleen de missies bijgehouden die de game zelf bevestigt.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Geslaagd! Je beloningsreis begint nu 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Het is lastig om buiten de Google Store om geld te verdienen. Verleen deze toestemmingen zodat we <1>de gameplay kunnen verifiëren</1> en <2>beloningen naar je portemonnee kunnen sturen</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Een paar Android-instellingen ontgrendelen en je beloningen stromen binnen.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Beperkte instellingen toestaan</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google verbergt de knop. Op het volgende scherm:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android verstopt dit achter een menu. We brengen je er direct naartoe.</string>
   <string name="play_and_earn_permissions_settings_path">Instellingen → Apps → Aptoide Games → ⋮ → Beperkte instellingen toestaan</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot met de locatie van de beperkte instellingen</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Definitieve toestemmingen</string>
-  <string name="play_and_earn_permissions_display_over_apps">\'Weergeven boven andere apps\' toestaan</string>
-  <string name="play_and_earn_permissions_display_description">Zie je beloningen in realtime groeien zonder je spel te onderbreken.</string>
-  <string name="play_and_earn_permissions_app_usage_data">\'App-gebruiksgegevens\' toestaan</string>
-  <string name="play_and_earn_permissions_usage_description">Dit bewijst dat je speelt, zodat we je uitbetaling kunnen vrijgeven.</string>
-  <string name="play_and_earn_permissions_go_button">Ga!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Laatste toestemmingen verlenen</string>
+  <string name="play_and_earn_permissions_display_over_apps">Beloningen boven je game tonen</string>
+  <string name="play_and_earn_permissions_display_description">Zie je beloningen in realtime groeien, zonder je game te verlaten.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Je speeltijd bijhouden</string>
+  <string name="play_and_earn_permissions_usage_description">Hiermee meten we je sessies, zodat beloningen in de juiste portemonnee terechtkomen.</string>
+  <string name="play_and_earn_permissions_go_button">Inschakelen en gaan verdienen</string>
   <string name="play_and_earn_permissions_trusted_app">Betrouwbare app</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Beloningen zijn gepauzeerd ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">We kunnen je speeltijd nog niet tellen. Schakel deze instelling in om te beginnen met verdienen.</string>
@@ -459,11 +490,98 @@
   <string name="promotional_bonus_up_to">Tot</string>
   <string name="promotional_bonus_label">Bonus</string>
   <string name="appview_auto_open_when_ready">Automatisch openen indien gereed</string>
+  <string name="appview_unavailable_removed_title">Deze app is niet meer beschikbaar</string>
+  <string name="appview_unavailable_country_title">Deze app is niet beschikbaar in je land</string>
+  <string name="appview_unavailable_age_title">Deze app is voor %1$d jaar en ouder</string>
+  <string name="appview_unavailable_age_unknown_title">Deze app heeft een leeftijdsbeperking</string>
+  <string name="appview_unavailable_not_found_title">We konden deze app niet vinden</string>
   <string name="play_and_earn_collect_button">Tik om te verzamelen</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Misschien later</string>
   <string name="play_and_earn_earn_amount_badge">Verdien %1$s</string>
+  <string name="account_sign_in_title">Inloggen</string>
+  <string name="account_sign_in_play_and_earn_body">Log in om recensies en reacties te schrijven of om beloningen te verdienen met Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">Doorgaan met e-mail</string>
+  <string name="account_sign_in_google_talkback">Inloggen met Google</string>
+  <string name="account_sign_in_google_body">Inloggen met Google is voor Play &amp; Earn-beloningen.</string>
+  <string name="account_sign_in_email_title">Wat is je e-mailadres?</string>
+  <string name="account_sign_in_email_body">We mailen je een code van 6 cijfers om in te loggen. Geen wachtwoord nodig.</string>
+  <string name="account_sign_in_email_label">E-mail</string>
+  <string name="account_sign_in_email_send_button">Code verzenden</string>
+  <string name="account_sign_in_legal_body">Als je doorgaat, ga je akkoord met: %1$s en %2$s.</string>
+  <string name="account_sign_in_code_title">Voer de code in</string>
+  <string name="account_sign_in_code_body">We hebben een code van 6 cijfers gestuurd naar %1$s. De code verloopt over 10 minuten.</string>
+  <string name="account_sign_in_code_label">Code</string>
+  <string name="account_sign_in_code_confirm_button">Inloggen</string>
+  <string name="account_sign_in_code_resend_button">Nieuwe code verzenden</string>
+  <string name="account_sign_in_code_resend_wait_body">Nieuwe code verzenden over %1$d s</string>
+  <string name="account_sign_in_code_change_email_button">Ander e-mailadres gebruiken</string>
+  <string name="account_failure_invalid_email_body">Dat lijkt geen geldig e-mailadres.</string>
+  <string name="account_failure_too_many_requests_body">Te veel pogingen. Probeer het later opnieuw.</string>
+  <string name="account_failure_delivery_failed_body">We konden de code niet verzenden. Probeer het opnieuw.</string>
+  <string name="account_failure_wrong_code_body">Die code is onjuist of verlopen.</string>
+  <string name="account_failure_no_connection_body">Geen verbinding. Controleer je internet en probeer het opnieuw.</string>
+  <string name="account_failure_signed_out_body">Je sessie is beëindigd. Log opnieuw in.</string>
+  <string name="account_failure_unexpected_body">Er is iets fout gegaan. Probeer het opnieuw.</string>
+  <string name="account_settings_sign_in_title">Inloggen bij Aptoide</string>
+  <string name="account_settings_sign_in_body">Schrijf recensies en reacties met je account.</string>
+  <string name="account_settings_sign_in_button">Inloggen</string>
+  <string name="account_settings_email_sign_in_button">Inloggen met e-mail</string>
+  <string name="account_settings_title">Aptoide-account</string>
+  <string name="account_settings_manage_title">Account beheren</string>
+  <string name="account_settings_display_name_title">Weergavenaam</string>
+  <string name="account_settings_display_name_anonymous_body">Anoniem</string>
+  <string name="account_settings_display_name_not_set_body">Niet ingesteld</string>
+  <string name="account_settings_delete_button">Account verwijderen</string>
+  <string name="account_display_name_title">Kies een weergavenaam</string>
+  <string name="account_display_name_body">Deze wordt getoond bij je recensies en reacties. Laat leeg om anoniem te plaatsen.</string>
+  <string name="account_display_name_label">Weergavenaam</string>
+  <string name="account_display_name_save_button">Opslaan</string>
+  <string name="account_delete_title">Account verwijderen</string>
+  <string name="account_delete_explain_title">Je Aptoide-account verwijderen?</string>
+  <string name="account_delete_explain_body">Binnen een dag worden je recensies verwijderd en tonen je reacties je naam niet meer. Dit kan niet ongedaan worden gemaakt.</string>
+  <string name="account_delete_explain_wallet_body">Je Play &amp; Earn-login met Google blijft ongewijzigd.</string>
+  <string name="account_delete_send_code_button">Mail me een code</string>
+  <string name="account_delete_code_body">We hebben een code van 6 cijfers gestuurd naar het e-mailadres van je account. Voer de code in om je account definitief te verwijderen.</string>
+  <string name="account_delete_confirm_button">Mijn account verwijderen</string>
+  <string name="account_delete_done_message">Je account is verwijderd.</string>
+  <string name="appview_about_title">Over deze game</string>
+  <string name="appview_about_read_more_button">Meer lezen</string>
+  <string name="appview_about_show_less_button">Minder tonen</string>
+  <string name="appview_reviews_title">Beoordelingen en recensies</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s beoordeling</item>
+    <item quantity="other">%1$s beoordelingen</item>
+  </plurals>
+  <string name="appview_reviews_none_body">Nog geen recensies.</string>
+  <string name="appview_reviews_see_all_button">Alle recensies bekijken</string>
+  <string name="appview_review_anonymous">Anoniem</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d ster, %2$d%%</item>
+    <item quantity="other">%1$d sterren, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">%d van de 5 sterren</item>
+    <item quantity="other">%d van de 5 sterren</item>
+  </plurals>
+  <string name="appview_review_write_button">Schrijf een recensie</string>
+  <string name="appview_review_own_title">Je recensie</string>
+  <string name="appview_review_edit_button">Bewerken</string>
+  <string name="appview_review_delete_button">Verwijderen</string>
+  <string name="appview_review_delete_title">Je recensie verwijderen?</string>
+  <string name="appview_review_delete_body">Je beoordeling en wat je hebt geschreven worden verwijderd.</string>
+  <string name="appview_review_delete_failed_body">Je recensie kon niet worden verwijderd. Probeer het opnieuw.</string>
+  <string name="appview_review_form_title">Schrijf een recensie</string>
+  <string name="appview_review_form_edit_title">Je recensie bewerken</string>
+  <string name="appview_review_form_rating_label">Je beoordeling (verplicht)</string>
+  <string name="appview_review_form_body_label">Je recensie (optioneel)</string>
+  <string name="appview_review_form_body_hint">Vertel anderen wat je ervan vindt</string>
+  <string name="appview_review_form_counter_talkback">%1$d van %2$d tekens</string>
+  <string name="appview_review_form_send_button">Verzenden</string>
+  <string name="appview_review_form_sent_message">Je recensie is verzonden.</string>
+  <string name="appview_review_form_load_failed_body">We konden niet controleren of je al een recensie hebt geschreven. Probeer het opnieuw.</string>
+  <string name="appview_review_form_failure_daily_limit_body">Je hebt de limiet voor recensies van vandaag bereikt. Probeer het morgen opnieuw.</string>
   <string name="play_and_earn_earn_more_button">Meer verdienen</string>
   <string name="play_and_earn_earn_title">Verdien %1$s</string>
   <string name="play_and_earn_exchange_almost_there">Je bent er bijna!</string>

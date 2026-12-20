@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <application>
+  <!-- What a transfer to another device leaves behind: see the rules file -->
+  <application android:dataExtractionRules="@xml/account_data_extraction_rules">
     <!--
       AdMob app id required by Google Mobile Ads, which the MAX Google adapters pull in.
       Only the direct distribution ships those adapters; the value comes from the

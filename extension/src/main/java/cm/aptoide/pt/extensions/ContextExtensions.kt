@@ -61,7 +61,10 @@ fun Context.sendMail(
 ) {
   try {
     val intent = Intent(Intent.ACTION_VIEW)
-    val data = Uri.parse("mailto:$destinationEmail?subject=$subject&body=$body")
+    // Encoded, or a "&", "#" or "%" in what the user wrote cuts the e-mail short.
+    val data = Uri.parse(
+      "mailto:$destinationEmail?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}"
+    )
     intent.data = data
     startActivity(intent)
   } catch (t: Throwable) {

@@ -11,13 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
-import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,11 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -49,10 +43,10 @@ import cm.aptoide.pt.extensions.toAnnotatedString
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.AccentButton
+import com.aptoide.android.aptoidegames.design_system.EmailTextField
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
-import com.aptoide.android.aptoidegames.drawables.icons.getError
 import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
@@ -547,49 +541,6 @@ private fun ExchangeEmailForm(
       },
     )
   }
-}
-
-@Composable
-private fun EmailTextField(
-  value: String,
-  isError: Boolean,
-  onValueChange: (String) -> Unit,
-) {
-  val contentColor = if (isError) Palette.Error else Palette.White
-  OutlinedTextField(
-    modifier = Modifier.fillMaxWidth(),
-    value = value,
-    onValueChange = onValueChange,
-    singleLine = true,
-    isError = isError,
-    shape = RectangleShape,
-    textStyle = AGTypography.DescriptionGames.copy(color = contentColor),
-    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-    placeholder = {
-      Text(
-        text = "you@example.com",
-        style = AGTypography.DescriptionGames,
-      )
-    },
-    trailingIcon = if (isError) {
-      {
-        Image(
-          imageVector = getError(Palette.Error),
-          contentDescription = null,
-          modifier = Modifier.size(20.dp),
-        )
-      }
-    } else null,
-    colors = TextFieldDefaults.outlinedTextFieldColors(
-      textColor = Palette.White,
-      cursorColor = Palette.White,
-      errorCursorColor = Palette.Error,
-      focusedBorderColor = Palette.White,
-      unfocusedBorderColor = Palette.White,
-      errorBorderColor = Palette.Error,
-      placeholderColor = Palette.White.copy(alpha = 0.5f),
-    ),
-  )
 }
 
 private fun String.isValidEmail(): Boolean =

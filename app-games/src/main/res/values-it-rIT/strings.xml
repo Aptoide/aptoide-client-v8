@@ -16,10 +16,7 @@
   <string name="settings_general_title">Generale</string>
   <string name="settings_title">Impostazioni</string>
   <string name="settings_support">Supporto</string>
-  <string name="settings_feedback_button">Invia Feedback</string>
-  <string name="settings_feedback_title">Invia Feedback</string>
   <string name="settings_legal_title">Info legali</string>
-  <string name="settings_send_feedback_body">Dicci cosa ne pensi di Aptoide Games!\n\u2022 Ci sono funzioni che vorresti sfruttare in futuro?\n\u2022 Come possiamo migliorare ancora di più?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">Descrizione (min. 50 caratteri)</string>
   <string name="settings_storage_title">Memoria</string>
   <string name="settings_storage_clear_cache_title">Svuota la cache</string>
@@ -42,6 +39,7 @@
   <string name="notifications_context_body">Ti terremo informato sulle ultime novità dell\'universo del gioco online!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opzioni</string>
+  <string name="toolbar_logo_talkback">Home</string>
   <string name="app_view_image_description_body">Immagine di %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Icona di %1$s</string>
@@ -104,6 +102,25 @@
   <string name="trusted_badge">Affidabile</string>
   <string name="official_game_badge">Gioco ufficiale</string>
   <string name="editorial_card_views_short">%s visualizzazioni</string>
+  <string name="editorial_kind_app_of_the_week">App della settimana</string>
+  <string name="editorial_kind_game_of_the_week">Gioco della settimana</string>
+  <string name="editorial_kind_collection">Raccolta</string>
+  <string name="editorial_kind_news">Notizie</string>
+  <string name="editorial_kind_new_app">Nuova app</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d commento</item>
+    <item quantity="other">%d commenti</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Anonimo</string>
+  <string name="editorial_comment_edited">modificato</string>
+  <string name="editorial_comments_first_title">Commenta per primo</string>
+  <string name="editorial_comment_sign_in_button">Accedi per commentare</string>
+  <string name="editorial_comment_box_label">Il tuo commento</string>
+  <string name="editorial_comment_box_hint">Scrivi un commento</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d di %2$d caratteri</string>
+  <string name="editorial_comment_box_send_button">Invia</string>
+  <string name="editorial_comment_box_sent_message">Il tuo commento è stato pubblicato.</string>
+  <string name="editorial_comment_failure_daily_limit_body">Hai raggiunto il limite di commenti di oggi. Riprova domani.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Spazio esaurito</string>
   <string name="out_of_space_body">Spazio necessario per procedere con l\'installazione: %s.</string>
@@ -114,6 +131,7 @@
   <string name="appview_status_installed_talkback">Installato</string>
   <string name="appview_status_failed_talkback">Non riuscito</string>
   <string name="appview_action_cancel_talkback">Annulla</string>
+  <string name="appview_related_apps_title">Giochi simili</string>
   <string name="appview_installer_talkback">Installatore %1$s.</string>
   <string name="appview_action_double_tap_talkback">Fai doppio tocco per %1$s</string>
   <!-- Search -->
@@ -144,7 +162,20 @@
   <string name="settings_auto_update_button">Giochi con aggiornamenti automatici</string>
   <string name="powered_by_title" comment="powered_by">Offerto da</string>
   <string name="contact_support_title" comment="contact_support">Contatta l\'assistenza clienti</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Ti invitiamo a fornirci tutte le informazioni indicate di seguito:\n\u2022 Quando è iniziato il problema\n\u2022 In quale gioco stai effettuando un acquisto\n\nQuando premi \'Invia\', si aprirà l\'app del tuo servizio di posta elettronica. Non esitare a inviarci uno screenshot o video del problema!</string>
+  <string name="support_field_body">Raccontaci cosa è successo:\n\u2022 Di quale app o gioco si tratta?\n\u2022 Cosa ti aspettavi e cosa è successo invece?\n\nQuando premi \'Invia\', si aprirà l\'app del tuo servizio di posta elettronica. Non esitare a inviarci uno screenshot o un video del problema!</string>
+  <string name="support_category_title">Categoria*</string>
+  <string name="support_category_placeholder">Seleziona una categoria</string>
+  <string name="support_category_app_request_title">Richiesta app</string>
+  <string name="support_category_app_request_body">Richiedi un\'app non disponibile su %1$s o non aggiornata</string>
+  <string name="support_category_aptoide_app_title">App %1$s</string>
+  <string name="support_category_aptoide_app_body">Problemi con la nostra app Android %1$s</string>
+  <string name="support_category_apps_support_title">Assistenza app</string>
+  <string name="support_category_apps_support_body">Problemi con le app distribuite nello store %1$s</string>
+  <string name="support_category_account_delete_title">Eliminazione account</string>
+  <string name="support_category_account_delete_body">Richieste di eliminazione dell\'account</string>
+  <string name="support_category_play_and_earn_body">Problemi con la funzione Play &amp; Earn</string>
+  <string name="support_category_others_title">Altro</string>
+  <string name="support_category_others_body">Qualsiasi altro argomento di cui vuoi parlarci</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Vuoi installare questo gioco?</string>
   <string name="apkfy_whats_aptoide_games_title">Cos\'è Aptoide Games?</string>
   <string name="apkfy_install_body">Installa i tuoi giochi preferiti e molto altro su Aptoide Games!</string>
@@ -159,7 +190,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK sicuri e verificati</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Non è necessario effettuare il login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nessun gioco Aptoide? <1>Nessun aggiornamento Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Niente Aptoide Games? <1>Niente aggiornamenti di Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Conserva Aptoide Games: ricevi gli aggiornamenti per primo e gioca per primo.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Solo 10 MB. Non te ne accorgerai nemmeno.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Paga con l\'Aptoide Wallet</string>
@@ -308,7 +339,7 @@
   <string name="genai_history_body">Storico GameGenie</string>
   <string name="genai_new_chat_button">Nuova chat</string>
   <string name="gamegenie_companion_play">Gioca</string>
-  <string name="gamegenie_companion_play_smarter">Oppure gioca in modo più intelligente utilizzando l\'overlay in-game di GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Oppure gioca in modo più intelligente utilizzando l\'<1>overlay in-game</1> di GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Attiva <1>l\'autorizzazione alla sovrapposizione</1> e lascia che GameGenie ti guidi alla vittoria!]]></string>
   <string name="gamegenie_overlay_permission_accept">Facciamolo!</string>
   <string name="gamegenie_overlay_tooltip">Gioca con overlay nel gioco</string>
@@ -322,7 +353,7 @@
   <string name="promotional_new_notification_title">L\'app che stavi aspettando!</string>
   <string name="promotional_new_notification_body">%s è ora disponibile.</string>
   <string name="promotional_new_active">Riceverai una notifica quando sarà disponibile.</string>
-  <string name="promotional_now_available_body">Ora disponibile nei giochi Aptoide!</string>
+  <string name="promotional_now_available_body">Ora disponibile su Aptoide Games!</string>
   <string name="promotional_now_available_tag">Ora disponibile</string>
   <!-- Tags -->
   <string name="tag_for_you">Per te</string>
@@ -348,7 +379,7 @@
   <string name="apkfy_multi_install_intro_1">Vuoi installare questo gioco?</string>
   <string name="apkfy_multi_install_intro_2">Popolare tra i giocatori di Roblox</string>
   <string name="apkfy_multi_install_intro_3">Le persone che giocano a Roblox stanno installando anche questi</string>
-  <string name="apkfy_multi_install_highlighted_game">I giochi più giocati su Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">I giochi più giocati su Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">I più giocati</string>
   <string name="apkfy_multi_install_auto_open">Si apre automaticamente al termine dell\'installazione.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -417,20 +448,20 @@
   <string name="play_and_earn_notification_status_body">Riceverai una notifica quando il gioco conferma una missione.</string>
   <string name="play_and_earn_mission_completed_notification_body">Hai guadagnato %1$d UT in %2$s</string>
   <string name="settings_play_and_earn_tracking">Monitoraggio Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide usa questa impostazione per misurare la tua attività in-app e accreditarti per il tempo di gioco e per gli obiettivi raggiunti. Se disabilitata, le ricompense non verranno monitorate finché non rilancerai un gioco tramite Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide misura la tua attività nelle app per accreditarti il tempo di gioco. Se disattivato, giocando tramite Aptoide vengono tracciate solo le missioni confermate dal gioco stesso.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Ce l\'hai fatta! Il tuo viaggio verso i premi inizia ora 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Guadagnare al di fuori dello store di Google è complicato. Concedi queste autorizzazioni in modo che possiamo <1>verificare il gameplay</1> e <2>inviare i premi al tuo portafoglio</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Un paio di impostazioni Android da sbloccare e i tuoi premi iniziano ad arrivare.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Consenti impostazioni limitate</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google nasconde il pulsante. Nella schermata successiva:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android lo nasconde dietro un menu. Ti ci portiamo direttamente.</string>
   <string name="play_and_earn_permissions_settings_path">Impostazioni → App → Aptoide Games → ⋮ → Consenti impostazioni limitate</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot che mostra la posizione delle impostazioni con restrizioni</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Autorizzazioni finali</string>
-  <string name="play_and_earn_permissions_display_over_apps">Consenti \"Visualizza sopra le altre app\"</string>
-  <string name="play_and_earn_permissions_display_description">Guarda crescere i tuoi premi in tempo reale senza interrompere il gioco.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Consenti \"Dati sull\'utilizzo delle app\"</string>
-  <string name="play_and_earn_permissions_usage_description">Questo dimostra che stai giocando, quindi possiamo sbloccare il tuo pagamento.</string>
-  <string name="play_and_earn_permissions_go_button">Vai!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Concedi le ultime autorizzazioni</string>
+  <string name="play_and_earn_permissions_display_over_apps">Mostra i premi sopra il gioco</string>
+  <string name="play_and_earn_permissions_display_description">Guarda i tuoi premi crescere in tempo reale, senza uscire dal gioco.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Monitora il tuo tempo di gioco</string>
+  <string name="play_and_earn_permissions_usage_description">Ci permette di misurare le tue sessioni, così i premi arrivano nel portafoglio giusto.</string>
+  <string name="play_and_earn_permissions_go_button">Attiva e inizia a guadagnare</string>
   <string name="play_and_earn_permissions_trusted_app">App affidabile</string>
   <string name="play_and_earn_permissions_denied_dialog_title">I premi sono sospesi ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Non possiamo ancora contare il tuo tempo di gioco. Abilita questa impostazione per iniziare a guadagnare.</string>
@@ -459,6 +490,11 @@
   <string name="promotional_bonus_up_to">Fino a</string>
   <string name="promotional_bonus_label">Bonus</string>
   <string name="appview_auto_open_when_ready">Apri automaticamente quando pronto</string>
+  <string name="appview_unavailable_removed_title">Questa app non è più disponibile</string>
+  <string name="appview_unavailable_country_title">Questa app non è disponibile nel tuo paese</string>
+  <string name="appview_unavailable_age_title">Questa app è per chi ha almeno %1$d anni</string>
+  <string name="appview_unavailable_age_unknown_title">Questa app ha limiti di età</string>
+  <string name="appview_unavailable_not_found_title">Non abbiamo trovato questa app</string>
   <string name="play_and_earn_exclusive_offer">Offerta esclusiva</string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Hai guadagnato <1>%1$s</1> in %2$s!]]></string>
   <string name="play_and_earn_collect_button">Tocca per raccogliere</string>
@@ -516,4 +552,86 @@
   <string name="play_and_earn_more_games_more">Più giochi. Più %1$s.</string>
   <string name="play_and_earn_rewards_install_play_title">Installa giochi. Gioca ai tuoi preferiti.</string>
   <string name="play_and_earn_earn_amount_badge">Guadagna %1$s</string>
+  <string name="account_sign_in_title">Accedi</string>
+  <string name="account_sign_in_play_and_earn_body">Accedi per scrivere recensioni e commenti o per guadagnare premi con Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">Continua con l\'email</string>
+  <string name="account_sign_in_google_talkback">Accedi con Google</string>
+  <string name="account_sign_in_google_body">L\'accesso con Google serve per i premi di Play &amp; Earn.</string>
+  <string name="account_sign_in_email_title">Qual è la tua email?</string>
+  <string name="account_sign_in_email_body">Ti invieremo per email un codice di 6 cifre per accedere. Nessuna password.</string>
+  <string name="account_sign_in_email_label">Email</string>
+  <string name="account_sign_in_email_send_button">Invia codice</string>
+  <string name="account_sign_in_legal_body">Continuando dichiari di accettare: %1$s e %2$s.</string>
+  <string name="account_sign_in_code_title">Inserisci il codice</string>
+  <string name="account_sign_in_code_body">Abbiamo inviato un codice di 6 cifre a %1$s. Scade tra 10 minuti.</string>
+  <string name="account_sign_in_code_label">Codice</string>
+  <string name="account_sign_in_code_confirm_button">Accedi</string>
+  <string name="account_sign_in_code_resend_button">Invia un nuovo codice</string>
+  <string name="account_sign_in_code_resend_wait_body">Invia un nuovo codice tra %1$d s</string>
+  <string name="account_sign_in_code_change_email_button">Usa un\'altra email</string>
+  <string name="account_failure_invalid_email_body">Non sembra un indirizzo email valido.</string>
+  <string name="account_failure_too_many_requests_body">Troppi tentativi. Riprova più tardi.</string>
+  <string name="account_failure_delivery_failed_body">Non siamo riusciti a inviare il codice. Riprova.</string>
+  <string name="account_failure_wrong_code_body">Il codice è errato o è scaduto.</string>
+  <string name="account_failure_no_connection_body">Nessuna connessione. Controlla la rete e riprova.</string>
+  <string name="account_failure_signed_out_body">La sessione è terminata. Accedi di nuovo.</string>
+  <string name="account_failure_unexpected_body">Si è verificato un errore. Riprova.</string>
+  <string name="account_settings_sign_in_title">Accedi ad Aptoide</string>
+  <string name="account_settings_sign_in_body">Scrivi recensioni e commenti con il tuo account.</string>
+  <string name="account_settings_sign_in_button">Accedi</string>
+  <string name="account_settings_email_sign_in_button">Accedi con l\'email</string>
+  <string name="account_settings_title">Account Aptoide</string>
+  <string name="account_settings_manage_title">Gestisci account</string>
+  <string name="account_settings_display_name_title">Nome visualizzato</string>
+  <string name="account_settings_display_name_anonymous_body">Anonimo</string>
+  <string name="account_settings_display_name_not_set_body">Non impostato</string>
+  <string name="account_settings_delete_button">Elimina account</string>
+  <string name="account_display_name_title">Scegli un nome visualizzato</string>
+  <string name="account_display_name_body">Viene mostrato con le tue recensioni e i tuoi commenti. Lascialo vuoto per pubblicare in forma anonima.</string>
+  <string name="account_display_name_label">Nome visualizzato</string>
+  <string name="account_display_name_save_button">Salva</string>
+  <string name="account_delete_title">Elimina account</string>
+  <string name="account_delete_explain_title">Eliminare il tuo account Aptoide?</string>
+  <string name="account_delete_explain_body">Entro un giorno le tue recensioni verranno rimosse e i tuoi commenti non mostreranno più il tuo nome. L\'operazione non può essere annullata.</string>
+  <string name="account_delete_explain_wallet_body">Il tuo accesso a Play &amp; Earn con Google non viene modificato.</string>
+  <string name="account_delete_send_code_button">Inviami un codice per email</string>
+  <string name="account_delete_code_body">Abbiamo inviato un codice di 6 cifre all\'email del tuo account. Inseriscilo per eliminare definitivamente l\'account.</string>
+  <string name="account_delete_confirm_button">Elimina il mio account</string>
+  <string name="account_delete_done_message">Il tuo account è stato eliminato.</string>
+  <string name="appview_about_title">Informazioni su questo gioco</string>
+  <string name="appview_about_read_more_button">Leggi tutto</string>
+  <string name="appview_about_show_less_button">Mostra meno</string>
+  <string name="appview_reviews_title">Valutazioni e recensioni</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s valutazione</item>
+    <item quantity="other">%1$s valutazioni</item>
+  </plurals>
+  <string name="appview_reviews_none_body">Ancora nessuna recensione.</string>
+  <string name="appview_reviews_see_all_button">Vedi tutte le recensioni</string>
+  <string name="appview_review_anonymous">Anonimo</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d stella, %2$d%%</item>
+    <item quantity="other">%1$d stelle, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">%d stella su 5</item>
+    <item quantity="other">%d stelle su 5</item>
+  </plurals>
+  <string name="appview_review_write_button">Scrivi una recensione</string>
+  <string name="appview_review_own_title">La tua recensione</string>
+  <string name="appview_review_edit_button">Modifica</string>
+  <string name="appview_review_delete_button">Elimina</string>
+  <string name="appview_review_delete_title">Eliminare la tua recensione?</string>
+  <string name="appview_review_delete_body">La tua valutazione e il testo che hai scritto verranno rimossi.</string>
+  <string name="appview_review_delete_failed_body">Non è stato possibile eliminare la recensione. Riprova.</string>
+  <string name="appview_review_form_title">Scrivi una recensione</string>
+  <string name="appview_review_form_edit_title">Modifica la tua recensione</string>
+  <string name="appview_review_form_rating_label">La tua valutazione (obbligatoria)</string>
+  <string name="appview_review_form_body_label">La tua recensione (facoltativa)</string>
+  <string name="appview_review_form_body_hint">Di\' agli altri cosa ne pensi</string>
+  <string name="appview_review_form_counter_talkback">%1$d di %2$d caratteri</string>
+  <string name="appview_review_form_send_button">Invia</string>
+  <string name="appview_review_form_sent_message">La tua recensione è stata inviata.</string>
+  <string name="appview_review_form_load_failed_body">Non siamo riusciti a verificare se hai già scritto una recensione. Riprova.</string>
+  <string name="appview_review_form_failure_daily_limit_body">Hai raggiunto il limite di recensioni di oggi. Riprova domani.</string>
 </resources>

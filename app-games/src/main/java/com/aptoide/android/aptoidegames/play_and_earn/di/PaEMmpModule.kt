@@ -1,10 +1,12 @@
 package com.aptoide.android.aptoidegames.play_and_earn.di
 
 import cm.aptoide.pt.aptoide_network.di.SimpleOkHttp
-import cm.aptoide.pt.feature_campaigns.CampaignRepository
-import cm.aptoide.pt.feature_campaigns.data.CampaignApiRepository
+import com.aptoide.android.aptoidegames.play_and_earn.data.OkHttpPaEMmpClickClient
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.MissionsPaEMmpClickUrlSource
+import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickClient
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickUrlSource
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallAnalyticsEvents
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -12,7 +14,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import javax.inject.Qualifier
 import javax.inject.Singleton
 
 @Module
@@ -23,18 +24,21 @@ interface PaEMmpModule {
   @Binds
   fun bindPaEMmpClickUrlSource(source: MissionsPaEMmpClickUrlSource): PaEMmpClickUrlSource
 
+  // AND-1000: the install tracker's events go to the analytics.
+  @Binds
+  fun bindPaEInstallEvents(events: PaEInstallAnalyticsEvents): PaEInstallEvents
+
   companion object {
 
     /**
-     * The campaigns client without its HTTP logging: the click URL carries the wallet and the
+     * The plain client without its HTTP logging: the click URL carries the wallet and the
      * advertising id, and that logger prints full URLs in release builds too.
      */
     @Provides
     @Singleton
-    @PaEMmpClickRepository
-    fun providePaEMmpClickRepository(
+    fun providePaEMmpClickClient(
       @SimpleOkHttp okHttpClient: OkHttpClient,
-    ): CampaignRepository = CampaignApiRepository(
+    ): PaEMmpClickClient = OkHttpPaEMmpClickClient(
       okHttpClient.newBuilder()
         .apply { interceptors().removeAll { it is HttpLoggingInterceptor } }
         .followSslRedirects(false)
@@ -42,7 +46,3 @@ interface PaEMmpModule {
     )
   }
 }
-
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class PaEMmpClickRepository

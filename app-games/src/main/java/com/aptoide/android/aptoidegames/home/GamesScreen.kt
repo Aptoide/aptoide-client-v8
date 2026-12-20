@@ -26,6 +26,14 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playA
 const val gamesRoute = "games"
 const val INITIAL_HOME_TAB_PARAM = "initialHomeTab"
 
+/**
+ * The route home is registered with. The graph starts at the bare [gamesRoute], which resolves
+ * to this destination, but the graph's start destination id is the id of the bare route and no
+ * screen on the back stack has it. Reach home on the back stack by this route, never by that id:
+ * popping to the id does nothing.
+ */
+const val gamesRoutePattern = "$gamesRoute?$INITIAL_HOME_TAB_PARAM={$INITIAL_HOME_TAB_PARAM}"
+
 fun buildGamesRoute(initialTab: HomeTab? = null): String =
   if (initialTab == null) gamesRoute
   else "$gamesRoute?$INITIAL_HOME_TAB_PARAM=${initialTab.id}"
@@ -45,7 +53,7 @@ fun rememberRewardsDestination(): String {
 }
 
 fun gamesScreen() = ScreenData(
-  route = "$gamesRoute?$INITIAL_HOME_TAB_PARAM={$INITIAL_HOME_TAB_PARAM}",
+  route = gamesRoutePattern,
   arguments = listOf(
     navArgument(INITIAL_HOME_TAB_PARAM) {
       type = NavType.StringType
@@ -146,7 +154,7 @@ private fun AppCoinsTabView(navigate: (String) -> Unit) {
 @Composable
 private fun EditorialTabView(navigate: (String) -> Unit) {
   val tag = "editorials-more"
-  val (uiState, reload) = rememberEditorialListState(
+  val (uiState, reload, loadMore) = rememberEditorialListState(
     tag = tag,
     subtype = null
   )
@@ -155,7 +163,8 @@ private fun EditorialTabView(navigate: (String) -> Unit) {
     tag = tag,
     uiState = uiState,
     navigate = navigate,
-    onError = reload
+    onError = reload,
+    onLoadMore = loadMore,
   )
 }
 

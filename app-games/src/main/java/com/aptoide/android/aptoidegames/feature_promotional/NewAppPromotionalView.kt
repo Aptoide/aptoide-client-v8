@@ -76,65 +76,84 @@ fun NewAppPromotionalView(
   }
 }
 
+/**
+ * An app put forward as a card: a picture with a [label] on it, then the app's row with its
+ * install button. The picture is the app's own unless the card has one ([featureGraphic]).
+ * [explainsRefusals] sends an install the store refuses to the app view, which says why: for
+ * the cards of the new services, whose apps are not described for this phone until then.
+ */
 @Composable
-private fun NewAppPromotional(app: App, label: String, navigate: (String) -> Unit) {
+internal fun NewAppPromotional(
+  app: App,
+  label: String,
+  navigate: (String) -> Unit,
+  featureGraphic: String? = app.featureGraphic,
+  explainsRefusals: Boolean = false,
+  words: @Composable () -> Unit = {},
+) {
+  val openAppView = { navigate(buildAppViewRoute(app)) }
+  Column(
+    modifier = Modifier
+      .padding(horizontal = 16.dp)
+      .clickable(onClick = openAppView)
+  ) {
+    AptoidePromotionalFeatureGraphicImage(
+      featureGraphic = featureGraphic,
+      label = label,
+      hasAppCoins = app.isAppCoins
+    )
+    words()
+    PromotionalAppRow(app = app, onNavigateToAppView = openAppView.takeIf { explainsRefusals })
+  }
+}
+
+@Composable
+private fun PromotionalAppRow(app: App, onNavigateToAppView: (() -> Unit)?) {
   val downloadState = rememberDownloadState(app)
   val isDownloading = remember(downloadState) {
     isDownloading(downloadState)
   }
-
-  Column(
-    modifier = Modifier
-      .padding(horizontal = 16.dp)
-      .clickable(onClick = { navigate(buildAppViewRoute(app)) })
+  Row(
+    modifier = Modifier.padding(top = 8.dp),
+    verticalAlignment = Alignment.CenterVertically
   ) {
-    AptoidePromotionalFeatureGraphicImage(
-      featureGraphic = app.featureGraphic,
-      label = label,
-      hasAppCoins = app.isAppCoins
+    AppIconWProgress(
+      app = app,
+      contentDescription = null,
+      modifier = Modifier.size(40.dp),
     )
-    Row(
-      modifier = Modifier.padding(top = 8.dp),
-      verticalAlignment = Alignment.CenterVertically
+    Column(
+      modifier = Modifier
+        .padding(start = 8.dp, end = 8.dp)
+        .weight(1f),
+      verticalArrangement = Arrangement.Center
     ) {
-      AppIconWProgress(
-        app = app,
-        contentDescription = null,
-        modifier = Modifier.size(40.dp),
-      )
-      Column(
+      Text(
+        text = app.name,
         modifier = Modifier
-          .padding(start = 8.dp, end = 8.dp)
-          .weight(1f),
-        verticalArrangement = Arrangement.Center
-      ) {
-        Text(
-          text = app.name,
-          modifier = Modifier
-            .clearAndSetSemantics {}
-            .wrapContentHeight(unbounded = true),
-          color = Palette.White,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          style = AGTypography.DescriptionGames
+          .clearAndSetSemantics {}
+          .wrapContentHeight(unbounded = true),
+        color = Palette.White,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        style = AGTypography.DescriptionGames
+      )
+      if (isDownloading) {
+        ProgressText(
+          modifier = Modifier.wrapContentHeight(unbounded = true, align = Alignment.Top),
+          app = app,
+          showVersionName = false
         )
-        if (isDownloading) {
-          ProgressText(
-            modifier = Modifier.wrapContentHeight(unbounded = true, align = Alignment.Top),
-            app = app,
-            showVersionName = false
-          )
-        } else {
-          AppInfo(app)
-        }
-
+      } else {
+        AppInfo(app)
       }
-      // No diversion or prefetch: Type.NEW_APP is in EXCLUDED_HOME_BUNDLE_TYPES for the
-      // gplay source set, so this never renders where an inline install can happen. Adding
-      // it back to the feed means wiring onNavigateToAppView here too, or the Play
-      // attribution goes missing.
-      InstallViewShort(app = app)
+
     }
+    // No diversion or prefetch: Type.NEW_APP is in EXCLUDED_HOME_BUNDLE_TYPES for the
+    // gplay source set, so this never renders where an inline install can happen. Adding
+    // it back to the feed means wiring onNavigateToAppView here too, or the Play
+    // attribution goes missing.
+    InstallViewShort(app = app, onNavigateToAppView = onNavigateToAppView)
   }
 }
 

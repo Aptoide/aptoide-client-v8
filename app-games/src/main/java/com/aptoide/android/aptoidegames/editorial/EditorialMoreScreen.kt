@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.editorial
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,14 +11,15 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
@@ -44,8 +44,11 @@ import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.error_views.NoConnectionView
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.mmp.WithUTM
+import com.aptoide.android.aptoidegames.paging.asksForMore
+import com.aptoide.android.aptoidegames.paging.moreRow
+import com.aptoide.android.aptoidegames.paging.moreRowItem
+import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
 import com.aptoide.android.aptoidegames.theme.AGTypography
-import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
 
@@ -68,7 +71,7 @@ fun seeMoreEditorialScreen() = ScreenData.withAnalytics(
   val title = arguments?.getString("title")!!
   val tag = arguments.getString("tag")!!
 
-  val (uiState, reload) = rememberEditorialListState(
+  val (uiState, reload, loadMore) = rememberEditorialListState(
     tag = tag,
     subtype = arguments.getString("subtype")
   )
@@ -80,6 +83,7 @@ fun seeMoreEditorialScreen() = ScreenData.withAnalytics(
     onError = reload,
     navigateBack = navigateBack,
     navigate = navigate,
+    onLoadMore = loadMore,
   )
 }
 
@@ -97,6 +101,7 @@ fun SeeMoreEditorialsScreen(
   onError: () -> Unit,
   navigateBack: () -> Unit,
   navigate: (String) -> Unit,
+  onLoadMore: () -> Unit = {},
 ) {
   Column(
     modifier = Modifier
@@ -109,7 +114,8 @@ fun SeeMoreEditorialsScreen(
       tag = tag,
       uiState = uiState,
       navigate = navigate,
-      onError = onError
+      onError = onError,
+      onLoadMore = onLoadMore,
     )
   }
 }
@@ -119,7 +125,8 @@ fun SeeMoreEditorialsContent(
   tag: String,
   uiState: ArticleListUiState,
   navigate: (String) -> Unit,
-  onError: () -> Unit
+  onError: () -> Unit,
+  onLoadMore: () -> Unit = {},
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleMeta = analyticsContext.bundleMeta ?: BundleMeta(tag = tag, bundleSource = "manual")
@@ -146,20 +153,36 @@ fun SeeMoreEditorialsContent(
         is ArticleListUiState.Idle ->
           ArticlesList(
             articleList = uiState.articles,
-            navigate = navigateTo
+            navigate = navigateTo,
+            paging = uiState,
+            onLoadMore = onLoadMore,
           )
       }
     }
   }
 }
 
+/**
+ * The articles of a list, one under the other. One that pages says so in [paging], and asks
+ * for [more][onLoadMore] as its end comes near.
+ */
 @Composable
 fun ArticlesList(
   articleList: List<ArticleMeta>,
-  navigate: (String) -> Unit
+  navigate: (String) -> Unit,
+  paging: ArticleListUiState.Idle? = null,
+  onLoadMore: () -> Unit = {},
 ) {
+  val listState = rememberLazyListState()
+  // Run again whenever the list changes, so that a page that landed with the end still near
+  // is followed by the next
+  val nearsItsEnd by rememberNearsItsEnd(listState)
+  LaunchedEffect(nearsItsEnd, paging) {
+    if (paging?.asksForMore(nearsItsEnd) == true) onLoadMore()
+  }
   Spacer(modifier = Modifier.fillMaxWidth())
   LazyColumn(
+    state = listState,
     verticalArrangement = Arrangement.spacedBy(20.dp),
     contentPadding = PaddingValues(vertical = 16.dp),
     modifier = Modifier
@@ -173,10 +196,16 @@ fun ArticlesList(
         articleMeta = editorialMeta,
         onClick = {
           navigate(
-            buildEditorialRoute(editorialMeta.id)
+            buildEditorialRoute(editorialMeta)
               .withItemPosition(index)
           )
         },
+      )
+    }
+    if (paging != null) {
+      moreRowItem(
+        row = moreRow(paging.loadingMore, paging.loadMoreFailed),
+        onRetry = onLoadMore,
       )
     }
   }
@@ -202,19 +231,7 @@ fun EditorialsViewCardLarge(
       data = articleMeta.image,
       contentDescription = null
     )
-    val isVanilla = BuildConfig.FLAVOR_brand == "vanilla"
-    Text(
-      text = articleMeta.caption,
-      style = AGTypography.BodyBold,
-      color = if (isVanilla) FixedColors.White else Palette.Primary,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier
-        .padding(start = 8.dp, top = 8.dp)
-        .let { if (isVanilla) it.clip(RoundedCornerShape(16.dp)) else it }
-        .background(color = if (isVanilla) FixedColors.Dark else Palette.Black)
-        .padding(horizontal = 8.dp, vertical = 4.dp)
-    )
+    ArticleBadge(articleMeta)
   }
   Text(
     modifier = modifier.padding(bottom = 8.dp),

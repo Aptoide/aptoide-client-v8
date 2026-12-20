@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,13 +63,25 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.extensions.multiTap
+import cm.aptoide.pt.feature_account.domain.DisplayName
 import cm.aptoide.pt.feature_updates.di.rememberAutoUpdate
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.SupportActivity
 import com.aptoide.android.aptoidegames.UrlActivity
+import com.aptoide.android.aptoidegames.account.AccountUiState
+import com.aptoide.android.aptoidegames.account.AccountViewModel
+import com.aptoide.android.aptoidegames.account.DisplayNameDialog
+import com.aptoide.android.aptoidegames.account.SettingsAccountSection
+import com.aptoide.android.aptoidegames.account.SettingsInvite
+import com.aptoide.android.aptoidegames.account.accountDeletionRoute
+import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
+import com.aptoide.android.aptoidegames.account.accountSignInRoute
+import com.aptoide.android.aptoidegames.account.label
+import com.aptoide.android.aptoidegames.account.settingsAccountSection
 import com.aptoide.android.aptoidegames.design_system.AptoideGamesSwitch
+import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallOutlinedButton
 import com.aptoide.android.aptoidegames.developer.rememberAGDeveloperOptions
 import com.aptoide.android.aptoidegames.device_info.rememberPaEDeviceIds
@@ -83,8 +96,6 @@ import com.aptoide.android.aptoidegames.play_and_earn.di.rememberWalletAddress
 import com.aptoide.android.aptoidegames.play_and_earn.domain.UserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESmallTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.hasPaEPermissions
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEServicePreferencesViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnSignInRoute
@@ -119,10 +130,13 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
   val shouldShowPlayAndEarn = rememberShouldShowPlayAndEarn()
   val isPaEUsageTrackingEnabled = rememberIsPaEUsageTrackingEnabled()
   val hasUsagePermissions = rememberHasUsagePermissionsOnResume()
-  // AND-951: a restricted account is sent here by the restricted screen to contact support.
-  val restrictedGate = rememberPaERestrictedGateState()
 
   val askGameGenie = rememberAskGameGenie(navigate)
+  // The Aptoide account, where this build has one: unavailable everywhere else
+  val accountViewModel = hiltViewModel<AccountViewModel>()
+  val account by accountViewModel.uiState.collectAsState()
+  val displayName by accountViewModel.displayName.collectAsState()
+  val walletSignedIn = rememberUserInfo() != null
 
   SettingsViewContent(
     title = stringResource(R.string.settings_title),
@@ -154,10 +168,7 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
     onTermsConditionsClick = { UrlActivity.open(context, tcUrl) },
     sendFeedback = {
       settingsAnalytics.sendSendFeedbackClicked()
-      SupportActivity.openFromSettings(
-        context = context,
-        accountRestricted = restrictedGate == PaERestrictedGateState.RESTRICTED,
-      )
+      SupportActivity.open(context)
     },
     copyInfo = {
       coroutineScope.launch {
@@ -168,7 +179,20 @@ fun settingsScreen(showSnack: (String) -> Unit) = ScreenData(
     showGameGenie = askGameGenie != null,
     onGameGenieClick = { askGameGenie?.invoke(GameGenieEntryPoint.SETTINGS, "") },
     onLetsGoClick = { navigate(playAndEarnSignInRoute) },
-    onSignOutClick = signInViewModel::signOut,
+    // One sign out ends whatever is signed in, each in its own way
+    onSignOutClick = {
+      if (walletSignedIn) signInViewModel.signOut()
+      accountViewModel.signOut()
+    },
+    account = account,
+    displayName = displayName,
+    // Where Play & Earn is shown the screen offers Google beside the email
+    onAccountSignInClick = {
+      navigate(if (shouldShowPlayAndEarn) accountSignInRoute else accountEmailSignInRoute)
+    },
+    onEmailSignInClick = { navigate(accountEmailSignInRoute) },
+    onDisplayNameChosen = accountViewModel::chooseName,
+    onDeleteAccountClick = { navigate(accountDeletionRoute) },
     navigateBack = navigateBack,
   )
 }
@@ -193,6 +217,12 @@ fun SettingsViewContent(
   onGameGenieClick: () -> Unit = {},
   onLetsGoClick: () -> Unit = {},
   onSignOutClick: () -> Unit = {},
+  account: AccountUiState = AccountUiState.Unavailable,
+  displayName: DisplayName? = null,
+  onAccountSignInClick: () -> Unit = {},
+  onEmailSignInClick: () -> Unit = {},
+  onDisplayNameChosen: (String?) -> Unit = {},
+  onDeleteAccountClick: () -> Unit = {},
   navigateBack: () -> Unit = {},
 ) {
   val context = LocalContext.current
@@ -200,6 +230,22 @@ fun SettingsViewContent(
   val settingsAnalytics = rememberSettingsAnalytics()
 
   val userInfo = rememberUserInfo()
+  val accountSection = settingsAccountSection(
+    wallet = userInfo,
+    account = account,
+    showsPlayAndEarn = rememberShouldShowPlayAndEarn(),
+  )
+  var choosingDisplayName by rememberSaveable { mutableStateOf(false) }
+  if (choosingDisplayName) {
+    DisplayNameDialog(
+      current = displayName,
+      onSave = {
+        onDisplayNameChosen(it)
+        choosingDisplayName = false
+      },
+      onDismiss = { choosingDisplayName = false },
+    )
+  }
 
   Column(
     modifier = Modifier
@@ -213,11 +259,13 @@ fun SettingsViewContent(
         .padding(bottom = 40.dp)
     ) {
       CurrentUserHeader(
-        userInfo = userInfo,
+        section = accountSection,
         modifier = Modifier
           .padding(top = 16.dp)
           .align(Alignment.CenterHorizontally),
-        onLetsGoClick = onLetsGoClick
+        onLetsGoClick = onLetsGoClick,
+        onAccountSignInClick = onAccountSignInClick,
+        onEmailSignInClick = onEmailSignInClick,
       )
       SettingsSection(
         title = stringResource(R.string.settings_general_title)
@@ -256,7 +304,7 @@ fun SettingsViewContent(
           modifier = Modifier.padding(horizontal = 16.dp),
         ) {
           SettingsCaretItem(
-            title = stringResource(R.string.settings_feedback_button),
+            title = stringResource(R.string.contact_support_title),
             onClick = sendFeedback
           )
           Text(
@@ -332,7 +380,27 @@ fun SettingsViewContent(
           )
         }
       }
-      if (userInfo != null) {
+      if (accountSection.managesAccount) {
+        SettingsSectionDivider()
+        SettingsSection(
+          title = stringResource(R.string.account_settings_manage_title)
+        ) {
+          Column(
+            modifier = Modifier.padding(horizontal = 16.dp),
+          ) {
+            SettingsCaretItem(
+              title = stringResource(R.string.account_settings_display_name_title),
+              subtitle = displayName.label(),
+              onClick = { choosingDisplayName = true }
+            )
+            SettingsCaretItem(
+              title = stringResource(R.string.account_settings_delete_button),
+              onClick = onDeleteAccountClick
+            )
+          }
+        }
+      }
+      if (accountSection.canSignOut) {
         LogoutItem(onClick = onSignOutClick)
       }
       AnimatedVisibility(
@@ -366,28 +434,108 @@ fun SettingsViewContent(
   }
 }
 
+// Who is signed in, and the card for whoever could still sign in. Where there is no Aptoide
+// account the section holds the wallet or the Play & Earn card alone, as it always did
 @Composable
 private fun CurrentUserHeader(
-  userInfo: UserInfo?,
+  section: SettingsAccountSection,
   modifier: Modifier = Modifier,
   onLetsGoClick: () -> Unit,
+  onAccountSignInClick: () -> Unit,
+  onEmailSignInClick: () -> Unit,
 ) {
-  val shouldShowPlayAndEarn = rememberShouldShowPlayAndEarn()
-
-  if (userInfo != null) {
+  if (section.wallet != null || section.accountEmail != null) {
     Column(
       modifier = modifier.fillMaxWidth(),
     ) {
-      CurrentUserInfoSection(
-        userInfo = userInfo,
-        modifier = Modifier.padding(horizontal = 16.dp)
-      )
+      section.wallet?.let {
+        CurrentUserInfoSection(
+          userInfo = it,
+          modifier = Modifier.padding(horizontal = 16.dp)
+        )
+      }
+      section.accountEmail?.let {
+        AccountEmailSection(
+          email = it,
+          modifier = Modifier.padding(horizontal = 16.dp)
+        )
+      }
+      if (section.offersEmailSignIn) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+          SettingsCaretItem(
+            title = stringResource(R.string.account_settings_email_sign_in_button),
+            onClick = onEmailSignInClick
+          )
+        }
+      }
       SettingsSectionDivider()
     }
-  } else if (shouldShowPlayAndEarn) {
-    PaESettingsLetsGoCard(
+  }
+  when (section.invite) {
+    SettingsInvite.PLAY_AND_EARN -> PaESettingsLetsGoCard(
       modifier = modifier.padding(horizontal = 16.dp),
-      onLetsGoClick = onLetsGoClick
+      onLetsGoClick = if (section.inviteOpensAccount) onAccountSignInClick else onLetsGoClick
+    )
+
+    SettingsInvite.SIGN_IN -> AccountSignInCard(
+      modifier = modifier.padding(horizontal = 16.dp),
+      onSignInClick = onAccountSignInClick
+    )
+
+    null -> Unit
+  }
+}
+
+@Composable
+private fun AccountEmailSection(
+  email: String,
+  modifier: Modifier = Modifier,
+) {
+  Column(
+    modifier = modifier.padding(vertical = 8.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp)
+  ) {
+    Text(
+      text = stringResource(R.string.account_settings_title),
+      style = AGTypography.InputsL,
+      color = Palette.GreyLight
+    )
+    Text(
+      text = email,
+      style = AGTypography.InputsXSRegular,
+      color = Palette.GreyLight
+    )
+  }
+}
+
+@Composable
+private fun AccountSignInCard(
+  modifier: Modifier = Modifier,
+  onSignInClick: () -> Unit,
+) {
+  Column(
+    modifier = modifier
+      .width(328.dp)
+      .background(Palette.GreyDark)
+      .padding(all = 16.dp),
+    verticalArrangement = Arrangement.spacedBy(16.dp),
+  ) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text(
+        text = stringResource(R.string.account_settings_sign_in_title),
+        style = AGTypography.InputsM,
+        color = Palette.White
+      )
+      Text(
+        text = stringResource(R.string.account_settings_sign_in_body),
+        style = AGTypography.Body,
+        color = Palette.White
+      )
+    }
+    PrimarySmallButton(
+      title = stringResource(R.string.account_settings_sign_in_button),
+      onClick = onSignInClick,
+      modifier = Modifier.fillMaxWidth()
     )
   }
 }

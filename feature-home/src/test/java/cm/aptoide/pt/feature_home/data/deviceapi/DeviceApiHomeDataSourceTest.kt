@@ -1,0 +1,739 @@
+package cm.aptoide.pt.feature_home.data.deviceapi
+
+import cm.aptoide.pt.device_api.catalog.CatalogVariant
+import cm.aptoide.pt.device_api.error.DeviceApiException
+import cm.aptoide.pt.device_api.generated.api.CardsApi
+import cm.aptoide.pt.device_api.generated.api.HomeApi
+import cm.aptoide.pt.device_api.generated.model.AppCollectionSectionResponse
+import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
+import cm.aptoide.pt.device_api.generated.model.AppTargetResponse
+import cm.aptoide.pt.device_api.generated.model.CardsResponse
+import cm.aptoide.pt.device_api.generated.model.CategoryGridSectionResponse
+import cm.aptoide.pt.device_api.generated.model.CategoryResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialCardSectionResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialTargetResponse
+import cm.aptoide.pt.device_api.generated.model.FeaturedBannerSectionResponse
+import cm.aptoide.pt.device_api.generated.model.HomeResponse
+import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
+import cm.aptoide.pt.device_api.generated.model.PromoKind
+import cm.aptoide.pt.device_api.generated.model.TopChartSectionResponse
+import cm.aptoide.pt.device_api.union.HomeSection
+import cm.aptoide.pt.device_api.union.PromoTarget
+import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
+import cm.aptoide.pt.feature_home.domain.BundleSource
+import cm.aptoide.pt.feature_home.domain.PromoDestination
+import cm.aptoide.pt.feature_home.domain.Type
+import cm.aptoide.pt.test.gherkin.coScenario
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import retrofit2.HttpException
+import retrofit2.Response
+import java.io.IOException
+
+// The home of the new services: its sections in the order served, each already holding what
+// it shows, with the promo cards before them.
+@ExperimentalCoroutinesApi
+internal class DeviceApiHomeDataSourceTest {
+
+  @Test
+  fun `The home is asked for the catalog of the build, in the language of the phone`() =
+    coScenario { scope ->
+      m Given "a build of the Aptoide Games catalog on a phone in Portuguese"
+      val service = FakeHomeService()
+      val dataSource = dataSource(
+        service,
+        scope,
+        variant = CatalogVariant.AptoideGames,
+        locale = { "pt-PT" },
+      )
+
+      m When "the home is read"
+      dataSource.home(refresh = false)
+
+      m Then "its sections and its cards are asked for once each, for that catalog and language"
+      assertEquals(listOf(Asked("aptoide-games", "pt-PT", refresh = null)), service.homes)
+      assertEquals(listOf(Asked("aptoide-games", "pt-PT", refresh = null)), service.cards)
+    }
+
+  @Test
+  fun `The whole catalog names no variant`() = coScenario { scope ->
+    m Given "a build of the whole catalog, with no language to tell"
+    val service = FakeHomeService()
+    val dataSource = dataSource(service, scope, variant = CatalogVariant.Whole, locale = { null })
+
+    m When "the home is read"
+    dataSource.home(refresh = false)
+
+    m Then "neither request names a variant or a language"
+    assertEquals(listOf(Asked(null, null, refresh = null)), service.homes)
+    assertEquals(listOf(Asked(null, null, refresh = null)), service.cards)
+  }
+
+  @Test
+  fun `A home read anew by the person asks the service for a fresh one`() = coScenario { scope ->
+    m Given "a home"
+    val service = FakeHomeService()
+
+    m When "it is read as a refresh"
+    dataSource(service, scope).home(refresh = true)
+
+    m Then "both requests say so"
+    assertEquals(listOf(1), service.homes.map { it.refresh })
+    assertEquals(listOf(1), service.cards.map { it.refresh })
+  }
+
+  @Test
+  fun `A collection of apps is a grid row that holds its apps`() = coScenario { scope ->
+    m Given "a home with a collection of two apps"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(
+          AppCollectionSectionResponse(title = "Best BR games", apps = listOf(fortnite, roblox))
+        )
+      )
+    )
+
+    m When "the home is read"
+    val row = dataSource(service, scope).home(refresh = false).single()
+
+    m Then "it is a grid row with the title of the section and no way to see more"
+    assertEquals(Type.APP_GRID, row.type)
+    assertEquals("Best BR games", row.title)
+    assertEquals(emptyList<Any>(), row.actions)
+    m And "it holds the apps, in order, to be opened by package in the store of the build"
+    val apps = (row.content as BundleContent.Apps).apps
+    assertEquals(listOf("com.epicgames.fortnite", "com.roblox.client"), apps.map { it.packageName })
+    assertEquals(listOf("Fortnite", "Roblox"), apps.map { it.name })
+    assertTrue(apps.all { it.origin == AppOrigin.DEVICE_API && it.store.storeName == "apps" })
+  }
+
+  @Test
+  fun `A top chart is a carousel row that holds its apps`() = coScenario { scope ->
+    m Given "a home with a top chart"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.TopChart(TopChartSectionResponse(title = "Top apps", apps = listOf(roblox)))
+      )
+    )
+
+    m When "the home is read"
+    val row = dataSource(service, scope).home(refresh = false).single()
+
+    m Then "it is a carousel with its title and its apps"
+    assertEquals(Type.CAROUSEL, row.type)
+    assertEquals("Top apps", row.title)
+    assertEquals(
+      listOf("com.roblox.client"),
+      (row.content as BundleContent.Apps).apps.map { it.packageName },
+    )
+  }
+
+  @Test
+  fun `A featured banner holds its app, its tagline and its image`() = coScenario { scope ->
+    m Given "a home with a banner for an app, and one that has no image of its own"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.FeaturedBanner(
+          FeaturedBannerSectionResponse(
+            app = fortnite,
+            tagline = "Editor's pick",
+            imageUrl = "https://img.test/banner.png",
+          )
+        ),
+        HomeSection.FeaturedBanner(FeaturedBannerSectionResponse(app = roblox)),
+      )
+    )
+
+    m When "the home is read"
+    val (first, second) = dataSource(service, scope).home(refresh = false)
+
+    m Then "each is a featured row with the app, and what the service said of it"
+    assertEquals(Type.FEATURE_GRAPHIC, first.type)
+    val banner = first.content as BundleContent.Featured
+    assertEquals("com.epicgames.fortnite", banner.app.packageName)
+    assertEquals("Editor's pick", banner.tagline)
+    assertEquals("https://img.test/banner.png", banner.image)
+    val plain = second.content as BundleContent.Featured
+    assertEquals("com.roblox.client", plain.app.packageName)
+    assertNull(plain.tagline)
+    assertNull(plain.image)
+  }
+
+  @Test
+  fun `A grid of categories holds the categories the section lists`() = coScenario { scope ->
+    m Given "a home with a grid of two categories, titled"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.CategoryGrid(
+          CategoryGridSectionResponse(
+            title = "Browse",
+            categories = listOf(
+              CategoryResponse(slug = "action", title = "Action", parent = "games"),
+              CategoryResponse(slug = "puzzle", title = "Puzzle", parent = "games"),
+            ),
+          )
+        )
+      )
+    )
+
+    m When "the home is read"
+    val row = dataSource(service, scope).home(refresh = false).single()
+
+    m Then "it is a categories row with that title and those categories, by slug"
+    assertEquals(Type.CATEGORIES, row.type)
+    assertEquals("Browse", row.title)
+    val categories = (row.content as BundleContent.Categories).categories
+    assertEquals(listOf("action", "puzzle"), categories.map { it.name })
+    assertEquals(listOf("Action", "Puzzle"), categories.map { it.title })
+  }
+
+  @Test
+  fun `An editorial card holds one article, opened by its slug`() = coScenario { scope ->
+    m Given "a home with an editorial card"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.EditorialCard(
+          EditorialCardSectionResponse(
+            slug = "battle-royale-heavyweights",
+            title = "Battle Royale Heavyweights",
+            coverImageUrl = "https://img.test/cover.jpg",
+          )
+        )
+      )
+    )
+
+    m When "the home is read"
+    val row = dataSource(service, scope).home(refresh = false).single()
+
+    m Then "it is an editorial row with no title of its own"
+    assertEquals(Type.EDITORIAL, row.type)
+    assertEquals("", row.title)
+    m And "it holds the article, which goes by its slug"
+    val article = (row.content as BundleContent.Article).article
+    assertEquals("battle-royale-heavyweights", article.slug)
+    assertEquals("battle-royale-heavyweights", article.id)
+    assertEquals("Battle Royale Heavyweights", article.title)
+    assertEquals("https://img.test/cover.jpg", article.image)
+  }
+
+  @Test
+  fun `A section this build does not know is skipped, and the others keep their place`() =
+    coScenario { scope ->
+      m Given "a home with a section of a kind added later, between two collections"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.AppCollection(AppCollectionSectionResponse(title = "A", apps = listOf(roblox))),
+          HomeSection.Unknown("video_reel"),
+          HomeSection.AppCollection(AppCollectionSectionResponse(title = "B", apps = listOf(roblox))),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "the two collections are its rows"
+      assertEquals(listOf("A", "B"), rows.map { it.title })
+      m And "each is named by its kind and the place the service gave it"
+      assertEquals(listOf("home-app_collection-1", "home-app_collection-3"), rows.map { it.tag })
+    }
+
+  @Test
+  fun `A row is named by its kind and its place, whatever its title`() = coScenario { scope ->
+    // The service names no section. A title is written in the language of the phone, so it
+    // cannot name a row for those who count installs by row
+    m Given "a home with one section of each kind"
+    val service = FakeHomeService(sections = oneOfEach)
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "each row is named by kind and place, as curated by people"
+    assertEquals(
+      listOf(
+        "home-featured_banner-1",
+        "home-app_collection-2",
+        "home-top_chart-3",
+        "home-category_grid-4",
+        "home-editorial_card-5",
+      ),
+      rows.map { it.tag },
+    )
+    assertTrue(rows.all { it.bundleSource == BundleSource.MANUAL })
+  }
+
+  @Test
+  fun `A section with nothing to show is left out`() = coScenario { scope ->
+    m Given "sections with no apps, an app with no package, no app and no slug"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(AppCollectionSectionResponse(title = "Empty", apps = emptyList())),
+        HomeSection.TopChart(TopChartSectionResponse(title = "Unlisted")),
+        HomeSection.AppCollection(
+          AppCollectionSectionResponse(title = "Nameless", apps = listOf(AppSummaryResponse()))
+        ),
+        HomeSection.FeaturedBanner(FeaturedBannerSectionResponse(tagline = "No app")),
+        HomeSection.EditorialCard(EditorialCardSectionResponse(title = "No slug", slug = " ")),
+        HomeSection.AppCollection(AppCollectionSectionResponse(title = "Kept", apps = listOf(roblox))),
+      )
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "only the section that has something is a row"
+    assertEquals(listOf("Kept"), rows.map { it.title })
+  }
+
+  @Test
+  fun `A grid of categories with none to list keeps its place, holding none`() =
+    coScenario { scope ->
+      // A build that reads its categories elsewhere takes only the place from the section:
+      // whether a grid with none is shown is for the one that shows it
+      m Given "a grid that lists nothing, one whose only category has no slug, and a row"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.CategoryGrid(CategoryGridSectionResponse(title = "None")),
+          HomeSection.CategoryGrid(
+            CategoryGridSectionResponse(
+              title = "Unnamed",
+              categories = listOf(CategoryResponse(title = "No slug")),
+            )
+          ),
+          HomeSection.AppCollection(
+            AppCollectionSectionResponse(title = "Row", apps = listOf(roblox))
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "both grids are rows in their places, holding no category"
+      assertEquals(listOf("None", "Unnamed", "Row"), rows.map { it.title })
+      assertEquals(
+        listOf(BundleContent.Categories(emptyList()), BundleContent.Categories(emptyList())),
+        rows.take(2).map { it.content },
+      )
+    }
+
+  @Test
+  fun `An app that cannot be shown is left out of its row, and the rest stay`() =
+    coScenario { scope ->
+      m Given "a collection with two apps around one that has no package"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.AppCollection(
+            AppCollectionSectionResponse(
+              title = "Row",
+              apps = listOf(fortnite, AppSummaryResponse(name = "Nameless"), roblox),
+            )
+          )
+        )
+      )
+
+      m When "the home is read"
+      val row = dataSource(service, scope).home(refresh = false).single()
+
+      m Then "the row holds the apps that can be shown, in order"
+      val apps = (row.content as BundleContent.Apps).apps
+      assertEquals(listOf("Fortnite", "Roblox"), apps.map { it.name })
+    }
+
+  @Test
+  fun `Two sections of a kind are told apart by their place`() = coScenario { scope ->
+    m Given "a home with two collections around a section this build does not know"
+    val collection = AppCollectionSectionResponse(title = "Row", apps = listOf(roblox))
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(collection),
+        HomeSection.Unknown("quiz"),
+        HomeSection.AppCollection(collection),
+      ),
+      promos = listOf(newsAbout(fortnite), newsAbout(roblox)),
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "no two rows share a name, and a section keeps the place the service gave it"
+    assertEquals(
+      listOf(
+        "home-card-news-1",
+        "home-card-news-2",
+        "home-app_collection-1",
+        "home-app_collection-3",
+      ),
+      rows.map { it.tag },
+    )
+  }
+
+  @Test
+  fun `A title of blanks is no title`() = coScenario { scope ->
+    m Given "a collection with a title of blanks, one with none, and a card with a blank headline"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(AppCollectionSectionResponse(title = "  ", apps = listOf(roblox))),
+        HomeSection.TopChart(TopChartSectionResponse(apps = listOf(roblox))),
+        HomeSection.AppCollection(
+          AppCollectionSectionResponse(title = " Padded ", apps = listOf(roblox))
+        ),
+      ),
+      promos = listOf(newsAbout(fortnite).copy(headline = " \n ")),
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "each has no title, and a title is shown without what surrounds it"
+    assertEquals(listOf("", "", "", "Padded"), rows.map { it.title })
+    assertEquals("", (rows.first().content as BundleContent.Promo).headline)
+  }
+
+  @Test
+  fun `An app's pictures that are not on the web are not loaded`() = coScenario { scope ->
+    m Given "apps whose icon and graphic are not addresses of the web: in a row, a banner, a card"
+    val hostile = fortnite.copy(
+      iconUrl = "content://media/external/images/1",
+      featureGraphicUrl = "file:///data/data/x/shared_prefs/a.xml",
+    )
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(
+          AppCollectionSectionResponse(title = "Row", apps = listOf(hostile, roblox))
+        ),
+        HomeSection.FeaturedBanner(FeaturedBannerSectionResponse(app = hostile)),
+      ),
+      promos = listOf(newsAbout(hostile)),
+    )
+
+    m When "the home is read"
+    val (card, row, banner) = dataSource(service, scope).home(refresh = false)
+
+    m Then "each app is there without those pictures"
+    val ofCard = ((card.content as BundleContent.Promo).leadsTo as PromoDestination.ToApp).app
+    val ofRow = (row.content as BundleContent.Apps).apps
+    val ofBanner = (banner.content as BundleContent.Featured).app
+    assertEquals(listOf("", "", ""), listOf(ofCard, ofRow.first(), ofBanner).map { it.icon })
+    assertEquals(
+      listOf("", "", ""),
+      listOf(ofCard, ofRow.first(), ofBanner).map { it.featureGraphic },
+    )
+    m And "an app whose pictures are on the web keeps them"
+    assertEquals("https://img.test/roblox.png", ofRow.last().icon)
+  }
+
+  @Test
+  fun `A picture that is not on the web is not loaded`() = coScenario { scope ->
+    m Given "a banner, an article and a card whose pictures are not addresses of the web"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.FeaturedBanner(
+          FeaturedBannerSectionResponse(app = fortnite, imageUrl = "content://media/1")
+        ),
+        HomeSection.EditorialCard(
+          EditorialCardSectionResponse(slug = "s", title = "T", coverImageUrl = "file:///x.png")
+        ),
+      ),
+      promos = listOf(newsAbout(fortnite).copy(imageUrl = "javascript:alert(1)")),
+    )
+
+    m When "the home is read"
+    val (card, banner, article) = dataSource(service, scope).home(refresh = false)
+
+    m Then "each is there without that picture"
+    assertNull((card.content as BundleContent.Promo).image)
+    assertNull((banner.content as BundleContent.Featured).image)
+    assertEquals("", (article.content as BundleContent.Article).article.image)
+  }
+
+  @Test
+  fun `The promo cards come first, in the order served`() = coScenario { scope ->
+    m Given "a home with a collection, and two cards"
+    val service = FakeHomeService(
+      sections = listOf(
+        HomeSection.AppCollection(AppCollectionSectionResponse(title = "Row", apps = listOf(roblox)))
+      ),
+      promos = listOf(
+        newsAbout(fortnite),
+        PromoCardResponse(
+          kind = PromoKind.EVENT,
+          headline = "Summer event",
+          target = PromoTarget.Editorial(EditorialTargetResponse(slug = "summer-event")),
+        ),
+      ),
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "the cards are before the row, as the service ordered them"
+    assertEquals(listOf(Type.NEWS_ITEM, Type.IN_GAME_EVENT, Type.APP_GRID), rows.map { it.type })
+    m And "each card is named by its kind and its place among the cards"
+    assertEquals(
+      listOf("home-card-news-1", "home-card-event-2", "home-app_collection-1"),
+      rows.map { it.tag },
+    )
+  }
+
+  @Test
+  fun `A card says what it tells and where it leads`() = coScenario { scope ->
+    m Given "a card about an app and a card about an article"
+    val service = FakeHomeService(
+      promos = listOf(
+        PromoCardResponse(
+          kind = PromoKind.NEW_APP,
+          headline = "New Fortnite Season",
+          subtitle = "Drop in",
+          imageUrl = "https://img.test/season.jpg",
+          target = PromoTarget.App(
+            AppTargetResponse(packageName = "com.epicgames.fortnite", app = fortnite)
+          ),
+        ),
+        PromoCardResponse(
+          kind = PromoKind.NEW_VERSION,
+          headline = "Read all about it",
+          target = PromoTarget.Editorial(EditorialTargetResponse(slug = "all-about-it")),
+        ),
+      ),
+    )
+
+    m When "the home is read"
+    val (aboutApp, aboutArticle) = dataSource(service, scope).home(refresh = false)
+
+    m Then "the first is a new app card with its words, its picture and the app"
+    assertEquals(Type.NEW_APP, aboutApp.type)
+    val first = aboutApp.content as BundleContent.Promo
+    assertEquals("New Fortnite Season", first.headline)
+    assertEquals("Drop in", first.subtitle)
+    assertEquals("https://img.test/season.jpg", first.image)
+    val app = assertInstanceOf(PromoDestination.ToApp::class.java, first.leadsTo).app
+    assertEquals("com.epicgames.fortnite", app.packageName)
+    m And "the second is a new version card that leads to the article by its slug"
+    assertEquals(Type.NEW_APP_VERSION, aboutArticle.type)
+    val second = aboutArticle.content as BundleContent.Promo
+    assertNull(second.subtitle)
+    assertEquals(PromoDestination.ToArticle("all-about-it"), second.leadsTo)
+  }
+
+  @Test
+  fun `A card of a kind or a target this build does not know is skipped`() = coScenario { scope ->
+    m Given "cards with no kind, an unknown target, no target, an app with no package, no slug"
+    val service = FakeHomeService(
+      promos = listOf(
+        newsAbout(fortnite).copy(kind = null),
+        newsAbout(fortnite).copy(target = PromoTarget.Unknown("collection")),
+        newsAbout(fortnite).copy(target = null),
+        newsAbout(fortnite).copy(target = PromoTarget.App(AppTargetResponse())),
+        newsAbout(fortnite).copy(target = PromoTarget.Editorial(EditorialTargetResponse(slug = ""))),
+        newsAbout(roblox),
+      ),
+    )
+
+    m When "the home is read"
+    val rows = dataSource(service, scope).home(refresh = false)
+
+    m Then "only the card that says what it is and where it leads is shown, in its place"
+    assertEquals(listOf("home-card-news-6"), rows.map { it.tag })
+  }
+
+  @Test
+  fun `A home with nothing in it is an empty home, not a failure`() = coScenario { scope ->
+    m Given "a service that lists no section and no card, and one that sends neither list"
+    val empty = FakeHomeService()
+    val bare = FakeHomeService(home = HomeResponse(), cardsAnswer = CardsResponse())
+
+    m When "each home is read"
+    val rows = dataSource(empty, scope).home(refresh = false) +
+      dataSource(bare, scope).home(refresh = false)
+
+    m Then "there are no rows"
+    assertEquals(emptyList<Bundle>(), rows)
+  }
+
+  @Test
+  fun `A home without its cards is still the home`() = coScenario { scope ->
+    // The cards are an addition to the home: their failing is no reason to show none of it
+    m Given "a home whose cards cannot be read: for the service, the connection, or what it sent"
+    val sections = listOf(
+      HomeSection.AppCollection(AppCollectionSectionResponse(title = "Row", apps = listOf(roblox)))
+    )
+    val refused = FakeHomeService(sections = sections, cardsFailure = refusal(502))
+    val offline = FakeHomeService(sections = sections, cardsFailure = IOException("offline"))
+    val unreadable = FakeHomeService(
+      sections = sections,
+      cardsFailure = IllegalStateException("Expected BEGIN_OBJECT but was STRING"),
+    )
+
+    m When "each home is read"
+    val rows = dataSource(refused, scope).home(refresh = false) +
+      dataSource(offline, scope).home(refresh = false) +
+      dataSource(unreadable, scope).home(refresh = false)
+
+    m Then "its sections are shown, without cards"
+    assertEquals(listOf("Row", "Row", "Row"), rows.map { it.title })
+  }
+
+  @Test
+  fun `A home that cannot be read does not wait for its cards`() = coScenario { scope ->
+    m Given "a home the service refuses, whose cards never answer"
+    val service = FakeHomeService(homeFailure = refusal(502), cardsNeverAnswer = true)
+
+    m When "it is read"
+    val failed = runCatching { dataSource(service, scope).home(refresh = false) }.exceptionOrNull()
+
+    m Then "it fails as the home did, and the cards are not waited for"
+    assertInstanceOf(DeviceApiException::class.java, failed)
+    assertEquals(false, service.cardsAwaited)
+  }
+
+  @Test
+  fun `A read that is given up is given up, cards and all`() = coScenario { scope ->
+    // Giving up is not a failure of the cards: it must not come out as a home without them
+    m Given "a home whose cards never answer"
+    val sections = listOf(
+      HomeSection.AppCollection(AppCollectionSectionResponse(title = "Row", apps = listOf(roblox)))
+    )
+    val service = FakeHomeService(sections = sections, cardsNeverAnswer = true)
+
+    m When "it is read, and the read is given up"
+    var answered = false
+    val reading = scope.launch {
+      dataSource(service, scope).home(refresh = false)
+      answered = true
+    }
+    scope.testScheduler.advanceUntilIdle()
+    assertEquals(true, service.cardsAwaited)
+    reading.cancel()
+    scope.testScheduler.advanceUntilIdle()
+
+    m Then "nothing was answered, and the cards are no longer waited for"
+    assertEquals(false, answered)
+    assertEquals(false, service.cardsAwaited)
+  }
+
+  @Test
+  fun `A home that cannot be read fails, as what it failed for`() = coScenario { scope ->
+    m Given "a home the service refuses, and one the connection does not reach"
+    val refused = dataSource(FakeHomeService(homeFailure = refusal(502)), scope)
+    val offline = dataSource(FakeHomeService(homeFailure = IOException("offline")), scope)
+
+    m When "each is read"
+    val refusedWith = runCatching { refused.home(refresh = false) }.exceptionOrNull()
+    val offlineWith = runCatching { offline.home(refresh = false) }.exceptionOrNull()
+
+    m Then "the first fails as the service's failure and the second as the connection's"
+    assertInstanceOf(DeviceApiException::class.java, refusedWith)
+    assertInstanceOf(IOException::class.java, offlineWith)
+  }
+
+  private fun dataSource(
+    service: FakeHomeService,
+    scope: TestScope,
+    variant: CatalogVariant = CatalogVariant.Whole,
+    locale: () -> String? = { "en" },
+  ) = DeviceApiHomeDataSource(
+    home = service,
+    cards = service.cardsApi,
+    variant = variant,
+    storeName = "apps",
+    locale = locale,
+    dispatcher = StandardTestDispatcher(scope.testScheduler),
+  )
+}
+
+private val fortnite = AppSummaryResponse(
+  packageName = "com.epicgames.fortnite",
+  name = "Fortnite",
+  iconUrl = "https://img.test/fortnite.png",
+  featureGraphicUrl = "https://img.test/fortnite-graphic.jpg",
+  downloads = 10_000_000,
+)
+
+private val roblox = AppSummaryResponse(
+  packageName = "com.roblox.client",
+  name = "Roblox",
+  iconUrl = "https://img.test/roblox.png",
+)
+
+private fun newsAbout(app: AppSummaryResponse) = PromoCardResponse(
+  kind = PromoKind.NEWS,
+  headline = "News about ${app.name}",
+  imageUrl = "https://img.test/news.jpg",
+  target = PromoTarget.App(AppTargetResponse(packageName = app.packageName, app = app)),
+)
+
+private val oneOfEach = listOf(
+  HomeSection.FeaturedBanner(FeaturedBannerSectionResponse(app = fortnite)),
+  HomeSection.AppCollection(AppCollectionSectionResponse(title = "Row", apps = listOf(roblox))),
+  HomeSection.TopChart(TopChartSectionResponse(title = "Top", apps = listOf(roblox))),
+  HomeSection.CategoryGrid(
+    CategoryGridSectionResponse(categories = listOf(CategoryResponse(slug = "action")))
+  ),
+  HomeSection.EditorialCard(EditorialCardSectionResponse(slug = "s", title = "T")),
+)
+
+private fun refusal(status: Int) = HttpException(
+  Response.error<Any>(status, "{}".toResponseBody("application/problem+json".toMediaType()))
+)
+
+private data class Asked(val variant: String?, val locale: String?, val refresh: Int?)
+
+private class FakeHomeService(
+  sections: List<HomeSection> = emptyList(),
+  promos: List<PromoCardResponse> = emptyList(),
+  private val home: HomeResponse = HomeResponse(sections = sections),
+  private val cardsAnswer: CardsResponse = CardsResponse(cards = promos),
+  private val homeFailure: Throwable? = null,
+  private val cardsFailure: Throwable? = null,
+  private val cardsNeverAnswer: Boolean = false,
+) : HomeApi {
+
+  var cardsAwaited = false
+
+  val homes = mutableListOf<Asked>()
+  val cards = mutableListOf<Asked>()
+
+  override suspend fun getHome(
+    variant: String?,
+    locale: String?,
+    country: String?,
+    refresh: Int?,
+  ): HomeResponse {
+    homes += Asked(variant, locale, refresh)
+    homeFailure?.let { throw it }
+    return home
+  }
+
+  val cardsApi = object : CardsApi {
+    override suspend fun getCards(
+      locale: String?,
+      variant: String?,
+      country: String?,
+      refresh: Int?,
+    ): CardsResponse {
+      cards += Asked(variant, locale, refresh)
+      if (cardsNeverAnswer) {
+        cardsAwaited = true
+        try {
+          awaitCancellation()
+        } finally {
+          cardsAwaited = false
+        }
+      }
+      cardsFailure?.let { throw it }
+      return cardsAnswer
+    }
+  }
+}

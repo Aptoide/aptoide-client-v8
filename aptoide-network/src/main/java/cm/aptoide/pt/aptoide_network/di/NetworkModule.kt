@@ -165,28 +165,6 @@ object NetworkModule {
       .build()
   }
 
-  @RetrofitAptWords
-  @Provides
-  @Singleton
-  fun provideRetrofitAptWords(@BaseOkHttp okHttpClient: OkHttpClient): Retrofit {
-    return Retrofit.Builder()
-      .client(okHttpClient)
-      .baseUrl("https://webservices.aptwords.net/api/7/")
-      .addConverterFactory(GsonConverterFactory.create())
-      .build()
-  }
-
-  @RetrofitV8Echo
-  @Provides
-  @Singleton
-  fun provideRetrofitV8Echo(@BaseOkHttp okHttpClient: OkHttpClient): Retrofit {
-    return Retrofit.Builder()
-      .client(okHttpClient)
-      .baseUrl("https://api.aptoide.com/echo/8.20181122/")
-      .addConverterFactory(GsonConverterFactory.create())
-      .build()
-  }
-
   @RetrofitCategoriesApps
   @Provides
   @Singleton
@@ -218,14 +196,6 @@ annotation class RetrofitBuzz
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class RetrofitV7
-
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class RetrofitAptWords
-
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class RetrofitV8Echo
 
 @Qualifier
 @Retention(AnnotationRetention.BINARY)

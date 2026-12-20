@@ -46,12 +46,125 @@ internal class SurfaceBackendTest {
   fun `A surface the config says nothing about reads the new services`() = coScenario {
     m Given "a config with no word on any surface"
     val backend = SurfaceBackend(Flags())
+    val migrated = Surface.entries - NEW_FEATURES
 
-    m When "each surface is asked where it reads from"
-    val answers = Surface.entries.map { backend.readsV1(it) }
+    m When "each surface that moved from v7 is asked where it reads from"
+    val answers = migrated.map { backend.readsV1(it) }
 
     m Then "every one reads the new services"
-    assertEquals(Surface.entries.map { true }, answers)
+    assertEquals(migrated.map { true }, answers)
+  }
+
+  @Test
+  fun `A feature the config says nothing about stays off`() = coScenario {
+    m Given "a config with no word on the account or the reviews, and an app view left on"
+    val backend = SurfaceBackend(Flags(mutableMapOf("v1_appview" to true)))
+
+    m When "the account and the reviews are asked about"
+    val answers = NEW_FEATURES.map { backend.readsV1(it) }
+
+    // They are new: there is no v7 to fall back to, and a template without the key, or a
+    // first launch without a config, must not show a feature nobody turned on
+    m Then "neither is on"
+    assertEquals(listOf(false, false), answers)
+  }
+
+  @Test
+  fun `Only the account and the reviews stay off until the config says so`() = scenario {
+    m Given "every surface"
+
+    m When "the ones that are off while the config says nothing are listed"
+    val off = Surface.entries.filterNot { it.whenUntold }
+
+    // A surface that moved from v7 must keep reading the new services when its key is
+    // missing: adding one here by mistake would send it back to v7 without a word
+    m Then "they are the two new features"
+    assertEquals(NEW_FEATURES, off)
+  }
+
+  @Test
+  fun `A feature the config turns on is on`() = coScenario {
+    m Given "a config that turns the account and the reviews on, over an app view left on"
+    val backend = SurfaceBackend(
+      Flags(mutableMapOf("v1_account" to true, "v1_reviews" to true))
+    )
+
+    m When "both are asked about"
+    val answers = NEW_FEATURES.map { backend.readsV1(it) }
+
+    m Then "both are on"
+    assertEquals(listOf(true, true), answers)
+  }
+
+  @Test
+  fun `The reviews are off while the app view reads v7`() = coScenario {
+    m Given "a config that turns the reviews on and sends the app view back to v7"
+    val backend = SurfaceBackend(
+      Flags(mutableMapOf("v1_reviews" to true, "v1_appview" to false))
+    )
+
+    m When "the reviews are asked about"
+    val reviews = backend.readsV1(Surface.REVIEWS)
+
+    // A review is of an app the new services know by its package: under a v7 app view the
+    // same package may be another app
+    m Then "they are off"
+    assertFalse(reviews)
+  }
+
+  @Test
+  fun `The account waits on no other surface`() = coScenario {
+    m Given "a config that turns the account on and sends every surface back to v7"
+    val flags = Flags(
+      (Surface.entries - Surface.ACCOUNT).associate { it.key to false }.toMutableMap()
+    )
+    flags["v1_account"] = true
+    val backend = SurfaceBackend(flags)
+
+    m When "the account is asked about"
+    val account = backend.readsV1(Surface.ACCOUNT)
+
+    m Then "it is on, and its key alone was read"
+    assertTrue(account)
+    assertEquals(listOf("v1_account"), flags.reads)
+  }
+
+  @Test
+  fun `On a first launch whose config cannot be fetched, a feature stays off`() =
+    coScenario {
+      m Given "the real flags on a first launch, with no saved config and no connection"
+      val flags = FeatureFlagsImpl(
+        settingsRepository = object : FeatureFlagsRepository {
+          override suspend fun getFeatureFlags(): JSONObject = throw IOException("offline")
+        },
+        settingsLocalRepository = object : FeatureFlagsLocalRepository {
+          override suspend fun getFeatureFlags() = JSONObject()
+          override suspend fun saveFeatureFlags(featureFlags: JSONObject) = Unit
+        },
+        defaults = Optional.empty(),
+      )
+      flags.initialize()
+
+      m When "the account is asked about"
+      val account = SurfaceBackend(flags).readsV1(Surface.ACCOUNT)
+
+      m Then "it is off"
+      assertFalse(account)
+    }
+
+  @Test
+  fun `A build can be told that the account and the reviews are on`() = scenario {
+    m Given "a build told of the app view, the account and the reviews by their names"
+    val backend = SurfaceBackend(
+      object : FeatureFlags {},
+      forced = forcedSurfaces("appview,account,reviews"),
+    )
+
+    m When "it is asked what is decided"
+    val decided = listOf(Surface.ACCOUNT, Surface.REVIEWS, Surface.SEARCH).map(backend::decided)
+
+    m Then "both features are on, and what it did not name is not"
+    assertEquals(listOf(true, true, false), decided)
   }
 
   @Test
@@ -98,6 +211,8 @@ internal class SurfaceBackendTest {
         "UPDATES" to "v1_updates",
         "HOME" to "v1_home",
         "EDITORIAL" to "v1_editorial",
+        "ACCOUNT" to "v1_account",
+        "REVIEWS" to "v1_reviews",
       ),
       keys,
     )
@@ -451,16 +566,65 @@ internal class SurfaceBackendTest {
 
       // Each list that moves to the new services needs the app view too: it is added here
       // with the list, not ahead of it. The updates are such a list: each opens its app
-      m Then "search, the charts, the categories and the updates need the app view, alone"
+      m Then "search, the charts, the categories, the updates and the articles need it"
+      m And "the home needs the articles, and through them the app view"
+      m And "the reviews need it too: they are of the apps it shows"
       assertEquals(
         mapOf(
           Surface.SEARCH to Surface.APP_VIEW,
           Surface.LISTINGS to Surface.APP_VIEW,
           Surface.CATEGORIES to Surface.APP_VIEW,
           Surface.UPDATES to Surface.APP_VIEW,
+          Surface.EDITORIAL to Surface.APP_VIEW,
+          Surface.HOME to Surface.EDITORIAL,
+          Surface.REVIEWS to Surface.APP_VIEW,
         ),
         needs,
       )
+    }
+
+  @Test
+  fun `The home reads v7 while the articles or the app view do`() = coScenario {
+    // A home of the new services opens its articles by slug and its apps by package
+    m Given "a config that sends the articles back, and one that sends the app view back"
+    val withoutArticles = SurfaceBackend(Flags(mutableMapOf("v1_editorial" to false)))
+    val withoutAppView = SurfaceBackend(Flags(mutableMapOf("v1_appview" to false)))
+
+    m When "each is asked where the home reads from"
+    val answers = listOf(
+      withoutArticles.readsV1(Surface.HOME),
+      withoutAppView.readsV1(Surface.HOME),
+    )
+
+    m Then "it reads v7 in both"
+    assertEquals(listOf(false, false), answers)
+  }
+
+  @Test
+  fun `The articles read the new services under a home sent back to v7`() = coScenario {
+    m Given "a config that sends the home back to v7"
+    val backend = SurfaceBackend(Flags(mutableMapOf("v1_home" to false)))
+
+    m When "the home and the articles are asked where they read from"
+    val home = backend.readsV1(Surface.HOME)
+    val articles = backend.readsV1(Surface.EDITORIAL)
+
+    m Then "the home reads v7 and the articles the new services"
+    assertFalse(home)
+    assertTrue(articles)
+  }
+
+  @Test
+  fun `A build told that the home reads the new services needs the articles named too`() =
+    scenario {
+      m Given "a build told the home and the app view, and one told all three"
+      val two = SurfaceBackend(Flags(), forced = forcedSurfaces("home,appview"))
+      val three = SurfaceBackend(Flags(), forced = forcedSurfaces("home,editorial,appview"))
+
+      m When "each is asked what is decided for the home"
+      m Then "only the one told all three reads the new services"
+      assertEquals(false, two.decided(Surface.HOME))
+      assertEquals(true, three.decided(Surface.HOME))
     }
 
   @ParameterizedTest(name = "{0} reads v7 while the app view does")
@@ -571,5 +735,10 @@ internal class SurfaceBackendTest {
     m Then "both are, as it was told"
     assertEquals(true, appView)
     assertEquals(false, search)
+  }
+
+  private companion object {
+    /** What did not exist under v7: off until the config turns it on. */
+    val NEW_FEATURES = listOf(Surface.ACCOUNT, Surface.REVIEWS)
   }
 }

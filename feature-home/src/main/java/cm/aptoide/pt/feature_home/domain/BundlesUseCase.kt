@@ -1,16 +1,29 @@
 package cm.aptoide.pt.feature_home.domain
 
+import cm.aptoide.pt.aptoide_network.di.BackendOverride
 import cm.aptoide.pt.aptoide_network.domain.UrlsCache
 import cm.aptoide.pt.feature_bonus.data.BonusData
+import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_home.data.WidgetsRepository
+import java.util.Optional
 import javax.inject.Inject
 
 class BundlesUseCase @Inject constructor(
   private val widgetsRepository: WidgetsRepository,
   private val urlsCache: UrlsCache,
+  @BackendOverride private val homeSource: Optional<HomeSource>,
 ) {
 
-  suspend fun getHomeBundles(context: String? = null): List<Bundle> {
+  /**
+   * The rows of the home, or of the part of it [context] names. A build with a
+   * [source][HomeSource] of whole homes is answered by it when it serves the home, and by
+   * the rows of v7 otherwise. [refresh] is true when the person asked for the home anew.
+   */
+  suspend fun getHomeBundles(context: String? = null, refresh: Boolean = false): List<Bundle> {
+    // A part of a home is something only v7 has
+    if (context == null) {
+      homeSource.orElse(null)?.bundles(refresh)?.let { return it }
+    }
     return widgetsRepository.getStoreWidgets(
       context = context,
       bypassCache = urlsCache.isInvalid(WIDGETS_TAG)

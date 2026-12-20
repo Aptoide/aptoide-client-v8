@@ -39,6 +39,7 @@ import com.aptoide.android.aptoidegames.gamegenie.presentation.rememberSearchGam
 import com.aptoide.android.aptoidegames.home.BottomBarMenuHandler
 import com.aptoide.android.aptoidegames.home.BottomBarMenus
 import com.aptoide.android.aptoidegames.home.Icon
+import com.aptoide.android.aptoidegames.home.gamesRoutePattern
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -91,11 +92,7 @@ fun AppGamesBottomBar(navController: NavController) {
               }
               if (!isSelected) {
                 navController.navigate(item.route) {
-                  popUpTo(navController.graph.startDestinationId) {
-                    inclusive =
-                      BottomBarMenus.Games.route == item.route &&
-                        BottomBarMenus.Games.route == navController.currentDestination?.route
-                  }
+                  popUpTo(gamesRoutePattern)
                   launchSingleTop = true
                 }
               }

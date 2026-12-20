@@ -32,6 +32,9 @@ import cm.aptoide.pt.extensions.animatedComposable
 import cm.aptoide.pt.extensions.staticComposable
 import com.aptoide.android.aptoidegames.AptoideGamesBottomSheet
 import com.aptoide.android.aptoidegames.BottomSheetContent
+import com.aptoide.android.aptoidegames.account.accountDeletionScreen
+import com.aptoide.android.aptoidegames.account.accountEmailSignInScreen
+import com.aptoide.android.aptoidegames.account.accountSignInScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.ApkfyHandler
 import com.aptoide.android.aptoidegames.apkfy.presentation.RobloxApkfyRecommendationScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.apkfyScreen
@@ -44,11 +47,14 @@ import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRewardRout
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRewardScreen
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyRoute
 import com.aptoide.android.aptoidegames.apkfy.presentation.robloxApkfyScreen
+import com.aptoide.android.aptoidegames.appview.appReviewsScreen
 import com.aptoide.android.aptoidegames.appview.appViewScreen
 import com.aptoide.android.aptoidegames.appview.permissions.appPermissionsScreen
+import com.aptoide.android.aptoidegames.appview.reviewFormScreen
 import com.aptoide.android.aptoidegames.bottom_bar.AppGamesBottomBar
 import com.aptoide.android.aptoidegames.categories.presentation.allCategoriesScreen
 import com.aptoide.android.aptoidegames.categories.presentation.categoryDetailScreen
+import com.aptoide.android.aptoidegames.editorial.editorialBySlugScreen
 import com.aptoide.android.aptoidegames.editorial.editorialScreen
 import com.aptoide.android.aptoidegames.editorial.seeMoreEditorialScreen
 import com.aptoide.android.aptoidegames.feature_apps.presentation.seeAllMyGamesScreen
@@ -121,8 +127,7 @@ fun MainView(navController: NavHostController) {
   val showNotificationsRationaleDialog by notificationsPermissionViewModel.uiState.collectAsState()
   val snackBarHostState = remember { SnackbarHostState() }
   val coroutineScope = rememberCoroutineScope()
-  val goBackHome: () -> Unit =
-    { navController.popBackStack(navController.graph.startDestinationId, false) }
+  val goBackHome: () -> Unit = { navController.popToHome() }
 
   var showTopBar by remember { mutableStateOf(true) }
   var padStatusBar by remember { mutableStateOf(false) }
@@ -251,6 +256,11 @@ private fun NavBackStackEntry.lifecycleIsResumed() =
 
 private fun String.getRouteScreenName() = this.substringBefore("/")
 
+/** Goes back to home, closing what was opened over it. See [gamesRoutePattern]. */
+fun NavHostController.popToHome() {
+  popBackStack(route = gamesRoutePattern, inclusive = false)
+}
+
 fun NavHostController.navigateTo(route: String) {
   if (route.substringBefore("?") == graph.startDestinationRoute?.substringBefore("?")) {
     //Navigating to the start destination (home): if it's already on top (e.g. opening a specific
@@ -310,6 +320,12 @@ private fun NavigationGraph(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
       screenData = editorialScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = editorialBySlugScreen()
     )
 
     animatedComposable(
@@ -409,9 +425,7 @@ private fun NavigationGraph(
         navigateToSignIn = {
           navController.navigate(playAndEarnRewardSignInRoute)
         },
-        navigateToHome = {
-          navController.popBackStack(navController.graph.startDestinationId, false)
-        }
+        navigateToHome = { navController.popToHome() }
       )
     )
 
@@ -422,9 +436,7 @@ private fun NavigationGraph(
         navigateToSignIn = {
           navController.navigate(playAndEarnRewardSignInRoute)
         },
-        navigateToHome = {
-          navController.popBackStack(navController.graph.startDestinationId, false)
-        }
+        navigateToHome = { navController.popToHome() }
       )
     )
 
@@ -444,6 +456,36 @@ private fun NavigationGraph(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
       screenData = playAndEarnSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountEmailSignInScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = accountDeletionScreen(showSnack = showSnack)
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = appReviewsScreen()
+    )
+
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = reviewFormScreen(showSnack = showSnack)
     )
 
     animatedComposable(

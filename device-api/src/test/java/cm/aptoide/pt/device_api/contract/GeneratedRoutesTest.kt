@@ -231,7 +231,7 @@ internal class GeneratedRoutesTest {
     }.exceptionOrNull()
 
     m Then "the failure carries the status a pager restarts on, and the reason"
-    val refused = assertThrows(DeviceApiException.Generic::class.java) {
+    val refused = assertThrows(DeviceApiException.Invalid::class.java) {
       throw checkNotNull(failure)
     }
     assertEquals(422, refused.statusCode)

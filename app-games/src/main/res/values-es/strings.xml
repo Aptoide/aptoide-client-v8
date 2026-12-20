@@ -17,8 +17,6 @@
   <string name="settings_theme_options_title">Tema</string>
   <string name="settings_title">Ajustes</string>
   <string name="settings_support">Ayuda</string>
-  <string name="settings_feedback_button">Enviar comentarios</string>
-  <string name="settings_feedback_title">Enviar Comentarios</string>
   <string name="settings_payment_support_description_title">Descripción</string>
   <!-- MyGames -->
   <string name="my_games_empty">No encontramos ningún juego instalado en este dispositivo.</string>
@@ -121,7 +119,20 @@
   <string name="bonus_banner_title" comment="up_to_s_bonus">Hasta %s%% de Bonus</string>
   <string name="settings_payments_title" comment="contact_support_team">Contactar al Equipo de Soporte</string>
   <string name="settings_billing_terms_body" comment="payments">Pagos</string>
-  <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Por favor, danos todos los detalles:\n\u2022 Cuándo comenzó el problema\n\u2022 En qué juego estabas haciendo una compra\n\nUna vez toques en Enviar, se abrirá tu app de correo. ¡Puedes adjuntar una captura de pantalla o un vídeo sobre el problema!</string>
+  <string name="support_field_body">Cuéntanos qué ha pasado:\n\u2022 ¿De qué app o juego se trata?\n\u2022 ¿Qué esperabas y qué ha ocurrido en su lugar?\n\nUna vez toques en Enviar, se abrirá tu app de correo. Puedes adjuntar una captura de pantalla o un vídeo sobre el problema.</string>
+  <string name="support_category_title">Categoría*</string>
+  <string name="support_category_placeholder">Selecciona una categoría</string>
+  <string name="support_category_app_request_title">Solicitud de app</string>
+  <string name="support_category_app_request_body">Solicita una app que no está disponible en %1$s o que está desactualizada</string>
+  <string name="support_category_aptoide_app_title">App de %1$s</string>
+  <string name="support_category_aptoide_app_body">Problemas con nuestra app de %1$s para Android</string>
+  <string name="support_category_apps_support_title">Soporte de apps</string>
+  <string name="support_category_apps_support_body">Problemas con apps distribuidas en la tienda de %1$s</string>
+  <string name="support_category_account_delete_title">Eliminar cuenta</string>
+  <string name="support_category_account_delete_body">Solicitudes de eliminación de cuenta</string>
+  <string name="support_category_play_and_earn_body">Problemas con la función Play &amp; Earn</string>
+  <string name="support_category_others_title">Otros</string>
+  <string name="support_category_others_body">Cualquier otro tema que quieras contarnos</string>
   <string name="uninstalled_title" comment="uninstalled">Desinstalado</string>
   <string name="error_no_internet_body" comment="please_check_your_internet_connection">Por favor, comprueba tu conexión a internet.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Pagar con la AppCoins Wallet</string>

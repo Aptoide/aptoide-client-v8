@@ -313,10 +313,9 @@ internal class SwitchedAppsListRepositoryTest {
     m Given "everything on the new services"
     val world = World(scope)
 
-    m When "a list is asked for by url, by store group, by package, by versions or by names"
+    m When "a list is asked for by url, by package, by versions or by names"
     val answers = listOf(
       world.repository.getAppsList("listApps/store_id=15/group_id=2", bypassCache = true),
-      world.repository.getAppsList(storeId = 15, groupId = 14, bypassCache = false),
       world.repository.getRecommended("package_name=a.game"),
       world.repository.getAppVersions("a.game"),
       world.repository.getAppsList(packageNames = "a.game,b.game"),
@@ -327,7 +326,6 @@ internal class SwitchedAppsListRepositoryTest {
     assertEquals(
       listOf(
         "url:listApps/store_id=15/group_id=2:true",
-        "group:15:14:false",
         "recommended:package_name=a.game",
         "versions:a.game",
         "packages:a.game,b.game",
@@ -428,15 +426,6 @@ internal class SwitchedAppsListRepositoryTest {
 
     override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> {
       calls += "url:$url:$bypassCache"
-      return apps
-    }
-
-    override suspend fun getAppsList(
-      storeId: Long,
-      groupId: Long,
-      bypassCache: Boolean,
-    ): List<App> {
-      calls += "group:$storeId:$groupId:$bypassCache"
       return apps
     }
 
