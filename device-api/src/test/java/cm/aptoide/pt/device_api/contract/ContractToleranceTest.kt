@@ -8,6 +8,7 @@ import cm.aptoide.pt.device_api.generated.model.HomeResponse
 import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
 import cm.aptoide.pt.device_api.generated.model.SearchResponse
+import cm.aptoide.pt.device_api.generated.model.Subtype
 import cm.aptoide.pt.device_api.union.HomeSection
 import cm.aptoide.pt.device_api.union.PromoTarget
 import cm.aptoide.pt.test.gherkin.scenario
@@ -90,6 +91,36 @@ internal class ContractToleranceTest {
     assertEquals("com.a", picks.apps?.single()?.packageName)
     assertEquals("Top", top.title)
     assertEquals("com.b", top.apps?.single()?.packageName)
+  }
+
+  @Test
+  fun `An editorial card is read with what it says of its article`() = scenario {
+    m Given "a home with two editorial cards, one of a kind added after this build"
+    val home = """
+      {"variant":"aptoide-games","sections":[
+        {"type":"editorial_card","section_slug":"editorial","slug":"vikings","title":"Vikings",
+         "cover_image_url":"https://img.test/v.jpg","subtype":"news","summary":"A new season.",
+         "published_at":"2026-10-29T15:00:57Z","view_count":6},
+        {"type":"editorial_card","slug":"cast","title":"Cast","subtype":"podcast",
+         "summary":null,"published_at":null,"view_count":null}
+      ]}
+    """
+
+    m When "it is read"
+    val cards = gson.read<HomeResponse>(home).sections.orEmpty()
+      .map { assertInstanceOf(HomeSection.EditorialCard::class.java, it).section }
+
+    m Then "the first says its kind, summary, date and views as sent"
+    assertEquals(Subtype.NEWS, cards[0].subtype)
+    assertEquals("A new season.", cards[0].summary)
+    assertEquals("2026-10-29T15:00:57Z", cards[0].publishedAt)
+    assertEquals(6, cards[0].viewCount)
+    m And "the second is whole, without the kind this build does not know"
+    assertEquals("cast", cards[1].slug)
+    assertNull(cards[1].subtype)
+    assertNull(cards[1].summary)
+    assertNull(cards[1].publishedAt)
+    assertNull(cards[1].viewCount)
   }
 
   @Test
