@@ -93,6 +93,49 @@ internal class ContractToleranceTest {
   }
 
   @Test
+  fun `A place for a row the app draws itself is read with the row it is for`() = scenario {
+    m Given "a home that places two of the app's own rows, one of them unnamed, among its own"
+    val home = """
+      {"variant":"aptoide-games","sections":[
+        {"type":"client_slot","slot":"my_games","section_slug":"my-games"},
+        {"type":"top_chart","title":"Top","apps":[{"package_name":"com.b"}]},
+        {"type":"client_slot","slot":"sponsored_row","section_slug":null}
+      ]}
+    """
+
+    m When "it is read"
+    val sections = gson.read<HomeResponse>(home).sections.orEmpty()
+
+    m Then "each place says which row it is for, and the name the service gave it"
+    val first = assertInstanceOf(HomeSection.ClientSlot::class.java, sections[0]).section
+    val last = assertInstanceOf(HomeSection.ClientSlot::class.java, sections[2]).section
+    assertEquals("my_games" to "my-games", first.slot to first.sectionSlug)
+    assertEquals("sponsored_row" to null, last.slot to last.sectionSlug)
+    m And "the section between them is whole"
+    assertInstanceOf(HomeSection.TopChart::class.java, sections[1])
+  }
+
+  @Test
+  fun `A place for a row of a later contract, or for none, is read and left to its reader`() =
+    scenario {
+      m Given "a home with a place for a row this build does not draw, and one that names none"
+      val home = """
+        {"sections":[
+          {"type":"client_slot","slot":"daily_quest","section_slug":"quests"},
+          {"type":"client_slot"}
+        ]}
+      """
+
+      m When "it is read"
+      val sections = gson.read<HomeResponse>(home).sections.orEmpty()
+
+      m Then "neither fails the home: the row asked for is there to be judged, or missing"
+      val slots = sections.map { assertInstanceOf(HomeSection.ClientSlot::class.java, it).section }
+      assertEquals(listOf<String?>("daily_quest", null), slots.map { it.slot })
+      assertEquals(listOf<String?>("quests", null), slots.map { it.sectionSlug })
+    }
+
+  @Test
   fun `A home section without a readable type is unknown`() = scenario {
     m Given "sections with no type, a type that is not text, and one that is not an object"
     val home = """{"sections":[{"title":"No type"},{"type":7},"nonsense",{"type":null}]}"""
