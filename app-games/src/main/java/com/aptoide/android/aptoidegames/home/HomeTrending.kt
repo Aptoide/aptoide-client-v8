@@ -18,14 +18,14 @@ internal const val TRENDING_RANKED = "ranked"
 /** Where the chart rows are, as their exposure reports it. */
 internal const val TRENDING_SURFACE = "home"
 
-/** The chart row of both apps. */
-internal const val CHART_TRENDING_TAG = "apps-group-trending"
+/** The chart row of both apps, on a home of v7. */
+internal const val CHART_TRENDING_TAG = "$APPS_GROUP_PREFIX$TRENDING_ROW"
 
-/** The chart row of the top apps, on the Aptoide brand. */
-internal const val CHART_TOP_APPS_TAG = "apps-group-top-apps"
+/** The chart row of the top apps, on the Aptoide brand's home of v7. */
+internal const val CHART_TOP_APPS_TAG = "$APPS_GROUP_PREFIX$TOP_APPS_ROW"
 
-/** The chart row of the top games, on the Aptoide brand. */
-internal const val CHART_TOP_GAMES_TAG = "apps-group-top-games"
+/** The chart row of the top games, on the Aptoide brand's home of v7. */
+internal const val CHART_TOP_GAMES_TAG = "$APPS_GROUP_PREFIX$TOP_GAMES_ROW"
 
 /** The apps of a ranked column. */
 internal const val RANKED_PER_COLUMN = 3
@@ -38,8 +38,6 @@ internal val RANKED_EDGE = 16.dp
 
 /** The gap between the apps of a column. */
 internal val RANKED_ROW_GAP = 8.dp
-
-private val CHART_TAGS = setOf(CHART_TRENDING_TAG, CHART_TOP_APPS_TAG, CHART_TOP_GAMES_TAG)
 
 // How much of the next column shows at the end of the screen, so the row reads as scrolling.
 // A narrow phone gives up a part of it, down to NARROW_PEEK, to keep a column COMFORTABLE
@@ -64,11 +62,12 @@ private val CHART_ITEM_BUTTON = 68.dp
 private val BUNDLE_HEADER_HEIGHT = 42.dp
 
 /**
- * Whether this is a chart row of the home: a grid of apps with the trending, top apps or top
- * games tag that is not a card of a home answered whole. Every other row is drawn as it is.
+ * Whether this is a chart row of the home: a grid of apps named trending, top apps or top
+ * games (see [CHART_ROWS]), on a home of v7 or of the new services, that is not a card of a
+ * home answered whole. Every other row is drawn as it is.
  */
 internal fun Bundle.isChartRow(): Boolean =
-  type == Type.APP_GRID && content !is BundleContent.Promo && tag in CHART_TAGS
+  type == Type.APP_GRID && content !is BundleContent.Promo && rowName in CHART_ROWS
 
 /**
  * The apps of a chart row in columns of [perColumn], in the row's order, each with its index

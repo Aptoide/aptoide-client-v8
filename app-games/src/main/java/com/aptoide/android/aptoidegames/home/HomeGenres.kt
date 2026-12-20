@@ -5,6 +5,7 @@ import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
+import cm.aptoide.pt.feature_home.domain.WidgetActionType
 import com.aptoide.android.aptoidegames.R
 
 /** The arm of [homeGenres] that puts every genre row in one module. */
@@ -25,17 +26,27 @@ private const val MIN_GENRE_ROWS = 3
 // The rows that show a list of apps read by their tag: what a genre row is
 private val GENRE_ROW_TYPES = setOf(Type.APP_GRID, Type.CAROUSEL, Type.CAROUSEL_LARGE)
 
-// apps-group-<genre>-games, the genre in lowercase words joined by hyphens
-private val GENRE_TAG = Regex("apps-group-([a-z0-9]+(?:-[a-z0-9]+)*)-games")
+// <genre>-games, the genre in lowercase words joined by hyphens. A word is not a number alone:
+// a number is a place, as in the names the new home gives by kind and place
+private val GENRE_NAME = Regex("((?:[a-z0-9]*[a-z][a-z0-9]*)(?:-[a-z0-9]*[a-z][a-z0-9]*)*)-games")
 
 /**
- * The genre of this row, as its tag names it (`apps-group-<genre>-games`), or null for a row
- * that is no genre: one with another tag, one that is no list of apps, or a card of a home
- * answered whole.
+ * The genre of this row, as its name says it (`<genre>-games`, on a home of v7
+ * `apps-group-<genre>-games` and on one of the new services `home-<genre>-games`), or null
+ * for a row that is no genre: one with another name or none, one that is no list of apps, or
+ * a card of a home answered whole. The top games chart reads as the genre "top", on both.
  */
-internal fun Bundle.genreKey(): String? = GENRE_TAG.matchEntire(tag)
+internal fun Bundle.genreKey(): String? = rowName
   ?.takeIf { type in GENRE_ROW_TYPES && content !is BundleContent.Promo }
+  ?.let { GENRE_NAME.matchEntire(it) }
   ?.groupValues?.get(1)
+
+/**
+ * Whether this is the module that stands in the list for the genre rows: the row the genres
+ * experiment puts there, which holds nothing. A section of the new services named "genres"
+ * has the same tag and holds its apps: it is a row like any other.
+ */
+internal fun Bundle.isGenresModule(): Boolean = tag == GENRES_TAG && content == null
 
 /**
  * The genre rows of a home, in its order, and the home the selector arm draws: the first genre
@@ -74,6 +85,24 @@ private fun genresBundle(first: Bundle) = Bundle(
   tag = GENRES_TAG,
   timestamp = first.timestamp,
 )
+
+/**
+ * What the See All of this genre reads, by its tag in the urls cache: a row of v7 reads its
+ * own list, kept under its tag; a row of the new services holds its apps and has no list of
+ * its own, and reads the rest of its collection, which its offer to see all keeps. Null for
+ * one that offers none: it has no See All.
+ */
+internal fun Bundle.genreSeeAllTag(): String? = if (content == null) {
+  tag
+} else {
+  actions.firstOrNull {
+    it.type == WidgetActionType.BUTTON && it.tag.endsWith(MORE_SUFFIX) && LIST_OF_APPS in it.url
+  }?.tag
+}
+
+// The end of the tag of an offer to see all of a row, and what the url of a list of apps has
+private const val MORE_SUFFIX = "-more"
+private const val LIST_OF_APPS = "listApps/"
 
 /** How a chip names a genre: by a string of the app, or by its key made readable. */
 internal sealed interface GenreName {

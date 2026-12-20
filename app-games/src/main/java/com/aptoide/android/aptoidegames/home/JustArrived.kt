@@ -24,8 +24,8 @@ internal const val JUST_ARRIVED_SURFACE = "home"
 /** An app added this many days ago, or fewer, is labelled new. */
 internal const val NEW_FOR_DAYS = 30
 
-// The row of the production home of Aptoide Games: listApps sorted by the date added
-private const val JUST_ARRIVED_TAG = "apps-group-just-arrived"
+// The time of a day of first release, which has none, to be read as the v7 date is
+private const val START_OF_DAY = "00:00:00"
 
 // A date this far ahead of the phone's clock is the clock being behind, and the app is new
 private val CLOCK_SLACK: Duration = Duration.ofHours(1)
@@ -35,12 +35,20 @@ private val ADDED_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss")
   .withResolverStyle(ResolverStyle.STRICT)
 
 /**
- * Whether this is the Just Arrived row: a large carousel with the tag
- * `apps-group-just-arrived` that is not a card of a home answered whole. A home without one
- * (the Aptoide brand, a home of the new services) is drawn as it is, with no experiment.
+ * Whether this is the Just Arrived row: a large carousel named `just-arrived`, on a home of
+ * v7 or of the new services, that is not a card of a home answered whole. A home without one
+ * (the Aptoide brand) is drawn as it is, with no experiment.
  */
 internal fun Bundle.isJustArrivedRow(): Boolean =
-  tag == JUST_ARRIVED_TAG && type == Type.CAROUSEL_LARGE && content !is BundleContent.Promo
+  rowName == JUST_ARRIVED_ROW && type == Type.CAROUSEL_LARGE && content !is BundleContent.Promo
+
+/**
+ * When this app was added to the store, as [addedDaysAgo] reads it: the v7 date added, or
+ * for an app of the new services, which have none, the start of the day it was first
+ * released (`yyyy-MM-dd`, in UTC). Null when it has neither.
+ */
+internal fun App.addedDate(): String? = releaseDate?.takeIf { it.isNotBlank() }
+  ?: firstReleasedAt?.let { "$it $START_OF_DAY" }
 
 /**
  * How many days ago an app was [added] to the store, at [now]: the whole 24-hour periods gone
