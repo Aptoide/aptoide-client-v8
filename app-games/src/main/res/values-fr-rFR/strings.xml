@@ -391,6 +391,12 @@
   <string name="new_badge">Nouveau</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Commencez à gagner</string>
+  <string name="play_and_earn_sign_in_error_no_account">Aucun compte Google trouvé sur ce téléphone.</string>
+  <string name="play_and_earn_sign_in_error_generic">Impossible de se connecter.</string>
+  <string name="play_and_earn_sign_in_error_connection">Impossible de se connecter. Vérifiez votre connexion.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus de bienvenue déjà collecté.</string>
+  <string name="play_and_earn_bonus_not_available">Le bonus n\'est pas disponible pour le moment. Réessayez plus tard.</string>
+  <string name="play_and_earn_bonus_failed">Impossible de collecter le bonus. Vérifiez votre connexion.</string>
   <string name="play_and_earn_level_up_rewards_title">Augmentez vos récompenses !</string>
   <string name="play_and_earn_login_unlock_access_body">Connectez-vous pour débloquer l\'accès à des prix incroyables pendant que vous jouez !</string>
   <string name="play_and_earn_install_sign_in_title">Connectez-vous pour commencer à gagner</string>

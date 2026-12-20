@@ -391,6 +391,12 @@
   <string name="new_badge">Új</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Kezdjen el keresni</string>
+  <string name="play_and_earn_sign_in_error_no_account">Ezen a telefonon nem található Google-fiók.</string>
+  <string name="play_and_earn_sign_in_error_generic">Nem sikerült bejelentkezni.</string>
+  <string name="play_and_earn_sign_in_error_connection">Nem sikerült bejelentkezni. Ellenőrizd a kapcsolatot.</string>
+  <string name="play_and_earn_bonus_already_collected">Az üdvözlő bónuszt már begyűjtötted.</string>
+  <string name="play_and_earn_bonus_not_available">A bónusz most nem érhető el. Próbáld újra később.</string>
+  <string name="play_and_earn_bonus_failed">Nem sikerült begyűjteni a bónuszt. Ellenőrizd a kapcsolatot.</string>
   <string name="play_and_earn_level_up_rewards_title">Növelje jutalmainak szintjét!</string>
   <string name="play_and_earn_login_unlock_access_body">Jelentkezz be, hogy játék közben hozzáférhess hihetetlen nyereményekhez!</string>
   <string name="play_and_earn_install_sign_in_title">Jelentkezz be, hogy jutalmakat szerezz</string>

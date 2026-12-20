@@ -439,6 +439,12 @@
   <string name="new_badge">جديد</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">ابدأ في الكسب</string>
+  <string name="play_and_earn_sign_in_error_no_account">لم يتم العثور على حساب Google على هذا الهاتف.</string>
+  <string name="play_and_earn_sign_in_error_generic">تعذّر تسجيل الدخول.</string>
+  <string name="play_and_earn_sign_in_error_connection">تعذّر تسجيل الدخول. تحقّق من اتصالك.</string>
+  <string name="play_and_earn_bonus_already_collected">تم تحصيل مكافأة الترحيب بالفعل.</string>
+  <string name="play_and_earn_bonus_not_available">المكافأة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.</string>
+  <string name="play_and_earn_bonus_failed">تعذّر تحصيل المكافأة. تحقّق من اتصالك.</string>
   <string name="play_and_earn_level_up_rewards_title">ارفع مستوى مكافآتك!</string>
   <string name="play_and_earn_login_unlock_access_body">سجّل الدخول لتفتح الباب أمام جوائز مذهلة أثناء اللعب!</string>
   <string name="play_and_earn_install_sign_in_title">سجّل الدخول لتبدأ في الربح</string>

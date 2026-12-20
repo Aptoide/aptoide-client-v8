@@ -391,6 +391,12 @@
   <string name="new_badge">Νέο</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Ξεκινήστε να κερδίζετε</string>
+  <string name="play_and_earn_sign_in_error_no_account">Δεν βρέθηκε λογαριασμός Google σε αυτό το τηλέφωνο.</string>
+  <string name="play_and_earn_sign_in_error_generic">Δεν ήταν δυνατή η σύνδεση.</string>
+  <string name="play_and_earn_sign_in_error_connection">Δεν ήταν δυνατή η σύνδεση. Ελέγξτε τη σύνδεσή σας.</string>
+  <string name="play_and_earn_bonus_already_collected">Το μπόνους καλωσορίσματος έχει ήδη συλλεχθεί.</string>
+  <string name="play_and_earn_bonus_not_available">Το μπόνους δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+  <string name="play_and_earn_bonus_failed">Δεν ήταν δυνατή η συλλογή του μπόνους. Ελέγξτε τη σύνδεσή σας.</string>
   <string name="play_and_earn_level_up_rewards_title">Ανεβάστε το επίπεδο των ανταμοιβών σας!</string>
   <string name="play_and_earn_login_unlock_access_body">Συνδεθείτε για να ξεκλειδώσετε την πρόσβαση σε απίστευτα δώρα ενώ παίζετε!</string>
   <string name="play_and_earn_install_sign_in_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>

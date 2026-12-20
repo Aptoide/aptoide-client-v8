@@ -391,6 +391,12 @@
   <string name="new_badge">Uusi</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Aloita ansaitseminen</string>
+  <string name="play_and_earn_sign_in_error_no_account">Tästä puhelimesta ei löytynyt Google-tiliä.</string>
+  <string name="play_and_earn_sign_in_error_generic">Kirjautuminen epäonnistui.</string>
+  <string name="play_and_earn_sign_in_error_connection">Kirjautuminen epäonnistui. Tarkista yhteytesi.</string>
+  <string name="play_and_earn_bonus_already_collected">Tervetuliaisbonus on jo kerätty.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus ei ole juuri nyt saatavilla. Yritä myöhemmin uudelleen.</string>
+  <string name="play_and_earn_bonus_failed">Bonuksen kerääminen epäonnistui. Tarkista yhteytesi.</string>
   <string name="play_and_earn_level_up_rewards_title">Nosta palkkiosi tasoa!</string>
   <string name="play_and_earn_login_unlock_access_body">Kirjaudu sisään ja avaa pääsy uskomattomiin palkintoihin pelatessasi!</string>
   <string name="play_and_earn_install_sign_in_title">Kirjaudu sisään ja ala ansaita</string>

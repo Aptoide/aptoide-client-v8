@@ -4,6 +4,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventException
+import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFact
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutcome
@@ -130,6 +131,9 @@ internal const val CODE_OTHER = "other"
 internal const val CODE_HTTP = "http"
 internal const val CODE_NETWORK = "network"
 
+/** Refused with no code, or one this app does not know (AND-1009). */
+internal const val CODE_UNKNOWN = "unknown"
+
 private val REFUSAL_CODES = PaERefusalCode.entries.map { it.name }.toSet()
 
 /** The public reasons of a restriction (plan section 3.7, B1). Never the backend's rule names. */
@@ -148,7 +152,7 @@ fun paeResultCodeParam(code: String): String =
   if (code in RESULT_CODES) code else CODE_OTHER
 
 private val RESULT_CODES = REFUSAL_CODES.map { it.lowercase() }.toSet() +
-  setOf(CODE_NONE, CODE_OTHER, CODE_HTTP, CODE_NETWORK)
+  setOf(CODE_NONE, CODE_OTHER, CODE_HTTP, CODE_NETWORK, CODE_UNKNOWN)
 
 /** A restriction's public reason: lowercase when known, `other` when not, `none` without one. */
 fun paeRestrictionReasonParam(raw: String?): String = knownOrOther(raw, RESTRICTION_REASONS)
@@ -200,6 +204,7 @@ class PaEBonusAnalyticsEvents @Inject constructor(
       error == null -> PaEBonusResult.COLLECTED to CODE_NONE
       error is EventAlreadySubmittedException -> PaEBonusResult.ALREADY to CODE_NONE
       error.toPaERefusal() != null -> PaEBonusResult.REFUSED to paeErrorCode(error)
+      error is EventForbiddenException -> PaEBonusResult.REFUSED to CODE_UNKNOWN
       else -> PaEBonusResult.FAILED to paeErrorCode(error)
     }
     analytics.sendPaEBonusResult(result, code)

@@ -415,6 +415,12 @@
   <string name="new_badge">Новый</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Начните зарабатывать</string>
+  <string name="play_and_earn_sign_in_error_no_account">На этом телефоне не найден аккаунт Google.</string>
+  <string name="play_and_earn_sign_in_error_generic">Не удалось войти.</string>
+  <string name="play_and_earn_sign_in_error_connection">Не удалось войти. Проверьте подключение.</string>
+  <string name="play_and_earn_bonus_already_collected">Приветственный бонус уже получен.</string>
+  <string name="play_and_earn_bonus_not_available">Бонус сейчас недоступен. Повторите попытку позже.</string>
+  <string name="play_and_earn_bonus_failed">Не удалось получить бонус. Проверьте подключение.</string>
   <string name="play_and_earn_level_up_rewards_title">Повышайте уровень своих наград!</string>
   <string name="play_and_earn_login_unlock_access_body">Войдите в систему, чтобы получить доступ к невероятным призам во время игры!</string>
   <string name="play_and_earn_install_sign_in_title">Войдите, чтобы начать зарабатывать</string>

@@ -461,6 +461,14 @@
   <!-- Play and Earn -->
   <string name="play_and_earn_title" translatable="false">Play &amp; Earn</string>
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <!-- AND-1009: why a Google sign-in failed, on the sign-in screen's error view. -->
+  <string name="play_and_earn_sign_in_error_no_account">No Google account found on this phone.</string>
+  <string name="play_and_earn_sign_in_error_generic">Could not sign in.</string>
+  <string name="play_and_earn_sign_in_error_connection">Could not sign in. Check your connection.</string>
+  <!-- AND-1009: how a sign-in bonus claim ended, in a snack. -->
+  <string name="play_and_earn_bonus_already_collected">Welcome bonus already collected.</string>
+  <string name="play_and_earn_bonus_not_available">The bonus is not available right now. Try again later.</string>
+  <string name="play_and_earn_bonus_failed">Could not collect the bonus. Check your connection.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Sign in so we know where to send your <1>%1$s</1>.]]></string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
