@@ -87,9 +87,16 @@ fun paeInstallStage(
 
   return when (attribution?.status) {
     PaEAttributionStatus.NOT_ELIGIBLE -> result(PaEInstallStage.NOT_ELIGIBLE)
-    PaEAttributionStatus.ACTIVE ->
-      if (evidence.knownInstall && !evidence.confirmedSeen) result(PaEInstallStage.CONFIRMED)
-      else result(PaEInstallStage.MISSIONS)
+    PaEAttributionStatus.ACTIVE -> {
+      // Confirmed before this install: a reinstall of a game already confirmed goes straight to
+      // its missions, with no "Install confirmed" card.
+      val earlier = attribution.confirmedAt?.let { at -> installedAt != null && at < installedAt }
+      if (evidence.knownInstall && !evidence.confirmedSeen && earlier != true) {
+        result(PaEInstallStage.CONFIRMED)
+      } else {
+        result(PaEInstallStage.MISSIONS)
+      }
+    }
 
     PaEAttributionStatus.COMPLETED,
     PaEAttributionStatus.EXPIRED,

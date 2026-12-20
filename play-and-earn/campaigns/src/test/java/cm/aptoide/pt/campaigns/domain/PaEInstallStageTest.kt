@@ -80,6 +80,29 @@ internal class PaEInstallStageTest {
   }
 
   @Test
+  fun `Rule 2 - a confirmation older than the install is a reinstall, missions not the card`() =
+    scenario {
+      m Given "a game the backend confirmed before this install, and one confirmed after it"
+      fun confirmedAt(time: Long) = paeInstallStage(
+        attribution = PaEAttribution(ACTIVE, confirmedAt = time),
+        tracking = PaETracking.MMP,
+        isInstalled = true,
+        evidence = evidence(confirmedSeen = false),
+        nowMillis = at(1.0),
+        waitHours = 24,
+        graceMinutes = 60,
+      )
+
+      m When "their stages are computed"
+      val reinstall = confirmedAt(installedAt - HOUR)
+      val thisInstall = confirmedAt(at(0.5))
+
+      m Then "the reinstall goes to the missions, this install's confirmation shows the card"
+      assertEquals(MISSIONS, reinstall.stage)
+      assertEquals(CONFIRMED, thisInstall.stage)
+    }
+
+  @Test
   fun `Rule 3 - a confirmed install whose card was seen, or of no install of ours, is missions`() =
     scenario {
       m Given "a confirmed install whose card was seen, and one this app did not start"
