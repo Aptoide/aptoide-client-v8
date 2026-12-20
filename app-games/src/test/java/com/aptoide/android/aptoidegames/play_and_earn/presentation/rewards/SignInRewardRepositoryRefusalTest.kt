@@ -170,6 +170,23 @@ internal class SignInRewardRepositoryRefusalTest {
       assertEquals(RewardState.Claimed, repository.rewardState.value)
     }
 
+  // AND-1007: the network limit (B3) is told, and the bonus stays offered for another day.
+  @Test
+  fun `A network limit says why and keeps the bonus claimable, with nothing stored`() =
+    coScenario { scope ->
+      m Given "an offered bonus refused because too many were collected on the network"
+      val repository = scope.repository()
+      events.results += refusedFor(PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT)
+
+      m When "the user claims it"
+      repository.claimReward(repository.unclaimed.reward)
+
+      m Then "the limit was told, the offer stayed and nothing was stored"
+      assertTrue(repository.rewardState.value is RewardState.Unclaimed)
+      assertEquals(listOf(PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT), refusedEvents)
+      assertTrue(dataStore.data.first().asMap().isEmpty())
+    }
+
   @Test
   fun `A device limit is not offered again past 24 hours, nor after a restart`() =
     coScenario { scope ->
@@ -198,7 +215,7 @@ internal class SignInRewardRepositoryRefusalTest {
     repository.claimReward(repository.unclaimed.reward)
 
     m When "the user signs in with another account"
-    repository.forgetRefusal()
+    repository.accountChanged()
 
     m Then "the bonus is offered to that account, and nothing is stored"
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -208,14 +225,14 @@ internal class SignInRewardRepositoryRefusalTest {
   // ------------------------------------------------------------------------ the account changes
 
   @Test
-  fun `Forgetting the refusal offers the bonus again`() = coScenario { scope ->
+  fun `A change of account offers the bonus again`() = coScenario { scope ->
     m Given "a bonus refused by the backend"
     val repository = scope.repository()
     events.results += refusedFor(PaERefusalCode.ACCOUNT_RESTRICTED)
     repository.claimReward(repository.unclaimed.reward)
 
     m When "the user signs in or out"
-    repository.forgetRefusal()
+    repository.accountChanged()
 
     m Then "the bonus is offered again at once, and the stored refusal is gone"
     assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -223,7 +240,7 @@ internal class SignInRewardRepositoryRefusalTest {
   }
 
   @Test
-  fun `Forgetting the refusal offers the bonus again even when the store cannot be cleared`() =
+  fun `A change of account offers the bonus again even when the store cannot be cleared`() =
     coScenario { scope ->
       m Given "a bonus refused by the backend, and a store that cannot be written"
       val repository = scope.repository()
@@ -232,7 +249,7 @@ internal class SignInRewardRepositoryRefusalTest {
       dataStore.failWrites = true
 
       m When "the user signs in or out"
-      repository.forgetRefusal()
+      repository.accountChanged()
 
       m Then "the bonus is offered again, and nothing crashed"
       assertTrue(repository.rewardState.value is RewardState.Unclaimed)
@@ -255,7 +272,7 @@ internal class SignInRewardRepositoryRefusalTest {
       repository.claimReward(repository.unclaimed.reward)
 
       m When "the user signs out before the answer arrives"
-      repository.forgetRefusal()
+      repository.accountChanged()
       gate.complete(Unit)
 
       m Then "the bonus stays offered for the next account, unremembered and untold"
@@ -275,7 +292,7 @@ internal class SignInRewardRepositoryRefusalTest {
       repository.claimReward(repository.unclaimed.reward)
 
       m When "the user signs in with another account, then the held write lands"
-      repository.forgetRefusal()
+      repository.accountChanged()
       write.complete(Unit)
 
       m Then "the next account is offered the bonus, with nothing stored or told"

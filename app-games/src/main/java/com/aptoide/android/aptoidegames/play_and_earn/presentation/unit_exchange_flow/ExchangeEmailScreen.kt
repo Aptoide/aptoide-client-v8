@@ -51,10 +51,19 @@ import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedLayout
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paeUnitsSafeText
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardHeroArt
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
@@ -93,22 +102,19 @@ fun exchangeEmailScreen(
 
     val viewModel = hiltViewModel<ExchangeByEmailViewModel>()
     val uiState by viewModel.uiState.collectAsState()
+    val tryAgain by viewModel.tryAgainState.collectAsState()
+    // AND-1007: "Your {n} units are safe." on the refusals that deduct nothing.
+    val units = (rememberUnitsBalanceUiState() as? UnitsBalanceUiState.Idle)?.availableUnits
     val paeAnalytics = rememberPaEAnalytics()
 
     var submittedEmail by rememberSaveable { mutableStateOf("") }
 
+    // The result is told by the view model (AND-1003), once per redeem: an effect here ran
+    // again for the same error each time the screen was drawn again, e.g. after a rotation.
     LaunchedEffect(uiState) {
-      when (uiState) {
-        ExchangeEmailUiState.Success -> {
-          paeAnalytics.sendPaEExchangeResult(success = true, rewardType = rewardType)
-          navigateToSuccess(rewardType, formattedAmount, submittedEmail)
-          viewModel.resetState()
-        }
-
-        is ExchangeEmailUiState.Error ->
-          paeAnalytics.sendPaEExchangeResult(success = false, rewardType = rewardType)
-
-        else -> Unit
+      if (uiState == ExchangeEmailUiState.Success) {
+        navigateToSuccess(rewardType, formattedAmount, submittedEmail)
+        viewModel.resetState()
       }
     }
 
@@ -127,6 +133,13 @@ fun exchangeEmailScreen(
       // AND-982: once the first-redeem wait is over the form is back, ready to redeem.
       onWaitOver = viewModel::resetState,
       onKeepEarning = { navigate(rewardsDestination) },
+      units = units,
+      tryAgain = tryAgain,
+      onTryAgainVpn = viewModel::tryAgainVpn,
+      onLimitKeepEarning = { kind ->
+        viewModel.keepEarningClicked(kind)
+        navigate(rewardsDestination)
+      },
     )
   }
 }
@@ -142,6 +155,10 @@ fun ExchangeEmailScreen(
   onRetry: () -> Unit,
   onWaitOver: () -> Unit,
   onKeepEarning: () -> Unit,
+  units: Long? = null,
+  tryAgain: PaETryAgainState = PaETryAgainState(),
+  onTryAgainVpn: () -> Unit = onRetry,
+  onLimitKeepEarning: (ExchangeErrorKind) -> Unit = { onKeepEarning() },
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -159,6 +176,10 @@ fun ExchangeEmailScreen(
           onRetry = onRetry,
           onWaitOver = onWaitOver,
           onKeepEarning = onKeepEarning,
+          units = units,
+          tryAgain = tryAgain,
+          onTryAgainVpn = onTryAgainVpn,
+          onLimitKeepEarning = onLimitKeepEarning,
           modifier = Modifier.weight(1f),
         )
 
@@ -186,7 +207,9 @@ fun ExchangeEmailScreen(
 
 /**
  * A redeem error (AND-952). Only the generic and the VPN ones offer Retry; the others are final
- * answers, and the top bar's back arrow leaves the screen.
+ * answers, and the top bar's back arrow leaves the screen. AND-1007: the limits say the units
+ * are safe and offer Keep earning; the VPN is the Rewards tab's message, whose Try again checks
+ * the phone before sending the redeem again.
  */
 @Composable
 private fun ExchangeErrorView(
@@ -195,6 +218,10 @@ private fun ExchangeErrorView(
   onRetry: () -> Unit,
   onWaitOver: () -> Unit,
   onKeepEarning: () -> Unit,
+  units: Long?,
+  tryAgain: PaETryAgainState,
+  onTryAgainVpn: () -> Unit,
+  onLimitKeepEarning: (ExchangeErrorKind) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val onRetryClick = onRetry.takeIf { kind.canRetry }
@@ -220,15 +247,18 @@ private fun ExchangeErrorView(
     // the rules working, not the app failing.
     ExchangeErrorKind.Limit -> LimitErrorView(
       limitText = limitText,
-      contentColor = contentColor,
+      units = units,
+      onKeepEarning = { onLimitKeepEarning(kind) },
       modifier = modifier,
     )
 
     ExchangeErrorKind.FirstRedeemWait -> FirstRedeemWaitView(
       retryAt = retryAt,
       limitText = limitText,
+      units = units,
       onWaitOver = onWaitOver,
-      onKeepEarning = onKeepEarning,
+      // Counted like the limit's: the wait is a redeem limit too (REDEEM_LIMIT).
+      onKeepEarning = { onLimitKeepEarning(kind) },
       contentColor = contentColor,
       modifier = modifier,
     )
@@ -236,7 +266,8 @@ private fun ExchangeErrorView(
     // Shares the limit's title: "Something went wrong" over "Too many attempts" read wrong.
     ExchangeErrorKind.TooManyAttempts -> LimitErrorView(
       limitText = limitText,
-      contentColor = contentColor,
+      units = units,
+      onKeepEarning = { onLimitKeepEarning(kind) },
       modifier = modifier,
     )
 
@@ -254,28 +285,45 @@ private fun ExchangeErrorView(
       modifier = modifier,
     )
 
-    ExchangeErrorKind.Vpn -> FixedTextErrorView(
-      text = ExchangeErrorText.Vpn,
-      onRetryClick = onRetryClick,
-      contentColor = contentColor,
-      modifier = modifier,
+    ExchangeErrorKind.Vpn -> PaEBlockedView(
+      message = PaEBlockedMessage.Vpn,
+      units = units,
+      tryAgain = tryAgain,
+      onAction = { onTryAgainVpn() },
+      modifier = modifier.verticalScroll(rememberScrollState()),
     )
   }
 }
 
-/** A limit's message: no illustration and no Retry, which could not help before it ends. */
+/**
+ * A limit's message: no Retry, which could not help before it ends. It says when it ends, that
+ * the units are safe, and offers Keep earning (AND-1007).
+ */
 @Composable
 private fun LimitErrorView(
   limitText: String?,
-  contentColor: Color,
+  units: Long?,
+  onKeepEarning: () -> Unit,
   modifier: Modifier = Modifier,
-) = ErrorView(
-  imageVector = null,
-  modifier = modifier,
-  contentColor = contentColor,
+) = PaEBlockedLayout(
   title = stringResource(R.string.play_and_earn_exchange_error_limit_title),
-  subtitle = limitText,
-)
+  body = limitText,
+  support = null,
+  modifier = modifier.verticalScroll(rememberScrollState()),
+) {
+  PaEBlockedBox {
+    Text(
+      text = paeUnitsSafeText(units),
+      style = AGTypography.DescriptionGames,
+      color = Palette.White,
+    )
+  }
+  PaELargeTextButton(
+    title = stringResource(R.string.play_and_earn_exchange_first_redeem_keep_earning_button),
+    onClick = onKeepEarning,
+    modifier = Modifier.fillMaxWidth(),
+  )
+}
 
 /**
  * The 24h wait before a first redeem (AND-982): why, a card counting down to its end, and a way
@@ -291,6 +339,7 @@ private fun LimitErrorView(
 private fun FirstRedeemWaitView(
   retryAt: Instant?,
   limitText: String?,
+  units: Long?,
   onWaitOver: () -> Unit,
   onKeepEarning: () -> Unit,
   contentColor: Color,
@@ -320,7 +369,12 @@ private fun FirstRedeemWaitView(
   }
 
   if (card == null) {
-    LimitErrorView(limitText = limitText, contentColor = contentColor, modifier = modifier)
+    LimitErrorView(
+      limitText = limitText,
+      units = units,
+      onKeepEarning = onKeepEarning,
+      modifier = modifier,
+    )
     return
   }
 

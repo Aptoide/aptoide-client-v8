@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in
 
-import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -23,10 +22,10 @@ fun GoogleSignInEventHandler(
   val authorizationLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.StartIntentSenderForResult()
   ) { activityResult ->
-    if (activityResult.resultCode == Activity.RESULT_OK) {
-      val authResult = Identity.getAuthorizationClient(context)
+    // AND-1009: every answer of the consent screen ends the wait, closed or not.
+    signInVM.handleConsentResult(activityResult.resultCode) {
+      Identity.getAuthorizationClient(context)
         .getAuthorizationResultFromIntent(activityResult.data)
-      signInVM.handleAuthorizationResult(authResult)
     }
   }
 
@@ -38,11 +37,15 @@ fun GoogleSignInEventHandler(
 
       if (it is GoogleSignInUiState.HandleAuthorization && localActivity != null) {
         Identity.getAuthorizationClient(localActivity)
-          .authorize(it.authorizationRequest)
+          .authorize(googleAuthorizationRequest())
           .addOnSuccessListener { authResult ->
             if (authResult.hasResolution()) {
-              authResult.pendingIntent?.intentSender?.let { intentSender ->
+              val intentSender = authResult.pendingIntent?.intentSender
+              if (intentSender != null) {
                 authorizationLauncher.launch(IntentSenderRequest.Builder(intentSender).build())
+              } else {
+                // AND-1009: nothing to show the user would leave the screen waiting for ever.
+                signInVM.handleAuthError()
               }
             } else {
               signInVM.handleAuthorizationResult(authResult)
@@ -50,7 +53,7 @@ fun GoogleSignInEventHandler(
           }.addOnCanceledListener {
             signInVM.handleAuthError()
           }
-          .addOnFailureListener { e ->
+          .addOnFailureListener {
             signInVM.handleAuthError()
           }
       }

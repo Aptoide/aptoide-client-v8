@@ -18,6 +18,12 @@ class SignInRewardViewModel @Inject constructor(
 
   val refusedEvent: SharedFlow<PaERefusalCode> = signInRewardRepository.refusedEvent
 
+  /** How a claim ended when it was neither collected nor refused with a code (AND-1009). */
+  val notice: SharedFlow<SignInBonusNotice> = signInRewardRepository.notice
+
+  /** True while a claim is on its way: the card shows progress (AND-1009). */
+  val claiming: StateFlow<Boolean> = signInRewardRepository.claiming
+
   // Reward types whose games-feed impression has already been logged, so recomposition / LazyRow
   // item re-entry doesn't re-fire the `shown` event for the same card.
   private val shownLogged = mutableSetOf<PaERewardType>()
@@ -25,6 +31,9 @@ class SignInRewardViewModel @Inject constructor(
   fun claim(reward: PendingPaEReward) {
     signInRewardRepository.claimReward(reward)
   }
+
+  /** @return true when the retry was sent (AND-1009). */
+  fun retry(failed: SignInBonusNotice.Failed): Boolean = signInRewardRepository.retry(failed)
 
   /** Retries the mission fetch if the reward state is still unresolved (no-op otherwise). */
   fun refresh() {

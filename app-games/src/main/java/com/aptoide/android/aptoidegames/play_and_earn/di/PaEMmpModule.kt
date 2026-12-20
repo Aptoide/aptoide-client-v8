@@ -6,6 +6,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstall
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.MissionsPaEMmpClickUrlSource
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickClient
 import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickUrlSource
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBonusAnalyticsEvents
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallAnalyticsEvents
 import dagger.Binds
 import dagger.Module
@@ -27,6 +29,10 @@ interface PaEMmpModule {
   // AND-1000: the install tracker's events go to the analytics.
   @Binds
   fun bindPaEInstallEvents(events: PaEInstallAnalyticsEvents): PaEInstallEvents
+
+  // AND-1003: so do the sign-in bonus claims.
+  @Binds
+  fun bindPaEBonusEvents(events: PaEBonusAnalyticsEvents): PaEBonusEvents
 
   companion object {
 

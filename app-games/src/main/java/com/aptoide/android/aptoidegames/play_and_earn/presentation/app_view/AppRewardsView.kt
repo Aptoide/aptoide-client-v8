@@ -40,11 +40,14 @@ import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissionProgress
 import cm.aptoide.pt.campaigns.domain.PaEMissionProgressType
 import cm.aptoide.pt.campaigns.domain.PaEMissionStatus
+import cm.aptoide.pt.campaigns.domain.PaEMissions
 import cm.aptoide.pt.campaigns.domain.PaERewardsState
+import cm.aptoide.pt.campaigns.domain.firstOpenMission
 import cm.aptoide.pt.campaigns.domain.isTimeBased
 import cm.aptoide.pt.campaigns.domain.paeRewardsState
 import cm.aptoide.pt.campaigns.presentation.PaEMissionsUiState
 import cm.aptoide.pt.campaigns.presentation.rememberPaEMissions
+import cm.aptoide.pt.campaigns.presentation.rememberPaEMissionsRefresh
 import cm.aptoide.pt.extensions.getPackageInfo
 import cm.aptoide.pt.feature_apps.data.randomApp
 import cm.aptoide.pt.play_and_earn.exchange.presentation.rememberExchangeRate
@@ -55,29 +58,38 @@ import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getSmallCo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.rememberIsPaEUsageTrackingEnabled
+import com.aptoide.android.aptoidegames.play_and_earn.rememberPaEInstallStatesEnabled
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import java.math.RoundingMode
 
-/** The game page's Rewards tab. */
+/**
+ * The game page's Rewards tab.
+ * @param appName the game's name, which the install stages (AND-1005) say.
+ */
 @Composable
 fun AppRewardsView(
   packageName: String,
+  appName: String,
   navigate: (String) -> Unit = {},
 ) {
   // AND-951: a restricted account sees the restricted screen instead, whatever the session says.
   // The game page around it already scrolls.
   PaERestrictedGate(scrollable = false) {
-    AppRewardsContent(packageName = packageName, navigate = navigate)
+    AppRewardsContent(packageName = packageName, appName = appName, navigate = navigate)
   }
 }
 
 @Composable
 private fun AppRewardsContent(
   packageName: String,
+  appName: String,
   navigate: (String) -> Unit,
 ) {
   val (missionsState, reload) = rememberPaEMissions(packageName)
+  val refresh = rememberPaEMissionsRefresh(packageName)
+  // AND-1005: the install stages in place of "Rewards paused"; off, the tab is as in 1.23.4.
+  val installStatesEnabled = rememberPaEInstallStatesEnabled()
   val refusal = rememberPaESessionRefusal(packageName)
   val refusalCode = rememberPaESessionRefusalCode(packageName)
   val funnel = rememberPaERewardsFunnel()
@@ -102,29 +114,58 @@ private fun AppRewardsContent(
     }
   }
 
+  val loadedMissions = (missionsState as? PaEMissionsUiState.Idle)?.paeMissions
+  val stage = rememberPaEInstallStage(
+    packageName = packageName,
+    missions = loadedMissions?.takeIf { installStatesEnabled },
+    isInstalled = isInstalled,
+  )
+
   // AND-1000: tell the analytics what the tab shows, once per state while it is on screen.
-  val attribution = (missionsState as? PaEMissionsUiState.Idle)?.paeMissions?.attribution
+  val attribution = loadedMissions?.attribution
   val showsRefusal = refusal != null
   val showsMissions = missionsState is PaEMissionsUiState.Idle
-  LaunchedEffect(packageName, refusalCode, showsRefusal, showsMissions, attribution, isInstalled) {
-    if (showsRefusal || showsMissions) {
+  // AND-1005: with the switch on, told once the stage is known, with it.
+  val stageResult = stage.result.takeIf { installStatesEnabled }
+  val stageReady = !installStatesEnabled || stageResult != null
+  LaunchedEffect(
+    packageName, refusalCode, showsRefusal, showsMissions, attribution, isInstalled, stageResult,
+  ) {
+    if (showsRefusal || (showsMissions && stageReady)) {
       funnel?.shown(
         packageName = packageName,
         attribution = attribution,
         isInstalled = isInstalled,
         refusal = refusalCode.takeIf { showsRefusal },
+        stage = stageResult,
       )
     }
   }
 
   // AND-950: the backend refused the game's session, so its missions would not count.
   if (refusal != null) {
-    PaERefusedView(message = refusal)
+    PaERefusedView(packageName = packageName, navigate = navigate)
     return
   }
 
   when (missionsState) {
-    is PaEMissionsUiState.Idle -> {
+    is PaEMissionsUiState.Idle -> if (installStatesEnabled) {
+      val missions = missionsState.paeMissions.shownMissions(isUsageTrackingEnabled)
+      PaEInstallStageView(
+        packageName = packageName,
+        appName = appName,
+        holder = stage,
+        firstOpenMission = firstOpenMission(missionsState.paeMissions.checkpoints, missions),
+        refresh = refresh,
+        navigate = navigate,
+        notEligibleReason = missionsState.paeMissions.attribution?.reason,
+      ) {
+        Column {
+          CheckpointsSection(missionsState.paeMissions.checkpoints)
+          MissionsSection(missions)
+        }
+      }
+    } else {
       when (
         val state = paeRewardsState(missionsState.paeMissions.attribution, isInstalled)
       ) {
@@ -147,6 +188,7 @@ private fun AppRewardsContent(
           packageName = packageName,
           state = state,
           navigate = navigate,
+          reason = missionsState.paeMissions.attribution?.reason,
         )
       }
     }
@@ -157,6 +199,13 @@ private fun AppRewardsContent(
     PaEMissionsUiState.NoConnection -> Unit
   }
 }
+
+/**
+ * The missions the tab lists. AND-878: time-based missions need the usage-tracking service, so
+ * they are hidden with it.
+ */
+private fun PaEMissions.shownMissions(isUsageTrackingEnabled: Boolean): List<PaEMission> =
+  if (isUsageTrackingEnabled) missions else missions.filterNot { it.isTimeBased() }
 
 @Composable
 private fun MissionsSection(missions: List<PaEMission>) {
@@ -544,5 +593,5 @@ private fun RewardsSectionHeader(title: String) {
 @Preview
 @Composable
 fun AppRewardsViewPreview() {
-  AppRewardsView(packageName = randomApp.packageName)
+  AppRewardsView(packageName = randomApp.packageName, appName = randomApp.name)
 }

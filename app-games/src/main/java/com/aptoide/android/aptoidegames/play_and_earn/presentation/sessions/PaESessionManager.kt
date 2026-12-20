@@ -7,6 +7,7 @@ import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.SessionExpiredException
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallOpens
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaESessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.CompletedMissionEvent
@@ -34,6 +35,8 @@ class PaESessionManager @Inject constructor(
   private val paESessionRefusals: PaESessionRefusals,
   private val deviceReport: PaEDeviceReport,
   private val sessionIntegrity: PaESessionIntegrity,
+  // AND-1005: a started session proves the game was opened from Play & Earn.
+  private val installOpens: PaEInstallOpens = PaEInstallOpens.None,
 ) {
 
   val activeSessions = mutableListOf<PaESession>()
@@ -123,6 +126,7 @@ class PaESessionManager @Inject constructor(
     )
 
     paEAnalytics.sendPaESessionStart(packageName)
+    installOpens.opened(packageName)
 
     return PaESessionStartResult.Started
   }

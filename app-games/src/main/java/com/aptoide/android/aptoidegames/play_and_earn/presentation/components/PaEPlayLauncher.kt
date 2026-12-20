@@ -13,9 +13,13 @@ import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.campaigns.domain.tracking
 import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
+import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallOpens
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEForegroundService
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.playAndEarnSignInRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.buildPlayAndEarnSignInRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -38,6 +42,12 @@ enum class PaEPlayMode {
 
   /** Sends the user to the permission screens instead of opening the game. */
   REQUEST_PERMISSIONS,
+
+  /**
+   * Only opens the game (AND-1007): the account is restricted, so the backend would refuse any
+   * session. A restricted account still plays every game; only its rewards are held.
+   */
+  OPEN_ONLY,
 }
 
 /**
@@ -60,9 +70,12 @@ class PaEPlayLauncher internal constructor(
   /** Read when the mode is picked, so a permission granted meanwhile counts. */
   private val hasUsagePermissions: () -> Boolean,
   private val canRequestPermissions: Boolean,
+  /** The account is restricted (AND-1007): no service starts, and no permission is asked. */
+  private val restricted: Boolean = false,
 ) {
 
   fun mode(): PaEPlayMode = when {
+    restricted -> PaEPlayMode.OPEN_ONLY
     !usageTrackingEnabled || !optedIn -> PaEPlayMode.STATUS
     tracking != PaETracking.APTOIDE -> PaEPlayMode.STATUS
     hasUsagePermissions() -> PaEPlayMode.TRACKING
@@ -70,25 +83,30 @@ class PaEPlayLauncher internal constructor(
     else -> PaEPlayMode.STATUS
   }
 
-  /** Runs the mode picked now: the service start and the game, or the permission screens. */
+  /**
+   * Runs the mode picked now: the service start and the game, or the permission screens.
+   * [opened] is told only once [open] returned (AND-1005): it is the Rewards tab's proof that the
+   * game was opened from Play & Earn. A launch that throws (the game has no launch screen any
+   * more) is logged and proves nothing.
+   */
   fun launch(
     packageName: String,
     open: () -> Unit,
     startTracking: () -> Unit,
     startStatus: (packageName: String) -> Unit,
     requestPermissions: () -> Unit,
-  ) = when (mode()) {
-    PaEPlayMode.TRACKING -> {
-      startTracking()
-      open()
+    opened: (packageName: String) -> Unit,
+  ) {
+    when (mode()) {
+      PaEPlayMode.TRACKING -> startTracking()
+      PaEPlayMode.STATUS -> startStatus(packageName)
+      PaEPlayMode.REQUEST_PERMISSIONS -> return requestPermissions()
+      // A restricted account plays without earning: no service, just the game.
+      PaEPlayMode.OPEN_ONLY -> Unit
     }
-
-    PaEPlayMode.STATUS -> {
-      startStatus(packageName)
-      open()
-    }
-
-    PaEPlayMode.REQUEST_PERMISSIONS -> requestPermissions()
+    runCatching(open)
+      .onSuccess { opened(packageName) }
+      .onFailure { Timber.w(it, "P&E launch of $packageName failed") }
   }
 }
 
@@ -123,6 +141,8 @@ class PaEPlayLauncherViewModel @Inject constructor(
   @ApplicationContext private val context: Context,
   private val playAndEarnManager: PlayAndEarnManager,
   private val missionsRepository: PaEMissionsRepository,
+  private val accountRestriction: PaEAccountRestriction,
+  private val installOpens: PaEInstallOpens,
 ) : ViewModel() {
 
   /** null until the first value arrives. */
@@ -151,12 +171,16 @@ class PaEPlayLauncherViewModel @Inject constructor(
         optedIn = playAndEarnManager.isUsageTrackingOptedIn().first(),
         hasUsagePermissions = playAndEarnManager::hasRequiredPermissions,
         canRequestPermissions = requestPermissions != null,
+        // What is known at the tap: a status not asked yet starts the session as before, and
+        // the backend's refusal then restricts the account as it always did.
+        restricted = accountRestriction.state.value == PaEAccountRestrictionState.RESTRICTED,
       ).launch(
         packageName = packageName,
         open = open,
         startTracking = { PaEForegroundService.start(context) },
         startStatus = { PaEForegroundService.startStatusHeartbeat(context, it) },
         requestPermissions = { requestPermissions?.invoke() },
+        opened = { launch { installOpens.opened(it) } },
       )
     }
   }
@@ -181,7 +205,10 @@ fun rememberPaEPlayTap(
     remember(isSignedIn, navigate, packageName) {
       PaEPlayTap(
         isSignedIn = isSignedIn,
-        requestSignIn = navigate?.let { nav -> { nav(playAndEarnSignInRoute) } },
+        // A Play & Earn game's page: the install funnel's sign-in (AND-1003).
+        requestSignIn = navigate?.let { nav ->
+          { nav(buildPlayAndEarnSignInRoute(PaESignInSource.INSTALL)) }
+        },
         play = { open ->
           vm.play(
             packageName = packageName,

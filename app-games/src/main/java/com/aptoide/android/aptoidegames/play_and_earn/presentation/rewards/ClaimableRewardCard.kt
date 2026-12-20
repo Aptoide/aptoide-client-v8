@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
@@ -37,6 +39,7 @@ fun ClaimableRewardCard(
   formattedAmount: String,
   onCollectClick: () -> Unit,
   modifier: Modifier = Modifier,
+  collecting: Boolean = false,
 ) {
   Column(
     modifier = modifier.width(CardWidth),
@@ -87,7 +90,7 @@ fun ClaimableRewardCard(
       modifier = Modifier
         .fillMaxWidth()
         .background(Palette.Secondary)
-        .clickable(onClick = onCollectClick)
+        .clickable(enabled = !collecting, onClick = onCollectClick)
         .padding(horizontal = 16.dp, vertical = 9.dp),
       contentAlignment = Alignment.Center,
     ) {
@@ -95,7 +98,16 @@ fun ClaimableRewardCard(
         text = stringResource(R.string.play_and_earn_tap_to_collect),
         style = AGTypography.InputsS,
         color = Palette.White,
+        // Kept in place, unseen, so the button does not change size while the claim runs.
+        modifier = Modifier.alpha(if (collecting) 0f else 1f),
       )
+      if (collecting) {
+        CircularProgressIndicator(
+          modifier = Modifier.size(16.dp),
+          color = Palette.White,
+          strokeWidth = 2.dp,
+        )
+      }
     }
   }
 }

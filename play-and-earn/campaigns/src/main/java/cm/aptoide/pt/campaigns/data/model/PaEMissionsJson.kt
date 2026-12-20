@@ -24,6 +24,8 @@ internal data class PaEMissionsJson(
 internal data class PaEAttributionJson(
   val status: String?,
   val reason: String?,
+  // AND-1005: ISO-8601 in UTC ("2026-12-20T10:15:30Z"), once the install is confirmed.
+  @SerializedName("confirmed_at") val confirmedAt: String? = null,
 )
 
 // Response of GET /api/missions (grouped by mission type). Each section is null when absent.

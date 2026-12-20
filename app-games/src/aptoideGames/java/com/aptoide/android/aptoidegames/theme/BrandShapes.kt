@@ -26,3 +26,6 @@ internal val ChipShape: Shape = RectangleShape
 
 /** Shape of a card that holds an app, as on the Top Charts podium. */
 internal val CardShape: Shape = RectangleShape
+
+/** Shape of the install stage cards on a game's Rewards tab (AND-1005). */
+internal val PaEStageCardShape: Shape = RectangleShape

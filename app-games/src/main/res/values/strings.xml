@@ -496,6 +496,14 @@
   <!-- Play and Earn -->
   <string name="play_and_earn_title" translatable="false">Play &amp; Earn</string>
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <!-- AND-1009: why a Google sign-in failed, on the sign-in screen's error view. -->
+  <string name="play_and_earn_sign_in_error_no_account">No Google account found on this phone.</string>
+  <string name="play_and_earn_sign_in_error_generic">Could not sign in.</string>
+  <string name="play_and_earn_sign_in_error_connection">Could not sign in. Check your connection.</string>
+  <!-- AND-1009: how a sign-in bonus claim ended, in a snack. -->
+  <string name="play_and_earn_bonus_already_collected">Welcome bonus already collected.</string>
+  <string name="play_and_earn_bonus_not_available">The bonus is not available right now. Try again later.</string>
+  <string name="play_and_earn_bonus_failed">Could not collect the bonus. Check your connection.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Sign in so we know where to send your <1>%1$s</1>.]]></string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
@@ -504,14 +512,47 @@
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
   <string name="play_and_earn_rewards_paused_body">We\'re waiting for the game to confirm your install. Keep playing: your rewards start as soon as it does.</string>
-  <string name="play_and_earn_not_eligible_title">Your device isn\'t eligible</string>
-  <string name="play_and_earn_not_eligible_body">The game\'s tracking tool didn\'t confirm this install, so this campaign\'s rewards aren\'t available on this device.</string>
   <string name="play_and_earn_refused_title">Rewards unavailable</string>
-  <string name="play_and_earn_refused_region_body">Play &amp; Earn isn\'t available in your region.</string>
-  <string name="play_and_earn_refused_device_body">Play &amp; Earn isn\'t available on this device.</string>
   <string name="play_and_earn_refused_update_body">Update the app to keep earning rewards.</string>
   <string name="play_and_earn_refused_vpn_body">Turn off your VPN to use Play &amp; Earn.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">This phone has already received the welcome bonus.</string>
+  <!-- AND-1007: blocked screens say what happened, that the units are safe, and what to do. -->
+  <string name="play_and_earn_blocked_vpn_title">Turn off your VPN to earn</string>
+  <string name="play_and_earn_blocked_vpn_body">We could not check your connection, so rewards are not being counted right now. Ad blockers and firewall apps can count as a VPN too.</string>
+  <string name="play_and_earn_blocked_vpn_hint">Turn off the VPN and tap Try again. Rewards restart at once.</string>
+  <string name="play_and_earn_blocked_vpn_still_on">Your VPN still seems to be on. Turn it off and try again.</string>
+  <string name="play_and_earn_blocked_check_failed">We could not check your connection. Try again in a moment.</string>
+  <string name="play_and_earn_blocked_support_still">Still not working? You can find Support in Settings.</string>
+  <string name="play_and_earn_blocked_support_help">Need help? You can find Support in Settings.</string>
+  <string name="play_and_earn_blocked_region_body">This game has no rewards in your country yet.</string>
+  <string name="play_and_earn_blocked_device_body">We could not verify this phone. This happens on rooted phones, emulators or modified versions of the app.</string>
+  <plurals name="play_and_earn_blocked_units_safe">
+    <item quantity="one">Your %1$d unit is safe.</item>
+    <item quantity="other">Your %1$d units are safe.</item>
+  </plurals>
+  <string name="play_and_earn_blocked_units_safe_no_count">Your units are safe.</string>
+  <string name="play_and_earn_blocked_try_again_button">Try again</string>
+  <string name="play_and_earn_blocked_other_games_button">See other games</string>
+  <string name="play_and_earn_blocked_update_button">Update now</string>
+  <string name="play_and_earn_hold_title">Your rewards are on hold</string>
+  <string name="play_and_earn_hold_generic_body">Your account was restricted by our security checks.</string>
+  <plurals name="play_and_earn_hold_units_kept">
+    <item quantity="one">Your %1$d unit is kept.</item>
+    <item quantity="other">Your %1$d units are kept.</item>
+  </plurals>
+  <string name="play_and_earn_hold_units_kept_no_count">Your units are kept.</string>
+  <string name="play_and_earn_hold_can_still_play">You can still install and play every game.</string>
+  <string name="play_and_earn_hold_support">Think this is a mistake? You can find Support in Settings.</string>
+  <string name="play_and_earn_hold_see_history">See your history</string>
+  <string name="play_and_earn_bonus_refused_vpn">Turn off your VPN to collect the bonus.</string>
+  <string name="play_and_earn_bonus_refused_network_limit">Too many bonuses were collected on this network today. Try again tomorrow.</string>
+  <string name="play_and_earn_bonus_refused_region">The welcome bonus is not available in your country yet.</string>
+  <string name="play_and_earn_bonus_refused_device">We could not verify this phone, so the welcome bonus is not available.</string>
+  <string name="play_and_earn_bonus_refused_update">Update the app to collect the welcome bonus.</string>
+  <string name="play_and_earn_bonus_refused_hold">Your rewards are on hold, so the welcome bonus is not available.</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">%1$s was already played with another account on this phone. Each game rewards one account per phone.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s did not accept this install.</string>
+  <string name="play_and_earn_this_game">This game</string>
   <string name="play_and_earn_rewards_blocked_learn_more_button">Learn more</string>
   <string name="play_and_earn_rewards_paused_info_title">Why are my rewards paused?</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
@@ -520,6 +561,43 @@
   <string name="play_and_earn_rewards_paused_info_checklist_consent">You opened the game and accepted the consent or privacy prompts it shows. The game can\'t confirm your install without them.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
   <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
+  <!-- AND-1005: the install stages that replace "Rewards paused" on a game's Rewards tab. %1$s is the game's name. -->
+  <string name="play_and_earn_stage_waiting_user_label">Waiting on you</string>
+  <string name="play_and_earn_stage_waiting_user_title">Open %1$s to start</string>
+  <string name="play_and_earn_stage_waiting_user_body">Open the game and pass its first screen. That is how %1$s confirms your install.</string>
+  <string name="play_and_earn_stage_consent_note">Some games only confirm progress if you accept their data prompt.</string>
+  <string name="play_and_earn_stage_open_button">Open %1$s</string>
+  <string name="play_and_earn_stage_waiting_game_label">Waiting on the game</string>
+  <string name="play_and_earn_stage_waiting_game_title">Confirming your install</string>
+  <string name="play_and_earn_stage_waiting_game_body">%1$s is confirming your install. This usually takes a few minutes. Keep playing: what you do still counts once it is confirmed.</string>
+  <!-- %1$s is a time of day, such as 12:13. -->
+  <string name="play_and_earn_stage_waiting_game_started">Started at %1$s</string>
+  <string name="play_and_earn_stage_check_now_button">Check now</string>
+  <string name="play_and_earn_stage_check_failed">Could not check right now. Try again in a moment.</string>
+  <string name="play_and_earn_stage_confirmed_label">Confirmed</string>
+  <string name="play_and_earn_stage_confirmed_title">Install confirmed</string>
+  <!-- %1$s is the title of the game's first open mission. -->
+  <string name="play_and_earn_stage_confirmed_first_mission">Missions are live. Your first mission: %1$s.</string>
+  <string name="play_and_earn_stage_confirmed_no_mission">Missions are live.</string>
+  <string name="play_and_earn_stage_play_button">Play &amp; earn</string>
+  <string name="play_and_earn_stage_not_confirmed_label">Could not confirm</string>
+  <string name="play_and_earn_stage_not_confirmed_title">%1$s did not confirm this install</string>
+  <!-- %1$d is a number of hours (24 by default), %2$s the game's name. -->
+  <plurals name="play_and_earn_stage_not_confirmed_body">
+    <item quantity="one">After %1$d hour %2$s had not confirmed it. The usual reasons:</item>
+    <item quantity="other">After %1$d hours %2$s had not confirmed it. The usual reasons:</item>
+  </plurals>
+  <string name="play_and_earn_stage_reason_not_opened">%1$s was not opened from Play &amp; Earn after it was installed</string>
+  <string name="play_and_earn_stage_reason_installed_before">%1$s was installed on this phone before</string>
+  <string name="play_and_earn_stage_reason_prompt_declined">%1$s’s data prompt was declined</string>
+  <string name="play_and_earn_stage_reason_vpn">a VPN or ad blocker was on</string>
+  <plurals name="play_and_earn_stage_units_safe">
+    <item quantity="one">Your %1$d unit is safe.</item>
+    <item quantity="other">Your %1$d units are safe.</item>
+  </plurals>
+  <string name="play_and_earn_stage_support">Need help? You can find Support in Settings.</string>
+  <string name="play_and_earn_stage_other_games_button">See other games</string>
+  <string name="play_and_earn_stage_already_installed_body">%1$s was on this phone before Play &amp; Earn tracked an install. Its rewards are for new installs.</string>
   <string name="play_and_earn_not_eligible_info_title">Why isn\'t my device eligible?</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="play_and_earn_waiting_title">Waiting...</string>
@@ -629,8 +707,6 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Too many attempts. Try again later.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">We\'re checking your redeem</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Don\'t try again. If your reward doesn\'t arrive, contact support in Settings.</string>
-  <string name="play_and_earn_exchange_error_restricted_title">Account restricted</string>
-  <string name="play_and_earn_exchange_error_restricted_body">Your account has been restricted due to anti-fraud mechanisms. Contact support in Settings.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">You can redeem again on %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Too many attempts. Try again after %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Your reward unlocks soon</string>

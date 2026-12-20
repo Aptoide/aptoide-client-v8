@@ -27,3 +27,6 @@ internal val ChipShape: Shape = RoundedCornerShape(percent = 50)
 
 /** Shape of a card that holds an app, as on the Top Charts podium. */
 internal val CardShape: Shape = RoundedCornerShape(16.dp)
+
+/** Shape of the install stage cards on a game's Rewards tab (AND-1005). */
+internal val PaEStageCardShape: Shape = RoundedCornerShape(16.dp)

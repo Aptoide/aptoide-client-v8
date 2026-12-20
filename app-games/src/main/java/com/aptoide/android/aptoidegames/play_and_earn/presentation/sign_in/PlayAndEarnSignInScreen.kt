@@ -30,6 +30,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.extensions.toAnnotatedString
 import com.airbnb.lottie.compose.LottieAnimation
@@ -41,6 +43,7 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEInstallLoginGateViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PAE_DEFAULT_REWARD_AMOUNT
@@ -55,12 +58,31 @@ import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
  * screens (AND-902): the lock on a time mission is the only way there.
  */
 const val playAndEarnSignInRoute = "playAndEarnSignIn"
+private const val SOURCE_ARG = "source"
+
+/**
+ * The sign-in route, saying where it was opened from (AND-1003): the screen is the same, only
+ * the analytics' `source` differs. Without one it is [PaESignInSource.ACCOUNT].
+ */
+fun buildPlayAndEarnSignInRoute(source: PaESignInSource) =
+  "$playAndEarnSignInRoute?$SOURCE_ARG=${source.name}"
 
 fun playAndEarnSignInScreen() = ScreenData.withAnalytics(
-  route = playAndEarnSignInRoute,
+  route = "$playAndEarnSignInRoute?$SOURCE_ARG={$SOURCE_ARG}",
   screenAnalyticsName = "PlayAndEarnSignIn",
-) { _, _, navigateBack ->
+  arguments = listOf(
+    navArgument(SOURCE_ARG) {
+      type = NavType.StringType
+      nullable = true
+      defaultValue = null
+    }
+  ),
+) { args, _, navigateBack ->
+  val source = args?.getString(SOURCE_ARG)
+    ?.let { name -> PaESignInSource.entries.firstOrNull { it.name == name } }
+    ?: PaESignInSource.ACCOUNT
   PlayAndEarnSignInScreen(
+    source = source,
     navigateBack = navigateBack,
     onSignInSuccess = navigateBack,
   )
@@ -87,6 +109,7 @@ fun playAndEarnInstallSignInScreen() = ScreenData.withAnalytics(
   }
 
   PlayAndEarnSignInScreen(
+    source = PaESignInSource.INSTALL,
     navigateBack = navigateBack,
     onSignInSuccess = {
       signedIn = true
@@ -106,6 +129,7 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
   screenAnalyticsName = "PlayAndEarnRewardSignIn",
 ) { _, _, navigateBack ->
   PlayAndEarnSignInScreen(
+    source = PaESignInSource.REWARD,
     navigateBack = navigateBack,
     onSignInSuccess = navigateBack,
     // Same gradient the apkfy reward screens use (Palette.Secondary 0.2 -> 0.6 over black).
@@ -121,6 +145,7 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
 
 @Composable
 private fun PlayAndEarnSignInScreen(
+  source: PaESignInSource,
   navigateBack: () -> Unit,
   onSignInSuccess: () -> Unit,
   backgroundBrush: Brush? = null,
@@ -154,13 +179,15 @@ private fun PlayAndEarnSignInScreen(
       navigateBack = navigateBack,
       title = stringResource(R.string.play_and_earn_start_earning_title)
     )
+    val startSignIn = {
+      paeAnalytics.sendPaEGoogleLoginClick(source)
+      signInVM.signIn(context, source)
+    }
     PaESignInScreenContent(
       uiState = uiState,
-      onSignInClick = {
-        paeAnalytics.sendPaEGoogleLoginClick()
-        signInVM.signIn(context)
-      },
-      onRetryClick = { signInVM.reset() },
+      onSignInClick = startSignIn,
+      // AND-1009: Try again starts a new sign-in at once, not only the screen's start again.
+      onRetryClick = startSignIn,
       idleContent = idleContent,
     )
   }
@@ -174,7 +201,12 @@ private fun PaESignInScreenContent(
   idleContent: @Composable (onSignInClick: () -> Unit) -> Unit,
 ) {
   when (uiState) {
-    is GoogleSignInUiState.Error -> GenericErrorView(onRetryClick = onRetryClick)
+    is GoogleSignInUiState.Error -> GenericErrorView(
+      onRetryClick = onRetryClick,
+      // AND-1009: what failed, in one sentence; the generic body would add nothing.
+      title = stringResource(signInErrorMessage(uiState.reason)),
+      subtitle = null,
+    )
     is GoogleSignInUiState.HandleAuthorization -> PaESignInScreenWaiting()
     GoogleSignInUiState.Idle -> idleContent(onSignInClick)
     GoogleSignInUiState.Success -> idleContent(onSignInClick)
@@ -387,6 +419,7 @@ private fun PaESignInScreenWaiting() {
 @Composable
 private fun PaESignInScreenPreview() {
   PlayAndEarnSignInScreen(
+    source = PaESignInSource.ACCOUNT,
     navigateBack = {},
     onSignInSuccess = {},
   )

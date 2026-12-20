@@ -6,11 +6,14 @@ import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.domain.PaEMission
 import cm.aptoide.pt.campaigns.domain.PaEMissionStatus
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
+import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
 import cm.aptoide.pt.play_and_earn.events.data.EventsRepository
 import cm.aptoide.pt.play_and_earn.events.domain.EventType
 import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -26,7 +29,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.math.RoundingMode
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -56,6 +58,25 @@ sealed interface RewardState {
   data object Refused : RewardState
 }
 
+/**
+ * What a claim of the sign-in bonus ended in, when it was not collected nor refused with a code
+ * (AND-1009): each is said in a snack, so no tap goes unanswered.
+ */
+sealed interface SignInBonusNotice {
+  /** The backend had granted it already (409): the offer ends, with no dialog. */
+  data object AlreadyCollected : SignInBonusNotice
+
+  /** Refused with no code, or one this app does not know: the offer stays. */
+  data object NotAvailable : SignInBonusNotice
+
+  /**
+   * A network or server error: the offer stays, and [reward] can be claimed again at once with
+   * [SignInRewardRepository.retry], by the account it failed for ([generation]) only.
+   */
+  data class Failed(val reward: PendingPaEReward, internal val generation: Int) :
+    SignInBonusNotice
+}
+
 @Singleton
 class SignInRewardRepository internal constructor(
   private val eventsRepository: EventsRepository,
@@ -65,6 +86,8 @@ class SignInRewardRepository internal constructor(
   private val bonusRefusal: PaESignInBonusRefusal,
   private val scope: CoroutineScope,
   private val deviceReport: PaEDeviceReport,
+  private val bonusEvents: PaEBonusEvents,
+  private val accountRestriction: PaEAccountRestriction,
 ) {
 
   @Inject
@@ -75,6 +98,8 @@ class SignInRewardRepository internal constructor(
     walletUnitsRefresher: WalletUnitsRefresher,
     bonusRefusal: PaESignInBonusRefusal,
     deviceReport: PaEDeviceReport,
+    bonusEvents: PaEBonusEvents,
+    accountRestriction: PaEAccountRestriction,
   ) : this(
     eventsRepository = eventsRepository,
     paeMissionsRepository = paeMissionsRepository,
@@ -83,6 +108,8 @@ class SignInRewardRepository internal constructor(
     bonusRefusal = bonusRefusal,
     scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
     deviceReport = deviceReport,
+    bonusEvents = bonusEvents,
+    accountRestriction = accountRestriction,
   )
 
   private val _rewardState = MutableStateFlow<RewardState>(RewardState.Loading)
@@ -100,12 +127,20 @@ class SignInRewardRepository internal constructor(
    */
   val refusedEvent: SharedFlow<PaERefusalCode> = _refusedEvent.asSharedFlow()
 
+  private val _notice = MutableSharedFlow<SignInBonusNotice>()
+  val notice: SharedFlow<SignInBonusNotice> = _notice.asSharedFlow()
+
+  private val _claiming = MutableStateFlow(false)
+  val claiming: StateFlow<Boolean> = _claiming.asStateFlow()
+
   private var refreshJob: Job? = null
 
   // Bumped when the account changes: a claim answered after that belongs to the last account.
   private val accountGeneration = AtomicInteger()
 
-  private val claiming = AtomicBoolean(false)
+  // The claim [claiming] stands for: an account change starts a new one, so a claim held for the
+  // last account neither blocks the next account's tap nor ends its progress (AND-1009).
+  private val currentClaim = AtomicInteger()
 
   init {
     refresh()
@@ -129,18 +164,19 @@ class SignInRewardRepository internal constructor(
   }
 
   /**
-   * The account changed (sign-in or sign-out): the last account's refusal does not hold for the
-   * next, so it is forgotten and a refused bonus is offered again. A claim still in flight for
-   * the last account can no longer end the bonus.
+   * The account changed (sign-in or sign-out): nothing known of the last account's bonus holds
+   * for the next. Its refusal is forgotten and the bonus is loaded again for the new account, so
+   * neither a refusal nor a collected bonus carries over (AND-1009: a collected one did). A claim
+   * still in flight for the last account can no longer change anything.
    */
-  suspend fun forgetRefusal() {
+  suspend fun accountChanged() {
     accountGeneration.incrementAndGet()
+    currentClaim.incrementAndGet()
+    _claiming.value = false
     softly("forget the sign-in bonus refusal", Unit) { bonusRefusal.clear() }
-    if (_rewardState.value == RewardState.Refused) {
-      refreshJob?.cancel()
-      // The store is not asked again: a clear that failed must not hide the offer.
-      load(checkRefusal = false)
-    }
+    refreshJob?.cancel()
+    // The store is not asked again: a clear that failed must not hide the offer.
+    load(checkRefusal = false)
   }
 
   private fun load(checkRefusal: Boolean) {
@@ -179,14 +215,25 @@ class SignInRewardRepository internal constructor(
     }
   }
 
-  fun claimReward(reward: PendingPaEReward) {
+  /** @return false when nothing was sent: a claim is already on its way. */
+  fun claimReward(reward: PendingPaEReward): Boolean {
     // One claim at a time (AND-964): a second tap while the first is answered sends nothing.
-    if (!claiming.compareAndSet(false, true)) return
+    if (!_claiming.compareAndSet(expect = false, update = true)) return false
     val generation = accountGeneration.get()
-    // Released on completion, even for a claim cancelled before it started.
+    val claimId = currentClaim.incrementAndGet()
+    // Released on completion, even for a claim cancelled before it started; not by a claim the
+    // account change already released.
     scope.launch { claim(reward, generation) }
-      .invokeOnCompletion { claiming.set(false) }
+      .invokeOnCompletion { if (currentClaim.get() == claimId) _claiming.value = false }
+    return true
   }
+
+  /**
+   * Retry on the snack of [failed] (AND-1009). @return false when nothing was sent: the account
+   * changed since (the snack outlived it) or a claim is already on its way.
+   */
+  fun retry(failed: SignInBonusNotice.Failed): Boolean =
+    failed.generation == accountGeneration.get() && claimReward(failed.reward)
 
   private suspend fun claim(reward: PendingPaEReward, generation: Int) {
     // A refused bonus is not asked for again while the refusal holds.
@@ -200,42 +247,72 @@ class SignInRewardRepository internal constructor(
     // Register the sign in reward claim as a Play & Earn event. No Play Integrity token, by
     // product decision (AND-969): the bonus is most of the activity and would spend the shared
     // daily quota of tokens. The backend treats a missing token as unknown.
-    eventsRepository.submitEvent(
+    val result = eventsRepository.submitEvent(
       eventType = EventType.FIRST_SIGN_IN,
       integrity = null,
-    ).onSuccess {
+    ).also {
+      // AND-1003: one result per request sent, whichever surface claimed.
+      bonusEvents.bonusEnded(it.exceptionOrNull())
+    }
+    // An answer for the account that has since signed out or in is not this one's: it changes
+    // nothing and says nothing (AND-1009: a collected bonus did end the next account's offer).
+    if (generation != accountGeneration.get()) return
+    result.onSuccess {
       // Claiming grants units on the backend — refresh the toolbar balance.
       walletUnitsRefresher.invalidate()
       _rewardState.value = RewardState.Claimed
       _claimSuccessEvent.emit(reward)
-    }.onFailure { error ->
-      // 409: the backend already granted this reward (stale local state) — sync to Claimed so
-      // every offer surface hides, but without the success dialog. Any other failure keeps the
-      // state Unclaimed so the offer remains claimable (retry), except a refusal that blocks
-      // Play & Earn (AND-953) or the device limit (AND-964): retrying cannot help, so the offer
-      // ends. A VPN (AND-964) is told but keeps the offer: off, the next tap goes through.
-      if (error is EventAlreadySubmittedException) {
-        _rewardState.value = RewardState.Claimed
-      } else {
-        val code = error.toPaERefusal()?.code
-        // A refusal for the account that has since signed out or in is not this one's.
-        if (code != null && generation == accountGeneration.get()) onRefused(code, generation)
-      }
-    }
+      // The first reward starts the first-redeem wait (plan §3.5): the status is asked again.
+      accountRestriction.reload()
+    }.onFailure { error -> onFailed(error, reward, generation) }
   }
 
-  private suspend fun onRefused(code: PaERefusalCode, generation: Int) {
+  /**
+   * Every failure says something (AND-1009). 409: the backend already granted this reward (stale
+   * local state) — sync to Claimed so every offer surface hides, but without the success dialog.
+   * A refusal with a code is told by its own snack ([refusedEvent]): a refusal that blocks Play &
+   * Earn (AND-953) or the device limit (AND-964) ends the offer, as retrying cannot help; a VPN
+   * (AND-964) keeps it: off, the next tap goes through. Anything else keeps the offer: a 403 with
+   * no code (or a code this app does not tell) is "not available", and a network or server error
+   * offers a retry.
+   */
+  private suspend fun onFailed(error: Throwable, reward: PendingPaEReward, generation: Int) {
+    if (error is EventAlreadySubmittedException) {
+      _rewardState.value = RewardState.Claimed
+      _notice.emit(SignInBonusNotice.AlreadyCollected)
+      return
+    }
+    val code = error.toPaERefusal()?.code
+    if (code != null && onRefused(code, generation)) return
+    // The account may have changed while a refusal was written: then it says nothing.
+    if (generation != accountGeneration.get()) return
+    _notice.emit(
+      if (code != null || error is EventForbiddenException) {
+        SignInBonusNotice.NotAvailable
+      } else {
+        SignInBonusNotice.Failed(reward, generation)
+      }
+    )
+  }
+
+  /**
+   * @return true when the refusal snack tells [code]; false for a code it does not tell (a limit,
+   * e.g. too many attempts: claimable, like any failure) and when the account changed meanwhile.
+   */
+  private suspend fun onRefused(code: PaERefusalCode, generation: Int): Boolean {
     val told = when {
-      // Told, but the offer stays: with the VPN off, the next tap goes through.
+      // Told, but the offer stays: with the VPN off, the next tap goes through. The network
+      // limit (AND-1007) is for today only: told, and offered again.
       code == PaERefusalCode.VPN_NOT_ALLOWED -> true
+      code == PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT -> true
       code == PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT ->
         endBonus(generation) { bonusRefusal.recordDeviceLimit() }
 
       code.blocksPlay -> endBonus(generation) { bonusRefusal.record() }
-      // A limit (e.g. too many attempts) is a failure like any other: claimable, untold.
       else -> false
     }
     if (told) _refusedEvent.emit(code)
+    return told
   }
 
   /**

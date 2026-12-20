@@ -13,9 +13,13 @@ import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
 import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CompletableDeferred
@@ -74,6 +78,16 @@ internal class FakeSignInMissionsRepository : PaEMissionsRepository {
   override suspend fun markMissionAsCompleted(packageName: String, missionTitle: String) = Unit
 }
 
+/** An account that is not restricted; counts how often it was asked. */
+internal class CountingAccountStatus : PaEAccountStatusRepository {
+  var asked = 0
+
+  override suspend fun getStatus(): PaEAccountStatus {
+    asked++
+    return PaEAccountStatus.NOT_RESTRICTED
+  }
+}
+
 /** No rate: the reward shows the default amount. */
 internal class NoRateExchangeRepository : ExchangeRepository {
   override suspend fun exchangeUnits(
@@ -121,6 +135,8 @@ internal fun TestScope.signInRewardRepository(
   events: EventsRepository,
   bonusRefusal: PaESignInBonusRefusal,
   deviceReport: PaEDeviceReport = PaEDeviceReport.None,
+  bonusEvents: PaEBonusEvents = PaEBonusEvents { },
+  accountStatus: PaEAccountStatusRepository = CountingAccountStatus(),
 ) = SignInRewardRepository(
   eventsRepository = events,
   paeMissionsRepository = FakeSignInMissionsRepository(),
@@ -131,4 +147,14 @@ internal fun TestScope.signInRewardRepository(
     backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
   ),
   deviceReport = deviceReport,
+  bonusEvents = bonusEvents,
+  accountRestriction = PaEAccountRestriction(
+    accountStatus = accountStatus,
+    isSignedIn = { true },
+    refusals = emptyFlow(),
+    nowMillis = { 0L },
+    scope = CoroutineScope(
+      backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
+    ),
+  ),
 )

@@ -48,10 +48,12 @@ import com.aptoide.android.aptoidegames.design_system.PrimaryTextButton
 import com.aptoide.android.aptoidegames.design_system.announced
 import com.aptoide.android.aptoidegames.design_system.asHeading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInEventHandler
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.GoogleSignInViewModel
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.signInErrorMessage
 import com.aptoide.android.aptoidegames.terms_and_conditions.ppUrl
 import com.aptoide.android.aptoidegames.terms_and_conditions.tcUrl
 import com.aptoide.android.aptoidegames.theme.AGTypography
@@ -132,15 +134,20 @@ private fun AccountSignInScreen(
       val googleState by googleViewModel.uiState.collectAsState()
       val playAndEarnAnalytics = rememberPaEAnalytics()
       GoogleSignInEventHandler(onSuccess = navigateBack)
-      when (googleState) {
-        is GoogleSignInUiState.Error -> GenericErrorView(onRetryClick = googleViewModel::reset)
+      when (val state = googleState) {
+        is GoogleSignInUiState.Error -> GenericErrorView(
+          onRetryClick = googleViewModel::reset,
+          // AND-1009: what failed, in one sentence.
+          title = stringResource(signInErrorMessage(state.reason)),
+          subtitle = null,
+        )
         is GoogleSignInUiState.HandleAuthorization -> AccountBusy()
         GoogleSignInUiState.Idle,
         GoogleSignInUiState.Success -> AccountSignInChoice(
           onEmailClick = { byEmail = true },
           onGoogleClick = {
-            playAndEarnAnalytics.sendPaEGoogleLoginClick()
-            googleViewModel.signIn(context)
+            playAndEarnAnalytics.sendPaEGoogleLoginClick(PaESignInSource.ACCOUNT)
+            googleViewModel.signIn(context, PaESignInSource.ACCOUNT)
           },
         )
       }

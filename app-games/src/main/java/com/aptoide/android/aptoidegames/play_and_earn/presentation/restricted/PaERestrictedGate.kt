@@ -19,6 +19,7 @@ import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestrictionState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.theme.Palette
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -175,9 +176,10 @@ fun PaERestrictedGate(
   when {
     gateState.showsContent(holdWhileLoading) -> content()
     gateState == PaERestrictedGateState.RESTRICTED -> {
-      // AND-1000: tell the analytics, once per time the restricted screen comes up.
+      // AND-1000: tell the analytics, once per time the restricted screen comes up; not again
+      // after a rotation (AND-1003).
       val paeAnalytics = rememberPaEAnalytics()
-      LaunchedEffect(Unit) { paeAnalytics.sendPaERestrictedShown() }
+      rememberShownOnce { paeAnalytics.sendPaERestrictedShown() }
       PaERestrictedView(
         fullBleed = fullBleed,
         scrollable = scrollable,

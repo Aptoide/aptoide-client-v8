@@ -18,6 +18,16 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.PaEIntegr
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.redeemRequestHash
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.tokenForAccount
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.CODE_NONE
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.CODE_OTHER
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedRetryResult
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.paeErrorCode
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgain
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.toRedeemType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -80,6 +90,11 @@ class ExchangeByEmailViewModel internal constructor(
   private val deviceReport: PaEDeviceReport,
   private val walletAddress: suspend () -> String?,
   private val integrityTokens: PaEIntegrityTokens,
+  private val exchangeResult: (success: Boolean, rewardType: PaERewardType, code: String) -> Unit,
+  vpnCheck: PaEVpnCheck,
+  private val blockedClicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit =
+    { _, _, _ -> },
+  blockedRetryEnded: (PaEBlockedSurface, String?, PaEBlockedRetryResult) -> Unit = { _, _, _ -> },
 ) : ViewModel() {
 
   @Inject
@@ -92,6 +107,8 @@ class ExchangeByEmailViewModel internal constructor(
     deviceReport: PaEDeviceReport,
     walletCoreDataSource: WalletCoreDataSource,
     integrityTokens: PaEIntegrityTokens,
+    analytics: PaEAnalytics,
+    vpnCheck: PaEVpnCheck,
   ) : this(
     exchangeUnitsUseCase = exchangeUnitsUseCase,
     exceptionHandler = exceptionHandler,
@@ -101,6 +118,10 @@ class ExchangeByEmailViewModel internal constructor(
     deviceReport = deviceReport,
     walletAddress = walletCoreDataSource::getCurrentWalletAddress,
     integrityTokens = integrityTokens,
+    exchangeResult = analytics::sendPaEExchangeResult,
+    vpnCheck = vpnCheck,
+    blockedClicked = analytics::sendPaEBlockedActionClick,
+    blockedRetryEnded = analytics::sendPaEBlockedRetryResult,
   )
 
   private val _uiState = MutableStateFlow<ExchangeEmailUiState>(ExchangeEmailUiState.Idle)
@@ -127,6 +148,31 @@ class ExchangeByEmailViewModel internal constructor(
     }
   }
 
+  private val tryAgain = PaETryAgain(
+    scope = viewModelScope,
+    vpnCheck = vpnCheck,
+    surface = PaEBlockedSurface.REDEEM,
+    clicked = blockedClicked,
+    ended = blockedRetryEnded,
+  )
+
+  /** The VPN error's "Try again" check (AND-1007). */
+  val tryAgainState: StateFlow<PaETryAgainState> = tryAgain.state
+
+  /**
+   * "Try again" on a VPN error (AND-1007, T8): the redeem is sent again only once the phone no
+   * longer reports a VPN. Sent with the VPN on it would be refused again, and every refused
+   * redeem counts toward the ten attempts an hour.
+   */
+  fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { retry() }
+
+  /** Keep earning on a limit (AND-1007), told as tapped; the screen navigates. */
+  fun keepEarningClicked(kind: ExchangeErrorKind) = blockedClicked(
+    PaEBlockedSurface.REDEEM,
+    kind.refusalCode?.name,
+    PaEBlockedAction.KEEP_EARNING,
+  )
+
   // Clears the success state once the navigation to the success screen has been handled,
   // so returning to this screen doesn't re-trigger the navigation.
   fun resetState() {
@@ -139,6 +185,8 @@ class ExchangeByEmailViewModel internal constructor(
     } catch (e: IOException) {
       // The preferences could not be read or written: no id is safe to send.
       exceptionHandler.recordException(e)
+      // Nothing was sent: a failure on the phone, not the network's.
+      exchangeResult(false, rewardType, CODE_OTHER)
       _uiState.update { ExchangeEmailUiState.Error(ExchangeErrorKind.Generic) }
       return
     }
@@ -154,6 +202,8 @@ class ExchangeByEmailViewModel internal constructor(
         // The redeem went through: nothing after it may keep the screen from saying so.
         runCatchingAndRecord(exceptionHandler) { pendingRedeems.clear(requestId) }
         runCatchingAndRecord(exceptionHandler) { refreshWalletUnits() }
+        // AND-1003: told here, once per redeem; the screen drawn again does not tell it again.
+        exchangeResult(true, rewardType, CODE_NONE)
         _uiState.update { ExchangeEmailUiState.Success }
       },
       onFailure = { error ->
@@ -164,6 +214,7 @@ class ExchangeByEmailViewModel internal constructor(
         }
         val kind = refusal.toErrorKind()
         val retryAt = refusal?.retryAt?.takeIf { kind.hasEnd }
+        exchangeResult(false, rewardType, paeErrorCode(error))
         _uiState.update { ExchangeEmailUiState.Error(kind, retryAt) }
       }
     )
@@ -182,6 +233,19 @@ class ExchangeByEmailViewModel internal constructor(
     const val KEY_REWARD_TYPE = "exchange_reward_type"
   }
 }
+
+/** The refusal behind a limit, for the analytics. */
+private val ExchangeErrorKind.refusalCode: PaERefusalCode?
+  get() = when (this) {
+    ExchangeErrorKind.Limit,
+    ExchangeErrorKind.FirstRedeemWait -> PaERefusalCode.REDEEM_LIMIT
+
+    ExchangeErrorKind.TooManyAttempts -> PaERefusalCode.TOO_MANY_ATTEMPTS
+    ExchangeErrorKind.Vpn -> PaERefusalCode.VPN_NOT_ALLOWED
+    ExchangeErrorKind.Restricted -> PaERefusalCode.ACCOUNT_RESTRICTED
+    ExchangeErrorKind.Generic,
+    ExchangeErrorKind.BeingChecked -> null
+  }
 
 /**
  * Whether the redeem's id is done with: the backend refused it for good without taking it, or
