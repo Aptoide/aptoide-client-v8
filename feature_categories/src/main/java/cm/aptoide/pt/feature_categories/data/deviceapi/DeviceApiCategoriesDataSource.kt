@@ -42,19 +42,21 @@ class DeviceApiCategoriesDataSource(
         .mapNotNull { it.toCategory() }
         .distinctBy { it.name }
     }
-
-  // A slug becomes part of urls and tags, so only a plain identifier is accepted as one
-  private fun CategoryResponse.toCategory(): Category? {
-    val slug = slug?.takeIf { SLUG.matches(it) } ?: return null
-    return Category(
-      // The device API has no numeric ids and lists only need them to be distinct
-      id = slug.hashCode().toLong(),
-      name = slug,
-      title = title?.takeIf { it.isNotBlank() } ?: slug,
-    )
-  }
-
-  private companion object {
-    val SLUG = Regex("[a-z0-9_-]+")
-  }
 }
+
+/**
+ * A category as the device API lists it, named by its slug, which is what its apps are
+ * browsed by. Null when the slug is not a plain identifier: it becomes part of urls and
+ * tags.
+ */
+fun CategoryResponse.toCategory(): Category? {
+  val slug = slug?.takeIf { SLUG.matches(it) } ?: return null
+  return Category(
+    // The device API has no numeric ids and lists only need them to be distinct
+    id = slug.hashCode().toLong(),
+    name = slug,
+    title = title?.takeIf { it.isNotBlank() } ?: slug,
+  )
+}
+
+private val SLUG = Regex("[a-z0-9_-]+")

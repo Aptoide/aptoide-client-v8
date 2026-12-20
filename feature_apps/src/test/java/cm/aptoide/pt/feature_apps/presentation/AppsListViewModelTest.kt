@@ -272,7 +272,7 @@ internal class AppsListViewModelTest {
       gates[cursor]?.await()
       failure?.let { throw it }
       if (cursor != null && refuseCursors) {
-        throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+        throw DeviceApiException.Invalid("cursor is not a token of this API")
       }
       (if (cursor == null) first else second!!).map { apps(it).single() }
     }

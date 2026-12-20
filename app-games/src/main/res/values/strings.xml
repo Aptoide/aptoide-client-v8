@@ -42,6 +42,7 @@
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
+  <string name="toolbar_logo_talkback">Home</string>
   <string name="app_view_image_description_body">Image of %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Icon of %1$s</string>
@@ -109,6 +110,26 @@
   <string name="trusted_badge">Trusted</string>
   <string name="official_game_badge">Official Game</string>
   <string name="editorial_card_views_short">%s views</string>
+  <string name="editorial_kind_app_of_the_week">App of the Week</string>
+  <string name="editorial_kind_game_of_the_week">Game of the Week</string>
+  <string name="editorial_kind_collection">Collection</string>
+  <string name="editorial_kind_news">News</string>
+  <string name="editorial_kind_new_app">New App</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d comment</item>
+    <item quantity="other">%d comments</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Anonymous</string>
+  <string name="editorial_comment_edited">edited</string>
+  <string name="editorial_comments_first_title">Be the first to comment</string>
+  <string name="editorial_comment_sign_in_button">Sign in to comment</string>
+  <string name="editorial_comment_box_label">Your comment</string>
+  <string name="editorial_comment_box_hint">Write a comment</string>
+  <string name="editorial_comment_box_counter" translatable="false">%1$d/%2$d</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d of %2$d characters</string>
+  <string name="editorial_comment_box_send_button">Send</string>
+  <string name="editorial_comment_box_sent_message">Your comment was posted.</string>
+  <string name="editorial_comment_failure_daily_limit_body">You\'ve reached today\'s limit of comments. Please try again tomorrow.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Out of Space</string>
   <string name="out_of_space_body">You need %s to continue with the installation.</string>
@@ -344,7 +365,7 @@
   <string name="genai_history_body">GameGenie History</string>
   <string name="genai_new_chat_button">New chat</string>
   <string name="gamegenie_companion_play">Play</string>
-  <string name="gamegenie_companion_play_smarter"><![CDATA[Or play smarter using GameGenie\'s <1>in-game overlay<1>.]]></string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Or play smarter using GameGenie\'s <1>in-game overlay</1>.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Turn on <1>overlay permission</1> and let GameGenie guide you to victory!]]></string>
   <string name="gamegenie_overlay_permission_accept">Let\'s do it!</string>
   <string name="gamegenie_overlay_tooltip">Play in-game overlay</string>
@@ -577,4 +598,87 @@
   <string name="play_and_earn_earn_amount_badge">Earn %1$s</string>
   <string name="native_ad_title">Sponsored</string>
   <string name="native_ad_badge" translatable="false">AD</string>
+  <string name="account_sign_in_title">Sign in</string>
+  <string name="account_sign_in_play_and_earn_body">Sign in to write reviews and comments, or to earn rewards with Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">Continue with email</string>
+  <string name="account_sign_in_google_talkback">Sign in with Google</string>
+  <string name="account_sign_in_google_body">Google sign-in is for Play &amp; Earn rewards.</string>
+  <string name="account_sign_in_email_title">What\'s your email?</string>
+  <string name="account_sign_in_email_body">We\'ll email you a 6-digit code to sign in. No password needed.</string>
+  <string name="account_sign_in_email_label">Email</string>
+  <string name="account_sign_in_email_send_button">Send code</string>
+  <string name="account_sign_in_legal_body">By continuing, you agree to our %1$s and %2$s.</string>
+  <string name="account_sign_in_code_title">Enter the code</string>
+  <string name="account_sign_in_code_body">We sent a 6-digit code to %1$s. It expires in 10 minutes.</string>
+  <string name="account_sign_in_code_label">Code</string>
+  <string name="account_sign_in_code_confirm_button">Sign in</string>
+  <string name="account_sign_in_code_resend_button">Send a new code</string>
+  <string name="account_sign_in_code_resend_wait_body">Send a new code in %1$d s</string>
+  <string name="account_sign_in_code_change_email_button">Use another email</string>
+  <string name="account_failure_invalid_email_body">That doesn\'t look like a valid email address.</string>
+  <string name="account_failure_too_many_requests_body">Too many attempts. Please try again later.</string>
+  <string name="account_failure_delivery_failed_body">We couldn\'t send the code. Please try again.</string>
+  <string name="account_failure_wrong_code_body">That code is wrong or has expired.</string>
+  <string name="account_failure_no_connection_body">No connection. Check your internet and try again.</string>
+  <string name="account_failure_signed_out_body">Your session has ended. Please sign in again.</string>
+  <string name="account_failure_unexpected_body">Something went wrong. Please try again.</string>
+  <string name="account_settings_sign_in_title">Sign in to Aptoide</string>
+  <string name="account_settings_sign_in_body">Write reviews and comments with your account.</string>
+  <string name="account_settings_sign_in_button">Sign in</string>
+  <string name="account_settings_email_sign_in_button">Sign in with email</string>
+  <string name="account_settings_title">Aptoide account</string>
+  <string name="account_settings_manage_title">Manage account</string>
+  <string name="account_settings_display_name_title">Display name</string>
+  <string name="account_settings_display_name_anonymous_body">Anonymous</string>
+  <string name="account_settings_display_name_not_set_body">Not set</string>
+  <string name="account_settings_delete_button">Delete account</string>
+  <string name="account_display_name_title">Choose a display name</string>
+  <string name="account_display_name_body">It\'s shown with your reviews and comments. Leave it empty to post anonymously.</string>
+  <string name="account_display_name_label">Display name</string>
+  <string name="account_display_name_save_button">Save</string>
+  <string name="account_delete_title">Delete account</string>
+  <string name="account_delete_explain_title">Delete your Aptoide account?</string>
+  <string name="account_delete_explain_body">Within a day, your reviews will be removed and your comments will no longer show your name. This can\'t be undone.</string>
+  <string name="account_delete_explain_wallet_body">Your Play &amp; Earn sign-in with Google is not affected.</string>
+  <string name="account_delete_send_code_button">Email me a code</string>
+  <string name="account_delete_code_body">We sent a 6-digit code to your account\'s email. Enter it to delete your account for good.</string>
+  <string name="account_delete_confirm_button">Delete my account</string>
+  <string name="account_delete_done_message">Your account was deleted.</string>
+  <string name="appview_about_title">About this game</string>
+  <string name="appview_about_read_more_button">Read more</string>
+  <string name="appview_about_show_less_button">Show less</string>
+  <string name="appview_reviews_title">Ratings &amp; Reviews</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s rating</item>
+    <item quantity="other">%1$s ratings</item>
+  </plurals>
+  <string name="appview_reviews_none_body">No reviews yet.</string>
+  <string name="appview_reviews_see_all_button">See all reviews</string>
+  <string name="appview_review_anonymous">Anonymous</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d star, %2$d%%</item>
+    <item quantity="other">%1$d stars, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">%d star out of 5</item>
+    <item quantity="other">%d stars out of 5</item>
+  </plurals>
+  <string name="appview_review_write_button">Write a review</string>
+  <string name="appview_review_own_title">Your review</string>
+  <string name="appview_review_edit_button">Edit</string>
+  <string name="appview_review_delete_button">Delete</string>
+  <string name="appview_review_delete_title">Delete your review?</string>
+  <string name="appview_review_delete_body">Your rating and what you wrote will be removed.</string>
+  <string name="appview_review_delete_failed_body">Your review couldn\'t be deleted. Please try again.</string>
+  <string name="appview_review_form_title">Write a review</string>
+  <string name="appview_review_form_edit_title">Edit your review</string>
+  <string name="appview_review_form_rating_label">Your rating (required)</string>
+  <string name="appview_review_form_body_label">Your review (optional)</string>
+  <string name="appview_review_form_body_hint">Tell others what you think</string>
+  <string name="appview_review_form_counter" translatable="false">%1$d/%2$d</string>
+  <string name="appview_review_form_counter_talkback">%1$d of %2$d characters</string>
+  <string name="appview_review_form_send_button">Send</string>
+  <string name="appview_review_form_sent_message">Your review was sent.</string>
+  <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>
+  <string name="appview_review_form_failure_daily_limit_body">You\'ve reached today\'s limit of reviews. Please try again tomorrow.</string>
 </resources>

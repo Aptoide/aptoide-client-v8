@@ -81,7 +81,7 @@ internal class PagedListTest {
         when {
           cursor == null && !refuse -> Page(listOf("a", "b"), "2")
           cursor == null -> Page(listOf("x", "y"), "9")
-          else -> throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+          else -> throw DeviceApiException.Invalid("cursor is not a token of this API")
         }
       }
     )
@@ -107,7 +107,7 @@ internal class PagedListTest {
           if (cursor == null) {
             Page(listOf("a", "b"), "2")
           } else {
-            throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+            throw DeviceApiException.Invalid("cursor is not a token of this API")
           }
         }
       )
@@ -134,7 +134,7 @@ internal class PagedListTest {
     val list = PagedList(
       Pager { cursor ->
         when (cursor) {
-          in refused -> throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+          in refused -> throw DeviceApiException.Invalid("cursor is not a token of this API")
           null -> Page(listOf("a"), "2")
           "2" -> Page(listOf("b"), "3")
           else -> Page(listOf("c"), null)
@@ -164,7 +164,7 @@ internal class PagedListTest {
         when {
           cursor == null && !emptied -> Page(listOf("a", "b"), "2")
           cursor == null -> Page(emptyList(), null)
-          else -> throw DeviceApiException.Generic(422, "cursor is not a token of this API")
+          else -> throw DeviceApiException.Invalid("cursor is not a token of this API")
         }
       }
     )

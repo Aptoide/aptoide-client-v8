@@ -45,18 +45,21 @@ fun AptoidePromotionalFeatureGraphicImage(
       contentDescription = null
     )
     val isVanilla = BuildConfig.FLAVOR_brand == "vanilla"
-    Text(
-      text = label,
-      style = AGTypography.BodyBold,
-      color = if (isVanilla) FixedColors.White else Palette.Primary,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier
-        .padding(start = 8.dp, top = 8.dp)
-        .let { if (isVanilla) it.clip(RoundedCornerShape(16.dp)) else it }
-        .background(color = if (isVanilla) FixedColors.Dark else Palette.Black)
-        .padding(horizontal = 6.dp, vertical = 4.dp)
-    )
+    // Nothing to say is no label, not an empty one
+    if (label.isNotBlank()) {
+      Text(
+        text = label,
+        style = AGTypography.BodyBold,
+        color = if (isVanilla) FixedColors.White else Palette.Primary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier
+          .padding(start = 8.dp, top = 8.dp)
+          .let { if (isVanilla) it.clip(RoundedCornerShape(16.dp)) else it }
+          .background(color = if (isVanilla) FixedColors.Dark else Palette.Black)
+          .padding(horizontal = 6.dp, vertical = 4.dp)
+      )
+    }
 
     if (hasAppCoins) {
       if (isVanilla) {

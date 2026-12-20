@@ -24,7 +24,7 @@
   <string name="settings_storage_title">Penyimpanan</string>
   <string name="settings_storage_clear_cache_title">Bersihkan cache</string>
   <string name="settings_storage_cache_size_title">Tentukan ukuran cache maksimal (MB)</string>
-  <string name="settings_clear_cache_title">Hapus penyimpanan Game Aptoide</string>
+  <string name="settings_clear_cache_title">Hapus penyimpanan Aptoide Games</string>
   <string name="settings_clear_cache_body">Apakah Anda yakin ingin menghapus semua ikon, gambar, unduhan apk, obb, data webservice…</string>
   <!-- MyGames -->
   <string name="my_games_empty">Kami tidak menemukan satu game pun yang terpasang di perangkat Anda!</string>
@@ -42,6 +42,7 @@
   <string name="notifications_context_body">Kami akan memberi tahu Anda tentang tren terbaru di dunia game!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opsi</string>
+  <string name="toolbar_logo_talkback">Beranda</string>
   <string name="app_view_image_description_body">Gambar dari %1$s</string>
   <string name="app_view_screenshot_number">Screenshot %1$s</string>
   <string name="app_view_icon_description_body">Ikon dari %1$s</string>
@@ -104,6 +105,24 @@
   <string name="trusted_badge">Terpercaya</string>
   <string name="official_game_badge">Game Resmi</string>
   <string name="editorial_card_views_short">Dilihat %s kali</string>
+  <string name="editorial_kind_app_of_the_week">Aplikasi Minggu Ini</string>
+  <string name="editorial_kind_game_of_the_week">Game Minggu Ini</string>
+  <string name="editorial_kind_collection">Koleksi</string>
+  <string name="editorial_kind_news">Berita</string>
+  <string name="editorial_kind_new_app">Aplikasi Baru</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="other">%d komentar</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Anonim</string>
+  <string name="editorial_comment_edited">diedit</string>
+  <string name="editorial_comments_first_title">Jadilah yang pertama berkomentar</string>
+  <string name="editorial_comment_sign_in_button">Masuk untuk berkomentar</string>
+  <string name="editorial_comment_box_label">Komentar Anda</string>
+  <string name="editorial_comment_box_hint">Tulis komentar</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d dari %2$d karakter</string>
+  <string name="editorial_comment_box_send_button">Kirim</string>
+  <string name="editorial_comment_box_sent_message">Komentar Anda telah diposting.</string>
+  <string name="editorial_comment_failure_daily_limit_body">Anda telah mencapai batas komentar hari ini. Coba lagi besok.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Kehabisan Ruang Penyimpanan</string>
   <string name="out_of_space_body">Anda membutuhkan %s untuk melanjutkan instalasi.</string>
@@ -114,6 +133,7 @@
   <string name="appview_status_installed_talkback">Terpasang</string>
   <string name="appview_status_failed_talkback">Gagal</string>
   <string name="appview_action_cancel_talkback">Batalkan</string>
+  <string name="appview_related_apps_title">Game serupa</string>
   <string name="appview_installer_talkback">Pemasang %1$s.</string>
   <string name="appview_action_double_tap_talkback">Ketuk dua kali untuk %1$s</string>
   <!-- Search -->
@@ -146,8 +166,8 @@
   <string name="contact_support_title" comment="contact_support">Hubungi Dukungan</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">Harap sampaikan kepada kami semua detailnya:\n\u2022 Kapan masalahnya muncul\n\u2022 Di game mana Anda melakukan pembelian\n\nSetelah Anda mengetuk Kirim, aplikasi email Anda akan terbuka. Jangan ragu untuk melampirkan screenshot atau video terkait masalah ini!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">Apakah Anda ingin memasang game ini?</string>
-  <string name="apkfy_whats_aptoide_games_title">Apa itu Game Aptoide?</string>
-  <string name="apkfy_install_body">Dapatkan game favorit Anda dan banyak lagi di Game Aptoide!</string>
+  <string name="apkfy_whats_aptoide_games_title">Apa itu Aptoide Games?</string>
+  <string name="apkfy_install_body">Dapatkan game favorit Anda dan banyak lagi di Aptoide Games!</string>
   <string name="apkfy_install_bullet_points">\u2022 Game teratas dengan kurasi luar biasa.\n\u2022 Tidak perlu masuk!\n\u2022 Promosi dan hadiah khusus di game favorit Anda.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">Memasang</string>
@@ -159,7 +179,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">APK yang aman dan terverifikasi</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Tidak perlu login</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Tidak ada game Aptoide? <1>Tidak ada pembaruan Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Tidak ada Aptoide Games? <1>Tidak ada pembaruan Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Tetap gunakan Aptoide Games - dapatkan pembaruan pertama, mainkan lebih dulu.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Hanya 10MB. Anda bahkan tidak akan merasakannya.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Bayar dengan Aptoide Wallet</string>
@@ -297,7 +317,7 @@
   <string name="genai_history_body">Riwayat GameGenie</string>
   <string name="genai_new_chat_button">Obrolan baru</string>
   <string name="gamegenie_companion_play">Mainkan</string>
-  <string name="gamegenie_companion_play_smarter">Atau mainkan dengan lebih cerdas menggunakan overlay dalam game GameGenie.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Atau mainkan dengan lebih cerdas menggunakan <1>overlay dalam game</1> GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Aktifkan <1>izin overlay</1> dan biarkan GameGenie membimbing Anda menuju kemenangan!]]></string>
   <string name="gamegenie_overlay_permission_accept">Ayo kita lakukan!</string>
   <string name="gamegenie_overlay_tooltip">Mainkan overlay dalam game</string>
@@ -337,7 +357,7 @@
   <string name="apkfy_multi_install_intro_1">Apakah Anda ingin menginstal game ini?</string>
   <string name="apkfy_multi_install_intro_2">Populer di kalangan pemain Roblox</string>
   <string name="apkfy_multi_install_intro_3">Orang yang bermain Roblox juga menginstal ini.</string>
-  <string name="apkfy_multi_install_highlighted_game">Permainan Terpopuler di Aptoide</string>
+  <string name="apkfy_multi_install_highlighted_game">Game Terpopuler di Aptoide Games</string>
   <string name="apkfy_multi_install_highlighted_game_short">Permainan Terpopuler</string>
   <string name="apkfy_multi_install_auto_open">Akan terbuka secara otomatis setelah instalasi selesai.</string>
   <!-- AB Test for Experiment 9 : GamesFeed -->
@@ -393,7 +413,7 @@
   <string name="play_and_earn_your_level_title">Level Anda</string>
   <string name="play_and_earn_your_units_title">Unit Anda</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Keseimbangan Aptoide</string>
+  <string name="play_and_earn_aptoide_balance_title">Saldo Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Dapatkan hadiah dengan memainkan game-game baru!</string>
   <string name="play_and_earn_earning_now_title">Dapatkan Penghasilan Sekarang</string>
   <string name="play_and_earn_missions_title">Misi</string>
@@ -411,20 +431,20 @@
   <string name="play_and_earn_notification_status_body">Anda akan menerima notifikasi saat game mengonfirmasi misi.</string>
   <string name="play_and_earn_mission_completed_notification_body">Anda mendapatkan %1$d UT di %2$s</string>
   <string name="settings_play_and_earn_tracking">Pelacakan Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide menggunakan pengaturan ini untuk mengukur aktivitas Anda di dalam aplikasi dan memberikan kredit atas waktu bermain serta pencapaian yang diraih. Jika dinonaktifkan, hadiah tidak akan dilacak sampai Anda membuka ulang game melalui Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Aptoide mengukur aktivitas Anda di dalam aplikasi untuk memberi kredit atas waktu bermain. Saat dinonaktifkan, bermain melalui Aptoide hanya melacak misi yang dikonfirmasi oleh game itu sendiri.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Selamat! Perjalanan Anda untuk mendapatkan hadiah dimulai sekarang 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Mendapatkan penghasilan di luar toko Google cukup rumit. Berikan izin ini agar kami dapat <1>memverifikasi permainan</1> dan <2>mengirimkan hadiah ke dompet Anda</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Buka beberapa pengaturan Android dan hadiah Anda mulai mengalir.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Izinkan Pengaturan Terbatas</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google menyembunyikan tombol. Pada layar berikutnya:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android menyembunyikannya di balik menu. Kami akan mengantar Anda langsung ke sana.</string>
   <string name="play_and_earn_permissions_settings_path">Pengaturan → Aplikasi → Aptoide Games → ⋮ → Izinkan pengaturan terbatas</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot yang menunjukkan lokasi pengaturan yang dibatasi</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Izin Akhir</string>
-  <string name="play_and_earn_permissions_display_over_apps">Izinkan \'Tampilkan di atas aplikasi lain\'</string>
-  <string name="play_and_earn_permissions_display_description">Lihat hadiah Anda bertambah secara real-time tanpa perlu menghentikan permainan Anda.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Izinkan \'Data penggunaan aplikasi\'</string>
-  <string name="play_and_earn_permissions_usage_description">Ini membuktikan bahwa Anda sedang bermain, sehingga kami dapat membuka pembayaran Anda.</string>
-  <string name="play_and_earn_permissions_go_button">Ayo!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Berikan Izin Terakhir</string>
+  <string name="play_and_earn_permissions_display_over_apps">Tampilkan hadiah di atas game Anda</string>
+  <string name="play_and_earn_permissions_display_description">Lihat hadiah Anda bertambah secara real time, tanpa meninggalkan game.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Lacak waktu bermain Anda</string>
+  <string name="play_and_earn_permissions_usage_description">Memungkinkan kami mengukur sesi Anda agar hadiah masuk ke dompet yang tepat.</string>
+  <string name="play_and_earn_permissions_go_button">Aktifkan &amp; mulai menghasilkan</string>
   <string name="play_and_earn_permissions_trusted_app">Aplikasi Terpercaya</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Hadiah ditunda ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Kami belum dapat menghitung waktu bermain Anda. Aktifkan pengaturan ini untuk mulai mendapatkan poin.</string>
@@ -453,11 +473,95 @@
   <string name="promotional_bonus_up_to">Hingga</string>
   <string name="promotional_bonus_label">Bonus</string>
   <string name="appview_auto_open_when_ready">Buka otomatis saat siap</string>
+  <string name="appview_unavailable_removed_title">Aplikasi ini tidak tersedia lagi</string>
+  <string name="appview_unavailable_country_title">Aplikasi ini tidak tersedia di negara Anda</string>
+  <string name="appview_unavailable_age_title">Aplikasi ini untuk usia %1$d tahun ke atas</string>
+  <string name="appview_unavailable_age_unknown_title">Aplikasi ini memiliki batasan usia</string>
+  <string name="appview_unavailable_not_found_title">Kami tidak dapat menemukan aplikasi ini</string>
   <string name="play_and_earn_collect_button">Ketuk untuk Mengumpulkan</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Mungkin nanti</string>
   <string name="play_and_earn_earn_amount_badge">Hasilkan %1$s</string>
+  <string name="account_sign_in_title">Masuk</string>
+  <string name="account_sign_in_play_and_earn_body">Masuk untuk menulis ulasan dan komentar, atau untuk mendapatkan hadiah dengan Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">Lanjutkan dengan email</string>
+  <string name="account_sign_in_google_talkback">Masuk dengan Google</string>
+  <string name="account_sign_in_google_body">Masuk dengan Google digunakan untuk hadiah Play &amp; Earn.</string>
+  <string name="account_sign_in_email_title">Apa email Anda?</string>
+  <string name="account_sign_in_email_body">Kami akan mengirimkan kode 6 digit ke email Anda untuk masuk. Tidak perlu kata sandi.</string>
+  <string name="account_sign_in_email_label">Email</string>
+  <string name="account_sign_in_email_send_button">Kirim kode</string>
+  <string name="account_sign_in_legal_body">Dengan melanjutkan, Anda menyetujui: %1$s dan %2$s.</string>
+  <string name="account_sign_in_code_title">Masukkan kode</string>
+  <string name="account_sign_in_code_body">Kami mengirimkan kode 6 digit ke %1$s. Kode berlaku selama 10 menit.</string>
+  <string name="account_sign_in_code_label">Kode</string>
+  <string name="account_sign_in_code_confirm_button">Masuk</string>
+  <string name="account_sign_in_code_resend_button">Kirim kode baru</string>
+  <string name="account_sign_in_code_resend_wait_body">Kirim kode baru dalam %1$d dtk</string>
+  <string name="account_sign_in_code_change_email_button">Gunakan email lain</string>
+  <string name="account_failure_invalid_email_body">Ini sepertinya bukan alamat email yang valid.</string>
+  <string name="account_failure_too_many_requests_body">Terlalu banyak percobaan. Coba lagi nanti.</string>
+  <string name="account_failure_delivery_failed_body">Kami tidak dapat mengirim kode. Coba lagi.</string>
+  <string name="account_failure_wrong_code_body">Kode itu salah atau sudah kedaluwarsa.</string>
+  <string name="account_failure_no_connection_body">Tidak ada koneksi. Periksa internet Anda dan coba lagi.</string>
+  <string name="account_failure_signed_out_body">Sesi Anda telah berakhir. Silakan masuk lagi.</string>
+  <string name="account_failure_unexpected_body">Ada kesalahan. Coba lagi.</string>
+  <string name="account_settings_sign_in_title">Masuk ke Aptoide</string>
+  <string name="account_settings_sign_in_body">Tulis ulasan dan komentar dengan akun Anda.</string>
+  <string name="account_settings_sign_in_button">Masuk</string>
+  <string name="account_settings_email_sign_in_button">Masuk dengan email</string>
+  <string name="account_settings_title">Akun Aptoide</string>
+  <string name="account_settings_manage_title">Kelola akun</string>
+  <string name="account_settings_display_name_title">Nama tampilan</string>
+  <string name="account_settings_display_name_anonymous_body">Anonim</string>
+  <string name="account_settings_display_name_not_set_body">Belum diatur</string>
+  <string name="account_settings_delete_button">Hapus akun</string>
+  <string name="account_display_name_title">Pilih nama tampilan</string>
+  <string name="account_display_name_body">Nama ini ditampilkan bersama ulasan dan komentar Anda. Kosongkan untuk memposting secara anonim.</string>
+  <string name="account_display_name_label">Nama tampilan</string>
+  <string name="account_display_name_save_button">Simpan</string>
+  <string name="account_delete_title">Hapus akun</string>
+  <string name="account_delete_explain_title">Hapus akun Aptoide Anda?</string>
+  <string name="account_delete_explain_body">Dalam satu hari, ulasan Anda akan dihapus dan komentar Anda tidak lagi menampilkan nama Anda. Tindakan ini tidak dapat dibatalkan.</string>
+  <string name="account_delete_explain_wallet_body">Proses masuk Play &amp; Earn Anda dengan Google tidak terpengaruh.</string>
+  <string name="account_delete_send_code_button">Kirim kode ke email saya</string>
+  <string name="account_delete_code_body">Kami mengirimkan kode 6 digit ke email akun Anda. Masukkan kode itu untuk menghapus akun Anda secara permanen.</string>
+  <string name="account_delete_confirm_button">Hapus akun saya</string>
+  <string name="account_delete_done_message">Akun Anda telah dihapus.</string>
+  <string name="appview_about_title">Tentang game ini</string>
+  <string name="appview_about_read_more_button">Baca selengkapnya</string>
+  <string name="appview_about_show_less_button">Tampilkan lebih sedikit</string>
+  <string name="appview_reviews_title">Rating &amp; Ulasan</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="other">%1$s rating</item>
+  </plurals>
+  <string name="appview_reviews_none_body">Belum ada ulasan.</string>
+  <string name="appview_reviews_see_all_button">Lihat semua ulasan</string>
+  <string name="appview_review_anonymous">Anonim</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="other">%1$d bintang, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="other">%d dari 5 bintang</item>
+  </plurals>
+  <string name="appview_review_write_button">Tulis ulasan</string>
+  <string name="appview_review_own_title">Ulasan Anda</string>
+  <string name="appview_review_edit_button">Edit</string>
+  <string name="appview_review_delete_button">Hapus</string>
+  <string name="appview_review_delete_title">Hapus ulasan Anda?</string>
+  <string name="appview_review_delete_body">Rating dan tulisan Anda akan dihapus.</string>
+  <string name="appview_review_delete_failed_body">Ulasan Anda tidak dapat dihapus. Coba lagi.</string>
+  <string name="appview_review_form_title">Tulis ulasan</string>
+  <string name="appview_review_form_edit_title">Edit ulasan Anda</string>
+  <string name="appview_review_form_rating_label">Rating Anda (wajib)</string>
+  <string name="appview_review_form_body_label">Ulasan Anda (opsional)</string>
+  <string name="appview_review_form_body_hint">Beri tahu orang lain pendapat Anda</string>
+  <string name="appview_review_form_counter_talkback">%1$d dari %2$d karakter</string>
+  <string name="appview_review_form_send_button">Kirim</string>
+  <string name="appview_review_form_sent_message">Ulasan Anda telah dikirim.</string>
+  <string name="appview_review_form_load_failed_body">Kami tidak dapat memeriksa apakah Anda sudah menulis ulasan. Coba lagi.</string>
+  <string name="appview_review_form_failure_daily_limit_body">Anda telah mencapai batas ulasan hari ini. Coba lagi besok.</string>
   <string name="play_and_earn_earn_more_button">Hasilkan Lebih Banyak</string>
   <string name="play_and_earn_earn_title">Hasilkan %1$s</string>
   <string name="play_and_earn_exchange_almost_there">Anda hampir sampai!</string>

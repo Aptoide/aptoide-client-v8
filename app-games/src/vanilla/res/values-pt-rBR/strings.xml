@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Início</string>
   <string name="settings_send_feedback_body">Diga-nos o que achou do Aptoide!\n\u2022 Algum novo recurso que você gostaria de ver?\n\u2022 Como você acha que podemos melhorar?</string>
   <string name="settings_clear_cache_title">Limpar armazenamento do Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Por favor, vá em Configurações e conceda permissões ao <1>Aptoide</1> para instalar apps!]]></string>
@@ -8,6 +9,7 @@
   <string name="apkfy_install_body">Baixe seu jogo favorito e muito mais na Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">Você está usando o Aptoide para instalar %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Por que manter o Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Sem Aptoide? <1>Sem atualizações do Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Mantenha o Aptoide - receba atualizações em primeira mão e jogue antes de todo mundo.</string>
   <string name="bonus_page_body_2"><![CDATA[Você pode ganhar um bônus extra de <1>%s%%</1> usando um código promocional exclusivo do Aptoide em jogos específicos. Fique atento para as notificações!]]></string>
   <string name="update_aptoide_games_body">Atualize o Aptoide em sua versão mais recente para continuar aproveitando a melhor experiência de descoberta de jogos.</string>
@@ -19,4 +21,5 @@
   <string name="notifications_context_body">Avisaremos você sobre as últimas novidades e atualizações!</string>
   <string name="play_and_earn_rewards_paused_info_body">Cada jogo usa uma ferramenta de rastreamento para confirmar as instalações feitas pelo Aptoide. As recompensas desta campanha começam quando ela confirma a sua, geralmente poucos minutos depois de você abrir o jogo pela primeira vez.\n\nMantenha o jogo instalado e jogue normalmente. O que você fizer no jogo enquanto espera ainda conta quando sua instalação for confirmada.</string>
   <string name="play_and_earn_not_eligible_info_body">Cada jogo usa uma ferramenta de rastreamento para confirmar as instalações feitas pelo Aptoide e decide quais se qualificam. Instalações sinalizadas pelas verificações de segurança, por exemplo de emuladores ou ferramentas automatizadas, não contam para a campanha.\n\nOutros jogos do Play &amp; Earn ainda podem estar disponíveis para você.</string>
+  <string name="appview_about_title">Sobre este app</string>
 </resources>

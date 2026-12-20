@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Acasă</string>
   <string name="settings_send_feedback_body">Spune-ne părerea ta despre Aptoide!\n\u2022 Ai vrea să vezi o funcție nouă?\n\u2022 Ce ar trebui să facem ca să devenim mai buni?</string>
   <string name="settings_clear_cache_title">Eliberează spațiu de stocare Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Accesează Setări și acordă permisiunile pentru <1>Aptoide</1> pentru a instala aplicații!]]></string>
@@ -8,6 +9,7 @@
   <string name="apkfy_install_body">Descarcă-ți jocul preferat și multe altele în Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">Utilizați Aptoide pentru a instala %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">De ce să păstrați Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Nu ai Aptoide? <1>Nu ai actualizări Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Păstrați Aptoide - primiți actualizări în premieră, jucați în premieră.</string>
   <string name="bonus_page_body_2"><![CDATA[Poți obține un <1>bonus suplimentar de %s%%</1> utilizând un cod promoțional exclusiv Aptoide în anumite jocuri. Fii pe fază și vei fi anunțat!]]></string>
   <string name="update_aptoide_games_body">Actualizează Aptoide la cea mai recentă versiune pentru a te bucura în continuare de cea mai bună experiență de joc.</string>
@@ -19,4 +21,5 @@
   <string name="notifications_context_body">Te vom ține la curent cu cele mai noi știri și actualizări!</string>
   <string name="play_and_earn_rewards_paused_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide. Recompensele acestei campanii încep după ce îți confirmă instalarea, de obicei la câteva minute după prima deschidere a jocului.\n\nPăstrează jocul instalat și joacă normal. Ce faci în joc cât aștepți contează după ce instalarea ta este confirmată.</string>
   <string name="play_and_earn_not_eligible_info_body">Fiecare joc folosește un instrument de urmărire pentru a confirma instalările făcute prin Aptoide și decide care sunt eligibile. Instalările semnalate de verificările sale de securitate, de exemplu de pe emulatoare sau instrumente automatizate, nu contează pentru campanie.\n\nAlte jocuri Play &amp; Earn pot fi în continuare disponibile pentru tine.</string>
+  <string name="appview_about_title">Despre această aplicație</string>
 </resources>

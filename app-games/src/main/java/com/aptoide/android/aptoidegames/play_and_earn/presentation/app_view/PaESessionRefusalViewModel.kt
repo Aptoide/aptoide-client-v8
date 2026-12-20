@@ -85,6 +85,11 @@ class PaESessionRefusalViewModel(
   val uiState: StateFlow<PaERefusalMessage?> = paESessionRefusals.observe(packageName)
     .map { it?.toMessage() }
     .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+  /** The same refusal's code, for the analytics (AND-1000). */
+  val code: StateFlow<PaERefusalCode?> = paESessionRefusals.observe(packageName)
+    .map { it?.code }
+    .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 }
 
 @HiltViewModel
@@ -96,21 +101,36 @@ class PaESessionRefusalsProvider @Inject constructor(
 fun rememberPaESessionRefusal(packageName: String): PaERefusalMessage? = runPreviewable(
   preview = { null },
   real = {
-    val provider = hiltViewModel<PaESessionRefusalsProvider>()
-    val vm: PaESessionRefusalViewModel = viewModel(
-      viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
-      key = "paeSessionRefusal/$packageName",
-      factory = object : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-          @Suppress("UNCHECKED_CAST")
-          return PaESessionRefusalViewModel(
-            packageName = packageName,
-            paESessionRefusals = provider.paESessionRefusals,
-          ) as T
-        }
-      }
-    )
-    val uiState by vm.uiState.collectAsState()
+    val uiState by paESessionRefusalViewModel(packageName).uiState.collectAsState()
     uiState
   }
 )
+
+/** The code of [packageName]'s session refusal, for the analytics (AND-1000). */
+@Composable
+fun rememberPaESessionRefusalCode(packageName: String): PaERefusalCode? = runPreviewable(
+  preview = { null },
+  real = {
+    val code by paESessionRefusalViewModel(packageName).code.collectAsState()
+    code
+  }
+)
+
+@Composable
+private fun paESessionRefusalViewModel(packageName: String): PaESessionRefusalViewModel {
+  val provider = hiltViewModel<PaESessionRefusalsProvider>()
+  val vm: PaESessionRefusalViewModel = viewModel(
+    viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner,
+    key = "paeSessionRefusal/$packageName",
+    factory = object : ViewModelProvider.Factory {
+      override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        @Suppress("UNCHECKED_CAST")
+        return PaESessionRefusalViewModel(
+          packageName = packageName,
+          paESessionRefusals = provider.paESessionRefusals,
+        ) as T
+      }
+    }
+  )
+  return vm
+}

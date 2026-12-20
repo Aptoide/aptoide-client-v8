@@ -43,8 +43,9 @@ import com.aptoide.android.aptoidegames.gamesfeed.repository.GamesFeedItemType
 import com.aptoide.android.aptoidegames.home.LoadingView
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
+import java.net.URLEncoder
 
-private const val gamesFeedScreenRoute = "gamesFeed"
+internal const val gamesFeedScreenRoute = "gamesFeed"
 private const val PACKAGE_NAME_ARG = "package_name"
 
 private val gamesFeedArguments = listOf(
@@ -68,7 +69,14 @@ fun gamesFeedScreen() = ScreenData.withAnalytics(
   GamesFeedView(prioritizedPackageName = packageName)
 }
 
-fun buildGamesFeedRoute() = gamesFeedScreenRoute
+/** The games feed, with the game of [packageName] first when one is named. */
+fun buildGamesFeedRoute(packageName: String? = null): String =
+  if (packageName == null) {
+    gamesFeedScreenRoute
+  } else {
+    // The name comes from a push message: encoded, it stays the one parameter it is
+    "$gamesFeedScreenRoute?$PACKAGE_NAME_ARG=${URLEncoder.encode(packageName, "UTF-8")}"
+  }
 
 @Composable
 fun GamesFeedView(

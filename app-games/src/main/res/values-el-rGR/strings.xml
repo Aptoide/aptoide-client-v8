@@ -42,6 +42,7 @@
   <string name="notifications_context_body">Θα σας ενημερώσουμε για τις τελευταίες τάσεις στον κόσμο των παιχνιδιών!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Επιλογές</string>
+  <string name="toolbar_logo_talkback">Αρχική</string>
   <string name="app_view_image_description_body">Εικόνα του %1$s</string>
   <string name="app_view_screenshot_number">Στιγμιότυπο οθόνης %1$s</string>
   <string name="app_view_icon_description_body">Εικονίδιο του %1$s</string>
@@ -104,6 +105,25 @@
   <string name="trusted_badge">Αξιόπιστος</string>
   <string name="official_game_badge">Επίσημο Παιχνίδι</string>
   <string name="editorial_card_views_short">%s προβολές</string>
+  <string name="editorial_kind_app_of_the_week">Εφαρμογή της εβδομάδας</string>
+  <string name="editorial_kind_game_of_the_week">Παιχνίδι της εβδομάδας</string>
+  <string name="editorial_kind_collection">Συλλογή</string>
+  <string name="editorial_kind_news">Νέα</string>
+  <string name="editorial_kind_new_app">Νέα εφαρμογή</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d σχόλιο</item>
+    <item quantity="other">%d σχόλια</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">Ανώνυμος</string>
+  <string name="editorial_comment_edited">τροποποιήθηκε</string>
+  <string name="editorial_comments_first_title">Γράψτε το πρώτο σχόλιο</string>
+  <string name="editorial_comment_sign_in_button">Συνδεθείτε για να σχολιάσετε</string>
+  <string name="editorial_comment_box_label">Το σχόλιό σας</string>
+  <string name="editorial_comment_box_hint">Γράψτε ένα σχόλιο</string>
+  <string name="editorial_comment_box_counter_talkback">%1$d από %2$d χαρακτήρες</string>
+  <string name="editorial_comment_box_send_button">Αποστολή</string>
+  <string name="editorial_comment_box_sent_message">Το σχόλιό σας δημοσιεύτηκε.</string>
+  <string name="editorial_comment_failure_daily_limit_body">Φτάσατε το σημερινό όριο σχολίων. Δοκιμάστε ξανά αύριο.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">Δεν υπάρχει Χώρος</string>
   <string name="out_of_space_body">Χρειάζονται %s για να συνεχιστεί η εγκατάσταση.</string>
@@ -114,6 +134,7 @@
   <string name="appview_status_installed_talkback">Εγκαταστάθηκε</string>
   <string name="appview_status_failed_talkback">Απέτυχε</string>
   <string name="appview_action_cancel_talkback">Ακύρωση</string>
+  <string name="appview_related_apps_title">Παρόμοια παιχνίδια</string>
   <string name="appview_installer_talkback">Πρόγραμμα εγκατάστασης %1$s.</string>
   <string name="appview_action_double_tap_talkback">Πατήστε δυο φορές για %1$s</string>
   <!-- Search -->
@@ -159,7 +180,7 @@
   <string name="apkfy_aptoide_games_advantage_safety">Ασφαλή και επαληθευμένα APK</string>
   <string name="apkfy_aptoide_games_advantage_no_login">Δεν απαιτείται σύνδεση</string>
   <!-- APKFY full screen Roblox-->
-  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Δεν υπάρχουν παιχνίδια Aptoide; <1>Δεν υπάρχουν ενημερώσεις Roblox.</1>]]></string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Χωρίς Aptoide Games; <1>Χωρίς ενημερώσεις Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Κρατήστε το Aptoide Games - λάβετε πρώτοι τις ενημερώσεις, παίξτε πρώτοι.</string>
   <string name="apkfy_aptoide_games_advantage_space_roblox">Μόνο 10 MB. Δεν θα το καταλάβετε καν.</string>
   <string name="iap_appc_title" comment="pay_with_the_app_coins_wallet">Πληρώστε με το Aptoide Wallet</string>
@@ -260,7 +281,7 @@
   <string name="bonus_page_title_1">Ένα Bonus σε Κάθε Αγορά</string>
   <string name="bonus_page_body_1">Αναζητήστε τα παιχνίδια που έχουν επισημανθεί με %1$s, εγκαταστήστε το Aptoide Wallet και αποκτήστε έως και %2$s%% bonus σε όλες τις αγορές. Στη συνέχεια, μπορείτε να χρησιμοποιήσετε αυτό το bonus για τις επόμενες αγορές σας στα αγαπημένα σας παιχνίδια!</string>
   <string name="bonus_page_title_2">Θέλετε κι Άλλα;</string>
-  <string name="bonus_page_body_2"><![CDATA[Μπορείτε να αποκτήσετε ένα επιπλέον <1>%sbonus </1> χρησιμοποιώντας έναν αποκλειστικό κωδικό προσφοράς του Aptoide Games σε συγκεκριμένα παιχνίδια. Μείνετε συντονισμένοι και θα ειδοποιηθείτε!]]></string>
+  <string name="bonus_page_body_2"><![CDATA[Μπορείτε να αποκτήσετε ένα επιπλέον <1>%s%% bonus</1> χρησιμοποιώντας έναν αποκλειστικό κωδικό προσφοράς του Aptoide Games σε συγκεκριμένα παιχνίδια. Μείνετε συντονισμένοι και θα ειδοποιηθείτε!]]></string>
   <!-- Promo Code -->
   <string name="promo_code_install_wallet_banner_title">Έως %s%% Bonus σε κάθε Αγορά</string>
   <string name="promo_code_install_wallet_banner_body">Χρησιμοποιήστε το Aptoide Wallet για να κάνετε τις αγορές σας εντός της εφαρμογής και να λάβετε μια ανταμοιβή.</string>
@@ -308,7 +329,7 @@
   <string name="genai_history_body">Ιστορικό GameGenie</string>
   <string name="genai_new_chat_button">Νέα συνομιλία</string>
   <string name="gamegenie_companion_play">Παιχνίδι</string>
-  <string name="gamegenie_companion_play_smarter">Ή παίξτε πιο έξυπνα χρησιμοποιώντας το overlay του GameGenie μέσα στο παιχνίδι.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[Ή παίξτε πιο έξυπνα χρησιμοποιώντας το <1>overlay μέσα στο παιχνίδι</1> του GameGenie.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Ενεργοποιήστε <1>την άδεια επικάλυψης</1> και αφήστε το GameGenie να σας οδηγήσει στη νίκη!]]></string>
   <string name="gamegenie_overlay_permission_accept">Ας το κάνουμε!</string>
   <string name="gamegenie_overlay_tooltip">Παίξτε με επικάλυψη εντός παιχνιδιού</string>
@@ -404,7 +425,7 @@
   <string name="play_and_earn_your_level_title">Το επίπεδό σας</string>
   <string name="play_and_earn_your_units_title">Οι μονάδες σας</string>
   <string name="play_and_earn_units_limit_body"><![CDATA[<1>%1$d</1>/100]]></string>
-  <string name="play_and_earn_aptoide_balance_title">Aptoide Ισορροπία</string>
+  <string name="play_and_earn_aptoide_balance_title">Υπόλοιπο Aptoide</string>
   <string name="play_and_earn_earn_rewards_by_playing_body">Κερδίστε ανταμοιβές παίζοντας νέα παιχνίδια!</string>
   <string name="play_and_earn_earning_now_title">Κερδίστε τώρα</string>
   <string name="play_and_earn_missions_title">Αποστολές</string>
@@ -422,20 +443,20 @@
   <string name="play_and_earn_notification_status_body">Θα λάβετε ειδοποίηση όταν το παιχνίδι επιβεβαιώσει μια αποστολή.</string>
   <string name="play_and_earn_mission_completed_notification_body">Κερδίσατε %1$d UT σε %2$s</string>
   <string name="settings_play_and_earn_tracking">Παρακολούθηση Play &amp; Earn</string>
-  <string name="settings_play_and_earn_tracking_description">Η Aptoide χρησιμοποιεί αυτή τη ρύθμιση για να μετρά τη δραστηριότητά σας στην εφαρμογή και να σας αποδίδει χρόνο παιχνιδιού και επιτεύγματα. Αν απενεργοποιηθεί, οι ανταμοιβές δεν θα παρακολουθούνται μέχρι να ανοίξετε ξανά ένα παιχνίδι μέσω της Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">Το Aptoide μετρά τη δραστηριότητά σας μέσα στις εφαρμογές για να σας πιστώνει τον χρόνο παιχνιδιού. Όταν είναι απενεργοποιημένο, το παιχνίδι μέσω του Aptoide καταγράφει μόνο τις αποστολές που επιβεβαιώνει το ίδιο το παιχνίδι.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Επιτυχία! Το ταξίδι σας προς τις ανταμοιβές ξεκινά τώρα 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Η απόκτηση εσόδων εκτός του καταστήματος της Google είναι δύσκολη. Χορηγήστε αυτές τις άδειες, ώστε να μπορούμε να <1>επαληθεύσουμε το παιχνίδι</1> και <2>να στείλουμε ανταμοιβές στο πορτοφόλι σας</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Ξεκλειδώστε μερικές ρυθμίσεις του Android και οι ανταμοιβές σας αρχίζουν να έρχονται.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Επιτρέψτε περιορισμένες ρυθμίσεις</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Η Google κρύβει το κουμπί. Στην επόμενη οθόνη:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Το Android το κρύβει πίσω από ένα μενού. Θα σας πάμε κατευθείαν εκεί.</string>
   <string name="play_and_earn_permissions_settings_path">Ρυθμίσεις → Εφαρμογές → Aptoide Games → ⋮ → Να επιτρέπονται οι περιορισμένες ρυθμίσεις</string>
   <string name="play_and_earn_permissions_screenshot_description">Στιγμιότυπο οθόνης που δείχνει τη θέση των περιορισμένων ρυθμίσεων</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Τελικές άδειες</string>
-  <string name="play_and_earn_permissions_display_over_apps">Επιτρέψτε την «Εμφάνιση πάνω από άλλες εφαρμογές»</string>
-  <string name="play_and_earn_permissions_display_description">Δείτε τις ανταμοιβές σας να αυξάνονται σε πραγματικό χρόνο χωρίς να διακόψετε το παιχνίδι σας.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Επιτρέψτε τα «Δεδομένα χρήσης εφαρμογών»</string>
-  <string name="play_and_earn_permissions_usage_description">Αυτό αποδεικνύει ότι παίζετε, ώστε να μπορέσουμε να ξεκλειδώσουμε την πληρωμή σας.</string>
-  <string name="play_and_earn_permissions_go_button">Πάμε!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">Χορηγήστε τις τελικές άδειες</string>
+  <string name="play_and_earn_permissions_display_over_apps">Εμφάνιση ανταμοιβών πάνω από το παιχνίδι σας</string>
+  <string name="play_and_earn_permissions_display_description">Δείτε τις ανταμοιβές σας να αυξάνονται σε πραγματικό χρόνο, χωρίς να βγείτε από το παιχνίδι σας.</string>
+  <string name="play_and_earn_permissions_app_usage_data">Παρακολούθηση του χρόνου παιχνιδιού σας</string>
+  <string name="play_and_earn_permissions_usage_description">Μας επιτρέπει να μετράμε τις συνεδρίες σας, ώστε οι ανταμοιβές να φτάνουν στο σωστό πορτοφόλι.</string>
+  <string name="play_and_earn_permissions_go_button">Ενεργοποίηση &amp; έναρξη κερδών</string>
   <string name="play_and_earn_permissions_trusted_app">Αξιόπιστη εφαρμογή</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Οι ανταμοιβές έχουν τεθεί σε παύση ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">Δεν μπορούμε να μετρήσουμε ακόμα τον χρόνο παιχνιδιού σας. Ενεργοποιήστε αυτή τη ρύθμιση για να αρχίσετε να κερδίζετε.</string>
@@ -464,11 +485,98 @@
   <string name="promotional_bonus_up_to">Έως</string>
   <string name="promotional_bonus_label">Bonus</string>
   <string name="appview_auto_open_when_ready">Αυτόματο άνοιγμα όταν είναι έτοιμο</string>
+  <string name="appview_unavailable_removed_title">Αυτή η εφαρμογή δεν είναι πλέον διαθέσιμη</string>
+  <string name="appview_unavailable_country_title">Αυτή η εφαρμογή δεν είναι διαθέσιμη στη χώρα σας</string>
+  <string name="appview_unavailable_age_title">Αυτή η εφαρμογή είναι για ηλικίες %1$d ετών και άνω</string>
+  <string name="appview_unavailable_age_unknown_title">Αυτή η εφαρμογή έχει περιορισμό ηλικίας</string>
+  <string name="appview_unavailable_not_found_title">Δεν βρήκαμε αυτή την εφαρμογή</string>
   <string name="play_and_earn_collect_button">Πατήστε για συλλογή</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Ίσως αργότερα</string>
   <string name="play_and_earn_earn_amount_badge">Κερδίστε %1$s</string>
+  <string name="account_sign_in_title">Σύνδεση</string>
+  <string name="account_sign_in_play_and_earn_body">Συνδεθείτε για να γράφετε κριτικές και σχόλια ή για να κερδίζετε ανταμοιβές με το Play &amp; Earn.</string>
+  <string name="account_sign_in_email_button">Συνέχεια με email</string>
+  <string name="account_sign_in_google_talkback">Σύνδεση με Google</string>
+  <string name="account_sign_in_google_body">Η σύνδεση με Google αφορά τις ανταμοιβές του Play &amp; Earn.</string>
+  <string name="account_sign_in_email_title">Ποιο είναι το email σας;</string>
+  <string name="account_sign_in_email_body">Θα σας στείλουμε με email έναν 6ψήφιο κωδικό για να συνδεθείτε. Δεν χρειάζεται κωδικός πρόσβασης.</string>
+  <string name="account_sign_in_email_label">Email</string>
+  <string name="account_sign_in_email_send_button">Αποστολή κωδικού</string>
+  <string name="account_sign_in_legal_body">Συνεχίζοντας, αποδέχεστε τα εξής: %1$s και %2$s.</string>
+  <string name="account_sign_in_code_title">Εισαγάγετε τον κωδικό</string>
+  <string name="account_sign_in_code_body">Στείλαμε έναν 6ψήφιο κωδικό στο %1$s. Λήγει σε 10 λεπτά.</string>
+  <string name="account_sign_in_code_label">Κωδικός</string>
+  <string name="account_sign_in_code_confirm_button">Σύνδεση</string>
+  <string name="account_sign_in_code_resend_button">Αποστολή νέου κωδικού</string>
+  <string name="account_sign_in_code_resend_wait_body">Αποστολή νέου κωδικού σε %1$d δ.</string>
+  <string name="account_sign_in_code_change_email_button">Χρήση άλλου email</string>
+  <string name="account_failure_invalid_email_body">Αυτή δεν φαίνεται να είναι έγκυρη διεύθυνση email.</string>
+  <string name="account_failure_too_many_requests_body">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.</string>
+  <string name="account_failure_delivery_failed_body">Δεν μπορέσαμε να στείλουμε τον κωδικό. Δοκιμάστε ξανά.</string>
+  <string name="account_failure_wrong_code_body">Ο κωδικός είναι λάθος ή έχει λήξει.</string>
+  <string name="account_failure_no_connection_body">Δεν υπάρχει σύνδεση. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
+  <string name="account_failure_signed_out_body">Η συνεδρία σας έληξε. Συνδεθείτε ξανά.</string>
+  <string name="account_failure_unexpected_body">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
+  <string name="account_settings_sign_in_title">Σύνδεση στο Aptoide</string>
+  <string name="account_settings_sign_in_body">Γράψτε κριτικές και σχόλια με τον λογαριασμό σας.</string>
+  <string name="account_settings_sign_in_button">Σύνδεση</string>
+  <string name="account_settings_email_sign_in_button">Σύνδεση με email</string>
+  <string name="account_settings_title">Λογαριασμός Aptoide</string>
+  <string name="account_settings_manage_title">Διαχείριση λογαριασμού</string>
+  <string name="account_settings_display_name_title">Εμφανιζόμενο όνομα</string>
+  <string name="account_settings_display_name_anonymous_body">Ανώνυμος</string>
+  <string name="account_settings_display_name_not_set_body">Δεν έχει οριστεί</string>
+  <string name="account_settings_delete_button">Διαγραφή λογαριασμού</string>
+  <string name="account_display_name_title">Επιλέξτε εμφανιζόμενο όνομα</string>
+  <string name="account_display_name_body">Εμφανίζεται μαζί με τις κριτικές και τα σχόλιά σας. Αφήστε το κενό για να δημοσιεύετε ανώνυμα.</string>
+  <string name="account_display_name_label">Εμφανιζόμενο όνομα</string>
+  <string name="account_display_name_save_button">Αποθήκευση</string>
+  <string name="account_delete_title">Διαγραφή λογαριασμού</string>
+  <string name="account_delete_explain_title">Διαγραφή του λογαριασμού σας Aptoide;</string>
+  <string name="account_delete_explain_body">Μέσα σε μία ημέρα, οι κριτικές σας θα αφαιρεθούν και τα σχόλιά σας δεν θα εμφανίζουν πλέον το όνομά σας. Αυτή η ενέργεια δεν αναιρείται.</string>
+  <string name="account_delete_explain_wallet_body">Η σύνδεσή σας στο Play &amp; Earn με Google δεν επηρεάζεται.</string>
+  <string name="account_delete_send_code_button">Στείλτε μου κωδικό με email</string>
+  <string name="account_delete_code_body">Στείλαμε έναν 6ψήφιο κωδικό στο email του λογαριασμού σας. Εισαγάγετέ τον για να διαγράψετε οριστικά τον λογαριασμό σας.</string>
+  <string name="account_delete_confirm_button">Διαγραφή του λογαριασμού μου</string>
+  <string name="account_delete_done_message">Ο λογαριασμός σας διαγράφηκε.</string>
+  <string name="appview_about_title">Σχετικά με αυτό το παιχνίδι</string>
+  <string name="appview_about_read_more_button">Διαβάστε περισσότερα</string>
+  <string name="appview_about_show_less_button">Εμφάνιση λιγότερων</string>
+  <string name="appview_reviews_title">Βαθμολογίες και κριτικές</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s βαθμολογία</item>
+    <item quantity="other">%1$s βαθμολογίες</item>
+  </plurals>
+  <string name="appview_reviews_none_body">Δεν υπάρχουν ακόμη κριτικές.</string>
+  <string name="appview_reviews_see_all_button">Δείτε όλες τις κριτικές</string>
+  <string name="appview_review_anonymous">Ανώνυμος</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d αστέρι, %2$d%%</item>
+    <item quantity="other">%1$d αστέρια, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">%d αστέρι στα 5</item>
+    <item quantity="other">%d αστέρια στα 5</item>
+  </plurals>
+  <string name="appview_review_write_button">Γράψτε μια κριτική</string>
+  <string name="appview_review_own_title">Η κριτική σας</string>
+  <string name="appview_review_edit_button">Επεξεργασία</string>
+  <string name="appview_review_delete_button">Διαγραφή</string>
+  <string name="appview_review_delete_title">Διαγραφή της κριτικής σας;</string>
+  <string name="appview_review_delete_body">Η βαθμολογία σας και όσα γράψατε θα αφαιρεθούν.</string>
+  <string name="appview_review_delete_failed_body">Δεν ήταν δυνατή η διαγραφή της κριτικής σας. Δοκιμάστε ξανά.</string>
+  <string name="appview_review_form_title">Γράψτε μια κριτική</string>
+  <string name="appview_review_form_edit_title">Επεξεργασία της κριτικής σας</string>
+  <string name="appview_review_form_rating_label">Η βαθμολογία σας (υποχρεωτική)</string>
+  <string name="appview_review_form_body_label">Η κριτική σας (προαιρετική)</string>
+  <string name="appview_review_form_body_hint">Πείτε στους άλλους τη γνώμη σας</string>
+  <string name="appview_review_form_counter_talkback">%1$d από %2$d χαρακτήρες</string>
+  <string name="appview_review_form_send_button">Αποστολή</string>
+  <string name="appview_review_form_sent_message">Η κριτική σας στάλθηκε.</string>
+  <string name="appview_review_form_load_failed_body">Δεν μπορέσαμε να ελέγξουμε αν έχετε ήδη γράψει κριτική. Δοκιμάστε ξανά.</string>
+  <string name="appview_review_form_failure_daily_limit_body">Φτάσατε το σημερινό όριο κριτικών. Δοκιμάστε ξανά αύριο.</string>
   <string name="play_and_earn_earn_more_button">Κερδίστε περισσότερα</string>
   <string name="play_and_earn_earn_title">Κερδίστε %1$s</string>
   <string name="play_and_earn_exchange_almost_there">Σχεδόν έφτασες!</string>

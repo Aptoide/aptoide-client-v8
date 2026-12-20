@@ -12,6 +12,7 @@ import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
@@ -45,6 +46,7 @@ class GoogleSignInViewModel @Inject constructor(
   private val paESessionRefusals: PaESessionRefusals,
   private val pendingRedeems: PaEPendingRedeems,
   private val pendingInstalls: PaEPendingInstalls,
+  private val installFacts: PaEInstallFacts,
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
   private val integrityDays: PaEIntegrityDays,
@@ -192,6 +194,8 @@ class GoogleSignInViewModel @Inject constructor(
 
   private suspend fun forgetPendingInstalls() {
     runCatchingAndRecord(exceptionHandler) { pendingInstalls.clearAll() }
+    // AND-1000: nor does what the analytics kept of them, the wallet address included.
+    runCatchingAndRecord(exceptionHandler) { installFacts.clearAll() }
   }
 
   private fun generateSecureRandomNonce(byteLength: Int = 32): String {

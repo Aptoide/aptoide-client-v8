@@ -15,6 +15,15 @@ internal class OpenApiLensTest {
 
   private val config = LensConfig(pathPrefix = "/api/v1/", operationIdMarker = "_api_v1_")
 
+  /** A service of accounts: a route of keys nobody calls, a two-typed answer, a bearer. */
+  private val account = LensConfig(
+    pathPrefix = "/",
+    operationIdMarker = "_user_",
+    droppedPaths = setOf("/.well-known/keys.json"),
+    responseUnions = mapOf("POST /user/authorize" to "SignInAnswer"),
+    bearerSchemes = mapOf("HTTPBearer" to "authorization"),
+  )
+
   @Test
   fun `A route gets a short name and the tag of its resource`() {
     val spec = lensed()
@@ -23,6 +32,22 @@ internal class OpenApiLensTest {
     assertEquals(listOf("things"), spec.at("paths", "/api/v1/things", "get", "tags"))
     assertEquals("put_thing", spec.at("paths", "/api/v1/things/{id}", "put", "operationId"))
     assertEquals(listOf("things"), spec.at("paths", "/api/v1/things/{id}", "put", "tags"))
+  }
+
+  @Test
+  fun `A route named after its own resource keeps its whole name`() {
+    // A service at the root of its host: the resource is all there is to mark where the
+    // route starts, and it is also in the name of the operation that lists it
+    val rooted = SPEC.replace("/api/v1/", "/").replace("_api_v1_things", "_things")
+    val spec = lensed(
+      rooted,
+      config = unionsMapped(LensConfig(pathPrefix = "/", operationIdMarker = "_things")),
+    )
+
+    assertEquals("list_things", spec.at("paths", "/things", "get", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/things", "get", "tags"))
+    assertEquals("put_thing", spec.at("paths", "/things/{id}", "put", "operationId"))
+    assertEquals(listOf("things"), spec.at("paths", "/things/{id}", "put", "tags"))
   }
 
   @Test
@@ -293,9 +318,168 @@ internal class OpenApiLensTest {
     assertTrue(spec.map("components", "schemas", "ThingRequest", "properties").containsKey("sorts"))
   }
 
+  @Test
+  fun `A dropped path leaves the spec, with the schemas only it used`() {
+    val spec = lensed(ACCOUNT_SPEC, account)
+
+    assertFalse(spec.map("paths").containsKey("/.well-known/keys.json"))
+    assertFalse(spec.schemas().containsKey("KeySet"))
+    assertFalse(spec.schemas().containsKey("Key"))
+    assertTrue(spec.schemas().containsKey("Profile"), "what another route answers stays")
+  }
+
+  @Test
+  fun `A dropped path is never named, so its operation id may lack the marker`() {
+    // Without the drop, the route of the keys stops the build: its id has no `_user_`
+    val failure = fails(ACCOUNT_SPEC, account.with(droppedPaths = emptySet()))
+
+    assertTrue(failure.contains("does not contain '_user_'"), failure)
+  }
+
+  @Test
+  fun `A dropped path the spec does not have stops the build`() {
+    val failure = fails(ACCOUNT_SPEC, account.with(droppedPaths = setOf("/nowhere")))
+
+    assertTrue(failure.contains("Dropped path /nowhere is not in the spec"), failure)
+  }
+
+  @Test
+  fun `An answer that is one of several types becomes a reference to its hand-written type`() {
+    val spec = lensed(ACCOUNT_SPEC, account)
+
+    assertEquals(
+      mapOf("\$ref" to "#/components/schemas/SignInAnswer"),
+      spec.at(
+        "paths", "/user/authorize", "post", "responses", "200", "content", "application/json",
+        "schema",
+      ),
+    )
+    assertTrue(spec.schemas().containsKey("SignInAnswer"))
+    assertTrue(spec.schemas().containsKey("CodeAnswer"), "the members are still generated")
+    assertTrue(spec.schemas().containsKey("TokenAnswer"), "the members are still generated")
+  }
+
+  @Test
+  fun `An answer of several types nobody mapped stops the build, saying where it is`() {
+    val failure = fails(ACCOUNT_SPEC, account.with(responseUnions = emptyMap()))
+
+    assertTrue(failure.contains("/paths//user/authorize/post/responses/200"), failure)
+    assertTrue(failure.contains("anyOf"), failure)
+  }
+
+  @Test
+  fun `An answer mapping for a route the spec lacks, or an answer of one type, stops the build`() {
+    val noRoute = fails(
+      ACCOUNT_SPEC,
+      account.with(responseUnions = account.responseUnions + ("GET /user/nobody" to "Nobody")),
+    )
+    val oneType = fails(
+      ACCOUNT_SPEC,
+      account.with(responseUnions = account.responseUnions + ("GET /user/me" to "Me")),
+    )
+
+    assertTrue(noRoute.contains("no GET /user/nobody in the spec"), noRoute)
+    assertTrue(oneType.contains("GET /user/me does not answer one of several types"), oneType)
+  }
+
+  @Test
+  fun `A bearer requirement becomes a required authorization header, on that route alone`() {
+    val spec = lensed(ACCOUNT_SPEC, account)
+
+    assertEquals(
+      mapOf(
+        "name" to "authorization",
+        "in" to "header",
+        "required" to true,
+        "schema" to mapOf("type" to "string"),
+      ),
+      spec.parameter("/user/me", "authorization"),
+    )
+    assertFalse(spec.map("paths", "/user/me", "get").containsKey("security"))
+    assertFalse(spec.map("components").containsKey("securitySchemes"))
+    val open = spec.list("paths", "/user/authorize", "post", "parameters")
+      .map { (it as Map<*, *>)["name"] }
+    assertEquals(listOf("type"), open)
+  }
+
+  @Test
+  fun `A bearer mapping for a scheme the spec lacks, or that no route asks for, stops the build`() {
+    val noScheme = fails(
+      ACCOUNT_SPEC,
+      account.with(bearerSchemes = account.bearerSchemes + ("Other" to "authorization")),
+    )
+    val unused = fails(
+      ACCOUNT_SPEC.replace(""","security":[{"HTTPBearer":[]}]""", ""),
+      account,
+    )
+
+    assertTrue(noScheme.contains("Bearer scheme Other is not in the spec"), noScheme)
+    assertTrue(unused.contains("No route asks for the bearer scheme HTTPBearer"), unused)
+  }
+
+  @Test
+  fun `A route that declares the header itself stops the build`() {
+    val failure = fails(
+      ACCOUNT_SPEC.replace(
+        """"operationId":"get_me_user_me_get",""",
+        """"operationId":"get_me_user_me_get","parameters":[{"name":"Authorization","in":"header","required":false,"schema":{"type":"string"}}],""",
+      ),
+      account,
+    )
+
+    assertTrue(failure.contains("GET /user/me already declares the header 'authorization'"), failure)
+  }
+
+  @Test
+  fun `A security requirement nobody mapped stops the build`() {
+    val failure = fails(ACCOUNT_SPEC, account.with(bearerSchemes = emptyMap()))
+
+    assertTrue(failure.contains("GET /user/me asks for HTTPBearer"), failure)
+  }
+
+  @Test
+  fun `Security asked of every route at once stops the build`() {
+    val everywhere = ACCOUNT_SPEC.replaceFirst(
+      """{"openapi":"3.1.0",""",
+      """{"openapi":"3.1.0","security":[{"HTTPBearer":[]}],""",
+    )
+
+    val failure = fails(everywhere, account)
+
+    assertTrue(failure.contains("asks for security on every route"), failure)
+  }
+
+  @Test
+  fun `An answer that is one of several types is read whichever way the spec says so`() {
+    val oneOf = ACCOUNT_SPEC.replace(""""anyOf":[{""", """"oneOf":[{""")
+    check(oneOf != ACCOUNT_SPEC) { "the spec of the test no longer says anyOf" }
+
+    val spec = lensed(oneOf, account)
+
+    assertEquals(
+      mapOf("\$ref" to "#/components/schemas/SignInAnswer"),
+      spec.at(
+        "paths", "/user/authorize", "post", "responses", "200", "content", "application/json",
+        "schema",
+      ),
+    )
+  }
+
+  @Test
+  fun `An answer named as a type the spec already has stops the build`() {
+    val failure = fails(
+      ACCOUNT_SPEC,
+      account.with(responseUnions = mapOf("POST /user/authorize" to "Profile")),
+    )
+
+    assertTrue(failure.contains("already has a type called Profile"), failure)
+  }
+
   // --- helpers ---
 
-  private fun unionsMapped(extra: Map<String, String> = emptyMap()) =
+  private fun unionsMapped(extra: Map<String, String> = emptyMap()) = unionsMapped(config, extra)
+
+  private fun unionsMapped(config: LensConfig, extra: Map<String, String> = emptyMap()) =
     config.with(unions = mapOf("Thing.shape" to "Shape", "Thing.shapes" to "Shape") + extra)
 
   private fun LensConfig.with(
@@ -303,6 +487,9 @@ internal class OpenApiLensTest {
     int64Properties: Set<String> = this.int64Properties,
     undeclaredQueryParameters: Map<String, List<String>> = this.undeclaredQueryParameters,
     droppedHeaders: Set<String> = this.droppedHeaders,
+    droppedPaths: Set<String> = this.droppedPaths,
+    responseUnions: Map<String, String> = this.responseUnions,
+    bearerSchemes: Map<String, String> = this.bearerSchemes,
   ) = LensConfig(
     pathPrefix = pathPrefix,
     operationIdMarker = operationIdMarker,
@@ -310,6 +497,9 @@ internal class OpenApiLensTest {
     int64Properties = int64Properties,
     undeclaredQueryParameters = undeclaredQueryParameters,
     droppedHeaders = droppedHeaders,
+    droppedPaths = droppedPaths,
+    responseUnions = responseUnions,
+    bearerSchemes = bearerSchemes,
   )
 
   /** The spec after the pre-pass. Unions are mapped unless the test is about them. */
@@ -394,6 +584,35 @@ internal class OpenApiLensTest {
         "HTTPValidationError":{"type":"object","properties":{"detail":{"type":"array","items":{"${'$'}ref":"#/components/schemas/ValidationError"}}}},
         "ValidationError":{"type":"object","properties":{"loc":{"type":"array","items":{"anyOf":[{"type":"string"},{"type":"integer"}]}}}}
       }}}
+    """.trimIndent()
+
+    private val ACCOUNT_SPEC = """
+      {"openapi":"3.1.0","paths":{
+        "/user/authorize":{"post":{
+          "operationId":"authorize_user_authorize_post",
+          "parameters":[{"name":"type","in":"query","required":true,"schema":{"type":"string"}}],
+          "requestBody":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/Credentials"}}}},
+          "responses":{"200":{"content":{"application/json":{"schema":{"anyOf":[{"${'$'}ref":"#/components/schemas/CodeAnswer"},{"${'$'}ref":"#/components/schemas/TokenAnswer"}],"title":"Response Authorize"}}}}}
+        }},
+        "/user/me":{"get":{
+          "operationId":"get_me_user_me_get",
+          "responses":{
+            "200":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/Profile"}}}},
+            "401":{"description":"Missing, invalid, or expired Bearer token"}
+          },"security":[{"HTTPBearer":[]}]
+        }},
+        "/.well-known/keys.json":{"get":{
+          "operationId":"_keys__well_known_keys_json_get",
+          "responses":{"200":{"content":{"application/json":{"schema":{"${'$'}ref":"#/components/schemas/KeySet"}}}}}
+        }}
+      },"components":{"schemas":{
+        "Credentials":{"type":"object","required":["credential"],"properties":{"credential":{"type":"string"}}},
+        "CodeAnswer":{"type":"object","properties":{"type":{"type":"string","default":"CODE"},"state":{"type":"string"}}},
+        "TokenAnswer":{"type":"object","properties":{"type":{"type":"string","default":"OAUTH2"},"token":{"type":"string"}}},
+        "Profile":{"type":"object","properties":{"email":{"type":"string"}}},
+        "KeySet":{"type":"object","properties":{"keys":{"type":"array","items":{"${'$'}ref":"#/components/schemas/Key"}}}},
+        "Key":{"type":"object","properties":{"kid":{"type":"string"}}}
+      },"securitySchemes":{"HTTPBearer":{"type":"http","scheme":"bearer"}}}}
     """.trimIndent()
   }
 }

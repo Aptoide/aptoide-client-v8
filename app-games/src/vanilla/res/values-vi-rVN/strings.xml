@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">Trang chủ</string>
   <string name="settings_send_feedback_body">Hãy cho chúng tôi biết suy nghĩ của bạn về Aptoide!\n\u2022 Bạn có muốn xem tính năng mới nào không?\n\u2022 Bạn nghĩ chúng tôi có thể cải thiện thêm gì nữa không?</string>
+  <string name="settings_clear_cache_title">Xóa bộ nhớ của Aptoide</string>
   <string name="error_install_permissions_body"><![CDATA[Vui lòng vào Cài đặt và cấp quyền cho <1>Aptoide</1> để cài đặt ứng dụng!]]></string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide là gì?</string>
+  <string name="apkfy_install_body">Tải trò chơi yêu thích của bạn và nhiều hơn nữa tại Aptoide!</string>
   <string name="apkfy_aptoide_games_intro">Bạn đang sử dụng Aptoide để cài đặt %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Tại sao nên giữ Aptoide?</string>
+  <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[Không có Aptoide? <1>Không có bản cập nhật Roblox.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Giữ Aptoide - nhận cập nhật trước, chơi trước.</string>
   <string name="bonus_page_body_2"><![CDATA[Bạn có thể nhận thêm <1>%s%% tiền thưởng</1> bằng cách sử dụng mã khuyến mãi độc quyền của Aptoide trong các trò chơi cụ thể. Hãy theo dõi và bạn sẽ nhận được thông báo!]]></string>
+  <string name="update_aptoide_games_body">Cập nhật Aptoide lên phiên bản mới nhất để tiếp tục tận hưởng trải nghiệm khám phá trò chơi tuyệt vời nhất.</string>
+  <string name="update_aptoide_games_update_close_body">Aptoide sẽ đóng để cập nhật. Hãy mở lại!</string>
+  <string name="update_aptoide_games_update_notification">Có phiên bản mới của Aptoide</string>
   <string name="promotional_now_available_body">Hiện đã có trong Aptoide!</string>
+  <string name="apkfy_multi_install_highlighted_game">Trò chơi được chơi nhiều nhất trên Aptoide</string>
   <string name="play_and_earn_permissions_settings_path">Cài đặt → Ứng dụng → Aptoide → ⋮ → Cho phép cài đặt bị hạn chế</string>
   <string name="notifications_context_body">Chúng tôi sẽ cho bạn biết về tin tức và cập nhật mới nhất!</string>
   <string name="play_and_earn_rewards_paused_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide. Phần thưởng của chiến dịch này bắt đầu khi công cụ xác nhận lượt cài đặt của bạn, thường vài phút sau khi bạn mở trò chơi lần đầu.\n\nGiữ trò chơi đã cài đặt và chơi như bình thường. Những gì bạn làm trong trò chơi khi chờ vẫn được tính sau khi lượt cài đặt được xác nhận.</string>
   <string name="play_and_earn_not_eligible_info_body">Mỗi trò chơi dùng một công cụ theo dõi để xác nhận các lượt cài đặt qua Aptoide và quyết định lượt nào đủ điều kiện. Các lượt cài đặt bị kiểm tra bảo mật gắn cờ, ví dụ từ trình giả lập hoặc công cụ tự động, không được tính cho chiến dịch.\n\nCác trò chơi Play &amp; Earn khác có thể vẫn khả dụng cho bạn.</string>
+  <string name="appview_about_title">Giới thiệu về ứng dụng này</string>
 </resources>

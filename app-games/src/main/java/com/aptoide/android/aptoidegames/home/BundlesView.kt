@@ -59,10 +59,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiState
 import cm.aptoide.pt.feature_home.presentation.BundlesViewUiStateType
-import cm.aptoide.pt.feature_home.presentation.bundlesList
+import cm.aptoide.pt.feature_home.presentation.homeBundles
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.Platform.isHmd
@@ -101,9 +102,11 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.perCarouselVie
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBundleAnalytics
 import com.aptoide.android.aptoidegames.feature_promotional.AppComingSoonPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.EventPromotionalView
+import com.aptoide.android.aptoidegames.feature_promotional.FeaturedBannerView
 import com.aptoide.android.aptoidegames.feature_promotional.NewAppPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.NewAppVersionPromotionalView
 import com.aptoide.android.aptoidegames.feature_promotional.NewsPromotionalView
+import com.aptoide.android.aptoidegames.feature_promotional.PromoCardView
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.RTBSectionView
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.GamesFeedBundle
 import com.aptoide.android.aptoidegames.gamesfeed.presentation.rememberGamesFeedVisibility
@@ -135,7 +138,8 @@ val translatedTitles = mapOf(
 fun BundlesScreen(
   navigate: (String) -> Unit,
 ) {
-  val (viewState, loadFreshHomeBundles) = bundlesList()
+  val home = homeBundles()
+  val viewState = home.uiState
   val gamesFeedVisibility = rememberGamesFeedVisibility()
   val homeNativeAd = rememberHomeNativeAd()
   val homeDeepNativeAd = rememberHomeDeepNativeAd()
@@ -145,7 +149,7 @@ fun BundlesScreen(
 
   val pullRefreshState = rememberPullRefreshState(
     refreshing = isRefreshing,
-    onRefresh = loadFreshHomeBundles
+    onRefresh = home.refresh
   )
 
   Box(
@@ -160,14 +164,13 @@ fun BundlesScreen(
       when {
         shouldShowLoadingView || viewState.type == BundlesViewUiStateType.LOADING || viewState.type == BundlesViewUiStateType.RELOADING -> LoadingView()
 
+        // Trying again is not pulling the home down: only that asks for a fresh one
         viewState.type == BundlesViewUiStateType.NO_CONNECTION -> NoConnectionView(
-          onRetryClick = {
-            loadFreshHomeBundles()
-          }
+          onRetryClick = home.retry
         )
 
         viewState.type == BundlesViewUiStateType.ERROR -> GenericErrorView(
-          onRetryClick = loadFreshHomeBundles
+          onRetryClick = home.retry
         )
 
         viewState.type == BundlesViewUiStateType.IDLE -> {
@@ -331,17 +334,34 @@ fun BundlesView(
           navigate = navigate
         ) { navigate ->
           OverrideAnalyticsBundleMeta(bundle.meta, navigate) { navigateTo ->
-            when (bundle.type) {
+            // A card of a home answered whole says itself what it shows and where it leads
+            val promo = bundle.content as? BundleContent.Promo
+            if (promo != null) {
+              PromoCardView(
+                bundle = bundle,
+                promo = promo,
+                navigate = navigateTo,
+                spaceBy = 32,
+              )
+            } else when (bundle.type) {
+              Type.FEATURE_GRAPHIC -> FeaturedBannerView(
+                bundle = bundle,
+                navigate = navigateTo,
+                spaceBy = 32,
+              )
+
               Type.APP_GRID -> AppsGridBundle(
                 bundle = bundle,
                 navigate = navigateTo,
                 spaceBy = 32
               )
 
+              // A row this home places is v7's, as the home is
               Type.EDITORIAL -> EditorialBundle(
                 bundle = bundle.hideActionItemCurationTitleForVanilla(),
                 navigate = navigateTo,
-                spaceBy = 32
+                spaceBy = 32,
+                readsV7 = true,
               )
 
               Type.CAROUSEL -> {

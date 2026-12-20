@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">Aptoide</string>
+  <string name="games">होम</string>
+  <string name="settings_send_feedback_body">आपणांस Aptoide बद्दल काय वाटते ते आम्हांस सांगा!\n\u2022 नविन काही वैशिष्ट्ये हवीत का?\n\u2022 आम्ही काय सुधारणा कराव्यात?</string>
+  <string name="settings_clear_cache_title">Aptoide ची साठवण साफ करा</string>
+  <string name="error_install_permissions_body"><![CDATA[अॅप्स इंस्टॉल करण्यासाठी कृपया सेटिंग्जमधुन <1>Aptoide ला</1> परवानगी द्या!]]></string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide काय आहे?</string>
+  <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide मध्ये!</string>
   <string name="apkfy_aptoide_games_intro">You\’re using Aptoide to install %1$s</string>
   <string name="apkfy_aptoide_games_advantages_title">Why keep Aptoide?</string>
   <string name="apkfy_aptoide_games_advantage_updates_roblox"><![CDATA[No Aptoide? <1>No Roblox updates.</1>]]></string>
   <string name="apkfy_aptoide_games_advantage_faster_updates_roblox">Keep Aptoide - get updates first, play first.</string>
+  <string name="bonus_page_body_2"><![CDATA[Aptoide चे एक्स्क्लुझिव्ह प्रोमो कोड ठराविक खेळात वापरुन आपणांस अतिरिक्त <1>%s%% बोनस</1> मिळू शकतो. येत रहा आणि आपणांस सूचना पाठविली जाईल!]]></string>
+  <string name="update_aptoide_games_body">सर्वोत्कृष्ट खेळ शोधानुभवासाठी Aptoide ला नविनोत्तम आवृत्तीत अद्यतनित करा.</string>
+  <string name="update_aptoide_games_update_close_body">अद्यतनासाठी Aptoide बंद होईल. फक्त पुन्हा चालू करा!</string>
+  <string name="update_aptoide_games_update_notification">Aptoide ची नविन आवृत्ती आली आहे.</string>
+  <string name="promotional_now_available_body">आता Aptoide मध्येही उपलब्ध!</string>
   <string name="apkfy_multi_install_highlighted_game">Top Played on Aptoide</string>
   <string name="play_and_earn_permissions_settings_path">Settings → Apps → Aptoide → ⋮ → Allow restricted settings</string>
   <string name="notifications_context_body">आम्ही तुम्हाला नवीनतम बातम्या आणि अपडेट्सबद्दल कळवू!</string>
   <string name="play_and_earn_rewards_paused_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide. This campaign\'s rewards start once it confirms yours, usually a few minutes after you first open the game.\n\nKeep the game installed and play as usual. What you do in the game while you wait still counts once your install is confirmed.</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
+  <string name="appview_about_title">या अ‍ॅपबद्दल</string>
 </resources>

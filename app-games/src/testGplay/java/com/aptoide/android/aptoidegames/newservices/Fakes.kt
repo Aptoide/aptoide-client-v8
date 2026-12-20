@@ -127,12 +127,6 @@ internal class FakeV7AppsListRepository : AppsListRepository {
   override suspend fun getAppsList(url: String, bypassCache: Boolean): List<App> =
     answer("url:$url:$bypassCache")
 
-  override suspend fun getAppsList(
-    storeId: Long,
-    groupId: Long,
-    bypassCache: Boolean,
-  ): List<App> = answer("group:$storeId:$groupId:$bypassCache")
-
   override suspend fun getRecommended(path: String): List<App> = answer("recommended:$path")
 
   override suspend fun getCategoryAppsList(categoryName: String): List<App> =

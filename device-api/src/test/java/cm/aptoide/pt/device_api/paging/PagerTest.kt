@@ -29,7 +29,7 @@ internal class PagerTest {
   }
 
   private fun refused(): Nothing =
-    throw DeviceApiException.Generic(422, "cursor is not a token issued by this API")
+    throw DeviceApiException.Invalid("cursor is not a token issued by this API")
 
   @Test
   fun `The first page is asked for without a cursor`() = coScenario {
@@ -142,7 +142,7 @@ internal class PagerTest {
     val failure = runCatching { list.pager.next() }.exceptionOrNull()
 
     m Then "the refusal reaches the caller, after a single request"
-    assertEquals(422, assertInstanceOf(DeviceApiException.Generic::class.java, failure).statusCode)
+    assertEquals(422, assertInstanceOf(DeviceApiException.Invalid::class.java, failure).statusCode)
     assertEquals(1, list.asked.size)
   }
 
@@ -157,7 +157,7 @@ internal class PagerTest {
     val failure = runCatching { list.pager.next() }.exceptionOrNull()
 
     m Then "the refusal reaches the caller after one restart"
-    assertInstanceOf(DeviceApiException.Generic::class.java, failure)
+    assertInstanceOf(DeviceApiException.Invalid::class.java, failure)
     assertEquals(listOf(null, "stale", null), list.asked)
   }
 
@@ -184,6 +184,26 @@ internal class PagerTest {
     assertEquals(listOf(null, "c1", "c1"), list.asked)
     assertEquals(PagerStep(listOf("b"), restarted = false, hasMore = false), second)
   }
+
+  @Test
+  fun `A refused cursor starts over by its status, whatever the type of the failure`() =
+    coScenario {
+      m Given "a list whose second page is refused with a failure of no type of its own"
+      val list = Served { asked ->
+        when (asked) {
+          null -> Page(listOf("a"), "c1")
+          else -> throw DeviceApiException.Generic(422, "refused")
+        }
+      }
+      list.pager.next()
+
+      m When "the next page is read"
+      val step = list.pager.next()
+
+      m Then "the list starts over from its first page"
+      assertEquals(listOf(null, "c1", null), list.asked)
+      assertEquals(true, step?.restarted)
+    }
 
   @Test
   fun `A failure of the service other than a refused cursor does not start over`() =

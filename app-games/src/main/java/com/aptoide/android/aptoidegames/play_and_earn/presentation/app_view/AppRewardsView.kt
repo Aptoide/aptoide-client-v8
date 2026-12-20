@@ -16,6 +16,7 @@ import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,6 +79,8 @@ private fun AppRewardsContent(
 ) {
   val (missionsState, reload) = rememberPaEMissions(packageName)
   val refusal = rememberPaESessionRefusal(packageName)
+  val refusalCode = rememberPaESessionRefusalCode(packageName)
+  val funnel = rememberPaERewardsFunnel()
   val isUsageTrackingEnabled = rememberIsPaEUsageTrackingEnabled()
   val lifecycleOwner = LocalLifecycleOwner.current
   val packageManager = LocalContext.current.packageManager
@@ -96,6 +99,21 @@ private fun AppRewardsContent(
     lifecycleOwner.lifecycle.addObserver(observer)
     onDispose {
       lifecycleOwner.lifecycle.removeObserver(observer)
+    }
+  }
+
+  // AND-1000: tell the analytics what the tab shows, once per state while it is on screen.
+  val attribution = (missionsState as? PaEMissionsUiState.Idle)?.paeMissions?.attribution
+  val showsRefusal = refusal != null
+  val showsMissions = missionsState is PaEMissionsUiState.Idle
+  LaunchedEffect(packageName, refusalCode, showsRefusal, showsMissions, attribution, isInstalled) {
+    if (showsRefusal || showsMissions) {
+      funnel?.shown(
+        packageName = packageName,
+        attribution = attribution,
+        isInstalled = isInstalled,
+        refusal = refusalCode.takeIf { showsRefusal },
+      )
     }
   }
 
@@ -125,7 +143,11 @@ private fun AppRewardsContent(
         }
 
         PaERewardsState.PAUSED,
-        PaERewardsState.NOT_ELIGIBLE -> PaERewardsBlockedView(state = state, navigate = navigate)
+        PaERewardsState.NOT_ELIGIBLE -> PaERewardsBlockedView(
+          packageName = packageName,
+          state = state,
+          navigate = navigate,
+        )
       }
     }
 

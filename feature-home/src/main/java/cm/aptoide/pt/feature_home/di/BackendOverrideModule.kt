@@ -1,6 +1,7 @@
 package cm.aptoide.pt.feature_home.di
 
 import cm.aptoide.pt.aptoide_network.di.BackendOverride
+import cm.aptoide.pt.feature_home.data.HomeSource
 import cm.aptoide.pt.feature_home.data.WidgetsRepository
 import dagger.BindsOptionalOf
 import dagger.Module
@@ -18,4 +19,8 @@ internal interface BackendOverrideModule {
   @BindsOptionalOf
   @BackendOverride
   fun widgetsRepository(): WidgetsRepository
+
+  @BindsOptionalOf
+  @BackendOverride
+  fun homeSource(): HomeSource
 }

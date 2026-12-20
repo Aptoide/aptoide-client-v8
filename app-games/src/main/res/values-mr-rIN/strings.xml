@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Aptoide खेळ</string>
+  <string name="app_name">Aptoide Games</string>
   <!-- Bottom Bar -->
   <string name="games">खेळ</string>
   <string name="categories">श्रेणी</string>
@@ -19,12 +19,12 @@
   <string name="settings_feedback_button">प्रतिसाद पाठवा</string>
   <string name="settings_feedback_title">प्रतिसाद पाठवा</string>
   <string name="settings_legal_title">कायदेशीर</string>
-  <string name="settings_send_feedback_body">आपणांस Aptoide गेम्सबद्दल काय वाटते ते आम्हांस सांगा!\n\u2022 नविन काही वैशिष्ट्ये हवीत का?\n\u2022 आम्ही काय सुधारणा कराव्यात?</string>
+  <string name="settings_send_feedback_body">आपणांस Aptoide Games बद्दल काय वाटते ते आम्हांस सांगा!\n\u2022 नविन काही वैशिष्ट्ये हवीत का?\n\u2022 आम्ही काय सुधारणा कराव्यात?</string>
   <string name="settings_payment_support_description_and_limit" comment="settings_payment_support_description_and_limit">विवरण (किमान ५० अक्षरे)</string>
   <string name="settings_storage_title">साठवण</string>
   <string name="settings_storage_clear_cache_title">कॅश साफ करा</string>
   <string name="settings_storage_cache_size_title">कॅशचे कमाल माप (एमबी) ठरवा</string>
-  <string name="settings_clear_cache_title">Aptoide खेळांची साठवण साफ करा</string>
+  <string name="settings_clear_cache_title">Aptoide Games ची साठवण साफ करा</string>
   <string name="settings_clear_cache_body">सगळी आयकॉन्स, चित्र, एपीके डाऊनलोडस्, ओबीबी, वेबसेवेचा डेटा नक्की मिटवायचाय...</string>
   <!-- MyGames -->
   <string name="my_games_empty">आपल्या डिव्हाईसवर आम्हांस कोणतेही इंस्टॉल केलेले खेळ सापडले नाहीत!</string>
@@ -42,6 +42,7 @@
   <string name="notifications_context_body">खेळाच्या दुनियेतील नविनोत्तम कल आम्ही आपणांस कळवु!</string>
   <!-- Talkback -->
   <string name="home_overflow_talkback">पर्याय</string>
+  <string name="toolbar_logo_talkback">होम</string>
   <string name="app_view_image_description_body">%1$s चे छायाचित्र</string>
   <string name="app_view_screenshot_number">%1$s स्क्रीनशॉट</string>
   <string name="app_view_icon_description_body">%1$s चा आयकॉन</string>
@@ -95,7 +96,7 @@
   <string name="waiting_for_connection">कनेक्शनसाठी थांबलो आहे</string>
   <string name="wait_for_wifi_button">वायफायसाठी थांबलो आहे</string>
   <string name="continue_button">चालू ठेवा</string>
-  <string name="error_install_permissions_body"><![CDATA[अॅप्स इंस्टॉल करण्यासाठी कृपया सेटिंग्जमधुन <1>Aptoide खेळांना</1> परवानगी द्या!]]></string>
+  <string name="error_install_permissions_body"><![CDATA[अॅप्स इंस्टॉल करण्यासाठी कृपया सेटिंग्जमधुन <1>Aptoide Games</1> ला परवानगी द्या!]]></string>
   <string name="latest_title">नविनोत्तम</string>
   <string name="whats_new_title">नव काय आहे</string>
   <string name="not_now_button">आता नाही</string>
@@ -104,6 +105,25 @@
   <string name="trusted_badge">Trusted</string>
   <string name="official_game_badge">अधिकृत खेळ</string>
   <string name="editorial_card_views_short">%s व्ह्यूज</string>
+  <string name="editorial_kind_app_of_the_week">आठवड्याचे अ‍ॅप</string>
+  <string name="editorial_kind_game_of_the_week">आठवड्याचा गेम</string>
+  <string name="editorial_kind_collection">संग्रह</string>
+  <string name="editorial_kind_news">बातम्या</string>
+  <string name="editorial_kind_new_app">नवीन अ‍ॅप</string>
+  <plurals name="editorial_comments_count">
+    <item quantity="one">%d टिप्पणी</item>
+    <item quantity="other">%d टिप्पण्या</item>
+  </plurals>
+  <string name="editorial_comment_anonymous">अनामिक</string>
+  <string name="editorial_comment_edited">संपादित</string>
+  <string name="editorial_comments_first_title">पहिली टिप्पणी तुम्ही करा</string>
+  <string name="editorial_comment_sign_in_button">टिप्पणी करण्यासाठी साइन इन करा</string>
+  <string name="editorial_comment_box_label">तुमची टिप्पणी</string>
+  <string name="editorial_comment_box_hint">टिप्पणी लिहा</string>
+  <string name="editorial_comment_box_counter_talkback">%2$d पैकी %1$d वर्ण</string>
+  <string name="editorial_comment_box_send_button">पाठवा</string>
+  <string name="editorial_comment_box_sent_message">तुमची टिप्पणी पोस्ट झाली.</string>
+  <string name="editorial_comment_failure_daily_limit_body">तुम्ही आजची टिप्पण्यांची मर्यादा गाठली आहे. कृपया उद्या पुन्हा प्रयत्न करा.</string>
   <!-- Out of Space -->
   <string name="out_of_space_title">जागा संपली</string>
   <string name="out_of_space_body">इंस्टलेशनसह %s हे चालू ठेवणे आपल्याला आवश्यक आहे.</string>
@@ -114,6 +134,7 @@
   <string name="appview_status_installed_talkback">इन्स्टॉल केलेले</string>
   <string name="appview_status_failed_talkback">होऊ शकले नाही</string>
   <string name="appview_action_cancel_talkback">रद्द करा</string>
+  <string name="appview_related_apps_title">यासारखे गेम</string>
   <string name="appview_installer_talkback">%1$s इंस्टॉलर.</string>
   <string name="appview_action_double_tap_talkback">%1$s साठी दोनदा टॅप करा</string>
   <!-- Search -->
@@ -146,9 +167,9 @@
   <string name="contact_support_title" comment="contact_support">समर्थनाशी संपर्क साधा</string>
   <string name="contact_support_field_body" comment="please_give_us_all_the_details_n_u_2022_when_di">कृपया आम्हांस सर्व तपशील द्या:\n\u2022 समस्या केव्हा सुरु झाली\n\u2022 आपण कोणत्या खेळात खरेदी करत होतात\n\nएकदा का आपण \'सेंड\' वर टॅप केलेत कि आपली ईमेल उघडेल. नंतर समस्येचा व्हिडीयो वा स्क्रीनशॉट जोडुन पाठवु शकता!</string>
   <string name="apkfy_install_title" comment="do_you_want_to_install_this_game">आपणांस हा खेळ इंस्टॉल करायचा आहे का?</string>
-  <string name="apkfy_whats_aptoide_games_title">Aptoide खेळ काय आहेत?</string>
-  <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide खेळांमध्ये!</string>
-  <string name="apkfy_install_bullet_points">\u2022 उच्चीच्या खेळांसह अमेझिंग क्युरेशन.\u2022 लॉगइनची गरज नाही!\u2022 आपल्या आवडत्या खेळात विशेष प्रमोशन्स आणि बक्षिसे.</string>
+  <string name="apkfy_whats_aptoide_games_title">Aptoide Games काय आहे?</string>
+  <string name="apkfy_install_body">आपला आवडता खेळ आणि पुष्कळ काही मिळवा Aptoide Games मध्ये!</string>
+  <string name="apkfy_install_bullet_points">\u2022 उच्चीच्या खेळांसह अमेझिंग क्युरेशन.\n\u2022 लॉगइनची गरज नाही!\n\u2022 आपल्या आवडत्या खेळात विशेष प्रमोशन्स आणि बक्षिसे.</string>
   <!-- APKFY full screen-->
   <string name="apkfy_install_installing">इंस्टॉल करत आहे</string>
   <string name="apkfy_install_button">%1$s इन्स्टॉल करा</string>
@@ -260,7 +281,7 @@
   <string name="bonus_page_title_1">प्रत्येक खरेदीवर बोनस</string>
   <string name="bonus_page_body_1">%1$s ने चिन्हाकिंत खेळ शोधा, Aptoide वॉलेट इंस्टॉल करा आणि सर्व खरेदीवर %2$s%% पर्यंत बोनस मिळवा. नंतर मग आपण ह्या बोनसचा वापर करुन आपल्या आवडत्या खेळातील पुढील खरेदी करु शकता!</string>
   <string name="bonus_page_title_2">अधिक हवय?</string>
-  <string name="bonus_page_body_2"><![CDATA[Aptoide खेळांचे एक्स्क्लुझिव्ह प्रोमो कोड ठराविक खेळात वापरुन आपणांस अतिरिक्त <1>%s%% बोनस</1> मिळू शकतो. येत रहा आणि आपणांस\सूचना पाठविली जाईल!]]></string>
+  <string name="bonus_page_body_2"><![CDATA[Aptoide Games चा एक्स्क्लुझिव्ह प्रोमो कोड ठराविक खेळात वापरुन आपणांस अतिरिक्त <1>%s%% बोनस</1> मिळू शकतो. येत रहा आणि आपणांस सूचना पाठविली जाईल!]]></string>
   <!-- Promo Code -->
   <string name="promo_code_install_wallet_banner_title">प्रत्येक खरेदीवर %s%% पर्यंत बोनस</string>
   <string name="promo_code_install_wallet_banner_body">Aptoide वॉलेट वापरुन अॅपमधील खरेदी करा आणि बक्षिस मिळवा.</string>
@@ -280,8 +301,8 @@
   <string name="update_auto_update_slider">खेळ आपोआप अद्यतनित होऊ द्यात</string>
   <string name="update_update_all_button">सर्व अपडेट करा</string>
   <string name="update_aptoide_games_title">नविन आवृत्ती उपलब्ध आहे!</string>
-  <string name="update_aptoide_games_body">सर्वोत्कृष्ट खेळ शोधानुभवासाठी Aptoide खेळांना नविनोत्तम आवृत्तीत अद्यतनित करा.</string>
-  <string name="update_aptoide_games_update_close_body">अद्यतन Aptoide खेळ बंद करेल. फक्त पुन्हा चालू करा!</string>
+  <string name="update_aptoide_games_body">सर्वोत्कृष्ट खेळ शोधानुभवासाठी Aptoide Games नविनोत्तम आवृत्तीत अद्यतनित करा.</string>
+  <string name="update_aptoide_games_update_close_body">अद्यतनासाठी Aptoide Games बंद होईल. फक्त पुन्हा चालू करा!</string>
   <plurals name="update_games_can_be_updated_body">
     <item quantity="one">%s game can be updated</item>
     <item quantity="other">%s खेळ अद्यतनित केले जाऊ शकतात</item>
@@ -291,7 +312,7 @@
     <item quantity="other">%s अद्यतन उपलब्ध आहेत</item>
   </plurals>
   <string name="update_notification_body">इंस्टॉल करण्यासाठी इथे टॅप करा .</string>
-  <string name="update_aptoide_games_update_notification">Aptoide खेळांची नविन आवृत्ती आली आहे.</string>
+  <string name="update_aptoide_games_update_notification">Aptoide Games ची नविन आवृत्ती आली आहे.</string>
   <string name="update_available_vip_update_notification">%s : New version available</string>
   <!-- GenAi -->
   <string name="genai_bottom_navigation_gamegenie_button">GameGenie</string>
@@ -308,7 +329,7 @@
   <string name="genai_history_body">गेमजेनी हिस्टरी</string>
   <string name="genai_new_chat_button">नविन चॅट</string>
   <string name="gamegenie_companion_play">Play</string>
-  <string name="gamegenie_companion_play_smarter">Or play smarter using GameGenie\'s in-game overlay.</string>
+  <string name="gamegenie_companion_play_smarter"><![CDATA[किंवा GameGenie च्या <1>इन-गेम ओव्हरले</1>ने अधिक हुशारीने खेळा.]]></string>
   <string name="gamegenie_overlay_permission_message"><![CDATA[Turn on <1>overlay permission</1> and let GameGenie guide you to victory!]]></string>
   <string name="gamegenie_overlay_permission_accept">Let\'s do it!</string>
   <string name="gamegenie_overlay_tooltip">Play in-game overlay</string>
@@ -322,7 +343,7 @@
   <string name="promotional_new_notification_title">आपण ज्यासाठी थांबलायत ते अॅप!</string>
   <string name="promotional_new_notification_body">%s आता उपलब्ध आहे.</string>
   <string name="promotional_new_active">जेव्हा उपलब्ध असेल तेव्हा आपल्याला सूचना मिळेल.</string>
-  <string name="promotional_now_available_body">आता Aptoide खेळांमध्येही उपलब्ध!</string>
+  <string name="promotional_now_available_body">आता Aptoide Games मध्ये उपलब्ध!</string>
   <string name="promotional_now_available_tag">आता उपलब्ध</string>
   <!-- Tags -->
   <string name="tag_for_you">आपल्याचसाठी</string>
@@ -422,20 +443,20 @@
   <string name="play_and_earn_notification_status_body">You\'ll get a notification when the game confirms a mission.</string>
   <string name="play_and_earn_mission_completed_notification_body">आपण %2$s मध्ये %1$d UT कमवले</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
-  <string name="settings_play_and_earn_tracking_description">Aptoide uses this setting to measure your in-app activity and credit you for time played and milestones reached. If disabled, rewards will not be tracked until you re-launch a game through Aptoide.</string>
+  <string name="settings_play_and_earn_tracking_description">खेळलेल्या वेळेचे श्रेय तुम्हाला देण्यासाठी Aptoide तुमची ॲपमधील हालचाल मोजते. बंद असताना, Aptoide मधून खेळताना फक्त गेमने स्वतः पुष्टी केलेली मिशन्स ट्रॅक होतात.</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
-  <string name="play_and_earn_permissions_allow_permissions_body"><![CDATA[Earning outside Google\'s store is tricky. Grant these permissions so we can <1>verify gameplay</1> and <2>send rewards to your wallet</2>.]]></string>
+  <string name="play_and_earn_permissions_allow_permissions_body">Android ची काही सेटिंग्ज सुरू करा आणि तुमची बक्षिसे मिळू लागतील.</string>
   <string name="play_and_earn_permissions_restricted_settings_title">Allow Restricted Settings</string>
-  <string name="play_and_earn_permissions_restricted_settings_body">Google hides the button. On the next screen:</string>
+  <string name="play_and_earn_permissions_restricted_settings_body">Android हे एका मेनूमागे लपवते. आम्ही तुम्हाला थेट तिथे नेऊ.</string>
   <string name="play_and_earn_permissions_settings_path">Settings → Apps → Aptoide Games → ⋮ → Allow restricted settings</string>
   <string name="play_and_earn_permissions_screenshot_description">Screenshot showing restricted settings location</string>
-  <string name="play_and_earn_permissions_final_permissions_title">Final Permissions</string>
-  <string name="play_and_earn_permissions_display_over_apps">Allow \'Display over other apps\'</string>
-  <string name="play_and_earn_permissions_display_description">See your rewards grow in real-time without pausing your game.</string>
-  <string name="play_and_earn_permissions_app_usage_data">Allow \'App usage data\'</string>
-  <string name="play_and_earn_permissions_usage_description">This proves you\'re playing so we can unlock your payout.</string>
-  <string name="play_and_earn_permissions_go_button">Go!</string>
+  <string name="play_and_earn_permissions_final_permissions_title">शेवटच्या परवानग्या द्या</string>
+  <string name="play_and_earn_permissions_display_over_apps">तुमच्या गेमवर बक्षिसे दाखवा</string>
+  <string name="play_and_earn_permissions_display_description">गेम न सोडता, तुमची बक्षिसे रिअल टाइममध्ये वाढताना पहा.</string>
+  <string name="play_and_earn_permissions_app_usage_data">तुमचा खेळण्याचा वेळ ट्रॅक करा</string>
+  <string name="play_and_earn_permissions_usage_description">यामुळे आम्ही तुमची सत्रे मोजू शकतो, जेणेकरून बक्षिसे योग्य वॉलेटमध्ये जमा होतील.</string>
+  <string name="play_and_earn_permissions_go_button">सुरू करा आणि कमवायला लागा</string>
   <string name="play_and_earn_permissions_trusted_app">Trusted App</string>
   <string name="play_and_earn_permissions_denied_dialog_title">Rewards are paused ⏸️</string>
   <string name="play_and_earn_permissions_denied_dialog_body">We can\'t count your playtime yet. Enable this setting to start earning.</string>
@@ -464,11 +485,98 @@
   <string name="promotional_bonus_up_to">कमाल</string>
   <string name="promotional_bonus_label">बोनस</string>
   <string name="appview_auto_open_when_ready">तयार झाल्यावर आपोआप उघडा</string>
+  <string name="appview_unavailable_removed_title">हे अ‍ॅप आता उपलब्ध नाही</string>
+  <string name="appview_unavailable_country_title">हे अ‍ॅप तुमच्या देशात उपलब्ध नाही</string>
+  <string name="appview_unavailable_age_title">हे अ‍ॅप %1$d वर्षे आणि त्यावरील वयासाठी आहे</string>
+  <string name="appview_unavailable_age_unknown_title">या अ‍ॅपवर वयाचे बंधन आहे</string>
+  <string name="appview_unavailable_not_found_title">आम्हाला हे अ‍ॅप सापडले नाही</string>
   <string name="play_and_earn_collect_button">जमा करण्यासाठी टॅप करा</string>
   <string name="play_and_earn_currency_diamonds">Diamonds</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">कदाचित नंतर</string>
   <string name="play_and_earn_earn_amount_badge">%1$s कमवा</string>
+  <string name="account_sign_in_title">साइन इन करा</string>
+  <string name="account_sign_in_play_and_earn_body">पुनरावलोकने आणि टिप्पण्या लिहिण्यासाठी किंवा Play &amp; Earn सह बक्षिसे मिळवण्यासाठी साइन इन करा.</string>
+  <string name="account_sign_in_email_button">ईमेलने पुढे चला</string>
+  <string name="account_sign_in_google_talkback">Google ने साइन इन करा</string>
+  <string name="account_sign_in_google_body">Google ने साइन इन हे Play &amp; Earn बक्षिसांसाठी आहे.</string>
+  <string name="account_sign_in_email_title">तुमचा ईमेल काय आहे?</string>
+  <string name="account_sign_in_email_body">साइन इन करण्यासाठी आम्ही तुम्हाला ईमेलने 6 अंकी कोड पाठवू. पासवर्डची गरज नाही.</string>
+  <string name="account_sign_in_email_label">ईमेल</string>
+  <string name="account_sign_in_email_send_button">कोड पाठवा</string>
+  <string name="account_sign_in_legal_body">पुढे सुरू ठेवून, तुम्ही हे स्वीकारता: %1$s आणि %2$s.</string>
+  <string name="account_sign_in_code_title">कोड टाका</string>
+  <string name="account_sign_in_code_body">आम्ही %1$s वर 6 अंकी कोड पाठवला आहे. तो 10 मिनिटांत कालबाह्य होईल.</string>
+  <string name="account_sign_in_code_label">कोड</string>
+  <string name="account_sign_in_code_confirm_button">साइन इन करा</string>
+  <string name="account_sign_in_code_resend_button">नवीन कोड पाठवा</string>
+  <string name="account_sign_in_code_resend_wait_body">%1$d सेकंदांत नवीन कोड पाठवा</string>
+  <string name="account_sign_in_code_change_email_button">दुसरा ईमेल वापरा</string>
+  <string name="account_failure_invalid_email_body">हा वैध ईमेल पत्ता वाटत नाही.</string>
+  <string name="account_failure_too_many_requests_body">खूप जास्त प्रयत्न झाले. कृपया नंतर पुन्हा प्रयत्न करा.</string>
+  <string name="account_failure_delivery_failed_body">आम्ही कोड पाठवू शकलो नाही. कृपया पुन्हा प्रयत्न करा.</string>
+  <string name="account_failure_wrong_code_body">हा कोड चुकीचा आहे किंवा कालबाह्य झाला आहे.</string>
+  <string name="account_failure_no_connection_body">कनेक्शन नाही. तुमचे इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.</string>
+  <string name="account_failure_signed_out_body">तुमचे सत्र संपले आहे. कृपया पुन्हा साइन इन करा.</string>
+  <string name="account_failure_unexpected_body">काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.</string>
+  <string name="account_settings_sign_in_title">Aptoide मध्ये साइन इन करा</string>
+  <string name="account_settings_sign_in_body">तुमच्या खात्याने पुनरावलोकने आणि टिप्पण्या लिहा.</string>
+  <string name="account_settings_sign_in_button">साइन इन करा</string>
+  <string name="account_settings_email_sign_in_button">ईमेलने साइन इन करा</string>
+  <string name="account_settings_title">Aptoide खाते</string>
+  <string name="account_settings_manage_title">खाते व्यवस्थापित करा</string>
+  <string name="account_settings_display_name_title">दिसणारे नाव</string>
+  <string name="account_settings_display_name_anonymous_body">अनामिक</string>
+  <string name="account_settings_display_name_not_set_body">सेट केलेले नाही</string>
+  <string name="account_settings_delete_button">खाते हटवा</string>
+  <string name="account_display_name_title">दिसणारे नाव निवडा</string>
+  <string name="account_display_name_body">ते तुमच्या पुनरावलोकनांसोबत आणि टिप्पण्यांसोबत दिसते. अनामिकपणे पोस्ट करण्यासाठी रिकामे ठेवा.</string>
+  <string name="account_display_name_label">दिसणारे नाव</string>
+  <string name="account_display_name_save_button">सेव्ह करा</string>
+  <string name="account_delete_title">खाते हटवा</string>
+  <string name="account_delete_explain_title">तुमचे Aptoide खाते हटवायचे?</string>
+  <string name="account_delete_explain_body">एका दिवसात तुमची पुनरावलोकने काढली जातील आणि तुमच्या टिप्पण्यांमध्ये तुमचे नाव दिसणार नाही. हे पूर्ववत करता येणार नाही.</string>
+  <string name="account_delete_explain_wallet_body">Google ने केलेल्या तुमच्या Play &amp; Earn साइन इनवर परिणाम होत नाही.</string>
+  <string name="account_delete_send_code_button">मला ईमेलने कोड पाठवा</string>
+  <string name="account_delete_code_body">आम्ही तुमच्या खात्याच्या ईमेलवर 6 अंकी कोड पाठवला आहे. तुमचे खाते कायमचे हटवण्यासाठी तो टाका.</string>
+  <string name="account_delete_confirm_button">माझे खाते हटवा</string>
+  <string name="account_delete_done_message">तुमचे खाते हटवले गेले.</string>
+  <string name="appview_about_title">या गेमबद्दल</string>
+  <string name="appview_about_read_more_button">आणखी वाचा</string>
+  <string name="appview_about_show_less_button">कमी दाखवा</string>
+  <string name="appview_reviews_title">रेटिंग आणि पुनरावलोकने</string>
+  <plurals name="appview_reviews_ratings_count">
+    <item quantity="one">%1$s रेटिंग</item>
+    <item quantity="other">%1$s रेटिंग</item>
+  </plurals>
+  <string name="appview_reviews_none_body">अद्याप कोणतीही पुनरावलोकने नाहीत.</string>
+  <string name="appview_reviews_see_all_button">सर्व पुनरावलोकने पहा</string>
+  <string name="appview_review_anonymous">अनामिक</string>
+  <plurals name="appview_reviews_bar_talkback">
+    <item quantity="one">%1$d स्टार, %2$d%%</item>
+    <item quantity="other">%1$d स्टार, %2$d%%</item>
+  </plurals>
+  <plurals name="appview_review_stars_talkback">
+    <item quantity="one">5 पैकी %d स्टार</item>
+    <item quantity="other">5 पैकी %d स्टार</item>
+  </plurals>
+  <string name="appview_review_write_button">पुनरावलोकन लिहा</string>
+  <string name="appview_review_own_title">तुमचे पुनरावलोकन</string>
+  <string name="appview_review_edit_button">संपादित करा</string>
+  <string name="appview_review_delete_button">हटवा</string>
+  <string name="appview_review_delete_title">तुमचे पुनरावलोकन हटवायचे?</string>
+  <string name="appview_review_delete_body">तुमचे रेटिंग आणि तुम्ही लिहिलेले काढले जाईल.</string>
+  <string name="appview_review_delete_failed_body">तुमचे पुनरावलोकन हटवता आले नाही. कृपया पुन्हा प्रयत्न करा.</string>
+  <string name="appview_review_form_title">पुनरावलोकन लिहा</string>
+  <string name="appview_review_form_edit_title">तुमचे पुनरावलोकन संपादित करा</string>
+  <string name="appview_review_form_rating_label">तुमचे रेटिंग (आवश्यक)</string>
+  <string name="appview_review_form_body_label">तुमचे पुनरावलोकन (ऐच्छिक)</string>
+  <string name="appview_review_form_body_hint">तुम्हाला काय वाटते ते इतरांना सांगा</string>
+  <string name="appview_review_form_counter_talkback">%2$d पैकी %1$d वर्ण</string>
+  <string name="appview_review_form_send_button">पाठवा</string>
+  <string name="appview_review_form_sent_message">तुमचे पुनरावलोकन पाठवले गेले.</string>
+  <string name="appview_review_form_load_failed_body">तुम्ही आधी पुनरावलोकन लिहिले आहे का हे आम्ही तपासू शकलो नाही. कृपया पुन्हा प्रयत्न करा.</string>
+  <string name="appview_review_form_failure_daily_limit_body">तुम्ही आजची पुनरावलोकनांची मर्यादा गाठली आहे. कृपया उद्या पुन्हा प्रयत्न करा.</string>
   <string name="play_and_earn_earn_more_button">अधिक कमवा</string>
   <string name="play_and_earn_earn_title">%1$s कमवा</string>
   <string name="play_and_earn_exchange_almost_there">आपण जवळपास पोचलात!</string>

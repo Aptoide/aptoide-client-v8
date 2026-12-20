@@ -31,16 +31,43 @@ import java.time.format.DateTimeFormatter
  * [storeName] is the store this build reads, which is what install analytics report.
  */
 fun AppSummaryResponse.toApp(storeName: String): App? {
-  val packageName = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
-  val updateDate = updatedAt?.toV7Date()
   val downloads = downloads.toDownloads()
-  val rating = rating.toRating()
+  return deviceApiSummaryApp(
+    packageName = packageName,
+    name = name,
+    icon = iconUrl,
+    storeName = storeName,
+    rating = rating.toRating(),
+    downloads = downloads,
+    featureGraphic = featureGraphicUrl,
+    isAppCoins = aptoideBilling == true,
+    updateDate = updatedAt?.toV7Date(),
+  )
+}
+
+/**
+ * An app the new services name without describing it for a device, as a summary does and as
+ * an article does of the apps it writes about: enough to show the app in a row and to open
+ * it by its package, nothing to install it with. Null when [packageName] is not one.
+ */
+fun deviceApiSummaryApp(
+  packageName: String?,
+  name: String?,
+  icon: String?,
+  storeName: String,
+  rating: Rating = null.toRating(),
+  downloads: Int = 0,
+  featureGraphic: String? = null,
+  isAppCoins: Boolean = false,
+  updateDate: String? = null,
+): App? {
+  val appPackage = packageName?.takeIf { it.matches(A_PACKAGE) } ?: return null
   return App(
     appId = 0L,
     name = name.orEmpty(),
-    packageName = packageName,
+    packageName = appPackage,
     md5 = "",
-    icon = iconUrl.orEmpty(),
+    icon = icon.orEmpty(),
     malware = null,
     rating = rating,
     pRating = rating,
@@ -48,8 +75,8 @@ fun AppSummaryResponse.toApp(storeName: String): App? {
     pDownloads = downloads,
     versionName = "",
     versionCode = 0,
-    featureGraphic = featureGraphicUrl.orEmpty(),
-    isAppCoins = aptoideBilling == true,
+    featureGraphic = featureGraphic.orEmpty(),
+    isAppCoins = isAppCoins,
     screenshots = emptyList(),
     description = null,
     news = null,

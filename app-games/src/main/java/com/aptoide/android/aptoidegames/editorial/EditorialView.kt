@@ -6,22 +6,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
@@ -30,12 +32,15 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
+import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiState
 import cm.aptoide.pt.feature_editorial.presentation.ArticleListUiStateProvider
 import cm.aptoide.pt.feature_home.domain.Bundle
+import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.randomBundle
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.SwipeListener
 import com.aptoide.android.aptoidegames.analytics.presentation.withBundleMeta
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
@@ -48,6 +53,10 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
+/**
+ * A row of articles. One the v7 home places, or shown under an article of v7, [readsV7]
+ * whatever the build reads its other articles from.
+ */
 @Composable
 fun EditorialBundle(
   bundle: Bundle,
@@ -57,12 +66,20 @@ fun EditorialBundle(
   subtype: String? = null,
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
+  readsV7: Boolean = false,
 ) {
-  val (uiState, _) = rememberEditorialListState(
-    tag = bundle.tag,
-    subtype = subtype,
-    salt = bundle.timestamp
-  )
+  // The article the home said, when it was answered whole: else the row reads its list
+  val held = bundle.content as? BundleContent.Article
+  val uiState = if (held != null) {
+    remember(held) { ArticleListUiState.Idle(articles = listOf(held.article)) }
+  } else {
+    rememberEditorialListState(
+      tag = bundle.tag,
+      subtype = subtype,
+      salt = bundle.timestamp,
+      readsV7 = readsV7,
+    ).uiState
+  }
 
   WithUTM(
     medium = "editorial",
@@ -106,6 +123,8 @@ private fun EditorialBundleContent(
 
     is ArticleListUiState.Idle -> {
       val items = uiState.articles.filter { it.id != filterId }
+      // A row whose only article is the one it is shown under has nothing to show
+      if (items.isEmpty()) return
       val lazyListState = rememberLazyListState()
       RealEditorialBundle(
         modifier = modifier,
@@ -169,7 +188,7 @@ private fun RealEditorialBundle(
           articleMeta = editorialMeta,
           onClick = {
             navigate(
-              buildEditorialRoute(editorialMeta.id)
+              buildEditorialRoute(editorialMeta)
                 .withItemPosition(if (listenForPosition) index else null)
             )
           },
@@ -199,19 +218,7 @@ fun EditorialsViewCard(
       data = articleMeta.image,
       contentDescription = null
     )
-    val isVanilla = BuildConfig.FLAVOR_brand == "vanilla"
-    Text(
-      text = articleMeta.caption,
-      style = AGTypography.BodyBold,
-      color = if (isVanilla) FixedColors.White else Palette.Primary,
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis,
-      modifier = Modifier
-        .padding(start = 8.dp, top = 8.dp)
-        .let { if (isVanilla) it.clip(RoundedCornerShape(16.dp)) else it }
-        .background(color = if (isVanilla) FixedColors.Dark else Palette.Black)
-        .padding(horizontal = 8.dp, vertical = 4.dp)
-    )
+    ArticleBadge(articleMeta)
   }
   Text(
     modifier = modifier,
@@ -230,6 +237,39 @@ fun EditorialsViewCard(
     color = Palette.White
   )
 }
+
+/**
+ * The label over the picture of an article's card: what the article says of itself, and
+ * where it says nothing, as those of the new services do, the kind of article it is.
+ */
+@Composable
+internal fun ArticleBadge(articleMeta: ArticleMeta) {
+  val label = articleMeta.caption.ifBlank { null } ?: articleMeta.subtype.label() ?: return
+  val isVanilla = BuildConfig.FLAVOR_brand == "vanilla"
+  Text(
+    text = label,
+    style = AGTypography.BodyBold,
+    color = if (isVanilla) FixedColors.White else Palette.Primary,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+    modifier = Modifier
+      .padding(start = 8.dp, top = 8.dp)
+      .let { if (isVanilla) it.clip(RoundedCornerShape(16.dp)) else it }
+      .background(color = if (isVanilla) FixedColors.Dark else Palette.Black)
+      .padding(horizontal = 8.dp, vertical = 4.dp)
+  )
+}
+
+/** The kind of an article in the app's words, null for one of no kind the app tells apart. */
+@Composable
+private fun ArticleType.label(): String? = when (this) {
+  ArticleType.APP_OF_THE_WEEK -> R.string.editorial_kind_app_of_the_week
+  ArticleType.GAME_OF_THE_WEEK -> R.string.editorial_kind_game_of_the_week
+  ArticleType.COLLECTION -> R.string.editorial_kind_collection
+  ArticleType.NEWS -> R.string.editorial_kind_news
+  ArticleType.NEW_APP -> R.string.editorial_kind_new_app
+  ArticleType.OTHER -> null
+}?.let { stringResource(it) }
 
 @PreviewDark
 @Composable

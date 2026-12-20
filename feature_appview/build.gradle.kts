@@ -14,7 +14,6 @@ dependencies {
   api(projects.featureReportApp)
   implementation(projects.featureEditorial)
   implementation(projects.downloadView)
-  implementation(projects.featureReactions)
   implementation(projects.featureCampaigns)
 
   implementation(libs.custom.chrome.tab)

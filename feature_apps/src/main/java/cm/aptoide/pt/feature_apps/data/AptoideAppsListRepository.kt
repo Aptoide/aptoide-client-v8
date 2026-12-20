@@ -44,20 +44,6 @@ internal class AptoideAppsListRepository @Inject constructor(
       ?: throw IllegalStateException()
   }
 
-  override suspend fun getAppsList(
-    storeId: Long,
-    groupId: Long,
-    bypassCache: Boolean,
-  ): List<App> = withContext(scope.coroutineContext) {
-    appsRemoteDataSource.getAppsList(
-      storeId = storeId,
-      groupId = groupId,
-      bypassCache = if (bypassCache) CacheConstants.NO_CACHE else null
-    )
-      .datalist?.list?.let(mapper::map)
-      ?: throw IllegalStateException()
-  }
-
   override suspend fun getRecommended(path: String): List<App> =
     withContext(scope.coroutineContext) {
       appsRemoteDataSource.getRecommendedAppsList(
@@ -115,13 +101,6 @@ internal class AptoideAppsListRepository @Inject constructor(
     suspend fun getAppsList(
       @Path(value = "query", encoded = true) path: String,
       @Query("store_name") storeName: String?,
-      @Header(CacheConstants.CACHE_CONTROL_HEADER) bypassCache: String?,
-    ): BaseV7DataListResponse<AppJSON>
-
-    @GET("apps/get/")
-    suspend fun getAppsList(
-      @Query("store_id", encoded = true) storeId: Long,
-      @Query("group_id", encoded = true) groupId: Long,
       @Header(CacheConstants.CACHE_CONTROL_HEADER) bypassCache: String?,
     ): BaseV7DataListResponse<AppJSON>
 

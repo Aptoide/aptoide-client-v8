@@ -25,6 +25,11 @@ data class Article(
   val views: Long,
   val relatedTag: String,
   val content: List<Paragraph>,
+  /**
+   * What the article is addressed by in the new services, which is also its [id] then. Null
+   * for an article of v7, which goes by the id of its card.
+   */
+  val slug: String? = null,
 )
 
 data class Paragraph(
@@ -33,6 +38,11 @@ data class Paragraph(
   val action: Action?,
   val media: List<Media>,
   val app: App?,
+  /**
+   * Whether [title] and [message] mark bold, italic and links the way markdown does, as the
+   * texts of the new services do. Those of v7 are plain and shown as they are.
+   */
+  val formatted: Boolean = false,
 )
 
 data class ArticleMeta(
@@ -45,6 +55,8 @@ data class ArticleMeta(
   val subtype: ArticleType,
   val date: String,
   val views: Long,
+  /** As [Article.slug]: what to open the article by, when the new services listed it. */
+  val slug: String? = null,
 )
 
 enum class ArticleType {

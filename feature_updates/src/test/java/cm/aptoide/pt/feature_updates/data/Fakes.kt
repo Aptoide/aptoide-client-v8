@@ -57,6 +57,4 @@ internal class FakeAppUpdateDao : AppUpdateDao {
 
   override suspend fun remove(vararg data: AppUpdateData) =
     rows.update { it - data.map { row -> row.packageName }.toSet() }
-
-  override suspend fun clear() = rows.update { emptyMap() }
 }
