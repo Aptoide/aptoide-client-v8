@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import androidx.annotation.StringRes
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -71,15 +72,16 @@ data class ExchangeErrorText(
       body = R.string.play_and_earn_exchange_error_being_checked_body,
     )
 
+    // AND-1007: the hold screen's words.
     val Restricted = ExchangeErrorText(
-      title = R.string.play_and_earn_exchange_error_restricted_title,
-      body = R.string.play_and_earn_exchange_error_restricted_body,
+      title = R.string.play_and_earn_hold_title,
+      body = R.string.play_and_earn_hold_generic_body,
     )
 
-    // AND-964: the Rewards tab's words for the same refusal.
+    // AND-964: the Rewards tab's words for the same refusal (AND-1007: the revamp's).
     val Vpn = ExchangeErrorText(
-      title = R.string.play_and_earn_refused_title,
-      body = R.string.play_and_earn_refused_vpn_body,
+      title = PaEBlockedMessage.Vpn.title,
+      body = PaEBlockedMessage.Vpn.body,
     )
   }
 }

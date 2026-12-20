@@ -155,6 +155,8 @@ fun PaEInstallStageView(
   firstOpenMission: PaEMission?,
   refresh: suspend () -> Result<PaEMissions>,
   navigate: (String) -> Unit,
+  /** Why the backend found the install not eligible (`prior_install`, …), for its text. */
+  notEligibleReason: String? = null,
   missionsContent: @Composable () -> Unit,
 ) {
   val computed = holder.result ?: return
@@ -265,6 +267,7 @@ fun PaEInstallStageView(
       packageName = packageName,
       state = PaERewardsState.NOT_ELIGIBLE,
       navigate = navigate,
+      reason = notEligibleReason,
     )
   }
 }

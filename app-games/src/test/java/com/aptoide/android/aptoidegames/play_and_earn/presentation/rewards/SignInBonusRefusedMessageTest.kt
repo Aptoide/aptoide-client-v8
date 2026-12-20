@@ -9,7 +9,8 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 
 // AND-953: a bonus refused right after the user's claim says why. AND-964 adds the VPN (the
-// bonus stays claimable) and the device limit (the bonus ends).
+// bonus stays claimable) and the device limit (the bonus ends). AND-1007: the texts of the
+// revamp's blocked screens, Try again for the VPN, and the network limit (B3).
 internal class SignInBonusRefusedMessageTest {
 
   @ParameterizedTest(name = "{0}")
@@ -17,7 +18,7 @@ internal class SignInBonusRefusedMessageTest {
     PaERefusalCode::class,
     names = [
       "ACCOUNT_RESTRICTED", "REGION_NOT_SUPPORTED", "DEVICE_NOT_SUPPORTED", "UPDATE_REQUIRED",
-      "VPN_NOT_ALLOWED", "SIGN_IN_BONUS_DEVICE_LIMIT",
+      "VPN_NOT_ALLOWED", "SIGN_IN_BONUS_DEVICE_LIMIT", "SIGN_IN_BONUS_NETWORK_LIMIT",
     ]
   )
   fun `Each refusal of the bonus has its own text`(code: PaERefusalCode) = scenario {
@@ -25,19 +26,28 @@ internal class SignInBonusRefusedMessageTest {
     m When "its text is chosen"
     val message = signInBonusRefusedMessage(code)
 
-    m Then "it is that refusal's existing text"
+    m Then "it is that refusal's short text, with Try again only for the VPN"
     val expected = when (code) {
-      PaERefusalCode.ACCOUNT_RESTRICTED -> R.string.play_and_earn_exchange_error_restricted_body
-      PaERefusalCode.REGION_NOT_SUPPORTED -> R.string.play_and_earn_refused_region_body
-      PaERefusalCode.DEVICE_NOT_SUPPORTED -> R.string.play_and_earn_refused_device_body
-      PaERefusalCode.VPN_NOT_ALLOWED -> R.string.play_and_earn_refused_vpn_body
+      PaERefusalCode.ACCOUNT_RESTRICTED -> R.string.play_and_earn_bonus_refused_hold
+      PaERefusalCode.REGION_NOT_SUPPORTED -> R.string.play_and_earn_bonus_refused_region
+      PaERefusalCode.DEVICE_NOT_SUPPORTED -> R.string.play_and_earn_bonus_refused_device
+      PaERefusalCode.UPDATE_REQUIRED -> R.string.play_and_earn_bonus_refused_update
+      PaERefusalCode.VPN_NOT_ALLOWED -> R.string.play_and_earn_bonus_refused_vpn
       PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT ->
         R.string.play_and_earn_refused_bonus_device_limit_body
 
-      PaERefusalCode.UPDATE_REQUIRED -> R.string.play_and_earn_refused_update_body
+      PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT ->
+        R.string.play_and_earn_bonus_refused_network_limit
+
       else -> error("not a refusal of the bonus: $code")
     }
-    assertEquals(expected, message)
+    assertEquals(
+      SignInBonusRefusedMessage(
+        text = expected,
+        tryAgain = code == PaERefusalCode.VPN_NOT_ALLOWED,
+      ),
+      message,
+    )
   }
 
   @ParameterizedTest(name = "{0}")
@@ -46,10 +56,10 @@ internal class SignInBonusRefusedMessageTest {
     mode = EnumSource.Mode.EXCLUDE,
     names = [
       "ACCOUNT_RESTRICTED", "REGION_NOT_SUPPORTED", "DEVICE_NOT_SUPPORTED", "UPDATE_REQUIRED",
-      "VPN_NOT_ALLOWED", "SIGN_IN_BONUS_DEVICE_LIMIT",
+      "VPN_NOT_ALLOWED", "SIGN_IN_BONUS_DEVICE_LIMIT", "SIGN_IN_BONUS_NETWORK_LIMIT",
     ]
   )
-  fun `A refusal that does not end the bonus has no text`(code: PaERefusalCode) = scenario {
+  fun `A refusal that is not about the bonus has no text`(code: PaERefusalCode) = scenario {
     m Given "a ${code.name} refusal, which keeps the bonus claimable"
     m When "its text is chosen"
     val message = signInBonusRefusedMessage(code)

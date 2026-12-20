@@ -39,12 +39,16 @@ import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.iconRes
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.rememberPreferredPaEReward
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiStateProvider
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsExchangeThreshold
 import com.aptoide.android.aptoidegames.theme.AGTypography
@@ -81,6 +85,7 @@ fun redeemRewardScreen(
   PaERestrictedGate(navigateBack = navigateBack) {
     val rewardType = rememberPreferredPaEReward()
     val uiState = rememberUnitsBalanceUiState()
+    val vpnTryAgain = rememberUnitsBalanceTryAgain()
     val rewardsDestination = rememberRewardsDestination()
     val paeAnalytics = rememberPaEAnalytics()
 
@@ -101,6 +106,7 @@ fun redeemRewardScreen(
         paeAnalytics.sendPaERedeemEarnMoreClick()
         navigate(rewardsDestination)
       },
+      vpnTryAgain = vpnTryAgain,
     )
   }
 }
@@ -114,6 +120,7 @@ fun RedeemRewardScreen(
   navigateBack: () -> Unit,
   onRedeem: (String) -> Unit,
   onEarnMore: () -> Unit,
+  vpnTryAgain: UnitsBalanceTryAgain? = null,
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -129,10 +136,21 @@ fun RedeemRewardScreen(
 
         // Palette.White reads on this flow's own background; the error view's default does
         // not in Vanilla (same as the email screen).
-        is UnitsBalanceUiState.Error -> GenericErrorView(
-          onRetryClick = uiState.retry,
-          contentColor = Palette.White,
-        )
+        // AND-1007: refused for a VPN, the balance says so; Try again checks the phone first.
+        is UnitsBalanceUiState.Error -> if (uiState.vpn) {
+          PaEBlockedView(
+            message = PaEBlockedMessage.Vpn,
+            units = null,
+            tryAgain = vpnTryAgain?.state,
+            onAction = { vpnTryAgain?.tryAgain?.invoke() ?: uiState.retry() },
+            modifier = Modifier.verticalScroll(rememberScrollState()),
+          )
+        } else {
+          GenericErrorView(
+            onRetryClick = uiState.retry,
+            contentColor = Palette.White,
+          )
+        }
 
         is UnitsBalanceUiState.Idle -> RedeemRewardContent(
           rewardType = rewardType,

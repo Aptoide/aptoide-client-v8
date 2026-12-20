@@ -235,6 +235,36 @@ internal class PaESessionRefusalsTest {
     assertNull(refusals.blockingRefusalOf(OTHER_GAME))
   }
 
+  @Test
+  fun `Clearing the VPN forgets only the VPN refusal`() = coScenario {
+    m Given "a VPN refusal on every game and another game's region refusal"
+    refusals.record(GAME, PaERefusal(PaERefusalCode.VPN_NOT_ALLOWED))
+    refusals.record(OTHER_GAME, PaERefusal(PaERefusalCode.REGION_NOT_SUPPORTED))
+
+    m When "the phone no longer reports a VPN and the VPN refusal is cleared (AND-1007)"
+    refusals.clearVpn()
+
+    m Then "this game shows nothing, the other game keeps its region refusal"
+    assertNull(refusals.observe(GAME).first())
+    assertEquals(
+      PaERefusalCode.REGION_NOT_SUPPORTED,
+      refusals.observe(OTHER_GAME).first()?.code,
+    )
+  }
+
+  @Test
+  fun `Clearing the VPN keeps a restricted account`() = scenario {
+    m Given "a restricted account, which a later VPN refusal does not replace"
+    refusals.record(GAME, PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED))
+    refusals.record(GAME, PaERefusal(PaERefusalCode.VPN_NOT_ALLOWED))
+
+    m When "the VPN refusal is cleared"
+    refusals.clearVpn()
+
+    m Then "the restricted account still blocks"
+    assertEquals(PaERefusalCode.ACCOUNT_RESTRICTED, refusals.blockingRefusalOf(GAME)?.code)
+  }
+
   private companion object {
     const val GAME = "com.game"
     const val OTHER_GAME = "com.other.game"

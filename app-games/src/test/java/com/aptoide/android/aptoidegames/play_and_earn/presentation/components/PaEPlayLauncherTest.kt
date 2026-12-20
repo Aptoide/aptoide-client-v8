@@ -27,12 +27,14 @@ internal class PaEPlayLauncherTest {
     optedIn: Boolean = true,
     hasUsagePermissions: () -> Boolean = { true },
     canRequestPermissions: Boolean = true,
+    restricted: Boolean = false,
   ) = PaEPlayLauncher(
     tracking = tracking,
     usageTrackingEnabled = usageTrackingEnabled,
     optedIn = optedIn,
     hasUsagePermissions = hasUsagePermissions,
     canRequestPermissions = canRequestPermissions,
+    restricted = restricted,
   )
 
   private fun PaEPlayLauncher.launch(
@@ -161,6 +163,37 @@ internal class PaEPlayLauncherTest {
 
     m Then "the current permission state counts"
     assertEquals(PaEPlayMode.TRACKING, mode)
+  }
+
+  // AND-1007: a restricted account plays every game; only its rewards are held.
+  @ParameterizedTest(name = "{0}")
+  @EnumSource(PaETracking::class)
+  fun `A restricted account's Play only opens the game`(tracking: PaETracking) = scenario {
+    m Given "a restricted account on a $tracking campaign, with every permission"
+    val calls = Calls()
+
+    m When "Play is launched"
+    launcher(tracking, restricted = true).launch(calls)
+
+    m Then "the game opens, and no service starts: the session would only be refused"
+    assertEquals(
+      listOf(1, 0, null, 0),
+      listOf(calls.open, calls.tracking, calls.status, calls.permissions),
+    )
+  }
+
+  @Test
+  fun `A restricted account is never sent to the permission screens`() = scenario {
+    m Given "a restricted account on a play-time campaign without the permissions"
+    m When "the mode is picked"
+    val mode = launcher(
+      PaETracking.APTOIDE,
+      hasUsagePermissions = { false },
+      restricted = true,
+    ).mode()
+
+    m Then "it only opens the game"
+    assertEquals(PaEPlayMode.OPEN_ONLY, mode)
   }
 
   @Test

@@ -16,7 +16,6 @@ import cm.aptoide.pt.extensions.PreviewDark
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnNotEligibleInfoRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsPausedInfoRoute
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -24,7 +23,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
 
 /**
  * Replaces the missions on the game's Rewards tab while they don't count (AND-881): paused until
- * the game's tracking tool confirms the install, or not eligible after it rejected it.
+ * the game's tracking tool confirms the install, or not eligible after it rejected it. A
+ * rejected install says why, from the partner's [reason] (AND-1007).
  */
 @Composable
 fun PaERewardsBlockedView(
@@ -32,8 +32,27 @@ fun PaERewardsBlockedView(
   state: PaERewardsState,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
+  reason: String? = null,
 ) {
-  val notEligible = state == PaERewardsState.NOT_ELIGIBLE
+  if (state == PaERewardsState.NOT_ELIGIBLE) {
+    PaENotEligibleView(
+      packageName = packageName,
+      reason = reason,
+      navigate = navigate,
+      modifier = modifier,
+    )
+    return
+  }
+  PaERewardsPausedView(packageName = packageName, navigate = navigate, modifier = modifier)
+}
+
+/** "Rewards paused" as before the four install states (AND-881); their switch-off path. */
+@Composable
+private fun PaERewardsPausedView(
+  packageName: String,
+  navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
+) {
   val paeAnalytics = rememberPaEAnalytics()
   Column(
     modifier = modifier
@@ -43,19 +62,13 @@ fun PaERewardsBlockedView(
     verticalArrangement = Arrangement.spacedBy(16.dp),
   ) {
     Text(
-      text = stringResource(
-        if (notEligible) R.string.play_and_earn_not_eligible_title
-        else R.string.play_and_earn_rewards_paused_title
-      ),
+      text = stringResource(R.string.play_and_earn_rewards_paused_title),
       style = AGTypography.Title,
       color = Palette.Yellow100,
       textAlign = TextAlign.Center,
     )
     Text(
-      text = stringResource(
-        if (notEligible) R.string.play_and_earn_not_eligible_body
-        else R.string.play_and_earn_rewards_paused_body
-      ),
+      text = stringResource(R.string.play_and_earn_rewards_paused_body),
       style = AGTypography.DescriptionGames,
       color = Palette.White,
       textAlign = TextAlign.Center,
@@ -65,12 +78,9 @@ fun PaERewardsBlockedView(
       onClick = {
         paeAnalytics.sendPaERewardsBlockedLearnMoreClick(
           packageName = packageName,
-          state = if (notEligible) STATE_NOT_ELIGIBLE else STATE_PAUSED,
+          state = STATE_PAUSED,
         )
-        navigate(
-          if (notEligible) playAndEarnNotEligibleInfoRoute
-          else playAndEarnRewardsPausedInfoRoute
-        )
+        navigate(playAndEarnRewardsPausedInfoRoute)
       },
       modifier = Modifier.fillMaxWidth(),
     )
