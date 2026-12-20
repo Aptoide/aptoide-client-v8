@@ -17,8 +17,8 @@ import javax.inject.Singleton
  * asked on every read. Sent back to v7 this serves nothing, and the rows of v7 are read.
  *
  * A row of categories shows the categories its section lists where the categories read the
- * new services: all of them, or the games' alone in a games store, as its categories screen
- * does ([shownIn]). Where they were sent back to v7, the row keeps the place the service
+ * new services: all of them, or in a games store those its categories screen lists
+ * ([shownIn]). Where they were sent back to v7, the row keeps the place the service
  * gave it and reads the categories of the store from v7, which are the ones that open there.
  *
  * There is no falling back: a home the new services fail to answer fails.

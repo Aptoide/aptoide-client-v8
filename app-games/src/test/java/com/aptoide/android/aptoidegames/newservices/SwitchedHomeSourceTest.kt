@@ -119,6 +119,29 @@ internal class SwitchedHomeSourceTest {
   }
 
   @Test
+  fun `On a games store the row leaves out a game category known to hold no games`() =
+    coScenario { scope ->
+      // The categories screen does not list it either: a tile would open an empty list
+      m Given "the Aptoide Games catalog, whose section lists game categories with and without"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        categories = listOf(
+          CategoryResponse(slug = "action", title = "Action", parent = "games", appCount = 12),
+          CategoryResponse(slug = "trivia", title = "Trivia", parent = "games", appCount = 0),
+          CategoryResponse(slug = "puzzle", title = "Puzzle", parent = "games"),
+        ),
+      )
+
+      m When "the home is read"
+      val row = world.source.bundles(refresh = false)!!.single { it.type == Type.CATEGORIES }
+
+      m Then "the empty one is gone, and one of unknown size stays, in the section's order"
+      val listed = (row.content as BundleContent.Categories).categories
+      assertEquals(listOf("games/action", "games/puzzle"), listed.map { it.name })
+    }
+
+  @Test
   fun `On a games store a grid of application categories alone is no row`() =
     coScenario { scope ->
       m Given "the Aptoide Games catalog, whose section lists application categories only"
@@ -209,11 +232,11 @@ internal class SwitchedHomeSourceTest {
     assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
   }
 
-  // A category under each half of the catalog, and one the service gave no half
+  // A category under each half of the catalog, and one the service gave no half and no app
   private val bothHalves = listOf(
     CategoryResponse(slug = "tools", title = "Tools", parent = "applications"),
     CategoryResponse(slug = "action", title = "Action", parent = "games"),
-    CategoryResponse(slug = "puzzle", title = "Puzzle"),
+    CategoryResponse(slug = "puzzle", title = "Puzzle", appCount = 0),
   )
 
   private fun gamesStore(slug: String): CatalogVariant = when (slug) {
