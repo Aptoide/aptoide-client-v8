@@ -12,8 +12,7 @@ import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
 import cm.aptoide.pt.feature_apps.data.deviceapi.toApp
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_categories.data.deviceapi.toCategory
-import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
-import cm.aptoide.pt.feature_editorial.domain.ArticleType
+import cm.aptoide.pt.feature_editorial.data.deviceapi.articleCard
 import cm.aptoide.pt.feature_editorial.domain.asWebAddress
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
@@ -24,6 +23,7 @@ import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.domain.WHOLE_HOME_TAG_PREFIX
 import cm.aptoide.pt.feature_home.domain.WidgetAction
 import cm.aptoide.pt.feature_home.domain.WidgetActionType
+import java.time.ZoneId
 
 /**
  * The sections of a home as its rows, in the order served. A section of a kind this build
@@ -56,12 +56,14 @@ internal fun List<HomeSection?>.toSectionBundles(
   layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
   // What makes the attribution calls of the apps: see DeviceApiHomeDataSource
   campaignRepository: CampaignRepository?,
+  // Where the dates of the articles are told: see DeviceApiHomeDataSource
+  zone: ZoneId = ZoneId.systemDefault(),
 ): List<Bundle> {
   val names = RowNames()
   val placed = mutableSetOf<Type>()
   val apps = ShownApps(storeName, campaignRepository)
   return mapIndexedNotNull { index, section ->
-    section?.toBundle(place = index + 1, apps, names, placed, layouts)
+    section?.toBundle(place = index + 1, apps, names, placed, layouts, zone)
   }
 }
 
@@ -71,6 +73,7 @@ private fun HomeSection.toBundle(
   names: RowNames,
   placed: MutableSet<Type>,
   layouts: HomeRowLayouts,
+  zone: ZoneId,
 ): Bundle? = when (this) {
   is HomeSection.AppCollection -> section.apps.toApps(apps)?.let {
     val name = names.of(section.sectionSlug, "app_collection", place)
@@ -122,26 +125,23 @@ private fun HomeSection.toBundle(
     ),
   )
 
-  is HomeSection.EditorialCard -> section.slug.said()?.let { slug ->
-    // The card is the article: the row has no title of its own
+  // The card is the article: the row has no title of its own. A service that says only the
+  // picture and the title of the article leaves the rest of the card empty
+  is HomeSection.EditorialCard -> articleCard(
+    slug = section.slug,
+    title = section.title,
+    summary = section.summary,
+    coverImageUrl = section.coverImageUrl,
+    kind = section.subtype?.value,
+    publishedAt = section.publishedAt,
+    viewCount = section.viewCount?.toLong(),
+    zone = zone,
+  )?.let { article ->
     row(
       name = names.of(section.sectionSlug, "editorial_card", place),
       type = Type.EDITORIAL,
       title = null,
-      content = BundleContent.Article(
-        ArticleMeta(
-          id = slug,
-          title = section.title.orEmpty(),
-          url = "",
-          caption = "",
-          summary = "",
-          image = section.coverImageUrl.asWebAddress().orEmpty(),
-          subtype = ArticleType.OTHER,
-          date = "",
-          views = 0,
-          slug = slug,
-        )
-      ),
+      content = BundleContent.Article(article),
     )
   }
 

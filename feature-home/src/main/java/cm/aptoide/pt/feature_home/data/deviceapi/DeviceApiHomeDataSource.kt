@@ -8,6 +8,7 @@ import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.HomeRowLayouts
+import java.time.ZoneId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
@@ -29,6 +30,8 @@ import timber.log.Timber
  * [campaignRepository] makes the attribution calls the service asks for each app shown; a
  * build that makes none passes null.
  * [layouts] draws the rows the build's home of v7 draws its own way as that home does.
+ * The date of an article is told as the time of day in [zone], the phone's, which is how the
+ * list of articles tells it.
  */
 class DeviceApiHomeDataSource(
   private val home: HomeApi,
@@ -39,6 +42,7 @@ class DeviceApiHomeDataSource(
   private val locale: () -> String?,
   private val dispatcher: CoroutineDispatcher,
   private val layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
+  private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) {
 
   /**
@@ -54,7 +58,7 @@ class DeviceApiHomeDataSource(
         home.getHome(variant = variant.slug, locale = language, refresh = asked)
       }.sections.orEmpty()
       promos.await().toCardBundles(storeName, campaignRepository) +
-        sections.toSectionBundles(storeName, layouts, campaignRepository)
+        sections.toSectionBundles(storeName, layouts, campaignRepository, zone())
     }
   }
 

@@ -19,6 +19,7 @@ import cm.aptoide.pt.device_api.generated.model.HomeResponse
 import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
+import cm.aptoide.pt.device_api.generated.model.Subtype
 import cm.aptoide.pt.device_api.generated.model.TopChartSectionResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
@@ -27,6 +28,7 @@ import cm.aptoide.pt.device_api.union.PromoTarget
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
+import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
@@ -52,6 +54,8 @@ import org.junit.jupiter.params.provider.ValueSource
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 // The home of the new services: its sections in the order served, each already holding what
 // it shows, with the promo cards before them.
@@ -238,6 +242,70 @@ internal class DeviceApiHomeDataSourceTest {
     assertEquals("Battle Royale Heavyweights", article.title)
     assertEquals("https://img.test/cover.jpg", article.image)
   }
+
+  @Test
+  fun `An editorial card says the kind, the summary, the date and the views of its article`() =
+    coScenario { scope ->
+      m Given "a home whose editorial card says what a card of the list of articles shows"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(
+              slug = "vikings-war-of-clans-pvp",
+              title = "Vikings: War of Clans",
+              coverImageUrl = "https://img.test/vikings.jpg",
+              subtype = Subtype.NEWS,
+              summary = "The new season is here.",
+              publishedAt = "2026-10-29T15:04:05.123456Z",
+              viewCount = 1234,
+            )
+          )
+        )
+      )
+
+      m When "the home is read on a phone in Tokyo"
+      val row = dataSource(service, scope, zone = { ZoneId.of("Asia/Tokyo") })
+        .home(refresh = false)
+        .single()
+
+      m Then "the article of the card has its kind, its summary and its views"
+      val article = (row.content as BundleContent.Article).article
+      assertEquals(ArticleType.NEWS, article.subtype)
+      assertEquals("The new season is here.", article.summary)
+      assertEquals(1234, article.views)
+      m And "its date is the instant it was published at, as the time of day of the phone"
+      assertEquals("2026-10-30 00:04:05", article.date)
+      m And "the row still has no title of its own"
+      assertEquals("", row.title)
+    }
+
+  @Test
+  fun `An editorial card of a service that says only its picture and title is that alone`() =
+    coScenario { scope ->
+      // An older service, or a card that fell back to what its curator saved
+      m Given "a home whose editorial card has no kind, summary, date or views, and a date unread"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(slug = "a", title = "A", coverImageUrl = null)
+          ),
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(slug = "b", title = "B", publishedAt = "yesterday")
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val articles = dataSource(service, scope).home(refresh = false)
+        .map { (it.content as BundleContent.Article).article }
+
+      m Then "both cards are there, with nothing made up for what was not said"
+      assertEquals(listOf("a", "b"), articles.map { it.slug })
+      assertEquals(listOf(ArticleType.OTHER, ArticleType.OTHER), articles.map { it.subtype })
+      assertEquals(listOf("", ""), articles.map { it.summary })
+      assertEquals(listOf("", ""), articles.map { it.date })
+      assertEquals(listOf(0L, 0L), articles.map { it.views })
+    }
 
   @Test
   fun `A section this build does not know is skipped, and the others keep their place`() =
@@ -1151,6 +1219,7 @@ internal class DeviceApiHomeDataSourceTest {
     variant: CatalogVariant = CatalogVariant.Whole,
     locale: () -> String? = { "en" },
     campaignRepository: CampaignRepository? = null,
+    zone: () -> ZoneId = { ZoneOffset.UTC },
   ) = DeviceApiHomeDataSource(
     home = service,
     cards = service.cardsApi,
@@ -1159,6 +1228,7 @@ internal class DeviceApiHomeDataSourceTest {
     campaignRepository = campaignRepository,
     locale = locale,
     dispatcher = StandardTestDispatcher(scope.testScheduler),
+    zone = zone,
   )
 }
 
