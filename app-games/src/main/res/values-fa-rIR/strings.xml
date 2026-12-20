@@ -599,6 +599,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">حساب شما به دلیل سازوکارهای ضدتقلب محدود شده است. از بخش تنظیمات با پشتیبانی تماس بگیرید.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">از %1$s می‌توانید دوباره دریافت کنید.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">تلاش‌های بیش از حد. پس از %1$s دوباره امتحان کنید.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">پاداش شما به‌زودی باز می‌شود</string>
+  <string name="play_and_earn_exchange_first_redeem_body">اولین دریافت ۲۴ ساعت پس از اولین پاداش شما فعال می‌شود. زمان باقی‌مانده تا دریافت:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d ساعت %2$d دقیقه</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d دقیقه</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">ادامه کسب</string>
   <string name="play_and_earn_install_limit_body">به سقف نصب امروز Play &amp; Earn رسیده‌اید. دانلود بازی شما ادامه می‌یابد.</string>
   <string name="play_and_earn_install_limit_body_until">به سقف نصب امروز Play &amp; Earn رسیده‌اید. دانلود بازی شما ادامه می‌یابد. سقف در %1$s بازنشانی می‌شود.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 ایمیل شما نزد ما امن است. تنها برای ارسال این پاداش از آن استفاده می‌کنیم.</string>

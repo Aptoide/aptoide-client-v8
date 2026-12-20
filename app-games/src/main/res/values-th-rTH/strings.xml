@@ -584,6 +584,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">บัญชีของคุณถูกจำกัดเนื่องจากระบบป้องกันการฉ้อโกง ติดต่อเราที่ การตั้งค่า &gt; สนับสนุน</string>
   <string name="play_and_earn_exchange_error_limit_body_until">คุณจะแลกได้อีกครั้งในวันที่ %1$s</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ลองหลายครั้งเกินไป ลองอีกครั้งหลัง %1$s</string>
+  <string name="play_and_earn_exchange_first_redeem_title">รางวัลของคุณจะปลดล็อกเร็วๆ นี้</string>
+  <string name="play_and_earn_exchange_first_redeem_body">การแลกครั้งแรกจะเปิดหลังจากได้รับรางวัลแรก 24 ชม. คุณจะแลกได้ในอีก:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d ชม. %2$d นาที</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d นาที</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">รับต่อ</string>
   <string name="play_and_earn_install_limit_body">คุณถึงขีดจำกัดการติดตั้ง Play &amp; Earn ของวันนี้แล้ว เกมของคุณจะยังคงดาวน์โหลดต่อ</string>
   <string name="play_and_earn_install_limit_body_until">คุณถึงขีดจำกัดการติดตั้ง Play &amp; Earn ของวันนี้แล้ว เกมของคุณจะยังคงดาวน์โหลดต่อ ขีดจำกัดจะรีเซ็ตในวันที่ %1$s</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 อีเมลของคุณปลอดภัยกับเรา เราจะใช้เพียงเพื่อส่งรางวัลนี้ให้คุณเท่านั้น</string>

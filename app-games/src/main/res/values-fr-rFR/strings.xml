@@ -599,6 +599,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Votre compte a été restreint par nos mécanismes antifraude. Contactez Assistance dans Paramètres.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Vous pourrez échanger à nouveau le %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Trop de tentatives. Réessayez après %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Votre récompense sera bientôt disponible</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Votre premier échange est possible 24 h après votre première récompense. Vous pourrez échanger dans :</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d h %2$d min</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d min</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Continuer à gagner</string>
   <string name="play_and_earn_install_limit_body">Vous avez atteint la limite d\'installations Play &amp; Earn du jour. Votre jeu sera tout de même téléchargé.</string>
   <string name="play_and_earn_install_limit_body_until">Vous avez atteint la limite d\'installations Play &amp; Earn du jour. Votre jeu sera tout de même téléchargé. La limite sera réinitialisée le %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Votre e-mail est en sécurité. Nous l\'utiliserons uniquement pour vous envoyer cette récompense.</string>

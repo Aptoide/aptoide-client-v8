@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalReason
 import cm.aptoide.pt.aptoide_network.play_and_earn.reportUnlessPaERefusal
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
@@ -49,6 +50,12 @@ sealed interface ExchangeEmailUiState {
 enum class ExchangeErrorKind(val canRetry: Boolean, val hasEnd: Boolean = false) {
   Generic(canRetry = true),
   Limit(canRetry = false, hasEnd = true),
+
+  /**
+   * The 24h wait after the account's first reward (AND-982): a redeem limit the backend names,
+   * with a screen of its own that counts down to its end.
+   */
+  FirstRedeemWait(canRetry = false, hasEnd = true),
   TooManyAttempts(canRetry = false, hasEnd = true),
   BeingChecked(canRetry = false),
   Restricted(canRetry = false),
@@ -200,7 +207,11 @@ private fun PaERefusal?.endsRequest(): Boolean = when (this?.code) {
  * progress and a new one after a mismatch.
  */
 private fun PaERefusal?.toErrorKind(): ExchangeErrorKind = when (this?.code) {
-  PaERefusalCode.REDEEM_LIMIT -> ExchangeErrorKind.Limit
+  PaERefusalCode.REDEEM_LIMIT -> when (this?.reason) {
+    PaERefusalReason.FIRST_REDEEM_WAIT -> ExchangeErrorKind.FirstRedeemWait
+    null -> ExchangeErrorKind.Limit
+  }
+
   PaERefusalCode.TOO_MANY_ATTEMPTS -> ExchangeErrorKind.TooManyAttempts
   PaERefusalCode.REDEEM_OUTCOME_UNKNOWN,
   PaERefusalCode.REDEEM_UNDER_REVIEW -> ExchangeErrorKind.BeingChecked

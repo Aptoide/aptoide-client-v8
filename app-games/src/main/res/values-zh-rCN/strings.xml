@@ -584,6 +584,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">由于反欺诈机制，您的账户已受限。请在设置中联系支持。</string>
   <string name="play_and_earn_exchange_error_limit_body_until">您可于 %1$s 再次兑换。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">尝试次数过多，请在 %1$s 后重试。</string>
+  <string name="play_and_earn_exchange_first_redeem_title">您的奖励即将解锁</string>
+  <string name="play_and_earn_exchange_first_redeem_body">首次兑换将在您获得首个奖励 24 小时后开放。距可兑换还有：</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d 小时 %2$d 分钟</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d 分钟</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">继续赚取</string>
   <string name="play_and_earn_install_limit_body">您已达到今日 Play &amp; Earn 安装上限。您的游戏仍会继续下载。</string>
   <string name="play_and_earn_install_limit_body_until">您已达到今日 Play &amp; Earn 安装上限。您的游戏仍会继续下载。上限将于 %1$s 重置。</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 您的电子邮件很安全。我们仅用它向您发送此奖励。</string>

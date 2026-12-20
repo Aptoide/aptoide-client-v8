@@ -629,6 +629,11 @@
   <string name="play_and_earn_exchange_error_restricted_body">Ваш аккаунт ограничен системой защиты от мошенничества. Напишите нам: Настройки &gt; Поддержка.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Следующий обмен будет доступен %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Слишком много попыток. Повторите попытку после %1$s.</string>
+  <string name="play_and_earn_exchange_first_redeem_title">Награда скоро станет доступна</string>
+  <string name="play_and_earn_exchange_first_redeem_body">Первый обмен открывается через 24 ч после первой награды. Обмен будет доступен через:</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown">%1$d ч %2$d мин</string>
+  <string name="play_and_earn_exchange_first_redeem_countdown_minutes">%1$d мин</string>
+  <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Зарабатывать дальше</string>
   <string name="play_and_earn_install_limit_body">Достигнут дневной лимит установок Play &amp; Earn. Игра всё равно будет загружена.</string>
   <string name="play_and_earn_install_limit_body_until">Достигнут дневной лимит установок Play &amp; Earn. Игра всё равно будет загружена. Лимит обновится %1$s.</string>
   <string name="play_and_earn_exchange_email_safe_note">🔒 Ваша эл. почта в безопасности. Мы используем её только для отправки этой награды.</string>
