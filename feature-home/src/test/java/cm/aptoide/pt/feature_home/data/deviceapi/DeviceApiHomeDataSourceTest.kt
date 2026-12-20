@@ -13,12 +13,15 @@ import cm.aptoide.pt.device_api.generated.model.CategoryResponse
 import cm.aptoide.pt.device_api.generated.model.ChartListingResponse
 import cm.aptoide.pt.device_api.generated.model.ClientSlotSectionResponse
 import cm.aptoide.pt.device_api.generated.model.EditorialCardSectionResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialListSectionResponse
+import cm.aptoide.pt.device_api.generated.model.EditorialRowItemResponse
 import cm.aptoide.pt.device_api.generated.model.EditorialTargetResponse
 import cm.aptoide.pt.device_api.generated.model.FeaturedBannerSectionResponse
 import cm.aptoide.pt.device_api.generated.model.HomeResponse
 import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
+import cm.aptoide.pt.device_api.generated.model.Subtype
 import cm.aptoide.pt.device_api.generated.model.TopChartSectionResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
 import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
@@ -27,6 +30,7 @@ import cm.aptoide.pt.device_api.union.PromoTarget
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
+import cm.aptoide.pt.feature_editorial.domain.ArticleType
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
@@ -34,6 +38,7 @@ import cm.aptoide.pt.feature_home.domain.PromoDestination
 import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.domain.WidgetAction
 import cm.aptoide.pt.feature_home.domain.WidgetActionType
+import cm.aptoide.pt.feature_home.domain.actionsUrls
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
@@ -52,6 +57,8 @@ import org.junit.jupiter.params.provider.ValueSource
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 // The home of the new services: its sections in the order served, each already holding what
 // it shows, with the promo cards before them.
@@ -238,6 +245,198 @@ internal class DeviceApiHomeDataSourceTest {
     assertEquals("Battle Royale Heavyweights", article.title)
     assertEquals("https://img.test/cover.jpg", article.image)
   }
+
+  @Test
+  fun `An editorial card says the kind, the summary, the date and the views of its article`() =
+    coScenario { scope ->
+      m Given "a home whose editorial card says what a card of the list of articles shows"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(
+              slug = "vikings-war-of-clans-pvp",
+              title = "Vikings: War of Clans",
+              coverImageUrl = "https://img.test/vikings.jpg",
+              subtype = Subtype.NEWS,
+              summary = "The new season is here.",
+              publishedAt = "2026-10-29T15:04:05.123456Z",
+              viewCount = 1234,
+            )
+          )
+        )
+      )
+
+      m When "the home is read on a phone in Tokyo"
+      val row = dataSource(service, scope, zone = { ZoneId.of("Asia/Tokyo") })
+        .home(refresh = false)
+        .single()
+
+      m Then "the article of the card has its kind, its summary and its views"
+      val article = (row.content as BundleContent.Article).article
+      assertEquals(ArticleType.NEWS, article.subtype)
+      assertEquals("The new season is here.", article.summary)
+      assertEquals(1234, article.views)
+      m And "its date is the instant it was published at, as the time of day of the phone"
+      assertEquals("2026-10-30 00:04:05", article.date)
+      m And "the row still has no title of its own"
+      assertEquals("", row.title)
+    }
+
+  @Test
+  fun `A row of articles holds them in the order sent, under its title, with a See All`() =
+    coScenario { scope ->
+      m Given "a home with a row of two articles that has more to show"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Editorial",
+              sectionSlug = "editorial",
+              items = listOf(vikings, mechArena),
+              hasMore = true,
+            )
+          )
+        )
+      )
+
+      m When "the home is read on a phone in Tokyo"
+      val row = dataSource(service, scope, zone = { ZoneId.of("Asia/Tokyo") })
+        .home(refresh = false)
+        .single()
+
+      m Then "it is an editorial row with the title and the name of its section"
+      assertEquals(Type.EDITORIAL, row.type)
+      assertEquals("Editorial", row.title)
+      assertEquals("home-editorial", row.tag)
+      m And "it holds the two articles in that order, each as a card of the list shows it"
+      val articles = (row.content as BundleContent.Articles).articles
+      assertEquals(listOf("vikings-war-of-clans-pvp", "mech-arena"), articles.map { it.slug })
+      assertEquals(listOf("Vikings: War of Clans", "Mech Arena"), articles.map { it.title })
+      assertEquals(
+        listOf(ArticleType.NEWS, ArticleType.GAME_OF_THE_WEEK),
+        articles.map { it.subtype },
+      )
+      assertEquals("The new season is here.", articles[0].summary)
+      assertEquals("https://img.test/vikings.jpg", articles[0].image)
+      assertEquals("2026-10-30 00:04:05", articles[0].date)
+      assertEquals(1234, articles[0].views)
+      m And "it offers the rest: the list of articles, which is read by no address"
+      assertTrue(row.hasMoreAction)
+      assertEquals(
+        listOf(
+          WidgetAction(type = WidgetActionType.BUTTON, tag = "home-editorial-more", url = "")
+        ),
+        row.actions,
+      )
+      m And "it gives the addresses kept for the lists of apps none to keep"
+      assertEquals(emptyMap<String, String>(), listOf(row).actionsUrls)
+    }
+
+  @Test
+  fun `A row of articles with no more to show, or with no title, offers no See All`() =
+    coScenario { scope ->
+      m Given "a row that shows all its articles, one that does not say, and one without a title"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "All of them",
+              sectionSlug = "all",
+              items = listOf(vikings),
+              hasMore = false,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Unsaid",
+              sectionSlug = "unsaid",
+              items = listOf(vikings),
+              hasMore = null,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = " ",
+              sectionSlug = "untitled",
+              items = listOf(vikings),
+              hasMore = true,
+            )
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "the three rows are there and none offers a See All"
+      assertEquals(listOf("home-all", "home-unsaid", "home-untitled"), rows.map { it.tag })
+      assertEquals(listOf("All of them", "Unsaid", ""), rows.map { it.title })
+      assertEquals(listOf(false, false, false), rows.map { it.hasMoreAction })
+    }
+
+  @Test
+  fun `An article that could not be opened is left out, and a row left with none is no row`() =
+    coScenario { scope ->
+      m Given "a row with an article without a slug and a null, a row of such alone, an empty row"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "Some",
+              sectionSlug = "some",
+              items = withNull(vikings.copy(slug = " "), mechArena),
+              hasMore = true,
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(
+              title = "None to open",
+              sectionSlug = "none-to-open",
+              items = listOf(vikings.copy(slug = null)),
+            )
+          ),
+          HomeSection.EditorialList(
+            EditorialListSectionResponse(title = "Empty", sectionSlug = "empty", items = null)
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val rows = dataSource(service, scope).home(refresh = false)
+
+      m Then "only the first is a row, with the article that can be opened"
+      assertEquals(listOf("home-some"), rows.map { it.tag })
+      val articles = (rows.single().content as BundleContent.Articles).articles
+      assertEquals(listOf("mech-arena"), articles.map { it.slug })
+    }
+
+  @Test
+  fun `An editorial card of a service that says only its picture and title is that alone`() =
+    coScenario { scope ->
+      // An older service, or a card that fell back to what its curator saved
+      m Given "a home whose editorial card has no kind, summary, date or views, and a date unread"
+      val service = FakeHomeService(
+        sections = listOf(
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(slug = "a", title = "A", coverImageUrl = null)
+          ),
+          HomeSection.EditorialCard(
+            EditorialCardSectionResponse(slug = "b", title = "B", publishedAt = "yesterday")
+          ),
+        )
+      )
+
+      m When "the home is read"
+      val articles = dataSource(service, scope).home(refresh = false)
+        .map { (it.content as BundleContent.Article).article }
+
+      m Then "both cards are there, with nothing made up for what was not said"
+      assertEquals(listOf("a", "b"), articles.map { it.slug })
+      assertEquals(listOf(ArticleType.OTHER, ArticleType.OTHER), articles.map { it.subtype })
+      assertEquals(listOf("", ""), articles.map { it.summary })
+      assertEquals(listOf("", ""), articles.map { it.date })
+      assertEquals(listOf(0L, 0L), articles.map { it.views })
+    }
 
   @Test
   fun `A section this build does not know is skipped, and the others keep their place`() =
@@ -1151,6 +1350,7 @@ internal class DeviceApiHomeDataSourceTest {
     variant: CatalogVariant = CatalogVariant.Whole,
     locale: () -> String? = { "en" },
     campaignRepository: CampaignRepository? = null,
+    zone: () -> ZoneId = { ZoneOffset.UTC },
   ) = DeviceApiHomeDataSource(
     home = service,
     cards = service.cardsApi,
@@ -1159,8 +1359,35 @@ internal class DeviceApiHomeDataSourceTest {
     campaignRepository = campaignRepository,
     locale = locale,
     dispatcher = StandardTestDispatcher(scope.testScheduler),
+    zone = zone,
   )
 }
+
+// A list as Gson reads one that has a null in it, whatever its type says
+@Suppress("UNCHECKED_CAST")
+private fun <T> withNull(vararg items: T): List<T> = (items.toList() + null) as List<T>
+
+private val vikings = EditorialRowItemResponse(
+  slug = "vikings-war-of-clans-pvp",
+  locale = "en",
+  subtype = Subtype.NEWS,
+  title = "Vikings: War of Clans",
+  summary = "The new season is here.",
+  coverImageUrl = "https://img.test/vikings.jpg",
+  publishedAt = "2026-10-29T15:04:05.123456Z",
+  viewCount = 1234,
+)
+
+private val mechArena = EditorialRowItemResponse(
+  slug = "mech-arena",
+  locale = "en",
+  subtype = Subtype.GAME_OF_THE_WEEK,
+  title = "Mech Arena",
+  summary = null,
+  coverImageUrl = null,
+  publishedAt = null,
+  viewCount = 0,
+)
 
 private val fortnite = AppSummaryResponse(
   packageName = "com.epicgames.fortnite",

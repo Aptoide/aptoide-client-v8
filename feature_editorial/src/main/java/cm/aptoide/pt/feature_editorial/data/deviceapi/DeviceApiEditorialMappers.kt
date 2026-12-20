@@ -21,23 +21,52 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * An article of a list as its card shows it. What the service does not send is left empty:
- * it has no v7 address and no free-text badge, the card shows the kind of the article in
- * its place. Null when there is no slug, as such an article could not be opened.
+ * An article of a list as its card shows it. Null when there is no slug, as such an article
+ * could not be opened.
  */
-internal fun EditorialListItemResponse.toArticleMeta(zone: ZoneId): ArticleMeta? {
-  val slug = slug?.takeIf { it.isNotBlank() } ?: return null
+internal fun EditorialListItemResponse.toArticleMeta(zone: ZoneId): ArticleMeta? = articleCard(
+  slug = slug,
+  title = title,
+  summary = summary,
+  coverImageUrl = coverImageUrl,
+  kind = subtype?.value,
+  publishedAt = publishedAt,
+  viewCount = viewCount,
+  zone = zone,
+)
+
+/**
+ * An article as its card shows it, from what the service says of one wherever it lists it:
+ * the list of articles and a home say the same of an article, each in a model of its own.
+ * [kind] is the kind as the service names it, and [publishedAt] the instant as it writes it,
+ * told as the time of day in [zone].
+ *
+ * What the service does not send is left empty: an article has no v7 address and no
+ * free-text badge, the card shows its kind in its place. Null when there is no slug, as such
+ * an article could not be opened.
+ */
+fun articleCard(
+  slug: String?,
+  title: String?,
+  summary: String?,
+  coverImageUrl: String?,
+  kind: String?,
+  publishedAt: String?,
+  viewCount: Long?,
+  zone: ZoneId,
+): ArticleMeta? {
+  val said = slug?.takeIf { it.isNotBlank() } ?: return null
   return ArticleMeta(
-    id = slug,
+    id = said,
     title = title.orEmpty(),
     url = "",
     caption = "",
     summary = summary.orEmpty(),
     image = coverImageUrl.asWebAddress().orEmpty(),
-    subtype = subtype.toArticleType(),
+    subtype = Subtype.entries.firstOrNull { it.value == kind }.toArticleType(),
     date = publishedAt.toV7Date(zone),
     views = viewCount ?: 0,
-    slug = slug,
+    slug = said,
   )
 }
 

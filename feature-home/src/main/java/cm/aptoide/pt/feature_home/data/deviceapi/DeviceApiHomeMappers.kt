@@ -13,8 +13,7 @@ import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiListUrl
 import cm.aptoide.pt.feature_apps.data.deviceapi.toApp
 import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_categories.data.deviceapi.toCategory
-import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
-import cm.aptoide.pt.feature_editorial.domain.ArticleType
+import cm.aptoide.pt.feature_editorial.data.deviceapi.articleCard
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.BundleContent
 import cm.aptoide.pt.feature_home.domain.BundleSource
@@ -24,6 +23,7 @@ import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.feature_home.domain.WHOLE_HOME_TAG_PREFIX
 import cm.aptoide.pt.feature_home.domain.WidgetAction
 import cm.aptoide.pt.feature_home.domain.WidgetActionType
+import java.time.ZoneId
 
 /**
  * The sections of a home as its rows, in the order served. A section of a kind this build
@@ -47,6 +47,10 @@ import cm.aptoide.pt.feature_home.domain.WidgetActionType
  * collection as a grid and a chart as a carousel, unless [layouts] draws a row of its name
  * another way: the way the build's home of v7 draws the row of that name.
  *
+ * A row of articles holds the articles the service sent with it, and offers the rest when
+ * the service says the list of articles has more: the rest is that list, which the app
+ * reads as it does anywhere else.
+ *
  * A section that is the place of a row the app draws itself is that row, holding nothing:
  * the screen fills it, as it does on a home of v7. A row this build does not draw there is
  * skipped, and so is a row the home has placed before.
@@ -56,12 +60,14 @@ internal fun List<HomeSection?>.toSectionBundles(
   layouts: HomeRowLayouts = HomeRowLayouts.BY_KIND,
   // What makes the attribution calls of the apps: see DeviceApiHomeDataSource
   campaignRepository: CampaignRepository?,
+  // Where the dates of the articles are told: see DeviceApiHomeDataSource
+  zone: ZoneId = ZoneId.systemDefault(),
 ): List<Bundle> {
   val names = RowNames()
   val placed = mutableSetOf<Type>()
   val apps = ShownApps(storeName, campaignRepository)
   return mapIndexedNotNull { index, section ->
-    section?.toBundle(place = index + 1, apps, names, placed, layouts)
+    section?.toBundle(place = index + 1, apps, names, placed, layouts, zone)
   }
 }
 
@@ -71,6 +77,7 @@ private fun HomeSection.toBundle(
   names: RowNames,
   placed: MutableSet<Type>,
   layouts: HomeRowLayouts,
+  zone: ZoneId,
 ): Bundle? = when (this) {
   is HomeSection.AppCollection -> section.apps.toApps(apps)?.let {
     val name = names.of(section.sectionSlug, "app_collection", place)
@@ -83,8 +90,9 @@ private fun HomeSection.toBundle(
       ),
       title = section.title,
       content = it,
-      rest = section.collectionSlug?.let(DeviceApiList::Collection)
-        .takeIf { section.hasMore == true },
+      restUrl = section.collectionSlug?.let(DeviceApiList::Collection)
+        .takeIf { section.hasMore == true }
+        ?.let(DeviceApiListUrl::build),
     )
   }
 
@@ -99,7 +107,8 @@ private fun HomeSection.toBundle(
       ),
       title = section.title,
       content = it,
-      rest = section.listing?.toList().takeIf { section.hasMore == true },
+      restUrl = section.listing?.toList().takeIf { section.hasMore == true }
+        ?.let(DeviceApiListUrl::build),
     )
   }
 
@@ -122,26 +131,46 @@ private fun HomeSection.toBundle(
     ),
   )
 
-  is HomeSection.EditorialCard -> section.slug.said()?.let { slug ->
-    // The card is the article: the row has no title of its own
+  // The card is the article: the row has no title of its own. A service that says only the
+  // picture and the title of the article leaves the rest of the card empty
+  is HomeSection.EditorialCard -> articleCard(
+    slug = section.slug,
+    title = section.title,
+    summary = section.summary,
+    coverImageUrl = section.coverImageUrl,
+    kind = section.subtype?.value,
+    publishedAt = section.publishedAt,
+    viewCount = section.viewCount?.toLong(),
+    zone = zone,
+  )?.let { article ->
     row(
       name = names.of(section.sectionSlug, "editorial_card", place),
       type = Type.EDITORIAL,
       title = null,
-      content = BundleContent.Article(
-        ArticleMeta(
-          id = slug,
-          title = section.title.orEmpty(),
-          url = "",
-          caption = "",
-          summary = "",
-          image = section.coverImageUrl.asWebAddress().orEmpty(),
-          subtype = ArticleType.OTHER,
-          date = "",
-          views = 0,
-          slug = slug,
-        )
-      ),
+      content = BundleContent.Article(article),
+    )
+  }
+
+  // The head of the list of articles, in its order. An article that could not be opened is
+  // left out, and so is a null the list was read with; a row left with none is no row
+  is HomeSection.EditorialList -> section.items.orEmpty().filterNotNull().mapNotNull { item ->
+    articleCard(
+      slug = item.slug,
+      title = item.title,
+      summary = item.summary,
+      coverImageUrl = item.coverImageUrl,
+      kind = item.subtype?.value,
+      publishedAt = item.publishedAt,
+      viewCount = item.viewCount?.toLong(),
+      zone = zone,
+    )
+  }.takeIf { it.isNotEmpty() }?.let { articles ->
+    row(
+      name = names.of(section.sectionSlug, "editorial_list", place),
+      type = Type.EDITORIAL,
+      title = section.title,
+      content = BundleContent.Articles(articles),
+      restUrl = NO_ADDRESS.takeIf { section.hasMore == true },
     )
   }
 
@@ -276,22 +305,22 @@ private class RowNames {
 }
 
 /**
- * A row named [name], holding [content]: nothing, when the app fills the row itself. [rest]
- * is the list the row is the head of when it offers to show all of it: the offer is made
- * the way a row of v7 makes it, with the url the list is kept as, and is not made for a
- * list that has no url, nor by a row with no title.
+ * A row named [name], holding [content]: nothing, when the app fills the row itself.
+ * [restUrl] is where the rest is when the row offers to show all of it: the url a list of
+ * apps is kept as, the way a row of v7 says it, or [NO_ADDRESS] for the list of articles.
+ * The offer is not made without one, nor by a row with no title.
  */
 private fun row(
   name: String,
   type: Type,
   title: String?,
   content: BundleContent?,
-  rest: DeviceApiList? = null,
+  restUrl: String? = null,
   source: BundleSource = BundleSource.MANUAL,
 ) = Bundle(
   title = title.said().orEmpty(),
   actions = listOfNotNull(
-    rest?.takeIf { title.said() != null }?.let(DeviceApiListUrl::build)?.let { url ->
+    restUrl?.takeIf { title.said() != null }?.let { url ->
       WidgetAction(
         type = WidgetActionType.BUTTON,
         tag = "$WHOLE_HOME_TAG_PREFIX$name$MORE_SUFFIX",
@@ -312,6 +341,10 @@ private fun String?.said(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 // What the tag of an offer to see all of a row ends with, which is how a row is found to
 // make one
 private const val MORE_SUFFIX = "-more"
+
+// Where the rest of a row of articles is: the app's own list of articles, which its screen
+// reads by no address. Kept out of the addresses the lists of apps are read by
+private const val NO_ADDRESS = ""
 
 // What the name of every promo card starts with
 private const val CARD_PREFIX = "card-"
