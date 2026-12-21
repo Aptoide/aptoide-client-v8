@@ -546,6 +546,19 @@
   <string name="play_and_earn_stage_support">Need help? You can find Support in Settings.</string>
   <string name="play_and_earn_stage_other_games_button">See other games</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s was on this phone before Play &amp; Earn tracked an install. Its rewards are for new installs.</string>
+  <string name="play_and_earn_appview_hint_install">Install and complete the missions to earn up to %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Open %1$s to be able to earn up to %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">For new installs only.</string>
+  <string name="play_and_earn_appview_why_button">Why?</string>
+  <string name="play_and_earn_why_new_installs_title">Why new installs only?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s confirms each install with its own tracking tool. It can only confirm a phone it has not seen before.\n\nIf %1$s was on this phone in the past, the install may not be confirmed and its missions will not pay. Other games in Rewards still can.</string>
+  <string name="play_and_earn_sheet_got_it_button">Got it</string>
+  <string name="play_and_earn_mission_open_details">Open details</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d unit</item>
+    <item quantity="other">%1$d units</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Why isn\'t my device eligible?</string>
   <string name="play_and_earn_not_eligible_info_body">Each game uses a tracking tool to confirm the installs made through Aptoide Games, and it decides which ones qualify. Installs its security checks flag, for example from emulators or automated tools, don\'t count for the campaign.\n\nOther Play &amp; Earn games may still be available to you.</string>
   <string name="play_and_earn_waiting_title">Waiting...</string>

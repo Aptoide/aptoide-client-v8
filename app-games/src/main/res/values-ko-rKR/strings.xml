@@ -508,6 +508,18 @@
   <string name="play_and_earn_stage_support">도움이 필요하신가요? 설정에서 지원을 찾을 수 있습니다.</string>
   <string name="play_and_earn_stage_other_games_button">다른 게임 보기</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s은(는) Play &amp; Earn이 설치를 기록하기 전부터 이 휴대폰에 있었습니다. 보상은 새 설치에만 적용됩니다.</string>
+  <string name="play_and_earn_appview_hint_install">설치하고 미션을 완료하면 최대 %1$s을(를) 받을 수 있습니다.</string>
+  <string name="play_and_earn_appview_hint_open">%1$s을(를) 열면 최대 %2$s을(를) 받을 수 있습니다.</string>
+  <string name="play_and_earn_appview_new_installs_only">새 설치에만 해당됩니다.</string>
+  <string name="play_and_earn_appview_why_button">이유 보기</string>
+  <string name="play_and_earn_why_new_installs_title">새 설치에만 해당되는 이유</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s은(는) 자체 추적 도구로 각 설치를 확인합니다. 이전에 확인된 적 없는 휴대폰만 확인할 수 있습니다.\n\n과거에 이 휴대폰에 %1$s이(가) 있었다면 설치가 확인되지 않아 미션 보상이 지급되지 않을 수 있습니다. 보상의 다른 게임은 계속 보상을 받을 수 있습니다.</string>
+  <string name="play_and_earn_sheet_got_it_button">확인</string>
+  <string name="play_and_earn_mission_open_details">세부정보 열기</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="other">%1$d 유닛</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">이 기기가 대상이 아닌 이유는 무엇인가요?</string>
   <string name="play_and_earn_not_eligible_info_body">각 게임은 Aptoide Games를 통한 설치를 확인하기 위해 추적 도구를 사용하며, 어떤 설치가 대상인지 결정합니다. 에뮬레이터나 자동화 도구 등 보안 검사에서 감지된 설치는 캠페인에 포함되지 않습니다.\n\n다른 Play &amp; Earn 게임은 계속 이용할 수 있습니다.</string>
   <string name="play_and_earn_waiting_title">기다림...</string>

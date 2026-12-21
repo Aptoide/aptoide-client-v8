@@ -508,6 +508,18 @@
   <string name="play_and_earn_stage_support">お困りですか？［設定］から［サポート］をご利用ください。</string>
   <string name="play_and_earn_stage_other_games_button">他のゲームを見る</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s は、Play &amp; Earn がインストールを記録する前からこのスマートフォンにありました。報酬は新規インストールが対象です。</string>
+  <string name="play_and_earn_appview_hint_install">インストールしてミッションを完了すると、最大 %1$s を獲得できます。</string>
+  <string name="play_and_earn_appview_hint_open">%1$s を開くと、最大 %2$s を獲得できるようになります。</string>
+  <string name="play_and_earn_appview_new_installs_only">新規インストールのみ対象です。</string>
+  <string name="play_and_earn_appview_why_button">理由</string>
+  <string name="play_and_earn_why_new_installs_title">新規インストールのみの理由</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s は独自のトラッキングツールで各インストールを確認します。確認できるのは、これまでに検出されていないスマートフォンのみです。\n\n過去にこのスマートフォンに %1$s があった場合、インストールが確認されず、そのミッションは報酬の対象になりません。報酬にある他のゲームは引き続き対象です。</string>
+  <string name="play_and_earn_sheet_got_it_button">OK</string>
+  <string name="play_and_earn_mission_open_details">詳細を開く</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="other">%1$d ユニット</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">このデバイスが対象外なのはなぜですか？</string>
   <string name="play_and_earn_not_eligible_info_body">各ゲームは、Aptoide Games 経由のインストールを確認するためにトラッキングツールを使用し、対象となるインストールを判断しています。エミュレーターや自動化ツールなど、セキュリティチェックで検出されたインストールはキャンペーンの対象になりません。\n\nほかの Play &amp; Earn ゲームは引き続き利用できる場合があります。</string>
   <string name="play_and_earn_waiting_title">待機中...</string>

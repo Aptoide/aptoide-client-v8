@@ -19,7 +19,10 @@ import androidx.compose.material.Divider
 import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -96,6 +99,8 @@ fun PaEInstallView(
   onCancel: () -> Unit = {},
   navigate: ((String) -> Unit)? = null,
   showUninstall: Boolean = false,
+  /** AND-1006: whether the game is on the phone, as this button sees it, on each change. */
+  onInstalledChange: (Boolean) -> Unit = {},
 ) {
   val mmpInstallClick = rememberPaEMmpInstallClick(
     packageName = app.packageName,
@@ -109,6 +114,11 @@ fun PaEInstallView(
     prefetchPlayCatalog = true,
   )
   TrackPaEMmpInstallState(mmpInstallClick = mmpInstallClick, uiState = installViewState.uiState)
+  installViewState.uiState?.let { uiState ->
+    val installed = uiState is DownloadUiState.Installed || uiState is DownloadUiState.Outdated
+    val currentOnInstalledChange by rememberUpdatedState(onInstalledChange)
+    LaunchedEffect(installed) { currentOnInstalledChange(installed) }
+  }
   val uninstallLabel = stringResource(string.uninstall_button)
 
   // A Play & Earn game is only downloaded by a signed-in user (AND-876): logged-out taps go to

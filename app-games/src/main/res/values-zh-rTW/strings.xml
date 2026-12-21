@@ -508,6 +508,18 @@
   <string name="play_and_earn_stage_support">需要協助？可在「設定」中找到「支援」。</string>
   <string name="play_and_earn_stage_other_games_button">查看其他遊戲</string>
   <string name="play_and_earn_stage_already_installed_body">在 Play &amp; Earn 記錄安裝之前，%1$s 已在此手機上。其獎勵僅適用於新安裝。</string>
+  <string name="play_and_earn_appview_hint_install">安裝並完成任務，最多可賺取 %1$s。</string>
+  <string name="play_and_earn_appview_hint_open">開啟 %1$s，即可最多賺取 %2$s。</string>
+  <string name="play_and_earn_appview_new_installs_only">僅限新安裝。</string>
+  <string name="play_and_earn_appview_why_button">為什麼？</string>
+  <string name="play_and_earn_why_new_installs_title">為什麼僅限新安裝？</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s 使用自己的追蹤工具確認每次安裝，只能確認先前從未見過的手機。\n\n如果 %1$s 以前安裝在這支手機上，此次安裝可能無法確認，其任務也不會發放獎勵。獎勵中的其他遊戲仍然可以。</string>
+  <string name="play_and_earn_sheet_got_it_button">知道了</string>
+  <string name="play_and_earn_mission_open_details">開啟詳細資料</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="other">%1$d 個單位</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">為什麼我的裝置不符合資格？</string>
   <string name="play_and_earn_not_eligible_info_body">每款遊戲都會使用追蹤工具來確認透過 Aptoide Games 完成的安裝，並決定哪些安裝符合資格。被其安全檢查標記的安裝（例如來自模擬器或自動化工具的安裝）不計入此活動。\n\n其他 Play &amp; Earn 遊戲可能仍對您開放。</string>
   <string name="play_and_earn_waiting_title">等待中...</string>

@@ -508,6 +508,18 @@
   <string name="play_and_earn_stage_support">ต้องการความช่วยเหลือ? ไปที่ สนับสนุน ในการตั้งค่า</string>
   <string name="play_and_earn_stage_other_games_button">ดูเกมอื่น</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s อยู่บนโทรศัพท์เครื่องนี้ก่อนที่ Play &amp; Earn จะบันทึกการติดตั้ง รางวัลมีไว้สำหรับการติดตั้งใหม่</string>
+  <string name="play_and_earn_appview_hint_install">ติดตั้งและทำภารกิจให้สำเร็จเพื่อรับสูงสุด %1$s</string>
+  <string name="play_and_earn_appview_hint_open">เปิด %1$s เพื่อให้รับได้สูงสุด %2$s</string>
+  <string name="play_and_earn_appview_new_installs_only">สำหรับการติดตั้งใหม่เท่านั้น</string>
+  <string name="play_and_earn_appview_why_button">ทำไม</string>
+  <string name="play_and_earn_why_new_installs_title">ทำไมจึงเฉพาะการติดตั้งใหม่</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s ยืนยันการติดตั้งแต่ละครั้งด้วยเครื่องมือติดตามของตนเอง ซึ่งยืนยันได้เฉพาะโทรศัพท์ที่ไม่เคยพบมาก่อน\n\nหาก %1$s เคยอยู่บนโทรศัพท์เครื่องนี้มาก่อน การติดตั้งอาจไม่ได้รับการยืนยันและภารกิจของเกมจะไม่ได้รับรางวัล เกมอื่นในรางวัลยังคงให้รางวัลได้</string>
+  <string name="play_and_earn_sheet_got_it_button">เข้าใจแล้ว</string>
+  <string name="play_and_earn_mission_open_details">เปิดรายละเอียด</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="other">%1$d หน่วย</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">ทำไมอุปกรณ์ของฉันถึงไม่มีสิทธิ์</string>
   <string name="play_and_earn_not_eligible_info_body">แต่ละเกมใช้เครื่องมือติดตามเพื่อยืนยันการติดตั้งผ่าน Aptoide Games และตัดสินว่าการติดตั้งใดมีสิทธิ์ การติดตั้งที่ถูกตรวจพบโดยการตรวจสอบความปลอดภัย เช่น จากโปรแกรมจำลองหรือเครื่องมืออัตโนมัติ จะไม่นับรวมในแคมเปญ\n\nเกม Play &amp; Earn อื่นๆ อาจยังพร้อมให้คุณเล่น</string>
   <string name="play_and_earn_waiting_title">กำลังรอ...</string>

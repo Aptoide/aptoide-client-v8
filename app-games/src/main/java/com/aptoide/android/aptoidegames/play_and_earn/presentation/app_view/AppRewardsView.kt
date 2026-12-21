@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.Divider
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,8 +33,9 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -51,18 +56,18 @@ import cm.aptoide.pt.campaigns.presentation.rememberPaEMissions
 import cm.aptoide.pt.campaigns.presentation.rememberPaEMissionsRefresh
 import cm.aptoide.pt.extensions.getPackageInfo
 import cm.aptoide.pt.feature_apps.data.randomApp
-import cm.aptoide.pt.play_and_earn.exchange.presentation.rememberExchangeRate
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
+import com.aptoide.android.aptoidegames.BottomSheetContent
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getMissionHexagonCompletedIcon
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getSmallCoinIcon
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.rememberIsPaEUsageTrackingEnabled
 import com.aptoide.android.aptoidegames.play_and_earn.rememberPaEInstallStatesEnabled
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
-import java.math.RoundingMode
 
 /**
  * The game page's Rewards tab.
@@ -73,11 +78,17 @@ fun AppRewardsView(
   packageName: String,
   appName: String,
   navigate: (String) -> Unit = {},
+  showBottomSheet: ((BottomSheetContent?) -> Unit)? = null,
 ) {
   // AND-951: a restricted account sees the restricted screen instead, whatever the session says.
   // The game page around it already scrolls.
   PaERestrictedGate(scrollable = false) {
-    AppRewardsContent(packageName = packageName, appName = appName, navigate = navigate)
+    AppRewardsContent(
+      packageName = packageName,
+      appName = appName,
+      navigate = navigate,
+      showBottomSheet = showBottomSheet,
+    )
   }
 }
 
@@ -86,6 +97,7 @@ private fun AppRewardsContent(
   packageName: String,
   appName: String,
   navigate: (String) -> Unit,
+  showBottomSheet: ((BottomSheetContent?) -> Unit)?,
 ) {
   val (missionsState, reload) = rememberPaEMissions(packageName)
   val refresh = rememberPaEMissionsRefresh(packageName)
@@ -95,6 +107,12 @@ private fun AppRewardsContent(
   val refusalCode = rememberPaESessionRefusalCode(packageName)
   val funnel = rememberPaERewardsFunnel()
   val isUsageTrackingEnabled = rememberIsPaEUsageTrackingEnabled()
+  val analytics = rememberPaEAnalytics()
+  // AND-1006: a mission row opens its full text.
+  val openMission: (PaEMission) -> Unit = { mission ->
+    analytics.sendPaEMissionDetailClick(mission.type)
+    showBottomSheet?.invoke(PaEMissionDetailSheet(missionSheetContent(mission)))
+  }
   val lifecycleOwner = LocalLifecycleOwner.current
   val packageManager = LocalContext.current.packageManager
   val readInstalled = { packageManager.getPackageInfo(packageName) != null }
@@ -163,7 +181,7 @@ private fun AppRewardsContent(
       ) {
         Column {
           CheckpointsSection(missionsState.paeMissions.checkpoints)
-          MissionsSection(missions)
+          MissionsSection(missions, onOpen = openMission)
         }
       }
     } else {
@@ -180,7 +198,7 @@ private fun AppRewardsContent(
           }
           Column {
             CheckpointsSection(missionsState.paeMissions.checkpoints)
-            MissionsSection(missions)
+            MissionsSection(missions, onOpen = openMission)
           }
         }
 
@@ -209,12 +227,12 @@ private fun PaEMissions.shownMissions(isUsageTrackingEnabled: Boolean): List<PaE
   if (isUsageTrackingEnabled) missions else missions.filterNot { it.isTimeBased() }
 
 @Composable
-private fun MissionsSection(missions: List<PaEMission>) {
+private fun MissionsSection(missions: List<PaEMission>, onOpen: (PaEMission) -> Unit) {
   if (missions.isNotEmpty()) {
     RewardsSection(
       title = stringResource(R.string.play_and_earn_missions_title),
       items = missions,
-      itemContent = { mission -> MissionItem(mission) }
+      itemContent = { mission -> MissionItem(mission, onOpen = { onOpen(mission) }) }
     )
   }
 }
@@ -308,9 +326,7 @@ private fun CheckpointItem(checkpoint: PaEMission) {
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           Text(
-            text = pluralStringResource(
-              R.plurals.play_and_earn_plus_units, checkpoint.units, checkpoint.units
-            ),
+            text = missionRewardText(checkpoint.units),
             style = AGTypography.InputsS,
             color = Palette.SecondaryAccentText
           )
@@ -346,9 +362,7 @@ private fun CheckpointItem(checkpoint: PaEMission) {
             horizontalArrangement = Arrangement.End
           ) {
             Text(
-              text = pluralStringResource(
-                R.plurals.play_and_earn_plus_units, checkpoint.units, checkpoint.units
-              ),
+              text = missionRewardText(checkpoint.units),
               style = AGTypography.InputsS,
               color = Palette.SecondaryAccentText
             )
@@ -360,20 +374,38 @@ private fun CheckpointItem(checkpoint: PaEMission) {
 }
 
 @Composable
-private fun MissionItem(mission: PaEMission) {
+private fun MissionItem(mission: PaEMission, onOpen: () -> Unit) {
+  // AND-1006: the row is a button that opens the mission's full text; screen readers announce
+  // it with "Open details".
+  val modifier = Modifier.clickable(
+    role = Role.Button,
+    onClickLabel = stringResource(R.string.play_and_earn_mission_open_details),
+    onClick = onOpen,
+  )
   when (mission.progress?.status) {
-    PaEMissionStatus.IN_PROGRESS -> OngoingMissionItem(mission)
-    PaEMissionStatus.COMPLETED -> CompletedMissionItem(mission)
+    PaEMissionStatus.IN_PROGRESS -> OngoingMissionItem(mission, modifier)
+    PaEMissionStatus.COMPLETED -> CompletedMissionItem(mission, modifier)
 
     PaEMissionStatus.PENDING,
-    null -> PendingMissionItem(mission)
+    null -> PendingMissionItem(mission, modifier)
   }
 }
 
+/** The row's arrow: says it opens; screen readers skip it. */
 @Composable
-private fun PendingMissionItem(mission: PaEMission) {
+private fun MissionChevron() {
+  Icon(
+    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+    contentDescription = null,
+    tint = Palette.GreyLight,
+    modifier = Modifier.size(20.dp),
+  )
+}
+
+@Composable
+private fun PendingMissionItem(mission: PaEMission, modifier: Modifier = Modifier) {
   Box(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .background(Palette.GreyDark),
     contentAlignment = Alignment.Center
@@ -406,18 +438,16 @@ private fun PendingMissionItem(mission: PaEMission) {
         )
       }
 
-      MissionReward(
-        modifier = Modifier.padding(end = 8.dp),
-        units = mission.units
-      )
+      MissionReward(units = mission.units)
+      MissionChevron()
     }
   }
 }
 
 @Composable
-private fun OngoingMissionItem(mission: PaEMission) {
+private fun OngoingMissionItem(mission: PaEMission, modifier: Modifier = Modifier) {
   Box(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .background(Palette.GreyDark),
     contentAlignment = Alignment.Center
@@ -476,32 +506,24 @@ private fun OngoingMissionItem(mission: PaEMission) {
           MissionReward(units = mission.units)
         }
       }
+      MissionChevron()
     }
   }
 }
 
+/** AND-1006: money then units, "$0.50 · 50 units"; the units alone without a rate. */
 @Composable
 private fun MissionReward(
   modifier: Modifier = Modifier,
   units: Int
 ) {
-  Column(
+  Text(
     modifier = modifier,
-    horizontalAlignment = Alignment.End
-  ) {
-    Text(
-      text = pluralStringResource(R.plurals.play_and_earn_plus_units, units, units),
-      style = AGTypography.InputsS,
-      color = Palette.SecondaryAccentText
-    )
-    rememberExchangeRate(units.toLong())?.let { rewardAmount ->
-      Text(
-        text = "$${rewardAmount.setScale(2, RoundingMode.HALF_UP).toPlainString()}",
-        style = AGTypography.Body,
-        color = Palette.SecondaryAccentText
-      )
-    }
-  }
+    text = missionRewardText(units),
+    style = AGTypography.InputsS,
+    color = Palette.SecondaryAccentText,
+    textAlign = TextAlign.End,
+  )
 }
 
 // "X seconds left"/"X minutes left" for seconds-based missions; null for other progress types.
@@ -517,9 +539,9 @@ private fun missionTimeLeftText(progress: PaEMissionProgress?): String? {
 }
 
 @Composable
-private fun CompletedMissionItem(mission: PaEMission) {
+private fun CompletedMissionItem(mission: PaEMission, modifier: Modifier = Modifier) {
   Box(
-    modifier = Modifier.fillMaxWidth(),
+    modifier = modifier.fillMaxWidth(),
     contentAlignment = Alignment.Center
   ) {
     Row(
@@ -560,6 +582,7 @@ private fun CompletedMissionItem(mission: PaEMission) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         MissionReward(units = mission.units)
+        MissionChevron()
         Image(
           imageVector = getMissionHexagonCompletedIcon(),
           contentDescription = null,

@@ -530,6 +530,19 @@
   <string name="play_and_earn_stage_support">Besoin d\'aide ? L\'Assistance se trouve dans Paramètres.</string>
   <string name="play_and_earn_stage_other_games_button">Voir d\'autres jeux</string>
   <string name="play_and_earn_stage_already_installed_body">%1$s était déjà sur ce téléphone avant que Play &amp; Earn n\'enregistre une installation. Ses récompenses sont réservées aux nouvelles installations.</string>
+  <string name="play_and_earn_appview_hint_install">Installez et terminez les missions pour gagner jusqu\'à %1$s.</string>
+  <string name="play_and_earn_appview_hint_open">Ouvrez %1$s pour pouvoir gagner jusqu\'à %2$s.</string>
+  <string name="play_and_earn_appview_new_installs_only">Nouvelles installations uniquement.</string>
+  <string name="play_and_earn_appview_why_button">Pourquoi ?</string>
+  <string name="play_and_earn_why_new_installs_title">Pourquoi les nouvelles installations uniquement ?</string>
+  <string name="play_and_earn_why_new_installs_body">%1$s confirme chaque installation avec son propre outil de suivi. Il ne peut confirmer qu\'un téléphone qu\'il n\'a jamais vu.\n\nSi %1$s était sur ce téléphone par le passé, l\'installation risque de ne pas être confirmée et ses missions ne rapporteront rien. Les autres jeux de Récompenses, eux, rapportent toujours.</string>
+  <string name="play_and_earn_sheet_got_it_button">Compris</string>
+  <string name="play_and_earn_mission_open_details">Ouvrir les détails</string>
+  <plurals name="play_and_earn_units_count">
+    <item quantity="one">%1$d unité</item>
+    <item quantity="other">%1$d unités</item>
+  </plurals>
+  <string name="play_and_earn_reward_money_units">%1$s · %2$s</string>
   <string name="play_and_earn_not_eligible_info_title">Pourquoi mon appareil n\'est-il pas éligible ?</string>
   <string name="play_and_earn_not_eligible_info_body">Chaque jeu utilise un outil de suivi pour confirmer les installations effectuées via Aptoide Games et décide lesquelles sont éligibles. Les installations signalées par ses contrôles de sécurité, par exemple depuis des émulateurs ou des outils automatisés, ne comptent pas pour la campagne.\n\nD\'autres jeux Play &amp; Earn peuvent toujours être disponibles pour vous.</string>
   <string name="play_and_earn_waiting_title">En attente...</string>
