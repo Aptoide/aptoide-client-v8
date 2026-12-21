@@ -602,8 +602,7 @@
   <string name="play_and_earn_hub_how_swap">Zamenite %1$s za kod od %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Zamenite %1$s za Robux ili Free Fire kod</string>
   <string name="play_and_earn_hub_earn_more_title">Zaradite više</string>
-  <string name="play_and_earn_chip_earn">Zaradite %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Zaradite nagrade</string>
+  <string name="play_and_earn_chip_earn">Zaradite</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d JEDINICA</item>
     <item quantity="few">+ %1$d JEDINICE</item>

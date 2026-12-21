@@ -582,8 +582,7 @@
   <string name="play_and_earn_hub_how_swap">Vaihda %1$s koodiin, jonka arvo on %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Vaihda %1$s Robux- tai Free Fire -koodiin</string>
   <string name="play_and_earn_hub_earn_more_title">Ansaitse lisää</string>
-  <string name="play_and_earn_chip_earn">Ansaitse %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Ansaitse palkkioita</string>
+  <string name="play_and_earn_chip_earn">Ansaitse</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d YKSIKKÖ</item>
     <item quantity="other">+ %1$d YKSIKKÖÄ</item>

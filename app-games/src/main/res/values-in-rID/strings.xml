@@ -562,8 +562,7 @@
   <string name="play_and_earn_hub_how_swap">Tukar %1$s dengan kode senilai %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Tukar %1$s dengan kode Robux atau Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Dapatkan lebih banyak</string>
-  <string name="play_and_earn_chip_earn">Dapatkan %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Dapatkan hadiah</string>
+  <string name="play_and_earn_chip_earn">Dapatkan</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d UNIT</item>
   </plurals>

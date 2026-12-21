@@ -89,8 +89,7 @@ class PaEHubViewModel @Inject constructor(
     loadRate()
   }
 
-  /** Asks the rate again if it could not be read; nothing once it has one. */
-  fun loadRate() {
+  private fun loadRate() {
     if (rate.value != null || rateJob?.isActive == true) return
     rateJob = viewModelScope.launch {
       getExchangeRateUseCase().getOrNull()?.let { rate.value = it }
@@ -123,17 +122,7 @@ class PaEHubViewModel @Inject constructor(
   }
 }
 
-/** Asks the rate again where it is missing (the top bar chip, on each resume). */
-@Composable
-fun rememberPaEHubRateRetry(): () -> Unit = runPreviewable(
-  preview = { {} },
-  real = {
-    val viewModel = hiltViewModel<PaEHubViewModel>()
-    viewModel::loadRate
-  }
-)
-
-/** The hub's inputs; the chip reads the same, so the two say the same amounts. */
+/** The hub's inputs, with what to call on each visit to ask again what may have changed. */
 @Composable
 fun rememberPaEHubInputs(): Pair<PaEHubInputs, () -> Unit> = runPreviewable(
   preview = {

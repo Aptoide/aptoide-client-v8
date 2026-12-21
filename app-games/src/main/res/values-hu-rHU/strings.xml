@@ -582,8 +582,7 @@
   <string name="play_and_earn_hub_how_swap">%1$s beváltása egy %2$s értékű kódra</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s beváltása Robux- vagy Free Fire-kódra</string>
   <string name="play_and_earn_hub_earn_more_title">Szerezz többet</string>
-  <string name="play_and_earn_chip_earn">Szerezz: %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Szerezz jutalmakat</string>
+  <string name="play_and_earn_chip_earn">Szerezz</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EGYSÉG</item>
     <item quantity="other">+ %1$d EGYSÉG</item>

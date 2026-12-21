@@ -582,8 +582,7 @@
   <string name="play_and_earn_hub_how_swap">Wissel %1$s in voor een code van %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Wissel %1$s in voor een Robux- of Free Fire-code</string>
   <string name="play_and_earn_hub_earn_more_title">Meer verdienen</string>
-  <string name="play_and_earn_chip_earn">Verdien %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Verdien beloningen</string>
+  <string name="play_and_earn_chip_earn">Verdien</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EENHEID</item>
     <item quantity="other">+ %1$d EENHEDEN</item>

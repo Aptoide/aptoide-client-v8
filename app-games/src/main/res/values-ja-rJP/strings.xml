@@ -562,8 +562,7 @@
   <string name="play_and_earn_hub_how_swap">%1$s を %2$s 分のコードと交換</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s を Robux または Free Fire のコードと交換</string>
   <string name="play_and_earn_hub_earn_more_title">さらに獲得</string>
-  <string name="play_and_earn_chip_earn">%1$s 獲得</string>
-  <string name="play_and_earn_chip_earn_rewards">報酬を獲得</string>
+  <string name="play_and_earn_chip_earn">獲得</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d ユニット</item>
   </plurals>

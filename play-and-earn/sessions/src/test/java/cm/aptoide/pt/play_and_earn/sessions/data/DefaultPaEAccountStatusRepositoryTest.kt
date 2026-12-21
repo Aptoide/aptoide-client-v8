@@ -161,7 +161,10 @@ internal class DefaultPaEAccountStatusRepositoryTest {
 
     m Then "the time comes with the answer"
     assertEquals(
-      PaEAccountStatusAnswer(PaEAccountStatus.NOT_RESTRICTED, Instant.parse("2026-12-21T10:00:00Z")),
+      PaEAccountStatusAnswer(
+        status = PaEAccountStatus.NOT_RESTRICTED,
+        firstRedeemAt = Instant.parse("2026-12-21T10:00:00Z"),
+      ),
       answer
     )
   }

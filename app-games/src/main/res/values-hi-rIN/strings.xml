@@ -582,8 +582,7 @@
   <string name="play_and_earn_hub_how_swap">%1$s को %2$s के कोड से बदलें</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s को Robux या Free Fire कोड से बदलें</string>
   <string name="play_and_earn_hub_earn_more_title">और कमाएं</string>
-  <string name="play_and_earn_chip_earn">%1$s कमाएं</string>
-  <string name="play_and_earn_chip_earn_rewards">रिवॉर्ड कमाएं</string>
+  <string name="play_and_earn_chip_earn">कमाएं</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d यूनिट</item>
     <item quantity="other">+ %1$d यूनिट्स</item>

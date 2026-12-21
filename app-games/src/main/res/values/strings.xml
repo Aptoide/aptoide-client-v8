@@ -665,8 +665,7 @@
   <string name="play_and_earn_hub_how_swap">Swap %1$s for a %2$s code</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Swap %1$s for a Robux or Free Fire code</string>
   <string name="play_and_earn_hub_earn_more_title">Earn more</string>
-  <string name="play_and_earn_chip_earn">Earn %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Earn rewards</string>
+  <string name="play_and_earn_chip_earn">Earn</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d UNIT</item>
     <item quantity="other">+ %1$d UNITS</item>

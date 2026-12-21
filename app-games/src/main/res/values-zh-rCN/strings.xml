@@ -562,8 +562,7 @@
   <string name="play_and_earn_hub_how_swap">用 %1$s 兑换 %2$s 代码</string>
   <string name="play_and_earn_hub_how_swap_no_rate">用 %1$s 兑换 Robux 或 Free Fire 代码</string>
   <string name="play_and_earn_hub_earn_more_title">赚取更多</string>
-  <string name="play_and_earn_chip_earn">赚取 %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">赚取奖励</string>
+  <string name="play_and_earn_chip_earn">赚取</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d 单位</item>
   </plurals>

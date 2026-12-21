@@ -53,6 +53,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.reme
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.PaEHowItWorks
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.PaEHubCardView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.paEHubCard
@@ -180,8 +181,14 @@ private fun PaEHubTop(
 
   PaEHubSignInClaim(signedIn = signedIn) { awaitSignIn ->
     if (gateState == PaERestrictedGateState.RESTRICTED) {
-      rememberShownOnce { paeAnalytics.sendPaERestrictedShown() }
-      PaERestrictedHold(units = (balance as? PaEBalance.Loaded)?.units)
+      val info = rememberPaERestrictionInfo()
+      rememberShownOnce {
+        paeAnalytics.sendPaERestrictedShown(
+          reason = info?.reason?.name,
+          permanent = info?.permanent == true,
+        )
+      }
+      PaERestrictedHold(units = (balance as? PaEBalance.Loaded)?.units, info = info)
     } else {
       val card = paEHubCard(
         balance = balance,

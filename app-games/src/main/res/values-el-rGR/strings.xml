@@ -582,8 +582,7 @@
   <string name="play_and_earn_hub_how_swap">Ανταλλάξτε %1$s με κωδικό %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Ανταλλάξτε %1$s με κωδικό Robux ή Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Κερδίστε περισσότερα</string>
-  <string name="play_and_earn_chip_earn">Κερδίστε %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Κερδίστε ανταμοιβές</string>
+  <string name="play_and_earn_chip_earn">Κερδίστε</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d ΜΟΝΑΔΑ</item>
     <item quantity="other">+ %1$d ΜΟΝΑΔΕΣ</item>

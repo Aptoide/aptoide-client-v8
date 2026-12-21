@@ -562,8 +562,7 @@
   <string name="play_and_earn_hub_how_swap">Đổi %1$s lấy mã trị giá %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Đổi %1$s lấy mã Robux hoặc Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Kiếm thêm</string>
-  <string name="play_and_earn_chip_earn">Kiếm %1$s</string>
-  <string name="play_and_earn_chip_earn_rewards">Kiếm phần thưởng</string>
+  <string name="play_and_earn_chip_earn">Kiếm</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d ĐƠN VỊ</item>
   </plurals>

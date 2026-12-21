@@ -253,46 +253,21 @@ internal class PaEHubStateTest {
     assertEquals(PaEHubCard.Guest(PaEValue.Units(50L), null), card)
   }
 
+  // João, 2026-12-21: the chip shows no money (legal); the hub keeps its dollar amounts.
   @Test
-  fun `The chip shows money, units, or the guest's offer`() = scenario {
-    m Given "a signed-in user with and without the rate, guests with and without it, and others"
+  fun `The chip shows units, or Earn for a guest, and nothing while not known`() = scenario {
+    m Given "a signed-in user, a guest, and a balance loading or failed"
+    val balances = listOf(
+      PaEBalance.Loaded(310L),
+      PaEBalance.Guest,
+      PaEBalance.Loading,
+      PaEBalance.Failed,
+    )
 
     m When "the chip is made for each"
-    val chips = listOf(
-      paEChip(PaEBalance.Loaded(310L), 500L, usRate, null),
-      paEChip(PaEBalance.Loaded(310L), 500L, null, null),
-      paEChip(PaEBalance.Guest, 500L, usRate, null),
-      paEChip(PaEBalance.Guest, 500L, usRate, BigDecimal("7.5")),
-      paEChip(PaEBalance.Guest, 500L, null, null),
-      paEChip(PaEBalance.Loading, 500L, usRate, null),
-      paEChip(PaEBalance.Failed, 500L, usRate, null),
-    )
+    val chips = balances.map(::paEChip)
 
-    m Then "$3.10, 310, Earn $5, Earn $7.50, Earn rewards, and nothing while not known"
-    assertEquals(
-      listOf(
-        PaEChip.Balance(money("3.10")),
-        PaEChip.Balance(PaEValue.Units(310L)),
-        PaEChip.Guest("$5"),
-        PaEChip.Guest("$7.50"),
-        PaEChip.Guest(null),
-        null,
-        null,
-      ),
-      chips
-    )
+    m Then "310 units, Earn, and no chip while not known"
+    assertEquals(listOf(PaEChip.Balance(310L), PaEChip.Guest, null, null), chips)
   }
-
-  @Test
-  fun `The chip says units when the threshold's money is not the reward, as the card does`() =
-    scenario {
-      m Given "310 units, a threshold of 25 units ($0.25 at the rate) and a $5.00 reward"
-      val balance = PaEBalance.Loaded(310L)
-
-      m When "the chip is made"
-      val chip = paEChip(balance, 25L, usRate, null)
-
-      m Then "it shows 310 units, the figure the hub's card shows"
-      assertEquals(PaEChip.Balance(PaEValue.Units(310L)), chip)
-    }
 }

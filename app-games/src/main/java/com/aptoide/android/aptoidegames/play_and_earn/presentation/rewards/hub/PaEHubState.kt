@@ -6,7 +6,6 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBala
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.canRedeemByUnits
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.formatMoneyShort
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.isFirstRedeemWaiting
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.moneyMatchesReward
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rewardAmount
@@ -129,40 +128,21 @@ fun paEHubCard(
   )
 }
 
-/** The top bar chip (AND-1011). */
+/**
+ * The top bar chip (AND-1011). Never money: a balance in units, as before, and "Earn" for a
+ * guest (João, 2026-12-21: showing a balance in money there is a legal risk).
+ */
 sealed interface PaEChip {
-  /** A signed-in user's balance, in money or units. */
-  data class Balance(val value: PaEValue) : PaEChip
+  /** A signed-in user's balance, in units. */
+  data class Balance(val units: Long) : PaEChip
 
-  /** "Earn $5" for a guest; [reward] null without a rate: "Earn rewards". */
-  data class Guest(val reward: String?) : PaEChip
+  /** "Earn", next to the coin. */
+  data object Guest : PaEChip
 }
 
-/**
- * The chip; null (no chip) while the balance is not known or could not be read. Money only where
- * the hub's card shows money (the same rate and mismatch rule): the two never say two figures.
- */
-fun paEChip(
-  balance: PaEBalance,
-  threshold: Long,
-  rate: ExchangeRate?,
-  configuredReward: BigDecimal?,
-): PaEChip? =
-  when (balance) {
-    PaEBalance.Guest -> PaEChip.Guest(
-      reward = if (unitsPerMoney(rate) != null) {
-        formatMoneyShort(rewardAmount(configuredReward))
-      } else {
-        null
-      }
-    )
-
-    is PaEBalance.Loaded -> PaEChip.Balance(
-      unitsToMoney(balance.units, rate)
-        ?.takeIf { moneyMatchesReward(threshold, rate, rewardAmount(configuredReward)) }
-        ?.let { PaEValue.Money(it) }
-        ?: PaEValue.Units(balance.units)
-    )
-
-    PaEBalance.Loading, PaEBalance.Failed -> null
-  }
+/** The chip; null (no chip) while the balance is not known or could not be read. */
+fun paEChip(balance: PaEBalance): PaEChip? = when (balance) {
+  PaEBalance.Guest -> PaEChip.Guest
+  is PaEBalance.Loaded -> PaEChip.Balance(balance.units)
+  PaEBalance.Loading, PaEBalance.Failed -> null
+}

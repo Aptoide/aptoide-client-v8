@@ -562,8 +562,7 @@
   <string name="play_and_earn_hub_how_swap">%1$s을(를) %2$s 코드로 교환</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s을(를) Robux 또는 Free Fire 코드로 교환</string>
   <string name="play_and_earn_hub_earn_more_title">더 받기</string>
-  <string name="play_and_earn_chip_earn">%1$s 받기</string>
-  <string name="play_and_earn_chip_earn_rewards">보상 받기</string>
+  <string name="play_and_earn_chip_earn">받기</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d 유닛</item>
   </plurals>
