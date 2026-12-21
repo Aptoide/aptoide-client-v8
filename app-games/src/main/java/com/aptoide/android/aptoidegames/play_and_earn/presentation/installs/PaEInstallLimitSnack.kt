@@ -7,9 +7,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallLimit
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallTracker
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.formatLimitEnd
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharedFlow
@@ -33,8 +37,11 @@ class PaEInstallLimitViewModel @Inject constructor(
 fun PaEInstallLimitSnack(showSnack: (message: String, duration: SnackbarDuration) -> Unit) {
   val viewModel = hiltViewModel<PaEInstallLimitViewModel>()
   val context = LocalContext.current
+  val analytics = rememberPaEAnalytics()
   LaunchedEffect(viewModel) {
     viewModel.installLimitReached.collect { limit ->
+      // AND-1024: told once per snack; it offers no button.
+      installLimitBlockedShown.send(analytics)
       val message = installLimitMessage(
         retryAt = limit.retryAt,
         now = Instant.now(),
@@ -74,3 +81,7 @@ fun installLimitMessage(
     )
   }
   ?: PaEInstallLimitMessage(R.string.play_and_earn_install_limit_body)
+
+/** The install-limit snack as `pae_blocked_shown` tells it (AND-1024). */
+internal val installLimitBlockedShown =
+  PaEBlockedShown(PaEBlockedSurface.INSTALL, PaERefusalCode.INSTALL_LIMIT, null)

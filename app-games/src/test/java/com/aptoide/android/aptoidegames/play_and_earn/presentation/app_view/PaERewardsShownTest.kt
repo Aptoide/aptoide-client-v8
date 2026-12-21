@@ -73,6 +73,23 @@ internal class PaERewardsShownTest {
     assertEquals("prior_install", shown.reason)
   }
 
+  // AND-1024: the backend's reason is free text, which may name anything; only the list is sent.
+  @Test
+  fun `A not eligible install with any other reason, or none, says other`() = scenario {
+    m Given "installs not eligible for a free-text reason, a blank one and none"
+    val reasons = listOf("Fraud suspected for user john@example.com", " ", null)
+
+    m When "the tab is shown for each"
+    val shown = reasons.map {
+      paeRewardsShown(
+        PaEAttribution(PaEAttributionStatus.NOT_ELIGIBLE, it), true, null, fact(), now
+      ).reason
+    }
+
+    m Then "each reason is other: no free text reaches the analytics"
+    assertEquals(listOf("other", "other", "other"), shown)
+  }
+
   @Test
   fun `A paused install the app started says where, and what became of its click`() =
     scenario {

@@ -239,6 +239,7 @@ class SignInRewardRepository internal constructor(
     // A refused bonus is not asked for again while the refusal holds.
     if (isRefused()) {
       _rewardState.value = RewardState.Refused
+      bonusEvents.bonusRefusedOnPhone()
       return
     }
     // The backend judges the phone as the bonus is claimed, with its latest report (AND-960).

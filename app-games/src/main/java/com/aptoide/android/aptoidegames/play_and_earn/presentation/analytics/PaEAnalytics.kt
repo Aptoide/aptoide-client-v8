@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.campaigns.domain.PaEMissionType
 import cm.aptoide.pt.campaigns.domain.PaETracking
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
@@ -499,11 +500,19 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  /** @param code `none`, or a word of [paeErrorCode]. */
-  fun sendPaEBonusResult(result: PaEBonusResult, code: String) {
+  /**
+   * @param code `none`, or a word of [paeErrorCode].
+   * @param local the claim was stopped on the phone by a remembered refusal: no request was sent
+   * (AND-1024).
+   */
+  fun sendPaEBonusResult(result: PaEBonusResult, code: String, local: Boolean = false) {
     genericAnalytics.logEvent(
       name = "pae_bonus_result",
-      params = mapOfNonNull(P_RESULT to result.param, P_CODE to paeResultCodeParam(code))
+      params = mapOfNonNull(
+        P_RESULT to result.param,
+        P_CODE to paeResultCodeParam(code),
+        P_LOCAL to local.yesNo(),
+      )
     )
   }
 
@@ -599,6 +608,41 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
+  /**
+   * A blocked view came up (AND-1024), once per time it appears.
+   * @param code the backend's code of the block, as it came: sent through [paeCodeParam].
+   * @param actionOffered its button, if any: sent through [paeActionOfferedParam].
+   */
+  fun sendPaEBlockedShown(
+    surface: PaEBlockedSurface,
+    code: String?,
+    actionOffered: PaEBlockedAction?,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_blocked_shown",
+      params = mapOfNonNull(
+        P_SURFACE to surface.param,
+        P_CODE to paeCodeParam(code),
+        P_ACTION_OFFERED to paeActionOfferedParam(actionOffered),
+      )
+    )
+  }
+
+  /**
+   * The tracking service stopped for [packageName] (AND-1024): refused with [code], or, with
+   * none, the session was lost. [packageName] is null when no Play & Earn game was in front.
+   * Sent once per stop: a start that a refusal still remembered stops at once is told again.
+   */
+  fun sendPaESessionRefused(packageName: String?, code: PaERefusalCode?) {
+    genericAnalytics.logEvent(
+      name = "pae_session_refused",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_CODE to paeSessionRefusedCodeParam(code),
+      )
+    )
+  }
+
   fun sendPaEBlockedRetryResult(
     surface: PaEBlockedSurface,
     code: String?,
@@ -654,6 +698,8 @@ class PaEAnalytics @Inject constructor(
     private const val P_TO = "to"
     private const val P_ACTION = "action"
     private const val P_SURFACE = "surface"
+    private const val P_ACTION_OFFERED = "action_offered"
+    private const val P_LOCAL = "local"
   }
 }
 

@@ -5,8 +5,10 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -155,4 +157,25 @@ fun formatLimitEnd(
   return localEnd.format(
     formatter.withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
   )
+}
+
+/**
+ * A redeem error as `pae_blocked_shown` tells it (AND-1024): its code, the error's own when it
+ * carries one, else the one its kind stands for; and its button. Retry on the generic error is
+ * told as Try again. Null for a restricted account: the hold is told by `pae_restricted_shown`.
+ */
+fun exchangeBlockedShown(kind: ExchangeErrorKind, code: PaERefusalCode?): PaEBlockedShown? {
+  val action = when (kind) {
+    ExchangeErrorKind.Restricted -> return null
+    ExchangeErrorKind.Generic,
+    ExchangeErrorKind.Vpn -> PaEBlockedAction.TRY_AGAIN
+
+    ExchangeErrorKind.Limit,
+    ExchangeErrorKind.FirstRedeemWait,
+    ExchangeErrorKind.TooManyAttempts,
+    ExchangeErrorKind.BeingChecked -> PaEBlockedAction.KEEP_EARNING
+
+    ExchangeErrorKind.Refused -> exchangeRefusedMessage(code).action
+  }
+  return PaEBlockedShown(PaEBlockedSurface.REDEEM, code ?: kind.refusalCode, action)
 }

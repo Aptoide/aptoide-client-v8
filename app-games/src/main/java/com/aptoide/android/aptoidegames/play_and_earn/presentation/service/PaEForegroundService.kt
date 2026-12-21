@@ -25,12 +25,14 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.PlayAndEarnManager
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEPlayTimeMeter
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEStatusHeartbeatPolicy
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.foregroundQueryStart
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.needsSessionRecreation
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.nextInFrontSince
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.soleVisiblePackage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.PaEMissionCompletedAnnouncer
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.PaEMissionCompletedNotificationBuilder
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.notifications.missionCompletedRoute
@@ -78,6 +80,12 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
 
   @Inject
   lateinit var paEPreferencesRepository: PaEPreferencesRepository
+
+  @Inject
+  lateinit var paeAnalytics: PaEAnalytics
+
+  @Inject
+  lateinit var paESessionRefusals: PaESessionRefusals
 
   private val savedStateRegistryController = SavedStateRegistryController.Companion.create(this)
 
@@ -325,7 +333,10 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
           // AND-950: refused, for this game or every game: asking again would get the same answer.
           if (paESessionManager.shouldStopStatusMode(packageName)) {
             stoppedByRefusal = true
-            stopStatusMode("refused: ${paESessionManager.refusalOf(packageName)?.code}")
+            val code = paESessionManager.refusalOf(packageName)?.code
+            // AND-1024: the tracking stops on a refusal, told with its code.
+            paeAnalytics.sendPaESessionRefused(packageName, code)
+            stopStatusMode("refused: $code")
             return@launch
           }
           // AND-964: refused for a VPN, which the user may turn off any moment: no session,
@@ -336,6 +347,8 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
             failures = sessionFailures,
           )
           if (sessionFailures >= STATUS_MAX_SESSION_FAILURES) {
+            // AND-1024: no code: the session was lost, not refused.
+            paeAnalytics.sendPaESessionRefused(packageName, null)
             stopStatusMode("session lost")
             return@launch
           }
@@ -444,6 +457,13 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
             if (paESessionManager.shouldStopService()) {
               Timber.d("PaEForegroundService: refused for every game, stopping tracking")
               stoppedByRefusal = true
+              // AND-1024: told with the Play & Earn game in front when it stopped, if any;
+              // never another app, whose use is not ours to send.
+              paeAnalytics.sendPaESessionRefused(
+                packageName = lastForegroundPackage
+                  ?.takeIf { availablePaEPackages?.contains(it) == true },
+                code = paESessionRefusals.everyGameRefusal()?.code,
+              )
               paESessionManager.dropSessionsKeepingRefusals()
               stopSelf()
               return@launch

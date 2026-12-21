@@ -32,6 +32,7 @@ import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.SecondaryOutlinedButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
@@ -99,6 +100,8 @@ fun PaEHubCardView(
   onBlockedAction: (PaERefusalCode, PaEBlockedAction) -> Unit = { _, _ -> },
   tryAgain: PaETryAgainState? = null,
 ) {
+  // AND-1024: a blocked balance card is told once per time it shows.
+  paEHubBlockedShown(card)?.let { PaEBlockedShownEvent(it) }
   when (card) {
     is PaEHubCard.Guest -> PaESignInCardView(card, onSignInClick, modifier)
     PaEHubCard.BalanceLoading -> PaEHubCardFrame(modifier) {

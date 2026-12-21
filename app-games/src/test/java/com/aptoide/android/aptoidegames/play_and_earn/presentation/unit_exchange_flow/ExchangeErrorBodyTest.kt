@@ -5,8 +5,10 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.FirstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.firstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitChanges
@@ -400,4 +402,46 @@ internal class ExchangeErrorBodyTest {
 
   private fun body(kind: ExchangeErrorKind, retryAt: Instant?) =
     exchangeLimitBody(kind, retryAt, now, lisbon, Locale.UK)
+
+  // AND-1024: every redeem error is told with its code and what it offers.
+  @Test
+  fun `Each redeem error is told with its code and its button`() = scenario {
+    m Given "every kind of redeem error, the final refusals with their code"
+    val errors = listOf(
+      ExchangeErrorKind.Generic to null,
+      ExchangeErrorKind.Vpn to null,
+      ExchangeErrorKind.Limit to null,
+      ExchangeErrorKind.FirstRedeemWait to null,
+      ExchangeErrorKind.TooManyAttempts to null,
+      ExchangeErrorKind.BeingChecked to PaERefusalCode.REDEEM_OUTCOME_UNKNOWN,
+      ExchangeErrorKind.Restricted to null,
+      ExchangeErrorKind.Refused to PaERefusalCode.UPDATE_REQUIRED,
+      ExchangeErrorKind.Refused to PaERefusalCode.REGION_NOT_SUPPORTED,
+    )
+
+    m When "they are told"
+    val shown = errors.map { (kind, code) -> exchangeBlockedShown(kind, code) }
+
+    m Then "each is on the redeem, with the code behind it and the button it shows"
+    m And "a restricted account is not: its hold is told by pae_restricted_shown"
+    val redeem = PaEBlockedSurface.REDEEM
+    assertEquals(
+      listOf(
+        PaEBlockedShown(redeem, null, PaEBlockedAction.TRY_AGAIN),
+        PaEBlockedShown(redeem, PaERefusalCode.VPN_NOT_ALLOWED, PaEBlockedAction.TRY_AGAIN),
+        PaEBlockedShown(redeem, PaERefusalCode.REDEEM_LIMIT, PaEBlockedAction.KEEP_EARNING),
+        PaEBlockedShown(redeem, PaERefusalCode.REDEEM_LIMIT, PaEBlockedAction.KEEP_EARNING),
+        PaEBlockedShown(redeem, PaERefusalCode.TOO_MANY_ATTEMPTS, PaEBlockedAction.KEEP_EARNING),
+        PaEBlockedShown(
+          redeem, PaERefusalCode.REDEEM_OUTCOME_UNKNOWN, PaEBlockedAction.KEEP_EARNING
+        ),
+        null,
+        PaEBlockedShown(redeem, PaERefusalCode.UPDATE_REQUIRED, PaEBlockedAction.UPDATE),
+        PaEBlockedShown(
+          redeem, PaERefusalCode.REGION_NOT_SUPPORTED, PaEBlockedAction.KEEP_EARNING
+        ),
+      ),
+      shown,
+    )
+  }
 }

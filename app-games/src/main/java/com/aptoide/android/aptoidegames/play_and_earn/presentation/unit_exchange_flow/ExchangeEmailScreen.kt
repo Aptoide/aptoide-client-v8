@@ -55,6 +55,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedLayout
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paeUnitsSafeText
@@ -63,6 +64,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.Pa
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaESeeHistoryLink
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardHeroArt
@@ -261,6 +263,8 @@ private fun ExchangeErrorView(
   onRefusedAction: (PaEBlockedAction) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  // AND-1024: every redeem error is told once per time it shows.
+  exchangeBlockedShown(kind, code)?.let { PaEBlockedShownEvent(it) }
   val onRetryClick = onRetry.takeIf { kind.canRetry }
   val locale = LocalConfiguration.current.locales[0]
   val limitBody = remember(kind, retryAt, locale) {
@@ -315,11 +319,15 @@ private fun ExchangeErrorView(
     )
 
     // The redeem flow's gradient shows through: PaERestrictedHold draws no background.
-    ExchangeErrorKind.Restricted -> PaERestrictedHold(
-      units = units,
-      info = rememberPaERestrictionInfo(),
-      modifier = modifier.verticalScroll(rememberScrollState()),
-    )
+    ExchangeErrorKind.Restricted -> {
+      val info = rememberPaERestrictionInfo()
+      PaERestrictedShownEvent(info)
+      PaERestrictedHold(
+        units = units,
+        info = info,
+        modifier = modifier.verticalScroll(rememberScrollState()),
+      )
+    }
 
     // AND-1026: the refusal's own reason and action, never a Retry that cannot help.
     ExchangeErrorKind.Refused -> PaEBlockedView(

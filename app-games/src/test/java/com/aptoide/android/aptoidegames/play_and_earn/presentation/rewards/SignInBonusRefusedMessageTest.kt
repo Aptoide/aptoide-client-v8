@@ -3,8 +3,12 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 
@@ -66,5 +70,26 @@ internal class SignInBonusRefusedMessageTest {
 
     m Then "there is none"
     assertNull(message)
+  }
+
+  // AND-1024: each bonus refusal snack is told; only the VPN's offers Try again.
+  @Test
+  fun `A bonus refusal snack is told with its code, and Try again for a VPN`() = scenario {
+    m Given "a VPN and a region refusal of the bonus"
+    val codes = listOf(PaERefusalCode.VPN_NOT_ALLOWED, PaERefusalCode.REGION_NOT_SUPPORTED)
+
+    m When "their snacks are told"
+    val shown = codes.map { signInBonusBlockedShown(it, signInBonusRefusedMessage(it)!!) }
+
+    m Then "both are on the bonus, the VPN with Try again, the region with nothing"
+    assertEquals(
+      listOf(
+        PaEBlockedShown(
+          PaEBlockedSurface.BONUS, PaERefusalCode.VPN_NOT_ALLOWED, PaEBlockedAction.TRY_AGAIN
+        ),
+        PaEBlockedShown(PaEBlockedSurface.BONUS, PaERefusalCode.REGION_NOT_SUPPORTED, null),
+      ),
+      shown,
+    )
   }
 }
