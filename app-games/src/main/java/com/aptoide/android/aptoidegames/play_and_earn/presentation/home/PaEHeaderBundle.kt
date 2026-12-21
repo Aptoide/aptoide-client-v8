@@ -20,7 +20,9 @@ import com.aptoide.android.aptoidegames.analytics.presentation.OverrideAnalytics
 import com.aptoide.android.aptoidegames.analytics.presentation.withItemPosition
 import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEListSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEBundleHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaECompactAppItem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.layout.PaEHorizontalCarousel
@@ -34,6 +36,10 @@ fun PaEHeaderBundle(
 ) {
   val paeAnalytics = rememberPaEAnalytics()
   val rewardsDestination = rememberRewardsDestination()
+  // AND-1023: the funnel's first step, once per visit.
+  rememberShownOnce(key = PaEListSurface.HOME_HEADER) {
+    paeAnalytics.sendPaEListShown(PaEListSurface.HOME_HEADER, bundle.apps.size)
+  }
 
   OverrideAnalyticsPlayAndEarn(
     navigate = navigate

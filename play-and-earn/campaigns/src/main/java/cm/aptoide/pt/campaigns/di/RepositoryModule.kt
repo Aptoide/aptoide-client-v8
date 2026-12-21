@@ -9,6 +9,7 @@ import cm.aptoide.pt.campaigns.data.DefaultPaECampaignsRepository
 import cm.aptoide.pt.campaigns.data.DefaultPaEMissionsRepository
 import cm.aptoide.pt.campaigns.data.PaECampaignsApi
 import cm.aptoide.pt.campaigns.data.PaECampaignsRepository
+import cm.aptoide.pt.campaigns.data.PaEMissionsFetches
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
 import cm.aptoide.pt.campaigns.data.database.PaECampaignsDatabase
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthInterceptor
@@ -64,11 +65,13 @@ internal object RepositoryModule {
   @Singleton
   fun providePaEMissionsRepository(
     paeCampaignsApi: PaECampaignsApi,
-    paECampaignsDatabase: PaECampaignsDatabase
+    paECampaignsDatabase: PaECampaignsDatabase,
+    fetches: PaEMissionsFetches,
   ): PaEMissionsRepository = DefaultPaEMissionsRepository(
     paeCampaignsApi = paeCampaignsApi,
     paeMissionDao = paECampaignsDatabase.paeMissionDao(),
-    dispatcher = Dispatchers.IO
+    dispatcher = Dispatchers.IO,
+    fetches = fetches,
   )
 
   @Singleton

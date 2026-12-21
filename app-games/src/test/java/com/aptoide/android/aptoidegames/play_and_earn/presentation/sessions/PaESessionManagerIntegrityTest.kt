@@ -12,8 +12,6 @@ import cm.aptoide.pt.play_and_earn.sessions.domain.SessionEndInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionStartInfo
 import cm.aptoide.pt.test.gherkin.coScenario
-import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
-import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
@@ -25,7 +23,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.sessionRe
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentMissionFunnel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PlayTimeMissionChecker
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.FlakyPreferencesDataStore
@@ -105,7 +103,7 @@ internal class PaESessionManagerIntegrityTest {
     paeMissionsRepository = missions,
     paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
     paEPreferencesRepository = PaEPreferencesRepository(InMemoryPreferencesDataStore()),
-    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    missionFunnel = silentMissionFunnel(),
     paESessionRefusals = PaESessionRefusals(),
     deviceReport = deviceReport,
     sessionIntegrity = PaESessionIntegrity(

@@ -6,6 +6,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import cm.aptoide.pt.extensions.runPreviewable
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallTracker
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallClickEntry
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEMissionFunnel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -13,7 +16,14 @@ import javax.inject.Inject
 @HiltViewModel
 class PaEInstallStartedViewModel @Inject constructor(
   val installTracker: PaEInstallTracker,
-) : ViewModel()
+  private val analytics: PaEAnalytics,
+  private val missionFunnel: PaEMissionFunnel,
+) : ViewModel() {
+
+  /** AND-1023: the tap on Install of a Play & Earn game, with the tracking known by now. */
+  fun installClicked(packageName: String, entry: PaEInstallClickEntry) =
+    analytics.sendPaEInstallClick(packageName, entry, missionFunnel.trackingOf(packageName))
+}
 
 /**
  * Tells the Play & Earn install clicks that Google Play took the install of a package (AND-954):

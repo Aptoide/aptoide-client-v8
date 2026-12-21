@@ -58,6 +58,7 @@ import com.aptoide.android.aptoidegames.installer.presentation.PlayAttributionLa
 import com.aptoide.android.aptoidegames.installer.presentation.getProgressString
 import com.aptoide.android.aptoidegames.installer.presentation.installViewStates
 import com.aptoide.android.aptoidegames.installer.presentation.toInstallViewState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallClickEntry
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -104,6 +105,7 @@ fun PaEInstallView(
 ) {
   val mmpInstallClick = rememberPaEMmpInstallClick(
     packageName = app.packageName,
+    entry = PaEInstallClickEntry.APPVIEW,
     // The card the user opened this game from, when they came from a list.
     position = AnalyticsContext.current.itemPosition,
   )

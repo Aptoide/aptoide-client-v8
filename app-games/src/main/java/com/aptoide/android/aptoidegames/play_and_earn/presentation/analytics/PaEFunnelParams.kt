@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
+import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventException
 import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
@@ -11,6 +12,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.mmp.PaEMmpClickOutc
 import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import retrofit2.HttpException
 import java.io.IOException
+import java.security.MessageDigest
 import javax.inject.Inject
 
 /** Nothing is known: no install of this game was started by this app, for this account. */
@@ -247,3 +249,35 @@ class PaEBonusAnalyticsEvents @Inject constructor(
   override fun bonusRefusedOnPhone() =
     analytics.sendPaEBonusResult(PaEBonusResult.REFUSED, CODE_UNKNOWN, local = true)
 }
+
+// ------------------------------------------------------------------------------ AND-1023
+
+// The mission funnel's value lists: list seen, install click, progress, completed, credited.
+
+/** Where a funnel step learnt of a mission: a play session's heartbeat, or a missions sync. */
+enum class PaEFunnelSource : PaEParamValue { SESSION, SYNC }
+
+/** The surfaces that list Play & Earn games. */
+enum class PaEListSurface : PaEParamValue { HOME_BUNDLE, HOME_HEADER, HUB, REWARDS_TAB }
+
+/** Where an install of a Play & Earn game was tapped: the game page or a list's card. */
+enum class PaEInstallClickEntry : PaEParamValue { APPVIEW, LIST }
+
+/** The progress milestones told, in percent: only these, to keep the volume low. */
+internal val PAE_MILESTONES = listOf(25, 50, 75)
+
+/**
+ * A mission as an opaque id: the first 12 hex digits of the SHA-256 of its title. The title is
+ * the backend's text and never sent; its hash is stable, and the backend can compute it too.
+ */
+internal fun paeMissionId(title: String): String = paeShortHash(title)
+
+/** The first 12 hex digits of the SHA-256 of [value]. */
+internal fun paeShortHash(value: String): String =
+  MessageDigest.getInstance("SHA-256")
+    .digest(value.toByteArray(Charsets.UTF_8))
+    .take(6)
+    .joinToString("") { "%02x".format(it) }
+
+/** Who tracks the game: `aptoide`, `mmp`, or `unknown` when this app does not know yet. */
+internal fun PaETracking?.trackingParam(): String = this?.name?.lowercase() ?: FUNNEL_UNKNOWN

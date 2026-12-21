@@ -159,7 +159,8 @@ private fun SessionInfoJson.toDomainModel() = SessionInfo(
 private fun SessionEventJson.toDomainModel() = SessionEvent(
   type = this.type,
   missionTitle = this.missionTitle,
-  packageName = this.packageName
+  packageName = this.packageName,
+  earnedUnits = this.earnedUnits,
 )
 
 private fun SessionEndInfoJson.toDomainModel() = SessionEndInfo(
