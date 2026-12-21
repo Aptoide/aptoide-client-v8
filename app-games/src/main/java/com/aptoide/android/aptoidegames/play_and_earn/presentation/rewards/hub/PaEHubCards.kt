@@ -28,6 +28,7 @@ import androidx.core.os.ConfigurationCompat
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
+import com.aptoide.android.aptoidegames.design_system.SecondaryOutlinedButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
@@ -77,6 +78,8 @@ internal fun PaEHubCardFrame(
  * The hub's top card for a guest or a signed-in user (AND-1011).
  *
  * @param onRedeemClick told whether the button could be pressed, and what held it.
+ * @param onHistoryClick the balance card's History button (AND-1012); null hides it (the switch
+ * `pae_history_enabled` is off).
  */
 @Composable
 fun PaEHubCardView(
@@ -86,6 +89,7 @@ fun PaEHubCardView(
   onRedeemClick: (enabled: Boolean, blockedBy: PaERedeemBlockedBy) -> Unit,
   onSignInClick: () -> Unit,
   modifier: Modifier = Modifier,
+  onHistoryClick: (() -> Unit)? = null,
 ) {
   when (card) {
     is PaEHubCard.Guest -> PaESignInCardView(card, onSignInClick, modifier)
@@ -113,7 +117,8 @@ fun PaEHubCardView(
       )
     }
 
-    is PaEHubCard.Balance -> PaEBalanceCardView(card, now, onRedeemClick, modifier)
+    is PaEHubCard.Balance ->
+      PaEBalanceCardView(card, now, onRedeemClick, onHistoryClick, modifier)
   }
 }
 
@@ -122,6 +127,7 @@ private fun PaEBalanceCardView(
   card: PaEHubCard.Balance,
   now: Instant,
   onRedeemClick: (enabled: Boolean, blockedBy: PaERedeemBlockedBy) -> Unit,
+  onHistoryClick: (() -> Unit)?,
   modifier: Modifier = Modifier,
 ) {
   PaEHubCardFrame(modifier) {
@@ -160,24 +166,33 @@ private fun PaEBalanceCardView(
       PaERedeemLabel.REDEEM -> R.string.play_and_earn_hub_redeem_button
       PaERedeemLabel.REDEEM_AT -> R.string.play_and_earn_hub_redeem_at_button
     }
-    // A tap on the held button is told too (pae_hub_click_redeem enabled=no): the box takes the
-    // taps a disabled button leaves.
-    Box(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clickable(enabled = !redeem.enabled, role = Role.Button) {
-          onRedeemClick(false, redeem.blockedBy)
-        }
-        // Held: said as not available, though a tap is still told to the analytics.
-        .then(if (redeem.enabled) Modifier else Modifier.semantics { disabled() }),
-    ) {
-      // The redeem flow's own colour (RedeemRewardScreen), not the brand's.
-      AccentButton(
-        onClick = { onRedeemClick(true, redeem.blockedBy) },
-        modifier = Modifier.fillMaxWidth(),
-        enabled = redeem.enabled,
-        title = stringResource(title, redeem.reward.text()),
-      )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      // A tap on the held button is told too (pae_hub_click_redeem enabled=no): the box takes the
+      // taps a disabled button leaves.
+      Box(
+        modifier = Modifier
+          .weight(1f)
+          .clickable(enabled = !redeem.enabled, role = Role.Button) {
+            onRedeemClick(false, redeem.blockedBy)
+          }
+          // Held: said as not available, though a tap is still told to the analytics.
+          .then(if (redeem.enabled) Modifier else Modifier.semantics { disabled() }),
+      ) {
+        // The redeem flow's own colour (RedeemRewardScreen), not the brand's.
+        AccentButton(
+          onClick = { onRedeemClick(true, redeem.blockedBy) },
+          modifier = Modifier.fillMaxWidth(),
+          enabled = redeem.enabled,
+          title = stringResource(title, redeem.reward.text()),
+        )
+      }
+      // Beside Redeem, as in mock-up 1: History is there whatever the balance (AND-1012).
+      onHistoryClick?.let {
+        SecondaryOutlinedButton(
+          onClick = it,
+          title = stringResource(R.string.play_and_earn_history_button),
+        )
+      }
     }
   }
 }
@@ -245,6 +260,7 @@ private fun PaEBalanceCardPreview() {
     onRetry = {},
     onRedeemClick = { _, _ -> },
     onSignInClick = {},
+    onHistoryClick = {},
   )
 }
 

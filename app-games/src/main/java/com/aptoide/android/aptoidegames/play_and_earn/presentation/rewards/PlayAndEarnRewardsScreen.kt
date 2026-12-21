@@ -52,6 +52,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.Pa
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESectionHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaEDefaultAppItem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaELargeAppItem
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.layout.PaEHorizontalCarousel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.rememberPaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
@@ -68,6 +69,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBala
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitEnds
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rewardAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.unitsPerMoney
+import com.aptoide.android.aptoidegames.play_and_earn.rememberPaEHistoryEnabled
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import kotlinx.coroutines.delay
@@ -185,6 +187,15 @@ private fun PaEHubTop(
   val (balance, retryBalance) = rememberPaEBalance()
   val (inputs, refreshInputs) = rememberPaEHubInputs()
   val now = rememberHubNow(nextChangeAt = inputs.firstRedeemAt)
+  // History (AND-1012), from the balance card and the hold card, only with its switch on.
+  val onHistoryClick = if (rememberPaEHistoryEnabled()) {
+    {
+      paeAnalytics.sendPaEHubHistoryClick()
+      navigate(playAndEarnHistoryRoute)
+    }
+  } else {
+    null
+  }
 
   // Each visit asks again: the first-redeem time (throttled), the bonus, the rate.
   val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -216,7 +227,11 @@ private fun PaEHubTop(
           permanent = info?.permanent == true,
         )
       }
-      PaERestrictedHold(units = (balance as? PaEBalance.Loaded)?.units, info = info)
+      PaERestrictedHold(
+        units = (balance as? PaEBalance.Loaded)?.units,
+        info = info,
+        onSeeHistory = onHistoryClick,
+      )
     } else {
       val card = paEHubCard(
         balance = balance,
@@ -240,6 +255,7 @@ private fun PaEHubTop(
           awaitSignIn()
           navigate(buildPlayAndEarnRewardSignInRoute(PaESignInSource.HUB))
         },
+        onHistoryClick = onHistoryClick,
       )
     }
   }

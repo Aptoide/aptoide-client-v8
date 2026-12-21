@@ -7,11 +7,14 @@ import cm.aptoide.pt.environment_info.DeviceIdProvider
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.sessions.data.AccountStatusApi
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaEAccountStatusRepository
+import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaEHistoryRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaEInstallsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaERiskSignalsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.DefaultPaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.InstallsApi
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEHistoryApi
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEHistoryRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEInstallsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaERiskSignalsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
@@ -70,6 +73,16 @@ internal object RepositoryModule {
   @Singleton
   fun provideAccountStatusApi(@PaESessionsRetrofit retrofit: Retrofit): AccountStatusApi =
     retrofit.create(AccountStatusApi::class.java)
+
+  @Provides
+  @Singleton
+  fun providePaEHistoryApi(@PaESessionsRetrofit retrofit: Retrofit): PaEHistoryApi =
+    retrofit.create(PaEHistoryApi::class.java)
+
+  @Provides
+  @Singleton
+  fun providePaEHistoryRepository(historyApi: PaEHistoryApi): PaEHistoryRepository =
+    DefaultPaEHistoryRepository(api = historyApi, dispatcher = Dispatchers.IO)
 
   @Provides
   @Singleton
