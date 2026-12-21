@@ -152,19 +152,26 @@ private fun PaEHubGames(
   navigate: (String) -> Unit,
   entry: PaEHubEntry,
 ) {
+  // AND-1023: the funnel's first step, once per visit, the first time the games are there: the
+  // home Rewards tab or the hub. Not again after a Retry.
+  val paeAnalytics = rememberPaEAnalytics()
+  var listTold by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(uiState is PaEBundlesUiState.Idle) {
+    if (uiState is PaEBundlesUiState.Idle && !listTold) {
+      listTold = true
+      paeAnalytics.sendPaEListShown(
+        surface = if (entry == PaEHubEntry.HOME_TAB) {
+          PaEListSurface.REWARDS_TAB
+        } else {
+          PaEListSurface.HUB
+        },
+        count = listOfNotNull(uiState.bundles.keepPlaying, uiState.bundles.trending)
+          .sumOf { it.apps.size },
+      )
+    }
+  }
   when (uiState) {
     is PaEBundlesUiState.Idle -> {
-      // AND-1023: the funnel's first step, once per visit: the home Rewards tab or the hub.
-      val surface =
-        if (entry == PaEHubEntry.HOME_TAB) PaEListSurface.REWARDS_TAB else PaEListSurface.HUB
-      val paeAnalytics = rememberPaEAnalytics()
-      rememberShownOnce(key = surface) {
-        paeAnalytics.sendPaEListShown(
-          surface = surface,
-          count = listOfNotNull(uiState.bundles.keepPlaying, uiState.bundles.trending)
-            .sumOf { it.apps.size },
-        )
-      }
       uiState.bundles.keepPlaying?.takeIf { it.apps.isNotEmpty() }?.let {
         PaEHorizontalBundleView(it, navigate)
       }

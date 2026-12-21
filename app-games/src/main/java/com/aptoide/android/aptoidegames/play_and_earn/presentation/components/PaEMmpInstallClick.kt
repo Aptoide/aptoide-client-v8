@@ -31,7 +31,8 @@ class PaEMmpInstallClick internal constructor(
   /** Wraps [onInstallStarted] so a fresh install also sends the clicks. */
   fun onInstallStarted(onInstallStarted: () -> Unit): () -> Unit = {
     if (uiState is DownloadUiState.Install) {
-      clicked(packageName)
+      // Analytics never keep the install from starting.
+      runCatching { clicked(packageName) }
       send(packageName, position)
     }
     onInstallStarted()
@@ -44,7 +45,9 @@ fun rememberPaEMmpInstallClick(
   entry: PaEInstallClickEntry,
   position: Int? = null,
 ): PaEMmpInstallClick = runPreviewable(
-  preview = { remember(packageName, position) { PaEMmpInstallClick(packageName, send = { _, _ -> }) } },
+  preview = {
+    remember(packageName, position) { PaEMmpInstallClick(packageName, send = { _, _ -> }) }
+  },
   real = {
     val vm = hiltViewModel<PaEInstallStartedViewModel>()
     remember(packageName, position, entry) {

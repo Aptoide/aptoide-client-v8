@@ -336,7 +336,8 @@ class PaEAnalytics @Inject constructor(
     P_PACKAGE_NAME to packageName,
     P_MISSION_ID to missionId,
     P_MISSION_TYPE to missionType.name.lowercase(),
-    P_UNITS to units,
+    // Bounded, whatever the backend sends.
+    P_UNITS to units.coerceIn(0, MAX_UNITS_PARAM),
     P_TRACKING to tracking.trackingParam(),
     P_SOURCE to source.param,
   )
@@ -666,6 +667,7 @@ private const val P_CHECKS = "checks"
 private const val P_FIRST = "first"
 private const val P_MILESTONE = "milestone"
 private const val P_MISSION_ID = "mission_id"
+private const val MAX_UNITS_PARAM = 1_000_000
 private const val P_COUNT = "count"
 
 // Firebase Analytics drops the characters of a string parameter value past the 100th.

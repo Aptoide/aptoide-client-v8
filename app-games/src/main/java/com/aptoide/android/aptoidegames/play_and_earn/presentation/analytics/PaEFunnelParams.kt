@@ -233,9 +233,12 @@ internal val PAE_MILESTONES = listOf(25, 50, 75)
  * A mission as an opaque id: the first 12 hex digits of the SHA-256 of its title. The title is
  * the backend's text and never sent; its hash is stable, and the backend can compute it too.
  */
-internal fun paeMissionId(title: String): String =
+internal fun paeMissionId(title: String): String = paeShortHash(title)
+
+/** The first 12 hex digits of the SHA-256 of [value]. */
+internal fun paeShortHash(value: String): String =
   MessageDigest.getInstance("SHA-256")
-    .digest(title.toByteArray(Charsets.UTF_8))
+    .digest(value.toByteArray(Charsets.UTF_8))
     .take(6)
     .joinToString("") { "%02x".format(it) }
 

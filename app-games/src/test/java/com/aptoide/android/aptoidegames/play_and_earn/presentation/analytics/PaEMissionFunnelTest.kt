@@ -217,6 +217,83 @@ internal class PaEMissionFunnelTest {
   }
 
   @Test
+  fun `A mission a sync first saw completed is still told when a session confirms it`() =
+    coScenario {
+      m Given "a sync that lands after the backend completed the mission, before the heartbeat"
+      funnel.missionsSynced("com.game", missions(at(100)))
+
+      m When "the session's heartbeat confirms it"
+      funnel.missionConfirmed("com.game", at(100), earnedUnits = 50, PaETracking.APTOIDE)
+
+      m Then "it is told, from the session"
+      assertEquals("session", recorder.named("pae_mission_completed").single()?.get("source"))
+      assertEquals(1, recorder.named("pae_reward_credited").size)
+    }
+
+  @Test
+  fun `A mission listed with no progress yet is told when a later sync shows it completed`() =
+    coScenario {
+      m Given "an MMP mission listed with no progress, after the install"
+      val untouched = mission(current = null, status = null, type = PaEMissionType.EVENT)
+      funnel.missionsSynced("com.game", missions(untouched, tracking = PaETracking.MMP))
+
+      m When "the MMP confirms it while no session runs, and the next sync shows it"
+      val done = mission(current = 1, target = 1, status = PaEMissionStatus.COMPLETED,
+        type = PaEMissionType.EVENT)
+      funnel.missionsSynced("com.game", missions(done, tracking = PaETracking.MMP))
+
+      m Then "it is told from the sync"
+      val completed = recorder.named("pae_mission_completed").single()
+      assertEquals("sync", completed?.get("source"))
+      assertEquals("event", completed?.get("mission_type"))
+      assertEquals("mmp", completed?.get("tracking"))
+    }
+
+  @Test
+  fun `A repeating mission is followed again once it starts over`() = coScenario {
+    m Given "a mission told completed"
+    funnel.missionsSynced("com.game", missions(at(10)))
+    funnel.missionsSynced("com.game", missions(at(100)))
+
+    m When "it starts over, then passes 50% and completes again"
+    funnel.missionsSynced("com.game", missions(at(5)))
+    funnel.missionsSynced("com.game", missions(at(60)))
+    funnel.missionsSynced("com.game", missions(at(100)))
+
+    m Then "its milestones and its completion are told again"
+    assertEquals(
+      listOf(25, 50, 75, 25, 50, 75),
+      recorder.named("pae_mission_progress").map { it?.get("milestone") },
+    )
+    assertEquals(2, recorder.named("pae_mission_completed").size)
+  }
+
+  @Test
+  fun `The marks keep no wallet address`() = coScenario {
+    m Given "an account that played"
+
+    m When "a session starts and a mission is synced"
+    funnel.sessionStarted("com.game", missions(at(0)))
+    funnel.missionsSynced("com.game", missions(at(10)))
+
+    m Then "no mark holds the address, only its hash"
+    assertTrue(marks.marks.isNotEmpty())
+    assertFalse(marks.marks.keys.any { it.contains("0xA") })
+    assertTrue(marks.marks.keys.all { it.contains(paeShortHash("0xA")) })
+  }
+
+  @Test
+  fun `A backend's units out of range are bounded`() = coScenario {
+    m Given "a heartbeat with an absurd amount"
+
+    m When "it confirms a mission"
+    funnel.missionConfirmed("com.game", at(100), earnedUnits = Int.MAX_VALUE, null)
+
+    m Then "the units sent are bounded"
+    assertEquals(1_000_000, recorder.named("pae_reward_credited").single()?.get("units"))
+  }
+
+  @Test
   fun `What was told outlives the app, in the preferences`() = coScenario { scope ->
     m Given "the funnel told a first session and a completion, kept in the preferences"
     val dataStore = dataStore(scope)

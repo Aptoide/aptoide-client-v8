@@ -9,6 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -24,7 +29,6 @@ import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEListSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaECompactAppItem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.layout.PaEHorizontalCarousel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.featureGraphicRes
@@ -45,11 +49,17 @@ fun PaEBundleView(
   val rewardType = rememberPreferredPaEReward()
   val rewardsDestination = rememberRewardsDestination()
 
-  if (bundle != null) {
-    // AND-1023: the funnel's first step, once per visit.
-    rememberShownOnce(key = PaEListSurface.HOME_BUNDLE) {
+  // AND-1023: the funnel's first step, once per visit, the first time the games are there:
+  // not again when the bundle reloads.
+  var listTold by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(bundle != null) {
+    if (bundle != null && !listTold) {
+      listTold = true
       paeAnalytics.sendPaEListShown(PaEListSurface.HOME_BUNDLE, bundle.apps.size)
     }
+  }
+
+  if (bundle != null) {
     OverrideAnalyticsPlayAndEarn(
       navigate = navigate
     ) { navigateTo ->

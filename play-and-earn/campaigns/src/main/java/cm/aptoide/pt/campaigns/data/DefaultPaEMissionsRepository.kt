@@ -37,7 +37,7 @@ internal class DefaultPaEMissionsRepository @Inject constructor(
   private val paeCampaignsApi: PaECampaignsApi,
   private val paeMissionDao: PaeMissionDao,
   private val dispatcher: CoroutineDispatcher,
-  private val fetches: PaEMissionsFetches = PaEMissionsFetches(),
+  private val fetches: PaEMissionsFetches,
 ) : PaEMissionsRepository {
 
   // AND-901/AND-920: the Room cache keeps only the missions, so the tracking of the last fetch

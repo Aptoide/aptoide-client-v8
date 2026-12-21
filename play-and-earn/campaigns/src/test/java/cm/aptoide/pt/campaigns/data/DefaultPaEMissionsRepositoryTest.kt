@@ -84,7 +84,7 @@ internal class DefaultPaEMissionsRepositoryTest {
   )
 
   private fun repository(api: PaECampaignsApi, dao: PaeMissionDao = FakeDao()) =
-    DefaultPaEMissionsRepository(api, dao, Dispatchers.Unconfined)
+    DefaultPaEMissionsRepository(api, dao, Dispatchers.Unconfined, PaEMissionsFetches())
 
   private suspend fun fetch(api: PaECampaignsApi) =
     repository(api).getCampaignMissions("com.game", forceRefresh = true).getOrThrow()

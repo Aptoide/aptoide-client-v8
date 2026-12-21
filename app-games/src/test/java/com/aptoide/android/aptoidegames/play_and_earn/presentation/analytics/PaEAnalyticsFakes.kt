@@ -29,5 +29,8 @@ internal class InMemoryFunnelMarks : PaEFunnelMarks {
 }
 
 /** A mission funnel that sends nowhere, for tests about something else. */
-internal fun silentMissionFunnel() =
-  PaEMissionFunnel(marks = InMemoryFunnelMarks(), owner = { null }, analytics = silentPaEAnalytics())
+internal fun silentMissionFunnel() = PaEMissionFunnel(
+  marks = InMemoryFunnelMarks(),
+  owner = { null },
+  analytics = silentPaEAnalytics(),
+)

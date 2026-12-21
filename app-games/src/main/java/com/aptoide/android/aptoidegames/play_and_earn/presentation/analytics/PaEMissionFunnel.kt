@@ -51,6 +51,12 @@ internal object PaEMissionFunnelRules {
   /** A mission's completion was told; any progress below it is no longer news either. */
   const val COMPLETED_TOLD = 1000
 
+  /**
+   * A mission first seen already completed, not told: finished before this version, or while
+   * this app did not look. A session's confirmation of it is still told.
+   */
+  const val SEEN_COMPLETED = 999
+
   private const val STARTED = 1
 
   fun sessionKey(owner: String, packageName: String) = "s|$owner|$packageName"
@@ -64,14 +70,15 @@ internal object PaEMissionFunnelRules {
    */
   fun sessionStarted(marks: MutableMap<String, Int>, key: String, playedBefore: Boolean): Boolean {
     if (marks.containsKey(key)) return false
-    marks[key] = STARTED
+    marks.put(key, STARTED)
     return !playedBefore
   }
 
   /**
    * A sync saw a mission at [percent]. The first sight of a mission tells nothing, so a mission
    * finished before this version is not told late. After that, each milestone passed since the
-   * last sight, and a completion not told yet.
+   * last sight, and a completion not told yet. A completed mission seen below 100% again started
+   * over (a repeating mission): it is followed again from there.
    */
   fun observed(
     marks: MutableMap<String, Int>,
@@ -80,21 +87,31 @@ internal object PaEMissionFunnelRules {
   ): PaEMissionNews {
     val completed = percent >= 100
     val last = marks[key]
-    if (last == null) {
-      marks[key] = if (completed) COMPLETED_TOLD else percent
-      return PaEMissionNews(milestones = emptyList(), completed = false)
+    when {
+      last == null -> marks.put(key, if (completed) SEEN_COMPLETED else percent)
+      last >= SEEN_COMPLETED -> if (!completed) marks.put(key, percent)
+      else -> {
+        marks.put(key, if (completed) COMPLETED_TOLD else maxOf(last, percent))
+        return PaEMissionNews(
+          milestones = PAE_MILESTONES.filter { it in (last + 1)..percent },
+          completed = completed,
+        )
+      }
     }
-    if (last >= COMPLETED_TOLD) return PaEMissionNews(milestones = emptyList(), completed = false)
-    val milestones = PAE_MILESTONES.filter { it in (last + 1)..percent }
-    marks[key] = if (completed) COMPLETED_TOLD else maxOf(last, percent)
-    return PaEMissionNews(milestones = milestones, completed = completed)
+    return PaEMissionNews(milestones = emptyList(), completed = false)
   }
 
   /** The backend confirmed a mission in a session: true the first time it is told. */
   fun confirmed(marks: MutableMap<String, Int>, key: String): Boolean {
-    if ((marks[key] ?: 0) >= COMPLETED_TOLD) return false
-    marks[key] = COMPLETED_TOLD
+    if (marks[key] == COMPLETED_TOLD) return false
+    marks.put(key, COMPLETED_TOLD)
     return true
+  }
+
+  /** Sets [key] last, so the marks kept are the ones used last. */
+  private fun MutableMap<String, Int>.put(key: String, value: Int) {
+    remove(key)
+    this[key] = value
   }
 }
 
@@ -104,8 +121,9 @@ interface PaEFunnelMarks {
 }
 
 /**
- * The marks, in the Play & Earn preferences. At most [MAX_MARKS] are kept, the oldest going
- * first; nothing here is sent anywhere. What cannot be read back starts again from none.
+ * The marks, in the Play & Earn preferences. At most [MAX_MARKS] are kept, the least recently
+ * set going first; nothing here is sent anywhere. What cannot be read back starts again from
+ * none. Written only when something changed.
  */
 @Singleton
 class PaEFunnelMarksStore @Inject constructor(
@@ -121,9 +139,12 @@ class PaEFunnelMarksStore @Inject constructor(
       val marks = preferences[KEY]
         ?.let { runCatching { gson.fromJson<LinkedHashMap<String, Int>>(it, type) }.getOrNull() }
         ?: LinkedHashMap()
+      val before = marks.entries.map { it.key to it.value }
       result = change(marks)
-      val kept = marks.entries.toList().takeLast(MAX_MARKS).associate { it.key to it.value }
-      preferences[KEY] = gson.toJson(kept)
+      if (marks.entries.map { it.key to it.value } != before) {
+        val kept = marks.entries.toList().takeLast(MAX_MARKS).associate { it.key to it.value }
+        preferences[KEY] = gson.toJson(kept)
+      }
     }
     @Suppress("UNCHECKED_CAST")
     return result as R
@@ -191,20 +212,29 @@ class PaEMissionFunnel internal constructor(
     }
   }
 
-  /** A game's missions came from the backend: milestones passed, completions not told yet. */
+  /**
+   * A game's missions came from the backend: milestones passed, completions not told yet. A
+   * mission with no progress yet counts as 0%, so its completion is news on a later sync.
+   */
   suspend fun missionsSynced(packageName: String, missions: PaEMissions) = contained {
     val tracking = missions.tracking()
     tracking?.let { trackings[packageName] = it }
     val owner = ownerKey()
-    missions.missions.forEach { mission ->
-      val percent = mission.progressPercent() ?: return@forEach
+    val seen = missions.missions.map { mission ->
       val missionId = paeMissionId(mission.title)
-      val key = PaEMissionFunnelRules.missionKey(owner, packageName, missionId)
-      val news = marks.update { PaEMissionFunnelRules.observed(it, key, percent) }
-      news.milestones.forEach { milestone ->
+      Triple(mission, missionId, PaEMissionFunnelRules.missionKey(owner, packageName, missionId))
+    }
+    val news = marks.update { marks ->
+      seen.map { (mission, _, key) ->
+        PaEMissionFunnelRules.observed(marks, key, mission.progressPercent() ?: 0)
+      }
+    }
+    seen.zip(news).forEach { (seenMission, missionNews) ->
+      val (mission, missionId, _) = seenMission
+      missionNews.milestones.forEach { milestone ->
         analytics.sendPaEMissionProgress(packageName, mission.type, milestone, tracking)
       }
-      if (news.completed) {
+      if (missionNews.completed) {
         tellCompleted(
           packageName = packageName,
           mission = mission,
@@ -249,7 +279,9 @@ class PaEMissionFunnel internal constructor(
     }
   }
 
-  private suspend fun ownerKey(): String = owner()?.takeIf { it.isNotBlank() } ?: NO_OWNER
+  // The wallet only as a hash, even in the phone's own preferences.
+  private suspend fun ownerKey(): String =
+    owner()?.takeIf { it.isNotBlank() }?.let(::paeShortHash) ?: NO_OWNER
 
   private suspend fun contained(block: suspend () -> Unit) {
     try {
