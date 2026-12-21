@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">Brauchst du Hilfe? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
   <string name="play_and_earn_blocked_region_body">Für dieses Spiel gibt es in deinem Land noch keine Belohnungen.</string>
   <string name="play_and_earn_blocked_device_body">Wir konnten dieses Telefon nicht verifizieren. Das passiert bei gerooteten Telefonen, Emulatoren oder veränderten Versionen der App.</string>
+  <string name="play_and_earn_blocked_device_hint">Belohnungen bleiben auf diesem Telefon für alle Spiele deaktiviert.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Deine Einheiten sind sicher.</string>
   <string name="play_and_earn_blocked_try_again_button">Erneut versuchen</string>
   <string name="play_and_earn_blocked_other_games_button">Andere Spiele ansehen</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">Diese Einschränkung ist dauerhaft.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Deine Einheiten bleiben erhalten.</string>
   <string name="play_and_earn_hold_can_still_play">Du kannst weiterhin alle Spiele installieren und spielen.</string>
+  <string name="play_and_earn_hold_checked_automatically">Diese Aussetzung wird automatisch geprüft. Dieser Bildschirm verschwindet, sobald sie endet.</string>
   <string name="play_and_earn_hold_support">Hältst du das für einen Fehler? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
   <string name="play_and_earn_hold_see_history">Verlauf ansehen</string>
   <string name="play_and_earn_bonus_refused_vpn">Schalte dein VPN aus, um den Bonus zu erhalten.</string>
@@ -719,6 +721,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Zu viele Versuche. Versuch es später erneut.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Wir prüfen deine Einlösung</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Versuch es nicht erneut. Falls deine Belohnung nicht ankommt, wende dich in den Einstellungen an Hilfe &amp; Unterstützung.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Die Einheiten dieser Einlösung bleiben bis zum Ende der Prüfung reserviert.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Du kannst ab %1$s wieder einlösen.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zu viele Versuche. Versuch es ab %1$s erneut.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Deine Belohnung ist bald verfügbar</string>

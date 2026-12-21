@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">အကူအညီ လိုပါသလား။ အကူအညီကို ချိန်ညှိမှုများတွင် ရှာနိုင်သည်။</string>
   <string name="play_and_earn_blocked_region_body">ဤဂိမ်းတွင် သင့်နိုင်ငံ၌ ဆုလာဘ်များ မရှိသေးပါ။</string>
   <string name="play_and_earn_blocked_device_body">ဤဖုန်းကို အတည်ပြု၍ မရပါ။ root လုပ်ထားသောဖုန်းများ၊ emulator များ သို့မဟုတ် ပြုပြင်ထားသော အက်ပ်ဗားရှင်းများတွင် ဖြစ်တတ်သည်။</string>
+  <string name="play_and_earn_blocked_device_hint">ဤဖုန်းတွင် ဂိမ်းအားလုံးအတွက် ဆုလာဘ်များ ပိတ်ထားဆဲဖြစ်သည်။</string>
   <string name="play_and_earn_blocked_units_safe_no_count">သင်၏ ယူနစ်များ လုံခြုံပါသည်။</string>
   <string name="play_and_earn_blocked_try_again_button">ပြန်ကြိုးစားရန်</string>
   <string name="play_and_earn_blocked_other_games_button">အခြားဂိမ်းများ ကြည့်ရန်</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">ဤကန့်သတ်ချက်သည် အမြဲတမ်းဖြစ်သည်။</string>
   <string name="play_and_earn_hold_units_kept_no_count">သင်၏ ယူနစ်များကို ထိန်းသိမ်းထားသည်။</string>
   <string name="play_and_earn_hold_can_still_play">ဂိမ်းအားလုံးကို ထည့်သွင်းပြီး ဆက်ကစားနိုင်ပါသည်။</string>
+  <string name="play_and_earn_hold_checked_automatically">ဤဆိုင်းငံ့မှုကို အလိုအလျောက် စစ်ဆေးသည်။ ပြီးဆုံးသောအခါ ဤစခရင် ပျောက်သွားမည်။</string>
   <string name="play_and_earn_hold_support">မှားယွင်းနေသည်ဟု ထင်ပါသလား။ အကူအညီကို ချိန်ညှိမှုများတွင် ရှာနိုင်သည်။</string>
   <string name="play_and_earn_hold_see_history">မှတ်တမ်း ကြည့်ရန်</string>
   <string name="play_and_earn_bonus_refused_vpn">Bonus ရယူရန် သင်၏ VPN ကို ပိတ်ပါ။</string>
@@ -753,6 +755,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">ကြိုးစားမှု များလွန်းပါသည်။ နောက်မှ ထပ်ကြိုးစားပါ။</string>
   <string name="play_and_earn_exchange_error_being_checked_title">သင့်လဲလှယ်မှုကို စစ်ဆေးနေပါသည်</string>
   <string name="play_and_earn_exchange_error_being_checked_body">ထပ်မကြိုးစားပါနှင့်။ သင့်ဆုလာဘ် မရောက်လာပါက ချိန်ညှိမှုများရှိ အကူအညီသို့ ဆက်သွယ်ပါ။</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">စစ်ဆေးမှု ပြီးဆုံးသည်အထိ ဤလဲလှယ်မှု၏ ယူနစ်များကို ထိန်းထားသည်။</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s တွင် ထပ်မံလဲယူနိုင်ပါမည်။</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ကြိုးစားမှု များလွန်းပါသည်။ %1$s နောက်မှ ထပ်ကြိုးစားပါ။</string>
   <string name="play_and_earn_exchange_first_redeem_title">သင့်ဆုကို မကြာမီ လဲယူနိုင်ပါမည်</string>

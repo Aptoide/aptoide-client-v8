@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">Χρειάζεστε βοήθεια; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_blocked_region_body">Αυτό το παιχνίδι δεν έχει ακόμα ανταμοιβές στη χώρα σας.</string>
   <string name="play_and_earn_blocked_device_body">Δεν ήταν δυνατή η επαλήθευση αυτού του τηλεφώνου. Αυτό συμβαίνει σε τηλέφωνα με root, εξομοιωτές ή τροποποιημένες εκδόσεις της εφαρμογής.</string>
+  <string name="play_and_earn_blocked_device_hint">Οι ανταμοιβές παραμένουν απενεργοποιημένες σε αυτό το τηλέφωνο, για όλα τα παιχνίδια.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Οι μονάδες σας είναι ασφαλείς.</string>
   <string name="play_and_earn_blocked_try_again_button">Δοκιμάστε ξανά</string>
   <string name="play_and_earn_blocked_other_games_button">Δείτε άλλα παιχνίδια</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">Αυτός ο περιορισμός είναι μόνιμος.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Οι μονάδες σας διατηρούνται.</string>
   <string name="play_and_earn_hold_can_still_play">Μπορείτε ακόμα να εγκαταστήσετε και να παίξετε όλα τα παιχνίδια.</string>
+  <string name="play_and_earn_hold_checked_automatically">Αυτή η αναμονή ελέγχεται αυτόματα. Αυτή η οθόνη θα εξαφανιστεί όταν λήξει.</string>
   <string name="play_and_earn_hold_support">Πιστεύετε ότι είναι λάθος; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_hold_see_history">Δείτε το ιστορικό σας</string>
   <string name="play_and_earn_bonus_refused_vpn">Απενεργοποιήστε το VPN σας για να λάβετε το μπόνους.</string>
@@ -780,6 +782,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Ελέγχουμε την εξαργύρωσή σας</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Μην δοκιμάσετε ξανά. Αν η ανταμοιβή σας δεν φτάσει, επικοινωνήστε με την Υποστήριξη στις Ρυθμίσεις.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Οι μονάδες αυτής της εξαργύρωσης δεσμεύονται μέχρι να ολοκληρωθεί ο έλεγχος.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Μπορείτε να εξαργυρώσετε ξανά από %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Η ανταμοιβή σας ξεκλειδώνει σύντομα</string>

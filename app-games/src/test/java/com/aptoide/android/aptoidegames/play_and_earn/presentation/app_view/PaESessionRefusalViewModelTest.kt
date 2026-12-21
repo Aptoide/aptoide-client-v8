@@ -74,21 +74,23 @@ internal class PaESessionRefusalViewModelTest {
     }
 
   @Test
-  fun `A device refusal says why, with no button but the support line (P7)`() = coScenario {
+  fun `A device refusal says why rewards stay off, with See other games but no Try again`() =
+    coScenario {
     m Given "the game's session refused for the user's device"
     refusals.record(GAME, PaERefusal(PaERefusalCode.DEVICE_NOT_SUPPORTED))
 
     m When "the Rewards tab reads its message"
     val message = viewModel().uiState.value
 
-    m Then "it is the device message, with the support line and no action"
+    m Then "it is the device message, rewards off on this phone, with See other games (AND-1025)"
     assertEquals(
       PaEBlockedMessage(
         title = R.string.play_and_earn_refused_title,
         body = R.string.play_and_earn_blocked_device_body,
         unitsSafe = true,
+        hint = R.string.play_and_earn_blocked_device_hint,
         support = R.string.play_and_earn_blocked_support_help,
-        action = null,
+        action = PaEBlockedAction.OTHER_GAMES,
       ),
       message
     )

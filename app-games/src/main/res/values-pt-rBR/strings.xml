@@ -455,6 +455,7 @@
   <string name="play_and_earn_blocked_support_help">Precisa de ajuda? Você encontra o Suporte em Configurações.</string>
   <string name="play_and_earn_blocked_region_body">Este jogo ainda não tem recompensas no seu país.</string>
   <string name="play_and_earn_blocked_device_body">Não conseguimos verificar este celular. Isso acontece em celulares com root, emuladores ou versões modificadas do app.</string>
+  <string name="play_and_earn_blocked_device_hint">As recompensas continuam desativadas neste celular, em todos os jogos.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Suas unidades estão seguras.</string>
   <string name="play_and_earn_blocked_try_again_button">Tentar de novo</string>
   <string name="play_and_earn_blocked_other_games_button">Ver outros jogos</string>
@@ -470,6 +471,7 @@
   <string name="play_and_earn_hold_permanent">Esta restrição é permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Suas unidades continuam guardadas.</string>
   <string name="play_and_earn_hold_can_still_play">Você ainda pode instalar e jogar todos os jogos.</string>
+  <string name="play_and_earn_hold_checked_automatically">Esta suspensão é verificada automaticamente. Esta tela some quando ela terminar.</string>
   <string name="play_and_earn_hold_support">Acha que é um erro? Você encontra o Suporte em Configurações.</string>
   <string name="play_and_earn_hold_see_history">Ver seu histórico</string>
   <string name="play_and_earn_bonus_refused_vpn">Desative sua VPN para receber o bônus.</string>
@@ -783,6 +785,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Muitas tentativas. Tente novamente mais tarde.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Estamos verificando seu resgate</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Não tente novamente. Se sua recompensa não chegar, entre em contato com o Suporte em Configurações.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">As unidades deste resgate ficam retidas até o fim da verificação.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Você poderá resgatar de novo em %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Muitas tentativas. Tente novamente após %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Sua recompensa será liberada em breve</string>

@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">मदत हवी आहे? मदत विभाग तुम्हाला सेटिंग मध्ये मिळेल.</string>
   <string name="play_and_earn_blocked_region_body">या गेमसाठी तुमच्या देशात अजून रिवॉर्ड नाहीत.</string>
   <string name="play_and_earn_blocked_device_body">आम्ही हा फोन सत्यापित करू शकलो नाही. हे रूट केलेल्या फोनवर, एमुलेटरवर किंवा ॲपच्या बदललेल्या आवृत्त्यांवर होते.</string>
+  <string name="play_and_earn_blocked_device_hint">या फोनवर सर्व गेमसाठी रिवॉर्ड बंद राहतील.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">तुमचे युनिट्स सुरक्षित आहेत.</string>
   <string name="play_and_earn_blocked_try_again_button">पुन्हा प्रयत्न करा</string>
   <string name="play_and_earn_blocked_other_games_button">इतर गेम पाहा</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">हा प्रतिबंध कायमस्वरूपी आहे.</string>
   <string name="play_and_earn_hold_units_kept_no_count">तुमचे युनिट्स जपून ठेवले आहेत.</string>
   <string name="play_and_earn_hold_can_still_play">तुम्ही अजूनही प्रत्येक गेम इंस्टॉल करून खेळू शकता.</string>
+  <string name="play_and_earn_hold_checked_automatically">हा होल्ड आपोआप तपासला जातो. तो संपल्यावर ही स्क्रीन निघून जाईल.</string>
   <string name="play_and_earn_hold_support">ही चूक आहे असे वाटते? मदत विभाग तुम्हाला सेटिंग मध्ये मिळेल.</string>
   <string name="play_and_earn_hold_see_history">तुमचा इतिहास पाहा</string>
   <string name="play_and_earn_bonus_refused_vpn">बोनस मिळवण्यासाठी तुमचा VPN बंद करा.</string>
@@ -780,6 +782,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">खूप जास्त प्रयत्न. नंतर पुन्हा प्रयत्न करा.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">आम्ही तुमचे रिडीम तपासत आहोत</string>
   <string name="play_and_earn_exchange_error_being_checked_body">पुन्हा प्रयत्न करू नका. तुमचे रिवॉर्ड न मिळाल्यास, सेटिंग &gt; मदत येथे संपर्क साधा.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">तपासणी पूर्ण होईपर्यंत या रिडीमचे युनिट्स रोखून ठेवले आहेत.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">तुम्ही %1$s पासून पुन्हा रिडीम करू शकता.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">खूप जास्त प्रयत्न. %1$s नंतर पुन्हा प्रयत्न करा.</string>
   <string name="play_and_earn_exchange_first_redeem_title">तुमचे बक्षिस लवकरच अनलॉक होईल</string>

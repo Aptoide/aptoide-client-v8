@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">需要帮助？您可以在“设置”中找到“支持”。</string>
   <string name="play_and_earn_blocked_region_body">此游戏在您所在的国家/地区暂无奖励。</string>
   <string name="play_and_earn_blocked_device_body">我们无法验证此手机。这种情况会出现在已 root 的手机、模拟器或经过修改的应用版本上。</string>
+  <string name="play_and_earn_blocked_device_hint">此手机上所有游戏的奖励将保持关闭。</string>
   <string name="play_and_earn_blocked_units_safe_no_count">您的单位很安全。</string>
   <string name="play_and_earn_blocked_try_again_button">重试</string>
   <string name="play_and_earn_blocked_other_games_button">查看其他游戏</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">此限制为永久限制。</string>
   <string name="play_and_earn_hold_units_kept_no_count">您的单位会被保留。</string>
   <string name="play_and_earn_hold_can_still_play">您仍然可以安装并畅玩所有游戏。</string>
+  <string name="play_and_earn_hold_checked_automatically">此暂扣会自动检查。暂扣结束后，此页面将消失。</string>
   <string name="play_and_earn_hold_support">认为这是误判？您可以在“设置”中找到“支持”。</string>
   <string name="play_and_earn_hold_see_history">查看历史记录</string>
   <string name="play_and_earn_bonus_refused_vpn">关闭 VPN 以领取欢迎奖励。</string>
@@ -752,6 +754,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">尝试次数过多，请稍后重试。</string>
   <string name="play_and_earn_exchange_error_being_checked_title">我们正在核实您的兑换</string>
   <string name="play_and_earn_exchange_error_being_checked_body">请勿重试。如未收到奖励，请在设置中联系支持。</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">此次兑换的单位将被暂扣，直到核实完成。</string>
   <string name="play_and_earn_exchange_error_limit_body_until">您可于 %1$s 再次兑换。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">尝试次数过多，请在 %1$s 后重试。</string>
   <string name="play_and_earn_exchange_first_redeem_title">您的奖励即将解锁</string>

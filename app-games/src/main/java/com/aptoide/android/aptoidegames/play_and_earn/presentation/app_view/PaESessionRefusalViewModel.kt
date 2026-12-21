@@ -54,12 +54,15 @@ fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   )
 
   // P7: no Try again. The verdict comes from the integrity check at session start, which the
-  // phone cannot repeat on the spot.
+  // phone cannot repeat on the spot. AND-1025: it is not a dead end either: other games are
+  // the way forward, as for a country.
   PaERefusalCode.DEVICE_NOT_SUPPORTED -> PaEBlockedMessage(
     title = R.string.play_and_earn_refused_title,
     body = R.string.play_and_earn_blocked_device_body,
     unitsSafe = true,
+    hint = R.string.play_and_earn_blocked_device_hint,
     support = R.string.play_and_earn_blocked_support_help,
+    action = PaEBlockedAction.OTHER_GAMES,
   )
 
   PaERefusalCode.UPDATE_REQUIRED -> PaEBlockedMessage(

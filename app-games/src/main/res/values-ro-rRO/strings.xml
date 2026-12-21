@@ -467,6 +467,7 @@
   <string name="play_and_earn_blocked_support_help">Ai nevoie de ajutor? Găsești Suport în Setări.</string>
   <string name="play_and_earn_blocked_region_body">Acest joc nu are încă recompense în țara ta.</string>
   <string name="play_and_earn_blocked_device_body">Nu am putut verifica acest telefon. Se întâmplă pe telefoane cu root, emulatoare sau versiuni modificate ale aplicației.</string>
+  <string name="play_and_earn_blocked_device_hint">Recompensele rămân dezactivate pe acest telefon, pentru toate jocurile.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Unitățile tale sunt în siguranță.</string>
   <string name="play_and_earn_blocked_try_again_button">Reîncearcă</string>
   <string name="play_and_earn_blocked_other_games_button">Vezi alte jocuri</string>
@@ -482,6 +483,7 @@
   <string name="play_and_earn_hold_permanent">Această restricție este permanentă.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Îți păstrezi unitățile.</string>
   <string name="play_and_earn_hold_can_still_play">Poți în continuare să instalezi și să joci orice joc.</string>
+  <string name="play_and_earn_hold_checked_automatically">Suspendarea este verificată automat. Acest ecran dispare când se termină.</string>
   <string name="play_and_earn_hold_support">Crezi că e o greșeală? Găsești Suport în Setări.</string>
   <string name="play_and_earn_hold_see_history">Vezi istoricul</string>
   <string name="play_and_earn_bonus_refused_vpn">Dezactivează VPN-ul ca să primești bonusul.</string>
@@ -808,6 +810,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Prea multe încercări. Încearcă din nou mai târziu.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Verificăm răscumpărarea ta</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Nu încerca din nou. Dacă recompensa nu ajunge, contactează Suportul din Setări.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Unitățile acestei răscumpărări sunt reținute până la finalul verificării.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Poți răscumpăra din nou pe %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Prea multe încercări. Încearcă din nou după %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Recompensa ta se deblochează în curând</string>

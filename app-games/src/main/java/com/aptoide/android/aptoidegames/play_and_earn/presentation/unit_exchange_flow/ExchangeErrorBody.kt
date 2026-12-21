@@ -60,21 +60,21 @@ fun exchangeLimitBody(
   }
 }
 
-/** The title and body of a redeem error whose text never changes. */
+/**
+ * The title and body of a redeem error whose text never changes.
+ * @param hint a line in the box under the body.
+ */
 data class ExchangeErrorText(
   @StringRes val title: Int,
   @StringRes val body: Int,
+  @StringRes val hint: Int? = null,
 ) {
   companion object {
+    // AND-1025: the units of the redeem are held while it is checked. No time is promised.
     val BeingChecked = ExchangeErrorText(
       title = R.string.play_and_earn_exchange_error_being_checked_title,
       body = R.string.play_and_earn_exchange_error_being_checked_body,
-    )
-
-    // AND-1007: the hold screen's words.
-    val Restricted = ExchangeErrorText(
-      title = R.string.play_and_earn_hold_title,
-      body = R.string.play_and_earn_hold_generic_body,
+      hint = R.string.play_and_earn_exchange_error_being_checked_units,
     )
 
     // AND-964: the Rewards tab's words for the same refusal (AND-1007: the revamp's).
@@ -87,12 +87,13 @@ data class ExchangeErrorText(
 
 /**
  * The fixed text of [kind]; null for the generic error, which keeps the error view's own text,
- * and for the limits, whose body is [exchangeLimitBody].
+ * for the limits, whose body is [exchangeLimitBody], and for a restricted account, which is the
+ * full hold screen (AND-1025).
  */
 fun exchangeFixedErrorText(kind: ExchangeErrorKind): ExchangeErrorText? = when (kind) {
   ExchangeErrorKind.BeingChecked -> ExchangeErrorText.BeingChecked
-  ExchangeErrorKind.Restricted -> ExchangeErrorText.Restricted
   ExchangeErrorKind.Vpn -> ExchangeErrorText.Vpn
+  ExchangeErrorKind.Restricted,
   ExchangeErrorKind.Generic,
   ExchangeErrorKind.Limit,
   ExchangeErrorKind.FirstRedeemWait,

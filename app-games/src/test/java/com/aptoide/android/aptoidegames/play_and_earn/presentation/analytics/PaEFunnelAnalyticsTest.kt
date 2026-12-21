@@ -414,7 +414,7 @@ internal class PaEFunnelAnalyticsTest {
       PaEBlockedSurface.entries.map { it.param },
     )
     assertEquals(
-      listOf("try_again", "other_games", "update", "keep_earning"),
+      listOf("try_again", "other_games", "update", "keep_earning", "see_history"),
       PaEBlockedAction.entries.map { it.param },
     )
   }

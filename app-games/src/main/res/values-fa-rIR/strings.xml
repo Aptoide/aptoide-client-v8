@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">به کمک نیاز دارید؟ پشتیبانی را در تنظیمات پیدا می‌کنید.</string>
   <string name="play_and_earn_blocked_region_body">این بازی هنوز در کشور شما پاداشی ندارد.</string>
   <string name="play_and_earn_blocked_device_body">نتوانستیم این تلفن را تأیید کنیم. این اتفاق در تلفن‌های روت‌شده، شبیه‌سازها یا نسخه‌های تغییریافته برنامه رخ می‌دهد.</string>
+  <string name="play_and_earn_blocked_device_hint">پاداش‌ها در این تلفن برای همه بازی‌ها غیرفعال می‌مانند.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">واحدهای شما در امان هستند.</string>
   <string name="play_and_earn_blocked_try_again_button">تلاش مجدد</string>
   <string name="play_and_earn_blocked_other_games_button">دیدن بازی‌های دیگر</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">این محدودیت دائمی است.</string>
   <string name="play_and_earn_hold_units_kept_no_count">واحدهای شما حفظ می‌شوند.</string>
   <string name="play_and_earn_hold_can_still_play">همچنان می‌توانید همه بازی‌ها را نصب و بازی کنید.</string>
+  <string name="play_and_earn_hold_checked_automatically">این تعلیق به‌طور خودکار بررسی می‌شود. این صفحه پس از پایان آن ناپدید می‌شود.</string>
   <string name="play_and_earn_hold_support">فکر می‌کنید اشتباهی رخ داده است؟ پشتیبانی را در تنظیمات پیدا می‌کنید.</string>
   <string name="play_and_earn_hold_see_history">مشاهده سابقه</string>
   <string name="play_and_earn_bonus_refused_vpn">برای دریافت پاداش، VPN خود را خاموش کنید.</string>
@@ -780,6 +782,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">تلاش‌های بیش از حد. بعداً دوباره امتحان کنید.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">در حال بررسی دریافت شما هستیم</string>
   <string name="play_and_earn_exchange_error_being_checked_body">دوباره امتحان نکنید. اگر پاداش شما نرسید، از بخش تنظیمات با پشتیبانی تماس بگیرید.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">واحدهای این دریافت تا پایان بررسی نگه داشته می‌شوند.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">از %1$s می‌توانید دوباره دریافت کنید.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">تلاش‌های بیش از حد. پس از %1$s دوباره امتحان کنید.</string>
   <string name="play_and_earn_exchange_first_redeem_title">پاداش شما به‌زودی باز می‌شود</string>

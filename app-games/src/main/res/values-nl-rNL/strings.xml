@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">Hulp nodig? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_blocked_region_body">Deze game heeft nog geen beloningen in jouw land.</string>
   <string name="play_and_earn_blocked_device_body">We konden deze telefoon niet verifiëren. Dit gebeurt op geroote telefoons, emulators of aangepaste versies van de app.</string>
+  <string name="play_and_earn_blocked_device_hint">Beloningen blijven uit op deze telefoon, voor alle games.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Je eenheden zijn veilig.</string>
   <string name="play_and_earn_blocked_try_again_button">Opnieuw</string>
   <string name="play_and_earn_blocked_other_games_button">Andere games bekijken</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">Deze beperking is permanent.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Je eenheden blijven bewaard.</string>
   <string name="play_and_earn_hold_can_still_play">Je kunt nog steeds elke game installeren en spelen.</string>
+  <string name="play_and_earn_hold_checked_automatically">Deze opschorting wordt automatisch gecontroleerd. Dit scherm verdwijnt zodra deze afloopt.</string>
   <string name="play_and_earn_hold_support">Denk je dat dit een vergissing is? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_hold_see_history">Je geschiedenis bekijken</string>
   <string name="play_and_earn_bonus_refused_vpn">Zet je VPN uit om de bonus te ontvangen.</string>
@@ -780,6 +782,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Te veel pogingen. Probeer het later opnieuw.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">We controleren je inwisseling</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Probeer het niet opnieuw. Komt je beloning niet aan, neem dan contact op met Ondersteuning via Instellingen.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">De eenheden van deze inwisseling worden vastgehouden tot de controle klaar is.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Je kunt weer inwisselen op %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Te veel pogingen. Probeer het na %1$s opnieuw.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Je beloning komt binnenkort vrij</string>

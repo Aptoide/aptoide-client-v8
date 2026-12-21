@@ -45,8 +45,11 @@ internal class PaEHoldTextTest {
     m When "the hold's text is chosen"
     val text = paEHoldTextOf(null, NOW)
 
-    m Then "it is the generic sentence, without an end"
-    assertEquals(PaEHoldText(R.string.play_and_earn_hold_generic_body, PaEHoldEnd.None), text)
+    m Then "it is the generic sentence, without an end, saying the hold is checked (AND-1025)"
+    assertEquals(
+      PaEHoldText(R.string.play_and_earn_hold_generic_body, PaEHoldEnd.None, CHECKED_NOTE),
+      text
+    )
   }
 
   @Test
@@ -112,7 +115,36 @@ internal class PaEHoldTextTest {
     assertEquals(PaEHoldEnd.None, text.end)
   }
 
+  @Test
+  fun `A reason without an end says the hold is checked automatically`() = scenario {
+    m Given "a restriction for multiple accounts whose end is not known"
+    val info = PaERestrictionInfo(PaERestrictionReason.MULTIPLE_ACCOUNTS, null, permanent = false)
+
+    m When "the hold's text is chosen"
+    val text = paEHoldTextOf(info, NOW)
+
+    m Then "it adds the checked-automatically line (AND-1025)"
+    assertEquals(CHECKED_NOTE, text.note)
+  }
+
+  @Test
+  fun `A known end, a permanent hold or the team's own hold have no such line`() = scenario {
+    m Given "a hold ending tomorrow, a permanent one, and one set by the team without an end"
+    val infos = listOf(
+      PaERestrictionInfo(PaERestrictionReason.COUNTRY_CHANGES, NOW.plus(ONE_DAY), false),
+      PaERestrictionInfo(PaERestrictionReason.MULTIPLE_DEVICES, null, permanent = true),
+      PaERestrictionInfo(PaERestrictionReason.MANUAL, endsAt = null, permanent = false),
+    )
+
+    m When "their texts are chosen"
+    val notes = infos.map { paEHoldTextOf(it, NOW).note }
+
+    m Then "none says it is checked automatically: the end line or the reason already tells"
+    assertEquals(listOf(null, null, null), notes)
+  }
+
   companion object {
+    private val CHECKED_NOTE = R.string.play_and_earn_hold_checked_automatically
     private val NOW: Instant = Instant.parse("2026-12-20T10:00:00Z")
     private val ONE_DAY: Duration = Duration.ofDays(1)
 

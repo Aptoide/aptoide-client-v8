@@ -438,6 +438,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_blocked_support_help">Perlukan bantuan? Sokongan terdapat dalam Tetapan.</string>
   <string name="play_and_earn_blocked_region_body">Permainan ini belum ada ganjaran di negara anda.</string>
   <string name="play_and_earn_blocked_device_body">Kami tidak dapat mengesahkan telefon ini. Ini berlaku pada telefon yang di-root, emulator atau versi apl yang diubah suai.</string>
+  <string name="play_and_earn_blocked_device_hint">Ganjaran kekal dimatikan pada telefon ini untuk semua permainan.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Unit anda selamat.</string>
   <string name="play_and_earn_blocked_try_again_button">Cuba lagi</string>
   <string name="play_and_earn_blocked_other_games_button">Lihat permainan lain</string>
@@ -453,6 +454,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_hold_permanent">Pembatasan ini kekal.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit anda disimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda masih boleh memasang dan bermain semua permainan.</string>
+  <string name="play_and_earn_hold_checked_automatically">Penahanan ini disemak secara automatik. Skrin ini hilang apabila ia tamat.</string>
   <string name="play_and_earn_hold_support">Rasa ini satu kesilapan? Sokongan terdapat dalam Tetapan.</string>
   <string name="play_and_earn_hold_see_history">Lihat sejarah anda</string>
   <string name="play_and_earn_bonus_refused_vpn">Matikan VPN anda untuk menuntut bonus.</string>
@@ -754,6 +756,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Terlalu banyak percubaan. Cuba lagi nanti.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Kami sedang menyemak tebusan anda</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Jangan cuba lagi. Jika ganjaran anda tidak tiba, hubungi Sokongan dalam Tetapan.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Unit tebusan ini ditahan sehingga semakan selesai.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda boleh menebus semula pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percubaan. Cuba lagi selepas %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Ganjaran anda akan dibuka tidak lama lagi</string>

@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">Perlu bantuan? Dukungan ada di Pengaturan.</string>
   <string name="play_and_earn_blocked_region_body">Game ini belum memiliki hadiah di negara Anda.</string>
   <string name="play_and_earn_blocked_device_body">Kami tidak dapat memverifikasi ponsel ini. Hal ini terjadi pada ponsel yang di-root, emulator, atau versi aplikasi yang dimodifikasi.</string>
+  <string name="play_and_earn_blocked_device_hint">Hadiah tetap nonaktif di ponsel ini untuk semua game.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Unit Anda aman.</string>
   <string name="play_and_earn_blocked_try_again_button">Coba lagi</string>
   <string name="play_and_earn_blocked_other_games_button">Lihat game lain</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">Pembatasan ini bersifat permanen.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit Anda tetap tersimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda tetap dapat menginstal dan memainkan semua game.</string>
+  <string name="play_and_earn_hold_checked_automatically">Penahanan ini diperiksa secara otomatis. Layar ini akan hilang saat penahanan berakhir.</string>
   <string name="play_and_earn_hold_support">Merasa ini keliru? Dukungan ada di Pengaturan.</string>
   <string name="play_and_earn_hold_see_history">Lihat riwayat Anda</string>
   <string name="play_and_earn_bonus_refused_vpn">Matikan VPN untuk mendapatkan bonus.</string>
@@ -752,6 +754,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Terlalu banyak percobaan. Coba lagi nanti.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Kami sedang memeriksa penukaran Anda</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Jangan coba lagi. Jika hadiah Anda tidak tiba, hubungi Dukungan di Pengaturan.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Unit dari penukaran ini ditahan hingga pemeriksaan selesai.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda bisa menukar lagi pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percobaan. Coba lagi setelah %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Hadiah Anda segera terbuka</string>
