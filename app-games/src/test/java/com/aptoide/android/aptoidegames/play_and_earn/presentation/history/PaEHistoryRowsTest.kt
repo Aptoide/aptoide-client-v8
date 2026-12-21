@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.history
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemStatus
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemed
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -81,6 +82,23 @@ internal class PaEHistoryRowsTest {
         PaERewardName.OTHER,
       ),
       names
+    )
+  }
+
+  @Test
+  fun `Units returned is said only of a refused redeem whose units came back`() = scenario {
+    m Given "each status, with and without its units returned"
+    val redeems = PaERedeemStatus.entries.flatMap { status ->
+      listOf(true, false).map { PaERedeemed("ROBLOX_ROBUX", 500, null, status, unitsReturned = it) }
+    }
+
+    m When "the line is decided for each"
+    val shown = redeems.filter(::showsUnitsReturned)
+
+    m Then "only the refused redeem with its units back says it"
+    assertEquals(
+      listOf(PaERedeemed("ROBLOX_ROBUX", 500, null, PaERedeemStatus.NOT_APPROVED, true)),
+      shown
     )
   }
 

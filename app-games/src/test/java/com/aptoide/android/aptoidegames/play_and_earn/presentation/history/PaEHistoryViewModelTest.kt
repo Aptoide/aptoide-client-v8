@@ -126,8 +126,10 @@ internal class PaEHistoryViewModelTest {
       m When "the user taps Retry"
       vm.retry()
 
-      m Then "it loads again"
+      m Then "it loads again, and shows the rows once they come"
       assertEquals(PaEHistoryUiState.Loading, expectMostRecentItem())
+      repository.answer(1, PaEHistoryAnswer.Loaded(HISTORY_A))
+      assertEquals(PaEHistoryUiState.Loaded(HISTORY_A), expectMostRecentItem())
     }
   }
 
@@ -148,12 +150,9 @@ internal class PaEHistoryViewModelTest {
         repository.answer(0, PaEHistoryAnswer.Loaded(HISTORY_A))
         repository.answer(1, PaEHistoryAnswer.Loaded(HISTORY_B))
 
-        m Then "only B's rows are ever shown"
+        m Then "the screen stayed loading, then showed B's rows and nothing else"
         val states = cancelAndConsumeRemainingEvents().mapNotNull { (it as? Event.Item)?.value }
-        assertEquals(
-          listOf(PaEHistoryUiState.Loaded(HISTORY_B)),
-          states.filterNot { it == PaEHistoryUiState.Loading }
-        )
+        assertEquals(listOf(PaEHistoryUiState.Loaded(HISTORY_B)), states)
       }
     }
 

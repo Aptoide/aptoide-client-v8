@@ -16,7 +16,12 @@ import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.extensions.ScreenData
+import cm.aptoide.pt.play_and_earn.sessions.domain.PAE_HISTORY_LIMIT
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
@@ -38,7 +44,6 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.rememberPaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.rememberPaEHubInputs
@@ -62,9 +67,6 @@ import java.time.ZoneId
  */
 const val playAndEarnHistoryRoute = "playAndEarnHistory"
 
-// The backend lists at most this many of each (B2's default limit).
-private const val HISTORY_PAGE_SIZE = 50
-
 fun playAndEarnHistoryScreen() = ScreenData.withAnalytics(
   route = playAndEarnHistoryRoute,
   screenAnalyticsName = "PlayAndEarnHistory",
@@ -78,12 +80,17 @@ fun PaEHistoryScreen(navigateBack: () -> Unit) {
   val paeAnalytics = rememberPaEAnalytics()
 
   // Signed out (here, or in another screen while this one was behind): nothing to show.
-  if (state == PaEHistoryUiState.SignedOut) {
-    LaunchedEffect(Unit) { navigateBack() }
+  val currentNavigateBack by rememberUpdatedState(navigateBack)
+  LaunchedEffect(state) {
+    if (state == PaEHistoryUiState.SignedOut) currentNavigateBack()
   }
-  // Once per visit, when the request ends.
-  state.shownParams()?.let { shown ->
-    rememberShownOnce {
+  // Once per visit, when the first request ends: not again after a Retry, an account change or a
+  // rotation.
+  var shownTold by rememberSaveable { mutableStateOf(false) }
+  val shown = state.shownParams()
+  LaunchedEffect(shown) {
+    if (!shownTold && shown != null) {
+      shownTold = true
       paeAnalytics.sendPaEHistoryShown(shown.result, shown.earned, shown.redeemed)
     }
   }
@@ -235,8 +242,8 @@ private fun <T> HistorySection(
     Text(
       text = pluralStringResource(
         R.plurals.play_and_earn_history_latest,
-        HISTORY_PAGE_SIZE,
-        HISTORY_PAGE_SIZE
+        PAE_HISTORY_LIMIT,
+        PAE_HISTORY_LIMIT
       ),
       style = AGTypography.DescriptionGames,
       color = Palette.GreyLight,
@@ -286,7 +293,7 @@ private fun RedeemedRow(redeemed: PaERedeemed, now: Instant) {
     ),
     status = { StatusChip(redeemed.status) },
     note = stringResource(R.string.play_and_earn_history_units_returned)
-      .takeIf { redeemed.status == PaERedeemStatus.NOT_APPROVED && redeemed.unitsReturned },
+      .takeIf { showsUnitsReturned(redeemed) },
   )
 }
 

@@ -20,9 +20,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -107,7 +107,9 @@ class PaEHistoryViewModel internal constructor(
     }
     .stateIn(
       scope = viewModelScope,
-      started = SharingStarted.WhileSubscribed(5000L),
+      // Back to Loading once stopped: a screen shown again after an account change must not
+      // draw the last account's rows for a frame before the new answer.
+      started = SharingStarted.WhileSubscribed(5000L, replayExpirationMillis = 0L),
       initialValue = PaEHistoryUiState.Loading,
     )
 

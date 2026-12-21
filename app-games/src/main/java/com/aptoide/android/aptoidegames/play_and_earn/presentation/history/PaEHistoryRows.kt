@@ -4,6 +4,7 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemStatus
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemed
 
 /** What an earned row is called (AND-1012). */
 sealed interface PaEEarnedTitle {
@@ -31,6 +32,10 @@ fun redeemRewardOf(reward: String): PaERewardName =
     RedeemType.FREE_FIRE_DIAMOND -> PaERewardName.FREE_FIRE
     null -> PaERewardName.OTHER
   }
+
+/** "Units returned" is said of a refused redeem whose units came back, and of nothing else. */
+fun showsUnitsReturned(redeemed: PaERedeemed): Boolean =
+  redeemed.status == PaERedeemStatus.NOT_APPROVED && redeemed.unitsReturned
 
 /** The colour family of a redeem's state chip. */
 enum class PaEStatusTone { DONE, WAITING, REFUSED }

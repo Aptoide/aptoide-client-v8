@@ -3,6 +3,7 @@ package cm.aptoide.pt.play_and_earn.sessions.data
 import cm.aptoide.pt.play_and_earn.sessions.data.model.EarnedJson
 import cm.aptoide.pt.play_and_earn.sessions.data.model.HistoryJson
 import cm.aptoide.pt.play_and_earn.sessions.data.model.RedeemedJson
+import cm.aptoide.pt.play_and_earn.sessions.domain.PAE_HISTORY_LIMIT
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
@@ -38,9 +39,11 @@ internal class DefaultPaEHistoryRepositoryTest {
     var answer: HistoryJson? = null
     var error: Throwable? = null
     var calls = 0
+    var limit: Int? = null
 
-    override suspend fun getHistory(): HistoryJson {
+    override suspend fun getHistory(limit: Int): HistoryJson {
       calls++
+      this.limit = limit
       return error?.let { throw it } ?: answer ?: throw IllegalStateException("No answer")
     }
   }
@@ -312,6 +315,34 @@ internal class DefaultPaEHistoryRepositoryTest {
 
     m Then "the backend is asked again"
     assertEquals(2, api.calls)
+  }
+
+  @Test
+  fun `The app asks for its page size, so the screen's note says the same number`() =
+    coScenario { scope ->
+      m Given "a backend that answers"
+      api.answer = HistoryJson()
+
+      m When "the history is asked"
+      repository(scope).getHistory()
+
+      m Then "it asks for the latest 50 of each"
+      assertEquals(PAE_HISTORY_LIMIT, api.limit)
+      assertEquals(50, api.limit)
+    }
+
+  @Test
+  fun `A kind this app does not know reads as a mission`() = coScenario { scope ->
+    m Given "a reward of a new kind"
+    api.answer = HistoryJson(
+      earned = listOf(EarnedJson("T", "com.x", "X", 10, null, kind = "referral")),
+    )
+
+    m When "the history is asked"
+    val earned = repository(scope).getHistory().history().earned.single()
+
+    m Then "it is shown as a mission"
+    assertEquals(PaEEarnedKind.MISSION, earned.kind)
   }
 
   private fun PaEHistoryAnswer.history(): PaEHistory {

@@ -2,6 +2,9 @@ package cm.aptoide.pt.play_and_earn.sessions.domain
 
 import java.time.Instant
 
+/** How many of each list the app asks for (the backend allows 1 to 100). */
+const val PAE_HISTORY_LIMIT = 50
+
 /**
  * The account's latest rewards and redeems, newest first, in units (AND-1012). No money: none is
  * stored with a reward or a redeem, and a past row is not restated at today's rate (P9).

@@ -3,6 +3,7 @@ package cm.aptoide.pt.play_and_earn.sessions.data
 import cm.aptoide.pt.play_and_earn.sessions.data.model.EarnedJson
 import cm.aptoide.pt.play_and_earn.sessions.data.model.HistoryJson
 import cm.aptoide.pt.play_and_earn.sessions.data.model.RedeemedJson
+import cm.aptoide.pt.play_and_earn.sessions.domain.PAE_HISTORY_LIMIT
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
@@ -23,7 +24,7 @@ internal class DefaultPaEHistoryRepository(
 
   override suspend fun getHistory(): PaEHistoryAnswer = withContext(dispatcher) {
     try {
-      PaEHistoryAnswer.Loaded(api.getHistory().toDomain())
+      PaEHistoryAnswer.Loaded(api.getHistory(PAE_HISTORY_LIMIT).toDomain())
     } catch (e: CancellationException) {
       throw e
     } catch (e: HttpException) {
