@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.play_and_earn.exchange.domain.UNITS_EXCHANGE_THRESHOLD
@@ -37,10 +38,13 @@ import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoadi
 import com.aptoide.android.aptoidegames.drawables.backgrounds.getExchangeSuccessBackground
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.iconRes
@@ -138,6 +142,13 @@ fun RedeemRewardScreen(
         // not in Vanilla (same as the email screen).
         // AND-1007: refused for a VPN, the balance says so; Try again checks the phone first.
         is UnitsBalanceUiState.Error -> if (uiState.vpn) {
+          PaEBlockedShownEvent(
+            paEBlockedShown(
+              PaEBlockedSurface.REDEEM,
+              PaERefusalCode.VPN_NOT_ALLOWED,
+              PaEBlockedMessage.Vpn,
+            )
+          )
           PaEBlockedView(
             message = PaEBlockedMessage.Vpn,
             units = null,

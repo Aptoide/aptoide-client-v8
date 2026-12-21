@@ -119,8 +119,11 @@ enum class PaEStateAction : PaEParamValue { OPEN, CHECK_NOW, PLAY, OTHER_GAMES }
 
 enum class PaEStateCheckResult : PaEParamValue { CONFIRMED, WAITING, NOT_ELIGIBLE, ERROR }
 
-/** The screens that can be blocked; HUB_BALANCE is the hub's balance card (AND-1026). */
-enum class PaEBlockedSurface : PaEParamValue { REWARDS_TAB, REDEEM, BONUS, HUB_BALANCE }
+/**
+ * The screens that can be blocked; HUB_BALANCE is the hub's balance card (AND-1026), INSTALL the
+ * snack of the day's install limit (AND-1024).
+ */
+enum class PaEBlockedSurface : PaEParamValue { REWARDS_TAB, REDEEM, BONUS, HUB_BALANCE, INSTALL }
 
 /**
  * SEE_HISTORY: the link on a redeem being checked (AND-1025). WHY: the link from an install the
@@ -142,6 +145,9 @@ internal const val CODE_OTHER = "other"
 internal const val CODE_HTTP = "http"
 internal const val CODE_NETWORK = "network"
 
+/** The tracking service gave up on a session the backend kept failing (AND-1024). */
+internal const val CODE_SESSION_LOST = "session_lost"
+
 /** Refused with no code, or one this app does not know (AND-1009). */
 internal const val CODE_UNKNOWN = "unknown"
 
@@ -154,6 +160,22 @@ private val RESTRICTION_REASONS = setOf(
 
 /** A backend refusal code: lowercase when known, `other` when not, `none` without one. */
 fun paeCodeParam(raw: String?): String = knownOrOther(raw, REFUSAL_CODES)
+
+/** What a blocked view offers (AND-1024): its button, or `none`. Links are not offers. */
+fun paeActionOfferedParam(action: PaEBlockedAction?): String = when (action) {
+  PaEBlockedAction.TRY_AGAIN,
+  PaEBlockedAction.OTHER_GAMES,
+  PaEBlockedAction.UPDATE,
+  PaEBlockedAction.KEEP_EARNING -> action.param
+
+  PaEBlockedAction.SEE_HISTORY,
+  PaEBlockedAction.WHY,
+  null -> CODE_NONE
+}
+
+/** Why the tracking service stopped (AND-1024): the refusal's code, or the session was lost. */
+fun paeSessionRefusedCodeParam(code: PaERefusalCode?): String =
+  code?.let { paeCodeParam(it.name) } ?: CODE_SESSION_LOST
 
 /**
  * A request's result code as sent: one of the words [paeErrorCode] or `none` gives; anything
@@ -220,4 +242,8 @@ class PaEBonusAnalyticsEvents @Inject constructor(
     }
     analytics.sendPaEBonusResult(result, code)
   }
+
+  // Which refusal is remembered is not kept: refused, with no code this app can name.
+  override fun bonusRefusedOnPhone() =
+    analytics.sendPaEBonusResult(PaEBonusResult.REFUSED, CODE_UNKNOWN, local = true)
 }

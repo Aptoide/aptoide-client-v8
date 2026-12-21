@@ -10,7 +10,11 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.extensions.PreviewAll
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.rememberPaEUpdateApp
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictionInfo
@@ -41,10 +45,13 @@ fun PaERefusedView(
   // AND-1025: the short fallback of a restricted account is the full hold (units kept, still
   // play), not just its title and sentence.
   if (code == PaERefusalCode.ACCOUNT_RESTRICTED) {
+    // AND-1024: told like every blocked view; it offers no button.
+    PaEBlockedShownEvent(PaEBlockedShown(PaEBlockedSurface.REWARDS_TAB, code, null))
     PaERestrictedHold(units = units, info = rememberPaERestrictionInfo(), modifier = modifier)
     return
   }
   message?.let {
+    PaEBlockedShownEvent(paEBlockedShown(PaEBlockedSurface.REWARDS_TAB, code, it))
     PaEBlockedView(
       message = it,
       units = units,

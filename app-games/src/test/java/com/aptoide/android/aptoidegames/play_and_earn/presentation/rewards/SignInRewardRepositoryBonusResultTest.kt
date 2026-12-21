@@ -6,6 +6,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalException
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaESignInBonusRefusal
+import com.aptoide.android.aptoidegames.play_and_earn.domain.rewards.PaEBonusEvents
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
@@ -76,18 +77,30 @@ internal class SignInRewardRepositoryBonusResultTest {
     assertEquals(listOf<Throwable?>(null), ended)
   }
 
+  // AND-1024: no request, so no request's result; the claim stopped on the phone is told apart.
   @Test
-  fun `A refusal remembered on the phone sends no request and tells no result`() =
+  fun `A refusal remembered on the phone sends no request and is told as refused on the phone`() =
     coScenario { scope ->
       m Given "a bonus refused earlier, still remembered"
       bonusRefusal.record()
-      val repository = scope.signInRewardRepository(events, bonusRefusal, bonusEvents = ended::add)
+      var refusedOnPhone = 0
+      val bonusEvents = object : PaEBonusEvents {
+        override fun bonusEnded(error: Throwable?) {
+          ended += error
+        }
+
+        override fun bonusRefusedOnPhone() {
+          refusedOnPhone++
+        }
+      }
+      val repository = scope.signInRewardRepository(events, bonusRefusal, bonusEvents = bonusEvents)
 
       m When "a surface claims it anyway"
       repository.claimReward(PendingPaEReward(PaERewardType.ROBUX, "$1.00", 100))
 
-      m Then "nothing was sent and nothing is told"
+      m Then "nothing was sent, no request ended, and one refusal on the phone is told"
       assertEquals(0, events.sent)
       assertEquals(emptyList<Throwable?>(), ended)
+      assertEquals(1, refusedOnPhone)
     }
 }

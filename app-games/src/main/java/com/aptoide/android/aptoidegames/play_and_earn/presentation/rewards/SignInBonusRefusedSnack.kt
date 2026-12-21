@@ -13,7 +13,10 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgain
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
@@ -39,9 +42,12 @@ fun SignInBonusRefusedSnack(
   val viewModel = hiltViewModel<SignInRewardViewModel>()
   val tryAgainViewModel = hiltViewModel<SignInBonusTryAgainViewModel>()
   val context = LocalContext.current
+  val analytics = rememberPaEAnalytics()
   LaunchedEffect(viewModel) {
     viewModel.refusedEvent.collect { code ->
       val message = signInBonusRefusedMessage(code) ?: return@collect
+      // AND-1024: told once per snack.
+      signInBonusBlockedShown(code, message).send(analytics)
       // Not awaited here: the next refusal is heard while this snack is still up.
       launch {
         val result = showSnack(
@@ -91,6 +97,14 @@ internal fun signInBonusRefusedMessage(code: PaERefusalCode): SignInBonusRefused
     PaERefusalCode.REDEEM_REQUEST_MISMATCH,
     PaERefusalCode.REDEEM_OUTCOME_UNKNOWN -> null
   }?.let { SignInBonusRefusedMessage(it, tryAgain = code == PaERefusalCode.VPN_NOT_ALLOWED) }
+
+/** A bonus refusal snack as `pae_blocked_shown` tells it (AND-1024): Try again, or nothing. */
+internal fun signInBonusBlockedShown(code: PaERefusalCode, message: SignInBonusRefusedMessage) =
+  PaEBlockedShown(
+    surface = PaEBlockedSurface.BONUS,
+    code = code,
+    action = PaEBlockedAction.TRY_AGAIN.takeIf { message.tryAgain },
+  )
 
 /**
  * "Try again" on the bonus snack after a VPN refusal (AND-1007, T8): the bonus is claimed again

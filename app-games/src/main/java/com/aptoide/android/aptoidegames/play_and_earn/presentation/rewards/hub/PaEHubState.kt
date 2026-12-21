@@ -4,9 +4,12 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
@@ -184,3 +187,18 @@ fun paEHubBalanceMessage(code: PaERefusalCode): PaEBlockedMessage =
       else -> message
     }
   }
+
+/**
+ * The hub balance card as `pae_blocked_shown` tells it (AND-1024): a refused balance with its
+ * message's button, "Balance not available" with Try again; null for the cards that are not
+ * blocked.
+ */
+fun paEHubBlockedShown(card: PaEHubCard): PaEBlockedShown? = when (card) {
+  PaEHubCard.BalanceFailed ->
+    PaEBlockedShown(PaEBlockedSurface.HUB_BALANCE, null, PaEBlockedAction.TRY_AGAIN)
+
+  is PaEHubCard.BalanceRefused ->
+    paEBlockedShown(PaEBlockedSurface.HUB_BALANCE, card.code, paEHubBalanceMessage(card.code))
+
+  else -> null
+}

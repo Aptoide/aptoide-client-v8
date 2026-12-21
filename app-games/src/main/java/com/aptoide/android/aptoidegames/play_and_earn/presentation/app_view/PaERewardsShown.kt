@@ -59,10 +59,11 @@ fun paeRewardsShown(
     else -> STATE_NOT_INSTALLED
   }
   val reason = when (state) {
-    STATE_REFUSED -> refusal?.name
-    STATE_NOT_ELIGIBLE -> attribution?.reason
+    STATE_REFUSED -> refusal?.name?.lowercase()
+    // AND-1024: the backend's reason is free text; only the fixed list is sent.
+    STATE_NOT_ELIGIBLE -> paeNotEligibleReasonParam(attribution?.reason)
     else -> null
-  }?.trim()?.lowercase()?.take(MAX_PARAM_LENGTH)?.takeUnless { it.isEmpty() }
+  }
   // An install on record says nothing of a game that is no longer on the phone.
   val install = fact.takeIf { isInstalled }
   return PaERewardsShown(
@@ -100,5 +101,9 @@ internal const val STATE_PAUSED = "paused"
 internal const val STATE_NOT_ELIGIBLE = "not_eligible"
 internal const val STATE_REFUSED = "refused"
 
-// The analytics keep 100 characters of a parameter.
-private const val MAX_PARAM_LENGTH = 100
+
+/** A not-eligible install's reason as sent (AND-1024): `prior_install` or `other`. */
+internal fun paeNotEligibleReasonParam(raw: String?): String =
+  if (raw?.trim()?.lowercase() == REASON_PRIOR_INSTALL) REASON_PRIOR_INSTALL else REASON_OTHER
+
+private const val REASON_OTHER = "other"

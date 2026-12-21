@@ -264,7 +264,7 @@ class ExchangeByEmailViewModel internal constructor(
 }
 
 /** The refusal behind a limit, for the analytics. */
-private val ExchangeErrorKind.refusalCode: PaERefusalCode?
+internal val ExchangeErrorKind.refusalCode: PaERefusalCode?
   get() = when (this) {
     ExchangeErrorKind.Limit,
     ExchangeErrorKind.FirstRedeemWait -> PaERefusalCode.REDEEM_LIMIT

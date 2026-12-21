@@ -55,6 +55,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedLayout
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShownEvent
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paeUnitsSafeText
@@ -261,6 +262,8 @@ private fun ExchangeErrorView(
   onRefusedAction: (PaEBlockedAction) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  // AND-1024: every redeem error is told once per time it shows.
+  PaEBlockedShownEvent(exchangeBlockedShown(kind, code))
   val onRetryClick = onRetry.takeIf { kind.canRetry }
   val locale = LocalConfiguration.current.locales[0]
   val limitBody = remember(kind, retryAt, locale) {

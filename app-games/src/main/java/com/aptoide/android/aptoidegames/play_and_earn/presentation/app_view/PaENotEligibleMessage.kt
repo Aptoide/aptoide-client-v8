@@ -18,7 +18,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBa
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 
 /** The tracking partner's reason for an install it did not accept, as the backend sends it. */
-private const val REASON_PRIOR_INSTALL = "prior_install"
+internal const val REASON_PRIOR_INSTALL = "prior_install"
 
 /**
  * What the Rewards tab says when the game's tracking partner did not accept the install

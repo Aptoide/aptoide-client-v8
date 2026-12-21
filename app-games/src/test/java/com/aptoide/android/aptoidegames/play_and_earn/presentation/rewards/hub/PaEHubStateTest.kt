@@ -5,8 +5,10 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
@@ -337,5 +339,32 @@ internal class PaEHubStateTest {
 
     m Then "310 units, Earn, and no chip while not known"
     assertEquals(listOf(PaEChip.Balance(310L), PaEChip.Guest, null, null, null), chips)
+  }
+
+  // AND-1024: the blocked balance cards are told; the others are not blocked views.
+  @Test
+  fun `Only the blocked balance cards are told, with their code and button`() = scenario {
+    m Given "a balance not available, refused for a VPN and for an old app, and loading"
+    val cards = listOf(
+      PaEHubCard.BalanceFailed,
+      PaEHubCard.BalanceRefused(PaERefusalCode.VPN_NOT_ALLOWED),
+      PaEHubCard.BalanceRefused(PaERefusalCode.UPDATE_REQUIRED),
+      PaEHubCard.BalanceLoading,
+    )
+
+    m When "they are told"
+    val shown = cards.map(::paEHubBlockedShown)
+
+    m Then "the three blocked ones are, on the hub balance; loading is not"
+    val hub = PaEBlockedSurface.HUB_BALANCE
+    assertEquals(
+      listOf(
+        PaEBlockedShown(hub, null, PaEBlockedAction.TRY_AGAIN),
+        PaEBlockedShown(hub, PaERefusalCode.VPN_NOT_ALLOWED, PaEBlockedAction.TRY_AGAIN),
+        PaEBlockedShown(hub, PaERefusalCode.UPDATE_REQUIRED, PaEBlockedAction.UPDATE),
+        null,
+      ),
+      shown,
+    )
   }
 }

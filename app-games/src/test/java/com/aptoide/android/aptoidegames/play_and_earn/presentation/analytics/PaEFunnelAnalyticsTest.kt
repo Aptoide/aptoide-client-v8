@@ -257,6 +257,8 @@ internal class PaEFunnelAnalyticsTest {
       PaEBlockedSurface.BONUS, "VPN_NOT_ALLOWED", PaEBlockedRetryResult.STILL_BLOCKED
     )
     analytics.sendPaEExchangeResult(success = false, PaERewardType.ROBUX, code = "network")
+    analytics.sendPaEBlockedShown(PaEBlockedSurface.INSTALL, "INSTALL_LIMIT", null)
+    analytics.sendPaESessionRefused("com.game", PaERefusalCode.DEVICE_NOT_SUPPORTED)
 
     m Then "each has its name of at most 40 characters and exactly its parameters"
     assertEquals(
@@ -270,7 +272,7 @@ internal class PaEFunnelAnalyticsTest {
         "pae_history_shown" to setOf("result", "earned", "redeemed"),
         "pae_steps_glogin" to setOf("source"),
         "pae_signin_result" to setOf("result", "reason", "source"),
-        "pae_bonus_result" to setOf("result", "code"),
+        "pae_bonus_result" to setOf("result", "code", "local"),
         "pae_appview_shown" to setOf(
           "package_name", "installed", "tracking", "signed_in", "hint", "new_installs_line"
         ),
@@ -284,6 +286,8 @@ internal class PaEFunnelAnalyticsTest {
         "pae_blocked_click_action" to setOf("surface", "code", "action"),
         "pae_blocked_retry_result" to setOf("surface", "code", "result"),
         "pae_exchange_result" to setOf("status", "reward_type", "code"),
+        "pae_blocked_shown" to setOf("surface", "code", "action_offered"),
+        "pae_session_refused" to setOf("package_name", "code"),
       ),
       logged.map { (name, params) -> name to params.orEmpty().keys },
     )
@@ -410,7 +414,7 @@ internal class PaEFunnelAnalyticsTest {
       PaEStageParam.entries.map { it.param },
     )
     assertEquals(
-      listOf("rewards_tab", "redeem", "bonus", "hub_balance"),
+      listOf("rewards_tab", "redeem", "bonus", "hub_balance", "install"),
       PaEBlockedSurface.entries.map { it.param },
     )
     assertEquals(
@@ -453,7 +457,7 @@ internal class PaEFunnelAnalyticsTest {
         mapOf("surface" to "rewards_tab", "code" to "other", "action" to "other_games"),
         mapOf("surface" to "redeem", "code" to "none", "result" to "cleared"),
         mapOf("status" to "fail", "reward_type" to "robux", "code" to "other"),
-        mapOf("result" to "failed", "code" to "other"),
+        mapOf("result" to "failed", "code" to "other", "local" to "no"),
       ),
       logged.map { it.second },
     )
@@ -558,18 +562,84 @@ internal class PaEFunnelAnalyticsTest {
     bonus.bonusEnded(IOException("offline"))
     bonus.bonusEnded(EventException("HTTP 500"))
     bonus.bonusEnded(EventForbiddenException("Not available"))
+    bonus.bonusRefusedOnPhone()
 
     m Then "each is one result with its code; a 403 with no code is refused, unknown (AND-1009)"
+    m And "a claim stopped on the phone is refused, unknown, and local (AND-1024)"
     assertEquals(
       listOf(
-        mapOf("result" to "collected", "code" to "none"),
-        mapOf("result" to "already", "code" to "none"),
-        mapOf("result" to "refused", "code" to "sign_in_bonus_device_limit"),
-        mapOf("result" to "failed", "code" to "network"),
-        mapOf("result" to "failed", "code" to "http"),
-        mapOf("result" to "refused", "code" to "unknown"),
+        mapOf("result" to "collected", "code" to "none", "local" to "no"),
+        mapOf("result" to "already", "code" to "none", "local" to "no"),
+        mapOf("result" to "refused", "code" to "sign_in_bonus_device_limit", "local" to "no"),
+        mapOf("result" to "failed", "code" to "network", "local" to "no"),
+        mapOf("result" to "failed", "code" to "http", "local" to "no"),
+        mapOf("result" to "refused", "code" to "unknown", "local" to "no"),
+        mapOf("result" to "refused", "code" to "unknown", "local" to "yes"),
       ),
       logged.map { (name, params) -> params.also { assertEquals("pae_bonus_result", name) } },
+    )
+  }
+
+  // ------------------------------------------------------------------ AND-1024: impressions
+
+  @Test
+  fun `A blocked view says where, why and what it offers, in words of their lists`() =
+    scenario {
+      m Given "analytics that keep what they are sent"
+
+      m When "a VPN on the redeem, a generic error, a hold, a link-only view and an odd code show"
+      analytics.sendPaEBlockedShown(
+        PaEBlockedSurface.REDEEM, "VPN_NOT_ALLOWED", PaEBlockedAction.TRY_AGAIN
+      )
+      analytics.sendPaEBlockedShown(PaEBlockedSurface.HUB_BALANCE, null, PaEBlockedAction.UPDATE)
+      analytics.sendPaEBlockedShown(PaEBlockedSurface.REWARDS_TAB, "ACCOUNT_RESTRICTED", null)
+      analytics.sendPaEBlockedShown(
+        PaEBlockedSurface.BONUS, "REGION_NOT_SUPPORTED", PaEBlockedAction.WHY
+      )
+      analytics.sendPaEBlockedShown(PaEBlockedSurface.INSTALL, "free text 123", null)
+
+      m Then "each is logged with lowercase words; a link is no offer, free text is other"
+      assertEquals(
+        listOf(
+          mapOf(
+            "surface" to "redeem", "code" to "vpn_not_allowed", "action_offered" to "try_again"
+          ),
+          mapOf("surface" to "hub_balance", "code" to "none", "action_offered" to "update"),
+          mapOf(
+            "surface" to "rewards_tab", "code" to "account_restricted", "action_offered" to "none"
+          ),
+          mapOf("surface" to "bonus", "code" to "region_not_supported", "action_offered" to "none"),
+          mapOf("surface" to "install", "code" to "other", "action_offered" to "none"),
+        ),
+        logged.map { (name, params) -> params.also { assertEquals("pae_blocked_shown", name) } },
+      )
+    }
+
+  @Test
+  fun `The offered action is one of the plan's five words`() {
+    assertEquals(
+      listOf("try_again", "other_games", "update", "keep_earning", "none", "none", "none"),
+      (PaEBlockedAction.entries + listOf(null)).map { paeActionOfferedParam(it) },
+    )
+  }
+
+  @Test
+  fun `A stopped session says its refusal, or that it was lost`() = scenario {
+    m Given "analytics that keep what they are sent"
+
+    m When "tracking stops on an update refusal, on a lost session and with no game in front"
+    analytics.sendPaESessionRefused("com.game", PaERefusalCode.UPDATE_REQUIRED)
+    analytics.sendPaESessionRefused("com.game", null)
+    analytics.sendPaESessionRefused(null, PaERefusalCode.ACCOUNT_RESTRICTED)
+
+    m Then "the code is the refusal's, or session_lost; no game sends no package"
+    assertEquals(
+      listOf(
+        "pae_session_refused" to mapOf("package_name" to "com.game", "code" to "update_required"),
+        "pae_session_refused" to mapOf("package_name" to "com.game", "code" to "session_lost"),
+        "pae_session_refused" to mapOf("code" to "account_restricted"),
+      ),
+      logged,
     )
   }
 }
