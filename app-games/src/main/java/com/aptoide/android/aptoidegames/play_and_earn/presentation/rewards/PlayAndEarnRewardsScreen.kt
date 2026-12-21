@@ -42,6 +42,7 @@ import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getPlayPau
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getThumbUpIcon
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEListSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
@@ -135,7 +136,7 @@ fun PlayAndEarnRewardsScreen(
       )
       PaEHubTop(entry = entry, navigate = navigateTo)
 
-      PaEHubGames(uiState = uiState, reload = reload, navigate = navigateTo)
+      PaEHubGames(uiState = uiState, reload = reload, navigate = navigateTo, entry = entry)
     }
   }
 }
@@ -149,9 +150,21 @@ private fun PaEHubGames(
   uiState: PaEBundlesUiState,
   reload: () -> Unit,
   navigate: (String) -> Unit,
+  entry: PaEHubEntry,
 ) {
   when (uiState) {
     is PaEBundlesUiState.Idle -> {
+      // AND-1023: the funnel's first step, once per visit: the home Rewards tab or the hub.
+      val surface =
+        if (entry == PaEHubEntry.HOME_TAB) PaEListSurface.REWARDS_TAB else PaEListSurface.HUB
+      val paeAnalytics = rememberPaEAnalytics()
+      rememberShownOnce(key = surface) {
+        paeAnalytics.sendPaEListShown(
+          surface = surface,
+          count = listOfNotNull(uiState.bundles.keepPlaying, uiState.bundles.trending)
+            .sumOf { it.apps.size },
+        )
+      }
       uiState.bundles.keepPlaying?.takeIf { it.apps.isNotEmpty() }?.let {
         PaEHorizontalBundleView(it, navigate)
       }

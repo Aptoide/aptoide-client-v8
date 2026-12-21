@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.sessions
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
 import cm.aptoide.pt.campaigns.data.PaEMissionsRepository
+import cm.aptoide.pt.campaigns.domain.tracking
 import cm.aptoide.pt.play_and_earn.sessions.data.PaESessionsRepository
 import cm.aptoide.pt.play_and_earn.sessions.data.SessionExpiredException
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
@@ -16,7 +17,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.waitsForTheUser
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEMissionFunnel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -31,7 +32,8 @@ class PaESessionManager @Inject constructor(
   private val paeMissionsRepository: PaEMissionsRepository,
   private val paeMissionManager: PaEMissionManager,
   private val paEPreferencesRepository: PaEPreferencesRepository,
-  private val paEAnalytics: PaEAnalytics,
+  // AND-1023: the mission funnel's first session, completion and credit, each told once.
+  private val missionFunnel: PaEMissionFunnel,
   private val paESessionRefusals: PaESessionRefusals,
   private val deviceReport: PaEDeviceReport,
   private val sessionIntegrity: PaESessionIntegrity,
@@ -125,7 +127,7 @@ class PaESessionManager @Inject constructor(
       )
     )
 
-    paEAnalytics.sendPaESessionStart(packageName)
+    missionFunnel.sessionStarted(packageName, sessionMissions)
     installOpens.opened(packageName)
 
     return PaESessionStartResult.Started
@@ -328,7 +330,13 @@ class PaESessionManager @Inject constructor(
         missionTitle = completedMission.title
       )
 
-      paEAnalytics.sendPaEMissionCompleted(session.packageName)
+      missionFunnel.missionConfirmed(
+        packageName = session.packageName,
+        mission = completedMission,
+        earnedUnits = syncResult.events
+          .firstOrNull { it.missionTitle == completedMission.title }?.earnedUnits ?: 0,
+        tracking = session.missions?.tracking(),
+      )
 
       _completedMissions.emit(
         CompletedMissionEvent(

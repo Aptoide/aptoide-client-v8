@@ -27,6 +27,7 @@ import com.aptoide.android.aptoidegames.installer.presentation.PlayAttributionLa
 import com.aptoide.android.aptoidegames.installer.presentation.appViewDiversion
 import com.aptoide.android.aptoidegames.installer.presentation.installViewStates
 import com.aptoide.android.aptoidegames.installer.presentation.toInstallViewState
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallClickEntry
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 
 @PreviewDark
@@ -67,6 +68,7 @@ fun PaEInstallViewShort(
   val normalApp = app.asNormalApp()
   val mmpInstallClick = rememberPaEMmpInstallClick(
     packageName = normalApp.packageName,
+    entry = PaEInstallClickEntry.LIST,
     position = position,
   )
   val installViewState = installViewStates(

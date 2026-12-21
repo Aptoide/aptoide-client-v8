@@ -20,3 +20,14 @@ internal class RecordingPaEAnalytics {
 
 /** Play & Earn analytics that send nowhere, for tests about something else. */
 internal fun silentPaEAnalytics() = RecordingPaEAnalytics().analytics
+
+/** The mission funnel's marks, in memory (AND-1023). */
+internal class InMemoryFunnelMarks : PaEFunnelMarks {
+  val marks = LinkedHashMap<String, Int>()
+
+  override suspend fun <R> update(change: (MutableMap<String, Int>) -> R): R = change(marks)
+}
+
+/** A mission funnel that sends nowhere, for tests about something else. */
+internal fun silentMissionFunnel() =
+  PaEMissionFunnel(marks = InMemoryFunnelMarks(), owner = { null }, analytics = silentPaEAnalytics())

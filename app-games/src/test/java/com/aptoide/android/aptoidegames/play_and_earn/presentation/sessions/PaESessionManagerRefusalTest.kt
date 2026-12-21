@@ -16,8 +16,6 @@ import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionStartInfo
 import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.test.gherkin.scenario
-import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
-import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
@@ -27,7 +25,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceRepor
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionStartResult
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentMissionFunnel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PlayTimeMissionChecker
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -109,7 +107,7 @@ internal class PaESessionManagerRefusalTest {
     paeMissionsRepository = missions,
     paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
-    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    missionFunnel = silentMissionFunnel(),
     paESessionRefusals = refusals,
     deviceReport = PaEDeviceReport.None,
     sessionIntegrity = noSessionIntegrity(),
@@ -125,7 +123,7 @@ internal class PaESessionManagerRefusalTest {
     paeMissionsRepository = missions,
     paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
-    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    missionFunnel = silentMissionFunnel(),
     paESessionRefusals = refusals,
     deviceReport = PaEDeviceReport.None,
     sessionIntegrity = noSessionIntegrity(),
@@ -559,7 +557,7 @@ internal class PaESessionManagerRefusalTest {
     paeMissionsRepository = missions,
     paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
-    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    missionFunnel = silentMissionFunnel(),
     paESessionRefusals = refusals,
     deviceReport = deviceReport,
     sessionIntegrity = noSessionIntegrity(),
