@@ -49,7 +49,7 @@ fun PaEHomeLayout(
   navController: NavHostController,
   content: @Composable () -> Unit
 ) {
-  val bundle = rememberPaEBundles()
+  val bundle = rememberPaEBundles().first
     .let { it as? PaEBundlesUiState.Idle }
     ?.bundles?.trending
     ?.takeIf { it.apps.isNotEmpty() }

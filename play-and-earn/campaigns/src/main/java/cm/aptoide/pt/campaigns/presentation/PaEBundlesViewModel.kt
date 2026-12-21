@@ -7,8 +7,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.campaigns.data.PaECampaignsRepository
+import cm.aptoide.pt.campaigns.domain.PaEBundles
 import cm.aptoide.pt.extensions.runPreviewable
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -32,18 +35,24 @@ class PaEBundlesViewModel @Inject constructor(
       viewModelState.value
     )
 
+  private var reloadJob: Job? = null
+
   init {
     reload()
   }
 
+  /** Loads the games again; a load still running is dropped, so its late answer can't win. */
   fun reload() {
-    viewModelScope.launch {
+    reloadJob?.cancel()
+    reloadJob = viewModelScope.launch {
       viewModelState.update { PaEBundlesUiState.Loading }
       try {
         val result = paECampaignsRepository.getCampaigns().getOrThrow()
         viewModelState.update {
-          PaEBundlesUiState.Idle(bundles = result)
+          if (result.hasNoGames()) PaEBundlesUiState.Empty else PaEBundlesUiState.Idle(result)
         }
+      } catch (e: CancellationException) {
+        throw e
       } catch (t: Throwable) {
         Timber.w(t)
         viewModelState.update {
@@ -57,12 +66,17 @@ class PaEBundlesViewModel @Inject constructor(
   }
 }
 
+/** AND-1013: neither section has a game to show. */
+private fun PaEBundles.hasNoGames(): Boolean =
+  keepPlaying?.apps.isNullOrEmpty() && trending?.apps.isNullOrEmpty()
+
+/** The hub's games list and the Retry of its failure states (AND-1013). */
 @Composable
-fun rememberPaEBundles(): PaEBundlesUiState = runPreviewable(
-  preview = { PaEBundlesUiStateProvider().values.toSet().random() },
+fun rememberPaEBundles(): Pair<PaEBundlesUiState, () -> Unit> = runPreviewable(
+  preview = { PaEBundlesUiStateProvider().values.toSet().random() to {} },
   real = {
     val vm = hiltViewModel<PaEBundlesViewModel>()
     val uiState by vm.uiState.collectAsState()
-    uiState
+    uiState to vm::reload
   }
 )

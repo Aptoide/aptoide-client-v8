@@ -62,6 +62,10 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getMissionHexagonCompletedIcon
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getSmallCoinIcon
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListEmpty
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListError
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListLoading
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListNoConnection
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
 import com.aptoide.android.aptoidegames.play_and_earn.rememberIsPaEUsageTrackingEnabled
@@ -179,10 +183,7 @@ private fun AppRewardsContent(
         navigate = navigate,
         notEligibleReason = missionsState.paeMissions.attribution?.reason,
       ) {
-        Column {
-          CheckpointsSection(missionsState.paeMissions.checkpoints)
-          MissionsSection(missions, onOpen = openMission)
-        }
+        PaEMissionsList(missionsState.paeMissions, isUsageTrackingEnabled, openMission, reload)
       }
     } else {
       when (
@@ -191,15 +192,7 @@ private fun AppRewardsContent(
         PaERewardsState.MISSIONS -> {
           // AND-878: time-based missions need the usage-tracking service, so they are hidden
           // with it.
-          val missions = if (isUsageTrackingEnabled) {
-            missionsState.paeMissions.missions
-          } else {
-            missionsState.paeMissions.missions.filterNot { it.isTimeBased() }
-          }
-          Column {
-            CheckpointsSection(missionsState.paeMissions.checkpoints)
-            MissionsSection(missions, onOpen = openMission)
-          }
+          PaEMissionsList(missionsState.paeMissions, isUsageTrackingEnabled, openMission, reload)
         }
 
         PaERewardsState.PAUSED,
@@ -212,12 +205,46 @@ private fun AppRewardsContent(
       }
     }
 
-    PaEMissionsUiState.Empty,
-    PaEMissionsUiState.Error,
-    PaEMissionsUiState.Loading,
-    PaEMissionsUiState.NoConnection -> Unit
+    // AND-1013: never a blank tab. The missions' own answer falls back to the cache when the
+    // network fails, so these show only when there is nothing cached for the game.
+    PaEMissionsUiState.Loading -> PaEListLoading()
+    PaEMissionsUiState.Empty -> PaEMissionsEmpty(onRetry = reload)
+    PaEMissionsUiState.NoConnection -> PaEListNoConnection(onRetry = reload)
+    PaEMissionsUiState.Error -> PaEListError(onRetry = reload)
   }
 }
+
+/** The checkpoints and the shown missions, or, with none of either, says so (AND-1013). */
+@Composable
+private fun PaEMissionsList(
+  answer: PaEMissions,
+  isUsageTrackingEnabled: Boolean,
+  onOpen: (PaEMission) -> Unit,
+  onRetry: () -> Unit,
+) {
+  if (answer.hasNothingToShow(isUsageTrackingEnabled)) {
+    PaEMissionsEmpty(onRetry = onRetry)
+  } else {
+    Column {
+      CheckpointsSection(answer.checkpoints)
+      MissionsSection(answer.shownMissions(isUsageTrackingEnabled), onOpen = onOpen)
+    }
+  }
+}
+
+@Composable
+private fun PaEMissionsEmpty(onRetry: () -> Unit) = PaEListEmpty(
+  title = stringResource(R.string.play_and_earn_missions_empty_title),
+  subtitle = stringResource(R.string.play_and_earn_missions_empty_body),
+  onRetry = onRetry,
+)
+
+/**
+ * AND-1013: no checkpoint and no mission the tab would list, so the missions' place says so
+ * rather than staying blank.
+ */
+internal fun PaEMissions.hasNothingToShow(isUsageTrackingEnabled: Boolean): Boolean =
+  checkpoints.isEmpty() && shownMissions(isUsageTrackingEnabled).isEmpty()
 
 /**
  * The missions the tab lists. AND-878: time-based missions need the usage-tracking service, so
