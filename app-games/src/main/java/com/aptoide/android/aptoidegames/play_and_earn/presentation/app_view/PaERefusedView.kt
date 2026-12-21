@@ -12,6 +12,8 @@ import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.rememberPaEUpdateApp
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
@@ -35,6 +37,13 @@ fun PaERefusedView(
   val units = (rememberUnitsBalanceUiState() as? UnitsBalanceUiState.Idle)?.availableUnits
   val rewardsDestination = rememberRewardsDestination()
   val updateApp = rememberPaEUpdateApp(navigate)
+  val code by viewModel.code.collectAsState()
+  // AND-1025: the short fallback of a restricted account is the full hold (units kept, still
+  // play), not just its title and sentence.
+  if (code == PaERefusalCode.ACCOUNT_RESTRICTED) {
+    PaERestrictedHold(units = units, info = rememberPaERestrictionInfo(), modifier = modifier)
+    return
+  }
   message?.let {
     PaEBlockedView(
       message = it,
@@ -54,6 +63,9 @@ fun PaERefusedView(
             viewModel.actionClicked(action)
             updateApp()
           }
+
+          // Not offered on this tab.
+          PaEBlockedAction.SEE_HISTORY -> Unit
         }
       },
     )

@@ -129,6 +129,13 @@ fun PaERestrictedHold(
     modifier = modifier,
   ) {
     PaEBlockedBox {
+      text.note?.let {
+        Text(
+          text = stringResource(it),
+          style = AGTypography.DescriptionGames,
+          color = Palette.White,
+        )
+      }
       holdEndLine(text.end, now)?.let {
         Text(
           text = it,
@@ -151,20 +158,24 @@ fun PaERestrictedHold(
         color = Palette.White,
       )
     }
-    onSeeHistory?.let {
-      Text(
-        text = stringResource(R.string.play_and_earn_hold_see_history),
-        // A full touch target, the text centred in it.
-        modifier = Modifier
-          .clickable(role = Role.Button, onClick = it)
-          .heightIn(min = 48.dp)
-          .wrapContentHeight(),
-        style = AGTypography.DescriptionGames,
-        color = Palette.Primary,
-        textDecoration = TextDecoration.Underline,
-      )
-    }
+    onSeeHistory?.let { PaESeeHistoryLink(onClick = it) }
   }
+}
+
+/** The "See your history" link, under the hold and under a redeem being checked (AND-1025). */
+@Composable
+fun PaESeeHistoryLink(onClick: () -> Unit) {
+  Text(
+    text = stringResource(R.string.play_and_earn_hold_see_history),
+    // A full touch target, the text centred in it.
+    modifier = Modifier
+      .clickable(role = Role.Button, onClick = onClick)
+      .heightIn(min = 48.dp)
+      .wrapContentHeight(),
+    style = AGTypography.DescriptionGames,
+    color = Palette.Primary,
+    textDecoration = TextDecoration.Underline,
+  )
 }
 
 private const val NOW_TICK_MS = 60_000L

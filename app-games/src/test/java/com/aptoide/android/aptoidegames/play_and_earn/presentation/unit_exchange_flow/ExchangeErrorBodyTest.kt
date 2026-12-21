@@ -151,28 +151,30 @@ internal class ExchangeErrorBodyTest {
   }
 
   @Test
-  fun `Being checked and a restricted account keep their own texts`() = scenario {
-    m Given "a redeem being checked, and one refused for a restricted account"
-    val kinds = listOf(ExchangeErrorKind.BeingChecked, ExchangeErrorKind.Restricted)
+  fun `Being checked says the units are held, without a time`() = scenario {
+    m Given "a redeem being checked"
+    m When "its fixed text is asked for"
+    val text = exchangeFixedErrorText(ExchangeErrorKind.BeingChecked)
 
-    m When "their fixed texts are asked for"
-    val texts = kinds.map { exchangeFixedErrorText(it) }
-
-    m Then "each is its own title over its own body"
+    m Then "it is its own title and body, with the held-units line (AND-1025)"
     assertEquals(
-      listOf(
-        ExchangeErrorText(
-          title = R.string.play_and_earn_exchange_error_being_checked_title,
-          body = R.string.play_and_earn_exchange_error_being_checked_body,
-        ),
-        // AND-1007: the hold screen's words.
-        ExchangeErrorText(
-          title = R.string.play_and_earn_hold_title,
-          body = R.string.play_and_earn_hold_generic_body,
-        ),
+      ExchangeErrorText(
+        title = R.string.play_and_earn_exchange_error_being_checked_title,
+        body = R.string.play_and_earn_exchange_error_being_checked_body,
+        hint = R.string.play_and_earn_exchange_error_being_checked_units,
       ),
-      texts
+      text
     )
+  }
+
+  @Test
+  fun `A restricted account has no fixed text, it is the hold screen`() = scenario {
+    m Given "a redeem refused for a restricted account"
+    m When "its fixed text is asked for"
+    val text = exchangeFixedErrorText(ExchangeErrorKind.Restricted)
+
+    m Then "there is none: the full hold is drawn instead (AND-1025)"
+    assertNull(text)
   }
 
   @Test
@@ -194,20 +196,21 @@ internal class ExchangeErrorBodyTest {
   }
 
   @Test
-  fun `Only the generic error and the limits have no fixed text`() = scenario {
+  fun `Only the generic error, the limits and the hold have no fixed text`() = scenario {
     m Given "every kind of redeem error"
     val kinds = ExchangeErrorKind.entries
 
     m When "each one's fixed text is asked for"
     val withoutText = kinds.filter { exchangeFixedErrorText(it) == null }
 
-    m Then "the generic one keeps its default text and the limits say when they end"
+    m Then "the generic one keeps its default text, the limits say when they end, the hold is drawn"
     assertEquals(
       listOf(
         ExchangeErrorKind.Generic,
         ExchangeErrorKind.Limit,
         ExchangeErrorKind.FirstRedeemWait,
         ExchangeErrorKind.TooManyAttempts,
+        ExchangeErrorKind.Restricted,
       ),
       withoutText
     )

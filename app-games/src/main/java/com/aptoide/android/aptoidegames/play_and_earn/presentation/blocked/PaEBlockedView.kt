@@ -187,6 +187,8 @@ private val PaEBlockedAction.buttonText: Int
     PaEBlockedAction.UPDATE -> R.string.play_and_earn_blocked_update_button
     PaEBlockedAction.KEEP_EARNING ->
       R.string.play_and_earn_exchange_first_redeem_keep_earning_button
+
+    PaEBlockedAction.SEE_HISTORY -> R.string.play_and_earn_hold_see_history
   }
 
 private val PaEVpnCheckResult.noteText: Int?

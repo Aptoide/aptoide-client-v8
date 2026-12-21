@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">Cần trợ giúp? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>
   <string name="play_and_earn_blocked_region_body">Trò chơi này chưa có phần thưởng ở quốc gia của bạn.</string>
   <string name="play_and_earn_blocked_device_body">Chúng tôi không thể xác minh điện thoại này. Điều này xảy ra trên điện thoại đã root, trình giả lập hoặc phiên bản ứng dụng đã bị chỉnh sửa.</string>
+  <string name="play_and_earn_blocked_device_hint">Phần thưởng vẫn bị tắt trên điện thoại này cho mọi trò chơi.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Các đơn vị của bạn vẫn an toàn.</string>
   <string name="play_and_earn_blocked_try_again_button">Thử lại</string>
   <string name="play_and_earn_blocked_other_games_button">Xem trò chơi khác</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">Hạn chế này là vĩnh viễn.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Các đơn vị của bạn vẫn được giữ lại.</string>
   <string name="play_and_earn_hold_can_still_play">Bạn vẫn có thể cài đặt và chơi mọi trò chơi.</string>
+  <string name="play_and_earn_hold_checked_automatically">Việc tạm giữ này được kiểm tra tự động và tự gỡ bỏ khi kết thúc.</string>
   <string name="play_and_earn_hold_support">Bạn nghĩ đây là nhầm lẫn? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>
   <string name="play_and_earn_hold_see_history">Xem lịch sử</string>
   <string name="play_and_earn_bonus_refused_vpn">Tắt VPN để nhận phần thưởng chào mừng.</string>
@@ -752,6 +754,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Quá nhiều lần thử. Hãy thử lại sau.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Chúng tôi đang kiểm tra yêu cầu đổi của bạn</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Đừng thử lại. Nếu không nhận được phần thưởng, hãy liên hệ Hỗ trợ trong Cài đặt.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Các đơn vị của yêu cầu đổi này được giữ lại cho đến khi kiểm tra xong.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Bạn có thể đổi lại vào %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Quá nhiều lần thử. Hãy thử lại sau %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Phần thưởng của bạn sắp mở khóa</string>

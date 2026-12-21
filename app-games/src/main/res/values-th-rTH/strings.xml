@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">ต้องการความช่วยเหลือใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
   <string name="play_and_earn_blocked_region_body">เกมนี้ยังไม่มีรางวัลในประเทศของคุณ</string>
   <string name="play_and_earn_blocked_device_body">เราไม่สามารถยืนยันโทรศัพท์เครื่องนี้ได้ ซึ่งเกิดขึ้นกับโทรศัพท์ที่รูท อีมูเลเตอร์ หรือแอปเวอร์ชันที่ถูกดัดแปลง</string>
+  <string name="play_and_earn_blocked_device_hint">รางวัลจะยังปิดอยู่บนโทรศัพท์เครื่องนี้สำหรับทุกเกม</string>
   <string name="play_and_earn_blocked_units_safe_no_count">หน่วยของคุณปลอดภัย</string>
   <string name="play_and_earn_blocked_try_again_button">ลองอีกครั้ง</string>
   <string name="play_and_earn_blocked_other_games_button">ดูเกมอื่น</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">ข้อจำกัดนี้เป็นแบบถาวร</string>
   <string name="play_and_earn_hold_units_kept_no_count">หน่วยของคุณยังคงอยู่</string>
   <string name="play_and_earn_hold_can_still_play">คุณยังติดตั้งและเล่นเกมทั้งหมดได้</string>
+  <string name="play_and_earn_hold_checked_automatically">การระงับนี้ได้รับการตรวจสอบโดยอัตโนมัติและจะยกเลิกเองเมื่อสิ้นสุด</string>
   <string name="play_and_earn_hold_support">คิดว่าเป็นข้อผิดพลาดใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
   <string name="play_and_earn_hold_see_history">ดูประวัติของคุณ</string>
   <string name="play_and_earn_bonus_refused_vpn">ปิด VPN เพื่อรับโบนัส</string>
@@ -752,6 +754,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">ลองหลายครั้งเกินไป ลองอีกครั้งภายหลัง</string>
   <string name="play_and_earn_exchange_error_being_checked_title">เรากำลังตรวจสอบการแลกของคุณ</string>
   <string name="play_and_earn_exchange_error_being_checked_body">ไม่ต้องลองอีกครั้ง หากไม่ได้รับรางวัล ให้ติดต่อเราที่ การตั้งค่า &gt; สนับสนุน</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">หน่วยของการแลกนี้ถูกพักไว้จนกว่าการตรวจสอบจะเสร็จสิ้น</string>
   <string name="play_and_earn_exchange_error_limit_body_until">คุณจะแลกได้อีกครั้งในวันที่ %1$s</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ลองหลายครั้งเกินไป ลองอีกครั้งหลัง %1$s</string>
   <string name="play_and_earn_exchange_first_redeem_title">รางวัลของคุณจะปลดล็อกเร็วๆ นี้</string>

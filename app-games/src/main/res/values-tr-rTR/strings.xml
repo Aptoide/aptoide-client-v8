@@ -452,6 +452,7 @@
   <string name="play_and_earn_blocked_support_help">Yardım mı gerekiyor? Destek bölümünü Ayarlar\'da bulabilirsiniz.</string>
   <string name="play_and_earn_blocked_region_body">Bu oyunda henüz ülkenizde ödül yok.</string>
   <string name="play_and_earn_blocked_device_body">Bu telefonu doğrulayamadık. Bu durum rootlu telefonlarda, emülatörlerde veya uygulamanın değiştirilmiş sürümlerinde olur.</string>
+  <string name="play_and_earn_blocked_device_hint">Ödüller bu telefonda tüm oyunlar için kapalı kalır.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Birimleriniz güvende.</string>
   <string name="play_and_earn_blocked_try_again_button">Yeniden dene</string>
   <string name="play_and_earn_blocked_other_games_button">Diğer oyunları gör</string>
@@ -467,6 +468,7 @@
   <string name="play_and_earn_hold_permanent">Bu kısıtlama kalıcıdır.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Birimleriniz korunuyor.</string>
   <string name="play_and_earn_hold_can_still_play">Tüm oyunları yüklemeye ve oynamaya devam edebilirsiniz.</string>
+  <string name="play_and_earn_hold_checked_automatically">Bu bekletme otomatik olarak kontrol edilir ve sona erdiğinde kendiliğinden kalkar.</string>
   <string name="play_and_earn_hold_support">Bunun bir hata olduğunu mu düşünüyorsunuz? Destek bölümünü Ayarlar\'da bulabilirsiniz.</string>
   <string name="play_and_earn_hold_see_history">Geçmişinizi görün</string>
   <string name="play_and_earn_bonus_refused_vpn">Bonusu almak için VPN\'inizi kapatın.</string>
@@ -780,6 +782,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Çok fazla deneme. Daha sonra tekrar deneyin.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Kullanımınızı kontrol ediyoruz</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Tekrar denemeyin. Ödülünüz ulaşmazsa Ayarlar &gt; Destek üzerinden bize ulaşın.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Bu kullanımın birimleri kontrol bitene kadar bekletilir.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s itibarıyla tekrar kullanabilirsiniz.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Çok fazla deneme. %1$s sonrasında tekrar deneyin.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Ödülünüz yakında açılıyor</string>

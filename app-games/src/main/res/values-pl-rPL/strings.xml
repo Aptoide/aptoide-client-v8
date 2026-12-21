@@ -482,6 +482,7 @@
   <string name="play_and_earn_blocked_support_help">Potrzebujesz pomocy? Wsparcie znajdziesz w Ustawieniach.</string>
   <string name="play_and_earn_blocked_region_body">Ta gra nie ma jeszcze nagród w Twoim kraju.</string>
   <string name="play_and_earn_blocked_device_body">Nie udało się zweryfikować tego telefonu. Dzieje się tak na telefonach z rootem, emulatorach lub zmodyfikowanych wersjach aplikacji.</string>
+  <string name="play_and_earn_blocked_device_hint">Nagrody pozostają wyłączone na tym telefonie we wszystkich grach.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Twoje jednostki są bezpieczne.</string>
   <string name="play_and_earn_blocked_try_again_button">Spróbuj ponownie</string>
   <string name="play_and_earn_blocked_other_games_button">Zobacz inne gry</string>
@@ -497,6 +498,7 @@
   <string name="play_and_earn_hold_permanent">To ograniczenie jest stałe.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Zachowujesz swoje jednostki.</string>
   <string name="play_and_earn_hold_can_still_play">Nadal możesz instalować wszystkie gry i w nie grać.</string>
+  <string name="play_and_earn_hold_checked_automatically">Wstrzymanie jest sprawdzane automatycznie i znika samo, gdy się zakończy.</string>
   <string name="play_and_earn_hold_support">Uważasz, że to błąd? Wsparcie znajdziesz w Ustawieniach.</string>
   <string name="play_and_earn_hold_see_history">Zobacz historię</string>
   <string name="play_and_earn_bonus_refused_vpn">Wyłącz VPN, aby odebrać premię.</string>
@@ -769,6 +771,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Zbyt wiele prób. Spróbuj ponownie później.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Sprawdzamy Twoją realizację</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Nie próbuj ponownie. Jeśli nagroda nie dotrze, skontaktuj się z nami: Ustawienia &gt; Wsparcie.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Jednostki tej realizacji są zablokowane do końca weryfikacji.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Kolejna realizacja będzie możliwa: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zbyt wiele prób. Spróbuj ponownie po %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Nagroda wkrótce będzie dostępna</string>

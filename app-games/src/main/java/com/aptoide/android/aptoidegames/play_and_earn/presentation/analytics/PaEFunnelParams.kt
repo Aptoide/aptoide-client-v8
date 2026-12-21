@@ -124,7 +124,14 @@ enum class PaEStateCheckResult : PaEParamValue { CONFIRMED, WAITING, NOT_ELIGIBL
 /** The screens that can be blocked. */
 enum class PaEBlockedSurface : PaEParamValue { REWARDS_TAB, REDEEM, BONUS }
 
-enum class PaEBlockedAction : PaEParamValue { TRY_AGAIN, OTHER_GAMES, UPDATE, KEEP_EARNING }
+/** SEE_HISTORY: the link on a redeem being checked (AND-1025), never a big button. */
+enum class PaEBlockedAction : PaEParamValue {
+  TRY_AGAIN,
+  OTHER_GAMES,
+  UPDATE,
+  KEEP_EARNING,
+  SEE_HISTORY,
+}
 
 enum class PaEBlockedRetryResult : PaEParamValue { CLEARED, STILL_BLOCKED, ERROR }
 

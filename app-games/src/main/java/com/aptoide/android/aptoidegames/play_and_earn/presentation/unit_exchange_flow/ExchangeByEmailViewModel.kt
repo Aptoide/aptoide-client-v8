@@ -173,6 +173,13 @@ class ExchangeByEmailViewModel internal constructor(
     PaEBlockedAction.KEEP_EARNING,
   )
 
+  /** "See your history" on a redeem being checked (AND-1025), told as tapped. */
+  fun seeHistoryClicked() = blockedClicked(
+    PaEBlockedSurface.REDEEM,
+    ExchangeErrorKind.BeingChecked.refusalCode?.name,
+    PaEBlockedAction.SEE_HISTORY,
+  )
+
   // Clears the success state once the navigation to the success screen has been handled,
   // so returning to this screen doesn't re-trigger the navigation.
   fun resetState() {

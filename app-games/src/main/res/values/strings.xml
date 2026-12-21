@@ -526,6 +526,7 @@
   <string name="play_and_earn_blocked_support_help">Need help? You can find Support in Settings.</string>
   <string name="play_and_earn_blocked_region_body">This game has no rewards in your country yet.</string>
   <string name="play_and_earn_blocked_device_body">We could not verify this phone. This happens on rooted phones, emulators or modified versions of the app.</string>
+  <string name="play_and_earn_blocked_device_hint">Rewards stay off on this phone, for every game.</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Your %1$d unit is safe.</item>
     <item quantity="other">Your %1$d units are safe.</item>
@@ -549,6 +550,7 @@
   </plurals>
   <string name="play_and_earn_hold_units_kept_no_count">Your units are kept.</string>
   <string name="play_and_earn_hold_can_still_play">You can still install and play every game.</string>
+  <string name="play_and_earn_hold_checked_automatically">This hold is checked automatically and lifts on its own when it ends.</string>
   <string name="play_and_earn_hold_support">Think this is a mistake? You can find Support in Settings.</string>
   <string name="play_and_earn_hold_see_history">See your history</string>
   <string name="play_and_earn_bonus_refused_vpn">Turn off your VPN to collect the bonus.</string>
@@ -782,6 +784,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Too many attempts. Try again later.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">We\'re checking your redeem</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Don\'t try again. If your reward doesn\'t arrive, contact support in Settings.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">The units of this redeem are held until the check ends.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">You can redeem again on %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Too many attempts. Try again after %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Your reward unlocks soon</string>

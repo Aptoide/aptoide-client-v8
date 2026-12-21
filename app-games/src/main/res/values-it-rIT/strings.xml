@@ -455,6 +455,7 @@
   <string name="play_and_earn_blocked_support_help">Ti serve aiuto? Trovi Supporto in Impostazioni.</string>
   <string name="play_and_earn_blocked_region_body">Questo gioco non ha ancora premi nel tuo paese.</string>
   <string name="play_and_earn_blocked_device_body">Non è stato possibile verificare questo telefono. Succede con telefoni con root, emulatori o versioni modificate dell\'app.</string>
+  <string name="play_and_earn_blocked_device_hint">I premi restano disattivati su questo telefono, per tutti i giochi.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Le tue unità sono al sicuro.</string>
   <string name="play_and_earn_blocked_try_again_button">Riprova</string>
   <string name="play_and_earn_blocked_other_games_button">Vedi altri giochi</string>
@@ -470,6 +471,7 @@
   <string name="play_and_earn_hold_permanent">Questa limitazione è permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Le tue unità vengono conservate.</string>
   <string name="play_and_earn_hold_can_still_play">Puoi comunque installare e giocare a tutti i giochi.</string>
+  <string name="play_and_earn_hold_checked_automatically">Questa sospensione viene verificata automaticamente e si revoca da sola quando termina.</string>
   <string name="play_and_earn_hold_support">Pensi che sia un errore? Trovi Supporto in Impostazioni.</string>
   <string name="play_and_earn_hold_see_history">Vedi la cronologia</string>
   <string name="play_and_earn_bonus_refused_vpn">Disattiva la VPN per ottenere il bonus.</string>
@@ -722,6 +724,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Troppi tentativi. Riprova più tardi.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Stiamo verificando il tuo riscatto</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Non riprovare. Se il premio non arriva, contatta Supporto in Impostazioni.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Le unità di questo riscatto restano bloccate fino al termine della verifica.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Potrai riscattare di nuovo dal %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Troppi tentativi. Riprova dopo %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Il tuo premio si sblocca presto</string>

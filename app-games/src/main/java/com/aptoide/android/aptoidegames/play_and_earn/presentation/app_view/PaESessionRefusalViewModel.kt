@@ -35,9 +35,9 @@ import javax.inject.Inject
  * the user can do about it (AND-1007). Every play-blocking refusal says the units are safe.
  *
  * ACCOUNT_RESTRICTED (AND-951): the tab shows the hold screen instead, since that refusal
- * restricts the account (PaEAccountRestriction). This text is only left for when the backend's
- * status has since said otherwise while the session refusal still holds: the hold screen's
- * words, not a generic error.
+ * restricts the account (PaEAccountRestriction). When the backend's status has since said
+ * otherwise while the session refusal still holds, PaERefusedView draws the full hold
+ * (AND-1025), not this message; it stays as the hold's title and sentence for any other reader.
  */
 fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   PaERefusalCode.ACCOUNT_RESTRICTED -> PaEBlockedMessage(
@@ -54,12 +54,15 @@ fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   )
 
   // P7: no Try again. The verdict comes from the integrity check at session start, which the
-  // phone cannot repeat on the spot.
+  // phone cannot repeat on the spot. AND-1025: it is not a dead end either: other games are
+  // the way forward, as for a country.
   PaERefusalCode.DEVICE_NOT_SUPPORTED -> PaEBlockedMessage(
     title = R.string.play_and_earn_refused_title,
     body = R.string.play_and_earn_blocked_device_body,
     unitsSafe = true,
+    hint = R.string.play_and_earn_blocked_device_hint,
     support = R.string.play_and_earn_blocked_support_help,
+    action = PaEBlockedAction.OTHER_GAMES,
   )
 
   PaERefusalCode.UPDATE_REQUIRED -> PaEBlockedMessage(

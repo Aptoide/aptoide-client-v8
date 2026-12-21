@@ -454,6 +454,7 @@
   <string name="play_and_earn_blocked_support_help">ਮਦਦ ਚਾਹੀਦੀ ਹੈ? ਸਹਿਯੋਗ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗ ਵਿੱਚ ਮਿਲੇਗਾ।</string>
   <string name="play_and_earn_blocked_region_body">ਇਸ ਗੇਮ ਵਿੱਚ ਅਜੇ ਤੁਹਾਡੇ ਦੇਸ਼ ਵਿੱਚ ਕੋਈ ਇਨਾਮ ਨਹੀਂ ਹਨ।</string>
   <string name="play_and_earn_blocked_device_body">ਅਸੀਂ ਇਸ ਫ਼ੋਨ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕੇ। ਇਹ ਰੂਟ ਕੀਤੇ ਫ਼ੋਨਾਂ, ਇਮੂਲੇਟਰਾਂ ਜਾਂ ਐਪ ਦੇ ਬਦਲੇ ਹੋਏ ਵਰਜ਼ਨਾਂ ’ਤੇ ਹੁੰਦਾ ਹੈ।</string>
+  <string name="play_and_earn_blocked_device_hint">ਇਸ ਫ਼ੋਨ ’ਤੇ ਸਾਰੀਆਂ ਗੇਮਾਂ ਲਈ ਇਨਾਮ ਬੰਦ ਰਹਿਣਗੇ।</string>
   <string name="play_and_earn_blocked_units_safe_no_count">ਤੁਹਾਡੇ ਯੂਨਿਟ ਸੁਰੱਖਿਅਤ ਹਨ।</string>
   <string name="play_and_earn_blocked_try_again_button">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
   <string name="play_and_earn_blocked_other_games_button">ਹੋਰ ਗੇਮਾਂ ਦੇਖੋ</string>
@@ -469,6 +470,7 @@
   <string name="play_and_earn_hold_permanent">ਇਹ ਪਾਬੰਦੀ ਸਥਾਈ ਹੈ।</string>
   <string name="play_and_earn_hold_units_kept_no_count">ਤੁਹਾਡੇ ਯੂਨਿਟ ਸੰਭਾਲੇ ਹੋਏ ਹਨ।</string>
   <string name="play_and_earn_hold_can_still_play">ਤੁਸੀਂ ਅਜੇ ਵੀ ਹਰ ਗੇਮ ਇੰਸਟਾਲ ਕਰਕੇ ਖੇਡ ਸਕਦੇ ਹੋ।</string>
+  <string name="play_and_earn_hold_checked_automatically">ਇਹ ਰੋਕ ਆਪਣੇ ਆਪ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਖਤਮ ਹੋਣ ’ਤੇ ਆਪਣੇ ਆਪ ਹਟ ਜਾਂਦੀ ਹੈ।</string>
   <string name="play_and_earn_hold_support">ਲੱਗਦਾ ਹੈ ਇਹ ਗਲਤੀ ਹੈ? ਸਹਿਯੋਗ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗ ਵਿੱਚ ਮਿਲੇਗਾ।</string>
   <string name="play_and_earn_hold_see_history">ਆਪਣਾ ਇਤਿਹਾਸ ਦੇਖੋ</string>
   <string name="play_and_earn_bonus_refused_vpn">ਬੋਨਸ ਲੈਣ ਲਈ ਆਪਣਾ VPN ਬੰਦ ਕਰੋ।</string>
@@ -782,6 +784,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
   <string name="play_and_earn_exchange_error_being_checked_title">ਅਸੀਂ ਤੁਹਾਡੇ ਰੀਡੀਮ ਦੀ ਜਾਂਚ ਕਰ ਰਹੇ ਹਾਂ</string>
   <string name="play_and_earn_exchange_error_being_checked_body">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਨਾ ਕਰੋ। ਜੇ ਤੁਹਾਡਾ ਇਨਾਮ ਨਹੀਂ ਆਉਂਦਾ, ਤਾਂ ਸੈਟਿੰਗ ਵਿੱਚ ਸਹਿਯੋਗ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">ਜਾਂਚ ਪੂਰੀ ਹੋਣ ਤੱਕ ਇਸ ਰੀਡੀਮ ਦੇ ਯੂਨਿਟ ਰੋਕੇ ਗਏ ਹਨ।</string>
   <string name="play_and_earn_exchange_error_limit_body_until">ਤੁਸੀਂ %1$s ਤੋਂ ਦੁਬਾਰਾ ਰੀਡੀਮ ਕਰ ਸਕਦੇ ਹੋ।</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ। %1$s ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
   <string name="play_and_earn_exchange_first_redeem_title">ਤੁਹਾਡਾ ਇਨਾਮ ਜਲਦੀ ਅਨਲੌਕ ਹੋਵੇਗਾ</string>

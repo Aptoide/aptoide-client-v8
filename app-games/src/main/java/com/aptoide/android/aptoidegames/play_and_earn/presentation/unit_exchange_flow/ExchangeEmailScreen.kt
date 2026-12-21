@@ -47,7 +47,6 @@ import com.aptoide.android.aptoidegames.design_system.EmailTextField
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
-import com.aptoide.android.aptoidegames.error_views.ErrorView
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
@@ -58,7 +57,11 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBl
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paeUnitsSafeText
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaESeeHistoryLink
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictionInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardHeroArt
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
@@ -66,6 +69,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBa
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.firstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitChanges
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
+import com.aptoide.android.aptoidegames.play_and_earn.rememberPaEHistoryEnabled
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
@@ -142,6 +146,15 @@ fun exchangeEmailScreen(
         viewModel.keepEarningClicked(kind)
         navigate(rewardsDestination)
       },
+      // AND-1025: the redeem shows as "Being checked" there.
+      onSeeHistory = if (rememberPaEHistoryEnabled()) {
+        {
+          viewModel.seeHistoryClicked()
+          navigate(playAndEarnHistoryRoute)
+        }
+      } else {
+        null
+      },
     )
   }
 }
@@ -161,6 +174,7 @@ fun ExchangeEmailScreen(
   tryAgain: PaETryAgainState = PaETryAgainState(),
   onTryAgainVpn: () -> Unit = onRetry,
   onLimitKeepEarning: (ExchangeErrorKind) -> Unit = { onKeepEarning() },
+  onSeeHistory: (() -> Unit)? = null,
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -182,6 +196,7 @@ fun ExchangeEmailScreen(
           tryAgain = tryAgain,
           onTryAgainVpn = onTryAgainVpn,
           onLimitKeepEarning = onLimitKeepEarning,
+          onSeeHistory = onSeeHistory,
           modifier = Modifier.weight(1f),
         )
 
@@ -211,7 +226,8 @@ fun ExchangeEmailScreen(
  * A redeem error (AND-952). Only the generic and the VPN ones offer Retry; the others are final
  * answers, and the top bar's back arrow leaves the screen. AND-1007: the limits say the units
  * are safe and offer Keep earning; the VPN is the Rewards tab's message, whose Try again checks
- * the phone before sending the redeem again.
+ * the phone before sending the redeem again. AND-1025: a redeem being checked offers Keep
+ * earning and, with History on, the history; a restricted account is the full hold screen.
  */
 @Composable
 private fun ExchangeErrorView(
@@ -224,6 +240,7 @@ private fun ExchangeErrorView(
   tryAgain: PaETryAgainState,
   onTryAgainVpn: () -> Unit,
   onLimitKeepEarning: (ExchangeErrorKind) -> Unit,
+  onSeeHistory: (() -> Unit)?,
   modifier: Modifier = Modifier,
 ) {
   val onRetryClick = onRetry.takeIf { kind.canRetry }
@@ -273,18 +290,17 @@ private fun ExchangeErrorView(
       modifier = modifier,
     )
 
-    ExchangeErrorKind.BeingChecked -> FixedTextErrorView(
-      text = ExchangeErrorText.BeingChecked,
-      onRetryClick = onRetryClick,
-      contentColor = contentColor,
+    ExchangeErrorKind.BeingChecked -> BeingCheckedView(
+      onKeepEarning = { onLimitKeepEarning(kind) },
+      onSeeHistory = onSeeHistory,
       modifier = modifier,
     )
 
-    ExchangeErrorKind.Restricted -> FixedTextErrorView(
-      text = ExchangeErrorText.Restricted,
-      onRetryClick = onRetryClick,
-      contentColor = contentColor,
-      modifier = modifier,
+    // The redeem flow's gradient shows through: PaERestrictedHold draws no background.
+    ExchangeErrorKind.Restricted -> PaERestrictedHold(
+      units = units,
+      info = rememberPaERestrictionInfo(),
+      modifier = modifier.verticalScroll(rememberScrollState()),
     )
 
     ExchangeErrorKind.Vpn -> PaEBlockedView(
@@ -454,20 +470,41 @@ private fun FirstRedeemWaitView(
   }
 }
 
+/**
+ * A redeem being checked (AND-1025): don't send it again, its units are held until the check
+ * ends, and the way forward is earning more (and the history, where it shows as "Being
+ * checked"). No time is promised.
+ */
 @Composable
-private fun FixedTextErrorView(
-  text: ExchangeErrorText,
-  onRetryClick: (() -> Unit)?,
-  contentColor: Color,
+private fun BeingCheckedView(
+  onKeepEarning: () -> Unit,
+  onSeeHistory: (() -> Unit)?,
   modifier: Modifier = Modifier,
-) = ErrorView(
-  imageVector = null,
-  onRetryClick = onRetryClick,
-  modifier = modifier,
-  contentColor = contentColor,
-  title = stringResource(text.title),
-  subtitle = stringResource(text.body),
-)
+) {
+  val text = ExchangeErrorText.BeingChecked
+  PaEBlockedLayout(
+    title = stringResource(text.title),
+    body = stringResource(text.body),
+    support = null,
+    modifier = modifier.verticalScroll(rememberScrollState()),
+  ) {
+    text.hint?.let {
+      PaEBlockedBox {
+        Text(
+          text = stringResource(it),
+          style = AGTypography.DescriptionGames,
+          color = Palette.White,
+        )
+      }
+    }
+    PaELargeTextButton(
+      title = stringResource(R.string.play_and_earn_exchange_first_redeem_keep_earning_button),
+      onClick = onKeepEarning,
+      modifier = Modifier.fillMaxWidth(),
+    )
+    onSeeHistory?.let { PaESeeHistoryLink(onClick = it) }
+  }
+}
 
 @Composable
 private fun ExchangeEmailForm(

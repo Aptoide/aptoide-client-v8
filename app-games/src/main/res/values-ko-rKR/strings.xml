@@ -437,6 +437,7 @@
   <string name="play_and_earn_blocked_support_help">도움이 필요하신가요? 설정에서 지원을 찾을 수 있습니다.</string>
   <string name="play_and_earn_blocked_region_body">이 게임은 아직 해당 국가에서 보상을 제공하지 않습니다.</string>
   <string name="play_and_earn_blocked_device_body">이 휴대폰을 인증할 수 없습니다. 루팅된 휴대폰, 에뮬레이터 또는 수정된 버전의 앱에서 발생합니다.</string>
+  <string name="play_and_earn_blocked_device_hint">이 휴대폰에서는 모든 게임의 보상이 계속 꺼져 있습니다.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">유닛은 안전합니다.</string>
   <string name="play_and_earn_blocked_try_again_button">다시 시도</string>
   <string name="play_and_earn_blocked_other_games_button">다른 게임 보기</string>
@@ -452,6 +453,7 @@
   <string name="play_and_earn_hold_permanent">이 제한은 영구적입니다.</string>
   <string name="play_and_earn_hold_units_kept_no_count">유닛은 그대로 유지됩니다.</string>
   <string name="play_and_earn_hold_can_still_play">모든 게임을 계속 설치하고 플레이할 수 있습니다.</string>
+  <string name="play_and_earn_hold_checked_automatically">이 보류는 자동으로 확인되며, 끝나면 자동으로 해제됩니다.</string>
   <string name="play_and_earn_hold_support">오류라고 생각하시나요? 설정에서 지원을 찾을 수 있습니다.</string>
   <string name="play_and_earn_hold_see_history">기록 보기</string>
   <string name="play_and_earn_bonus_refused_vpn">보너스를 받으려면 VPN을 끄세요.</string>
@@ -694,6 +696,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">사용 요청을 확인하는 중입니다</string>
   <string name="play_and_earn_exchange_error_being_checked_body">다시 시도하지 마세요. 보상이 도착하지 않으면 설정 &gt; 지원에서 문의하세요.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">확인이 끝날 때까지 이 사용 요청의 유닛이 보류됩니다.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s부터 다시 사용할 수 있습니다.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">시도 횟수가 너무 많습니다. %1$s 이후에 다시 시도하세요.</string>
   <string name="play_and_earn_exchange_first_redeem_title">곧 보상을 사용할 수 있습니다</string>

@@ -455,6 +455,7 @@
   <string name="play_and_earn_blocked_support_help">Besoin d\'aide ? Vous trouverez l\'Assistance dans Paramètres.</string>
   <string name="play_and_earn_blocked_region_body">Ce jeu n\'a pas encore de récompenses dans votre pays.</string>
   <string name="play_and_earn_blocked_device_body">Nous n\'avons pas pu vérifier ce téléphone. Cela arrive sur les téléphones rootés, les émulateurs ou les versions modifiées de l\'application.</string>
+  <string name="play_and_earn_blocked_device_hint">Les récompenses restent désactivées sur ce téléphone, pour tous les jeux.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Vos unités sont en sécurité.</string>
   <string name="play_and_earn_blocked_try_again_button">Réessayer</string>
   <string name="play_and_earn_blocked_other_games_button">Voir d\'autres jeux</string>
@@ -470,6 +471,7 @@
   <string name="play_and_earn_hold_permanent">Cette restriction est définitive.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Vos unités sont conservées.</string>
   <string name="play_and_earn_hold_can_still_play">Vous pouvez toujours installer et jouer à tous les jeux.</string>
+  <string name="play_and_earn_hold_checked_automatically">Cette suspension est vérifiée automatiquement et se lève d\'elle-même à son terme.</string>
   <string name="play_and_earn_hold_support">Vous pensez qu\'il s\'agit d\'une erreur ? Vous trouverez l\'Assistance dans Paramètres.</string>
   <string name="play_and_earn_hold_see_history">Voir votre historique</string>
   <string name="play_and_earn_bonus_refused_vpn">Désactivez votre VPN pour obtenir le bonus.</string>
@@ -783,6 +785,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Trop de tentatives. Réessayez plus tard.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Nous vérifions votre échange</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Ne réessayez pas. Si votre récompense n\'arrive pas, contactez Assistance dans Paramètres.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Les unités de cet échange sont bloquées jusqu\'à la fin de la vérification.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Vous pourrez échanger à nouveau le %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Trop de tentatives. Réessayez après %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Votre récompense sera bientôt disponible</string>

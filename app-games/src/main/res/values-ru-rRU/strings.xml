@@ -482,6 +482,7 @@
   <string name="play_and_earn_blocked_support_help">Нужна помощь? Раздел «Поддержка» находится в настройках.</string>
   <string name="play_and_earn_blocked_region_body">В вашей стране для этой игры пока нет наград.</string>
   <string name="play_and_earn_blocked_device_body">Не удалось проверить этот телефон. Так бывает на телефонах с root-доступом, эмуляторах и в изменённых версиях приложения.</string>
+  <string name="play_and_earn_blocked_device_hint">Награды на этом телефоне остаются отключены во всех играх.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Ваши единицы в безопасности.</string>
   <string name="play_and_earn_blocked_try_again_button">Попробовать снова</string>
   <string name="play_and_earn_blocked_other_games_button">Другие игры</string>
@@ -497,6 +498,7 @@
   <string name="play_and_earn_hold_permanent">Это ограничение бессрочное.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Ваши единицы сохранены.</string>
   <string name="play_and_earn_hold_can_still_play">Вы по-прежнему можете устанавливать любые игры и играть в них.</string>
+  <string name="play_and_earn_hold_checked_automatically">Заморозка проверяется автоматически и снимается сама, когда заканчивается.</string>
   <string name="play_and_earn_hold_support">Считаете, что это ошибка? Раздел «Поддержка» находится в настройках.</string>
   <string name="play_and_earn_hold_see_history">Посмотреть историю</string>
   <string name="play_and_earn_bonus_refused_vpn">Отключите VPN, чтобы получить бонус.</string>
@@ -836,6 +838,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Слишком много попыток. Повторите попытку позже.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Мы проверяем ваш обмен</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Не повторяйте попытку. Если награда не придёт, напишите нам: Настройки &gt; Поддержка.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Единицы этого обмена удерживаются до окончания проверки.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Следующий обмен будет доступен %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Слишком много попыток. Повторите попытку после %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Награда скоро станет доступна</string>

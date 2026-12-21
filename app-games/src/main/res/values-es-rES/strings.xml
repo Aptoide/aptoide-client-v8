@@ -455,6 +455,7 @@
   <string name="play_and_earn_blocked_support_help">¿Necesitas ayuda? Encontrarás la sección Ayuda en Configuración.</string>
   <string name="play_and_earn_blocked_region_body">Este juego aún no tiene recompensas en tu país.</string>
   <string name="play_and_earn_blocked_device_body">No hemos podido verificar este teléfono. Esto ocurre en teléfonos rooteados, emuladores o versiones modificadas de la app.</string>
+  <string name="play_and_earn_blocked_device_hint">Las recompensas siguen desactivadas en este teléfono, en todos los juegos.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Tus unidades están a salvo.</string>
   <string name="play_and_earn_blocked_try_again_button">Reintentar</string>
   <string name="play_and_earn_blocked_other_games_button">Ver otros juegos</string>
@@ -470,6 +471,7 @@
   <string name="play_and_earn_hold_permanent">Esta restricción es permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Conservas tus unidades.</string>
   <string name="play_and_earn_hold_can_still_play">Puedes seguir instalando y jugando a todos los juegos.</string>
+  <string name="play_and_earn_hold_checked_automatically">Esta retención se revisa automáticamente y se levanta sola cuando termina.</string>
   <string name="play_and_earn_hold_support">¿Crees que es un error? Encontrarás la sección Ayuda en Configuración.</string>
   <string name="play_and_earn_hold_see_history">Ver tu historial</string>
   <string name="play_and_earn_bonus_refused_vpn">Desactiva tu VPN para conseguir la bonificación.</string>
@@ -722,6 +724,7 @@
   <string name="play_and_earn_exchange_error_too_many_attempts_body">Demasiados intentos. Inténtalo más tarde.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Estamos revisando tu canje</string>
   <string name="play_and_earn_exchange_error_being_checked_body">No lo intentes de nuevo. Si tu recompensa no llega, contacta con Ayuda en Configuración.</string>
+  <string name="play_and_earn_exchange_error_being_checked_units">Las unidades de este canje quedan retenidas hasta que termine la revisión.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Podrás volver a canjear el %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Demasiados intentos. Inténtalo de nuevo a partir de %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Tu recompensa se desbloquea pronto</string>
