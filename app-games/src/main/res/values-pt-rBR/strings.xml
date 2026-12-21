@@ -460,6 +460,7 @@
   <string name="play_and_earn_blocked_try_again_button">Tentar de novo</string>
   <string name="play_and_earn_blocked_other_games_button">Ver outros jogos</string>
   <string name="play_and_earn_blocked_update_button">Atualizar agora</string>
+  <string name="play_and_earn_blocked_why_link">Por quê?</string>
   <string name="play_and_earn_hold_title">Suas recompensas estão suspensas</string>
   <string name="play_and_earn_hold_generic_body">Sua conta foi restringida pelas nossas verificações de segurança.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Mais de uma conta foi detectada neste celular. O Play &amp; Earn permite uma conta por celular.</string>
@@ -786,6 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Estamos verificando seu resgate</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Não tente novamente. Se sua recompensa não chegar, entre em contato com o Suporte em Configurações.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">As unidades deste resgate ficam retidas até o fim da verificação.</string>
+  <string name="play_and_earn_exchange_error_region_body">O resgate ainda não está disponível no seu país.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Não foi possível concluir este resgate.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Você poderá resgatar de novo em %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Muitas tentativas. Tente novamente após %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Sua recompensa será liberada em breve</string>

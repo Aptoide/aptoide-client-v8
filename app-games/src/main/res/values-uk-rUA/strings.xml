@@ -487,6 +487,7 @@
   <string name="play_and_earn_blocked_try_again_button">Повторити</string>
   <string name="play_and_earn_blocked_other_games_button">Інші ігри</string>
   <string name="play_and_earn_blocked_update_button">Оновити</string>
+  <string name="play_and_earn_blocked_why_link">Чому?</string>
   <string name="play_and_earn_hold_title">Ваші винагороди заморожено</string>
   <string name="play_and_earn_hold_generic_body">Ваш обліковий запис обмежено нашими перевірками безпеки.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">На цьому телефоні виявлено більше одного облікового запису. Play &amp; Earn дозволяє один обліковий запис на телефон.</string>
@@ -839,6 +840,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Ми перевіряємо ваш обмін</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Не повторюйте спробу. Якщо винагорода не надійде, напишіть нам: Налаштування &gt; Підтримка.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Одиниці цього обміну утримуються до завершення перевірки.</string>
+  <string name="play_and_earn_exchange_error_region_body">Обмін поки недоступний у вашій країні.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Не вдалося виконати цей обмін.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Наступний обмін буде доступний %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Забагато спроб. Повторіть спробу після %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Винагорода скоро стане доступною</string>

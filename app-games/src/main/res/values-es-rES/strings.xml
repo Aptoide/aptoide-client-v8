@@ -460,6 +460,7 @@
   <string name="play_and_earn_blocked_try_again_button">Reintentar</string>
   <string name="play_and_earn_blocked_other_games_button">Ver otros juegos</string>
   <string name="play_and_earn_blocked_update_button">Actualizar ahora</string>
+  <string name="play_and_earn_blocked_why_link">¿Por qué?</string>
   <string name="play_and_earn_hold_title">Tus recompensas están retenidas</string>
   <string name="play_and_earn_hold_generic_body">Nuestros controles de seguridad han restringido tu cuenta.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Se ha detectado más de una cuenta en este teléfono. Play &amp; Earn permite una cuenta por teléfono.</string>
@@ -725,6 +726,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Estamos revisando tu canje</string>
   <string name="play_and_earn_exchange_error_being_checked_body">No lo intentes de nuevo. Si tu recompensa no llega, contacta con Ayuda en Configuración.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Las unidades de este canje quedan retenidas hasta que termine la revisión.</string>
+  <string name="play_and_earn_exchange_error_region_body">El canje aún no está disponible en tu país.</string>
+  <string name="play_and_earn_exchange_error_refused_body">No se ha podido completar este canje.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Podrás volver a canjear el %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Demasiados intentos. Inténtalo de nuevo a partir de %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Tu recompensa se desbloquea pronto</string>

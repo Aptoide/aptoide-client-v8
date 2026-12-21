@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import androidx.lifecycle.SavedStateHandle
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaEIntegrityToken
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.play_and_earn.exchange.data.ExchangeRepository
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
@@ -412,10 +413,16 @@ internal class ExchangeByEmailViewModelTest {
       httpError(409, "REDEEM_UNDER_REVIEW") to ExchangeErrorKind.BeingChecked,
       httpError(403, "ACCOUNT_RESTRICTED") to ExchangeErrorKind.Restricted,
       httpError(403, "VPN_NOT_ALLOWED") to ExchangeErrorKind.Vpn,
-      httpError(403, "SIGN_IN_BONUS_DEVICE_LIMIT") to ExchangeErrorKind.Generic,
+      // AND-1026: final answers Retry cannot change.
+      httpError(403, "REGION_NOT_SUPPORTED") to ExchangeErrorKind.Refused,
+      httpError(403, "DEVICE_NOT_SUPPORTED") to ExchangeErrorKind.Refused,
+      httpError(426, "UPDATE_REQUIRED") to ExchangeErrorKind.Refused,
+      httpError(429, "INSTALL_LIMIT") to ExchangeErrorKind.Refused,
+      httpError(403, "SIGN_IN_BONUS_DEVICE_LIMIT") to ExchangeErrorKind.Refused,
+      httpError(403, "SIGN_IN_BONUS_NETWORK_LIMIT") to ExchangeErrorKind.Refused,
+      // Retry can help these.
       httpError(409, "REDEEM_IN_PROGRESS") to ExchangeErrorKind.Generic,
       httpError(409, "REDEEM_REQUEST_MISMATCH") to ExchangeErrorKind.Generic,
-      httpError(403, "REGION_NOT_SUPPORTED") to ExchangeErrorKind.Generic,
       httpError(500, "REDEEM_LIMIT") to ExchangeErrorKind.Generic,
       IOException("offline") to ExchangeErrorKind.Generic,
     )
@@ -426,9 +433,40 @@ internal class ExchangeByEmailViewModelTest {
       viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }.uiState.value
     }
 
-    m Then "each one shows the error of its kind"
-    assertEquals(expected.values.map { ExchangeEmailUiState.Error(it) }, shown)
+    m Then "each one shows the error of its kind, and only Generic and VPN offer Retry"
+    assertEquals(
+      expected.values.toList(),
+      shown.map { (it as ExchangeEmailUiState.Error).kind },
+    )
+    assertEquals(
+      setOf(ExchangeErrorKind.Generic, ExchangeErrorKind.Vpn),
+      ExchangeErrorKind.entries.filter { it.canRetry }.toSet(),
+    )
   }
+
+  @Test
+  fun `An error carries the refusal's code, and none when there was no refusal`() =
+    coScenario {
+      m Given "a redeem refused for the region, one being checked, and one offline"
+      val failures = listOf(
+        httpError(403, "REGION_NOT_SUPPORTED"),
+        httpError(409, "REDEEM_UNDER_REVIEW"),
+        IOException("offline"),
+      )
+
+      m When "the user redeems once for each"
+      val codes = failures.map { failure ->
+        repository.results += Result.failure(failure)
+        (viewModel().apply { exchange(EMAIL, PaERewardType.ROBUX) }.uiState.value
+          as ExchangeEmailUiState.Error).code
+      }
+
+      m Then "the screen knows which refusal to explain (AND-1026)"
+      assertEquals(
+        listOf(PaERefusalCode.REGION_NOT_SUPPORTED, PaERefusalCode.REDEEM_UNDER_REVIEW, null),
+        codes
+      )
+    }
 
   @Test
   fun `The limits carry when they end and the other errors do not`() = coScenario {
@@ -454,7 +492,11 @@ internal class ExchangeByEmailViewModelTest {
       listOf(
         ExchangeEmailUiState.Error(ExchangeErrorKind.Limit, end),
         ExchangeEmailUiState.Error(ExchangeErrorKind.TooManyAttempts, end),
-        ExchangeEmailUiState.Error(ExchangeErrorKind.BeingChecked, null),
+        ExchangeEmailUiState.Error(
+          ExchangeErrorKind.BeingChecked,
+          null,
+          PaERefusalCode.REDEEM_UNDER_REVIEW,
+        ),
         ExchangeEmailUiState.Error(ExchangeErrorKind.Restricted, null),
         ExchangeEmailUiState.Error(ExchangeErrorKind.Generic, null),
       ),

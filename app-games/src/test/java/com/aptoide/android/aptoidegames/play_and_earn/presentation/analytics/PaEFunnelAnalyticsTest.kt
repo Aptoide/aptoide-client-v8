@@ -410,11 +410,11 @@ internal class PaEFunnelAnalyticsTest {
       PaEStageParam.entries.map { it.param },
     )
     assertEquals(
-      listOf("rewards_tab", "redeem", "bonus"),
+      listOf("rewards_tab", "redeem", "bonus", "hub_balance"),
       PaEBlockedSurface.entries.map { it.param },
     )
     assertEquals(
-      listOf("try_again", "other_games", "update", "keep_earning", "see_history"),
+      listOf("try_again", "other_games", "update", "keep_earning", "see_history", "why"),
       PaEBlockedAction.entries.map { it.param },
     )
   }

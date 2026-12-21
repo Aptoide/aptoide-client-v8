@@ -44,10 +44,16 @@ sealed interface ExchangeEmailUiState {
   data object Idle : ExchangeEmailUiState
   data object Loading : ExchangeEmailUiState
   data object Success : ExchangeEmailUiState
-  /** @param retryAt when a limit ends ([ExchangeErrorKind.hasEnd]); null when unknown. */
+  /**
+   * @param retryAt when a limit ends ([ExchangeErrorKind.hasEnd]); null when unknown.
+   * @param code the refusal behind a kind that stands for several ([ExchangeErrorKind.Refused],
+   * [ExchangeErrorKind.BeingChecked]), for its message and the analytics (AND-1026); null for
+   * the others, whose kind already says it.
+   */
   data class Error(
     val kind: ExchangeErrorKind,
     val retryAt: Instant? = null,
+    val code: PaERefusalCode? = null,
   ) : ExchangeEmailUiState
 }
 
@@ -72,6 +78,12 @@ enum class ExchangeErrorKind(val canRetry: Boolean, val hasEnd: Boolean = false)
 
   /** The phone reports a VPN (AND-964): turned off, the same redeem goes through. */
   Vpn(canRetry = true),
+
+  /**
+   * A final refusal that is not about redeeming: the region, the phone, an old app, or a limit
+   * of another kind (AND-1026). Its message is the refusal's own ([exchangeRefusedMessage]).
+   */
+  Refused(canRetry = false),
 }
 
 /**
@@ -167,18 +179,21 @@ class ExchangeByEmailViewModel internal constructor(
   fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { retry() }
 
   /** Keep earning on a limit (AND-1007), told as tapped; the screen navigates. */
-  fun keepEarningClicked(kind: ExchangeErrorKind) = blockedClicked(
-    PaEBlockedSurface.REDEEM,
-    kind.refusalCode?.name,
-    PaEBlockedAction.KEEP_EARNING,
-  )
+  fun keepEarningClicked(kind: ExchangeErrorKind) =
+    blockedActionClicked(kind, PaEBlockedAction.KEEP_EARNING)
 
   /** "See your history" on a redeem being checked (AND-1025), told as tapped. */
-  fun seeHistoryClicked() = blockedClicked(
-    PaEBlockedSurface.REDEEM,
-    ExchangeErrorKind.BeingChecked.refusalCode?.name,
-    PaEBlockedAction.SEE_HISTORY,
-  )
+  fun seeHistoryClicked() =
+    blockedActionClicked(ExchangeErrorKind.BeingChecked, PaEBlockedAction.SEE_HISTORY)
+
+  /**
+   * A tap on a blocked redeem's button or link, told as it happens; the screen acts. The code
+   * is the error's own when it carries one (AND-1026), else the one its kind stands for.
+   */
+  fun blockedActionClicked(kind: ExchangeErrorKind, action: PaEBlockedAction) {
+    val code = (_uiState.value as? ExchangeEmailUiState.Error)?.code ?: kind.refusalCode
+    blockedClicked(PaEBlockedSurface.REDEEM, code?.name, action)
+  }
 
   // Clears the success state once the navigation to the success screen has been handled,
   // so returning to this screen doesn't re-trigger the navigation.
@@ -221,8 +236,9 @@ class ExchangeByEmailViewModel internal constructor(
         }
         val kind = refusal.toErrorKind()
         val retryAt = refusal?.retryAt?.takeIf { kind.hasEnd }
+        val code = refusal?.code?.takeIf { kind.carriesCode }
         exchangeResult(false, rewardType, paeErrorCode(error))
-        _uiState.update { ExchangeEmailUiState.Error(kind, retryAt) }
+        _uiState.update { ExchangeEmailUiState.Error(kind, retryAt, code) }
       }
     )
   }
@@ -251,8 +267,13 @@ private val ExchangeErrorKind.refusalCode: PaERefusalCode?
     ExchangeErrorKind.Vpn -> PaERefusalCode.VPN_NOT_ALLOWED
     ExchangeErrorKind.Restricted -> PaERefusalCode.ACCOUNT_RESTRICTED
     ExchangeErrorKind.Generic,
-    ExchangeErrorKind.BeingChecked -> null
+    ExchangeErrorKind.BeingChecked,
+    ExchangeErrorKind.Refused -> null
   }
+
+/** The kinds that stand for several refusals: their error carries which one (AND-1026). */
+private val ExchangeErrorKind.carriesCode: Boolean
+  get() = this == ExchangeErrorKind.Refused || this == ExchangeErrorKind.BeingChecked
 
 /**
  * Whether the redeem's id is done with: the backend refused it for good without taking it, or
@@ -275,7 +296,8 @@ private fun PaERefusal?.endsRequest(): Boolean = when (this?.code) {
 
 /**
  * In progress and mismatch read as a generic error: Retry is the fix, with the same id while in
- * progress and a new one after a mismatch.
+ * progress and a new one after a mismatch. AND-1026: the refusals Retry cannot change (region,
+ * phone, update, other limits) say their own reason instead.
  */
 private fun PaERefusal?.toErrorKind(): ExchangeErrorKind = when (this?.code) {
   PaERefusalCode.REDEEM_LIMIT -> when (this?.reason) {
@@ -289,5 +311,14 @@ private fun PaERefusal?.toErrorKind(): ExchangeErrorKind = when (this?.code) {
 
   PaERefusalCode.ACCOUNT_RESTRICTED -> ExchangeErrorKind.Restricted
   PaERefusalCode.VPN_NOT_ALLOWED -> ExchangeErrorKind.Vpn
-  else -> ExchangeErrorKind.Generic
+  PaERefusalCode.REGION_NOT_SUPPORTED,
+  PaERefusalCode.DEVICE_NOT_SUPPORTED,
+  PaERefusalCode.UPDATE_REQUIRED,
+  PaERefusalCode.INSTALL_LIMIT,
+  PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT,
+  PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT -> ExchangeErrorKind.Refused
+
+  PaERefusalCode.REDEEM_IN_PROGRESS,
+  PaERefusalCode.REDEEM_REQUEST_MISMATCH,
+  null -> ExchangeErrorKind.Generic
 }

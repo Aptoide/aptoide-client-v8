@@ -13,6 +13,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
  * @param hint a second line in that box: how to fix it.
  * @param support the small line under everything, pointing to Support in Settings.
  * @param action the one button; the same values the analytics send, so they cannot drift.
+ * @param link a text link under the button (AND-1026), told to the screen like [action].
  */
 data class PaEBlockedMessage(
   @StringRes val title: Int,
@@ -21,6 +22,7 @@ data class PaEBlockedMessage(
   @StringRes val hint: Int? = null,
   @StringRes val support: Int? = null,
   val action: PaEBlockedAction? = null,
+  val link: PaEBlockedAction? = null,
 ) {
   companion object {
     /** The VPN, on the game's Rewards tab and on Redeem alike. */

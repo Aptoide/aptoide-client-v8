@@ -1,7 +1,12 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.FirstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.firstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitChanges
@@ -196,7 +201,7 @@ internal class ExchangeErrorBodyTest {
   }
 
   @Test
-  fun `Only the generic error, the limits and the hold have no fixed text`() = scenario {
+  fun `Only the generic error, the limits, the hold and the refusals have no fixed text`() = scenario {
     m Given "every kind of redeem error"
     val kinds = ExchangeErrorKind.entries
 
@@ -211,6 +216,7 @@ internal class ExchangeErrorBodyTest {
         ExchangeErrorKind.FirstRedeemWait,
         ExchangeErrorKind.TooManyAttempts,
         ExchangeErrorKind.Restricted,
+        ExchangeErrorKind.Refused,
       ),
       withoutText
     )
@@ -326,6 +332,68 @@ internal class ExchangeErrorBodyTest {
     assertEquals(
       listOf(body(ExchangeErrorKind.Limit, null), body(ExchangeErrorKind.Limit, end)),
       bodies
+    )
+  }
+
+  @Test
+  fun `A redeem refused for the device or an update says what the Rewards tab says`() =
+    scenario {
+      m Given "a redeem refused for the phone, and one for an old app"
+      val codes = listOf(PaERefusalCode.DEVICE_NOT_SUPPORTED, PaERefusalCode.UPDATE_REQUIRED)
+
+      m When "their messages are made"
+      val messages = codes.map(::exchangeRefusedMessage)
+
+      m Then "they are the game Rewards tab's messages, with their actions (AND-1026)"
+      assertEquals(codes.map { PaERefusal(it).toMessage() }, messages)
+      assertEquals(
+        listOf(PaEBlockedAction.OTHER_GAMES, PaEBlockedAction.UPDATE),
+        messages.map { it.action }
+      )
+    }
+
+  @Test
+  fun `A redeem refused for the region says redeeming is not available there`() = scenario {
+    m Given "a redeem refused for the user's country"
+    m When "its message is made"
+    val message = exchangeRefusedMessage(PaERefusalCode.REGION_NOT_SUPPORTED)
+
+    m Then "it speaks of redeeming, not of a game, with units safe and Keep earning"
+    assertEquals(
+      PaEBlockedMessage(
+        title = R.string.play_and_earn_refused_title,
+        body = R.string.play_and_earn_exchange_error_region_body,
+        unitsSafe = true,
+        action = PaEBlockedAction.KEEP_EARNING,
+      ),
+      message
+    )
+  }
+
+  @Test
+  fun `Other final refusals of a redeem are never Retry`() = scenario {
+    m Given "a redeem refused for a limit that has nothing to do with redeeming, or no code"
+    val codes = listOf(
+      PaERefusalCode.INSTALL_LIMIT,
+      PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT,
+      PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT,
+      null,
+    )
+
+    m When "their messages are made"
+    val messages = codes.map(::exchangeRefusedMessage).toSet()
+
+    m Then "they all say the redeem could not go through, units safe, with Keep earning"
+    assertEquals(
+      setOf(
+        PaEBlockedMessage(
+          title = R.string.play_and_earn_refused_title,
+          body = R.string.play_and_earn_exchange_error_refused_body,
+          unitsSafe = true,
+          action = PaEBlockedAction.KEEP_EARNING,
+        )
+      ),
+      messages
     )
   }
 

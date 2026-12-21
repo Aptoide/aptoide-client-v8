@@ -28,6 +28,7 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaETextLink
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -83,6 +84,9 @@ fun PaEBlockedView(
         enabled = action != PaEBlockedAction.TRY_AGAIN || tryAgain?.enabled != false,
         modifier = Modifier.fillMaxWidth(),
       )
+    }
+    message.link?.let { link ->
+      PaETextLink(text = stringResource(link.buttonText), onClick = { onAction(link) })
     }
     tryAgain?.lastResult?.noteText?.let {
       Text(
@@ -189,6 +193,7 @@ private val PaEBlockedAction.buttonText: Int
       R.string.play_and_earn_exchange_first_redeem_keep_earning_button
 
     PaEBlockedAction.SEE_HISTORY -> R.string.play_and_earn_hold_see_history
+    PaEBlockedAction.WHY -> R.string.play_and_earn_blocked_why_link
   }
 
 private val PaEVpnCheckResult.noteText: Int?

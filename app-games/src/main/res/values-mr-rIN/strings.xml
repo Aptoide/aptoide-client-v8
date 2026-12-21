@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">पुन्हा प्रयत्न करा</string>
   <string name="play_and_earn_blocked_other_games_button">इतर गेम पाहा</string>
   <string name="play_and_earn_blocked_update_button">आता अपडेट करा</string>
+  <string name="play_and_earn_blocked_why_link">का?</string>
   <string name="play_and_earn_hold_title">तुमचे रिवॉर्ड होल्डवर आहेत</string>
   <string name="play_and_earn_hold_generic_body">आमच्या सुरक्षा तपासण्यांमुळे तुमचे खाते प्रतिबंधित केले गेले आहे.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">या फोनवर एकापेक्षा जास्त खाती आढळली. Play &amp; Earn मध्ये प्रत्येक फोनवर एकच खाते चालते.</string>
@@ -783,6 +784,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">आम्ही तुमचे रिडीम तपासत आहोत</string>
   <string name="play_and_earn_exchange_error_being_checked_body">पुन्हा प्रयत्न करू नका. तुमचे रिवॉर्ड न मिळाल्यास, सेटिंग &gt; मदत येथे संपर्क साधा.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">तपासणी पूर्ण होईपर्यंत या रिडीमचे युनिट्स रोखून ठेवले आहेत.</string>
+  <string name="play_and_earn_exchange_error_region_body">तुमच्या देशात अद्याप रिडीम उपलब्ध नाही.</string>
+  <string name="play_and_earn_exchange_error_refused_body">हे रिडीम पूर्ण होऊ शकले नाही.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">तुम्ही %1$s पासून पुन्हा रिडीम करू शकता.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">खूप जास्त प्रयत्न. %1$s नंतर पुन्हा प्रयत्न करा.</string>
   <string name="play_and_earn_exchange_first_redeem_title">तुमचे बक्षिस लवकरच अनलॉक होईल</string>

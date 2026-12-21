@@ -41,10 +41,12 @@ import com.aptoide.android.aptoidegames.appview.buildAppViewRoute
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getPlayPauseIcon
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.getThumbUpIcon
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.rememberPaEUpdateApp
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListEmpty
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListError
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListLoading
@@ -55,6 +57,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.ap
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.layout.PaEHorizontalCarousel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.rememberPaEBalance
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.rememberPaEBalanceActions
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGateState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedHold
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.rememberPaERestrictedGateState
@@ -185,6 +188,8 @@ private fun PaEHubTop(
   val paeAnalytics = rememberPaEAnalytics()
   val gateState = rememberPaERestrictedGateState()
   val (balance, retryBalance) = rememberPaEBalance()
+  val balanceActions = rememberPaEBalanceActions()
+  val updateApp = rememberPaEUpdateApp(navigate)
   val (inputs, refreshInputs) = rememberPaEHubInputs()
   val now = rememberHubNow(nextChangeAt = inputs.firstRedeemAt)
   // History (AND-1012), from the balance card and the hold card, only with its switch on.
@@ -206,7 +211,7 @@ private fun PaEHubTop(
   val signedIn = when (balance) {
     PaEBalance.Guest -> false
     PaEBalance.Loading -> null
-    is PaEBalance.Loaded, PaEBalance.Failed -> true
+    is PaEBalance.Loaded, PaEBalance.Failed, is PaEBalance.Refused -> true
   }
   // Once per visit, once sign-in is known: not again when the balance reloads (Retry, a sign-in),
   // nor after a rotation.
@@ -256,6 +261,19 @@ private fun PaEHubTop(
           navigate(buildPlayAndEarnRewardSignInRoute(PaESignInSource.HUB))
         },
         onHistoryClick = onHistoryClick,
+        // AND-1026: a refused balance's own buttons.
+        tryAgain = balanceActions.tryAgainState,
+        onBlockedAction = { code, action ->
+          when (action) {
+            PaEBlockedAction.TRY_AGAIN -> balanceActions.tryAgainVpn()
+            PaEBlockedAction.UPDATE -> {
+              balanceActions.clicked(code, action)
+              updateApp()
+            }
+
+            else -> balanceActions.clicked(code, action)
+          }
+        },
       )
     }
   }

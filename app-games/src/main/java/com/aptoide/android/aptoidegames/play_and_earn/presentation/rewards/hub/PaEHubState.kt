@@ -1,7 +1,12 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
@@ -41,6 +46,9 @@ sealed interface PaEHubCard {
 
   /** "Balance not available", with Retry. */
   data object BalanceFailed : PaEHubCard
+
+  /** The balance refused for [code]: that refusal's message (AND-1026, [paEHubBalanceMessage]). */
+  data class BalanceRefused(val code: PaERefusalCode) : PaEHubCard
 
   /**
    * @param headline the balance: money, or units when there is no rate or the numbers disagree.
@@ -92,6 +100,11 @@ fun paEHubCard(
 
     PaEBalance.Loading -> return PaEHubCard.BalanceLoading
     PaEBalance.Failed -> return PaEHubCard.BalanceFailed
+    is PaEBalance.Refused -> return if (balance.code in HUB_BALANCE_REFUSALS) {
+      PaEHubCard.BalanceRefused(balance.code)
+    } else {
+      PaEHubCard.BalanceFailed
+    }
     is PaEBalance.Loaded -> balance.units
   }
 
@@ -143,5 +156,30 @@ sealed interface PaEChip {
 fun paEChip(balance: PaEBalance): PaEChip? = when (balance) {
   PaEBalance.Guest -> PaEChip.Guest
   is PaEBalance.Loaded -> PaEChip.Balance(balance.units)
-  PaEBalance.Loading, PaEBalance.Failed -> null
+  PaEBalance.Loading, PaEBalance.Failed, is PaEBalance.Refused -> null
 }
+
+/**
+ * The refusals the hub's balance card explains (AND-1026): the others (the redeem limits, the
+ * bonus limits) say nothing about the balance, and keep "Balance not available" with Try again.
+ */
+private val HUB_BALANCE_REFUSALS = setOf(
+  PaERefusalCode.VPN_NOT_ALLOWED,
+  PaERefusalCode.REGION_NOT_SUPPORTED,
+  PaERefusalCode.DEVICE_NOT_SUPPORTED,
+  PaERefusalCode.UPDATE_REQUIRED,
+  PaERefusalCode.ACCOUNT_RESTRICTED,
+)
+
+/**
+ * What the balance card says when refused (AND-1026): the game Rewards tab's message, as on
+ * Redeem; the VPN's with its Try again. No "See other games" or "Keep earning" button: the hub
+ * is where those lead, and its games are right below the card.
+ */
+fun paEHubBalanceMessage(code: PaERefusalCode): PaEBlockedMessage =
+  PaERefusal(code).toMessage().let { message ->
+    when (message.action) {
+      PaEBlockedAction.OTHER_GAMES, PaEBlockedAction.KEEP_EARNING -> message.copy(action = null)
+      else -> message
+    }
+  }

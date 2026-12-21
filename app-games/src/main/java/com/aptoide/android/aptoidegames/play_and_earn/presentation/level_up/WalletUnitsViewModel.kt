@@ -8,11 +8,20 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewModelScope
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import cm.aptoide.pt.wallet.wallet_info.data.WalletInfoRepository
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
+import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedRetryResult
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgain
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.paeBalanceRefusalCode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,11 +45,29 @@ import kotlin.random.Random
 import kotlin.random.nextLong
 
 @HiltViewModel
-class WalletUnitsViewModel @Inject constructor(
+class WalletUnitsViewModel internal constructor(
   private val walletInfoRepository: WalletInfoRepository,
   walletCoreDataSource: WalletCoreDataSource,
   walletUnitsRefresher: WalletUnitsRefresher,
+  private val vpnCheck: PaEVpnCheck,
+  private val blockedClicked: (PaEBlockedSurface, String?, PaEBlockedAction) -> Unit,
+  blockedRetryEnded: (PaEBlockedSurface, String?, PaEBlockedRetryResult) -> Unit,
 ) : ViewModel() {
+
+  @Inject constructor(
+    walletInfoRepository: WalletInfoRepository,
+    walletCoreDataSource: WalletCoreDataSource,
+    walletUnitsRefresher: WalletUnitsRefresher,
+    vpnCheck: PaEVpnCheck,
+    analytics: PaEAnalytics,
+  ) : this(
+    walletInfoRepository = walletInfoRepository,
+    walletCoreDataSource = walletCoreDataSource,
+    walletUnitsRefresher = walletUnitsRefresher,
+    vpnCheck = vpnCheck,
+    blockedClicked = analytics::sendPaEBlockedActionClick,
+    blockedRetryEnded = analytics::sendPaEBlockedRetryResult,
+  )
 
   private companion object {
     // After an invalidate the backend balance can lag (redeems take ~1-2s). Poll at these offsets
@@ -90,7 +117,8 @@ class WalletUnitsViewModel @Inject constructor(
         }.catch { e ->
           if (e is CancellationException) throw e
           Timber.w(e)
-          emit(PaEBalance.Failed)
+          // AND-1026: a refusal says why, a VPN included, instead of "Balance not available".
+          emit(e.paeBalanceRefusalCode(vpnCheck)?.let(PaEBalance::Refused) ?: PaEBalance.Failed)
         }
       }
     }
@@ -98,7 +126,7 @@ class WalletUnitsViewModel @Inject constructor(
       when (it) {
         is PaEBalance.Loaded -> lastBalance = it.units
         PaEBalance.Guest -> lastBalance = null
-        PaEBalance.Loading, PaEBalance.Failed -> Unit
+        PaEBalance.Loading, PaEBalance.Failed, is PaEBalance.Refused -> Unit
       }
     }
     .stateIn(
@@ -119,6 +147,25 @@ class WalletUnitsViewModel @Inject constructor(
   /** Asks the balance again, e.g. from the hub's "Balance not available" card. */
   fun retry() = retries.update { it + 1 }
 
+  // AND-1026: the hub's balance refused for a VPN offers Try again, which checks the phone first.
+  private val tryAgain = PaETryAgain(
+    scope = viewModelScope,
+    vpnCheck = vpnCheck,
+    surface = PaEBlockedSurface.HUB_BALANCE,
+    clicked = blockedClicked,
+    ended = blockedRetryEnded,
+  )
+
+  /** The VPN card's Try again check. */
+  val tryAgainState: StateFlow<PaETryAgainState> = tryAgain.state
+
+  /** Try again on the VPN card: the balance is asked again once the phone reports no VPN. */
+  fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { retry() }
+
+  /** A tap on a refused balance card's other button (AND-1026), told as it happens. */
+  fun blockedActionClicked(code: PaERefusalCode, action: PaEBlockedAction) =
+    blockedClicked(PaEBlockedSurface.HUB_BALANCE, code.name, action)
+
   // Polls the balance at REFRESH_OFFSETS_MS (from the action), returning as soon as it differs from
   // the value we're showing, or after the final offset. Offsets are absolute, not cumulative.
   private suspend fun pollUpdatedUnits(walletAddress: String): Long {
@@ -134,6 +181,28 @@ class WalletUnitsViewModel @Inject constructor(
     return walletInfoRepository.getWalletInfo(walletAddress).unitsBalance
   }
 }
+
+/**
+ * The hub balance card's buttons when refused (AND-1026): the VPN's Try again, and the tap on
+ * any other button, told to the analytics.
+ */
+class PaEBalanceActions(
+  val tryAgainState: PaETryAgainState,
+  val tryAgainVpn: () -> Unit,
+  val clicked: (PaERefusalCode, PaEBlockedAction) -> Unit,
+)
+
+@Composable
+fun rememberPaEBalanceActions(): PaEBalanceActions = runPreviewable(
+  preview = { PaEBalanceActions(PaETryAgainState(), {}, { _, _ -> }) },
+  real = {
+    val vm = hiltViewModel<WalletUnitsViewModel>(
+      viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner
+    )
+    val state by vm.tryAgainState.collectAsState()
+    PaEBalanceActions(state, vm::tryAgainVpn, vm::blockedActionClicked)
+  }
+)
 
 /**
  * The balance as the hub reads it (AND-1011), from the Activity's [WalletUnitsViewModel]: the

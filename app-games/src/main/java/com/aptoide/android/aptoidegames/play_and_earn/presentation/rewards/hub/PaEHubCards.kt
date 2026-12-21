@@ -25,11 +25,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.os.ConfigurationCompat
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.design_system.SecondaryOutlinedButton
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEProgressIndicator
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.formatLimitEnd
@@ -80,6 +84,8 @@ internal fun PaEHubCardFrame(
  * @param onRedeemClick told whether the button could be pressed, and what held it.
  * @param onHistoryClick the balance card's History button (AND-1012); null hides it (the switch
  * `pae_history_enabled` is off).
+ * @param onBlockedAction a refused balance's button (AND-1026): Try again for a VPN, Update.
+ * @param tryAgain the VPN's Try again check.
  */
 @Composable
 fun PaEHubCardView(
@@ -90,6 +96,8 @@ fun PaEHubCardView(
   onSignInClick: () -> Unit,
   modifier: Modifier = Modifier,
   onHistoryClick: (() -> Unit)? = null,
+  onBlockedAction: (PaERefusalCode, PaEBlockedAction) -> Unit = { _, _ -> },
+  tryAgain: PaETryAgainState? = null,
 ) {
   when (card) {
     is PaEHubCard.Guest -> PaESignInCardView(card, onSignInClick, modifier)
@@ -114,6 +122,16 @@ fun PaEHubCardView(
         onClick = onRetry,
         modifier = Modifier.fillMaxWidth(),
         title = stringResource(R.string.play_and_earn_blocked_try_again_button),
+      )
+    }
+
+    // The units are not known: the line says they are safe without a number.
+    is PaEHubCard.BalanceRefused -> PaEHubCardFrame(modifier) {
+      PaEBlockedView(
+        message = paEHubBalanceMessage(card.code),
+        units = null,
+        tryAgain = tryAgain,
+        onAction = { onBlockedAction(card.code, it) },
       )
     }
 

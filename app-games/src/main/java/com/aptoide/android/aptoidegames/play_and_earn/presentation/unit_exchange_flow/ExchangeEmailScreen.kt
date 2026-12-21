@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.extensions.toAnnotatedString
@@ -49,6 +50,7 @@ import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.drawables.banners.getChessPatternBanner
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.home.rememberRewardsDestination
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedBox
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedLayout
@@ -56,6 +58,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBl
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaETryAgainState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.paeUnitsSafeText
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.rememberPaEUpdateApp
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaELargeTextButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.restricted.PaERestrictedGate
@@ -105,6 +108,7 @@ fun exchangeEmailScreen(
 
     val userInfo = rememberUserInfo()
     val rewardsDestination = rememberRewardsDestination()
+    val updateApp = rememberPaEUpdateApp(navigate)
 
     val viewModel = hiltViewModel<ExchangeByEmailViewModel>()
     val uiState by viewModel.uiState.collectAsState()
@@ -146,6 +150,14 @@ fun exchangeEmailScreen(
         viewModel.keepEarningClicked(kind)
         navigate(rewardsDestination)
       },
+      // AND-1026: a final refusal's button, told with its code.
+      onRefusedAction = { action ->
+        viewModel.blockedActionClicked(ExchangeErrorKind.Refused, action)
+        when (action) {
+          PaEBlockedAction.UPDATE -> updateApp()
+          else -> navigate(rewardsDestination)
+        }
+      },
       // AND-1025: the redeem shows as "Being checked" there.
       onSeeHistory = if (rememberPaEHistoryEnabled()) {
         {
@@ -175,6 +187,7 @@ fun ExchangeEmailScreen(
   onTryAgainVpn: () -> Unit = onRetry,
   onLimitKeepEarning: (ExchangeErrorKind) -> Unit = { onKeepEarning() },
   onSeeHistory: (() -> Unit)? = null,
+  onRefusedAction: (PaEBlockedAction) -> Unit = { onKeepEarning() },
 ) {
   ExchangeFlowBackground {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -189,6 +202,7 @@ fun ExchangeEmailScreen(
         is ExchangeEmailUiState.Error -> ExchangeErrorView(
           kind = uiState.kind,
           retryAt = uiState.retryAt,
+          code = uiState.code,
           onRetry = onRetry,
           onWaitOver = onWaitOver,
           onKeepEarning = onKeepEarning,
@@ -197,6 +211,7 @@ fun ExchangeEmailScreen(
           onTryAgainVpn = onTryAgainVpn,
           onLimitKeepEarning = onLimitKeepEarning,
           onSeeHistory = onSeeHistory,
+          onRefusedAction = onRefusedAction,
           modifier = Modifier.weight(1f),
         )
 
@@ -228,11 +243,13 @@ fun ExchangeEmailScreen(
  * are safe and offer Keep earning; the VPN is the Rewards tab's message, whose Try again checks
  * the phone before sending the redeem again. AND-1025: a redeem being checked offers Keep
  * earning and, with History on, the history; a restricted account is the full hold screen.
+ * AND-1026: the region, the phone, an old app and other final refusals say their reason.
  */
 @Composable
 private fun ExchangeErrorView(
   kind: ExchangeErrorKind,
   retryAt: Instant?,
+  code: PaERefusalCode?,
   onRetry: () -> Unit,
   onWaitOver: () -> Unit,
   onKeepEarning: () -> Unit,
@@ -241,6 +258,7 @@ private fun ExchangeErrorView(
   onTryAgainVpn: () -> Unit,
   onLimitKeepEarning: (ExchangeErrorKind) -> Unit,
   onSeeHistory: (() -> Unit)?,
+  onRefusedAction: (PaEBlockedAction) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val onRetryClick = onRetry.takeIf { kind.canRetry }
@@ -300,6 +318,14 @@ private fun ExchangeErrorView(
     ExchangeErrorKind.Restricted -> PaERestrictedHold(
       units = units,
       info = rememberPaERestrictionInfo(),
+      modifier = modifier.verticalScroll(rememberScrollState()),
+    )
+
+    // AND-1026: the refusal's own reason and action, never a Retry that cannot help.
+    ExchangeErrorKind.Refused -> PaEBlockedView(
+      message = exchangeRefusedMessage(code),
+      units = units,
+      onAction = onRefusedAction,
       modifier = modifier.verticalScroll(rememberScrollState()),
     )
 

@@ -13,6 +13,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnNotEligibleInfoRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 
@@ -30,11 +31,16 @@ fun paeNotEligibleText(reason: String?): Int = when (reason) {
   else -> R.string.play_and_earn_not_eligible_rejected_body
 }
 
+/**
+ * AND-1026: an install the game did not accept for no reason the user can read links to the
+ * screen that explains why installs are not accepted; a prior install already says why.
+ */
 fun paeNotEligibleMessage(reason: String?) = PaEBlockedMessage(
   title = R.string.play_and_earn_refused_title,
   body = paeNotEligibleText(reason),
   unitsSafe = true,
   action = PaEBlockedAction.OTHER_GAMES,
+  link = PaEBlockedAction.WHY.takeIf { reason != REASON_PRIOR_INSTALL },
 )
 
 /**
@@ -68,7 +74,10 @@ fun PaENotEligibleView(
     modifier = modifier,
     onAction = { action ->
       paeAnalytics.sendPaEBlockedActionClick(PaEBlockedSurface.REWARDS_TAB, null, action)
-      navigate(rewardsDestination)
+      when (action) {
+        PaEBlockedAction.WHY -> navigate(playAndEarnNotEligibleInfoRoute)
+        else -> navigate(rewardsDestination)
+      }
     },
   )
 }

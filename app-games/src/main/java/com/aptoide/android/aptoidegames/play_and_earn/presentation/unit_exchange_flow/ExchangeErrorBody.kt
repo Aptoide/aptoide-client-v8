@@ -1,7 +1,11 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow
 
 import androidx.annotation.StringRes
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.toMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import java.time.Instant
 import java.time.ZoneId
@@ -56,8 +60,35 @@ fun exchangeLimitBody(
     ExchangeErrorKind.Generic,
     ExchangeErrorKind.BeingChecked,
     ExchangeErrorKind.Restricted,
-    ExchangeErrorKind.Vpn -> null
+    ExchangeErrorKind.Vpn,
+    ExchangeErrorKind.Refused -> null
   }
+}
+
+/**
+ * What a redeem refused for good says (AND-1026), never Retry, which could not change it. The
+ * phone and an old app are the game Rewards tab's messages ([toMessage]), with their actions.
+ * The region speaks of redeeming, not of a game, and offers Keep earning: other games would not
+ * make redeeming available. A limit of another kind, or no code, says the redeem could not go
+ * through.
+ */
+fun exchangeRefusedMessage(code: PaERefusalCode?): PaEBlockedMessage = when (code) {
+  PaERefusalCode.DEVICE_NOT_SUPPORTED,
+  PaERefusalCode.UPDATE_REQUIRED -> PaERefusal(code).toMessage()
+
+  PaERefusalCode.REGION_NOT_SUPPORTED -> PaEBlockedMessage(
+    title = R.string.play_and_earn_refused_title,
+    body = R.string.play_and_earn_exchange_error_region_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.KEEP_EARNING,
+  )
+
+  else -> PaEBlockedMessage(
+    title = R.string.play_and_earn_refused_title,
+    body = R.string.play_and_earn_exchange_error_refused_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.KEEP_EARNING,
+  )
 }
 
 /**
@@ -94,6 +125,7 @@ fun exchangeFixedErrorText(kind: ExchangeErrorKind): ExchangeErrorText? = when (
   ExchangeErrorKind.BeingChecked -> ExchangeErrorText.BeingChecked
   ExchangeErrorKind.Vpn -> ExchangeErrorText.Vpn
   ExchangeErrorKind.Restricted,
+  ExchangeErrorKind.Refused,
   ExchangeErrorKind.Generic,
   ExchangeErrorKind.Limit,
   ExchangeErrorKind.FirstRedeemWait,

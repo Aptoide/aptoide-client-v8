@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">تلاش مجدد</string>
   <string name="play_and_earn_blocked_other_games_button">دیدن بازی‌های دیگر</string>
   <string name="play_and_earn_blocked_update_button">به‌روزرسانی</string>
+  <string name="play_and_earn_blocked_why_link">چرا؟</string>
   <string name="play_and_earn_hold_title">پاداش‌های شما در حالت تعلیق است</string>
   <string name="play_and_earn_hold_generic_body">حساب شما توسط بررسی‌های امنیتی ما محدود شده است.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">بیش از یک حساب در این تلفن شناسایی شد. Play &amp; Earn برای هر تلفن فقط یک حساب مجاز می‌داند.</string>
@@ -783,6 +784,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">در حال بررسی دریافت شما هستیم</string>
   <string name="play_and_earn_exchange_error_being_checked_body">دوباره امتحان نکنید. اگر پاداش شما نرسید، از بخش تنظیمات با پشتیبانی تماس بگیرید.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">واحدهای این دریافت تا پایان بررسی نگه داشته می‌شوند.</string>
+  <string name="play_and_earn_exchange_error_region_body">دریافت هنوز در کشور شما در دسترس نیست.</string>
+  <string name="play_and_earn_exchange_error_refused_body">این دریافت انجام نشد.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">از %1$s می‌توانید دوباره دریافت کنید.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">تلاش‌های بیش از حد. پس از %1$s دوباره امتحان کنید.</string>
   <string name="play_and_earn_exchange_first_redeem_title">پاداش شما به‌زودی باز می‌شود</string>

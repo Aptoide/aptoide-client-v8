@@ -460,6 +460,7 @@
   <string name="play_and_earn_blocked_try_again_button">Réessayer</string>
   <string name="play_and_earn_blocked_other_games_button">Voir d\'autres jeux</string>
   <string name="play_and_earn_blocked_update_button">Mettre à jour</string>
+  <string name="play_and_earn_blocked_why_link">Pourquoi ?</string>
   <string name="play_and_earn_hold_title">Vos récompenses sont suspendues</string>
   <string name="play_and_earn_hold_generic_body">Votre compte a été restreint par nos contrôles de sécurité.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Plus d\'un compte a été détecté sur ce téléphone. Play &amp; Earn autorise un seul compte par téléphone.</string>
@@ -786,6 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Nous vérifions votre échange</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Ne réessayez pas. Si votre récompense n\'arrive pas, contactez Assistance dans Paramètres.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Les unités de cet échange sont bloquées jusqu\'à la fin de la vérification.</string>
+  <string name="play_and_earn_exchange_error_region_body">L\'échange n\'est pas encore disponible dans votre pays.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Cet échange n\'a pas pu aboutir.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Vous pourrez échanger à nouveau le %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Trop de tentatives. Réessayez après %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Votre récompense sera bientôt disponible</string>

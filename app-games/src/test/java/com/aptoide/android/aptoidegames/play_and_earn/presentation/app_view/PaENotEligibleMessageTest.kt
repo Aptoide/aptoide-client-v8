@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -32,5 +33,19 @@ internal class PaENotEligibleMessageTest {
 
     m Then "it is the general text"
     assertEquals(R.string.play_and_earn_not_eligible_rejected_body, text)
+  }
+
+  @Test
+  fun `An install the game did not accept links to why, a prior install does not`() = scenario {
+    m Given "an install rejected for no known reason, and one rejected as a prior install"
+    m When "their messages are made"
+    val rejected = paeNotEligibleMessage("rejected_fraud")
+    val prior = paeNotEligibleMessage("prior_install")
+
+    m Then "only the unexplained one has the Why? link, both keep See other games (AND-1026)"
+    assertEquals(PaEBlockedAction.WHY, rejected.link)
+    assertEquals(null, prior.link)
+    assertEquals(PaEBlockedAction.OTHER_GAMES, rejected.action)
+    assertEquals(PaEBlockedAction.OTHER_GAMES, prior.action)
   }
 }

@@ -442,6 +442,7 @@
   <string name="play_and_earn_blocked_try_again_button">ลองอีกครั้ง</string>
   <string name="play_and_earn_blocked_other_games_button">ดูเกมอื่น</string>
   <string name="play_and_earn_blocked_update_button">อัปเดตเลย</string>
+  <string name="play_and_earn_blocked_why_link">ทำไม</string>
   <string name="play_and_earn_hold_title">รางวัลของคุณถูกระงับไว้</string>
   <string name="play_and_earn_hold_generic_body">บัญชีของคุณถูกจำกัดโดยการตรวจสอบความปลอดภัยของเรา</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">ตรวจพบบัญชีมากกว่าหนึ่งบัญชีในโทรศัพท์เครื่องนี้ Play &amp; Earn อนุญาตหนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
@@ -755,6 +756,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">เรากำลังตรวจสอบการแลกของคุณ</string>
   <string name="play_and_earn_exchange_error_being_checked_body">ไม่ต้องลองอีกครั้ง หากไม่ได้รับรางวัล ให้ติดต่อเราที่ การตั้งค่า &gt; สนับสนุน</string>
   <string name="play_and_earn_exchange_error_being_checked_units">หน่วยของการแลกนี้ถูกพักไว้จนกว่าการตรวจสอบจะเสร็จสิ้น</string>
+  <string name="play_and_earn_exchange_error_region_body">การแลกยังไม่พร้อมให้บริการในประเทศของคุณ</string>
+  <string name="play_and_earn_exchange_error_refused_body">การแลกนี้ไม่สำเร็จ</string>
   <string name="play_and_earn_exchange_error_limit_body_until">คุณจะแลกได้อีกครั้งในวันที่ %1$s</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ลองหลายครั้งเกินไป ลองอีกครั้งหลัง %1$s</string>
   <string name="play_and_earn_exchange_first_redeem_title">รางวัลของคุณจะปลดล็อกเร็วๆ นี้</string>
