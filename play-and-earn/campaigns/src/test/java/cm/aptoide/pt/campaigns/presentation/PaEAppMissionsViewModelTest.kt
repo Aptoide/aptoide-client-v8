@@ -13,6 +13,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -51,8 +52,10 @@ internal class PaEAppMissionsViewModelTest {
 
     override suspend fun getEventMissions(): Result<List<PaEMission>> = Result.success(emptyList())
 
-    override fun observeCampaignMissions(packageName: String): Flow<Result<PaEMissions>> =
-      flowOf(Result.success(first))
+    /** What the next observation answers; the first by default. */
+    var observed: Flow<Result<PaEMissions>> = flowOf(Result.success(first))
+
+    override fun observeCampaignMissions(packageName: String): Flow<Result<PaEMissions>> = observed
 
     override suspend fun getCachedMissions(packageName: String): PaEMissions? = null
 
@@ -116,5 +119,88 @@ internal class PaEAppMissionsViewModelTest {
 
     m Then "it asks the backend again"
     assertEquals(2, repository.fetches)
+  }
+
+  // AND-1013 (C9): the tab is never a blank area; each failure has a Retry that leaves it.
+
+  @Test
+  fun `The tab loads, then shows the missions`() = coScenario {
+    m Given "the missions request still running"
+    val repository = FakeRepository(missions(PaEAttributionStatus.ACTIVE))
+    val answer = CompletableDeferred<Result<PaEMissions>>()
+    repository.observed = flow { emit(answer.await()) }
+
+    m When "the tab opens"
+    val viewModel = PaEAppMissionsViewModel("com.game", repository)
+
+    m Then "the tab is loading"
+    assertEquals(PaEMissionsUiState.Loading, viewModel.uiState.value)
+
+    m And "the missions are shown once they arrive"
+    answer.complete(Result.success(missions(PaEAttributionStatus.ACTIVE)))
+    assertTrue(viewModel.uiState.value is PaEMissionsUiState.Idle)
+  }
+
+  @Test
+  fun `A request failing for lack of network, with no cache, is no connection`() =
+    assertTabShows(IOException("offline"), PaEMissionsUiState.NoConnection)
+
+  @Test
+  fun `A request failing otherwise, with no cache, is an error`() =
+    assertTabShows(IllegalStateException(), PaEMissionsUiState.Error)
+
+  @Test
+  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"))
+
+  @Test
+  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException())
+
+  @Test
+  fun `A failed reload keeps the missions shown`() = coScenario {
+    m Given "a tab showing missions"
+    val repository = FakeRepository(missions(PaEAttributionStatus.ACTIVE))
+    val viewModel = PaEAppMissionsViewModel("com.game", repository)
+
+    m When "a reload on resume fails"
+    repository.observed = flowOf(Result.failure(IOException("offline")))
+    viewModel.reload()
+
+    m Then "the missions stay"
+    assertTrue(viewModel.uiState.value is PaEMissionsUiState.Idle)
+  }
+
+  private fun failingRepository(failure: Throwable) =
+    FakeRepository(missions(PaEAttributionStatus.ACTIVE)).apply {
+      observed = flowOf(Result.failure(failure))
+    }
+
+  private fun assertTabShows(failure: Throwable, expected: PaEMissionsUiState) = coScenario {
+    m Given "the missions request failing with $failure and nothing cached"
+    val repository = failingRepository(failure)
+
+    m When "the tab opens"
+    val viewModel = PaEAppMissionsViewModel("com.game", repository)
+
+    m Then "the tab shows $expected"
+    assertEquals(expected, viewModel.uiState.value)
+  }
+
+  private fun assertRetryLoads(failure: Throwable) = coScenario {
+    m Given "a tab that failed with $failure"
+    val repository = failingRepository(failure)
+    val viewModel = PaEAppMissionsViewModel("com.game", repository)
+    assertTrue(viewModel.uiState.value !is PaEMissionsUiState.Idle)
+
+    m When "Retry is tapped while the backend has not answered yet"
+    val answer = CompletableDeferred<Result<PaEMissions>>()
+    repository.observed = flow { emit(answer.await()) }
+    viewModel.reload()
+
+    m Then "the tab is loading"
+    assertEquals(PaEMissionsUiState.Loading, viewModel.uiState.value)
+
+    m And "the missions are shown once they arrive"
+    answer.complete(Result.success(missions(PaEAttributionStatus.ACTIVE)))
+    assertTrue(viewModel.uiState.value is PaEMissionsUiState.Idle)
   }
 }
