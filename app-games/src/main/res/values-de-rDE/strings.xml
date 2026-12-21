@@ -595,6 +595,10 @@
   <string name="play_and_earn_hub_how_swap">Tausche %1$s gegen einen %2$s-Code ein</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Tausche %1$s gegen einen Robux- oder Free-Fire-Code ein</string>
   <string name="play_and_earn_hub_earn_more_title">Mehr verdienen</string>
+  <string name="play_and_earn_hub_empty_title">Gerade keine Spiele</string>
+  <string name="play_and_earn_hub_empty_body">Neue Spiele zum Spielen und Verdienen sind unterwegs. Schau bald wieder vorbei.</string>
+  <string name="play_and_earn_missions_empty_title">Gerade keine Missionen</string>
+  <string name="play_and_earn_missions_empty_body">Schau bald wieder vorbei.</string>
   <string name="play_and_earn_chip_earn">Verdienen</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EINHEIT</item>

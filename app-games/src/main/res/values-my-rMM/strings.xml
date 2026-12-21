@@ -575,6 +575,10 @@
   <string name="play_and_earn_hub_how_swap">%1$s ကို %2$s တန် ကုဒ်နှင့် လဲလှယ်ပါ</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s ကို Robux သို့မဟုတ် Free Fire ကုဒ်နှင့် လဲလှယ်ပါ</string>
   <string name="play_and_earn_hub_earn_more_title">ပိုမိုရယူပါ</string>
+  <string name="play_and_earn_hub_empty_title">ယခု ဂိမ်းမရှိသေးပါ</string>
+  <string name="play_and_earn_hub_empty_body">ကစားပြီး ရယူနိုင်မည့် ဂိမ်းအသစ်များ လာနေပါပြီ။ မကြာမီ ပြန်စစ်ကြည့်ပါ။</string>
+  <string name="play_and_earn_missions_empty_title">No missions right now</string>
+  <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">ရယူပါ</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d ယူနစ်</item>

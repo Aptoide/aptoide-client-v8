@@ -679,6 +679,10 @@
   <string name="play_and_earn_hub_how_swap">Swap %1$s for a %2$s code</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Swap %1$s for a Robux or Free Fire code</string>
   <string name="play_and_earn_hub_earn_more_title">Earn more</string>
+  <string name="play_and_earn_hub_empty_title">No games right now</string>
+  <string name="play_and_earn_hub_empty_body">New games to play and earn are on the way. Check back soon.</string>
+  <string name="play_and_earn_missions_empty_title">No missions right now</string>
+  <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">Earn</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d UNIT</item>

@@ -615,6 +615,10 @@
   <string name="play_and_earn_hub_how_swap">Zamenite %1$s za kod od %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Zamenite %1$s za Robux ili Free Fire kod</string>
   <string name="play_and_earn_hub_earn_more_title">Zaradite više</string>
+  <string name="play_and_earn_hub_empty_title">Trenutno nema igara</string>
+  <string name="play_and_earn_hub_empty_body">Nove igre za igranje i zaradu stižu uskoro. Proverite ponovo uskoro.</string>
+  <string name="play_and_earn_missions_empty_title">No missions right now</string>
+  <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">Zaradite</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d JEDINICA</item>

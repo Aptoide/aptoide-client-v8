@@ -598,6 +598,10 @@
   <string name="play_and_earn_hub_how_swap">Troque %1$s por um código de %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Troque %1$s por um código Robux ou Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Ganhe mais</string>
+  <string name="play_and_earn_hub_empty_title">Sem jogos de momento</string>
+  <string name="play_and_earn_hub_empty_body">Novos jogos para jogar e ganhar estão a caminho. Volta em breve.</string>
+  <string name="play_and_earn_missions_empty_title">Sem missões de momento</string>
+  <string name="play_and_earn_missions_empty_body">Volta em breve.</string>
   <string name="play_and_earn_chip_earn">Ganhe</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d UNIDADE</item>

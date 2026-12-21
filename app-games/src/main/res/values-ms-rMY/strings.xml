@@ -576,6 +576,10 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_hub_how_swap">Tukar %1$s dengan kod bernilai %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Tukar %1$s dengan kod Robux atau Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Peroleh lebih banyak</string>
+  <string name="play_and_earn_hub_empty_title">Tiada permainan buat masa ini</string>
+  <string name="play_and_earn_hub_empty_body">Permainan baharu untuk dimainkan dan diperoleh akan tiba. Semak semula nanti.</string>
+  <string name="play_and_earn_missions_empty_title">No missions right now</string>
+  <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">Peroleh</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d UNIT</item>

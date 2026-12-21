@@ -45,6 +45,10 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListEmpty
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListError
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListLoading
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListNoConnection
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESectionHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaEDefaultAppItem
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.app_items.PaELargeAppItem
@@ -110,10 +114,7 @@ fun PlayAndEarnRewardsScreen(
   entry: PaEHubEntry = PaEHubEntry.NAV,
 ) {
   val scrollState = rememberScrollState()
-  val uiState = rememberPaEBundles()
-  val bundles = (uiState as? PaEBundlesUiState.Idle)?.bundles
-  val keepPlayingBundle = bundles?.keepPlaying?.takeIf { it.apps.isNotEmpty() }
-  val trendingBundle = bundles?.trending?.takeIf { it.apps.isNotEmpty() }
+  val (uiState, reload) = rememberPaEBundles()
 
   OverrideAnalyticsPlayAndEarn(
     navigate = navigate
@@ -132,17 +133,44 @@ fun PlayAndEarnRewardsScreen(
       )
       PaEHubTop(entry = entry, navigate = navigateTo)
 
-      keepPlayingBundle?.let {
-        PaEHorizontalBundleView(it, navigateTo)
+      PaEHubGames(uiState = uiState, reload = reload, navigate = navigateTo)
+    }
+  }
+}
+
+/**
+ * The hub's games: drawn under the cards above, which load and fail on their own. AND-1013: a
+ * spinner while loading, and a message with Retry when empty, offline or failing.
+ */
+@Composable
+private fun PaEHubGames(
+  uiState: PaEBundlesUiState,
+  reload: () -> Unit,
+  navigate: (String) -> Unit,
+) {
+  when (uiState) {
+    is PaEBundlesUiState.Idle -> {
+      uiState.bundles.keepPlaying?.takeIf { it.apps.isNotEmpty() }?.let {
+        PaEHorizontalBundleView(it, navigate)
       }
-      trendingBundle?.let {
+      uiState.bundles.trending?.takeIf { it.apps.isNotEmpty() }?.let {
         PaEVerticalBundleView(
           bundle = it,
-          navigate = navigateTo,
+          navigate = navigate,
           title = stringResource(R.string.play_and_earn_hub_earn_more_title),
         )
       }
     }
+
+    PaEBundlesUiState.Loading -> PaEListLoading()
+    PaEBundlesUiState.Empty -> PaEListEmpty(
+      title = stringResource(R.string.play_and_earn_hub_empty_title),
+      subtitle = stringResource(R.string.play_and_earn_hub_empty_body),
+      onRetry = reload,
+    )
+
+    PaEBundlesUiState.NoConnection -> PaEListNoConnection(onRetry = reload)
+    PaEBundlesUiState.Error -> PaEListError(onRetry = reload)
   }
 }
 

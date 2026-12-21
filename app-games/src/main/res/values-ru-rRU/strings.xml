@@ -637,6 +637,10 @@
   <string name="play_and_earn_hub_how_swap">Обменяйте %1$s на код на %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Обменяйте %1$s на код Robux или Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Заработать больше</string>
+  <string name="play_and_earn_hub_empty_title">Сейчас нет игр</string>
+  <string name="play_and_earn_hub_empty_body">Скоро появятся новые игры, в которых можно играть и зарабатывать. Загляните позже.</string>
+  <string name="play_and_earn_missions_empty_title">Сейчас нет миссий</string>
+  <string name="play_and_earn_missions_empty_body">Загляните позже.</string>
   <string name="play_and_earn_chip_earn">Заработать</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d ЕДИНИЦА</item>

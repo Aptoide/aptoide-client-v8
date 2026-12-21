@@ -595,6 +595,10 @@
   <string name="play_and_earn_hub_how_swap">Ανταλλάξτε %1$s με κωδικό %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Ανταλλάξτε %1$s με κωδικό Robux ή Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Κερδίστε περισσότερα</string>
+  <string name="play_and_earn_hub_empty_title">Δεν υπάρχουν παιχνίδια αυτή τη στιγμή</string>
+  <string name="play_and_earn_hub_empty_body">Νέα παιχνίδια για να παίξετε και να κερδίσετε έρχονται σύντομα. Ελέγξτε ξανά σύντομα.</string>
+  <string name="play_and_earn_missions_empty_title">Δεν υπάρχουν αποστολές αυτή τη στιγμή</string>
+  <string name="play_and_earn_missions_empty_body">Ελέγξτε ξανά σύντομα.</string>
   <string name="play_and_earn_chip_earn">Κερδίστε</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d ΜΟΝΑΔΑ</item>

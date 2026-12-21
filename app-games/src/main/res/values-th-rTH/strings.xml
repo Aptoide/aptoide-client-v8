@@ -574,6 +574,10 @@
   <string name="play_and_earn_hub_how_swap">แลก %1$s เป็นโค้ดมูลค่า %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">แลก %1$s เป็นโค้ด Robux หรือ Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">รับเพิ่ม</string>
+  <string name="play_and_earn_hub_empty_title">ยังไม่มีเกมในขณะนี้</string>
+  <string name="play_and_earn_hub_empty_body">เกมใหม่ให้เล่นและรับรางวัลกำลังจะมา กลับมาดูอีกครั้งเร็วๆ นี้</string>
+  <string name="play_and_earn_missions_empty_title">ยังไม่มีภารกิจในขณะนี้</string>
+  <string name="play_and_earn_missions_empty_body">กลับมาดูอีกครั้งเร็วๆ นี้</string>
   <string name="play_and_earn_chip_earn">รับ</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d หน่วย</item>

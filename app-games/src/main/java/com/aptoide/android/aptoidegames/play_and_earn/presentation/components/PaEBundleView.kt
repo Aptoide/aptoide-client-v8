@@ -34,7 +34,7 @@ fun PaEBundleView(
   navigate: (String) -> Unit,
   spaceBy: Int = 0,
 ) {
-  val bundle = rememberPaEBundles()
+  val bundle = rememberPaEBundles().first
     .let { it as? PaEBundlesUiState.Idle }
     ?.bundles?.trending
     ?.takeIf { it.apps.isNotEmpty() }

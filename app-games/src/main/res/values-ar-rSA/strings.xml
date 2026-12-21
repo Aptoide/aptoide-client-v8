@@ -679,6 +679,10 @@
   <string name="play_and_earn_hub_how_swap">استبدل %1$s برمز بقيمة %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">استبدل %1$s برمز Robux أو Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">اربح المزيد</string>
+  <string name="play_and_earn_hub_empty_title">لا توجد ألعاب حاليًا</string>
+  <string name="play_and_earn_hub_empty_body">ألعاب جديدة للعب والربح قادمة. عد لاحقًا.</string>
+  <string name="play_and_earn_missions_empty_title">لا توجد مهام حاليًا</string>
+  <string name="play_and_earn_missions_empty_body">عد لاحقًا.</string>
   <string name="play_and_earn_chip_earn">اربح</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="zero">+ %1$d وحدة</item>
