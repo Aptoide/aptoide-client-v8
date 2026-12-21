@@ -168,18 +168,37 @@ internal class PaEHubStateTest {
   }
 
   @Test
-  fun `Without a rate the card shows units only, and no money anywhere`() = scenario {
-    m Given "310 units and no rate"
+  fun `Without a rate progress is in units, and Redeem still names the reward in money`() =
+    scenario {
+      m Given "310 units and no rate"
 
-    m When "the card is made"
-    val card = card(rate = null) as PaEHubCard.Balance
+      m When "the card is made"
+      val card = card(rate = null) as PaEHubCard.Balance
 
-    m Then "it reads 310 of 500 units, 190 units to go, Redeem at 500 units"
-    assertEquals(PaEValue.Units(310L), card.headline)
-    assertEquals(PaEValue.Units(500L), card.target)
-    assertNull(card.unitsPerMoney)
-    assertEquals(PaEValue.Units(190L), card.toGo)
-    assertEquals(PaEValue.Units(500L), card.redeem.reward)
+      m Then "it reads 310 of 500 units, 190 units to go, Redeem at $5.00 (AND-1022)"
+      assertEquals(PaEValue.Units(310L), card.headline)
+      assertEquals(PaEValue.Units(500L), card.target)
+      assertNull(card.unitsPerMoney)
+      assertEquals(PaEValue.Units(190L), card.toGo)
+      assertEquals(PaERedeemLabel.REDEEM_AT, card.redeem.label)
+      assertEquals(money("5.00"), card.redeem.reward)
+    }
+
+  @Test
+  fun `Without a rate a configured reward still names Redeem`() = scenario {
+    m Given "no rate and a configured reward of $7.50, with enough units"
+
+    m When "the card is made for 600 units"
+    val card = card(
+      balance = PaEBalance.Loaded(600L),
+      rate = null,
+      reward = BigDecimal("7.50"),
+    ) as PaEHubCard.Balance
+
+    m Then "Redeem $7.50 is enabled: the reward never comes from the units"
+    assertTrue(card.redeem.enabled)
+    assertEquals(PaERedeemLabel.REDEEM, card.redeem.label)
+    assertEquals(money("7.50"), card.redeem.reward)
   }
 
   @Test

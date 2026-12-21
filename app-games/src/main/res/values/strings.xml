@@ -569,25 +569,21 @@
   <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
   <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
   <!-- AND-1005: the install stages that replace "Rewards paused" on a game's Rewards tab. %1$s is the game's name. -->
-  <string name="play_and_earn_stage_waiting_user_label">Waiting on you</string>
   <string name="play_and_earn_stage_waiting_user_title">Open %1$s to start</string>
   <string name="play_and_earn_stage_waiting_user_body">Open the game and pass its first screen. That is how %1$s confirms your install.</string>
   <string name="play_and_earn_stage_consent_note">Some games only confirm progress if you accept their data prompt.</string>
   <string name="play_and_earn_stage_open_button">Open %1$s</string>
-  <string name="play_and_earn_stage_waiting_game_label">Waiting on the game</string>
   <string name="play_and_earn_stage_waiting_game_title">Confirming your install</string>
   <string name="play_and_earn_stage_waiting_game_body">%1$s is confirming your install. This usually takes a few minutes. Keep playing: what you do still counts once it is confirmed.</string>
   <!-- %1$s is a time of day, such as 12:13. -->
   <string name="play_and_earn_stage_waiting_game_started">Started at %1$s</string>
   <string name="play_and_earn_stage_check_now_button">Check now</string>
   <string name="play_and_earn_stage_check_failed">Could not check right now. Try again in a moment.</string>
-  <string name="play_and_earn_stage_confirmed_label">Confirmed</string>
   <string name="play_and_earn_stage_confirmed_title">Install confirmed</string>
   <!-- %1$s is the title of the game's first open mission. -->
   <string name="play_and_earn_stage_confirmed_first_mission">Missions are live. Your first mission: %1$s.</string>
   <string name="play_and_earn_stage_confirmed_no_mission">Missions are live.</string>
   <string name="play_and_earn_stage_play_button">Play &amp; earn</string>
-  <string name="play_and_earn_stage_not_confirmed_label">Could not confirm</string>
   <string name="play_and_earn_stage_not_confirmed_title">%1$s did not confirm this install</string>
   <!-- %1$d is a number of hours (24 by default), %2$s the game's name. -->
   <plurals name="play_and_earn_stage_not_confirmed_body">
@@ -763,7 +759,7 @@
   <string name="play_and_earn_exchange_first_redeem_keep_earning_button">Keep earning</string>
   <string name="play_and_earn_install_limit_body">You\'ve reached today\'s Play &amp; Earn install limit. Your game will still download.</string>
   <string name="play_and_earn_install_limit_body_until">You\'ve reached today\'s Play &amp; Earn install limit. Your game will still download. The limit resets on %1$s.</string>
-  <string name="play_and_earn_exchange_success_email_sent">We\'ve sent your code to %1$s. Check your inbox within 24 hours.</string>
+  <string name="play_and_earn_exchange_success_email_sent">Your code will be sent to %1$s.</string>
   <string name="play_and_earn_exchange_earn_more_button">Earn More</string>
   <string name="play_and_earn_tap_to_collect">Tap to Collect</string>
   <string name="play_and_earn_earn_title">Earn %1$s</string>

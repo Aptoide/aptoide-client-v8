@@ -287,7 +287,6 @@ private fun PaEInstallStageResult.openedAtText(context: Context): String? =
 
 @Composable
 private fun WaitingOnUserCard(appName: String, onOpen: () -> Unit) = StageCard(
-  label = stageLabel(1, R.string.play_and_earn_stage_waiting_user_label),
   icon = { WarningIcon() },
   title = stringResource(R.string.play_and_earn_stage_waiting_user_title, appName),
 ) {
@@ -305,7 +304,6 @@ private fun WaitingOnGameCard(
   onCheck: () -> Unit,
   onLearnMore: () -> Unit,
 ) = StageCard(
-  label = stageLabel(2, R.string.play_and_earn_stage_waiting_game_label),
   icon = {
     CircularProgressIndicator(
       modifier = Modifier.size(20.dp),
@@ -345,7 +343,6 @@ private fun WaitingOnGameCard(
 
 @Composable
 private fun ConfirmedCard(firstMission: String?, onPlay: () -> Unit) = StageCard(
-  label = stageLabel(3, R.string.play_and_earn_stage_confirmed_label),
   icon = {
     Box(
       modifier = Modifier
@@ -381,7 +378,6 @@ private fun NotConfirmedCard(
   onOpen: () -> Unit,
   onOtherGames: () -> Unit,
 ) = StageCard(
-  label = stageLabel(4, R.string.play_and_earn_stage_not_confirmed_label),
   icon = { WarningIcon() },
   title = stringResource(R.string.play_and_earn_stage_not_confirmed_title, appName),
 ) {
@@ -420,7 +416,6 @@ private fun NotConfirmedCard(
 
 @Composable
 private fun AlreadyInstalledCard(appName: String, onOtherGames: () -> Unit) = StageCard(
-  label = null,
   icon = null,
   title = null,
 ) {
@@ -432,7 +427,6 @@ private fun AlreadyInstalledCard(appName: String, onOtherGames: () -> Unit) = St
 
 @Composable
 private fun StageCard(
-  label: String?,
   icon: (@Composable () -> Unit)?,
   title: String?,
   content: @Composable () -> Unit,
@@ -446,9 +440,6 @@ private fun StageCard(
       .padding(16.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
-    label?.let {
-      Text(text = it, style = AGTypography.InputsXS, color = Palette.GreyLight)
-    }
     if (title != null) {
       Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -461,10 +452,6 @@ private fun StageCard(
     content()
   }
 }
-
-@Composable
-private fun stageLabel(number: Int, label: Int): String =
-  "$number · ${stringResource(label).uppercase()}"
 
 @Composable
 private fun WarningIcon() {
