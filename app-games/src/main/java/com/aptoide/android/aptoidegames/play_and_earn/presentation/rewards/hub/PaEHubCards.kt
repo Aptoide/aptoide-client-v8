@@ -267,7 +267,7 @@ private fun PaEBalanceCardPreview() {
       progress = 0.62f,
       units = 310,
       unitsPerMoney = PaEUnitsPerMoney(100, "$1"),
-      toGo = PaEValue.Money(BigDecimal("1.90")),
+      toGo = PaEValue.Units(190L),
       firstRedeemAt = Instant.now().plusSeconds(86_400),
       redeem = PaERedeemButton(
         enabled = false,
