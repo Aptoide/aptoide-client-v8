@@ -442,6 +442,7 @@
   <string name="play_and_earn_blocked_try_again_button">ပြန်ကြိုးစားရန်</string>
   <string name="play_and_earn_blocked_other_games_button">အခြားဂိမ်းများ ကြည့်ရန်</string>
   <string name="play_and_earn_blocked_update_button">ယခု အပ်ဒိတ်လုပ်ရန်</string>
+  <string name="play_and_earn_blocked_why_link">ဘာကြောင့်လဲ</string>
   <string name="play_and_earn_hold_title">သင်၏ ဆုလာဘ်များကို ဆိုင်းငံ့ထားသည်</string>
   <string name="play_and_earn_hold_generic_body">ကျွန်ုပ်တို့၏ လုံခြုံရေးစစ်ဆေးမှုများက သင်၏အကောင့်ကို ကန့်သတ်ထားသည်။</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">ဤဖုန်းတွင် အကောင့်တစ်ခုထက်ပို၍ တွေ့ရှိသည်။ Play &amp; Earn သည် ဖုန်းတစ်လုံးလျှင် အကောင့်တစ်ခုသာ ခွင့်ပြုသည်။</string>
@@ -756,6 +757,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">သင့်လဲလှယ်မှုကို စစ်ဆေးနေပါသည်</string>
   <string name="play_and_earn_exchange_error_being_checked_body">ထပ်မကြိုးစားပါနှင့်။ သင့်ဆုလာဘ် မရောက်လာပါက ချိန်ညှိမှုများရှိ အကူအညီသို့ ဆက်သွယ်ပါ။</string>
   <string name="play_and_earn_exchange_error_being_checked_units">စစ်ဆေးမှု ပြီးဆုံးသည်အထိ ဤလဲလှယ်မှု၏ ယူနစ်များကို ထိန်းထားသည်။</string>
+  <string name="play_and_earn_exchange_error_region_body">သင့်နိုင်ငံတွင် လဲလှယ်မှု မရနိုင်သေးပါ။</string>
+  <string name="play_and_earn_exchange_error_refused_body">ဤလဲလှယ်မှုကို ပြီးမြောက်အောင် မလုပ်နိုင်ပါ။</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s တွင် ထပ်မံလဲယူနိုင်ပါမည်။</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">ကြိုးစားမှု များလွန်းပါသည်။ %1$s နောက်မှ ထပ်ကြိုးစားပါ။</string>
   <string name="play_and_earn_exchange_first_redeem_title">သင့်ဆုကို မကြာမီ လဲယူနိုင်ပါမည်</string>

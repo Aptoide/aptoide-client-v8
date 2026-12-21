@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">Δοκιμάστε ξανά</string>
   <string name="play_and_earn_blocked_other_games_button">Δείτε άλλα παιχνίδια</string>
   <string name="play_and_earn_blocked_update_button">Ενημέρωση τώρα</string>
+  <string name="play_and_earn_blocked_why_link">Γιατί;</string>
   <string name="play_and_earn_hold_title">Οι ανταμοιβές σας είναι σε αναμονή</string>
   <string name="play_and_earn_hold_generic_body">Ο λογαριασμός σας περιορίστηκε από τους ελέγχους ασφαλείας μας.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Εντοπίστηκαν περισσότεροι από ένας λογαριασμοί σε αυτό το τηλέφωνο. Το Play &amp; Earn επιτρέπει έναν λογαριασμό ανά τηλέφωνο.</string>
@@ -783,6 +784,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Ελέγχουμε την εξαργύρωσή σας</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Μην δοκιμάσετε ξανά. Αν η ανταμοιβή σας δεν φτάσει, επικοινωνήστε με την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Οι μονάδες αυτής της εξαργύρωσης δεσμεύονται μέχρι να ολοκληρωθεί ο έλεγχος.</string>
+  <string name="play_and_earn_exchange_error_region_body">Η εξαργύρωση δεν είναι ακόμα διαθέσιμη στη χώρα σας.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Αυτή η εξαργύρωση δεν ολοκληρώθηκε.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Μπορείτε να εξαργυρώσετε ξανά από %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Η ανταμοιβή σας ξεκλειδώνει σύντομα</string>

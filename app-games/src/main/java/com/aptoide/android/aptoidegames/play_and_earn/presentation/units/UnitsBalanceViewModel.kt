@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.reportUnlessPaERefusal
-import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
 import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
@@ -27,7 +26,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
 import javax.inject.Inject
 
 @HiltViewModel
@@ -104,18 +102,9 @@ class UnitsBalanceViewModel internal constructor(
     }
   }
 
-  /**
-   * Whether the balance was refused because of a VPN (AND-1007): the Play & Earn code says so,
-   * or the wallet service refused it (403, no code of ours) while the phone reports a VPN. That
-   * service answers a VPN with a plain 403; if the VPN was not the reason, Try again with it
-   * off asks again and shows the real error.
-   */
-  private suspend fun isVpnRefusal(error: Throwable): Boolean {
-    val refusal = error.toPaERefusal()
-    if (refusal != null) return refusal.code == PaERefusalCode.VPN_NOT_ALLOWED
-    val forbidden = (error as? HttpException)?.code() == 403
-    return forbidden && runCatching { vpnCheck.check() }.getOrNull() == PaEVpnCheckResult.STILL_ON
-  }
+  /** Whether the balance was refused because of a VPN (AND-1007, [paeBalanceRefusalCode]). */
+  private suspend fun isVpnRefusal(error: Throwable): Boolean =
+    error.paeBalanceRefusalCode(vpnCheck) == PaERefusalCode.VPN_NOT_ALLOWED
 
   /** Try again on a balance refused for a VPN: the balance is asked again once the VPN is off. */
   fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { reload() }

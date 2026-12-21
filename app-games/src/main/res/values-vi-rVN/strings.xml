@@ -442,6 +442,7 @@
   <string name="play_and_earn_blocked_try_again_button">Thử lại</string>
   <string name="play_and_earn_blocked_other_games_button">Xem trò chơi khác</string>
   <string name="play_and_earn_blocked_update_button">Cập nhật ngay</string>
+  <string name="play_and_earn_blocked_why_link">Tại sao?</string>
   <string name="play_and_earn_hold_title">Phần thưởng của bạn đang bị tạm giữ</string>
   <string name="play_and_earn_hold_generic_body">Tài khoản của bạn đã bị hạn chế bởi các bước kiểm tra bảo mật của chúng tôi.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Đã phát hiện nhiều hơn một tài khoản trên điện thoại này. Play &amp; Earn chỉ cho phép một tài khoản trên mỗi điện thoại.</string>
@@ -755,6 +756,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Chúng tôi đang kiểm tra yêu cầu đổi của bạn</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Đừng thử lại. Nếu không nhận được phần thưởng, hãy liên hệ Hỗ trợ trong Cài đặt.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Các đơn vị của yêu cầu đổi này được giữ lại cho đến khi kiểm tra xong.</string>
+  <string name="play_and_earn_exchange_error_region_body">Tính năng đổi thưởng chưa có ở quốc gia của bạn.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Không thể hoàn tất yêu cầu đổi này.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Bạn có thể đổi lại vào %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Quá nhiều lần thử. Hãy thử lại sau %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Phần thưởng của bạn sắp mở khóa</string>

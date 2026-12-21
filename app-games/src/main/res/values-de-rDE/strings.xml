@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">Erneut versuchen</string>
   <string name="play_and_earn_blocked_other_games_button">Andere Spiele ansehen</string>
   <string name="play_and_earn_blocked_update_button">Jetzt aktualisieren</string>
+  <string name="play_and_earn_blocked_why_link">Warum?</string>
   <string name="play_and_earn_hold_title">Deine Belohnungen sind ausgesetzt</string>
   <string name="play_and_earn_hold_generic_body">Dein Konto wurde durch unsere Sicherheitsprüfungen eingeschränkt.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Auf diesem Telefon wurde mehr als ein Konto erkannt. Play &amp; Earn erlaubt ein Konto pro Telefon.</string>
@@ -722,6 +723,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Wir prüfen deine Einlösung</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Versuch es nicht erneut. Falls deine Belohnung nicht ankommt, wende dich in den Einstellungen an Hilfe &amp; Unterstützung.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Die Einheiten dieser Einlösung bleiben bis zum Ende der Prüfung reserviert.</string>
+  <string name="play_and_earn_exchange_error_region_body">Einlösen ist in deinem Land noch nicht verfügbar.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Diese Einlösung konnte nicht abgeschlossen werden.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Du kannst ab %1$s wieder einlösen.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zu viele Versuche. Versuch es ab %1$s erneut.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Deine Belohnung ist bald verfügbar</string>

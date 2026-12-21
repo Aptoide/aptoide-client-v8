@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">Yritä uudelleen</string>
   <string name="play_and_earn_blocked_other_games_button">Katso muita pelejä</string>
   <string name="play_and_earn_blocked_update_button">Päivitä nyt</string>
+  <string name="play_and_earn_blocked_why_link">Miksi?</string>
   <string name="play_and_earn_hold_title">Palkkiosi on jäädytetty</string>
   <string name="play_and_earn_hold_generic_body">Tilisi on rajoitettu turvatarkistustemme vuoksi.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Tässä puhelimessa havaittiin useampi kuin yksi tili. Play &amp; Earn sallii yhden tilin puhelinta kohden.</string>
@@ -783,6 +784,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Tarkistamme lunastustasi</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Älä yritä uudelleen. Jos palkkiosi ei saavu, ota yhteyttä: Asetukset &gt; Tuki.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Tämän lunastuksen yksiköt pidätetään, kunnes tarkistus päättyy.</string>
+  <string name="play_and_earn_exchange_error_region_body">Lunastus ei ole vielä saatavilla maassasi.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Tätä lunastusta ei voitu suorittaa.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Voit lunastaa uudelleen %1$s alkaen.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Liian monta yritystä. Yritä uudelleen %1$s jälkeen.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Palkintosi avautuu pian</string>

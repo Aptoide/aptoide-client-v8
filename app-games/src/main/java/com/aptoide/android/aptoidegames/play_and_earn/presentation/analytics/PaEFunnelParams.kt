@@ -121,16 +121,20 @@ enum class PaEStateAction : PaEParamValue { OPEN, CHECK_NOW, PLAY, OTHER_GAMES }
 
 enum class PaEStateCheckResult : PaEParamValue { CONFIRMED, WAITING, NOT_ELIGIBLE, ERROR }
 
-/** The screens that can be blocked. */
-enum class PaEBlockedSurface : PaEParamValue { REWARDS_TAB, REDEEM, BONUS }
+/** The screens that can be blocked; HUB_BALANCE is the hub's balance card (AND-1026). */
+enum class PaEBlockedSurface : PaEParamValue { REWARDS_TAB, REDEEM, BONUS, HUB_BALANCE }
 
-/** SEE_HISTORY: the link on a redeem being checked (AND-1025), never a big button. */
+/**
+ * SEE_HISTORY: the link on a redeem being checked (AND-1025). WHY: the link from an install the
+ * game did not accept to why (AND-1026). Both links, never a big button.
+ */
 enum class PaEBlockedAction : PaEParamValue {
   TRY_AGAIN,
   OTHER_GAMES,
   UPDATE,
   KEEP_EARNING,
   SEE_HISTORY,
+  WHY,
 }
 
 enum class PaEBlockedRetryResult : PaEParamValue { CLEARED, STILL_BLOCKED, ERROR }

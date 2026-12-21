@@ -443,6 +443,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_blocked_try_again_button">Cuba lagi</string>
   <string name="play_and_earn_blocked_other_games_button">Lihat permainan lain</string>
   <string name="play_and_earn_blocked_update_button">Kemas kini sekarang</string>
+  <string name="play_and_earn_blocked_why_link">Mengapa?</string>
   <string name="play_and_earn_hold_title">Ganjaran anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akaun anda telah dihadkan oleh semakan keselamatan kami.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Lebih daripada satu akaun dikesan pada telefon ini. Play &amp; Earn membenarkan satu akaun bagi setiap telefon.</string>
@@ -757,6 +758,8 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_exchange_error_being_checked_title">Kami sedang menyemak tebusan anda</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Jangan cuba lagi. Jika ganjaran anda tidak tiba, hubungi Sokongan dalam Tetapan.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Unit tebusan ini ditahan sehingga semakan selesai.</string>
+  <string name="play_and_earn_exchange_error_region_body">Tebusan belum tersedia di negara anda.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Tebusan ini tidak dapat diselesaikan.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda boleh menebus semula pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percubaan. Cuba lagi selepas %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Ganjaran anda akan dibuka tidak lama lagi</string>

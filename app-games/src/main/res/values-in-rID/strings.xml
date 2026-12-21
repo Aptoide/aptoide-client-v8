@@ -442,6 +442,7 @@
   <string name="play_and_earn_blocked_try_again_button">Coba lagi</string>
   <string name="play_and_earn_blocked_other_games_button">Lihat game lain</string>
   <string name="play_and_earn_blocked_update_button">Perbarui sekarang</string>
+  <string name="play_and_earn_blocked_why_link">Mengapa?</string>
   <string name="play_and_earn_hold_title">Hadiah Anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akun Anda dibatasi oleh pemeriksaan keamanan kami.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Lebih dari satu akun terdeteksi di ponsel ini. Play &amp; Earn hanya mengizinkan satu akun per ponsel.</string>
@@ -755,6 +756,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Kami sedang memeriksa penukaran Anda</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Jangan coba lagi. Jika hadiah Anda tidak tiba, hubungi Dukungan di Pengaturan.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Unit dari penukaran ini ditahan hingga pemeriksaan selesai.</string>
+  <string name="play_and_earn_exchange_error_region_body">Penukaran belum tersedia di negara Anda.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Penukaran ini tidak dapat diselesaikan.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Anda bisa menukar lagi pada %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Terlalu banyak percobaan. Coba lagi setelah %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Hadiah Anda segera terbuka</string>

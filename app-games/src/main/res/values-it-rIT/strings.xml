@@ -460,6 +460,7 @@
   <string name="play_and_earn_blocked_try_again_button">Riprova</string>
   <string name="play_and_earn_blocked_other_games_button">Vedi altri giochi</string>
   <string name="play_and_earn_blocked_update_button">Aggiorna ora</string>
+  <string name="play_and_earn_blocked_why_link">Perché?</string>
   <string name="play_and_earn_hold_title">I tuoi premi sono sospesi</string>
   <string name="play_and_earn_hold_generic_body">Il tuo account è stato limitato dai nostri controlli di sicurezza.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">È stato rilevato più di un account su questo telefono. Play &amp; Earn consente un solo account per telefono.</string>
@@ -725,6 +726,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Stiamo verificando il tuo riscatto</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Non riprovare. Se il premio non arriva, contatta Supporto in Impostazioni.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Le unità di questo riscatto restano bloccate fino al termine della verifica.</string>
+  <string name="play_and_earn_exchange_error_region_body">Il riscatto non è ancora disponibile nel tuo paese.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Non è stato possibile completare questo riscatto.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Potrai riscattare di nuovo dal %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Troppi tentativi. Riprova dopo %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Il tuo premio si sblocca presto</string>

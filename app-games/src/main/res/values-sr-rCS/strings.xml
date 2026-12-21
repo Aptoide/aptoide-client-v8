@@ -472,6 +472,7 @@
   <string name="play_and_earn_blocked_try_again_button">Pokušajte ponovo</string>
   <string name="play_and_earn_blocked_other_games_button">Pogledajte druge igre</string>
   <string name="play_and_earn_blocked_update_button">Ažurirajte sada</string>
+  <string name="play_and_earn_blocked_why_link">Zašto?</string>
   <string name="play_and_earn_hold_title">Vaše nagrade su zadržane</string>
   <string name="play_and_earn_hold_generic_body">Vaš nalog je ograničen našim bezbednosnim proverama.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Na ovom telefonu je otkriveno više od jednog naloga. Play &amp; Earn dozvoljava jedan nalog po telefonu.</string>
@@ -810,6 +811,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Proveravamo vaše iskorišćavanje</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Ne pokušavajte ponovo. Ako nagrada ne stigne, obratite nam se: Podešavanja &gt; Podrška.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Jedinice ovog iskorišćavanja su zadržane dok se provera ne završi.</string>
+  <string name="play_and_earn_exchange_error_region_body">Iskorišćavanje još nije dostupno u vašoj zemlji.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Ovo iskorišćavanje nije moglo da se završi.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Sledeće iskorišćavanje moguće je: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Previše pokušaja. Pokušajte ponovo posle %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Nagrada će uskoro biti dostupna</string>

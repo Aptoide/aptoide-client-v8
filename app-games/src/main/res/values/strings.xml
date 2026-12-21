@@ -535,6 +535,7 @@
   <string name="play_and_earn_blocked_try_again_button">Try again</string>
   <string name="play_and_earn_blocked_other_games_button">See other games</string>
   <string name="play_and_earn_blocked_update_button">Update now</string>
+  <string name="play_and_earn_blocked_why_link">Why?</string>
   <string name="play_and_earn_hold_title">Your rewards are on hold</string>
   <string name="play_and_earn_hold_generic_body">Your account was restricted by our security checks.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">More than one account was detected on this phone. Play &amp; Earn allows one account per phone.</string>
@@ -785,6 +786,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">We\'re checking your redeem</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Don\'t try again. If your reward doesn\'t arrive, contact support in Settings.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">The units of this redeem are held until the check ends.</string>
+  <string name="play_and_earn_exchange_error_region_body">Redeeming is not available in your country yet.</string>
+  <string name="play_and_earn_exchange_error_refused_body">This redeem could not go through.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">You can redeem again on %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Too many attempts. Try again after %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Your reward unlocks soon</string>

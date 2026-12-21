@@ -487,6 +487,7 @@
   <string name="play_and_earn_blocked_try_again_button">Попробовать снова</string>
   <string name="play_and_earn_blocked_other_games_button">Другие игры</string>
   <string name="play_and_earn_blocked_update_button">Обновить</string>
+  <string name="play_and_earn_blocked_why_link">Почему?</string>
   <string name="play_and_earn_hold_title">Ваши награды заморожены</string>
   <string name="play_and_earn_hold_generic_body">Ваш аккаунт ограничен нашими проверками безопасности.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">На этом телефоне обнаружено больше одного аккаунта. В Play &amp; Earn разрешён один аккаунт на телефон.</string>
@@ -839,6 +840,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Мы проверяем ваш обмен</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Не повторяйте попытку. Если награда не придёт, напишите нам: Настройки &gt; Поддержка.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Единицы этого обмена удерживаются до окончания проверки.</string>
+  <string name="play_and_earn_exchange_error_region_body">Обмен пока недоступен в вашей стране.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Не удалось выполнить этот обмен.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Следующий обмен будет доступен %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Слишком много попыток. Повторите попытку после %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Награда скоро станет доступна</string>

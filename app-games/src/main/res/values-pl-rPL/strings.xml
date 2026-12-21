@@ -487,6 +487,7 @@
   <string name="play_and_earn_blocked_try_again_button">Spróbuj ponownie</string>
   <string name="play_and_earn_blocked_other_games_button">Zobacz inne gry</string>
   <string name="play_and_earn_blocked_update_button">Zaktualizuj teraz</string>
+  <string name="play_and_earn_blocked_why_link">Dlaczego?</string>
   <string name="play_and_earn_hold_title">Twoje nagrody są wstrzymane</string>
   <string name="play_and_earn_hold_generic_body">Twoje konto zostało ograniczone przez nasze kontrole bezpieczeństwa.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Na tym telefonie wykryto więcej niż jedno konto. Play &amp; Earn pozwala na jedno konto na telefon.</string>
@@ -772,6 +773,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Sprawdzamy Twoją realizację</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Nie próbuj ponownie. Jeśli nagroda nie dotrze, skontaktuj się z nami: Ustawienia &gt; Wsparcie.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Jednostki tej realizacji są zablokowane do końca weryfikacji.</string>
+  <string name="play_and_earn_exchange_error_region_body">Realizacja nie jest jeszcze dostępna w Twoim kraju.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Tej realizacji nie udało się ukończyć.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Kolejna realizacja będzie możliwa: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zbyt wiele prób. Spróbuj ponownie po %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Nagroda wkrótce będzie dostępna</string>

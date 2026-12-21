@@ -442,6 +442,7 @@
   <string name="play_and_earn_blocked_try_again_button">다시 시도</string>
   <string name="play_and_earn_blocked_other_games_button">다른 게임 보기</string>
   <string name="play_and_earn_blocked_update_button">지금 업데이트</string>
+  <string name="play_and_earn_blocked_why_link">이유 보기</string>
   <string name="play_and_earn_hold_title">보상이 보류되었습니다</string>
   <string name="play_and_earn_hold_generic_body">보안 검사로 인해 계정이 제한되었습니다.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">이 휴대폰에서 두 개 이상의 계정이 감지되었습니다. Play &amp; Earn은 휴대폰 한 대당 계정 하나만 허용합니다.</string>
@@ -697,6 +698,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">사용 요청을 확인하는 중입니다</string>
   <string name="play_and_earn_exchange_error_being_checked_body">다시 시도하지 마세요. 보상이 도착하지 않으면 설정 &gt; 지원에서 문의하세요.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">확인이 끝날 때까지 이 사용 요청의 유닛이 보류됩니다.</string>
+  <string name="play_and_earn_exchange_error_region_body">아직 내 국가에서는 사용 요청을 할 수 없습니다.</string>
+  <string name="play_and_earn_exchange_error_refused_body">이 사용 요청을 완료할 수 없습니다.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s부터 다시 사용할 수 있습니다.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">시도 횟수가 너무 많습니다. %1$s 이후에 다시 시도하세요.</string>
   <string name="play_and_earn_exchange_first_redeem_title">곧 보상을 사용할 수 있습니다</string>

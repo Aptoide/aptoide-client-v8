@@ -65,7 +65,8 @@ fun PaERefusedView(
           }
 
           // Not offered on this tab.
-          PaEBlockedAction.SEE_HISTORY -> Unit
+          PaEBlockedAction.SEE_HISTORY,
+          PaEBlockedAction.WHY -> Unit
         }
       },
     )

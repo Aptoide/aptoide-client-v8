@@ -457,6 +457,7 @@
   <string name="play_and_earn_blocked_try_again_button">Yeniden dene</string>
   <string name="play_and_earn_blocked_other_games_button">Diğer oyunları gör</string>
   <string name="play_and_earn_blocked_update_button">Şimdi güncelle</string>
+  <string name="play_and_earn_blocked_why_link">Neden?</string>
   <string name="play_and_earn_hold_title">Ödülleriniz beklemede</string>
   <string name="play_and_earn_hold_generic_body">Hesabınız güvenlik kontrollerimiz tarafından kısıtlandı.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">Bu telefonda birden fazla hesap tespit edildi. Play &amp; Earn, telefon başına bir hesaba izin verir.</string>
@@ -783,6 +784,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Kullanımınızı kontrol ediyoruz</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Tekrar denemeyin. Ödülünüz ulaşmazsa Ayarlar &gt; Destek üzerinden bize ulaşın.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Bu kullanımın birimleri kontrol bitene kadar bekletilir.</string>
+  <string name="play_and_earn_exchange_error_region_body">Kullanım henüz ülkenizde mevcut değil.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Bu kullanım tamamlanamadı.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">%1$s itibarıyla tekrar kullanabilirsiniz.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Çok fazla deneme. %1$s sonrasında tekrar deneyin.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Ödülünüz yakında açılıyor</string>

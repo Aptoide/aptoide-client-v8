@@ -1,8 +1,12 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
@@ -240,6 +244,50 @@ internal class PaEHubStateTest {
   }
 
   @Test
+  fun `A balance refused for a reason the user can act on says that reason`() = scenario {
+    m Given "a balance refused for a VPN, the country, the phone or an old app"
+    val codes = listOf(
+      PaERefusalCode.VPN_NOT_ALLOWED,
+      PaERefusalCode.REGION_NOT_SUPPORTED,
+      PaERefusalCode.DEVICE_NOT_SUPPORTED,
+      PaERefusalCode.UPDATE_REQUIRED,
+    )
+
+    m When "the cards are made"
+    val cards = codes.map { card(PaEBalance.Refused(it)) }
+
+    m Then "each is that refusal's card, not Balance not available (AND-1026)"
+    assertEquals(codes.map { PaEHubCard.BalanceRefused(it) }, cards)
+  }
+
+  @Test
+  fun `A balance refused for a code with nothing to say is the not-available card`() =
+    scenario {
+      m Given "a balance refused with a redeem limit, or for a hold the hold screen tells"
+      m When "the cards are made"
+      val cards = listOf(PaERefusalCode.REDEEM_LIMIT, PaERefusalCode.ACCOUNT_RESTRICTED)
+        .map { card(PaEBalance.Refused(it)) }
+
+      m Then "they are Balance not available, with Try again"
+      assertEquals(listOf(PaEHubCard.BalanceFailed, PaEHubCard.BalanceFailed), cards)
+    }
+
+  @Test
+  fun `The VPN card offers Try again and the others no way off the hub`() = scenario {
+    m Given "a balance refused for a VPN, for the country and for an old app"
+    m When "their messages are made"
+    val vpn = paEHubBalanceMessage(PaERefusalCode.VPN_NOT_ALLOWED)
+    val region = paEHubBalanceMessage(PaERefusalCode.REGION_NOT_SUPPORTED)
+    val update = paEHubBalanceMessage(PaERefusalCode.UPDATE_REQUIRED)
+
+    m Then "the VPN is the Rewards tab's, the country has no button (the games are below)"
+    assertEquals(PaEBlockedMessage.Vpn, vpn)
+    assertEquals(null, region.action)
+    assertEquals(R.string.play_and_earn_blocked_region_body, region.body)
+    assertEquals(PaEBlockedAction.UPDATE, update.action)
+  }
+
+  @Test
   fun `A guest is offered the bonus in money`() = scenario {
     m Given "a guest, a 50-unit welcome bonus and the rate"
 
@@ -281,12 +329,13 @@ internal class PaEHubStateTest {
       PaEBalance.Guest,
       PaEBalance.Loading,
       PaEBalance.Failed,
+      PaEBalance.Refused(PaERefusalCode.VPN_NOT_ALLOWED),
     )
 
     m When "the chip is made for each"
     val chips = balances.map(::paEChip)
 
     m Then "310 units, Earn, and no chip while not known"
-    assertEquals(listOf(PaEChip.Balance(310L), PaEChip.Guest, null, null), chips)
+    assertEquals(listOf(PaEChip.Balance(310L), PaEChip.Guest, null, null, null), chips)
   }
 }

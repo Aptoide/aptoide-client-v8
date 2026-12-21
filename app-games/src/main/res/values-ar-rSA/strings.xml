@@ -517,6 +517,7 @@
   <string name="play_and_earn_blocked_try_again_button">حاول مجددًا</string>
   <string name="play_and_earn_blocked_other_games_button">عرض ألعاب أخرى</string>
   <string name="play_and_earn_blocked_update_button">حدّث الآن</string>
+  <string name="play_and_earn_blocked_why_link">لماذا؟</string>
   <string name="play_and_earn_hold_title">مكافآتك معلّقة</string>
   <string name="play_and_earn_hold_generic_body">تم تقييد حسابك بواسطة عمليات التحقق الأمني لدينا.</string>
   <string name="play_and_earn_hold_reason_multiple_accounts">تم رصد أكثر من حساب واحد على هذا الهاتف. يسمح Play &amp; Earn بحساب واحد لكل هاتف.</string>
@@ -895,6 +896,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">نتحقق من عملية الاستبدال</string>
   <string name="play_and_earn_exchange_error_being_checked_body">لا تحاول مرة أخرى. إذا لم تصلك مكافأتك، فتواصل مع الدعم في الإعدادات.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">وحدات عملية الاستبدال هذه محجوزة حتى ينتهي التحقق.</string>
+  <string name="play_and_earn_exchange_error_region_body">الاستبدال غير متاح في بلدك بعد.</string>
+  <string name="play_and_earn_exchange_error_refused_body">تعذّر إتمام عملية الاستبدال هذه.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">يمكنك الاستبدال مجددًا في %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">محاولات كثيرة جدًا. حاول مرة أخرى بعد %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">مكافأتك ستتاح قريبًا</string>
