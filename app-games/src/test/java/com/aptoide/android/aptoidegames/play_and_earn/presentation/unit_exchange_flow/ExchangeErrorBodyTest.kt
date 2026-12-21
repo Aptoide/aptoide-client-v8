@@ -201,7 +201,8 @@ internal class ExchangeErrorBodyTest {
   }
 
   @Test
-  fun `Only the generic error, the limits, the hold and the refusals have no fixed text`() = scenario {
+  fun `Only the generic error, the limits, the hold and refusals have no fixed text`() =
+    scenario {
     m Given "every kind of redeem error"
     val kinds = ExchangeErrorKind.entries
 
