@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">ข้อจำกัดนี้เป็นแบบถาวร</string>
   <string name="play_and_earn_hold_units_kept_no_count">หน่วยของคุณยังคงอยู่</string>
   <string name="play_and_earn_hold_can_still_play">คุณยังติดตั้งและเล่นเกมทั้งหมดได้</string>
-  <string name="play_and_earn_hold_checked_automatically">การระงับนี้ได้รับการตรวจสอบโดยอัตโนมัติ หน้าจอนี้จะหายไปเมื่อสิ้นสุด</string>
+  <string name="play_and_earn_hold_checked_automatically">การระงับนี้ได้รับการตรวจสอบโดยอัตโนมัติและจะยกเลิกเองเมื่อสิ้นสุด</string>
   <string name="play_and_earn_hold_support">คิดว่าเป็นข้อผิดพลาดใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
   <string name="play_and_earn_hold_see_history">ดูประวัติของคุณ</string>
   <string name="play_and_earn_bonus_refused_vpn">ปิด VPN เพื่อรับโบนัส</string>

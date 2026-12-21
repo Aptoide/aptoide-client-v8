@@ -471,7 +471,7 @@
   <string name="play_and_earn_hold_permanent">Esta restrição é permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">As suas unidades continuam guardadas.</string>
   <string name="play_and_earn_hold_can_still_play">Pode continuar a instalar e jogar todos os jogos.</string>
-  <string name="play_and_earn_hold_checked_automatically">Esta suspensão é verificada automaticamente. Este ecrã desaparece quando terminar.</string>
+  <string name="play_and_earn_hold_checked_automatically">Esta suspensão é verificada automaticamente e é levantada sozinha quando terminar.</string>
   <string name="play_and_earn_hold_support">Acha que é um erro? Encontra o Apoio em Definições.</string>
   <string name="play_and_earn_hold_see_history">Ver o seu histórico</string>
   <string name="play_and_earn_bonus_refused_vpn">Desative a sua VPN para receber o bónus.</string>

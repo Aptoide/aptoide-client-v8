@@ -528,7 +528,7 @@
   <string name="play_and_earn_hold_permanent">هذا التقييد دائم.</string>
   <string name="play_and_earn_hold_units_kept_no_count">وحداتك محفوظة.</string>
   <string name="play_and_earn_hold_can_still_play">لا يزال بإمكانك تثبيت جميع الألعاب واللعب بها.</string>
-  <string name="play_and_earn_hold_checked_automatically">يتم فحص هذا التعليق تلقائيًا. ستختفي هذه الشاشة عند انتهائه.</string>
+  <string name="play_and_earn_hold_checked_automatically">يتم فحص هذا التعليق تلقائيًا ويُرفع من تلقاء نفسه عند انتهائه.</string>
   <string name="play_and_earn_hold_support">هل تعتقد أن هذا خطأ؟ تجد الدعم في الإعدادات.</string>
   <string name="play_and_earn_hold_see_history">عرض السجل</string>
   <string name="play_and_earn_bonus_refused_vpn">أوقف تشغيل VPN للحصول على المكافأة.</string>

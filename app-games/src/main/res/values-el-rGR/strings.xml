@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">Αυτός ο περιορισμός είναι μόνιμος.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Οι μονάδες σας διατηρούνται.</string>
   <string name="play_and_earn_hold_can_still_play">Μπορείτε ακόμα να εγκαταστήσετε και να παίξετε όλα τα παιχνίδια.</string>
-  <string name="play_and_earn_hold_checked_automatically">Αυτή η αναμονή ελέγχεται αυτόματα. Αυτή η οθόνη θα εξαφανιστεί όταν λήξει.</string>
+  <string name="play_and_earn_hold_checked_automatically">Αυτή η αναμονή ελέγχεται αυτόματα και αίρεται από μόνη της όταν λήξει.</string>
   <string name="play_and_earn_hold_support">Πιστεύετε ότι είναι λάθος; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_hold_see_history">Δείτε το ιστορικό σας</string>
   <string name="play_and_earn_bonus_refused_vpn">Απενεργοποιήστε το VPN σας για να λάβετε το μπόνους.</string>

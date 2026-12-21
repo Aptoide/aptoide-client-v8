@@ -471,7 +471,7 @@
   <string name="play_and_earn_hold_permanent">Questa limitazione è permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Le tue unità vengono conservate.</string>
   <string name="play_and_earn_hold_can_still_play">Puoi comunque installare e giocare a tutti i giochi.</string>
-  <string name="play_and_earn_hold_checked_automatically">Questa sospensione viene verificata automaticamente. Questa schermata scompare quando termina.</string>
+  <string name="play_and_earn_hold_checked_automatically">Questa sospensione viene verificata automaticamente e si revoca da sola quando termina.</string>
   <string name="play_and_earn_hold_support">Pensi che sia un errore? Trovi Supporto in Impostazioni.</string>
   <string name="play_and_earn_hold_see_history">Vedi la cronologia</string>
   <string name="play_and_earn_bonus_refused_vpn">Disattiva la VPN per ottenere il bonus.</string>

@@ -550,7 +550,7 @@
   </plurals>
   <string name="play_and_earn_hold_units_kept_no_count">Your units are kept.</string>
   <string name="play_and_earn_hold_can_still_play">You can still install and play every game.</string>
-  <string name="play_and_earn_hold_checked_automatically">This hold is checked automatically. This screen goes away when it ends.</string>
+  <string name="play_and_earn_hold_checked_automatically">This hold is checked automatically and lifts on its own when it ends.</string>
   <string name="play_and_earn_hold_support">Think this is a mistake? You can find Support in Settings.</string>
   <string name="play_and_earn_hold_see_history">See your history</string>
   <string name="play_and_earn_bonus_refused_vpn">Turn off your VPN to collect the bonus.</string>

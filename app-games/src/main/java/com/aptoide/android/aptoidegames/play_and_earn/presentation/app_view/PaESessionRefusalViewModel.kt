@@ -35,9 +35,9 @@ import javax.inject.Inject
  * the user can do about it (AND-1007). Every play-blocking refusal says the units are safe.
  *
  * ACCOUNT_RESTRICTED (AND-951): the tab shows the hold screen instead, since that refusal
- * restricts the account (PaEAccountRestriction). This text is only left for when the backend's
- * status has since said otherwise while the session refusal still holds: the hold screen's
- * words, not a generic error.
+ * restricts the account (PaEAccountRestriction). When the backend's status has since said
+ * otherwise while the session refusal still holds, PaERefusedView draws the full hold
+ * (AND-1025), not this message; it stays as the hold's title and sentence for any other reader.
  */
 fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   PaERefusalCode.ACCOUNT_RESTRICTED -> PaEBlockedMessage(

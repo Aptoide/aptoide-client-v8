@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">この制限は永続的です。</string>
   <string name="play_and_earn_hold_units_kept_no_count">ユニットは保持されます。</string>
   <string name="play_and_earn_hold_can_still_play">引き続きすべてのゲームをインストールしてプレイできます。</string>
-  <string name="play_and_earn_hold_checked_automatically">この保留は自動的に確認されます。保留が終わるとこの画面は消えます。</string>
+  <string name="play_and_earn_hold_checked_automatically">この保留は自動的に確認され、終了すると自動的に解除されます。</string>
   <string name="play_and_earn_hold_support">誤りだと思われますか？サポートは［設定］にあります。</string>
   <string name="play_and_earn_hold_see_history">履歴を見る</string>
   <string name="play_and_earn_bonus_refused_vpn">ボーナスを受け取るには、VPNをオフにしてください。</string>

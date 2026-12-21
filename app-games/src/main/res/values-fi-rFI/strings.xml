@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">Tämä rajoitus on pysyvä.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Yksikkösi säilyvät.</string>
   <string name="play_and_earn_hold_can_still_play">Voit yhä asentaa ja pelata kaikkia pelejä.</string>
-  <string name="play_and_earn_hold_checked_automatically">Jäädytys tarkistetaan automaattisesti. Tämä näkymä poistuu, kun se päättyy.</string>
+  <string name="play_and_earn_hold_checked_automatically">Jäädytys tarkistetaan automaattisesti, ja se poistuu itsestään, kun se päättyy.</string>
   <string name="play_and_earn_hold_support">Onko tämä mielestäsi virhe? Tuki löytyy Asetuksista.</string>
   <string name="play_and_earn_hold_see_history">Katso historiasi</string>
   <string name="play_and_earn_bonus_refused_vpn">Poista VPN käytöstä saadaksesi bonuksen.</string>

@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">Hạn chế này là vĩnh viễn.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Các đơn vị của bạn vẫn được giữ lại.</string>
   <string name="play_and_earn_hold_can_still_play">Bạn vẫn có thể cài đặt và chơi mọi trò chơi.</string>
-  <string name="play_and_earn_hold_checked_automatically">Việc tạm giữ này được kiểm tra tự động. Màn hình này sẽ biến mất khi kết thúc.</string>
+  <string name="play_and_earn_hold_checked_automatically">Việc tạm giữ này được kiểm tra tự động và tự gỡ bỏ khi kết thúc.</string>
   <string name="play_and_earn_hold_support">Bạn nghĩ đây là nhầm lẫn? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>
   <string name="play_and_earn_hold_see_history">Xem lịch sử</string>
   <string name="play_and_earn_bonus_refused_vpn">Tắt VPN để nhận phần thưởng chào mừng.</string>

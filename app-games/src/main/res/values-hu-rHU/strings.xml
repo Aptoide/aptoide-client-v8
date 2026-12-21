@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">Ez a korlátozás végleges.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Az egységeid megmaradnak.</string>
   <string name="play_and_earn_hold_can_still_play">Továbbra is telepíthetsz és játszhatsz minden játékkal.</string>
-  <string name="play_and_earn_hold_checked_automatically">A felfüggesztést automatikusan ellenőrizzük. Ez a képernyő eltűnik, amikor véget ér.</string>
+  <string name="play_and_earn_hold_checked_automatically">A felfüggesztést automatikusan ellenőrizzük, és lejártakor magától megszűnik.</string>
   <string name="play_and_earn_hold_support">Szerinted ez hiba? A Támogatást a Beállításokban találod.</string>
   <string name="play_and_earn_hold_see_history">Előzmények megtekintése</string>
   <string name="play_and_earn_bonus_refused_vpn">Kapcsold ki a VPN-t a bónusz átvételéhez.</string>

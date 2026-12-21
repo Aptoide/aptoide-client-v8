@@ -498,7 +498,7 @@
   <string name="play_and_earn_hold_permanent">Це обмеження безстрокове.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Ваші одиниці збережено.</string>
   <string name="play_and_earn_hold_can_still_play">Ви й надалі можете встановлювати будь-які ігри та грати в них.</string>
-  <string name="play_and_earn_hold_checked_automatically">Заморожування перевіряється автоматично. Цей екран зникне, коли воно закінчиться.</string>
+  <string name="play_and_earn_hold_checked_automatically">Заморожування перевіряється автоматично і знімається саме, коли закінчується.</string>
   <string name="play_and_earn_hold_support">Вважаєте, що це помилка? Розділ «Підтримка» є в налаштуваннях.</string>
   <string name="play_and_earn_hold_see_history">Переглянути історію</string>
   <string name="play_and_earn_bonus_refused_vpn">Вимкніть VPN, щоб отримати бонус.</string>

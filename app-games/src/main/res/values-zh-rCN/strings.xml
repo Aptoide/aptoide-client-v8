@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">此限制为永久限制。</string>
   <string name="play_and_earn_hold_units_kept_no_count">您的单位会被保留。</string>
   <string name="play_and_earn_hold_can_still_play">您仍然可以安装并畅玩所有游戏。</string>
-  <string name="play_and_earn_hold_checked_automatically">此暂扣会自动检查。暂扣结束后，此页面将消失。</string>
+  <string name="play_and_earn_hold_checked_automatically">此暂扣会自动检查，结束后会自动解除。</string>
   <string name="play_and_earn_hold_support">认为这是误判？您可以在“设置”中找到“支持”。</string>
   <string name="play_and_earn_hold_see_history">查看历史记录</string>
   <string name="play_and_earn_bonus_refused_vpn">关闭 VPN 以领取欢迎奖励。</string>

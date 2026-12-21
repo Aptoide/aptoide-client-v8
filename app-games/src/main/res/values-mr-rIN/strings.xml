@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">हा प्रतिबंध कायमस्वरूपी आहे.</string>
   <string name="play_and_earn_hold_units_kept_no_count">तुमचे युनिट्स जपून ठेवले आहेत.</string>
   <string name="play_and_earn_hold_can_still_play">तुम्ही अजूनही प्रत्येक गेम इंस्टॉल करून खेळू शकता.</string>
-  <string name="play_and_earn_hold_checked_automatically">हा होल्ड आपोआप तपासला जातो. तो संपल्यावर ही स्क्रीन निघून जाईल.</string>
+  <string name="play_and_earn_hold_checked_automatically">हा होल्ड आपोआप तपासला जातो आणि संपल्यावर आपोआप हटतो.</string>
   <string name="play_and_earn_hold_support">ही चूक आहे असे वाटते? मदत विभाग तुम्हाला सेटिंग मध्ये मिळेल.</string>
   <string name="play_and_earn_hold_see_history">तुमचा इतिहास पाहा</string>
   <string name="play_and_earn_bonus_refused_vpn">बोनस मिळवण्यासाठी तुमचा VPN बंद करा.</string>

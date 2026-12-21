@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">Pembatasan ini bersifat permanen.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit Anda tetap tersimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda tetap dapat menginstal dan memainkan semua game.</string>
-  <string name="play_and_earn_hold_checked_automatically">Penahanan ini diperiksa secara otomatis. Layar ini akan hilang saat penahanan berakhir.</string>
+  <string name="play_and_earn_hold_checked_automatically">Penahanan ini diperiksa secara otomatis dan dicabut sendiri saat berakhir.</string>
   <string name="play_and_earn_hold_support">Merasa ini keliru? Dukungan ada di Pengaturan.</string>
   <string name="play_and_earn_hold_see_history">Lihat riwayat Anda</string>
   <string name="play_and_earn_bonus_refused_vpn">Matikan VPN untuk mendapatkan bonus.</string>

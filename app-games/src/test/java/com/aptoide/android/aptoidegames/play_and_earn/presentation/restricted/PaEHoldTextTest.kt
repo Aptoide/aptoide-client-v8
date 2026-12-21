@@ -128,6 +128,21 @@ internal class PaEHoldTextTest {
   }
 
   @Test
+  fun `An end already past says the hold is checked, unless the team set it`() = scenario {
+    m Given "two holds whose end is already past: one for several countries, one by the team"
+    val infos = listOf(
+      PaERestrictionInfo(PaERestrictionReason.COUNTRY_CHANGES, NOW.minusSeconds(1), false),
+      PaERestrictionInfo(PaERestrictionReason.MANUAL, NOW.minusSeconds(1), false),
+    )
+
+    m When "their texts are chosen"
+    val notes = infos.map { paEHoldTextOf(it, NOW).note }
+
+    m Then "only the automatic hold says it is checked automatically"
+    assertEquals(listOf(CHECKED_NOTE, null), notes)
+  }
+
+  @Test
   fun `A known end, a permanent hold or the team's own hold have no such line`() = scenario {
     m Given "a hold ending tomorrow, a permanent one, and one set by the team without an end"
     val infos = listOf(

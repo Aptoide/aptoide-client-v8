@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">Diese Einschränkung ist dauerhaft.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Deine Einheiten bleiben erhalten.</string>
   <string name="play_and_earn_hold_can_still_play">Du kannst weiterhin alle Spiele installieren und spielen.</string>
-  <string name="play_and_earn_hold_checked_automatically">Diese Aussetzung wird automatisch geprüft. Dieser Bildschirm verschwindet, sobald sie endet.</string>
+  <string name="play_and_earn_hold_checked_automatically">Diese Aussetzung wird automatisch geprüft und endet von selbst.</string>
   <string name="play_and_earn_hold_support">Hältst du das für einen Fehler? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
   <string name="play_and_earn_hold_see_history">Verlauf ansehen</string>
   <string name="play_and_earn_bonus_refused_vpn">Schalte dein VPN aus, um den Bonus zu erhalten.</string>

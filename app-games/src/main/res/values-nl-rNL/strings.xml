@@ -468,7 +468,7 @@
   <string name="play_and_earn_hold_permanent">Deze beperking is permanent.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Je eenheden blijven bewaard.</string>
   <string name="play_and_earn_hold_can_still_play">Je kunt nog steeds elke game installeren en spelen.</string>
-  <string name="play_and_earn_hold_checked_automatically">Deze opschorting wordt automatisch gecontroleerd. Dit scherm verdwijnt zodra deze afloopt.</string>
+  <string name="play_and_earn_hold_checked_automatically">Deze opschorting wordt automatisch gecontroleerd en vervalt vanzelf zodra deze afloopt.</string>
   <string name="play_and_earn_hold_support">Denk je dat dit een vergissing is? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_hold_see_history">Je geschiedenis bekijken</string>
   <string name="play_and_earn_bonus_refused_vpn">Zet je VPN uit om de bonus te ontvangen.</string>

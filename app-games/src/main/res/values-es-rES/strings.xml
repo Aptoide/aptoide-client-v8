@@ -471,7 +471,7 @@
   <string name="play_and_earn_hold_permanent">Esta restricción es permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Conservas tus unidades.</string>
   <string name="play_and_earn_hold_can_still_play">Puedes seguir instalando y jugando a todos los juegos.</string>
-  <string name="play_and_earn_hold_checked_automatically">Esta retención se revisa automáticamente. Esta pantalla desaparece cuando termina.</string>
+  <string name="play_and_earn_hold_checked_automatically">Esta retención se revisa automáticamente y se levanta sola cuando termina.</string>
   <string name="play_and_earn_hold_support">¿Crees que es un error? Encontrarás la sección Ayuda en Configuración.</string>
   <string name="play_and_earn_hold_see_history">Ver tu historial</string>
   <string name="play_and_earn_bonus_refused_vpn">Desactiva tu VPN para conseguir la bonificación.</string>

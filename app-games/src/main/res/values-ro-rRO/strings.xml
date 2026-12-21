@@ -483,7 +483,7 @@
   <string name="play_and_earn_hold_permanent">Această restricție este permanentă.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Îți păstrezi unitățile.</string>
   <string name="play_and_earn_hold_can_still_play">Poți în continuare să instalezi și să joci orice joc.</string>
-  <string name="play_and_earn_hold_checked_automatically">Suspendarea este verificată automat. Acest ecran dispare când se termină.</string>
+  <string name="play_and_earn_hold_checked_automatically">Suspendarea este verificată automat și se ridică singură când se termină.</string>
   <string name="play_and_earn_hold_support">Crezi că e o greșeală? Găsești Suport în Setări.</string>
   <string name="play_and_earn_hold_see_history">Vezi istoricul</string>
   <string name="play_and_earn_bonus_refused_vpn">Dezactivează VPN-ul ca să primești bonusul.</string>

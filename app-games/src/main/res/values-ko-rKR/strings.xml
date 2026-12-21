@@ -453,7 +453,7 @@
   <string name="play_and_earn_hold_permanent">이 제한은 영구적입니다.</string>
   <string name="play_and_earn_hold_units_kept_no_count">유닛은 그대로 유지됩니다.</string>
   <string name="play_and_earn_hold_can_still_play">모든 게임을 계속 설치하고 플레이할 수 있습니다.</string>
-  <string name="play_and_earn_hold_checked_automatically">이 보류는 자동으로 확인됩니다. 보류가 끝나면 이 화면이 사라집니다.</string>
+  <string name="play_and_earn_hold_checked_automatically">이 보류는 자동으로 확인되며, 끝나면 자동으로 해제됩니다.</string>
   <string name="play_and_earn_hold_support">오류라고 생각하시나요? 설정에서 지원을 찾을 수 있습니다.</string>
   <string name="play_and_earn_hold_see_history">기록 보기</string>
   <string name="play_and_earn_bonus_refused_vpn">보너스를 받으려면 VPN을 끄세요.</string>

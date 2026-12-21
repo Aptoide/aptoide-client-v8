@@ -483,7 +483,7 @@
   <string name="play_and_earn_hold_permanent">Ovo ograničenje je trajno.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Vaše jedinice su sačuvane.</string>
   <string name="play_and_earn_hold_can_still_play">I dalje možete da instalirate i igrate sve igre.</string>
-  <string name="play_and_earn_hold_checked_automatically">Ovo zadržavanje se proverava automatski. Ovaj ekran nestaje kada se završi.</string>
+  <string name="play_and_earn_hold_checked_automatically">Ovo zadržavanje se proverava automatski i samo se ukida kada se završi.</string>
   <string name="play_and_earn_hold_support">Mislite da je u pitanju greška? Podršku možete pronaći u Podešavanjima.</string>
   <string name="play_and_earn_hold_see_history">Pogledajte istoriju</string>
   <string name="play_and_earn_bonus_refused_vpn">Isključite VPN da biste preuzeli bonus.</string>

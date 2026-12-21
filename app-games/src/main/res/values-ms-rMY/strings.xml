@@ -454,7 +454,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_hold_permanent">Pembatasan ini kekal.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit anda disimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda masih boleh memasang dan bermain semua permainan.</string>
-  <string name="play_and_earn_hold_checked_automatically">Penahanan ini disemak secara automatik. Skrin ini hilang apabila ia tamat.</string>
+  <string name="play_and_earn_hold_checked_automatically">Penahanan ini disemak secara automatik dan ditarik balik sendiri apabila tamat.</string>
   <string name="play_and_earn_hold_support">Rasa ini satu kesilapan? Sokongan terdapat dalam Tetapan.</string>
   <string name="play_and_earn_hold_see_history">Lihat sejarah anda</string>
   <string name="play_and_earn_bonus_refused_vpn">Matikan VPN anda untuk menuntut bonus.</string>
