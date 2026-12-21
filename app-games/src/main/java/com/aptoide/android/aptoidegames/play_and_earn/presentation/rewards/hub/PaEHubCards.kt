@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.os.ConfigurationCompat
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.design_system.AccentButton
 import com.aptoide.android.aptoidegames.design_system.PrimaryButton
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
@@ -166,7 +167,8 @@ private fun PaEBalanceCardView(
           onRedeemClick(false, redeem.blockedBy)
         },
     ) {
-      PrimaryButton(
+      // The redeem flow's own colour (RedeemRewardScreen), not the brand's.
+      AccentButton(
         onClick = { onRedeemClick(true, redeem.blockedBy) },
         modifier = Modifier.fillMaxWidth(),
         enabled = redeem.enabled,
