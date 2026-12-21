@@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
@@ -32,21 +31,21 @@ import com.aptoide.android.aptoidegames.theme.Palette
  */
 
 /** What the mission sheet shows: the full title and description, never cut. */
-data class PaEMissionSheetContent(
+internal data class PaEMissionSheetContent(
   val title: String,
   /** Null when the mission has none: the sheet shows title and reward only. */
   val description: String?,
   val units: Int,
 )
 
-fun missionSheetContent(mission: PaEMission) = PaEMissionSheetContent(
+internal fun missionSheetContent(mission: PaEMission) = PaEMissionSheetContent(
   title = mission.title,
   description = mission.description?.takeIf { it.isNotBlank() },
   units = mission.units,
 )
 
 /** "Why new installs only?", opened from the game page's "Why?". */
-class PaEWhyNewInstallsSheet(private val appName: String) : BottomSheetContent {
+internal class PaEWhyNewInstallsSheet(private val appName: String) : BottomSheetContent {
   @Composable
   override fun Draw(dismiss: () -> Unit, navigate: (String) -> Unit) = PaEInfoSheet(
     title = stringResource(R.string.play_and_earn_why_new_installs_title),
@@ -57,7 +56,9 @@ class PaEWhyNewInstallsSheet(private val appName: String) : BottomSheetContent {
 }
 
 /** A mission's full title, reward and description, opened from its row. */
-class PaEMissionDetailSheet(private val content: PaEMissionSheetContent) : BottomSheetContent {
+internal class PaEMissionDetailSheet(
+  private val content: PaEMissionSheetContent,
+) : BottomSheetContent {
   @Composable
   override fun Draw(dismiss: () -> Unit, navigate: (String) -> Unit) = PaEInfoSheet(
     title = content.title,
@@ -89,7 +90,7 @@ private fun PaEInfoSheet(
     modifier = Modifier
       .fillMaxWidth()
       .heightIn(max = maxHeight)
-      .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 24.dp),
+      .padding(24.dp),
     verticalArrangement = Arrangement.spacedBy(24.dp),
   ) {
     Column(
@@ -109,9 +110,7 @@ private fun PaEInfoSheet(
     AccentButton(
       onClick = dismiss,
       title = stringResource(R.string.play_and_earn_sheet_got_it_button),
-      modifier = Modifier
-        .fillMaxWidth()
-        .align(Alignment.CenterHorizontally),
+      modifier = Modifier.fillMaxWidth(),
     )
   }
 }
@@ -125,10 +124,9 @@ private fun SheetBody(text: String) =
  * when there is no rate.
  */
 @Composable
-fun missionRewardText(units: Int): String {
+internal fun missionRewardText(units: Int): String {
   val unitsText = pluralStringResource(R.plurals.play_and_earn_units_count, units, units)
-  val money = rememberExchangeRate(units.toLong())?.takeIf { it.signum() > 0 }
-    ?: return unitsText
+  val money = paeMoneyShown(rememberExchangeRate(units.toLong())) ?: return unitsText
   return stringResource(R.string.play_and_earn_reward_money_units, formatPaEMoney(money), unitsText)
 }
 

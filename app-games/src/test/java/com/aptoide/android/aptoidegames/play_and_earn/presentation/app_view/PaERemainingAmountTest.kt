@@ -48,4 +48,24 @@ internal class PaERemainingAmountTest {
   fun `Money follows the phone's decimal separator, as the Play button's %_2f does`() {
     assertEquals("$3,50", formatPaEMoney(BigDecimal("3.5"), Locale.GERMANY))
   }
+
+  @Test
+  fun `Money that rounds to zero cents is shown in units, never as $0_00`() {
+    assertEquals(
+      PaEEarnAmount.Units(5),
+      paeEarnUpToAmount(totalUnits = 5, money = BigDecimal("0.004")),
+    )
+    assertNull(paeMoneyShown(BigDecimal("0.004")))
+    assertEquals(BigDecimal("0.005"), paeMoneyShown(BigDecimal("0.005")))
+    assertNull(paeMoneyShown(null))
+  }
+
+  @Test
+  fun `A very large total keeps its value`() {
+    assertEquals(
+      PaEEarnAmount.Units(Int.MAX_VALUE),
+      paeEarnUpToAmount(totalUnits = Int.MAX_VALUE, money = null),
+    )
+    assertEquals("$21474836.47", formatPaEMoney(BigDecimal("21474836.47"), Locale.US))
+  }
 }

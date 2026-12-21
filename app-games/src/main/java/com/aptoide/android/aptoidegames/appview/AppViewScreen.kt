@@ -550,7 +550,7 @@ fun AppViewContent(
           appName = app.name,
           totalUnits = totalPrizes,
           rewardAmount = rewardAmount,
-          isInstalled = paeInstalled,
+          buttonInstalled = paeInstalled,
           showBottomSheet = showBottomSheet,
         )
       } else {

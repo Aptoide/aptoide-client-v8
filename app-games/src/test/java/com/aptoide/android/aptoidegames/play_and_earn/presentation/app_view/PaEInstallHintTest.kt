@@ -67,7 +67,9 @@ internal class PaEInstallHintTest {
   @Test
   fun `Without an amount there is no first line, whatever the install`() {
     assertNull(hint(isInstalled = false, amount = null).line)
-    assertNull(hint(isInstalled = true, stage = PaEInstallStage.WAITING_ON_USER, amount = null).line)
+    assertNull(
+      hint(isInstalled = true, stage = PaEInstallStage.WAITING_ON_USER, amount = null).line
+    )
     assertEquals(PaEAppViewHint.NONE, hint(amount = null).analyticsHint)
   }
 
@@ -87,7 +89,22 @@ internal class PaEInstallHintTest {
   @ParameterizedTest
   @EnumSource(names = ["ACTIVE", "COMPLETED"])
   fun `A confirmed install has no new-installs line`(status: PaEAttributionStatus) {
-    assertFalse(hint(isInstalled = true, tracking = PaETracking.MMP, status = status).newInstallsLine)
+    assertFalse(
+      hint(isInstalled = true, tracking = PaETracking.MMP, status = status).newInstallsLine
+    )
+  }
+
+  @Test
+  fun `An installed MMP game waiting for the user shows both lines`() {
+    val result = hint(
+      isInstalled = true,
+      stage = PaEInstallStage.WAITING_ON_USER,
+      tracking = PaETracking.MMP,
+      status = PaEAttributionStatus.NOT_STARTED,
+    )
+
+    assertEquals(PaEInstallHintLine.OPEN, result.line)
+    assertTrue(result.newInstallsLine)
   }
 
   @Test
