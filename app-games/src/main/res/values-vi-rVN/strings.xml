@@ -531,10 +531,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Cấp <1>quyền truy cập vào các tính năng bổ sung và thời gian chơi game</1> để hiển thị tiến trình và phần thưởng của bạn dựa trên thời gian chơi trong game.]]></string>
   <string name="play_and_earn_lets_go_button">Hãy đi nào!</string>
   <string name="play_and_earn_how_it_works_title">Cách thức hoạt động</string>
-  <string name="play_and_earn_pick_featured_game_body">Chọn trò chơi nổi bật</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP đóng góp vào các điểm kiểm tra.</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Mở khóa phần thưởng &amp; chuyển đổi thành số dư</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Chọn trò chơi của bạn và bắt đầu chơi!</string>
   <string name="play_and_earn_challenge_completed_title">Thử thách đã hoàn thành</string>
   <string name="play_and_earn_welcome_back_title">Chào mừng trở lại</string>
   <string name="play_and_earn_level_up_title">Nâng cấp</string>
@@ -547,9 +544,6 @@
   <string name="play_and_earn_missions_title">Nhiệm vụ</string>
   <string name="play_and_earn_checkpoints_title">Điểm kiểm tra</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Phần thưởng</string>
-  <string name="play_and_earn_know_more_button">Tìm hiểu thêm</string>
-  <string name="play_and_earn_level_achieved_body">Cấp độ %1$d đã đạt được!</string>
-  <string name="play_and_earn_more_you_play_body">Càng chơi nhiều, bạn càng kiếm được nhiều! Kiểm tra phần thưởng của bạn và xem số dư của bạn tăng lên.</string>
   <string name="play_and_earn_keep_playing_title">Tiếp tục chơi</string>
   <string name="play_and_earn_play_button">Chơi</string>
   <string name="play_and_earn_install_button">Cài đặt</string>
@@ -560,6 +554,31 @@
   <string name="play_and_earn_mission_completed_notification_body">Bạn đã kiếm được %1$d UT trong %2$s</string>
   <string name="settings_play_and_earn_tracking">Theo dõi Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide đo hoạt động trong ứng dụng của bạn để ghi nhận thời gian chơi cho bạn. Khi tắt, việc chơi qua Aptoide chỉ theo dõi những nhiệm vụ do chính trò chơi xác nhận.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d đơn vị</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">trên %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d đơn vị = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Còn %1$s nữa để nhận phần thưởng</string>
+  <string name="play_and_earn_hub_first_redeem_on">Phần thưởng đầu tiên của bạn sẽ mở khóa vào %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Đổi %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Đổi khi đạt %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Không thể hiển thị số dư</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Đăng nhập và nhận %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>
+  <string name="play_and_earn_hub_sign_in_body">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire. %1$d đơn vị = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Đăng nhập bằng Google</string>
+  <string name="play_and_earn_hub_how_install">Cài đặt một trò chơi từ Phần thưởng</string>
+  <string name="play_and_earn_hub_how_missions">Hoàn thành các nhiệm vụ của trò chơi</string>
+  <string name="play_and_earn_hub_how_swap">Đổi %1$s lấy mã trị giá %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Đổi %1$s lấy mã Robux hoặc Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Kiếm thêm</string>
+  <string name="play_and_earn_chip_earn">Kiếm</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ĐƠN VỊ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s bằng %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Thành công! Hành trình nhận thưởng của bạn bắt đầu ngay bây giờ 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Chỉ cần mở khóa vài cài đặt Android là phần thưởng của bạn bắt đầu đổ về.</string>
@@ -738,7 +757,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn lên tới $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> trong %2$s là của bạn!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Bạn đã kiếm được <1>%1$s</1> trong %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Cài đặt trò chơi. Chơi trò yêu thích của bạn.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Đăng nhập để chúng tôi biết gửi <1>%1$s</1> của bạn đến đâu.]]></string>
   <string name="play_and_earn_tap_to_collect">Nhấn để nhận</string>
   <plurals name="top_charts_installed_hidden">

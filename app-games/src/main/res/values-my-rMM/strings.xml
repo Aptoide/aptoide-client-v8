@@ -532,10 +532,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">Let\'s Go</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
-  <string name="play_and_earn_pick_featured_game_body">Pick a featured game</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
   <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
@@ -548,9 +545,6 @@
   <string name="play_and_earn_missions_title">Missions</string>
   <string name="play_and_earn_checkpoints_title">Checkpoints</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">ပိုမိုသိရွိရန္</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
-  <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
   <string name="play_and_earn_play_button">ကစားမည္</string>
   <string name="play_and_earn_install_button">ထည့္သြင္းပါ</string>
@@ -561,6 +555,31 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s တွင် %1$d UT ရရှိခဲ့ပါသည်</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">ကစားချိန်အတွက် သင့်အား အမှတ်ပေးနိုင်ရန် Aptoide က အက်ပ်အတွင်း သင့်လုပ်ဆောင်ချက်ကို တိုင်းတာသည်။ ပိတ်ထားပါက Aptoide မှတစ်ဆင့် ကစားရာတွင် ဂိမ်းကိုယ်တိုင် အတည်ပြုသော မစ်ရှင်များကိုသာ မှတ်တမ်းတင်သည်။</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d ယူနစ်</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">%1$s အနက်</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d ယူနစ် = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">ဆုရရန် %1$s လိုသေးသည်</string>
+  <string name="play_and_earn_hub_first_redeem_on">သင်၏ ပထမဆုကို %1$s တွင် ဖွင့်ပေးပါမည်။</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s လဲယူပါ</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s တွင် လဲယူပါ</string>
+  <string name="play_and_earn_hub_balance_failed">လက်ကျန်ငွေ မရနိုင်ပါ</string>
+  <string name="play_and_earn_hub_sign_in_get_title">အကောင့်ဝင်ပြီး %1$s ရယူပါ</string>
+  <string name="play_and_earn_hub_sign_in_start_title">ရယူခြင်း စတင်ရန် အကောင့်ဝင်ပါ</string>
+  <string name="play_and_earn_hub_sign_in_body">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။ %1$d ယူနစ် = %2$s။</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။</string>
+  <string name="play_and_earn_hub_sign_in_button">Google ဖြင့် အကောင့်ဝင်မည်</string>
+  <string name="play_and_earn_hub_how_install">ဆုမ်ား မှ ဂိမ်းတစ်ခု ထည့်သွင်းပါ</string>
+  <string name="play_and_earn_hub_how_missions">၎င်း၏ မစ်ရှင်များကို ပြီးမြောက်အောင်လုပ်ပါ</string>
+  <string name="play_and_earn_hub_how_swap">%1$s ကို %2$s တန် ကုဒ်နှင့် လဲလှယ်ပါ</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s ကို Robux သို့မဟုတ် Free Fire ကုဒ်နှင့် လဲလှယ်ပါ</string>
+  <string name="play_and_earn_hub_earn_more_title">ပိုမိုရယူပါ</string>
+  <string name="play_and_earn_chip_earn">ရယူပါ</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ယူနစ်</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s ဖြင့် %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Android ချိန်ညှိမှု အနည်းငယ်ကို ဖွင့်လိုက်ရုံဖြင့် သင့်ဆုလာဘ်များ စတင်ရရှိပါမည်။</string>
@@ -739,7 +758,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn ဖြင့် $%1$.2f အထိ ရယူပါ</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s ရှိ <1>%1$s</1> သည် သင့်အတွက်ပါ။]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[%2$s တွင် <1>%1$s</1> ရရှိခဲ့ပါသည်။]]></string>
-  <string name="play_and_earn_rewards_install_play_title">ဂိမ်းများ ထည့်သွင်းပါ။ သင်နှစ်သက်ရာ ကစားပါ။</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[သင့် <1>%1$s</1> ကို ဘယ်ကို ပေးပို့ရမည်ကို သိရန် အကောင့်ဝင်ပါ။]]></string>
   <string name="play_and_earn_tap_to_collect">စုဆောင်းရန် တို့ပါ</string>
   <plurals name="top_charts_installed_hidden">

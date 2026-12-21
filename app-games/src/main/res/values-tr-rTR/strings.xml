@@ -551,10 +551,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Oyun içindeki oyun sürenize göre ilerlemenizi ve ödüllerinizi görüntülemek için <1>overlay ve oyun süresi izinlerini</1> verin.]]></string>
   <string name="play_and_earn_lets_go_button">Hadi gidelim</string>
   <string name="play_and_earn_how_it_works_title">Nasıl çalışır</string>
-  <string name="play_and_earn_pick_featured_game_body">Öne çıkan bir oyun seçin</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP kontrol noktalarına katkıda bulunur</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Ödülleri açın &amp; bakiyeye dönüştür</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Oyununuzu seçin ve oynamaya başlayın!</string>
   <string name="play_and_earn_challenge_completed_title">Görev Tamamlandı</string>
   <string name="play_and_earn_welcome_back_title">Hoş geldiniz</string>
   <string name="play_and_earn_level_up_title">Seviye Atla</string>
@@ -567,9 +564,6 @@
   <string name="play_and_earn_missions_title">Görevler</string>
   <string name="play_and_earn_checkpoints_title">Kontrol noktaları</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Daha Fazla Bilgi Edinin</string>
-  <string name="play_and_earn_level_achieved_body">%1$d seviyesi  ulaşıldı!</string>
-  <string name="play_and_earn_more_you_play_body">Ne kadar çok oynarsanız, o kadar çok kazanırsınız! Ödüllerinizi kontrol edin ve bakiyenizin arttığını görün.</string>
   <string name="play_and_earn_keep_playing_title">Oynamaya Devam Et</string>
   <string name="play_and_earn_play_button">Oynat</string>
   <string name="play_and_earn_install_button">Yükle</string>
@@ -580,6 +574,33 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s içinde %1$d UT kazandınız</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Takibi</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide, oynadığınız süreyi hesabınıza işlemek için uygulama içi etkinliğinizi ölçer. Kapalıyken, Aptoide üzerinden oynadığınızda yalnızca oyunun kendisinin onayladığı görevler takip edilir.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d birim</item>
+    <item quantity="other">%1$d birim</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d birim = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Ödülünüze %1$s kaldı</string>
+  <string name="play_and_earn_hub_first_redeem_on">İlk ödülünüzün kilidi %1$s tarihinde açılır.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s kullan</string>
+  <string name="play_and_earn_hub_redeem_at_button">Kullanım: %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Bakiye kullanılamıyor</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Giriş yapın ve %1$s kazanın</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Kazanmaya başlamak için giriş yapın</string>
+  <string name="play_and_earn_hub_sign_in_body">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin. %1$d birim = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin.</string>
+  <string name="play_and_earn_hub_sign_in_button">Google ile giriş yap</string>
+  <string name="play_and_earn_hub_how_install">Ödüller sekmesinden bir oyun yükleyin</string>
+  <string name="play_and_earn_hub_how_missions">Oyunun görevlerini tamamlayın</string>
+  <string name="play_and_earn_hub_how_swap">%1$s karşılığında %2$s değerinde kod alın</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s karşılığında Robux veya Free Fire kodu alın</string>
+  <string name="play_and_earn_hub_earn_more_title">Daha fazla kazanın</string>
+  <string name="play_and_earn_chip_earn">Kazanın</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d BİRİM</item>
+    <item quantity="other">+ %1$d BİRİM</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s olarak %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Başarılı! Ödül yolculuğunuz şimdi başlıyor 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Birkaç Android ayarının kilidini açın, ödülleriniz gelmeye başlasın.</string>
@@ -761,7 +782,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">$%1$.2f\'ye kadar Play &amp; Earn</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s içindeki <1>%1$s</1> sizin!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[%2$s içinde <1>%1$s</1> kazandınız!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Oyunları yükleyin. Favorinizi oynayın.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> ödülünüzü nereye göndereceğimizi bilmemiz için giriş yapın.]]></string>
   <string name="play_and_earn_tap_to_collect">Toplamak için dokun</string>
   <plurals name="top_charts_installed_hidden">

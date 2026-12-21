@@ -531,10 +531,7 @@
   <string name="play_and_earn_permissions"><![CDATA[授予<1>遊戲疊加層與遊戲時間權限</1>，以便根據您在遊戲中的遊玩時間顯示進度與獎勵。]]></string>
   <string name="play_and_earn_lets_go_button">走吧</string>
   <string name="play_and_earn_how_it_works_title">運作原理</string>
-  <string name="play_and_earn_pick_featured_game_body">挑選一款精選遊戲</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP 協助建立檢查點</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">解鎖獎勵 &amp; 轉換為餘額</string>
-  <string name="play_and_earn_choose_game_start_playing_body">選擇你的遊戲，開始玩吧！</string>
   <string name="play_and_earn_challenge_completed_title">挑戰完成</string>
   <string name="play_and_earn_welcome_back_title">歡迎回來</string>
   <string name="play_and_earn_level_up_title">升級</string>
@@ -547,9 +544,6 @@
   <string name="play_and_earn_missions_title">任務</string>
   <string name="play_and_earn_checkpoints_title">檢查站</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% 獎勵</string>
-  <string name="play_and_earn_know_more_button">了解更多</string>
-  <string name="play_and_earn_level_achieved_body">等級 %1$d 達成！</string>
-  <string name="play_and_earn_more_you_play_body">玩得越多，賺得越多！查看您的獎勵，見證餘額不斷增長。</string>
   <string name="play_and_earn_keep_playing_title">繼續玩</string>
   <string name="play_and_earn_play_button">遊玩</string>
   <string name="play_and_earn_install_button">安裝</string>
@@ -560,6 +554,31 @@
   <string name="play_and_earn_mission_completed_notification_body">您在 %2$s 中賺取了 %1$d UT</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 追蹤</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide 會計算您的應用程式內活動，以便將遊玩時間計入獎勵。關閉後，透過 Aptoide 遊玩時只會記錄遊戲本身確認的任務。</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d 單位</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d 單位 = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">距離獎勵還差 %1$s</string>
+  <string name="play_and_earn_hub_first_redeem_on">您的首個獎勵將於 %1$s 解鎖。</string>
+  <string name="play_and_earn_hub_redeem_button">兌換 %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">滿 %1$s 可兌換</string>
+  <string name="play_and_earn_hub_balance_failed">無法取得餘額</string>
+  <string name="play_and_earn_hub_sign_in_get_title">登入即可獲得 %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">登入即可開始賺取獎勵</string>
+  <string name="play_and_earn_hub_sign_in_body">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。%1$d 單位 = %2$s。</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。</string>
+  <string name="play_and_earn_hub_sign_in_button">使用 Google 登入</string>
+  <string name="play_and_earn_hub_how_install">從「獎勵」安裝遊戲</string>
+  <string name="play_and_earn_hub_how_missions">完成遊戲任務</string>
+  <string name="play_and_earn_hub_how_swap">用 %1$s 兌換 %2$s 代碼</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">用 %1$s 兌換 Robux 或 Free Fire 代碼</string>
+  <string name="play_and_earn_hub_earn_more_title">賺取更多</string>
+  <string name="play_and_earn_chip_earn">賺取</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d 單位</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">價值 %1$s 的 %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！您的獎勵之旅即刻啟程 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">只要開啟幾項 Android 設定，獎勵就會開始入帳。</string>
@@ -738,7 +757,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn 最高可賺 $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s 中的 <1>%1$s</1> 屬於您了！]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[您在 %2$s 中賺取了 <1>%1$s</1>！]]></string>
-  <string name="play_and_earn_rewards_install_play_title">安裝遊戲。玩您最愛的遊戲。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[登入，讓我們知道要將您的 <1>%1$s</1> 發送至何處。]]></string>
   <string name="play_and_earn_tap_to_collect">點擊領取</string>
   <plurals name="top_charts_installed_hidden">

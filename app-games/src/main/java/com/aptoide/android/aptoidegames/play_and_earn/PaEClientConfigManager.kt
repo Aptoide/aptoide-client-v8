@@ -45,6 +45,9 @@ class PaEClientConfigManager @Inject constructor(
         } else {
           Timber.d("PaEClientConfigManager: Ignoring redeem units amount $redeemUnitsAmount")
         }
+
+        // AND-1011: absent or not above zero is forgotten, so the constant applies again.
+        paEPreferencesRepository.setRedeemRewardUsd(config.redeemRewardUsd)
       } catch (e: Exception) {
         Timber.e(e, "PaEClientConfigManager: Failed to fetch client config")
       }

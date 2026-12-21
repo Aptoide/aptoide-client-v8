@@ -33,9 +33,10 @@ class FeatureFlagsDefaultsXmlTest {
 
     val defaults = parse(xml)
 
-    // AND-1003: the bottom bar item and History stay off until their packages pass acceptance;
-    // the four install states are on; the waits are the plan's 24 hours and 60 minutes.
-    assertEquals("false", defaults.getString("pae_rewards_nav_enabled"))
+    // AND-1003: History stays off until its package passes acceptance; the bottom bar item is on
+    // with the hub (AND-1011); the four install states are on; the waits are the plan's 24 hours
+    // and 60 minutes.
+    assertEquals("true", defaults.getString("pae_rewards_nav_enabled"))
     assertEquals("true", defaults.getString("pae_install_states_enabled"))
     assertEquals("24", defaults.getString("pae_confirm_wait_hours"))
     assertEquals("60", defaults.getString("pae_confirm_grace_minutes"))

@@ -531,10 +531,7 @@
   <string name="play_and_earn_permissions"><![CDATA[게임 내 플레이 시간에 기반하여 진행 상황과 보상을 표시하기 위해 <1>오버레이 및 게임 시간 권한을</1> 부여하십시오.]]></string>
   <string name="play_and_earn_lets_go_button">가자</string>
   <string name="play_and_earn_how_it_works_title">작동 방식</string>
-  <string name="play_and_earn_pick_featured_game_body">추천 게임 선택하기</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP는 체크포인트에 기여합니다</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">보상 잠금 해제 &amp; 잔액으로 전환</string>
-  <string name="play_and_earn_choose_game_start_playing_body">원하는 게임을 선택하고 플레이를 시작하세요!</string>
   <string name="play_and_earn_challenge_completed_title">도전 완료</string>
   <string name="play_and_earn_welcome_back_title">다시 오신 것을 환영합니다</string>
   <string name="play_and_earn_level_up_title">레벨 업</string>
@@ -547,9 +544,6 @@
   <string name="play_and_earn_missions_title">미션</string>
   <string name="play_and_earn_checkpoints_title">검문소</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% 보너스</string>
-  <string name="play_and_earn_know_more_button">더 알아보기</string>
-  <string name="play_and_earn_level_achieved_body">레벨 %1$d 달성!</string>
-  <string name="play_and_earn_more_you_play_body">더 많이 플레이할수록 더 많이 벌 수 있어요! 보상을 확인하고 잔액이 늘어나는 걸 지켜보세요.</string>
   <string name="play_and_earn_keep_playing_title">계속 플레이하세요</string>
   <string name="play_and_earn_play_button">플레이</string>
   <string name="play_and_earn_install_button">설치</string>
@@ -560,6 +554,31 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s에서 %1$d UT를 획득했습니다</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn 추적</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide는 앱 내 활동을 측정하여 플레이한 시간만큼 보상을 적립해 드립니다. 꺼져 있으면 Aptoide를 통해 플레이할 때 게임이 직접 확인한 미션만 기록됩니다.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d 유닛</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d 유닛 = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">보상까지 %1$s 남음</string>
+  <string name="play_and_earn_hub_first_redeem_on">첫 보상은 %1$s에 잠금 해제됩니다.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s 사용</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s부터 사용 가능</string>
+  <string name="play_and_earn_hub_balance_failed">잔액을 확인할 수 없음</string>
+  <string name="play_and_earn_hub_sign_in_get_title">로그인하고 %1$s 받기</string>
+  <string name="play_and_earn_hub_sign_in_start_title">로그인하고 보상을 받으세요</string>
+  <string name="play_and_earn_hub_sign_in_body">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요. %1$d 유닛 = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요.</string>
+  <string name="play_and_earn_hub_sign_in_button">Google로 로그인</string>
+  <string name="play_and_earn_hub_how_install">보상 탭에서 게임 설치</string>
+  <string name="play_and_earn_hub_how_missions">게임 미션 완료</string>
+  <string name="play_and_earn_hub_how_swap">%1$s을(를) %2$s 코드로 교환</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s을(를) Robux 또는 Free Fire 코드로 교환</string>
+  <string name="play_and_earn_hub_earn_more_title">더 받기</string>
+  <string name="play_and_earn_chip_earn">받기</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d 유닛</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">성공! 이제 보상의 여정이 시작됩니다 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Android 설정 몇 가지만 허용하면 보상이 쌓이기 시작합니다.</string>
@@ -660,7 +679,6 @@
   <string name="play_and_earn_tap_to_collect">탭하여 받기</string>
   <string name="play_and_earn_earn_title">%1$s 벌기</string>
   <string name="play_and_earn_more_games_more">더 많은 게임. 더 많은 %1$s.</string>
-  <string name="play_and_earn_rewards_install_play_title">게임을 설치하세요. 좋아하는 게임을 플레이하세요.</string>
   <string name="play_and_earn_earn_amount_badge">%1$s 벌기</string>
   <string name="account_sign_in_title">로그인</string>
   <string name="account_sign_in_play_and_earn_body">로그인하여 리뷰와 댓글을 작성하거나 Play &amp; Earn으로 보상을 받으세요.</string>

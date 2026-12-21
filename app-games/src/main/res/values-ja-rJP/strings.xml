@@ -531,10 +531,7 @@
   <string name="play_and_earn_permissions"><![CDATA[ゲーム内でのプレイ時間に基づいて進捗状況と報酬を表示するため、<1>オーバーレイ機能とゲーム時間へのアクセス権限を</1>許可してください。]]></string>
   <string name="play_and_earn_lets_go_button">レッツゴー</string>
   <string name="play_and_earn_how_it_works_title">仕組み</string>
-  <string name="play_and_earn_pick_featured_game_body">注目のゲームを選ぶ</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XPはチェックポイントに貢献します</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">報酬をアンロック &amp; 残高に変換</string>
-  <string name="play_and_earn_choose_game_start_playing_body">ゲームを選んでプレイを始めよう！</string>
   <string name="play_and_earn_challenge_completed_title">チャレンジ完了</string>
   <string name="play_and_earn_welcome_back_title">ようこそお帰りなさい</string>
   <string name="play_and_earn_level_up_title">レベルアップ</string>
@@ -547,9 +544,6 @@
   <string name="play_and_earn_missions_title">ミッション</string>
   <string name="play_and_earn_checkpoints_title">チェックポイント</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% ボーナス</string>
-  <string name="play_and_earn_know_more_button">もっと知る</string>
-  <string name="play_and_earn_level_achieved_body">レベル %1$d を達成しました！</string>
-  <string name="play_and_earn_more_you_play_body">プレイすればするほど、より多く稼げます！報酬を確認して、残高が増えるのを見てみましょう。</string>
   <string name="play_and_earn_keep_playing_title">プレイを続けよう</string>
   <string name="play_and_earn_play_button">プレイ</string>
   <string name="play_and_earn_install_button">インストール</string>
@@ -560,6 +554,31 @@
   <string name="play_and_earn_mission_completed_notification_body">%2$s で %1$d UT を獲得しました</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn トラッキング</string>
   <string name="settings_play_and_earn_tracking_description">Aptoideはアプリ内でのアクティビティを計測し、プレイ時間に応じて報酬を付与します。オフの場合、Aptoide経由でのプレイでは、ゲーム自体が確認したミッションのみが記録されます。</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d ユニット</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">/ %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d ユニット = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">報酬まであと %1$s</string>
+  <string name="play_and_earn_hub_first_redeem_on">最初の報酬は %1$s に解放されます。</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s と交換</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s で交換</string>
+  <string name="play_and_earn_hub_balance_failed">残高を表示できません</string>
+  <string name="play_and_earn_hub_sign_in_get_title">ログインして %1$s を獲得</string>
+  <string name="play_and_earn_hub_sign_in_start_title">ログインして報酬を獲得しよう</string>
+  <string name="play_and_earn_hub_sign_in_body">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。%1$d ユニット = %2$s。</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。</string>
+  <string name="play_and_earn_hub_sign_in_button">Googleでログイン</string>
+  <string name="play_and_earn_hub_how_install">報酬タブからゲームをインストール</string>
+  <string name="play_and_earn_hub_how_missions">ゲームのミッションをクリア</string>
+  <string name="play_and_earn_hub_how_swap">%1$s を %2$s 分のコードと交換</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s を Robux または Free Fire のコードと交換</string>
+  <string name="play_and_earn_hub_earn_more_title">さらに獲得</string>
+  <string name="play_and_earn_chip_earn">獲得</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d ユニット</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s で %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">成功！あなたの報酬の旅が今始まります 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Androidの設定をいくつか有効にするだけで、報酬の獲得が始まります。</string>
@@ -738,7 +757,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn で最大 $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s の <1>%1$s</1> はあなたのものです！]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[%2$s で <1>%1$s</1> を獲得しました！]]></string>
-  <string name="play_and_earn_rewards_install_play_title">ゲームをインストール。お気に入りをプレイ。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> の送信先を確認するためサインインしてください。]]></string>
   <string name="play_and_earn_tap_to_collect">タップして受け取る</string>
   <plurals name="top_charts_installed_hidden">

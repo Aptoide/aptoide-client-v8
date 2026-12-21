@@ -64,11 +64,12 @@ import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.get
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.getLevelThreeCoinIcon
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.getLevelTwoCoinIcon
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaECard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESectionHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.animations.CurrentLevelAnimation
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.redeemRewardRoute
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -115,7 +116,7 @@ fun LevelUpScreen(
       gamificationStats = levelUpState.gamificationStats,
       levels = levelUpState.levels,
       onBackClick = navigateBack,
-      onPlayAndEarnCardClick = { navigate(playAndEarnRewardsRoute) },
+      onPlayAndEarnCardClick = { navigate(buildPlayAndEarnRewardsRoute(PaEHubEntry.LINK)) },
       onExchangeClick = {
         paeAnalytics.sendPaEExchangeNowClick()
         // The live redeem flow (AND-963), like the toolbar and the claimed-reward dialog.

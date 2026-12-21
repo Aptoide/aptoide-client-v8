@@ -19,9 +19,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.design_system.AccentSmallButton
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.REDEEM_AMOUNT
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.formattedRedeemAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.unitsToRedeem
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberRedeemRewardAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsExchangeThreshold
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -109,7 +109,7 @@ private fun RedeemableUnitsCard(
       AccentSmallButton(
         title = stringResource(
           R.string.play_and_earn_exchange_redeem_button,
-          formattedRedeemAmount(REDEEM_AMOUNT)
+          formattedRedeemAmount(rememberRedeemRewardAmount())
         ),
         onClick = onExchangeClick,
         modifier = Modifier.fillMaxWidth(),

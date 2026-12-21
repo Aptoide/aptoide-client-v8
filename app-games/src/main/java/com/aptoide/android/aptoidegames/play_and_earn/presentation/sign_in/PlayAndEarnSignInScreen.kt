@@ -124,12 +124,29 @@ fun playAndEarnInstallSignInScreen() = ScreenData.withAnalytics(
 /** Reward sign-in opened from the games-feed sign-in reward card; returns to the feed on success. */
 const val playAndEarnRewardSignInRoute = "playAndEarnRewardSignIn"
 
+/**
+ * The reward sign-in, saying where it was opened from (AND-1011: the hub's sign-in card is
+ * [PaESignInSource.HUB]). Without one it is [PaESignInSource.REWARD].
+ */
+fun buildPlayAndEarnRewardSignInRoute(source: PaESignInSource) =
+  "$playAndEarnRewardSignInRoute?$SOURCE_ARG=${source.name}"
+
 fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
-  route = playAndEarnRewardSignInRoute,
+  route = "$playAndEarnRewardSignInRoute?$SOURCE_ARG={$SOURCE_ARG}",
   screenAnalyticsName = "PlayAndEarnRewardSignIn",
-) { _, _, navigateBack ->
+  arguments = listOf(
+    navArgument(SOURCE_ARG) {
+      type = NavType.StringType
+      nullable = true
+      defaultValue = null
+    }
+  ),
+) { args, _, navigateBack ->
+  val source = args?.getString(SOURCE_ARG)
+    ?.let { name -> PaESignInSource.entries.firstOrNull { it.name == name } }
+    ?: PaESignInSource.REWARD
   PlayAndEarnSignInScreen(
-    source = PaESignInSource.REWARD,
+    source = source,
     navigateBack = navigateBack,
     onSignInSuccess = navigateBack,
     // Same gradient the apkfy reward screens use (Palette.Secondary 0.2 -> 0.6 over black).

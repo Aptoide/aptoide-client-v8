@@ -150,6 +150,45 @@ internal class DefaultPaEAccountStatusRepositoryTest {
   }
 
   // Nothing to report through: the repository takes no exception handler at all.
+  // AND-1011 (B4): the first-redeem time comes with the status, and is optional.
+  @Test
+  fun `The first-redeem time is read with the status`() = coScenario { scope ->
+    m Given "the backend says the account may first redeem at 2026-12-21 10:00 UTC"
+    api.answer = AccountStatusJson(restricted = false, firstRedeemAt = "2026-12-21T10:00:00Z")
+
+    m When "the status is asked"
+    val answer = repository(scope).getStatus()
+
+    m Then "the time comes with the answer"
+    assertEquals(
+      PaEAccountStatusAnswer(
+        status = PaEAccountStatus.NOT_RESTRICTED,
+        firstRedeemAt = Instant.parse("2026-12-21T10:00:00Z"),
+      ),
+      answer
+    )
+  }
+
+  @Test
+  fun `A missing or unreadable first-redeem time is none, and the status still counts`() =
+    coScenario { scope ->
+      m Given "answers without the time, with null, and with a time that is not one"
+      val bodies = listOf(
+        """{"restricted": true}""",
+        """{"restricted": true, "first_redeem_at": null}""",
+        """{"restricted": true, "first_redeem_at": "tomorrow"}""",
+      )
+
+      m When "the status is asked for each"
+      val answers = bodies.map { body ->
+        api.answer = Gson().fromJson(body, AccountStatusJson::class.java)
+        repository(scope).getStatus()
+      }
+
+      m Then "each is restricted, with no time"
+      answers.forEach { assertEquals(PaEAccountStatusAnswer(PaEAccountStatus.RESTRICTED), it) }
+    }
+
   private fun repository(scope: TestScope) =
     DefaultPaEAccountStatusRepository(
       api = api,

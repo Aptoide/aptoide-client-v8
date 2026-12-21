@@ -631,10 +631,7 @@
   <string name="play_and_earn_permissions"><![CDATA[امنح <1>أذونات التراكب والوقت المخصص للعب</1> لعرض تقدمك ومكافآتك بناءً على وقت لعبك داخل اللعبة.]]></string>
   <string name="play_and_earn_lets_go_button">هيا بنا</string>
   <string name="play_and_earn_how_it_works_title">كيف يعمل</string>
-  <string name="play_and_earn_pick_featured_game_body">اختر لعبة مميزة</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP تساهم في نقاط التفتيش</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">فتح المكافآت &amp; تحويل إلى الرصيد</string>
-  <string name="play_and_earn_choose_game_start_playing_body">اختر لعبتك وابدأ اللعب!</string>
   <string name="play_and_earn_challenge_completed_title">التحدي اكتمل</string>
   <string name="play_and_earn_welcome_back_title">مرحبًا بعودتك</string>
   <string name="play_and_earn_level_up_title">الارتقاء بالمستوى</string>
@@ -647,9 +644,6 @@
   <string name="play_and_earn_missions_title">المهام</string>
   <string name="play_and_earn_checkpoints_title">نقاط التفتيش</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% مكافأة</string>
-  <string name="play_and_earn_know_more_button">اعرف المزيد</string>
-  <string name="play_and_earn_level_achieved_body">تم تحقيق مستوى %1$d !</string>
-  <string name="play_and_earn_more_you_play_body">كلما لعبت أكثر، كلما ربحت أكثر! تحقق من مكافآتك وشاهد رصيدك ينمو.</string>
   <string name="play_and_earn_keep_playing_title">استمر في اللعب</string>
   <string name="play_and_earn_play_button">العب</string>
   <string name="play_and_earn_install_button">تثبيت</string>
@@ -660,6 +654,41 @@
   <string name="play_and_earn_mission_completed_notification_body">لقد ربحت %1$d UT في %2$s</string>
   <string name="settings_play_and_earn_tracking">تتبع Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">يقيس Aptoide نشاطك داخل التطبيقات ليحتسب لك وقت اللعب. عند الإيقاف، لا يتتبع اللعب عبر Aptoide سوى المهام التي تؤكدها اللعبة نفسها.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="zero">%1$d وحدة</item>
+    <item quantity="one">%1$d وحدة</item>
+    <item quantity="two">%1$d وحدتان</item>
+    <item quantity="few">%1$d وحدات</item>
+    <item quantity="many">%1$d وحدة</item>
+    <item quantity="other">%1$d وحدة</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">من %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d وحدة = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">تبقّى %1$s للحصول على مكافأتك</string>
+  <string name="play_and_earn_hub_first_redeem_on">تُفتح مكافأتك الأولى في %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">استبدال %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">الاستبدال عند %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">الرصيد غير متاح</string>
+  <string name="play_and_earn_hub_sign_in_get_title">سجّل الدخول واحصل على %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">سجّل الدخول لتبدأ في الربح</string>
+  <string name="play_and_earn_hub_sign_in_body">العب واربح وحدات واستبدلها برموز Robux أو Free Fire. %1$d وحدة = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">العب واربح وحدات واستبدلها برموز Robux أو Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">تسجيل الدخول باستخدام Google</string>
+  <string name="play_and_earn_hub_how_install">ثبّت لعبة من المكافآت</string>
+  <string name="play_and_earn_hub_how_missions">أكمل مهامها</string>
+  <string name="play_and_earn_hub_how_swap">استبدل %1$s برمز بقيمة %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">استبدل %1$s برمز Robux أو Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">اربح المزيد</string>
+  <string name="play_and_earn_chip_earn">اربح</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="zero">+ %1$d وحدة</item>
+    <item quantity="one">+ %1$d وحدة</item>
+    <item quantity="two">+ %1$d وحدتان</item>
+    <item quantity="few">+ %1$d وحدات</item>
+    <item quantity="many">+ %1$d وحدة</item>
+    <item quantity="other">+ %1$d وحدة</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s في %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">نجاح! تبدأ رحلة مكافآتك الآن 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">افتح بضعة إعدادات في Android وستبدأ مكافآتك بالتدفق.</string>
@@ -853,7 +882,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">‏Play &amp; Earn واربح حتى ‎$%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> في %2$s ملكك!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[لقد ربحت <1>%1$s</1> في %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">ثبّت الألعاب. العب لعبتك المفضلة.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[سجّل الدخول لنعرف أين نرسل <1>%1$s</1> الخاص بك.]]></string>
   <string name="play_and_earn_tap_to_collect">اضغط للتحصيل</string>
   <plurals name="top_charts_installed_hidden">

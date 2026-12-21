@@ -42,9 +42,10 @@ import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAn
 import com.aptoide.android.aptoidegames.drawables.icons.getNotificationBell
 import com.aptoide.android.aptoidegames.drawables.icons.getProfileNoAccountIcon
 import com.aptoide.android.aptoidegames.notifications.NotificationsPermissionRequester
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PlayAndEarnTopBarBadge
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.redeemRewardRoute
 import com.aptoide.android.aptoidegames.settings.settingsRoute
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -80,7 +81,8 @@ fun AppGamesToolBar(
     notificationsPermissionState = notificationsPermissionState.status.isGranted,
     onLogoClick = goBackHome,
     onNotificationsClick = onNotificationsClick,
-    onPlayAndEarnClick = { navigate(redeemRewardRoute) },
+    // AND-1011: the chip opens the hub, which tells the balance and the way to a reward.
+    onPlayAndEarnClick = { navigate(buildPlayAndEarnRewardsRoute(PaEHubEntry.CHIP)) },
     onProfileClick = onProfileClick,
   )
 

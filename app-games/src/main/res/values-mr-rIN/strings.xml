@@ -551,10 +551,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">चला तर</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
-  <string name="play_and_earn_pick_featured_game_body">Pick a featured game</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
   <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
@@ -567,9 +564,6 @@
   <string name="play_and_earn_missions_title">Missions</string>
   <string name="play_and_earn_checkpoints_title">Checkpoints</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">जास्त जाणुन घ्या</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
-  <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
   <string name="play_and_earn_play_button">खेळा</string>
   <string name="play_and_earn_install_button">इंस्टॉल</string>
@@ -580,6 +574,33 @@
   <string name="play_and_earn_mission_completed_notification_body">आपण %2$s मध्ये %1$d UT कमवले</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">खेळलेल्या वेळेचे श्रेय तुम्हाला देण्यासाठी Aptoide तुमची ॲपमधील हालचाल मोजते. बंद असताना, Aptoide मधून खेळताना फक्त गेमने स्वतः पुष्टी केलेली मिशन्स ट्रॅक होतात.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d युनिट</item>
+    <item quantity="other">%1$d युनिट्स</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">%1$s पैकी</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d युनिट्स = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">तुमच्या बक्षिसासाठी %1$s बाकी</string>
+  <string name="play_and_earn_hub_first_redeem_on">तुमचे पहिले बक्षीस %1$s रोजी अनलॉक होईल.</string>
+  <string name="play_and_earn_hub_redeem_button">%1$s रिडीम करा</string>
+  <string name="play_and_earn_hub_redeem_at_button">%1$s वर रिडीम करा</string>
+  <string name="play_and_earn_hub_balance_failed">शिल्लक उपलब्ध नाही</string>
+  <string name="play_and_earn_hub_sign_in_get_title">साइन इन करा आणि %1$s मिळवा</string>
+  <string name="play_and_earn_hub_sign_in_start_title">कमाई सुरू करण्यासाठी साइन इन करा</string>
+  <string name="play_and_earn_hub_sign_in_body">गेम खेळा, युनिट्स मिळवा आणि त्यांच्या बदल्यात Robux किंवा Free Fire कोड मिळवा. %1$d युनिट्स = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">गेम खेळा, युनिट्स मिळवा आणि त्यांच्या बदल्यात Robux किंवा Free Fire कोड मिळवा.</string>
+  <string name="play_and_earn_hub_sign_in_button">Google ने साइन इन करा</string>
+  <string name="play_and_earn_hub_how_install">बक्षिसे मधून एखादा गेम इंस्टॉल करा</string>
+  <string name="play_and_earn_hub_how_missions">त्याची मिशन्स पूर्ण करा</string>
+  <string name="play_and_earn_hub_how_swap">%1$s च्या बदल्यात %2$s चा कोड मिळवा</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">%1$s च्या बदल्यात Robux किंवा Free Fire कोड मिळवा</string>
+  <string name="play_and_earn_hub_earn_more_title">आणखी कमवा</string>
+  <string name="play_and_earn_chip_earn">कमवा</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d युनिट</item>
+    <item quantity="other">+ %1$d युनिट्स</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%2$s मध्ये %1$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Android ची काही सेटिंग्ज सुरू करा आणि तुमची बक्षिसे मिळू लागतील.</string>
@@ -761,7 +782,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">$%1$.2f पर्यंत Play &amp; Earn</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s मधील <1>%1$s</1> आपले आहे!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[आपण %2$s मध्ये <1>%1$s</1> कमवले!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">खेळ इंस्टॉल करा. आपला आवडता खेळा.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[आपले <1>%1$s</1> कुठे पाठवायचे हे कळावे म्हणुन साइन इन करा.]]></string>
   <string name="play_and_earn_tap_to_collect">जमा करण्यासाठी टॅप करा</string>
   <plurals name="top_charts_installed_hidden">

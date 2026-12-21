@@ -4,6 +4,7 @@ import android.os.SystemClock
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalEvents
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalReason
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
@@ -55,6 +56,8 @@ enum class PaEAccountRestrictionState {
  * - With the restriction, what the backend says of it ([info], AND-1008): why and until when.
  *   At that end the backend is asked once more on its own, so the hold lifts when the ban ends
  *   even if no screen comes back to the front.
+ * - When the account may first redeem ([firstRedeemAt], AND-1011), from the same status answer
+ *   and from a redeem refused for that wait.
  */
 @Singleton
 class PaEAccountRestriction internal constructor(
@@ -103,6 +106,20 @@ class PaEAccountRestriction internal constructor(
    */
   val info: StateFlow<PaERestrictionInfo?> = _info.asStateFlow()
 
+  private val _firstRedeemAt = MutableStateFlow<Instant?>(null)
+
+  /**
+   * When the signed-in account may redeem for the first time (AND-1011, plan section 3.5): the
+   * status's `first_redeem_at`, or the `retry_at` of a redeem refused for that wait, so the hub
+   * and the refusal never disagree in one session. Null when nothing says so: the hub then
+   * follows the units alone, and the backend still refuses an early redeem.
+   */
+  val firstRedeemAt: StateFlow<Instant?> = _firstRedeemAt.asStateFlow()
+
+  // The first-redeem time a refused redeem told; it stands when a status answer has none (an
+  // older backend).
+  private var refusedFirstRedeemAt: Instant? = null
+
   // Bumped when the account changes: a refusal handled across that change is not this account's.
   private val accountGeneration = AtomicInteger()
 
@@ -119,6 +136,7 @@ class PaEAccountRestriction internal constructor(
       refusals.collect { refusal ->
         try {
           if (refusal.code == PaERefusalCode.ACCOUNT_RESTRICTED) onAccountRefusal(refusal)
+          if (refusal.isFirstRedeemWait()) onFirstRedeemRefusal(refusal.retryAt)
         } catch (e: CancellationException) {
           throw e
         } catch (e: Exception) {
@@ -151,6 +169,8 @@ class PaEAccountRestriction internal constructor(
     refreshJob?.cancel()
     refreshJob = null
     nextAskAtMillis = null
+    refusedFirstRedeemAt = null
+    _firstRedeemAt.value = null
     setInfo(null)
     _state.value = PaEAccountRestrictionState.UNKNOWN
     _settled.value = false
@@ -178,11 +198,13 @@ class PaEAccountRestriction internal constructor(
         PaEAccountStatus.RESTRICTED -> {
           setInfo(answer.restriction)
           _state.value = PaEAccountRestrictionState.RESTRICTED
+          _firstRedeemAt.value = answer.firstRedeemAt ?: refusedFirstRedeemAt
         }
 
         PaEAccountStatus.NOT_RESTRICTED -> {
           setInfo(null)
           _state.value = PaEAccountRestrictionState.NOT_RESTRICTED
+          _firstRedeemAt.value = answer.firstRedeemAt ?: refusedFirstRedeemAt
         }
 
         // What was known stays known; the next screen may try again soon.
@@ -201,6 +223,17 @@ class PaEAccountRestriction internal constructor(
     _settled.value = true
     ask(force = true)
   }
+
+  private suspend fun onFirstRedeemRefusal(retryAt: Instant?) {
+    if (retryAt == null) return
+    val generation = accountGeneration.get()
+    if (!signedIn() || generation != accountGeneration.get()) return
+    refusedFirstRedeemAt = retryAt
+    _firstRedeemAt.value = retryAt
+  }
+
+  private fun PaERefusal.isFirstRedeemWait() =
+    code == PaERefusalCode.REDEEM_LIMIT && reason == PaERefusalReason.FIRST_REDEEM_WAIT
 
   /**
    * Keeps [newInfo] and, when it ends at a time still to come, asks the backend again just

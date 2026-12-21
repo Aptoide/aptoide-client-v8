@@ -1,6 +1,7 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
+import java.time.Instant
 
 /** The backend's answer about the signed-in account's standing (AND-951). */
 enum class PaEAccountStatus {
@@ -16,10 +17,13 @@ enum class PaEAccountStatus {
  *
  * @param restriction why and until when; only for [PaEAccountStatus.RESTRICTED], and null when
  * the backend did not say (its switch is off, or it is older).
+ * @param firstRedeemAt when the account's first redeem is allowed (AND-1011, B4); null when the
+ * backend did not say (no reward yet, the rule off, an older backend) or the call failed.
  */
 data class PaEAccountStatusAnswer(
   val status: PaEAccountStatus,
   val restriction: PaERestrictionInfo? = null,
+  val firstRedeemAt: Instant? = null,
 )
 
 /**

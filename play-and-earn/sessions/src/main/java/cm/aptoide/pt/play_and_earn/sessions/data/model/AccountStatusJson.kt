@@ -16,4 +16,9 @@ internal data class AccountStatusJson(
   val reason: String? = null,
   @SerializedName("ends_at") val endsAt: String? = null,
   val permanent: Boolean? = null,
+  /**
+   * AND-1011 (B4): when the account may redeem for the first time, "YYYY-MM-DDTHH:MM:SSZ"; null
+   * when it has no reward yet or the rule is off, and absent on older backends.
+   */
+  @SerializedName("first_redeem_at") val firstRedeemAt: String? = null,
 )

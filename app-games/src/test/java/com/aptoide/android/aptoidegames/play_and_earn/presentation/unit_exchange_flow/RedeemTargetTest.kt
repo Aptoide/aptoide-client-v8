@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow
 
 import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.REDEEM_AMOUNT
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal

@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.domain
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalReason
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionReason
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
@@ -40,6 +41,7 @@ internal class PaEAccountRestrictionTest {
   private class FakeAccountStatus : PaEAccountStatusRepository {
     var calls = 0
     var answer = PaEAccountStatus.NOT_RESTRICTED
+    var firstRedeemAt: Instant? = null
 
     // What a restricted answer says of the restriction (AND-1008): null with the switch off.
     var info: PaERestrictionInfo? = null
@@ -55,6 +57,7 @@ internal class PaEAccountRestrictionTest {
       return PaEAccountStatusAnswer(
         status = status,
         restriction = info.takeIf { status == PaEAccountStatus.RESTRICTED },
+        firstRedeemAt = firstRedeemAt,
       )
     }
 
@@ -429,6 +432,67 @@ internal class PaEAccountRestrictionTest {
 
     m Then "the new account is not marked restricted"
     assertEquals(UNKNOWN, restriction.state.value)
+  }
+
+  // AND-1011 (plan section 3.5): the first-redeem time, for the hub's balance card.
+  @Test
+  fun `The first-redeem time comes with the status`() = coScenario { scope ->
+    m Given "the backend says the account may first redeem tomorrow"
+    val tomorrow = Instant.parse("2026-12-21T10:00:00Z")
+    accountStatus.firstRedeemAt = tomorrow
+    val restriction = scope.restriction()
+
+    m When "the status is asked"
+    restriction.refresh()
+
+    m Then "the time is kept"
+    assertEquals(tomorrow, restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `A refused redeem's retry_at stands when the status has no time`() = coScenario { scope ->
+    m Given "a backend whose status has no first-redeem time (older), and a known account"
+    val retryAt = Instant.parse("2026-12-21T10:00:00Z")
+    val restriction = scope.restriction()
+    restriction.refresh()
+    assertNull(restriction.firstRedeemAt.value)
+
+    m When "a redeem is refused for the first-redeem wait, then the status is asked again"
+    refusals.emit(
+      PaERefusal(PaERefusalCode.REDEEM_LIMIT, retryAt, PaERefusalReason.FIRST_REDEEM_WAIT)
+    )
+    now += REFRESH_INTERVAL_MS
+    restriction.refresh()
+
+    m Then "the refusal's time is what the card reads, even after the status answer"
+    assertEquals(2, accountStatus.calls)
+    assertEquals(retryAt, restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `Other limits do not set the first-redeem time`() = coScenario { scope ->
+    m Given "a signed-in account"
+    val restriction = scope.restriction()
+
+    m When "a redeem is refused for the daily limit, with a retry time"
+    refusals.emit(PaERefusal(PaERefusalCode.REDEEM_LIMIT, Instant.parse("2026-12-21T10:00:00Z")))
+
+    m Then "there is no first-redeem time"
+    assertNull(restriction.firstRedeemAt.value)
+  }
+
+  @Test
+  fun `The first-redeem time is forgotten with the account`() = coScenario { scope ->
+    m Given "an account with a first-redeem time"
+    accountStatus.firstRedeemAt = Instant.parse("2026-12-21T10:00:00Z")
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the account changes"
+    restriction.forget()
+
+    m Then "nothing is known about the next one's"
+    assertNull(restriction.firstRedeemAt.value)
   }
 
   // AND-1008, found on the device: the restricted screen rechecks every minute, and reading the

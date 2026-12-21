@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.home
 
 import cm.aptoide.pt.test.gherkin.scenario
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.playAndEarnRewardsRoute
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
@@ -14,6 +13,9 @@ internal class RewardsDestinationTest {
   private val tabsWithRewards = listOf(HomeTab.ForYou, HomeTab.Rewards)
   private val tabsWithoutRewards = listOf(HomeTab.ForYou, HomeTab.Bonus)
   private val homeRewardsTab = "games?initialHomeTab=Rewards"
+
+  // AND-1011: a link into the hub says so, for pae_hub_shown's entry.
+  private val rewardsLink = "playAndEarnRewards?entry=link"
 
   @ParameterizedTest(name = "tab row shown={0}, Rewards tab={1}")
   @CsvSource("true,true", "true,false", "false,true", "false,false")
@@ -32,8 +34,8 @@ internal class RewardsDestinationTest {
       tabs = tabs,
     )
 
-    m Then "it is the Rewards route"
-    assertEquals(playAndEarnRewardsRoute, destination)
+    m Then "it is the Rewards route, as a link"
+    assertEquals(rewardsLink, destination)
   }
 
   @ParameterizedTest(name = "switch on={0}, Play & Earn shown={1}")
@@ -69,7 +71,7 @@ internal class RewardsDestinationTest {
     m When "the Rewards destination is resolved"
     val destination = rewardsDestination(navEnabled, showPlayAndEarn, showHomeTabRow, tabs)
 
-    m Then "it is today's answer: the Rewards route"
-    assertEquals(playAndEarnRewardsRoute, destination)
+    m Then "it is today's answer: the Rewards route, as a link"
+    assertEquals(rewardsLink, destination)
   }
 }

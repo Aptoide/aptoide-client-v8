@@ -554,10 +554,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Concedi <1>permessi di sovrapposizione e tempo di gioco</1> per visualizzare i tuoi progressi e i tuoi premi in base al tempo trascorso nel gioco.]]></string>
   <string name="play_and_earn_lets_go_button">Andiamo</string>
   <string name="play_and_earn_how_it_works_title">Come funziona</string>
-  <string name="play_and_earn_pick_featured_game_body">Scegli un gioco in primo piano</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contribuisce ai checkpoint</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Sblocca i premi &amp; converti in saldo</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Scegli il tuo gioco e inizia a giocare!</string>
   <string name="play_and_earn_challenge_completed_title">Sfida completata</string>
   <string name="play_and_earn_welcome_back_title">Bentornato</string>
   <string name="play_and_earn_level_up_title">Sali di livello</string>
@@ -570,9 +567,6 @@
   <string name="play_and_earn_missions_title">Missioni</string>
   <string name="play_and_earn_checkpoints_title">Punti di controllo</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Per saperne di più</string>
-  <string name="play_and_earn_level_achieved_body">Livello %1$d raggiunto!</string>
-  <string name="play_and_earn_more_you_play_body">Più giochi, più guadagni! Controlla i tuoi premi e guarda crescere il tuo saldo.</string>
   <string name="play_and_earn_keep_playing_title">Continua a giocare</string>
   <string name="play_and_earn_play_button">Gioca</string>
   <string name="play_and_earn_install_button">Installare</string>
@@ -583,6 +577,33 @@
   <string name="play_and_earn_mission_completed_notification_body">Hai guadagnato %1$d UT in %2$s</string>
   <string name="settings_play_and_earn_tracking">Monitoraggio Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide misura la tua attività nelle app per accreditarti il tempo di gioco. Se disattivato, giocando tramite Aptoide vengono tracciate solo le missioni confermate dal gioco stesso.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d unità</item>
+    <item quantity="other">%1$d unità</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">su %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d unità = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Mancano %1$s alla tua ricompensa</string>
+  <string name="play_and_earn_hub_first_redeem_on">La tua prima ricompensa si sblocca il %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Riscatta %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Riscatta a %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Saldo non disponibile</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Accedi e ottieni %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Accedi per iniziare a guadagnare</string>
+  <string name="play_and_earn_hub_sign_in_body">Gioca, guadagna unità e scambiale con codici Robux o Free Fire. %1$d unità = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Gioca, guadagna unità e scambiale con codici Robux o Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Accedi con Google</string>
+  <string name="play_and_earn_hub_how_install">Installa un gioco da Ricompense</string>
+  <string name="play_and_earn_hub_how_missions">Completa le sue missioni</string>
+  <string name="play_and_earn_hub_how_swap">Scambia %1$s con un codice da %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Scambia %1$s con un codice Robux o Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Guadagna di più</string>
+  <string name="play_and_earn_chip_earn">Guadagna</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d UNITÀ</item>
+    <item quantity="other">+ %1$d UNITÀ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s in %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Ce l\'hai fatta! Il tuo viaggio verso i premi inizia ora 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Un paio di impostazioni Android da sbloccare e i tuoi premi iniziano ad arrivare.</string>
@@ -683,7 +704,6 @@
   <string name="play_and_earn_tap_to_collect">Tocca per raccogliere</string>
   <string name="play_and_earn_earn_title">Guadagna %1$s</string>
   <string name="play_and_earn_more_games_more">Più giochi. Più %1$s.</string>
-  <string name="play_and_earn_rewards_install_play_title">Installa giochi. Gioca ai tuoi preferiti.</string>
   <string name="play_and_earn_earn_amount_badge">Guadagna %1$s</string>
   <string name="account_sign_in_title">Accedi</string>
   <string name="account_sign_in_play_and_earn_body">Accedi per scrivere recensioni e commenti o per guadagnare premi con Play &amp; Earn.</string>

@@ -533,10 +533,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">Jum!</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
-  <string name="play_and_earn_pick_featured_game_body">Pick a featured game</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
   <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
@@ -549,9 +546,6 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_missions_title">Missions</string>
   <string name="play_and_earn_checkpoints_title">Checkpoints</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Ketahui Lanjut</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
-  <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
   <string name="play_and_earn_play_button">Main</string>
   <string name="play_and_earn_install_button">Pasang</string>
@@ -562,6 +556,31 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_mission_completed_notification_body">Anda memperoleh %1$d UT dalam %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide mengukur aktiviti anda dalam aplikasi untuk mengkreditkan masa bermain anda. Apabila dimatikan, bermain melalui Aptoide hanya menjejak misi yang disahkan oleh permainan itu sendiri.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="other">%1$d unit</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">daripada %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d unit = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">%1$s lagi untuk ganjaran anda</string>
+  <string name="play_and_earn_hub_first_redeem_on">Ganjaran pertama anda dibuka pada %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Tebus %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Tebus pada %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Baki tidak tersedia</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Log masuk dan dapatkan %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Log masuk untuk mula memperoleh ganjaran</string>
+  <string name="play_and_earn_hub_sign_in_body">Main permainan, kumpul unit dan tukarkannya dengan kod Robux atau Free Fire. %1$d unit = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Main permainan, kumpul unit dan tukarkannya dengan kod Robux atau Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Log masuk dengan Google</string>
+  <string name="play_and_earn_hub_how_install">Pasang permainan daripada Ganjaran</string>
+  <string name="play_and_earn_hub_how_missions">Selesaikan misinya</string>
+  <string name="play_and_earn_hub_how_swap">Tukar %1$s dengan kod bernilai %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Tukar %1$s dengan kod Robux atau Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Peroleh lebih banyak</string>
+  <string name="play_and_earn_chip_earn">Peroleh</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="other">+ %1$d UNIT</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s dalam %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Buka beberapa tetapan Android dan ganjaran anda akan mula masuk.</string>
@@ -740,7 +759,6 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn sehingga $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> dalam %2$s milik anda!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Anda kutip <1>%1$s</1> dalam %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Pasang Permainan. Main kegemaran anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log masuk supaya kami tahu ke mana untuk menghantar <1>%1$s</1> anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketik untuk Kutip</string>
   <plurals name="top_charts_installed_hidden">

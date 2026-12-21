@@ -571,10 +571,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Acordă <1>permisiuni de suprapunere și timp de joc</1> pentru a afișa progresul și recompensele tale în funcție de timpul petrecut în joc.]]></string>
   <string name="play_and_earn_lets_go_button">Să mergem</string>
   <string name="play_and_earn_how_it_works_title">Cum funcționează</string>
-  <string name="play_and_earn_pick_featured_game_body">Alege un joc recomandat</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contribuie la punctele de control</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Deblocați recompense &amp; convertiți în sold</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Alegeți jocul și începeți să jucați!</string>
   <string name="play_and_earn_challenge_completed_title">Provocare finalizată</string>
   <string name="play_and_earn_welcome_back_title">Bine ai revenit</string>
   <string name="play_and_earn_level_up_title">Nivel superior</string>
@@ -587,9 +584,6 @@
   <string name="play_and_earn_missions_title">Misiuni</string>
   <string name="play_and_earn_checkpoints_title">Puncte de control</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Aflați mai multe</string>
-  <string name="play_and_earn_level_achieved_body">Nivelul %1$d atins!</string>
-  <string name="play_and_earn_more_you_play_body">Cu cât joci mai mult, cu atât câștigi mai mult! Verifică recompensele și vezi cum crește soldul tău.</string>
   <string name="play_and_earn_keep_playing_title">Continuă să joci</string>
   <string name="play_and_earn_play_button">Joacă</string>
   <string name="play_and_earn_install_button">Instalați</string>
@@ -600,6 +594,35 @@
   <string name="play_and_earn_mission_completed_notification_body">Ai câștigat %1$d UT în %2$s</string>
   <string name="settings_play_and_earn_tracking">Urmărire Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide îți măsoară activitatea din aplicații pentru a-ți credita timpul jucat. Când este dezactivat, jocul prin Aptoide urmărește doar misiunile pe care le confirmă jocul însuși.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d unitate</item>
+    <item quantity="few">%1$d unități</item>
+    <item quantity="other">%1$d de unități</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">din %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d unități = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Mai ai %1$s până la recompensă</string>
+  <string name="play_and_earn_hub_first_redeem_on">Prima ta recompensă se deblochează pe %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Răscumpără %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Răscumpără la %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Sold indisponibil</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Conectează-te și primește %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Conectează-te pentru a începe să câștigi</string>
+  <string name="play_and_earn_hub_sign_in_body">Joacă, câștigă unități și schimbă-le pe coduri Robux sau Free Fire. %1$d unități = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Joacă, câștigă unități și schimbă-le pe coduri Robux sau Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Conectare cu Google</string>
+  <string name="play_and_earn_hub_how_install">Instalează un joc din Recompense</string>
+  <string name="play_and_earn_hub_how_missions">Finalizează-i misiunile</string>
+  <string name="play_and_earn_hub_how_swap">Schimbă %1$s pe un cod de %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Schimbă %1$s pe un cod Robux sau Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Câștigă mai mult</string>
+  <string name="play_and_earn_chip_earn">Câștigă</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d UNITATE</item>
+    <item quantity="few">+ %1$d UNITĂȚI</item>
+    <item quantity="other">+ %1$d DE UNITĂȚI</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s în %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Succes! Călătoria ta către recompense începe acum 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Deblochează câteva setări Android și recompensele tale încep să curgă.</string>
@@ -784,7 +807,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn până la $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> în %2$s sunt ai tăi!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Ai câștigat <1>%1$s</1> în %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Instalează jocuri. Joacă-ți preferatul.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Conectează-te ca să știm unde să-ți trimitem <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Atinge pentru a colecta</string>
   <plurals name="top_charts_installed_hidden">

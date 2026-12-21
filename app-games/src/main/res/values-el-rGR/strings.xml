@@ -551,10 +551,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Χορηγήστε <1>δικαιώματα επικάλυψης και χρόνου παιχνιδιού</1> για να εμφανίσετε την πρόοδό σας και τις ανταμοιβές σας με βάση τον χρόνο που έχετε αφιερώσει στο παιχνίδι.]]></string>
   <string name="play_and_earn_lets_go_button">Πάμε</string>
   <string name="play_and_earn_how_it_works_title">Πώς λειτουργεί</string>
-  <string name="play_and_earn_pick_featured_game_body">Επιλέξτε ένα προτεινόμενο παιχνίδι</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">Το XP συμβάλλει στα σημεία ελέγχου</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Ξεκλείδωσε ανταμοιβές &amp; μετατροπή σε υπόλοιπο</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Επιλέξτε το παιχνίδι σας και αρχίστε να παίζετε!</string>
   <string name="play_and_earn_challenge_completed_title">Πρόκληση ολοκληρώθηκε</string>
   <string name="play_and_earn_welcome_back_title">Καλώς ήρθατε ξανά</string>
   <string name="play_and_earn_level_up_title">Ανεβείτε επίπεδο</string>
@@ -567,9 +564,6 @@
   <string name="play_and_earn_missions_title">Αποστολές</string>
   <string name="play_and_earn_checkpoints_title">Σημεία ελέγχου</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Μπόνους</string>
-  <string name="play_and_earn_know_more_button">Μάθετε περισσότερα</string>
-  <string name="play_and_earn_level_achieved_body">Επίπεδο %1$d επιτεύχθηκε!</string>
-  <string name="play_and_earn_more_you_play_body">Όσο περισσότερο παίζετε, τόσο περισσότερα κερδίζετε! Ελέγξτε τις ανταμοιβές σας και δείτε το υπόλοιπό σας να αυξάνεται.</string>
   <string name="play_and_earn_keep_playing_title">Συνέχισε να παίζεις</string>
   <string name="play_and_earn_play_button">Παιχνίδι</string>
   <string name="play_and_earn_install_button">Εγκατάσταση</string>
@@ -580,6 +574,33 @@
   <string name="play_and_earn_mission_completed_notification_body">Κερδίσατε %1$d UT σε %2$s</string>
   <string name="settings_play_and_earn_tracking">Παρακολούθηση Play &amp; Earn</string>
   <string name="settings_play_and_earn_tracking_description">Το Aptoide μετρά τη δραστηριότητά σας μέσα στις εφαρμογές για να σας πιστώνει τον χρόνο παιχνιδιού. Όταν είναι απενεργοποιημένο, το παιχνίδι μέσω του Aptoide καταγράφει μόνο τις αποστολές που επιβεβαιώνει το ίδιο το παιχνίδι.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d μονάδα</item>
+    <item quantity="other">%1$d μονάδες</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">από %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d μονάδες = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Ακόμη %1$s για την ανταμοιβή σας</string>
+  <string name="play_and_earn_hub_first_redeem_on">Η πρώτη σας ανταμοιβή ξεκλειδώνει στις %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Εξαργύρωση %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Εξαργύρωση από %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Το υπόλοιπο δεν είναι διαθέσιμο</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Συνδεθείτε και κερδίστε %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>
+  <string name="play_and_earn_hub_sign_in_body">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire. %1$d μονάδες = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire.</string>
+  <string name="play_and_earn_hub_sign_in_button">Σύνδεση με Google</string>
+  <string name="play_and_earn_hub_how_install">Εγκαταστήστε ένα παιχνίδι από τις Ανταμοιβές</string>
+  <string name="play_and_earn_hub_how_missions">Ολοκληρώστε τις αποστολές του</string>
+  <string name="play_and_earn_hub_how_swap">Ανταλλάξτε %1$s με κωδικό %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Ανταλλάξτε %1$s με κωδικό Robux ή Free Fire</string>
+  <string name="play_and_earn_hub_earn_more_title">Κερδίστε περισσότερα</string>
+  <string name="play_and_earn_chip_earn">Κερδίστε</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d ΜΟΝΑΔΑ</item>
+    <item quantity="other">+ %1$d ΜΟΝΑΔΕΣ</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s σε %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Επιτυχία! Το ταξίδι σας προς τις ανταμοιβές ξεκινά τώρα 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Ξεκλειδώστε μερικές ρυθμίσεις του Android και οι ανταμοιβές σας αρχίζουν να έρχονται.</string>
@@ -761,7 +782,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn έως $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> σε %2$s είναι δικά σας!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Κερδίσατε <1>%1$s</1> σε %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Εγκαταστήστε παιχνίδια. Παίξτε τα αγαπημένα σας.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
   <plurals name="top_charts_installed_hidden">

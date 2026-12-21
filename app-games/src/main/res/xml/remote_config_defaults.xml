@@ -74,7 +74,7 @@
   <!-- Play & Earn revamp (AND-1003): kill switches and waits, see PaERevampFlags.kt. -->
   <entry>
     <key>pae_rewards_nav_enabled</key>
-    <value>false</value>
+    <value>true</value>
   </entry>
   <entry>
     <key>pae_install_states_enabled</key>

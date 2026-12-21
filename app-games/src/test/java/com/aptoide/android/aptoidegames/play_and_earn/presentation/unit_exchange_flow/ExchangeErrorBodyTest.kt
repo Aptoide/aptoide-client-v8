@@ -2,6 +2,9 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchang
 
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.FirstRedeemWaitCard
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.firstRedeemWaitCard
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitChanges
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals

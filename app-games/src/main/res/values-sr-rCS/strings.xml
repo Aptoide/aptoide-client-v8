@@ -570,10 +570,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">Idemo</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
-  <string name="play_and_earn_pick_featured_game_body">Pick a featured game</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
   <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
@@ -586,9 +583,6 @@
   <string name="play_and_earn_missions_title">Missions</string>
   <string name="play_and_earn_checkpoints_title">Checkpoints</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Saznajte više</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
-  <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
   <string name="play_and_earn_play_button">Igraj</string>
   <string name="play_and_earn_install_button">Instaliraj</string>
@@ -599,6 +593,35 @@
   <string name="play_and_earn_mission_completed_notification_body">Zaradili ste %1$d UT u %2$s</string>
   <string name="settings_play_and_earn_tracking">Play &amp; Earn Tracking</string>
   <string name="settings_play_and_earn_tracking_description">Aptoide meri vašu aktivnost u aplikacijama da bi vam uračunao vreme igranja. Kada je isključeno, igranje preko Aptoide-a prati samo misije koje sama igra potvrdi.</string>
+  <plurals name="play_and_earn_hub_units">
+    <item quantity="one">%1$d jedinica</item>
+    <item quantity="few">%1$d jedinice</item>
+    <item quantity="other">%1$d jedinica</item>
+  </plurals>
+  <string name="play_and_earn_hub_of_target">od %1$s</string>
+  <string name="play_and_earn_hub_units_per_money">%1$d jedinica = %2$s</string>
+  <string name="play_and_earn_hub_to_your_reward">Još %1$s do vaše nagrade</string>
+  <string name="play_and_earn_hub_first_redeem_on">Vaša prva nagrada se otključava %1$s.</string>
+  <string name="play_and_earn_hub_redeem_button">Iskoristi %1$s</string>
+  <string name="play_and_earn_hub_redeem_at_button">Iskoristi od %1$s</string>
+  <string name="play_and_earn_hub_balance_failed">Stanje nije dostupno</string>
+  <string name="play_and_earn_hub_sign_in_get_title">Prijavite se i dobijte %1$s</string>
+  <string name="play_and_earn_hub_sign_in_start_title">Prijavite se da biste počeli da zarađujete</string>
+  <string name="play_and_earn_hub_sign_in_body">Igrajte igre, zarađujte jedinice i zamenite ih za Robux ili Free Fire kodove. %1$d jedinica = %2$s.</string>
+  <string name="play_and_earn_hub_sign_in_body_no_rate">Igrajte igre, zarađujte jedinice i zamenite ih za Robux ili Free Fire kodove.</string>
+  <string name="play_and_earn_hub_sign_in_button">Prijavi se pomoću Google-a</string>
+  <string name="play_and_earn_hub_how_install">Instalirajte igru iz odeljka Nagrade</string>
+  <string name="play_and_earn_hub_how_missions">Završite njene misije</string>
+  <string name="play_and_earn_hub_how_swap">Zamenite %1$s za kod od %2$s</string>
+  <string name="play_and_earn_hub_how_swap_no_rate">Zamenite %1$s za Robux ili Free Fire kod</string>
+  <string name="play_and_earn_hub_earn_more_title">Zaradite više</string>
+  <string name="play_and_earn_chip_earn">Zaradite</string>
+  <plurals name="play_and_earn_plus_units">
+    <item quantity="one">+ %1$d JEDINICA</item>
+    <item quantity="few">+ %1$d JEDINICE</item>
+    <item quantity="other">+ %1$d JEDINICA</item>
+  </plurals>
+  <string name="play_and_earn_redeem_amount_in">%1$s u %2$s</string>
   <!-- Play and Earn - Permissions-->
   <string name="play_and_earn_permissions_success_snackbar">Success! Your rewards journey begins now 🎉</string>
   <string name="play_and_earn_permissions_allow_permissions_body">Otključajte nekoliko Android podešavanja i nagrade počinju da stižu.</string>
@@ -783,7 +806,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn do $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> u %2$s je vaše!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Zaradili ste <1>%1$s</1> u %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Instalirajte igre. Igrajte omiljenu.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Prijavite se da znamo gde da pošaljemo vaše <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Dodirnite za preuzimanje</string>
   <plurals name="top_charts_installed_hidden">

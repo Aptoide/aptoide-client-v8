@@ -527,6 +527,7 @@ class PaEAnalytics @Inject constructor(
   companion object {
     const val SOURCE_APKFY = "apkfy"
     const val SOURCE_GAMES_FEED = "games_feed"
+    const val SOURCE_HUB = "hub"
 
     /** Retry on the snack of a bonus claim that failed (AND-1009). */
     const val SOURCE_BONUS_RETRY = "bonus_retry"

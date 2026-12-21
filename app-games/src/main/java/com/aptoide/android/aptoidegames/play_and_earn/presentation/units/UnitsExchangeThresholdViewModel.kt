@@ -13,6 +13,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import java.math.BigDecimal
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,6 +28,14 @@ class UnitsExchangeThresholdViewModel @Inject constructor(
       started = SharingStarted.WhileSubscribed(5000L),
       initialValue = UNITS_EXCHANGE_THRESHOLD,
     )
+
+  // AND-1011: /api/client/config's redeem_reward_usd; null until/unless it is sent.
+  val configuredReward: StateFlow<BigDecimal?> = paEPreferencesRepository.observeRedeemRewardUsd()
+    .stateIn(
+      scope = viewModelScope,
+      started = SharingStarted.WhileSubscribed(5000L),
+      initialValue = null,
+    )
 }
 
 @Composable
@@ -38,3 +47,18 @@ fun rememberUnitsExchangeThreshold(): Long = runPreviewable(
     threshold
   }
 )
+
+/** The client config's reward amount, null when it sent none (the hub decides the fallback). */
+@Composable
+fun rememberConfiguredRedeemReward(): BigDecimal? = runPreviewable(
+  preview = { null },
+  real = {
+    val vm = hiltViewModel<UnitsExchangeThresholdViewModel>()
+    val reward by vm.configuredReward.collectAsState()
+    reward
+  }
+)
+
+/** What one redeem is worth: the config's amount or [REDEEM_AMOUNT] (AND-1011, P6). */
+@Composable
+fun rememberRedeemRewardAmount(): BigDecimal = rewardAmount(rememberConfiguredRedeemReward())
