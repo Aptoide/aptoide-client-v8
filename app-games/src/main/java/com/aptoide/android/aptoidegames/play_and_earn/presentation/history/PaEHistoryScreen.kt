@@ -32,6 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.extensions.ScreenData
 import cm.aptoide.pt.play_and_earn.sessions.domain.PAE_HISTORY_LIMIT
@@ -79,10 +81,13 @@ fun PaEHistoryScreen(navigateBack: () -> Unit) {
   val (state, retry) = rememberPaEHistory()
   val paeAnalytics = rememberPaEAnalytics()
 
-  // Signed out (here, or in another screen while this one was behind): nothing to show.
+  // Signed out (here, or in another screen while this one was behind): nothing to show. Closes
+  // only once the screen is resumed: popping it while it is still coming back into view (back
+  // from the screen where the user signed out) froze the transition half-faded.
   val currentNavigateBack by rememberUpdatedState(navigateBack)
-  LaunchedEffect(state) {
-    if (state == PaEHistoryUiState.SignedOut) currentNavigateBack()
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  LaunchedEffect(state, lifecycle) {
+    if (state == PaEHistoryUiState.SignedOut) lifecycle.withResumed { currentNavigateBack() }
   }
   // Once per visit, when the first request ends: not again after a Retry, an account change or a
   // rotation.
