@@ -73,6 +73,7 @@ import com.aptoide.android.aptoidegames.notifications.NotificationsPermissionReq
 import com.aptoide.android.aptoidegames.permissions.notifications.NotificationsPermissionViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.installs.PaEInstallLimitSnack
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.levelUpScreen
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.history.playAndEarnHistoryScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.playAndEarnPermissionsScreen
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.ClaimedRewardDialog
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
@@ -464,6 +465,13 @@ private fun NavigationGraph(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
       screenData = playAndEarnRewardsScreen()
+    )
+
+    // Not inside the restricted gate: a restricted account reads its own history (AND-1012, P10).
+    animatedComposable(
+      navigate = navController::navigateTo,
+      goBack = navController::navigateUp,
+      screenData = playAndEarnHistoryScreen()
     )
 
     animatedComposable(
