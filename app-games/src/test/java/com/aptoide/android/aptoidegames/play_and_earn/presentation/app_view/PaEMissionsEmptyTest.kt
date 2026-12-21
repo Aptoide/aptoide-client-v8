@@ -46,6 +46,15 @@ internal class PaEMissionsEmptyTest {
   }
 
   @Test
+  fun `A mission that is not time-based, with usage tracking off, is something to show`() {
+    val answer = missions(
+      missions = listOf(mission(PaEMissionType.PLAY_TIME), mission(PaEMissionType.EVENT))
+    )
+
+    assertFalse(answer.hasNothingToShow(isUsageTrackingEnabled = false))
+  }
+
+  @Test
   fun `Time-based missions with usage tracking on are something to show`() {
     val answer = missions(missions = listOf(mission(PaEMissionType.PLAY_TIME)))
 

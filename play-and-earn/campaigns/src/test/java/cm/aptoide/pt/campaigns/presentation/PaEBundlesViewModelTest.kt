@@ -13,7 +13,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.io.IOException
@@ -105,10 +104,26 @@ internal class PaEBundlesViewModelTest {
   )
 
   @Test
-  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"))
+  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"), PaEBundlesUiState.NoConnection)
 
   @Test
-  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException())
+  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException(), PaEBundlesUiState.Error)
+
+  @Test
+  fun `A late answer to an earlier load never replaces a newer one`() = coScenario {
+    m Given "a first load still running"
+    val repository = FakeRepository()
+    val first = repository.answer
+    val viewModel = PaEBundlesViewModel(repository)
+
+    m When "Retry loads the games, then the first load fails late"
+    repository.answer = CompletableDeferred(Result.success(bundles))
+    viewModel.reload()
+    first.complete(Result.failure(IOException("offline")))
+
+    m Then "the games stay shown"
+    assertEquals(PaEBundlesUiState.Idle(bundles), viewModel.uiState.value)
+  }
 
   private fun assertListShows(answer: Result<PaEBundles>, expected: PaEBundlesUiState) =
     coScenario {
@@ -122,11 +137,11 @@ internal class PaEBundlesViewModelTest {
       assertEquals(expected, viewModel.uiState.value)
     }
 
-  private fun assertRetryLoads(failure: Throwable) = coScenario {
+  private fun assertRetryLoads(failure: Throwable, failed: PaEBundlesUiState) = coScenario {
     m Given "a list that failed with $failure"
     val repository = FakeRepository().apply { answerNext(Result.failure(failure)) }
     val viewModel = PaEBundlesViewModel(repository)
-    assertTrue(viewModel.uiState.value !is PaEBundlesUiState.Idle)
+    assertEquals(failed, viewModel.uiState.value)
 
     m When "Retry is tapped while the backend has not answered yet"
     repository.answer = CompletableDeferred()

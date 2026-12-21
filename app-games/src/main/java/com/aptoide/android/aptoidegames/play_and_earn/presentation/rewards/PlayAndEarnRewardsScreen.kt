@@ -45,6 +45,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberShownOnce
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListEmpty
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListError
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListLoading
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEListNoConnection
@@ -162,10 +163,10 @@ private fun PaEHubGames(
     }
 
     PaEBundlesUiState.Loading -> PaEListLoading()
-    PaEBundlesUiState.Empty -> PaEListError(
-      onRetry = reload,
+    PaEBundlesUiState.Empty -> PaEListEmpty(
       title = stringResource(R.string.play_and_earn_hub_empty_title),
       subtitle = stringResource(R.string.play_and_earn_hub_empty_body),
+      onRetry = reload,
     )
 
     PaEBundlesUiState.NoConnection -> PaEListNoConnection(onRetry = reload)

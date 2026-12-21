@@ -150,10 +150,10 @@ internal class PaEAppMissionsViewModelTest {
     assertTabShows(IllegalStateException(), PaEMissionsUiState.Error)
 
   @Test
-  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"))
+  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"), PaEMissionsUiState.NoConnection)
 
   @Test
-  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException())
+  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException(), PaEMissionsUiState.Error)
 
   @Test
   fun `A failed reload keeps the missions shown`() = coScenario {
@@ -166,7 +166,10 @@ internal class PaEAppMissionsViewModelTest {
     viewModel.reload()
 
     m Then "the missions stay"
-    assertTrue(viewModel.uiState.value is PaEMissionsUiState.Idle)
+    assertEquals(
+      PaEMissionsUiState.Idle(missions(PaEAttributionStatus.ACTIVE)),
+      viewModel.uiState.value
+    )
   }
 
   private fun failingRepository(failure: Throwable) =
@@ -185,11 +188,11 @@ internal class PaEAppMissionsViewModelTest {
     assertEquals(expected, viewModel.uiState.value)
   }
 
-  private fun assertRetryLoads(failure: Throwable) = coScenario {
+  private fun assertRetryLoads(failure: Throwable, failed: PaEMissionsUiState) = coScenario {
     m Given "a tab that failed with $failure"
     val repository = failingRepository(failure)
     val viewModel = PaEAppMissionsViewModel("com.game", repository)
-    assertTrue(viewModel.uiState.value !is PaEMissionsUiState.Idle)
+    assertEquals(failed, viewModel.uiState.value)
 
     m When "Retry is tapped while the backend has not answered yet"
     val answer = CompletableDeferred<Result<PaEMissions>>()

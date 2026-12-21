@@ -38,22 +38,26 @@ fun PaEListNoConnection(onRetry: () -> Unit, modifier: Modifier = Modifier) {
   NoConnectionView(onRetryClick = onRetry, modifier = modifier.listMessageSize())
 }
 
-/**
- * The generic error, with Retry; [title] and [subtitle] replace its text, as for an empty list.
- */
+/** The generic error, with Retry. */
 @Composable
-fun PaEListError(
+fun PaEListError(onRetry: () -> Unit, modifier: Modifier = Modifier) {
+  GenericErrorView(onRetryClick = onRetry, modifier = modifier.listMessageSize())
+}
+
+/** A list with nothing in it: the caller's [title] and [subtitle], with Retry. */
+@Composable
+fun PaEListEmpty(
+  title: String,
+  subtitle: String,
   onRetry: () -> Unit,
   modifier: Modifier = Modifier,
-  title: String? = null,
-  subtitle: String? = null,
 ) {
-  val sized = modifier.listMessageSize()
-  if (title == null) {
-    GenericErrorView(onRetryClick = onRetry, modifier = sized)
-  } else {
-    GenericErrorView(onRetryClick = onRetry, modifier = sized, title = title, subtitle = subtitle)
-  }
+  GenericErrorView(
+    onRetryClick = onRetry,
+    modifier = modifier.listMessageSize(),
+    title = title,
+    subtitle = subtitle,
+  )
 }
 
 private fun Modifier.listMessageSize() = fillMaxWidth().height(LIST_MESSAGE_HEIGHT)
