@@ -212,7 +212,8 @@ private fun PaESignInCardView(
       style = AGTypography.DescriptionGames,
       color = Palette.GreyLight,
     )
-    PrimaryButton(
+    // As in the guest mock-up: the Play & Earn accent, like Redeem.
+    AccentButton(
       onClick = onSignInClick,
       modifier = Modifier.fillMaxWidth(),
       title = stringResource(R.string.play_and_earn_hub_sign_in_button),
