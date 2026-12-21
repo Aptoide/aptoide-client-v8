@@ -318,7 +318,7 @@ private fun NavigationGraph(
     animatedComposable(
       navigate = navController::navigateTo,
       goBack = navController::navigateUp,
-      screenData = appViewScreen()
+      screenData = appViewScreen(showBottomSheet = showBottomSheet)
     )
 
     staticComposable(
