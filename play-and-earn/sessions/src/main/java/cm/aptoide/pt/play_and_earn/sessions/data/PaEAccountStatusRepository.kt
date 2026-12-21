@@ -1,5 +1,6 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
 import java.time.Instant
 
 /** The backend's answer about the signed-in account's standing (AND-951). */
@@ -12,12 +13,16 @@ enum class PaEAccountStatus {
 }
 
 /**
- * What `GET /api/v1/account/status` says about the signed-in account.
- * @param firstRedeemAt when its first redeem is allowed (AND-1011, B4); null when the backend did
- * not say (no reward yet, the rule off, an older backend) or the call failed.
+ * The backend's answer, with what it says of a restriction (AND-1008).
+ *
+ * @param restriction why and until when; only for [PaEAccountStatus.RESTRICTED], and null when
+ * the backend did not say (its switch is off, or it is older).
+ * @param firstRedeemAt when the account's first redeem is allowed (AND-1011, B4); null when the
+ * backend did not say (no reward yet, the rule off, an older backend) or the call failed.
  */
 data class PaEAccountStatusAnswer(
-  val restriction: PaEAccountStatus,
+  val status: PaEAccountStatus,
+  val restriction: PaERestrictionInfo? = null,
   val firstRedeemAt: Instant? = null,
 )
 
@@ -28,9 +33,6 @@ data class PaEAccountStatusAnswer(
  */
 interface PaEAccountStatusRepository {
 
-  /**
-   * The backend's answer; its restriction is [PaEAccountStatus.UNKNOWN] when it could not tell.
-   * Failures are not reported.
-   */
-  suspend fun getAccountStatus(): PaEAccountStatusAnswer
+  /** The backend's clear answer, or [PaEAccountStatus.UNKNOWN]; failures are not reported. */
+  suspend fun getStatus(): PaEAccountStatusAnswer
 }

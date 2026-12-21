@@ -56,7 +56,8 @@ import com.aptoide.android.aptoidegames.theme.Palette
 fun AppsGridBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
   val uiState = rememberBundleApps(bundle)
 
@@ -65,6 +66,7 @@ fun AppsGridBundle(
     uiState = uiState,
     navigate = navigate,
     spaceBy = spaceBy,
+    modifier = modifier,
   )
 }
 
@@ -73,9 +75,10 @@ private fun RealAppsGridBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
 ) {
-  Column {
+  Column(modifier = modifier) {
     when (uiState) {
       is AppsListUiState.Idle -> {
         BundleHeader(
@@ -114,7 +117,8 @@ internal fun AppsRowView(
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
   val bundleAnalytics = rememberBundleAnalytics()
-  val lazyListState = rememberImpressionTrackingListState(onItemVisible)
+  val impressions = rememberImpressionTracking(onItemVisible)
+  val lazyListState = impressions.listState
 
   SwipeListener(interactionSource = lazyListState.interactionSource)
   LazyRow(
@@ -123,7 +127,8 @@ internal fun AppsRowView(
         collectionInfo = CollectionInfo(1, appsList.size)
       }
       .fillMaxWidth()
-      .wrapContentHeight(),
+      .wrapContentHeight()
+      .then(impressions.modifier),
     state = lazyListState,
     contentPadding = PaddingValues(horizontal = 16.dp),
     horizontalArrangement = Arrangement.spacedBy(24.dp),

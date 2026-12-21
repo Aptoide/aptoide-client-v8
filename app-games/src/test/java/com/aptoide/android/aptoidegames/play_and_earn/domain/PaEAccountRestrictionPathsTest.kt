@@ -147,7 +147,7 @@ internal class PaEAccountRestrictionPathsTest {
   private fun TestScope.restriction() = PaEAccountRestriction(
     accountStatus = object : PaEAccountStatusRepository {
       // Cannot tell: a refusal's word stands.
-      override suspend fun getAccountStatus() = PaEAccountStatusAnswer(PaEAccountStatus.UNKNOWN)
+      override suspend fun getStatus() = PaEAccountStatusAnswer(PaEAccountStatus.UNKNOWN)
     },
     isSignedIn = { true },
     refusals = PaERefusalEvents.refusals,

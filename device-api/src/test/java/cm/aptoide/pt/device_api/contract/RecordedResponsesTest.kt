@@ -1,11 +1,13 @@
 package cm.aptoide.pt.device_api.contract
 
+import cm.aptoide.pt.device_api.catalog.CatalogParent
 import cm.aptoide.pt.device_api.error.Problem
 import cm.aptoide.pt.device_api.generated.model.AppResponse
 import cm.aptoide.pt.device_api.generated.model.ArtifactKind
 import cm.aptoide.pt.device_api.generated.model.CardsResponse
 import cm.aptoide.pt.device_api.generated.model.CategoriesResponse
 import cm.aptoide.pt.device_api.generated.model.HomeResponse
+import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.PromoKind
 import cm.aptoide.pt.device_api.generated.model.Provenance
 import cm.aptoide.pt.device_api.generated.model.RelatedAppsResponse
@@ -115,6 +117,47 @@ internal class RecordedResponsesTest {
   }
 
   @Test
+  fun `A scan verdict this build does not know reads as none, and the row is still read`() =
+    scenario {
+      m Given "a page whose row carries a verdict added after this build was made"
+      val served = """
+        {"items": [{"package_name": "a.game", "name": "A game",
+          "trust": {"scan_verdict": "quarantined"}, "size_bytes": 1024}]}
+      """.trimIndent()
+
+      m When "it is read"
+      val row = gson.fromJson(served, SearchResponse::class.java).items.orEmpty().single()
+
+      m Then "the row is there, with what else it says, and names no verdict"
+      assertEquals("a.game", row?.packageName)
+      assertEquals(1024L, row?.sizeBytes)
+      assertNull(row?.trust?.scanVerdict)
+    }
+
+  @Test
+  fun `A list row describes the release its page serves`() = scenario {
+    m Given "the recorded first page of a category, served after rows began to say more"
+    m When "it is read"
+    val page = gson.recorded<SearchResponse>("apps_page_described")
+
+    m Then "a row says its version, size, publisher, summary, scan verdict and first release"
+    val row = page.items.orEmpty().single { it.packageName == "com.imangi.templerun2" }
+    assertEquals("1.138.0", row.versionName)
+    assertEquals(190_807_086L, row.sizeBytes)
+    assertEquals("Imangi Studios", row.publisherName)
+    assertEquals(
+      "Run, jump, and escape in the ultimate endless jungle adventure game!",
+      row.summary,
+    )
+    assertEquals(ScanVerdict.TRUSTED, row.trust?.scanVerdict)
+    assertEquals("2013-01-23", row.firstReleasedAt)
+    m And "a row the service knows less of leaves that out"
+    val lesser = page.items.orEmpty().first()
+    assertNull(lesser.summary)
+    assertNull(lesser.firstReleasedAt)
+  }
+
+  @Test
   fun `A search answer is a page like a listing`() = scenario {
     m Given "the recorded answer of a search for minecraft"
     m When "it is read"
@@ -153,6 +196,17 @@ internal class RecordedResponsesTest {
   }
 
   @Test
+  fun `The recorded categories belong to the two halves the catalog is cut by`() = scenario {
+    m Given "the recorded categories"
+    m When "the parents they name are read"
+    val parents = gson.recorded<CategoriesResponse>("categories").categories
+      ?.mapNotNull { it.parent }?.toSet()
+
+    m Then "they are the two a listing can be asked for"
+    assertEquals(setOf(CatalogParent.GAMES, CatalogParent.APPS), parents)
+  }
+
+  @Test
   fun `Suggestions keep their order`() = scenario {
     m Given "the recorded suggestions for mine"
     m When "they are read"
@@ -184,6 +238,38 @@ internal class RecordedResponsesTest {
     assertEquals(3, grid.categories?.size)
     assertEquals("best apps collection", collection.title)
     assertEquals(3, collection.apps?.size)
+  }
+
+  @Test
+  fun `A home section says its name and how its row continues`() = scenario {
+    m Given "the recorded home of the whole catalog, served after sections began to say more"
+    m When "it is read"
+    val sections = gson.recorded<HomeResponse>("home_named").sections.orEmpty()
+
+    m Then "a chart says its name and the listing that continues it"
+    val chart = assertInstanceOf(HomeSection.TopChart::class.java, sections[0]).section
+    assertEquals("daab1635-d769-40f0-85dc-9925fb4eb6d2", chart.sectionSlug)
+    assertEquals(ListingSort.TRENDING, chart.listing?.sort)
+    assertNull(chart.listing?.category)
+    assertEquals(false, chart.hasMore)
+    m And "a collection says its name and the collection it shows the head of"
+    val collection = assertInstanceOf(HomeSection.AppCollection::class.java, sections[1]).section
+    assertEquals("e2fd3f84-dcb6-40ba-bd54-f37de04685ea", collection.sectionSlug)
+    assertEquals("top-royale", collection.collectionSlug)
+    assertEquals(false, collection.hasMore)
+  }
+
+  @Test
+  fun `A home served before sections said more reads as saying nothing`() = scenario {
+    m Given "the recorded home of the aptoide-games variant, from before"
+    m When "it is read"
+    val collection = gson.recorded<HomeResponse>("home").sections.orEmpty()
+      .filterIsInstance<HomeSection.AppCollection>().single().section
+
+    m Then "its section has no name, no collection and nothing more"
+    assertNull(collection.sectionSlug)
+    assertNull(collection.collectionSlug)
+    assertEquals(false, collection.hasMore ?: false)
   }
 
   @Test

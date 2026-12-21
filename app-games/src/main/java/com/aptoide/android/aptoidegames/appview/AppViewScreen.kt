@@ -123,8 +123,9 @@ import com.aptoide.android.aptoidegames.feature_apps.presentation.buildSeeMoreBo
 import com.aptoide.android.aptoidegames.feature_apps.presentation.rememberBonusBundle
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.isRTB
 import com.aptoide.android.aptoidegames.feature_rtb.presentation.rememberRTBCampaigns
+import com.aptoide.android.aptoidegames.installer.autoopen.autoOpenUtmMedium
+import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallAnswer
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallController
-import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallDefault
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallExperiment
 import com.aptoide.android.aptoidegames.installer.autoopen.rememberAutoOpenAfterInstallPreferences
 import com.aptoide.android.aptoidegames.installer.presentation.InstallView
@@ -436,7 +437,9 @@ fun AppViewContent(
   val autoOpenController = rememberAutoOpenAfterInstallController()
   val autoOpenExperiment = rememberAutoOpenAfterInstallExperiment()
   val autoOpenPreferences = rememberAutoOpenAfterInstallPreferences()
-  val autoOpenDefault = rememberAutoOpenAfterInstallDefault()
+  val autoOpenAnswer = rememberAutoOpenAfterInstallAnswer()
+  // A user with no answer keeps the off default; only the cohort tag depends on the answer
+  val autoOpenDefault = autoOpenAnswer ?: false
   val autoOpenSavedChoice = remember(autoOpenPreferences) { autoOpenPreferences?.getUserChoice() }
   val autoOpenInitial = autoOpenSavedChoice ?: autoOpenDefault
   var autoOpenAfterInstall by rememberSaveable(autoOpenInitial) {
@@ -530,14 +533,13 @@ fun AppViewContent(
           showUninstall = true,
         )
       } else {
-        val autoOpenUTMMedium = if (autoOpenBillingEligible) {
-          val cohort = if (autoOpenDefault) "open-on" else "open-off"
-          val baseMedium = utmsMap[UTM_MEDIUM]?.takeIf { it.isNotEmpty() }
-            ?: LocalUTMInfo.current.utmMedium
-          "$baseMedium-$cohort"
-        } else {
-          null
-        }
+        // No answer, no tag: the medium is left as it is, as for apps outside the test
+        val autoOpenUTMMedium = autoOpenUtmMedium(
+          medium = utmsMap[UTM_MEDIUM]?.takeIf { it.isNotEmpty() }
+            ?: LocalUTMInfo.current.utmMedium,
+          answer = autoOpenAnswer,
+          eligible = autoOpenBillingEligible
+        )
         WithUTM(medium = autoOpenUTMMedium, navigate = navigate) { _ ->
           InstallView(
             modifier = Modifier.padding(top = 24.dp, start = 16.dp, end = 16.dp),

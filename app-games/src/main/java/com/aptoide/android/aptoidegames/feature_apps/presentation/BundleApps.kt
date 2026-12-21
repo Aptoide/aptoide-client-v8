@@ -16,12 +16,15 @@ internal fun Bundle.heldApps(): AppsListUiState.Idle? =
 
 /** The apps of a row: the ones it holds, or else the ones read by its tag. */
 @Composable
-internal fun rememberBundleApps(bundle: Bundle): AppsListUiState {
+internal fun rememberBundleApps(bundle: Bundle): AppsListUiState =
+  rememberBundleAppsAndReload(bundle).first
+
+/**
+ * The apps of a row, as [rememberBundleApps] gives them, and the way to read them again when
+ * they could not be read: nothing to do for a row that holds its apps.
+ */
+@Composable
+internal fun rememberBundleAppsAndReload(bundle: Bundle): Pair<AppsListUiState, () -> Unit> {
   val held = remember(bundle.content) { bundle.heldApps() }
-  return if (held != null) {
-    held
-  } else {
-    val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
-    uiState
-  }
+  return if (held != null) held to {} else rememberAppsByTag(bundle.tag, bundle.timestamp)
 }

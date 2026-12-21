@@ -27,6 +27,12 @@
   <string name="my_games_empty">我们在您的设备上找不到任何安装的游戏！</string>
   <string name="my_games_progress_message">整理您的游戏</string>
   <string name="empty_category_body">这个类别中还没有应用！</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s 款游戏</item>
+  </plurals>
+  <string name="category_sort_top">热门</string>
+  <string name="category_sort_new">最新</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">获得通知！</string>
   <string name="notification_preparing_title">准备中</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">下载中%1$s%%/%2$s</string>
   <string name="notification_waiting_for_wifi_title">等待 Wi-Fi 中</string>
   <string name="notifications_context_body">我们会让您知道游戏世界的最新趋势！</string>
+  <string name="home_genres_title">按类型浏览</string>
+  <string name="home_genre_simulation">模拟</string>
+  <string name="home_genre_idle_and_clicker">放置与点击</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">动作</string>
+  <string name="home_genre_card_and_board">卡牌与桌游</string>
+  <string name="home_genre_fantasy">奇幻</string>
+  <string name="home_genre_strategy">策略</string>
+  <string name="home_genre_horror">恐怖</string>
+  <string name="home_genre_anime_inspired">动漫</string>
+  <string name="home_genre_casual">休闲</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">大逃杀</string>
+  <string name="home_just_arrived_new_today">新上架 · 今天</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">新上架 · %d 天前</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">今天结束</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">%d 天后结束</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">选项</string>
   <string name="toolbar_logo_talkback">首页</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">综评</string>
   <string name="fixed_bundle_trending_title">热门</string>
   <string name="fixed_bundle_highlighted">高亮</string>
+  <string name="home_suggested_title">为您推荐</string>
   <string name="retry_button" comment="button_retry_title">重试</string>
   <string name="install_waiting_installation_message">等待安装中</string>
   <string name="install_installing_message">正在安装</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">建议搜索</string>
   <string name="search_recent_title">最近搜索记录</string>
   <string name="search_popular_title">热门搜索</string>
+  <string name="search_popular_now_title">当前热门</string>
+  <string name="search_browse_title">按类型浏览</string>
+  <string name="search_typing_apps_title">游戏</string>
   <string name="search_bar_label">搜索游戏...</string>
   <string name="search_empty_body">哎呀，没有“%s”的结果。\n请尝试使用其他不同的词搜索！</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">编辑精选</string>
   <string name="tag_categories">类别</string>
   <string name="tag_bonus">奖金</string>
+  <string name="bonus_tag_percentage">+%1$s%% 奖励</string>
   <string name="tag_rewards">奖励</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">喜欢玩Roblox吗？ 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">新</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">开始赚钱</string>
+  <string name="play_and_earn_sign_in_error_no_account">此手机上未找到 Google 账号。</string>
+  <string name="play_and_earn_sign_in_error_generic">无法登录。</string>
+  <string name="play_and_earn_sign_in_error_connection">无法登录。请检查您的网络连接。</string>
+  <string name="play_and_earn_bonus_already_collected">已领取过欢迎奖励。</string>
+  <string name="play_and_earn_bonus_not_available">奖励暂时不可用。请稍后重试。</string>
+  <string name="play_and_earn_bonus_failed">无法领取奖励。请检查您的网络连接。</string>
   <string name="play_and_earn_level_up_rewards_title">升级您的奖励！</string>
   <string name="play_and_earn_login_unlock_access_body">登录即可解锁游戏中的超值奖励！</string>
   <string name="play_and_earn_install_sign_in_title">登录即可开始赚取奖励</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">立即更新</string>
   <string name="play_and_earn_hold_title">您的奖励已被暂扣</string>
   <string name="play_and_earn_hold_generic_body">您的账户已因我们的安全检查而受到限制。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">此手机上检测到多个账户。Play &amp; Earn 每部手机仅允许一个账户。</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">此账户已在过多手机上使用。</string>
+  <string name="play_and_earn_hold_reason_country_changes">此账户在短时间内从多个国家/地区使用。</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">检测到隐藏您位置的连接。</string>
+  <string name="play_and_earn_hold_reason_manual">我们的团队已限制此账户。</string>
+  <string name="play_and_earn_hold_until">截至 %1$s</string>
+  <string name="play_and_earn_hold_permanent">此限制为永久限制。</string>
   <string name="play_and_earn_hold_units_kept_no_count">您的单位会被保留。</string>
   <string name="play_and_earn_hold_can_still_play">您仍然可以安装并畅玩所有游戏。</string>
   <string name="play_and_earn_hold_support">认为这是误判？您可以在“设置”中找到“支持”。</string>
@@ -556,6 +601,7 @@
   <string name="search_sponsored_install">安装</string>
   <string name="search_sponsored_suggested">为您推荐 🔥</string>
   <string name="search_sponsored_label">赞助商</string>
+  <string name="search_best_match_label">最佳匹配</string>
   <string name="game_genie_chat_name">游戏精灵 ✨</string>
   <string name="game_genie_more_installed">"安装的游戏越多，意味着越多的进阶途径。"</string>
   <string name="gamegenie_companion_game_choice_title">您已安装的游戏</string>
@@ -702,4 +748,14 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[您在 %2$s 中赚取了 <1>%1$s</1>！]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[请登录，以便我们知道将您的 <1>%1$s</1> 发送到哪里。]]></string>
   <string name="play_and_earn_tap_to_collect">点击领取</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">已隐藏您手机上已有的 %s 款游戏</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">正在显示您手机上已有的 %s 款游戏</item>
+  </plurals>
+  <string name="top_charts_installed_show">显示</string>
+  <string name="top_charts_installed_hide">隐藏</string>
+  <string name="top_charts_filter_all">全部</string>
+  <string name="top_charts_all_installed_body">此榜单中的内容已全部在您的手机上</string>
 </resources>

@@ -9,12 +9,15 @@ import cm.aptoide.pt.device_api.generated.model.DeviceRequest
 import cm.aptoide.pt.device_api.generated.model.InstalledAppRequest
 import cm.aptoide.pt.device_api.generated.model.RatingResponse
 import cm.aptoide.pt.device_api.generated.model.ReleaseResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
 import cm.aptoide.pt.device_api.generated.model.UpdateStatus
 import cm.aptoide.pt.device_api.generated.model.UpdateVerdictResponse
 import cm.aptoide.pt.device_api.generated.model.UpdatesRequest
 import cm.aptoide.pt.device_api.generated.model.UpdatesResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_updates.domain.ApkData
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
@@ -367,6 +370,57 @@ internal class DeviceApiUpdatesRepositoryTest {
   }
 
   @Test
+  fun `An update carries the attribution calls of its app, also when read back`() =
+    coScenario { scope ->
+      m Given "an update of an app the service tracks, and what makes the calls"
+      val calls = RecordedCalls()
+      val tracked = update("a.b", 2).let {
+        it.copy(
+          update = it.update?.copy(
+            trackingUrls = TrackingUrlsResponse(
+              download = listOf(
+                TrackingUrlResponse(name = "aptoide-mmp", url = "https://mmp.test/d?vercode=2")
+              ),
+            ),
+          ),
+        )
+      }
+      val earlier = World(scope, campaignRepository = calls) { listOf(tracked) }
+
+      m When "the update is loaded, then read back by a later start, and each reports a download"
+      val loaded = earlier.repository.loadUpdates(listOf(installed("a.b"))).single()
+      val later = World(scope, dao = earlier.dao, campaignRepository = calls)
+      val kept = later.repository.getUpdates().first().single()
+      listOf(loaded, kept).forEach { it.campaigns?.sendDownloadEvent(type = "aptoide-mmp") }
+
+      m Then "both made the call the service sent, as the automatic updates and the list do"
+      assertEquals(List(2) { "https://mmp.test/d?vercode=2" }, calls.made)
+    }
+
+  @Test
+  fun `An update kept before the service sent attribution calls is read with none`() =
+    coScenario { scope ->
+      m Given "an update kept by an earlier version of the app, its payload without tracking urls"
+      val dao = FakeDao()
+      dao.save(
+        listOf(
+          DeviceApiAppUpdateData(
+            packageName = "a.b",
+            data = """{"package_name":"a.b","name":"a.b","release":{"version_code":2}}""",
+          )
+        )
+      )
+
+      m When "this version reads what is kept, with what makes the calls"
+      val kept = World(scope, dao = dao, campaignRepository = RecordedCalls())
+        .repository.getUpdates().first()
+
+      m Then "the update is there, with no campaign"
+      assertEquals(listOf("a.b" to 2), kept.map { it.packageName to it.versionCode })
+      assertEquals(listOf(null), kept.map { it.campaigns })
+    }
+
+  @Test
   fun `Removing an update forgets it by package`() = coScenario { scope ->
     m Given "two kept updates"
     val world = World(scope) { listOf(update("a.b", 2), update("c.d", 3)) }
@@ -383,6 +437,7 @@ internal class DeviceApiUpdatesRepositoryTest {
     scope: TestScope,
     variant: CatalogVariant = CatalogVariant.Whole,
     val dao: FakeDao = FakeDao(),
+    campaignRepository: CampaignRepository? = null,
     answer: (UpdatesRequest) -> List<UpdateVerdictResponse> = { emptyList() },
   ) {
     val service = Service(answer)
@@ -391,6 +446,7 @@ internal class DeviceApiUpdatesRepositoryTest {
       dao = dao,
       variant = variant,
       storeName = "a-store",
+      campaignRepository = campaignRepository,
       deviceProfile = {
         DeviceProfile(
           sdk = 34,
@@ -424,6 +480,15 @@ internal class DeviceApiUpdatesRepositoryTest {
       requests += updatesRequest
       variants += variant
       return UpdatesResponse(results = answer(updatesRequest))
+    }
+  }
+
+  /** What makes the attribution calls, recording them instead. */
+  private class RecordedCalls : CampaignRepository {
+    val made = mutableListOf<String>()
+
+    override suspend fun knock(url: String) {
+      made += url
     }
   }
 

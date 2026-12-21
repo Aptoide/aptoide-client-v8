@@ -27,6 +27,14 @@
   <string name="my_games_empty">Não encontrámos nenhum jogo instalado no teu dispositivo!</string>
   <string name="my_games_progress_message">Organizar os teus jogos</string>
   <string name="empty_category_body">Não existem apps nesta categoria... Ainda!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s jogo</item>
+    <item quantity="many">%s de jogos</item>
+    <item quantity="other">%s jogos</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Novos</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Receber notificação!</string>
   <string name="notification_preparing_title">A preparar</string>
@@ -37,6 +45,31 @@
   <string name="notification_downloading_body">A fazer download de %1$s%% de %2$s</string>
   <string name="notification_waiting_for_wifi_title">À espera de Wi-Fi</string>
   <string name="notifications_context_body">Vamos informar-te sobre as últimas tendências no mundo dos jogos!</string>
+  <string name="home_genres_title">Explorar por género</string>
+  <string name="home_genre_simulation">Simulação</string>
+  <string name="home_genre_idle_and_clicker">Idle e Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Ação</string>
+  <string name="home_genre_card_and_board">Cartas e Tabuleiro</string>
+  <string name="home_genre_fantasy">Fantasia</string>
+  <string name="home_genre_strategy">Estratégia</string>
+  <string name="home_genre_horror">Terror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Novo · hoje</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Novo · há %d dia</item>
+    <item quantity="many">Novo · há %d dias</item>
+    <item quantity="other">Novo · há %d dias</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Termina hoje</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Termina dentro de %d dia</item>
+    <item quantity="many">Termina dentro de %d dias</item>
+    <item quantity="other">Termina dentro de %d dias</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opções</string>
   <string name="toolbar_logo_talkback">Início</string>
@@ -59,6 +92,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Tendência</string>
   <string name="fixed_bundle_highlighted">Destacadas</string>
+  <string name="home_suggested_title">Sugestões para si</string>
   <string name="retry_button" comment="button_retry_title">Tentar novamente</string>
   <string name="install_waiting_installation_message">A aguardar para instalar</string>
   <string name="install_installing_message">A instalar</string>
@@ -138,6 +172,9 @@
   <string name="search_suggested_title">Sugestões de Pesquisa</string>
   <string name="search_recent_title">Pesquisas Recentes</string>
   <string name="search_popular_title">Pesquisas Populares</string>
+  <string name="search_popular_now_title">Populares agora</string>
+  <string name="search_browse_title">Explorar por género</string>
+  <string name="search_typing_apps_title">Jogos</string>
   <string name="search_bar_label">Pesquisar por jogos...</string>
   <string name="search_empty_body">Ups, não existem resultados para \"%s\".\nTenta com palavras diferentes!</string>
   <!-- Install -->
@@ -362,6 +399,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Categorias</string>
   <string name="tag_bonus">Bónus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bónus</string>
   <string name="tag_rewards">Recompensas</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Está a gostar do Roblox? 🔥</string>
@@ -391,6 +429,12 @@
   <string name="new_badge">Novo</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Comece a ganhar</string>
+  <string name="play_and_earn_sign_in_error_no_account">Nenhuma conta Google encontrada neste telemóvel.</string>
+  <string name="play_and_earn_sign_in_error_generic">Não foi possível iniciar sessão.</string>
+  <string name="play_and_earn_sign_in_error_connection">Não foi possível iniciar sessão. Verifique a sua ligação.</string>
+  <string name="play_and_earn_bonus_already_collected">Bónus de boas-vindas já recolhido.</string>
+  <string name="play_and_earn_bonus_not_available">O bónus não está disponível neste momento. Tente novamente mais tarde.</string>
+  <string name="play_and_earn_bonus_failed">Não foi possível recolher o bónus. Verifique a sua ligação.</string>
   <string name="play_and_earn_level_up_rewards_title">Aumente as suas recompensas!</string>
   <string name="play_and_earn_login_unlock_access_body">Inicie sessão para desbloquear o acesso a prémios incríveis enquanto joga!</string>
   <string name="play_and_earn_install_sign_in_title">Inicie sessão para começar a ganhar</string>
@@ -417,6 +461,13 @@
   <string name="play_and_earn_blocked_update_button">Atualizar agora</string>
   <string name="play_and_earn_hold_title">As suas recompensas estão suspensas</string>
   <string name="play_and_earn_hold_generic_body">A sua conta foi restringida pelas nossas verificações de segurança.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Foi detetada mais do que uma conta neste telemóvel. O Play &amp; Earn permite uma conta por telemóvel.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Esta conta foi utilizada em demasiados telemóveis.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Esta conta foi utilizada a partir de vários países num curto espaço de tempo.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Foi detetada uma ligação que oculta a sua localização.</string>
+  <string name="play_and_earn_hold_reason_manual">A nossa equipa restringiu esta conta.</string>
+  <string name="play_and_earn_hold_until">Até %1$s</string>
+  <string name="play_and_earn_hold_permanent">Esta restrição é permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">As suas unidades continuam guardadas.</string>
   <string name="play_and_earn_hold_can_still_play">Pode continuar a instalar e jogar todos os jogos.</string>
   <string name="play_and_earn_hold_support">Acha que é um erro? Encontra o Apoio em Definições.</string>
@@ -574,6 +625,7 @@
   <string name="search_sponsored_install">Instalar</string>
   <string name="search_sponsored_suggested">Sugestões para si 🔥</string>
   <string name="search_sponsored_label">Patrocinado</string>
+  <string name="search_best_match_label">Melhor resultado</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Mais jogos instalados significam mais maneiras de progredir."</string>
   <string name="gamegenie_companion_game_choice_title">Os seus jogos instalados</string>
@@ -723,4 +775,18 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[Ganhou <1>%1$s</1> em %2$s!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Inicie sessão para sabermos para onde enviar os seus <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Toque para recolher</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">A ocultar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A ocultar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A ocultar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">A mostrar %s jogo que já tens no telemóvel</item>
+    <item quantity="many">A mostrar %s de jogos que já tens no telemóvel</item>
+    <item quantity="other">A mostrar %s jogos que já tens no telemóvel</item>
+  </plurals>
+  <string name="top_charts_installed_show">Mostrar</string>
+  <string name="top_charts_installed_hide">Ocultar</string>
+  <string name="top_charts_filter_all">Tudo</string>
+  <string name="top_charts_all_installed_body">Já tens no telemóvel tudo o que está nesta lista</string>
 </resources>

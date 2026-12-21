@@ -27,6 +27,15 @@
   <string name="my_games_empty">Ми не знайшли жодної гри на вашому пристрої!</string>
   <string name="my_games_progress_message">Організація ваших ігор</string>
   <string name="empty_category_body">У цій категорії немає додатків... Поки що!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s гра</item>
+    <item quantity="few">%s гри</item>
+    <item quantity="many">%s ігор</item>
+    <item quantity="other">%s гри</item>
+  </plurals>
+  <string name="category_sort_top">Топ</string>
+  <string name="category_sort_new">Нові</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Отримувати сповіщення!</string>
   <string name="notification_preparing_title">Підготовка</string>
@@ -37,6 +46,33 @@
   <string name="notification_downloading_body">Завантаження %1$s%% з %2$s</string>
   <string name="notification_waiting_for_wifi_title">Очікування Wi-Fi</string>
   <string name="notifications_context_body">Ми розкажемо вам про останні тренди в ігровому світі!</string>
+  <string name="home_genres_title">Огляд за жанрами</string>
+  <string name="home_genre_simulation">Симулятори</string>
+  <string name="home_genre_idle_and_clicker">Idle і клікери</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Екшн</string>
+  <string name="home_genre_card_and_board">Карткові й настільні</string>
+  <string name="home_genre_fantasy">Фентезі</string>
+  <string name="home_genre_strategy">Стратегії</string>
+  <string name="home_genre_horror">Горор</string>
+  <string name="home_genre_anime_inspired">Аніме</string>
+  <string name="home_genre_casual">Казуальні</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Королівська битва</string>
+  <string name="home_just_arrived_new_today">Новинка · сьогодні</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Новинка · %d день тому</item>
+    <item quantity="few">Новинка · %d дні тому</item>
+    <item quantity="many">Новинка · %d днів тому</item>
+    <item quantity="other">Новинка · %d дня тому</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Закінчується сьогодні</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Закінчується через %d день</item>
+    <item quantity="few">Закінчується через %d дні</item>
+    <item quantity="many">Закінчується через %d днів</item>
+    <item quantity="other">Закінчується через %d дня</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опції</string>
   <string name="toolbar_logo_talkback">Головна</string>
@@ -59,6 +95,7 @@
   <string name="fixed_bundle_editorial_title">Від редакції</string>
   <string name="fixed_bundle_trending_title">Популярні</string>
   <string name="fixed_bundle_highlighted">Зверніть увагу</string>
+  <string name="home_suggested_title">Рекомендовано для вас</string>
   <string name="retry_button" comment="button_retry_title">Повторити</string>
   <string name="install_waiting_installation_message">Очікує на встановлення</string>
   <string name="install_installing_message">Встановлення</string>
@@ -140,6 +177,9 @@
   <string name="search_suggested_title">Рекомендовані запити</string>
   <string name="search_recent_title">Нещодавні запити</string>
   <string name="search_popular_title">Популярні запити</string>
+  <string name="search_popular_now_title">Популярне зараз</string>
+  <string name="search_browse_title">Огляд за жанрами</string>
+  <string name="search_typing_apps_title">Ігри</string>
   <string name="search_bar_label">Пошук ігор...</string>
   <string name="search_empty_body">На жаль, немає результатів для \"%s\".\nСпробуйте використати інші слова!</string>
   <!-- Install -->
@@ -386,6 +426,7 @@
   <string name="tag_editorial">Від редакції</string>
   <string name="tag_categories">Категорії</string>
   <string name="tag_bonus">Бонус</string>
+  <string name="bonus_tag_percentage">+%1$s%% Бонус</string>
   <string name="tag_rewards">Нагороди</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Подобається Roblox? 🔥</string>
@@ -415,6 +456,12 @@
   <string name="new_badge">Новий</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Почніть заробляти</string>
+  <string name="play_and_earn_sign_in_error_no_account">На цьому телефоні не знайдено обліковий запис Google.</string>
+  <string name="play_and_earn_sign_in_error_generic">Не вдалося ввійти.</string>
+  <string name="play_and_earn_sign_in_error_connection">Не вдалося ввійти. Перевірте з\'єднання.</string>
+  <string name="play_and_earn_bonus_already_collected">Вітальний бонус уже отримано.</string>
+  <string name="play_and_earn_bonus_not_available">Бонус зараз недоступний. Спробуйте пізніше.</string>
+  <string name="play_and_earn_bonus_failed">Не вдалося отримати бонус. Перевірте з\'єднання.</string>
   <string name="play_and_earn_level_up_rewards_title">Підвищуйте рівень своїх винагород!</string>
   <string name="play_and_earn_login_unlock_access_body">Увійдіть, щоб отримати доступ до неймовірних призів під час гри!</string>
   <string name="play_and_earn_install_sign_in_title">Увійдіть, щоб почати заробляти</string>
@@ -441,6 +488,13 @@
   <string name="play_and_earn_blocked_update_button">Оновити</string>
   <string name="play_and_earn_hold_title">Ваші винагороди заморожено</string>
   <string name="play_and_earn_hold_generic_body">Ваш обліковий запис обмежено нашими перевірками безпеки.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">На цьому телефоні виявлено більше одного облікового запису. Play &amp; Earn дозволяє один обліковий запис на телефон.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Цей обліковий запис використовувався на надто великій кількості телефонів.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Цей обліковий запис використовувався з кількох країн за короткий час.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Виявлено з’єднання, яке приховує ваше місцезнаходження.</string>
+  <string name="play_and_earn_hold_reason_manual">Наша команда обмежила цей обліковий запис.</string>
+  <string name="play_and_earn_hold_until">До %1$s</string>
+  <string name="play_and_earn_hold_permanent">Це обмеження безстрокове.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Ваші одиниці збережено.</string>
   <string name="play_and_earn_hold_can_still_play">Ви й надалі можете встановлювати будь-які ігри та грати в них.</string>
   <string name="play_and_earn_hold_support">Вважаєте, що це помилка? Розділ «Підтримка» є в налаштуваннях.</string>
@@ -610,6 +664,7 @@
   <string name="search_sponsored_install">Встановити</string>
   <string name="search_sponsored_suggested">Рекомендовано для вас 🔥</string>
   <string name="search_sponsored_label">Спонсорований</string>
+  <string name="search_best_match_label">Найкращий збіг</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Більше встановлених ігор означає більше можливостей для прогресу."</string>
   <string name="gamegenie_companion_game_choice_title">Ваші встановлені ігри</string>
@@ -765,4 +820,20 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[Ви заробили <1>%1$s</1> у %2$s!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Увійдіть, щоб ми знали, куди надіслати ваші <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Натисніть, щоб зібрати</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Приховано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Приховано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Приховано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Приховано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s гра (вже на телефоні)</item>
+    <item quantity="few">Показано: %s гри (вже на телефоні)</item>
+    <item quantity="many">Показано: %s ігор (вже на телефоні)</item>
+    <item quantity="other">Показано: %s гри (вже на телефоні)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Показати</string>
+  <string name="top_charts_installed_hide">Сховати</string>
+  <string name="top_charts_filter_all">Усі</string>
+  <string name="top_charts_all_installed_body">Усе з цього списку вже є на телефоні</string>
 </resources>

@@ -4,6 +4,7 @@ import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.device_api.generated.api.CollectionsApi
 import cm.aptoide.pt.feature_apps.domain.AppOrigin
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -69,6 +70,21 @@ internal class DeviceApiCollectionsDataSourceWireTest {
       m Then "the route is asked with no parameter at all"
       assertNull(server.takeRequest().requestUrl!!.encodedQuery)
     }
+
+  @Test
+  fun `A collection read anew asks the service for a fresh one`() = coScenario { scope ->
+    m Given "a service that holds the collection"
+    server.enqueue(collection("com.a"))
+    server.enqueue(collection("com.a"))
+
+    m When "it is read, and then read anew"
+    dataSource(scope).apps(slug = "top-searched")
+    dataSource(scope).apps(slug = "top-searched", refresh = true)
+
+    m Then "only the second read asks the service to answer past what it keeps ready"
+    val asked = List(2) { server.takeRequest().requestUrl!!.queryParameter("refresh") }
+    assertEquals(listOf(null, "1"), asked)
+  }
 
   @Test
   fun `A size is passed on when one is asked for`() = coScenario { scope ->
@@ -184,6 +200,31 @@ internal class DeviceApiCollectionsDataSourceWireTest {
     assertInstanceOf(IOException::class.java, failure)
   }
 
+  @Test
+  fun `An app of a collection carries the attribution calls sent with it`() =
+    coScenario { scope ->
+      m Given "a collection whose one app the service tracks, as it writes it on the wire"
+      server.enqueue(
+        MockResponse().setBody(
+          """{"slug":"top-searched","items":[{"package_name":"com.a","tracking_urls":{
+            "impression":[],"click":[],
+            "download":[{"name":"aptoide-mmp","url":"https://mmp.test/d?oemid={{OEMID}}"}]
+          }}]}"""
+        )
+      )
+      val calls = RecordedCalls()
+
+      m When "the collection is read and its app reports a download"
+      dataSource(scope, campaignRepository = calls).apps(slug = "top-searched").single()
+        .campaigns!!.sendDownloadEvent(
+          type = "aptoide-mmp",
+          toReplace = mapOf("{{OEMID}}" to "1"),
+        )
+
+      m Then "the url sent is called, its OEM id filled"
+      assertEquals(listOf("https://mmp.test/d?oemid=1"), calls.made)
+    }
+
   private fun collection(vararg packages: String) = MockResponse().setBody(
     packages.joinToString(prefix = """{"slug":"top-searched","items":[""", postfix = "]}") {
       """{"package_name":"$it"}"""
@@ -197,6 +238,7 @@ internal class DeviceApiCollectionsDataSourceWireTest {
     scope: TestScope,
     variant: CatalogVariant = CatalogVariant.AptoideGames,
     locale: String? = "pt-PT",
+    campaignRepository: CampaignRepository? = null,
   ) = DeviceApiCollectionsDataSource(
     api = Retrofit.Builder()
       .baseUrl(server.url("/"))
@@ -205,6 +247,7 @@ internal class DeviceApiCollectionsDataSourceWireTest {
       .create(CollectionsApi::class.java),
     variant = variant,
     storeName = "a-store",
+    campaignRepository = campaignRepository,
     locale = { locale },
     dispatcher = StandardTestDispatcher(scope.testScheduler),
   )

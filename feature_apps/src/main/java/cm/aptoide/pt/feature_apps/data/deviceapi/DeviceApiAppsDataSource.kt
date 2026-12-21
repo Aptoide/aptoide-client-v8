@@ -9,6 +9,7 @@ import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.device_api.paging.Page
 import cm.aptoide.pt.feature_apps.data.App
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -21,11 +22,15 @@ import kotlinx.coroutines.withContext
  * Lists are served in pages. [browsePage] and [searchPage] read one and say where the next
  * starts, to be walked with a [cm.aptoide.pt.device_api.paging.Pager]; [browse] and [search]
  * read the first page alone, for the lists the app loads in one go.
+ *
+ * Every app read carries the attribution calls the service asks for it, made through
+ * [campaignRepository]; a build that makes none passes null.
  */
 class DeviceApiAppsDataSource(
   private val api: AppsApi,
   private val variant: CatalogVariant,
   private val storeName: String,
+  private val campaignRepository: CampaignRepository?,
   private val deviceProfile: () -> DeviceProfile,
   private val locale: () -> String?,
   private val dispatcher: CoroutineDispatcher,
@@ -65,18 +70,19 @@ class DeviceApiAppsDataSource(
 
   /**
    * The first apps of the catalog as [sort] orders them, whatever their category: its chart,
-   * when the sort is by downloads.
+   * when the sort is by downloads. [refresh] is as in [browsePage].
    */
   suspend fun chart(
     sort: String = SORT_DOWNLOADS,
     limit: Int? = null,
+    refresh: Boolean = false,
   ): List<App> = getApps(
     q = null,
     category = null,
     sort = sort,
     cursor = null,
     limit = limit,
-    refresh = false,
+    refresh = refresh,
   ).items
 
   /**
@@ -116,7 +122,7 @@ class DeviceApiAppsDataSource(
         locale = locale(),
         variant = variant.slug,
       )
-    }.toApp(storeName)
+    }.toApp(storeName, campaignRepository)
       ?: throw DeviceApiException.Generic(
         DeviceApiException.NO_STATUS,
         "The details of $packageName name no package",
@@ -170,7 +176,7 @@ class DeviceApiAppsDataSource(
   }
 
   private fun List<AppSummaryResponse>?.toApps(): List<App> =
-    orEmpty().mapNotNull { it.toApp(storeName) }
+    orEmpty().mapNotNull { it.toApp(storeName, campaignRepository) }
 
   // Sorts travel through the app as their wire values. One the contract does not have used to
   // be refused by the service; it is refused here, as the same kind of failure

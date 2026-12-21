@@ -100,7 +100,7 @@ internal class DefaultEventsRepositoryTest {
   }
 
   @Test
-  fun `A 403 with a string detail stays a plain event error and is not reported`() =
+  fun `A 403 with a string detail is a forbidden event and is not reported`() =
     coScenario { scope ->
       m Given "the backend answers 403 Not available, a per-network limit without a code"
       api.error = httpError(403, """{"detail":"Not available"}""")
@@ -108,9 +108,9 @@ internal class DefaultEventsRepositoryTest {
       m When "the event is submitted"
       val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
-      m Then "it is a retryable event error with that detail, and nothing is reported"
+      m Then "it is told apart from a server error (AND-1009), with that detail, unreported"
       val error = result.exceptionOrNull()
-      assertEquals(EventException::class.java, error?.javaClass)
+      assertEquals(EventForbiddenException::class.java, error?.javaClass)
       assertEquals("Not available", error?.message)
       assertEquals(emptyList<Throwable>(), exceptionHandler.recorded)
     }
@@ -157,8 +157,8 @@ internal class DefaultEventsRepositoryTest {
     m When "the event is submitted"
     val result = repository(scope).submitEvent(EventType.FIRST_SIGN_IN, integrity = null)
 
-    m Then "it is a plain event error; the HTTP error is reported"
-    assertEquals(EventException::class.java, result.exceptionOrNull()?.javaClass)
+    m Then "it is a forbidden event (AND-1009); the HTTP error is reported"
+    assertEquals(EventForbiddenException::class.java, result.exceptionOrNull()?.javaClass)
     assertEquals(listOf<Throwable>(httpError), exceptionHandler.recorded)
   }
 

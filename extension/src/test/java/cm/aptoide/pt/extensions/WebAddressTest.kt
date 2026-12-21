@@ -1,4 +1,4 @@
-package cm.aptoide.pt.feature_editorial.domain
+package cm.aptoide.pt.extensions
 
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -10,7 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 import java.time.Duration
 
-// What an article may open or load: an address of the web, on a host that is plain to see.
+// What the app may open or load: an address of the web, on a host that is plain to see.
 internal class WebAddressTest {
 
   @ParameterizedTest(name = "\"{0}\" is an address of the web")

@@ -36,11 +36,18 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
+/**
+ * An app as a row: its icon, its name, the line under it and [installButton].
+ *
+ * @param idle the line under the name while the app is not being downloaded or installed:
+ *   null for its rating, as [ProgressText] says it.
+ */
 @Composable
 fun AppItem(
   modifier: Modifier = Modifier,
   app: App,
   onClick: () -> Unit,
+  idle: (@Composable () -> Unit)? = null,
   installButton: @Composable RowScope.() -> Unit,
 ) {
   Row(
@@ -82,6 +89,64 @@ fun AppItem(
         style = AGTypography.DescriptionGames,
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
+        color = Palette.White
+      )
+      ProgressText(app = app, idle = idle)
+    }
+    installButton()
+  }
+}
+
+/**
+ * A row of a list that has less than the screen's width: a smaller icon than [AppItem]'s,
+ * and a name that takes a second line before it is cut. Written apart from [AppItem] rather
+ * than as an option of it, so that no list drawn with [AppItem] can change with this one.
+ */
+@Composable
+fun CompactAppItem(
+  modifier: Modifier = Modifier,
+  app: App,
+  onClick: () -> Unit,
+  installButton: @Composable RowScope.() -> Unit,
+) {
+  Row(
+    modifier = modifier
+      .clickable(onClick = onClick)
+      .fillMaxWidth()
+      .defaultMinSize(minHeight = 72.dp)
+      .padding(top = 12.dp, bottom = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(
+      contentAlignment = Alignment.TopEnd
+    ) {
+      AppIconWProgress(
+        app = app,
+        contentDescription = null,
+        modifier = Modifier.size(48.dp),
+      )
+      if (app.isAppCoins) {
+        Image(
+          imageVector = getBonusIconRight(
+            iconColor = Palette.Primary,
+            outlineColor = FixedColors.Dark,
+            backgroundColor = Palette.Secondary
+          ),
+          contentDescription = null,
+          modifier = Modifier.size(24.dp),
+        )
+      }
+    }
+    Column(
+      modifier = Modifier
+        .padding(start = 12.dp, end = 12.dp)
+        .weight(1f),
+    ) {
+      Text(
+        text = app.name,
+        style = AGTypography.DescriptionGames,
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 2,
         color = Palette.White
       )
       ProgressText(app = app)
@@ -144,10 +209,18 @@ fun AppItemUpdates(
   }
 }
 
+/**
+ * An app as a large card: its art, then a row of its icon, its name, the line under it and
+ * [installButton].
+ *
+ * @param idle the line under the name while the app is not being downloaded or installed:
+ *   null for its rating, as [ProgressText] says it.
+ */
 @Composable
 fun LargeAppItem(
   app: App,
   onClick: () -> Unit,
+  idle: (@Composable () -> Unit)? = null,
   installButton: @Composable RowScope.() -> Unit,
 ) {
   Column(
@@ -203,7 +276,7 @@ fun LargeAppItem(
           style = AGTypography.DescriptionGames,
           color = Palette.White
         )
-        ProgressText(app = app)
+        ProgressText(app = app, idle = idle)
       }
       installButton()
     }
@@ -216,6 +289,21 @@ fun AppItemPreview() {
   AptoideTheme {
     randomApp.let {
       AppItem(
+        app = it,
+        onClick = {}
+      ) {
+        InstallViewShort(app = it)
+      }
+    }
+  }
+}
+
+@PreviewDark
+@Composable
+fun CompactAppItemPreview() {
+  AptoideTheme {
+    randomApp.let {
+      CompactAppItem(
         app = it,
         onClick = {}
       ) {

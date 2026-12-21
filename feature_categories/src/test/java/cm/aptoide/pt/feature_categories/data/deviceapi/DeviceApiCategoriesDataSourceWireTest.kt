@@ -50,7 +50,7 @@ internal class DeviceApiCategoriesDataSourceWireTest {
         url.queryParameterNames.associateWith { url.queryParameter(it) },
       )
       m And "the answer is read"
-      assertEquals(listOf("action" to "Action"), categories.map { it.name to it.title })
+      assertEquals(listOf("games/action" to "Action"), categories.map { it.name to it.title })
     }
 
   @Test

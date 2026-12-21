@@ -27,6 +27,14 @@
   <string name="my_games_empty">Nismo uspeli da pronađemo nijednu instaliranu igru na vašem uređaju!</string>
   <string name="my_games_progress_message">Organizujemo vaše igre</string>
   <string name="empty_category_body">Nema aplikacija u ovoj kategoriji... Za sada!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s igra</item>
+    <item quantity="few">%s igre</item>
+    <item quantity="other">%s igara</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Novo</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Budite obavešteni!</string>
   <string name="notification_preparing_title">Priprema</string>
@@ -37,6 +45,31 @@
   <string name="notification_downloading_body">Preuzimanje %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Čeka se Wi-Fi</string>
   <string name="notifications_context_body">Obaveštavaćemo vas o najnovijim trendovima u svetu igara!</string>
+  <string name="home_genres_title">Pregledaj po žanru</string>
+  <string name="home_genre_simulation">Simulacija</string>
+  <string name="home_genre_idle_and_clicker">Idle i Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Akcija</string>
+  <string name="home_genre_card_and_board">Kartaške i društvene</string>
+  <string name="home_genre_fantasy">Fantazija</string>
+  <string name="home_genre_strategy">Strategija</string>
+  <string name="home_genre_horror">Horor</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Novo · danas</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Novo · pre %d dan</item>
+    <item quantity="few">Novo · pre %d dana</item>
+    <item quantity="other">Novo · pre %d dana</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Završava se danas</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Završava se za %d dan</item>
+    <item quantity="few">Završava se za %d dana</item>
+    <item quantity="other">Završava se za %d dana</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opcije</string>
   <string name="toolbar_logo_talkback">Početna</string>
@@ -59,6 +92,7 @@
   <string name="fixed_bundle_editorial_title">Editorijal</string>
   <string name="fixed_bundle_trending_title">Popularno</string>
   <string name="fixed_bundle_highlighted">Маркирано</string>
+  <string name="home_suggested_title">Predloženo za vas</string>
   <string name="retry_button" comment="button_retry_title">Pokušaj ponovo</string>
   <string name="install_waiting_installation_message">Čeka se instaliranje</string>
   <string name="install_installing_message">Instaliranje</string>
@@ -139,6 +173,9 @@
   <string name="search_suggested_title">Predložena pretraga</string>
   <string name="search_recent_title">Nedavna pretraga</string>
   <string name="search_popular_title">Popularna pretraga</string>
+  <string name="search_popular_now_title">Popularno sada</string>
+  <string name="search_browse_title">Pregledaj po žanru</string>
+  <string name="search_typing_apps_title">Igre</string>
   <string name="search_bar_label">Pretraga igara...</string>
   <string name="search_empty_body">Ups, nema rezultata za \"%s\".\nPokušajte sa drugim rečima!</string>
   <!-- Install -->
@@ -374,6 +411,7 @@
   <string name="tag_editorial">Editorijal</string>
   <string name="tag_categories">Kategorije</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Nagrade</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -403,6 +441,12 @@
   <string name="new_badge">Novo</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">Na ovom telefonu nije pronađen Google nalog.</string>
+  <string name="play_and_earn_sign_in_error_generic">Prijava nije uspela.</string>
+  <string name="play_and_earn_sign_in_error_connection">Prijava nije uspela. Proverite vezu.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus dobrodošlice je već preuzet.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus trenutno nije dostupan. Pokušajte ponovo kasnije.</string>
+  <string name="play_and_earn_bonus_failed">Preuzimanje bonusa nije uspelo. Proverite vezu.</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
@@ -429,6 +473,13 @@
   <string name="play_and_earn_blocked_update_button">Ažurirajte sada</string>
   <string name="play_and_earn_hold_title">Vaše nagrade su zadržane</string>
   <string name="play_and_earn_hold_generic_body">Vaš nalog je ograničen našim bezbednosnim proverama.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Na ovom telefonu je otkriveno više od jednog naloga. Play &amp; Earn dozvoljava jedan nalog po telefonu.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Ovaj nalog je korišćen na previše telefona.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Ovaj nalog je korišćen iz više zemalja u kratkom periodu.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Otkrivena je veza koja skriva vašu lokaciju.</string>
+  <string name="play_and_earn_hold_reason_manual">Naš tim je ograničio ovaj nalog.</string>
+  <string name="play_and_earn_hold_until">Do %1$s</string>
+  <string name="play_and_earn_hold_permanent">Ovo ograničenje je trajno.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Vaše jedinice su sačuvane.</string>
   <string name="play_and_earn_hold_can_still_play">I dalje možete da instalirate i igrate sve igre.</string>
   <string name="play_and_earn_hold_support">Mislite da je u pitanju greška? Podršku možete pronaći u Podešavanjima.</string>
@@ -592,6 +643,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Najbolji rezultat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
@@ -744,4 +796,18 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[Zaradili ste <1>%1$s</1> u %2$s!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Prijavite se da znamo gde da pošaljemo vaše <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Dodirnite za preuzimanje</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Sakriveno: %s igra (već na telefonu)</item>
+    <item quantity="few">Sakriveno: %s igre (već na telefonu)</item>
+    <item quantity="other">Sakriveno: %s igara (već na telefonu)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Prikazano: %s igra (već na telefonu)</item>
+    <item quantity="few">Prikazano: %s igre (već na telefonu)</item>
+    <item quantity="other">Prikazano: %s igara (već na telefonu)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Prikaži</string>
+  <string name="top_charts_installed_hide">Sakrij</string>
+  <string name="top_charts_filter_all">Sve</string>
+  <string name="top_charts_all_installed_body">Sve sa ove liste je već na telefonu</string>
 </resources>

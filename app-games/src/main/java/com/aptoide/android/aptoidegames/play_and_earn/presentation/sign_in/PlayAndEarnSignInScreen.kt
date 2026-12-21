@@ -196,13 +196,15 @@ private fun PlayAndEarnSignInScreen(
       navigateBack = navigateBack,
       title = stringResource(R.string.play_and_earn_start_earning_title)
     )
+    val startSignIn = {
+      paeAnalytics.sendPaEGoogleLoginClick(source)
+      signInVM.signIn(context, source)
+    }
     PaESignInScreenContent(
       uiState = uiState,
-      onSignInClick = {
-        paeAnalytics.sendPaEGoogleLoginClick(source)
-        signInVM.signIn(context, source)
-      },
-      onRetryClick = { signInVM.reset() },
+      onSignInClick = startSignIn,
+      // AND-1009: Try again starts a new sign-in at once, not only the screen's start again.
+      onRetryClick = startSignIn,
       idleContent = idleContent,
     )
   }
@@ -216,7 +218,12 @@ private fun PaESignInScreenContent(
   idleContent: @Composable (onSignInClick: () -> Unit) -> Unit,
 ) {
   when (uiState) {
-    is GoogleSignInUiState.Error -> GenericErrorView(onRetryClick = onRetryClick)
+    is GoogleSignInUiState.Error -> GenericErrorView(
+      onRetryClick = onRetryClick,
+      // AND-1009: what failed, in one sentence; the generic body would add nothing.
+      title = stringResource(signInErrorMessage(uiState.reason)),
+      subtitle = null,
+    )
     is GoogleSignInUiState.HandleAuthorization -> PaESignInScreenWaiting()
     GoogleSignInUiState.Idle -> idleContent(onSignInClick)
     GoogleSignInUiState.Success -> idleContent(onSignInClick)

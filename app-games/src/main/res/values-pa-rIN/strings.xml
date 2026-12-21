@@ -28,6 +28,13 @@
   <string name="my_games_empty">We couldn\'t find any games installed on your device!</string>
   <string name="my_games_progress_message">Organizing your games</string>
   <string name="empty_category_body">There\'re no apps in this category... Yet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s ਗੇਮ</item>
+    <item quantity="other">%s ਗੇਮਾਂ</item>
+  </plurals>
+  <string name="category_sort_top">ਟੌਪ</string>
+  <string name="category_sort_new">ਨਵੀਆਂ</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>
@@ -38,6 +45,29 @@
   <string name="notification_downloading_body">Downloading %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Waiting for Wi-Fi</string>
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
+  <string name="home_genres_title">ਸ਼ੈਲੀ ਅਨੁਸਾਰ ਦੇਖੋ</string>
+  <string name="home_genre_simulation">ਸਿਮੂਲੇਸ਼ਨ</string>
+  <string name="home_genre_idle_and_clicker">ਆਈਡਲ ਅਤੇ ਕਲਿਕਰ</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">ਐਕਸ਼ਨ</string>
+  <string name="home_genre_card_and_board">ਕਾਰਡ ਅਤੇ ਬੋਰਡ</string>
+  <string name="home_genre_fantasy">ਫੈਂਟਸੀ</string>
+  <string name="home_genre_strategy">ਰਣਨੀਤੀ</string>
+  <string name="home_genre_horror">ਡਰਾਉਣੀਆਂ</string>
+  <string name="home_genre_anime_inspired">ਐਨੀਮੇ</string>
+  <string name="home_genre_casual">ਕੈਜ਼ੂਅਲ</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">ਬੈਟਲ ਰੌਇਲ</string>
+  <string name="home_just_arrived_new_today">ਨਵਾਂ · ਅੱਜ</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
+    <item quantity="other">ਨਵਾਂ · %d ਦਿਨ ਪਹਿਲਾਂ</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">ਅੱਜ ਖ਼ਤਮ ਹੋਵੇਗਾ</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d ਦਿਨ ਵਿੱਚ ਖ਼ਤਮ ਹੋਵੇਗਾ</item>
+    <item quantity="other">%d ਦਿਨਾਂ ਵਿੱਚ ਖ਼ਤਮ ਹੋਵੇਗਾ</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">ਹੋਮ</string>
@@ -61,6 +91,7 @@
   <string name="fixed_bundle_editorial_title">ਸੰਪਾਦਕੀ</string>
   <string name="fixed_bundle_trending_title">ਹੁਣ ਚੱਲ ਰਿਹਾ</string>
   <string name="fixed_bundle_highlighted">ਉਜਾਗਰ ਕੀਤੀ ਗਈ</string>
+  <string name="home_suggested_title">ਤੁਹਾਡੇ ਲਈ ਸੁਝਾਅ</string>
   <string name="retry_button" comment="button_retry_title">ਮੁੜ ਕੋਸ਼ਿਸ ਕਰੋ</string>
   <string name="install_waiting_installation_message">Waiting for install</string>
   <string name="install_installing_message">ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ</string>
@@ -140,6 +171,9 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">ਹੁਣ ਮਸ਼ਹੂਰ</string>
+  <string name="search_browse_title">ਸ਼ੈਲੀ ਅਨੁਸਾਰ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
+  <string name="search_typing_apps_title">ਗੇਮਾਂ</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->
@@ -364,6 +398,7 @@
   <string name="tag_editorial">ਸੰਪਾਦਕੀ</string>
   <string name="tag_categories">ਵਰਗ</string>
   <string name="tag_bonus">ਬੋਨਸ</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Rewards</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -393,6 +428,12 @@
   <string name="new_badge">ਨਵਾਂ</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਕੋਈ Google ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ।</string>
+  <string name="play_and_earn_sign_in_error_generic">ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+  <string name="play_and_earn_sign_in_error_connection">ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
+  <string name="play_and_earn_bonus_already_collected">ਵੈਲਕਮ ਬੋਨਸ ਪਹਿਲਾਂ ਹੀ ਇਕੱਠਾ ਕੀਤਾ ਜਾ ਚੁੱਕਾ ਹੈ।</string>
+  <string name="play_and_earn_bonus_not_available">ਬੋਨਸ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+  <string name="play_and_earn_bonus_failed">ਬੋਨਸ ਇਕੱਠਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
@@ -419,6 +460,13 @@
   <string name="play_and_earn_blocked_update_button">ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ</string>
   <string name="play_and_earn_hold_title">ਤੁਹਾਡੇ ਇਨਾਮ ਰੋਕੇ ਗਏ ਹਨ</string>
   <string name="play_and_earn_hold_generic_body">ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਜਾਂਚਾਂ ਨੇ ਤੁਹਾਡੇ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾ ਦਿੱਤੀ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ਇਸ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਤੋਂ ਵੱਧ ਖਾਤੇ ਮਿਲੇ ਹਨ। Play &amp; Earn ਵਿੱਚ ਹਰ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਖਾਤੇ ਦੀ ਇਜਾਜ਼ਤ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">ਇਹ ਖਾਤਾ ਬਹੁਤ ਸਾਰੇ ਫ਼ੋਨਾਂ ’ਤੇ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_country_changes">ਇਹ ਖਾਤਾ ਥੋੜ੍ਹੇ ਸਮੇਂ ਵਿੱਚ ਕਈ ਦੇਸ਼ਾਂ ਤੋਂ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਲੁਕਾਉਣ ਵਾਲਾ ਕਨੈਕਸ਼ਨ ਮਿਲਿਆ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_manual">ਸਾਡੀ ਟੀਮ ਨੇ ਇਸ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾਈ ਹੈ।</string>
+  <string name="play_and_earn_hold_until">%1$s ਤੱਕ</string>
+  <string name="play_and_earn_hold_permanent">ਇਹ ਪਾਬੰਦੀ ਸਥਾਈ ਹੈ।</string>
   <string name="play_and_earn_hold_units_kept_no_count">ਤੁਹਾਡੇ ਯੂਨਿਟ ਸੰਭਾਲੇ ਹੋਏ ਹਨ।</string>
   <string name="play_and_earn_hold_can_still_play">ਤੁਸੀਂ ਅਜੇ ਵੀ ਹਰ ਗੇਮ ਇੰਸਟਾਲ ਕਰਕੇ ਖੇਡ ਸਕਦੇ ਹੋ।</string>
   <string name="play_and_earn_hold_support">ਲੱਗਦਾ ਹੈ ਇਹ ਗਲਤੀ ਹੈ? ਸਹਿਯੋਗ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗ ਵਿੱਚ ਮਿਲੇਗਾ।</string>
@@ -576,6 +624,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">ਸਭ ਤੋਂ ਵਧੀਆ ਮੇਲ</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
@@ -725,4 +774,16 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[ਤੁਸੀਂ %2$s ਵਿੱਚ <1>%1$s</1> ਕਮਾਏ!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[ਸਾਈਨ ਇਨ ਕਰੋ ਤਾਂ ਜੋ ਸਾਨੂੰ ਪਤਾ ਹੋਵੇ ਕਿ ਤੁਹਾਡੇ <1>%1$s</1> ਕਿੱਥੇ ਭੇਜਣੇ ਹਨ।]]></string>
   <string name="play_and_earn_tap_to_collect">ਇਕੱਠਾ ਕਰਨ ਲਈ ਦੱਬੋ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">ਲੁਕਾਏ ਗਏ: %s ਗੇਮ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+    <item quantity="other">ਲੁਕਾਏ ਗਏ: %s ਗੇਮਾਂ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">ਦਿਖਾਏ ਗਏ: %s ਗੇਮ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+    <item quantity="other">ਦਿਖਾਏ ਗਏ: %s ਗੇਮਾਂ (ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ)</item>
+  </plurals>
+  <string name="top_charts_installed_show">ਦਿਖਾਓ</string>
+  <string name="top_charts_installed_hide">ਲੁਕਾਓ</string>
+  <string name="top_charts_filter_all">ਸਾਰੇ</string>
+  <string name="top_charts_all_installed_body">ਇਸ ਸੂਚੀ ਵਿੱਚ ਸਭ ਕੁਝ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੈ</string>
 </resources>

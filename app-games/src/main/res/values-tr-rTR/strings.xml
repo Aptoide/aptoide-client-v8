@@ -27,6 +27,13 @@
   <string name="my_games_empty">Cihazında yüklü herhangi bir oyun bulamadık!</string>
   <string name="my_games_progress_message">Oyunlarını düzenlemek</string>
   <string name="empty_category_body">Bu kategoride hiç uygulama yok... Henüz yok!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s oyun</item>
+    <item quantity="other">%s oyun</item>
+  </plurals>
+  <string name="category_sort_top">En iyi</string>
+  <string name="category_sort_new">Yeni</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Haberdar ol!</string>
   <string name="notification_preparing_title">Hazırlanıyor</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">İndiriliyor %%%1$s / %2$s</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi bekleniyor</string>
   <string name="notifications_context_body">Oyun dünyasındaki en son tredler hakkında seni bilgilendireceğiz!</string>
+  <string name="home_genres_title">Türe göre göz at</string>
+  <string name="home_genre_simulation">Simülasyon</string>
+  <string name="home_genre_idle_and_clicker">Idle ve Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Aksiyon</string>
+  <string name="home_genre_card_and_board">Kart ve Masa</string>
+  <string name="home_genre_fantasy">Fantastik</string>
+  <string name="home_genre_strategy">Strateji</string>
+  <string name="home_genre_horror">Korku</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Basit Eğlence</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Yeni · bugün</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Yeni · %d gün önce</item>
+    <item quantity="other">Yeni · %d gün önce</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Bugün bitiyor</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d gün içinde bitiyor</item>
+    <item quantity="other">%d gün içinde bitiyor</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Seçenekler</string>
   <string name="toolbar_logo_talkback">Ana sayfa</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Yazılar</string>
   <string name="fixed_bundle_trending_title">Popüler</string>
   <string name="fixed_bundle_highlighted">Vurgulanan</string>
+  <string name="home_suggested_title">Sizin için öneriler</string>
   <string name="retry_button" comment="button_retry_title">Yeniden dene</string>
   <string name="install_waiting_installation_message">Kurulum bekleniyor</string>
   <string name="install_installing_message">Yükleniyor</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">Önerilen Aramalar</string>
   <string name="search_recent_title">Son Aramalar</string>
   <string name="search_popular_title">Popüler Aramalar</string>
+  <string name="search_popular_now_title">Şu an popüler</string>
+  <string name="search_browse_title">Türe göre göz at</string>
+  <string name="search_typing_apps_title">Oyunlar</string>
   <string name="search_bar_label">Oyunları ara...</string>
   <string name="search_empty_body">Hay aksi, \"%s\" için sonuç yok.\nBaşka kelimelerle dene!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">Makaleler</string>
   <string name="tag_categories">Kategoriler</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ödüller</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Roblox\'u seviyor musun? 🔥</string>
@@ -391,6 +426,12 @@
   <string name="new_badge">Yeni</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Kazanmaya Başlayın</string>
+  <string name="play_and_earn_sign_in_error_no_account">Bu telefonda Google hesabı bulunamadı.</string>
+  <string name="play_and_earn_sign_in_error_generic">Giriş yapılamadı.</string>
+  <string name="play_and_earn_sign_in_error_connection">Giriş yapılamadı. Bağlantınızı kontrol edin.</string>
+  <string name="play_and_earn_bonus_already_collected">Hoş geldin bonusu zaten alındı.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
+  <string name="play_and_earn_bonus_failed">Bonus alınamadı. Bağlantınızı kontrol edin.</string>
   <string name="play_and_earn_level_up_rewards_title">Ödüllerinizi bir üst seviyeye taşıyın!</string>
   <string name="play_and_earn_login_unlock_access_body">Oynarken inanılmaz ödüllere erişim hakkı kazanmak için giriş yapın!</string>
   <string name="play_and_earn_install_sign_in_title">Kazanmaya başlamak için giriş yapın</string>
@@ -417,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Şimdi güncelle</string>
   <string name="play_and_earn_hold_title">Ödülleriniz beklemede</string>
   <string name="play_and_earn_hold_generic_body">Hesabınız güvenlik kontrollerimiz tarafından kısıtlandı.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Bu telefonda birden fazla hesap tespit edildi. Play &amp; Earn, telefon başına bir hesaba izin verir.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Bu hesap çok fazla telefonda kullanıldı.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Bu hesap kısa sürede birden fazla ülkeden kullanıldı.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Konumunuzu gizleyen bir bağlantı tespit edildi.</string>
+  <string name="play_and_earn_hold_reason_manual">Ekibimiz bu hesabı kısıtladı.</string>
+  <string name="play_and_earn_hold_until">%1$s tarihine kadar</string>
+  <string name="play_and_earn_hold_permanent">Bu kısıtlama kalıcıdır.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Birimleriniz korunuyor.</string>
   <string name="play_and_earn_hold_can_still_play">Tüm oyunları yüklemeye ve oynamaya devam edebilirsiniz.</string>
   <string name="play_and_earn_hold_support">Bunun bir hata olduğunu mu düşünüyorsunuz? Destek bölümünü Ayarlar\'da bulabilirsiniz.</string>
@@ -574,6 +622,7 @@
   <string name="search_sponsored_install">Yükle</string>
   <string name="search_sponsored_suggested">Sizin için öneriler 🔥</string>
   <string name="search_sponsored_label">Sponsorlu</string>
+  <string name="search_best_match_label">En iyi eşleşme</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Daha fazla yüklü oyun, daha fazla ilerleme yolu anlamına gelir."</string>
   <string name="gamegenie_companion_game_choice_title">Yüklediğiniz oyunlar</string>
@@ -723,4 +772,16 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[%2$s içinde <1>%1$s</1> kazandınız!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> ödülünüzü nereye göndereceğimizi bilmemiz için giriş yapın.]]></string>
   <string name="play_and_earn_tap_to_collect">Toplamak için dokun</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Gizlendi: %s oyun (zaten telefonunda)</item>
+    <item quantity="other">Gizlendi: %s oyun (zaten telefonunda)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Gösteriliyor: %s oyun (zaten telefonunda)</item>
+    <item quantity="other">Gösteriliyor: %s oyun (zaten telefonunda)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Göster</string>
+  <string name="top_charts_installed_hide">Gizle</string>
+  <string name="top_charts_filter_all">Tümü</string>
+  <string name="top_charts_all_installed_body">Bu listedeki her şey zaten telefonunda</string>
 </resources>

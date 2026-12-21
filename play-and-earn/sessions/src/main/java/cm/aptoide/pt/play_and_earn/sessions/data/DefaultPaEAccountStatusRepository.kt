@@ -1,5 +1,7 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.paERestrictionInfoOf
+
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -12,17 +14,24 @@ internal class DefaultPaEAccountStatusRepository(
   private val dispatcher: CoroutineDispatcher,
 ) : PaEAccountStatusRepository {
 
-  override suspend fun getAccountStatus(): PaEAccountStatusAnswer = withContext(dispatcher) {
+  override suspend fun getStatus(): PaEAccountStatusAnswer = withContext(dispatcher) {
     try {
-      val json = api.getAccountStatus()
-      PaEAccountStatusAnswer(
-        restriction = when (json.restricted) {
-          true -> PaEAccountStatus.RESTRICTED
-          false -> PaEAccountStatus.NOT_RESTRICTED
-          null -> PaEAccountStatus.UNKNOWN
-        },
-        firstRedeemAt = json.firstRedeemAt?.toInstantOrNull(),
-      )
+      val body = api.getAccountStatus()
+      val firstRedeemAt = body.firstRedeemAt?.toInstantOrNull()
+      when (body.restricted) {
+        true -> PaEAccountStatusAnswer(
+          status = PaEAccountStatus.RESTRICTED,
+          restriction = paERestrictionInfoOf(body.reason, body.endsAt, body.permanent),
+          firstRedeemAt = firstRedeemAt,
+        )
+
+        false -> PaEAccountStatusAnswer(
+          status = PaEAccountStatus.NOT_RESTRICTED,
+          firstRedeemAt = firstRedeemAt,
+        )
+
+        null -> PaEAccountStatusAnswer(PaEAccountStatus.UNKNOWN)
+      }
     } catch (e: CancellationException) {
       throw e
     } catch (e: Throwable) {

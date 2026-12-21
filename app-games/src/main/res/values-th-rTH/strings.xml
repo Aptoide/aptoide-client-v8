@@ -27,6 +27,12 @@
   <string name="my_games_empty">เราไม่พบเกมส์ใดๆ ที่ติดตั้งบนอุปกรณ์ของคุณ!</string>
   <string name="my_games_progress_message">การจัดระเบียบเกมส์ของคุณ</string>
   <string name="empty_category_body">ยังไม่มีแอปในหมวดหมู่นี้... !</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s เกม</item>
+  </plurals>
+  <string name="category_sort_top">ยอดนิยม</string>
+  <string name="category_sort_new">ใหม่</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">รับการแจ้งเตือน!</string>
   <string name="notification_preparing_title">กำลังเตรียม</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">กำหลังโหลด%1$s%% ของ %2$s</string>
   <string name="notification_waiting_for_wifi_title">รอ Wi-Fi</string>
   <string name="notifications_context_body">เราจะแจ้งให้คุณทราบเกี่ยวกับเทรนด์ล่าสุดในโลกของเกม!</string>
+  <string name="home_genres_title">เลือกดูตามประเภท</string>
+  <string name="home_genre_simulation">จำลองสถานการณ์</string>
+  <string name="home_genre_idle_and_clicker">Idle และ Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">แอ็กชัน</string>
+  <string name="home_genre_card_and_board">การ์ดและกระดาน</string>
+  <string name="home_genre_fantasy">แฟนตาซี</string>
+  <string name="home_genre_strategy">วางแผน</string>
+  <string name="home_genre_horror">สยองขวัญ</string>
+  <string name="home_genre_anime_inspired">อนิเมะ</string>
+  <string name="home_genre_casual">แคชชวล</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">แบทเทิลรอยัล</string>
+  <string name="home_just_arrived_new_today">ใหม่ · วันนี้</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">ใหม่ · %d วันที่แล้ว</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">สิ้นสุดวันนี้</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">สิ้นสุดในอีก %d วัน</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">ตัวเลือก</string>
   <string name="toolbar_logo_talkback">หน้าแรก</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">บรรณาธิการ</string>
   <string name="fixed_bundle_trending_title">เทรน</string>
   <string name="fixed_bundle_highlighted">ไฮไลท์</string>
+  <string name="home_suggested_title">แนะนำสำหรับคุณ</string>
   <string name="retry_button" comment="button_retry_title">ลอง</string>
   <string name="install_waiting_installation_message">รอการติดตั้ง</string>
   <string name="install_installing_message">กำลังติดตั้ง</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">การค้นหาที่แนะนำ</string>
   <string name="search_recent_title">การค้นหาเร็วๆนี้</string>
   <string name="search_popular_title">การค้นยอดนิยม</string>
+  <string name="search_popular_now_title">ยอดนิยมตอนนี้</string>
+  <string name="search_browse_title">เรียกดูตามประเภทเกม</string>
+  <string name="search_typing_apps_title">เกมส์</string>
   <string name="search_bar_label">ค้าหาเกมส์</string>
   <string name="search_empty_body">อ๊ะ ไม่มีผลลัพธ์สำหรับ \"%s\"\n ลองใช้คำอื่น!</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">บรรณาธิการ</string>
   <string name="tag_categories">หมวดหมู่</string>
   <string name="tag_bonus">โบนัส</string>
+  <string name="bonus_tag_percentage">+%1$s%% โบนัส</string>
   <string name="tag_rewards">รางวัล</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">สนุกกับ Roblox ไหม? 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">ใหม่</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">เริ่มสร้างรายได้</string>
+  <string name="play_and_earn_sign_in_error_no_account">ไม่พบบัญชี Google ในโทรศัพท์เครื่องนี้</string>
+  <string name="play_and_earn_sign_in_error_generic">ไม่สามารถเข้าสู่ระบบได้</string>
+  <string name="play_and_earn_sign_in_error_connection">ไม่สามารถเข้าสู่ระบบได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
+  <string name="play_and_earn_bonus_already_collected">รับโบนัสต้อนรับไปแล้ว</string>
+  <string name="play_and_earn_bonus_not_available">โบนัสไม่พร้อมใช้งานในขณะนี้ ลองอีกครั้งในภายหลัง</string>
+  <string name="play_and_earn_bonus_failed">ไม่สามารถรับโบนัสได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
   <string name="play_and_earn_level_up_rewards_title">เพิ่มระดับรางวัลของคุณ!</string>
   <string name="play_and_earn_login_unlock_access_body">เข้าสู่ระบบเพื่อปลดล็อกการเข้าถึงรางวัลสุดพิเศษขณะที่คุณเล่น!</string>
   <string name="play_and_earn_install_sign_in_title">เข้าสู่ระบบเพื่อเริ่มรับรางวัล</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">อัปเดตเลย</string>
   <string name="play_and_earn_hold_title">รางวัลของคุณถูกระงับไว้</string>
   <string name="play_and_earn_hold_generic_body">บัญชีของคุณถูกจำกัดโดยการตรวจสอบความปลอดภัยของเรา</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ตรวจพบบัญชีมากกว่าหนึ่งบัญชีในโทรศัพท์เครื่องนี้ Play &amp; Earn อนุญาตหนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">บัญชีนี้ถูกใช้ในโทรศัพท์หลายเครื่องเกินไป</string>
+  <string name="play_and_earn_hold_reason_country_changes">บัญชีนี้ถูกใช้จากหลายประเทศในเวลาอันสั้น</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">ตรวจพบการเชื่อมต่อที่ซ่อนตำแหน่งของคุณ</string>
+  <string name="play_and_earn_hold_reason_manual">ทีมงานของเราได้จำกัดบัญชีนี้</string>
+  <string name="play_and_earn_hold_until">จนถึง %1$s</string>
+  <string name="play_and_earn_hold_permanent">ข้อจำกัดนี้เป็นแบบถาวร</string>
   <string name="play_and_earn_hold_units_kept_no_count">หน่วยของคุณยังคงอยู่</string>
   <string name="play_and_earn_hold_can_still_play">คุณยังติดตั้งและเล่นเกมทั้งหมดได้</string>
   <string name="play_and_earn_hold_support">คิดว่าเป็นข้อผิดพลาดใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
@@ -556,6 +601,7 @@
   <string name="search_sponsored_install">ติดตั้ง</string>
   <string name="search_sponsored_suggested">แนะนำสำหรับคุณ 🔥</string>
   <string name="search_sponsored_label">ได้รับการสนับสนุน</string>
+  <string name="search_best_match_label">ตรงที่สุด</string>
   <string name="game_genie_chat_name">เกมเจนี ✨</string>
   <string name="game_genie_more_installed">"เกมติดตั้งมากขึ้นหมายถึงวิธีมากขึ้นในการก้าวหน้า"</string>
   <string name="gamegenie_companion_game_choice_title">เกมที่คุณติดตั้งไว้</string>
@@ -702,4 +748,14 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[คุณได้รับ <1>%1$s</1> ใน %2$s!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[เข้าสู่ระบบเพื่อให้เรารู้ว่าจะส่ง <1>%1$s</1> ของคุณไปที่ไหน]]></string>
   <string name="play_and_earn_tap_to_collect">แตะเพื่อรับ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">ซ่อนอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">แสดงอยู่: %s เกม (มีในโทรศัพท์ของคุณแล้ว)</item>
+  </plurals>
+  <string name="top_charts_installed_show">แสดง</string>
+  <string name="top_charts_installed_hide">ซ่อน</string>
+  <string name="top_charts_filter_all">ทั้งหมด</string>
+  <string name="top_charts_all_installed_body">ทุกรายการในชาร์ตนี้มีในโทรศัพท์ของคุณแล้ว</string>
 </resources>

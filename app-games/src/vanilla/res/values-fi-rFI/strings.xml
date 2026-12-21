@@ -21,4 +21,23 @@
   <string name="play_and_earn_rewards_paused_info_body">Jokainen peli käyttää seurantatyökalua Aptoidein kautta tehtyjen asennusten vahvistamiseen. Tämän kampanjan palkkiot alkavat, kun se vahvistaa asennuksesi, yleensä muutaman minuutin kuluttua pelin ensimmäisestä avaamisesta.\n\nPidä peli asennettuna ja pelaa tavalliseen tapaan. Se, mitä teet pelissä odottaessasi, lasketaan, kun asennuksesi on vahvistettu.</string>
   <string name="play_and_earn_not_eligible_info_body">Jokainen peli käyttää seurantatyökalua Aptoidein kautta tehtyjen asennusten vahvistamiseen ja päättää, mitkä niistä hyväksytään. Asennukset, jotka sen turvatarkistukset merkitsevät, esimerkiksi emulaattoreista tai automatisoiduista työkaluista, eivät kelpaa kampanjaan.\n\nMuita Play &amp; Earn -pelejä voi silti olla saatavilla sinulle.</string>
   <string name="appview_about_title">Tietoja tästä sovelluksesta</string>
+  <string name="search_bar_label">Etsi sovelluksia ja pelejä</string>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="categories_games_count">
+    <item quantity="one">%s sovellus</item>
+    <item quantity="other">%s sovellusta</item>
+  </plurals>
+  <!-- Aptoide lists apps as well as games -->
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Piilotettu: %s sovellus (jo puhelimessasi)</item>
+    <item quantity="other">Piilotettu: %s sovellusta (jo puhelimessasi)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Näytetään: %s sovellus (jo puhelimessasi)</item>
+    <item quantity="other">Näytetään: %s sovellusta (jo puhelimessasi)</item>
+  </plurals>
+  <string name="top_charts_filter_apps">Sovellukset</string>
+  <string name="top_charts_filter_games">Pelit</string>
+  <string name="search_browse_title">Selaa luokittain</string>
+  <string name="search_typing_apps_title">Sovellukset</string>
 </resources>

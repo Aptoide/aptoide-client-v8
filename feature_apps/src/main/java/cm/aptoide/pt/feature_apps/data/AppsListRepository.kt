@@ -16,6 +16,17 @@ interface AppsListRepository {
    */
   suspend fun categoryAppsPager(categoryName: String): Pager<App>? = null
 
+  /**
+   * The apps of a category in the order [sort] names, the way v7 names it (`pdownloads`,
+   * `latest`, `alpha`). A backend that knows no other order answers [getCategoryAppsList].
+   */
+  suspend fun getCategoryAppsList(categoryName: String, sort: String): List<App> =
+    getCategoryAppsList(categoryName)
+
+  /** [categoryAppsPager] in the order [sort] names, as [getCategoryAppsList] with a sort. */
+  suspend fun categoryAppsPager(categoryName: String, sort: String): Pager<App>? =
+    categoryAppsPager(categoryName)
+
   suspend fun getAppVersions(packageName: String): List<App>
 
   suspend fun getAppsList(packageNames: String): List<App>

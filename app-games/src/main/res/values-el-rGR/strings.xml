@@ -27,6 +27,13 @@
   <string name="my_games_empty">Δεν μπορέσαμε να βρούμε κανένα εγκατεστημένο παιχνίδι στη συσκευή σας!</string>
   <string name="my_games_progress_message">Οργανώνουμε τα παιχνίδια σας</string>
   <string name="empty_category_body">Δεν υπάρχουν εφαρμογές σ\' αυτήν την κατηγορία... ακόμα!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s παιχνίδι</item>
+    <item quantity="other">%s παιχνίδια</item>
+  </plurals>
+  <string name="category_sort_top">Κορυφαία</string>
+  <string name="category_sort_new">Νέα</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Λάβετε ειδοποίηση!</string>
   <string name="notification_preparing_title">Γίνεται προετοιμασία</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">Γίνεται λήψη %1$s%% από %2$s</string>
   <string name="notification_waiting_for_wifi_title">Αναμονή για Wi-Fi</string>
   <string name="notifications_context_body">Θα σας ενημερώσουμε για τις τελευταίες τάσεις στον κόσμο των παιχνιδιών!</string>
+  <string name="home_genres_title">Περιήγηση ανά είδος</string>
+  <string name="home_genre_simulation">Προσομοίωση</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Δράση</string>
+  <string name="home_genre_card_and_board">Κάρτες &amp; Επιτραπέζια</string>
+  <string name="home_genre_fantasy">Φαντασία</string>
+  <string name="home_genre_strategy">Στρατηγική</string>
+  <string name="home_genre_horror">Τρόμος</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Νέο · σήμερα</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Νέο · πριν από %d ημέρα</item>
+    <item quantity="other">Νέο · πριν από %d ημέρες</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Λήγει σήμερα</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Λήγει σε %d ημέρα</item>
+    <item quantity="other">Λήγει σε %d ημέρες</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Επιλογές</string>
   <string name="toolbar_logo_talkback">Αρχική</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Νέα</string>
   <string name="fixed_bundle_trending_title">Δημοφιλή</string>
   <string name="fixed_bundle_highlighted">Δημοφιλή</string>
+  <string name="home_suggested_title">Προτεινόμενα για εσάς</string>
   <string name="retry_button" comment="button_retry_title">Νέα προσπάθεια</string>
   <string name="install_waiting_installation_message">Σε αναμονή εγκατάστασης</string>
   <string name="install_installing_message">Γίνεται εγκατάσταση</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">Προτεινόμενες Αναζητήσεις</string>
   <string name="search_recent_title">Πρόσφατες Αναζητήσεις</string>
   <string name="search_popular_title">Δημοφιλείς Αναζητήσεις</string>
+  <string name="search_popular_now_title">Δημοφιλή τώρα</string>
+  <string name="search_browse_title">Περιήγηση ανά είδος</string>
+  <string name="search_typing_apps_title">Παιχνίδια</string>
   <string name="search_bar_label">Αναζήτηση για παιχνίδια...</string>
   <string name="search_empty_body">Ωχ, δεν υπάρχουν αποτελέσματα για «%s».\nΔοκιμάστε με διαφορετικές λέξεις!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">Άρθρα</string>
   <string name="tag_categories">Κατηγορίες</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Μπόνους</string>
   <string name="tag_rewards">Ανταμοιβές</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Σας αρέσει το Roblox; 🔥</string>
@@ -391,6 +426,12 @@
   <string name="new_badge">Νέο</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Ξεκινήστε να κερδίζετε</string>
+  <string name="play_and_earn_sign_in_error_no_account">Δεν βρέθηκε λογαριασμός Google σε αυτό το τηλέφωνο.</string>
+  <string name="play_and_earn_sign_in_error_generic">Δεν ήταν δυνατή η σύνδεση.</string>
+  <string name="play_and_earn_sign_in_error_connection">Δεν ήταν δυνατή η σύνδεση. Ελέγξτε τη σύνδεσή σας.</string>
+  <string name="play_and_earn_bonus_already_collected">Το μπόνους καλωσορίσματος έχει ήδη συλλεχθεί.</string>
+  <string name="play_and_earn_bonus_not_available">Το μπόνους δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+  <string name="play_and_earn_bonus_failed">Δεν ήταν δυνατή η συλλογή του μπόνους. Ελέγξτε τη σύνδεσή σας.</string>
   <string name="play_and_earn_level_up_rewards_title">Ανεβάστε το επίπεδο των ανταμοιβών σας!</string>
   <string name="play_and_earn_login_unlock_access_body">Συνδεθείτε για να ξεκλειδώσετε την πρόσβαση σε απίστευτα δώρα ενώ παίζετε!</string>
   <string name="play_and_earn_install_sign_in_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>
@@ -417,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Ενημέρωση τώρα</string>
   <string name="play_and_earn_hold_title">Οι ανταμοιβές σας είναι σε αναμονή</string>
   <string name="play_and_earn_hold_generic_body">Ο λογαριασμός σας περιορίστηκε από τους ελέγχους ασφαλείας μας.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Εντοπίστηκαν περισσότεροι από ένας λογαριασμοί σε αυτό το τηλέφωνο. Το Play &amp; Earn επιτρέπει έναν λογαριασμό ανά τηλέφωνο.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Αυτός ο λογαριασμός χρησιμοποιήθηκε σε πάρα πολλά τηλέφωνα.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Αυτός ο λογαριασμός χρησιμοποιήθηκε από πολλές χώρες σε σύντομο χρονικό διάστημα.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Εντοπίστηκε σύνδεση που αποκρύπτει την τοποθεσία σας.</string>
+  <string name="play_and_earn_hold_reason_manual">Η ομάδα μας περιόρισε αυτόν τον λογαριασμό.</string>
+  <string name="play_and_earn_hold_until">Έως %1$s</string>
+  <string name="play_and_earn_hold_permanent">Αυτός ο περιορισμός είναι μόνιμος.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Οι μονάδες σας διατηρούνται.</string>
   <string name="play_and_earn_hold_can_still_play">Μπορείτε ακόμα να εγκαταστήσετε και να παίξετε όλα τα παιχνίδια.</string>
   <string name="play_and_earn_hold_support">Πιστεύετε ότι είναι λάθος; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
@@ -574,6 +622,7 @@
   <string name="search_sponsored_install">Εγκατάσταση</string>
   <string name="search_sponsored_suggested">Προτεινόμενα για εσάς 🔥</string>
   <string name="search_sponsored_label">Χορηγία</string>
+  <string name="search_best_match_label">Καλύτερο αποτέλεσμα</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Περισσότερα εγκατεστημένα παιχνίδια σημαίνουν περισσότερες δυνατότητες προόδου."</string>
   <string name="gamegenie_companion_game_choice_title">Τα εγκατεστημένα παιχνίδια σας</string>
@@ -723,4 +772,16 @@
   <string name="play_and_earn_reward_earned_message"><![CDATA[Κερδίσατε <1>%1$s</1> σε %2$s!]]></string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Απόκρυψη: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Απόκρυψη: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Εμφάνιση: %s παιχνίδι (ήδη στο τηλέφωνό σας)</item>
+    <item quantity="other">Εμφάνιση: %s παιχνίδια (ήδη στο τηλέφωνό σας)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Εμφάνιση</string>
+  <string name="top_charts_installed_hide">Απόκρυψη</string>
+  <string name="top_charts_filter_all">Όλα</string>
+  <string name="top_charts_all_installed_body">Όλα όσα υπάρχουν σε αυτή τη λίστα βρίσκονται ήδη στο τηλέφωνό σας</string>
 </resources>
