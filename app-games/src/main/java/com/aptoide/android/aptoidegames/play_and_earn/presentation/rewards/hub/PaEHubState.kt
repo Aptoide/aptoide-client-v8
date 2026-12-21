@@ -17,7 +17,10 @@ import java.time.Instant
 /** "Redeem $5.00" when it can be pressed or waits for the first redeem; "Redeem at $5.00" below. */
 enum class PaERedeemLabel { REDEEM, REDEEM_AT }
 
-/** The balance card's Redeem button. [reward]: money with a rate, else the threshold in units. */
+/**
+ * The balance card's Redeem button. [reward] is always money: the reward's own amount, which
+ * never depends on the rate or the units (AND-1022).
+ */
 data class PaERedeemButton(
   val enabled: Boolean,
   val label: PaERedeemLabel,
@@ -60,10 +63,10 @@ sealed interface PaEHubCard {
 }
 
 /**
- * What the hub's top card shows (AND-1011, plan sections 3.4 and 3.5). Money only with a rate
- * (no rate: no money anywhere, the reward named by its units), and only when the threshold's
- * money and the reward amount are the same number; otherwise progress is in units and the
- * reward keeps its own amount. Redeem follows whole units and the first-redeem wait.
+ * What the hub's top card shows (AND-1011, plan sections 3.4 and 3.5). Progress is in money only
+ * with a rate, and only when the threshold's money and the reward amount are the same number;
+ * otherwise progress is in units. Redeem always names the reward's own amount in money
+ * (AND-1022), and follows whole units and the first-redeem wait.
  *
  * @param configuredReward the client config's `redeem_reward_usd`, null when absent.
  * @param bonusUnits the welcome bonus offered to a guest; null when not loaded.
@@ -113,11 +116,7 @@ fun paEHubCard(
     redeem = PaERedeemButton(
       enabled = enoughUnits && !waiting,
       label = if (enoughUnits) PaERedeemLabel.REDEEM else PaERedeemLabel.REDEEM_AT,
-      reward = if (unitsPerMoney(rate) != null) {
-        PaEValue.Money(reward)
-      } else {
-        PaEValue.Units(threshold)
-      },
+      reward = PaEValue.Money(reward),
       blockedBy = when {
         !enoughUnits -> PaERedeemBlockedBy.UNITS
         waiting -> PaERedeemBlockedBy.FIRST_REDEEM
