@@ -648,7 +648,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Još ništa.</string>
   <string name="play_and_earn_history_empty">Još ništa. Vaše misije i iskorišćavanja pojaviće se ovde.</string>
-  <string name="play_and_earn_history_codes_by_email">Kodovi se šalju e-poštom u roku od 24 sata.</string>
+  <string name="play_and_earn_history_codes_by_email">Kodovi se šalju e-poštom.</string>
   <string name="play_and_earn_history_not_available">Istorija trenutno nije dostupna.</string>
   <string name="play_and_earn_chip_earn">Zaradite</string>
   <plurals name="play_and_earn_plus_units">

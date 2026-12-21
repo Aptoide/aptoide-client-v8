@@ -627,7 +627,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">ਅਜੇ ਕੁਝ ਨਹੀਂ।</string>
   <string name="play_and_earn_history_empty">ਅਜੇ ਕੁਝ ਨਹੀਂ। ਤੁਹਾਡੇ ਮਿਸ਼ਨ ਅਤੇ ਰਿਡੀਮ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।</string>
-  <string name="play_and_earn_history_codes_by_email">ਕੋਡ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੇ ਜਾਂਦੇ ਹਨ।</string>
+  <string name="play_and_earn_history_codes_by_email">ਕੋਡ ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੇ ਜਾਂਦੇ ਹਨ।</string>
   <string name="play_and_earn_history_not_available">ਇਤਿਹਾਸ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
   <string name="play_and_earn_chip_earn">ਕਮਾਓ</string>
   <plurals name="play_and_earn_plus_units">

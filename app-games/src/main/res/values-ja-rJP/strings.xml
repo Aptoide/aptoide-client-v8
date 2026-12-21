@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">まだありません。</string>
   <string name="play_and_earn_history_empty">まだありません。ミッションと交換の履歴がここに表示されます。</string>
-  <string name="play_and_earn_history_codes_by_email">コードは 24 時間以内にメールで送信されます。</string>
+  <string name="play_and_earn_history_codes_by_email">コードはメールで送信されます。</string>
   <string name="play_and_earn_history_not_available">現在、履歴を利用できません。</string>
   <string name="play_and_earn_chip_earn">獲得</string>
   <plurals name="play_and_earn_plus_units">

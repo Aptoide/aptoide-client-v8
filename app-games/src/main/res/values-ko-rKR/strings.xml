@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">아직 없습니다.</string>
   <string name="play_and_earn_history_empty">아직 없습니다. 미션과 교환 내역이 여기에 표시됩니다.</string>
-  <string name="play_and_earn_history_codes_by_email">코드는 24시간 이내에 이메일로 전송됩니다.</string>
+  <string name="play_and_earn_history_codes_by_email">코드는 이메일로 전송됩니다.</string>
   <string name="play_and_earn_history_not_available">지금은 기록을 사용할 수 없습니다.</string>
   <string name="play_and_earn_chip_earn">받기</string>
   <plurals name="play_and_earn_plus_units">

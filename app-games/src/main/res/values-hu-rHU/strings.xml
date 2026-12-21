@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Még semmi.</string>
   <string name="play_and_earn_history_empty">Még semmi. A küldetései és beváltásai itt jelennek meg.</string>
-  <string name="play_and_earn_history_codes_by_email">A kódokat 24 órán belül e-mailben küldjük.</string>
+  <string name="play_and_earn_history_codes_by_email">A kódokat e-mailben küldjük.</string>
   <string name="play_and_earn_history_not_available">Az előzmények jelenleg nem érhetők el.</string>
   <string name="play_and_earn_chip_earn">Szerezz</string>
   <plurals name="play_and_earn_plus_units">

@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Belum ada.</string>
   <string name="play_and_earn_history_empty">Belum ada. Misi dan penukaran Anda akan muncul di sini.</string>
-  <string name="play_and_earn_history_codes_by_email">Kode dikirim melalui email dalam 24 jam.</string>
+  <string name="play_and_earn_history_codes_by_email">Kode dikirim melalui email.</string>
   <string name="play_and_earn_history_not_available">Riwayat tidak tersedia saat ini.</string>
   <string name="play_and_earn_chip_earn">Dapatkan</string>
   <plurals name="play_and_earn_plus_units">

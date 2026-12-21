@@ -673,7 +673,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Поки нічого.</string>
   <string name="play_and_earn_history_empty">Поки нічого. Тут з’являться ваші місії та обміни.</string>
-  <string name="play_and_earn_history_codes_by_email">Коди надсилаються електронною поштою протягом 24 годин.</string>
+  <string name="play_and_earn_history_codes_by_email">Коди надсилаються електронною поштою.</string>
   <string name="play_and_earn_history_not_available">Історія зараз недоступна.</string>
   <string name="play_and_earn_chip_earn">Заробити</string>
   <plurals name="play_and_earn_plus_units">

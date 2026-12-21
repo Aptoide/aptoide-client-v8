@@ -602,7 +602,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">မရှိသေးပါ။</string>
   <string name="play_and_earn_history_empty">မရှိသေးပါ။ သင့်မစ်ရှင်များနှင့် လဲလှယ်မှုများ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
-  <string name="play_and_earn_history_codes_by_email">ကုဒ်များကို ၂၄ နာရီအတွင်း အီးမေးလ်ဖြင့် ပို့ပါသည်။</string>
+  <string name="play_and_earn_history_codes_by_email">ကုဒ်များကို အီးမေးလ်ဖြင့် ပို့ပါသည်။</string>
   <string name="play_and_earn_history_not_available">မှတ်တမ်းကို ယခု မရရှိနိုင်ပါ။</string>
   <string name="play_and_earn_chip_earn">ရယူပါ</string>
   <plurals name="play_and_earn_plus_units">

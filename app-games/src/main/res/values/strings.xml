@@ -709,7 +709,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Nothing yet.</string>
   <string name="play_and_earn_history_empty">Nothing yet. Your missions and redeems will show here.</string>
-  <string name="play_and_earn_history_codes_by_email">Codes are sent by email within 24 hours.</string>
+  <string name="play_and_earn_history_codes_by_email">Codes are sent by email.</string>
   <string name="play_and_earn_history_not_available">History is not available right now.</string>
   <string name="play_and_earn_chip_earn">Earn</string>
   <plurals name="play_and_earn_plus_units">

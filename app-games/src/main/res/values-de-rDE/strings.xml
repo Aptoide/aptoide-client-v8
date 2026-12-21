@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Noch nichts.</string>
   <string name="play_and_earn_history_empty">Noch nichts. Ihre Missionen und Einlösungen werden hier angezeigt.</string>
-  <string name="play_and_earn_history_codes_by_email">Codes werden innerhalb von 24 Stunden per E-Mail gesendet.</string>
+  <string name="play_and_earn_history_codes_by_email">Codes werden per E-Mail gesendet.</string>
   <string name="play_and_earn_history_not_available">Der Verlauf ist derzeit nicht verfügbar.</string>
   <string name="play_and_earn_chip_earn">Verdienen</string>
   <plurals name="play_and_earn_plus_units">

@@ -673,7 +673,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Пока ничего.</string>
   <string name="play_and_earn_history_empty">Пока ничего. Здесь появятся ваши миссии и обмены.</string>
-  <string name="play_and_earn_history_codes_by_email">Коды отправляются по электронной почте в течение 24 часов.</string>
+  <string name="play_and_earn_history_codes_by_email">Коды отправляются по электронной почте.</string>
   <string name="play_and_earn_history_not_available">История сейчас недоступна.</string>
   <string name="play_and_earn_chip_earn">Заработать</string>
   <plurals name="play_and_earn_plus_units">

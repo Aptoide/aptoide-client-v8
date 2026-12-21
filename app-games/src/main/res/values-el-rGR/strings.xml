@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Τίποτα ακόμη.</string>
   <string name="play_and_earn_history_empty">Τίποτα ακόμη. Οι αποστολές και οι εξαργυρώσεις σας θα εμφανίζονται εδώ.</string>
-  <string name="play_and_earn_history_codes_by_email">Οι κωδικοί αποστέλλονται μέσω email εντός 24 ωρών.</string>
+  <string name="play_and_earn_history_codes_by_email">Οι κωδικοί αποστέλλονται μέσω email.</string>
   <string name="play_and_earn_history_not_available">Το ιστορικό δεν είναι διαθέσιμο αυτήν τη στιγμή.</string>
   <string name="play_and_earn_chip_earn">Κερδίστε</string>
   <plurals name="play_and_earn_plus_units">

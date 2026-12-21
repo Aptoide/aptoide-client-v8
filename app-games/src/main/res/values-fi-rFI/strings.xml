@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Ei vielä mitään.</string>
   <string name="play_and_earn_history_empty">Ei vielä mitään. Tehtäväsi ja lunastuksesi näkyvät täällä.</string>
-  <string name="play_and_earn_history_codes_by_email">Koodit lähetetään sähköpostitse 24 tunnin kuluessa.</string>
+  <string name="play_and_earn_history_codes_by_email">Koodit lähetetään sähköpostitse.</string>
   <string name="play_and_earn_history_not_available">Historia ei ole juuri nyt käytettävissä.</string>
   <string name="play_and_earn_chip_earn">Ansaitse</string>
   <plurals name="play_and_earn_plus_units">

@@ -649,7 +649,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Nimic deocamdată.</string>
   <string name="play_and_earn_history_empty">Nimic deocamdată. Misiunile și revendicările tale vor apărea aici.</string>
-  <string name="play_and_earn_history_codes_by_email">Codurile sunt trimise prin e-mail în 24 de ore.</string>
+  <string name="play_and_earn_history_codes_by_email">Codurile sunt trimise prin e-mail.</string>
   <string name="play_and_earn_history_not_available">Istoricul nu este disponibil acum.</string>
   <string name="play_and_earn_chip_earn">Câștigă</string>
   <plurals name="play_and_earn_plus_units">

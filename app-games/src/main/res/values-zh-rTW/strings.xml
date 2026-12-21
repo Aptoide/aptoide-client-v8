@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">尚無記錄。</string>
   <string name="play_and_earn_history_empty">尚無記錄。您的任務和兌換將顯示在這裡。</string>
-  <string name="play_and_earn_history_codes_by_email">兌換碼將在 24 小時內透過電子郵件傳送。</string>
+  <string name="play_and_earn_history_codes_by_email">兌換碼將透過電子郵件傳送。</string>
   <string name="play_and_earn_history_not_available">歷史記錄目前無法使用。</string>
   <string name="play_and_earn_chip_earn">賺取</string>
   <plurals name="play_and_earn_plus_units">

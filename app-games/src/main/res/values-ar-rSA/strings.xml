@@ -721,7 +721,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">لا شيء بعد.</string>
   <string name="play_and_earn_history_empty">لا شيء بعد. ستظهر هنا مهامك وعمليات الاستبدال.</string>
-  <string name="play_and_earn_history_codes_by_email">تُرسل الرموز عبر البريد الإلكتروني خلال 24 ساعة.</string>
+  <string name="play_and_earn_history_codes_by_email">تُرسل الرموز عبر البريد الإلكتروني.</string>
   <string name="play_and_earn_history_not_available">السجل غير متاح حاليًا.</string>
   <string name="play_and_earn_chip_earn">اربح</string>
   <plurals name="play_and_earn_plus_units">

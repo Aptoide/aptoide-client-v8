@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">अजून काही नाही.</string>
   <string name="play_and_earn_history_empty">अजून काही नाही. तुमची मिशन्स आणि रिडीम्स येथे दिसतील.</string>
-  <string name="play_and_earn_history_codes_by_email">कोड 24 तासांत ईमेलद्वारे पाठवले जातात.</string>
+  <string name="play_and_earn_history_codes_by_email">कोड ईमेलद्वारे पाठवले जातात.</string>
   <string name="play_and_earn_history_not_available">इतिहास सध्या उपलब्ध नाही.</string>
   <string name="play_and_earn_chip_earn">कमवा</string>
   <plurals name="play_and_earn_plus_units">

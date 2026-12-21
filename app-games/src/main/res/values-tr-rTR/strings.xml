@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Henüz bir şey yok.</string>
   <string name="play_and_earn_history_empty">Henüz bir şey yok. Görevleriniz ve kullanımlarınız burada görünecek.</string>
-  <string name="play_and_earn_history_codes_by_email">Kodlar 24 saat içinde e-postayla gönderilir.</string>
+  <string name="play_and_earn_history_codes_by_email">Kodlar e-postayla gönderilir.</string>
   <string name="play_and_earn_history_not_available">Geçmiş şu anda kullanılamıyor.</string>
   <string name="play_and_earn_chip_earn">Kazanın</string>
   <plurals name="play_and_earn_plus_units">

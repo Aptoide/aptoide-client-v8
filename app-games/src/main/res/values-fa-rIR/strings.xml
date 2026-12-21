@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">هنوز چیزی نیست.</string>
   <string name="play_and_earn_history_empty">هنوز چیزی نیست. مأموریت‌ها و بازخریدهای شما اینجا نمایش داده می‌شوند.</string>
-  <string name="play_and_earn_history_codes_by_email">کدها ظرف ۲۴ ساعت از طریق ایمیل ارسال می‌شوند.</string>
+  <string name="play_and_earn_history_codes_by_email">کدها از طریق ایمیل ارسال می‌شوند.</string>
   <string name="play_and_earn_history_not_available">سابقه در حال حاضر در دسترس نیست.</string>
   <string name="play_and_earn_chip_earn">کسب</string>
   <plurals name="play_and_earn_plus_units">

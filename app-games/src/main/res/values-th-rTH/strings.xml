@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">ยังไม่มี</string>
   <string name="play_and_earn_history_empty">ยังไม่มี ภารกิจและการแลกของคุณจะแสดงที่นี่</string>
-  <string name="play_and_earn_history_codes_by_email">โค้ดจะส่งทางอีเมลภายใน 24 ชั่วโมง</string>
+  <string name="play_and_earn_history_codes_by_email">โค้ดจะส่งทางอีเมล</string>
   <string name="play_and_earn_history_not_available">ประวัติไม่พร้อมใช้งานในขณะนี้</string>
   <string name="play_and_earn_chip_earn">รับ</string>
   <plurals name="play_and_earn_plus_units">

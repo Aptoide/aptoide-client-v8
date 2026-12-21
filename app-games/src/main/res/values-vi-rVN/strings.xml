@@ -601,7 +601,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Chưa có gì.</string>
   <string name="play_and_earn_history_empty">Chưa có gì. Nhiệm vụ và lượt đổi của bạn sẽ hiển thị ở đây.</string>
-  <string name="play_and_earn_history_codes_by_email">Mã được gửi qua email trong vòng 24 giờ.</string>
+  <string name="play_and_earn_history_codes_by_email">Mã được gửi qua email.</string>
   <string name="play_and_earn_history_not_available">Lịch sử hiện không khả dụng.</string>
   <string name="play_and_earn_chip_earn">Kiếm</string>
   <plurals name="play_and_earn_plus_units">

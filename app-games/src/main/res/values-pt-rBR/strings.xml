@@ -628,7 +628,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Nada ainda.</string>
   <string name="play_and_earn_history_empty">Nada ainda. Suas missões e resgates vão aparecer aqui.</string>
-  <string name="play_and_earn_history_codes_by_email">Os códigos são enviados por e-mail em até 24 horas.</string>
+  <string name="play_and_earn_history_codes_by_email">Os códigos são enviados por e-mail.</string>
   <string name="play_and_earn_history_not_available">O histórico não está disponível no momento.</string>
   <string name="play_and_earn_chip_earn">Ganhe</string>
   <plurals name="play_and_earn_plus_units">

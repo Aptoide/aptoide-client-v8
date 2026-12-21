@@ -625,7 +625,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Nog niets.</string>
   <string name="play_and_earn_history_empty">Nog niets. Je missies en inwisselingen verschijnen hier.</string>
-  <string name="play_and_earn_history_codes_by_email">Codes worden binnen 24 uur per e-mail verzonden.</string>
+  <string name="play_and_earn_history_codes_by_email">Codes worden per e-mail verzonden.</string>
   <string name="play_and_earn_history_not_available">Geschiedenis is nu niet beschikbaar.</string>
   <string name="play_and_earn_chip_earn">Verdien</string>
   <plurals name="play_and_earn_plus_units">

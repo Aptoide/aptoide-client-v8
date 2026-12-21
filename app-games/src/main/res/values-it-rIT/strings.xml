@@ -628,7 +628,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Ancora niente.</string>
   <string name="play_and_earn_history_empty">Ancora niente. Qui vedrai le tue missioni e i tuoi riscatti.</string>
-  <string name="play_and_earn_history_codes_by_email">I codici vengono inviati via email entro 24 ore.</string>
+  <string name="play_and_earn_history_codes_by_email">I codici vengono inviati via email.</string>
   <string name="play_and_earn_history_not_available">La cronologia non è disponibile al momento.</string>
   <string name="play_and_earn_chip_earn">Guadagna</string>
   <plurals name="play_and_earn_plus_units">

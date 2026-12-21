@@ -673,7 +673,7 @@
   </plurals>
   <string name="play_and_earn_history_section_empty">Jeszcze nic.</string>
   <string name="play_and_earn_history_empty">Jeszcze nic. Tutaj pojawią się Twoje misje i realizacje.</string>
-  <string name="play_and_earn_history_codes_by_email">Kody są wysyłane e-mailem w ciągu 24 godzin.</string>
+  <string name="play_and_earn_history_codes_by_email">Kody są wysyłane e-mailem.</string>
   <string name="play_and_earn_history_not_available">Historia jest teraz niedostępna.</string>
   <string name="play_and_earn_chip_earn">Zarób</string>
   <plurals name="play_and_earn_plus_units">
