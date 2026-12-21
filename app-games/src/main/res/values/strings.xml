@@ -536,6 +536,13 @@
   <string name="play_and_earn_blocked_update_button">Update now</string>
   <string name="play_and_earn_hold_title">Your rewards are on hold</string>
   <string name="play_and_earn_hold_generic_body">Your account was restricted by our security checks.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">More than one account was detected on this phone. Play &amp; Earn allows one account per phone.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">This account was used on too many phones.</string>
+  <string name="play_and_earn_hold_reason_country_changes">This account was used from several countries in a short time.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">A connection that hides your location was detected.</string>
+  <string name="play_and_earn_hold_reason_manual">Our team restricted this account.</string>
+  <string name="play_and_earn_hold_until">Until %1$s</string>
+  <string name="play_and_earn_hold_permanent">This restriction is permanent.</string>
   <plurals name="play_and_earn_hold_units_kept">
     <item quantity="one">Your %1$d unit is kept.</item>
     <item quantity="other">Your %1$d units are kept.</item>

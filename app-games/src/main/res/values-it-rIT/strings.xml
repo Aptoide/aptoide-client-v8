@@ -461,6 +461,13 @@
   <string name="play_and_earn_blocked_update_button">Aggiorna ora</string>
   <string name="play_and_earn_hold_title">I tuoi premi sono sospesi</string>
   <string name="play_and_earn_hold_generic_body">Il tuo account è stato limitato dai nostri controlli di sicurezza.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">È stato rilevato più di un account su questo telefono. Play &amp; Earn consente un solo account per telefono.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Questo account è stato usato su troppi telefoni.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Questo account è stato usato da diversi Paesi in poco tempo.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">È stata rilevata una connessione che nasconde la tua posizione.</string>
+  <string name="play_and_earn_hold_reason_manual">Il nostro team ha limitato questo account.</string>
+  <string name="play_and_earn_hold_until">Fino al %1$s</string>
+  <string name="play_and_earn_hold_permanent">Questa limitazione è permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Le tue unità vengono conservate.</string>
   <string name="play_and_earn_hold_can_still_play">Puoi comunque installare e giocare a tutti i giochi.</string>
   <string name="play_and_earn_hold_support">Pensi che sia un errore? Trovi Supporto in Impostazioni.</string>

@@ -458,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Ενημέρωση τώρα</string>
   <string name="play_and_earn_hold_title">Οι ανταμοιβές σας είναι σε αναμονή</string>
   <string name="play_and_earn_hold_generic_body">Ο λογαριασμός σας περιορίστηκε από τους ελέγχους ασφαλείας μας.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Εντοπίστηκαν περισσότεροι από ένας λογαριασμοί σε αυτό το τηλέφωνο. Το Play &amp; Earn επιτρέπει έναν λογαριασμό ανά τηλέφωνο.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Αυτός ο λογαριασμός χρησιμοποιήθηκε σε πάρα πολλά τηλέφωνα.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Αυτός ο λογαριασμός χρησιμοποιήθηκε από πολλές χώρες σε σύντομο χρονικό διάστημα.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Εντοπίστηκε σύνδεση που αποκρύπτει την τοποθεσία σας.</string>
+  <string name="play_and_earn_hold_reason_manual">Η ομάδα μας περιόρισε αυτόν τον λογαριασμό.</string>
+  <string name="play_and_earn_hold_until">Έως %1$s</string>
+  <string name="play_and_earn_hold_permanent">Αυτός ο περιορισμός είναι μόνιμος.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Οι μονάδες σας διατηρούνται.</string>
   <string name="play_and_earn_hold_can_still_play">Μπορείτε ακόμα να εγκαταστήσετε και να παίξετε όλα τα παιχνίδια.</string>
   <string name="play_and_earn_hold_support">Πιστεύετε ότι είναι λάθος; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>

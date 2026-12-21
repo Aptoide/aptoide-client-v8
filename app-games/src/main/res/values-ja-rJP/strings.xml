@@ -443,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">今すぐアップデート</string>
   <string name="play_and_earn_hold_title">報酬は保留中です</string>
   <string name="play_and_earn_hold_generic_body">セキュリティチェックにより、アカウントが制限されました。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">このスマートフォンで複数のアカウントが検出されました。Play &amp; Earn はスマートフォン1台につき1アカウントのみ利用できます。</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">このアカウントは多すぎるスマートフォンで使用されました。</string>
+  <string name="play_and_earn_hold_reason_country_changes">このアカウントは短期間に複数の国から使用されました。</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">位置情報を隠す接続が検出されました。</string>
+  <string name="play_and_earn_hold_reason_manual">チームがこのアカウントを制限しました。</string>
+  <string name="play_and_earn_hold_until">%1$s まで</string>
+  <string name="play_and_earn_hold_permanent">この制限は永続的です。</string>
   <string name="play_and_earn_hold_units_kept_no_count">ユニットは保持されます。</string>
   <string name="play_and_earn_hold_can_still_play">引き続きすべてのゲームをインストールしてプレイできます。</string>
   <string name="play_and_earn_hold_support">誤りだと思われますか？サポートは［設定］にあります。</string>

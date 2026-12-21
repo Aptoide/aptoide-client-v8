@@ -461,6 +461,13 @@
   <string name="play_and_earn_blocked_update_button">Actualizar ahora</string>
   <string name="play_and_earn_hold_title">Tus recompensas están retenidas</string>
   <string name="play_and_earn_hold_generic_body">Nuestros controles de seguridad han restringido tu cuenta.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Se ha detectado más de una cuenta en este teléfono. Play &amp; Earn permite una cuenta por teléfono.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Esta cuenta se ha usado en demasiados teléfonos.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Esta cuenta se ha usado desde varios países en poco tiempo.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Se ha detectado una conexión que oculta tu ubicación.</string>
+  <string name="play_and_earn_hold_reason_manual">Nuestro equipo ha restringido esta cuenta.</string>
+  <string name="play_and_earn_hold_until">Hasta el %1$s</string>
+  <string name="play_and_earn_hold_permanent">Esta restricción es permanente.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Conservas tus unidades.</string>
   <string name="play_and_earn_hold_can_still_play">Puedes seguir instalando y jugando a todos los juegos.</string>
   <string name="play_and_earn_hold_support">¿Crees que es un error? Encontrarás la sección Ayuda en Configuración.</string>

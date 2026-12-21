@@ -1,7 +1,10 @@
 package cm.aptoide.pt.play_and_earn.sessions.data
 
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionReason
 import cm.aptoide.pt.play_and_earn.sessions.data.model.AccountStatusJson
 import cm.aptoide.pt.test.gherkin.coScenario
+import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -15,6 +18,7 @@ import org.junit.jupiter.params.provider.MethodSource
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
+import java.time.Instant
 
 // AND-951: the account status is a convenience, not a control: a clear answer is that answer,
 // anything else is "could not tell", and its failures are nobody's crash.
@@ -37,7 +41,7 @@ internal class DefaultPaEAccountStatusRepositoryTest {
     api.answer = AccountStatusJson(restricted = true)
 
     m When "the status is asked"
-    val status = repository(scope).getStatus()
+    val status = repository(scope).getStatus().status
 
     m Then "it is restricted"
     assertEquals(PaEAccountStatus.RESTRICTED, status)
@@ -49,7 +53,7 @@ internal class DefaultPaEAccountStatusRepositoryTest {
     api.answer = AccountStatusJson(restricted = false)
 
     m When "the status is asked"
-    val status = repository(scope).getStatus()
+    val status = repository(scope).getStatus().status
 
     m Then "it is not restricted"
     assertEquals(PaEAccountStatus.NOT_RESTRICTED, status)
@@ -61,7 +65,7 @@ internal class DefaultPaEAccountStatusRepositoryTest {
     api.answer = AccountStatusJson(restricted = null)
 
     m When "the status is asked"
-    val status = repository(scope).getStatus()
+    val status = repository(scope).getStatus().status
 
     m Then "it cannot tell"
     assertEquals(PaEAccountStatus.UNKNOWN, status)
@@ -74,10 +78,75 @@ internal class DefaultPaEAccountStatusRepositoryTest {
     api.error = error
 
     m When "the status is asked"
-    val status = repository(scope).getStatus()
+    val status = repository(scope).getStatus().status
 
     m Then "it cannot tell, and the failure does not escape"
     assertEquals(PaEAccountStatus.UNKNOWN, status)
+  }
+
+  // AND-1008 (backend B1): with RISK_EXPOSE_RESTRICTION_REASON on, why and until when.
+  @Test
+  fun `A restricted account comes with its reason and end`() = coScenario { scope ->
+    m Given "the backend says the account is restricted for country changes until a time"
+    api.answer = AccountStatusJson(
+      restricted = true,
+      reason = "country_changes",
+      endsAt = "2026-12-21T10:00:00Z",
+      permanent = false,
+    )
+
+    m When "the status is asked"
+    val answer = repository(scope).getStatus()
+
+    m Then "it is restricted, with that reason and end"
+    assertEquals(
+      PaEAccountStatusAnswer(
+        PaEAccountStatus.RESTRICTED,
+        PaERestrictionInfo(
+          PaERestrictionReason.COUNTRY_CHANGES,
+          Instant.parse("2026-12-21T10:00:00Z"),
+          permanent = false,
+        ),
+      ),
+      answer
+    )
+  }
+
+  @Test
+  fun `A restricted account without details has no restriction info`() = coScenario { scope ->
+    m Given "the backend, with the switch off, only says the account is restricted"
+    api.answer = AccountStatusJson(restricted = true)
+
+    m When "the status is asked"
+    val answer = repository(scope).getStatus()
+
+    m Then "it is restricted, and nothing more is known"
+    assertEquals(PaEAccountStatusAnswer(PaEAccountStatus.RESTRICTED), answer)
+  }
+
+  @Test
+  fun `An account in good standing carries no restriction`() = coScenario { scope ->
+    m Given "the backend says the account is fine, with the switch on (three nulls)"
+    api.answer = AccountStatusJson(restricted = false, reason = "manual", permanent = true)
+
+    m When "the status is asked"
+    val answer = repository(scope).getStatus()
+
+    m Then "it is not restricted, with no restriction info"
+    assertEquals(PaEAccountStatusAnswer(PaEAccountStatus.NOT_RESTRICTED), answer)
+  }
+
+  @Test
+  fun `The body is read with the backend's field names`() = coScenario { scope ->
+    m Given "the backend's JSON body"
+    val json = """{"restricted":true,"reason":"manual","ends_at":null,"permanent":true,""" +
+      """"first_redeem_at":null}"""
+
+    m When "it is read as the status body"
+    val body = Gson().fromJson(json, AccountStatusJson::class.java)
+
+    m Then "each field is read"
+    assertEquals(AccountStatusJson(true, "manual", null, true), body)
   }
 
   // Nothing to report through: the repository takes no exception handler at all.

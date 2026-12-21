@@ -443,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">立即更新</string>
   <string name="play_and_earn_hold_title">您的奖励已被暂扣</string>
   <string name="play_and_earn_hold_generic_body">您的账户已因我们的安全检查而受到限制。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">此手机上检测到多个账户。Play &amp; Earn 每部手机仅允许一个账户。</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">此账户已在过多手机上使用。</string>
+  <string name="play_and_earn_hold_reason_country_changes">此账户在短时间内从多个国家/地区使用。</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">检测到隐藏您位置的连接。</string>
+  <string name="play_and_earn_hold_reason_manual">我们的团队已限制此账户。</string>
+  <string name="play_and_earn_hold_until">截至 %1$s</string>
+  <string name="play_and_earn_hold_permanent">此限制为永久限制。</string>
   <string name="play_and_earn_hold_units_kept_no_count">您的单位会被保留。</string>
   <string name="play_and_earn_hold_can_still_play">您仍然可以安装并畅玩所有游戏。</string>
   <string name="play_and_earn_hold_support">认为这是误判？您可以在“设置”中找到“支持”。</string>

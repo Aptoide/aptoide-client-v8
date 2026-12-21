@@ -488,6 +488,13 @@
   <string name="play_and_earn_blocked_update_button">Оновити</string>
   <string name="play_and_earn_hold_title">Ваші винагороди заморожено</string>
   <string name="play_and_earn_hold_generic_body">Ваш обліковий запис обмежено нашими перевірками безпеки.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">На цьому телефоні виявлено більше одного облікового запису. Play &amp; Earn дозволяє один обліковий запис на телефон.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Цей обліковий запис використовувався на надто великій кількості телефонів.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Цей обліковий запис використовувався з кількох країн за короткий час.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Виявлено з’єднання, яке приховує ваше місцезнаходження.</string>
+  <string name="play_and_earn_hold_reason_manual">Наша команда обмежила цей обліковий запис.</string>
+  <string name="play_and_earn_hold_until">До %1$s</string>
+  <string name="play_and_earn_hold_permanent">Це обмеження безстрокове.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Ваші одиниці збережено.</string>
   <string name="play_and_earn_hold_can_still_play">Ви й надалі можете встановлювати будь-які ігри та грати в них.</string>
   <string name="play_and_earn_hold_support">Вважаєте, що це помилка? Розділ «Підтримка» є в налаштуваннях.</string>

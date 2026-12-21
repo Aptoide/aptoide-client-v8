@@ -458,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Frissítés most</string>
   <string name="play_and_earn_hold_title">A jutalmaid fel vannak függesztve</string>
   <string name="play_and_earn_hold_generic_body">A fiókodat a biztonsági ellenőrzéseink korlátozták.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Ezen a telefonon több fiókot észleltünk. A Play &amp; Earn telefononként egy fiókot enged.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Ezt a fiókot túl sok telefonon használták.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Ezt a fiókot rövid időn belül több országból használták.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">A tartózkodási helyedet elrejtő kapcsolatot észleltünk.</string>
+  <string name="play_and_earn_hold_reason_manual">A csapatunk korlátozta ezt a fiókot.</string>
+  <string name="play_and_earn_hold_until">Eddig: %1$s</string>
+  <string name="play_and_earn_hold_permanent">Ez a korlátozás végleges.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Az egységeid megmaradnak.</string>
   <string name="play_and_earn_hold_can_still_play">Továbbra is telepíthetsz és játszhatsz minden játékkal.</string>
   <string name="play_and_earn_hold_support">Szerinted ez hiba? A Támogatást a Beállításokban találod.</string>

@@ -14,6 +14,7 @@ import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import cm.aptoide.pt.play_and_earn.exchange.domain.GetExchangeRateUseCase
 import cm.aptoide.pt.play_and_earn.exchange.domain.RedeemType
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import com.aptoide.android.aptoidegames.play_and_earn.WalletUnitsRefresher
 import com.aptoide.android.aptoidegames.play_and_earn.data.InMemoryPreferencesDataStore
@@ -82,9 +83,9 @@ internal class FakeSignInMissionsRepository : PaEMissionsRepository {
 internal class CountingAccountStatus : PaEAccountStatusRepository {
   var asked = 0
 
-  override suspend fun getStatus(): PaEAccountStatus {
+  override suspend fun getStatus(): PaEAccountStatusAnswer {
     asked++
-    return PaEAccountStatus.NOT_RESTRICTED
+    return PaEAccountStatusAnswer(PaEAccountStatus.NOT_RESTRICTED)
   }
 }
 

@@ -443,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">Perbarui sekarang</string>
   <string name="play_and_earn_hold_title">Hadiah Anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akun Anda dibatasi oleh pemeriksaan keamanan kami.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Lebih dari satu akun terdeteksi di ponsel ini. Play &amp; Earn hanya mengizinkan satu akun per ponsel.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Akun ini digunakan di terlalu banyak ponsel.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Akun ini digunakan dari beberapa negara dalam waktu singkat.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Koneksi yang menyembunyikan lokasi Anda terdeteksi.</string>
+  <string name="play_and_earn_hold_reason_manual">Tim kami membatasi akun ini.</string>
+  <string name="play_and_earn_hold_until">Hingga %1$s</string>
+  <string name="play_and_earn_hold_permanent">Pembatasan ini bersifat permanen.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit Anda tetap tersimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda tetap dapat menginstal dan memainkan semua game.</string>
   <string name="play_and_earn_hold_support">Merasa ini keliru? Dukungan ada di Pengaturan.</string>

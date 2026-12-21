@@ -443,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">Cập nhật ngay</string>
   <string name="play_and_earn_hold_title">Phần thưởng của bạn đang bị tạm giữ</string>
   <string name="play_and_earn_hold_generic_body">Tài khoản của bạn đã bị hạn chế bởi các bước kiểm tra bảo mật của chúng tôi.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Đã phát hiện nhiều hơn một tài khoản trên điện thoại này. Play &amp; Earn chỉ cho phép một tài khoản trên mỗi điện thoại.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Tài khoản này đã được dùng trên quá nhiều điện thoại.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Tài khoản này đã được dùng từ nhiều quốc gia trong thời gian ngắn.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Đã phát hiện kết nối ẩn vị trí của bạn.</string>
+  <string name="play_and_earn_hold_reason_manual">Đội ngũ của chúng tôi đã hạn chế tài khoản này.</string>
+  <string name="play_and_earn_hold_until">Đến %1$s</string>
+  <string name="play_and_earn_hold_permanent">Hạn chế này là vĩnh viễn.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Các đơn vị của bạn vẫn được giữ lại.</string>
   <string name="play_and_earn_hold_can_still_play">Bạn vẫn có thể cài đặt và chơi mọi trò chơi.</string>
   <string name="play_and_earn_hold_support">Bạn nghĩ đây là nhầm lẫn? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>

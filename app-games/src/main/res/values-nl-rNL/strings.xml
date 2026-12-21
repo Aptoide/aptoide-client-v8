@@ -458,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Nu bijwerken</string>
   <string name="play_and_earn_hold_title">Je beloningen zijn opgeschort</string>
   <string name="play_and_earn_hold_generic_body">Je account is beperkt door onze beveiligingscontroles.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Er is meer dan één account gedetecteerd op deze telefoon. Play &amp; Earn staat één account per telefoon toe.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Dit account is op te veel telefoons gebruikt.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Dit account is in korte tijd vanuit meerdere landen gebruikt.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Er is een verbinding gedetecteerd die je locatie verbergt.</string>
+  <string name="play_and_earn_hold_reason_manual">Ons team heeft dit account beperkt.</string>
+  <string name="play_and_earn_hold_until">Tot %1$s</string>
+  <string name="play_and_earn_hold_permanent">Deze beperking is permanent.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Je eenheden blijven bewaard.</string>
   <string name="play_and_earn_hold_can_still_play">Je kunt nog steeds elke game installeren en spelen.</string>
   <string name="play_and_earn_hold_support">Denk je dat dit een vergissing is? Je vindt Ondersteuning in Instellingen.</string>

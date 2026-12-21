@@ -488,6 +488,13 @@
   <string name="play_and_earn_blocked_update_button">Обновить</string>
   <string name="play_and_earn_hold_title">Ваши награды заморожены</string>
   <string name="play_and_earn_hold_generic_body">Ваш аккаунт ограничен нашими проверками безопасности.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">На этом телефоне обнаружено больше одного аккаунта. В Play &amp; Earn разрешён один аккаунт на телефон.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Этот аккаунт использовался на слишком большом числе телефонов.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Этот аккаунт использовался из нескольких стран за короткое время.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Обнаружено подключение, скрывающее ваше местоположение.</string>
+  <string name="play_and_earn_hold_reason_manual">Наша команда ограничила этот аккаунт.</string>
+  <string name="play_and_earn_hold_until">До %1$s</string>
+  <string name="play_and_earn_hold_permanent">Это ограничение бессрочное.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Ваши единицы сохранены.</string>
   <string name="play_and_earn_hold_can_still_play">Вы по-прежнему можете устанавливать любые игры и играть в них.</string>
   <string name="play_and_earn_hold_support">Считаете, что это ошибка? Раздел «Поддержка» находится в настройках.</string>

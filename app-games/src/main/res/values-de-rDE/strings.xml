@@ -458,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Jetzt aktualisieren</string>
   <string name="play_and_earn_hold_title">Deine Belohnungen sind ausgesetzt</string>
   <string name="play_and_earn_hold_generic_body">Dein Konto wurde durch unsere Sicherheitsprüfungen eingeschränkt.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Auf diesem Telefon wurde mehr als ein Konto erkannt. Play &amp; Earn erlaubt ein Konto pro Telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Dieses Konto wurde auf zu vielen Telefonen verwendet.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Dieses Konto wurde in kurzer Zeit aus mehreren Ländern verwendet.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Eine Verbindung, die deinen Standort verbirgt, wurde erkannt.</string>
+  <string name="play_and_earn_hold_reason_manual">Unser Team hat dieses Konto eingeschränkt.</string>
+  <string name="play_and_earn_hold_until">Bis %1$s</string>
+  <string name="play_and_earn_hold_permanent">Diese Einschränkung ist dauerhaft.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Deine Einheiten bleiben erhalten.</string>
   <string name="play_and_earn_hold_can_still_play">Du kannst weiterhin alle Spiele installieren und spielen.</string>
   <string name="play_and_earn_hold_support">Hältst du das für einen Fehler? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>

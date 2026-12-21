@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewModelScope
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.home.LoadingView
@@ -120,6 +121,9 @@ class PaEAccountRestrictionViewModel @Inject constructor(
     ::paERestrictedGateStateOf,
   ).stateIn(viewModelScope, SharingStarted.Eagerly, PaERestrictedGateState.LOADING)
 
+  /** Why and until when, while restricted (AND-1008). */
+  val info: StateFlow<PaERestrictionInfo?> = accountRestriction.info
+
   fun refresh() = accountRestriction.refresh()
 }
 
@@ -152,6 +156,17 @@ fun rememberPaERestrictedGateState(): PaERestrictedGateState = runPreviewable(
   }
 )
 
+/** Why and until when the account is restricted (AND-1008): null when not known. */
+@Composable
+fun rememberPaERestrictionInfo(): PaERestrictionInfo? = runPreviewable(
+  preview = { null },
+  real = {
+    val viewModel = hiltViewModel<PaEAccountRestrictionViewModel>()
+    val info by viewModel.info.collectAsState()
+    info
+  }
+)
+
 /**
  * The one entry to every Play & Earn screen for a restricted account (AND-951): shows
  * [PaERestrictedView] instead of [content] while the backend says the signed-in account is
@@ -176,11 +191,19 @@ fun PaERestrictedGate(
   when {
     gateState.showsContent(holdWhileLoading) -> content()
     gateState == PaERestrictedGateState.RESTRICTED -> {
+      val info = rememberPaERestrictionInfo()
       // AND-1000: tell the analytics, once per time the restricted screen comes up; not again
-      // after a rotation (AND-1003).
+      // after a rotation (AND-1003). With its public reason and whether it is permanent
+      // (AND-1008), as known when it comes up.
       val paeAnalytics = rememberPaEAnalytics()
-      rememberShownOnce { paeAnalytics.sendPaERestrictedShown() }
+      rememberShownOnce {
+        paeAnalytics.sendPaERestrictedShown(
+          reason = info?.reason?.name,
+          permanent = info?.permanent == true,
+        )
+      }
       PaERestrictedView(
+        info = info,
         fullBleed = fullBleed,
         scrollable = scrollable,
         navigateBack = navigateBack,
