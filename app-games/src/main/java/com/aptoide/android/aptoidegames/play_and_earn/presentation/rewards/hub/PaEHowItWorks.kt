@@ -2,12 +2,11 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +19,6 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.formatMoney
 import com.aptoide.android.aptoidegames.theme.AGTypography
-import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.PaEStageCardShape
 import com.aptoide.android.aptoidegames.theme.Palette
 import java.math.BigDecimal
@@ -66,16 +64,13 @@ fun PaEHowItWorks(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Box(
-          modifier = Modifier
-            .size(28.dp)
-            .clip(PaEStageCardShape)
-            .background(Palette.Primary),
-          contentAlignment = Alignment.Center,
-        ) {
-          // On the brand colour: fixed, whatever the theme.
-          Text(text = "${index + 1}", style = AGTypography.InputsM, color = FixedColors.Dark)
-        }
+        // Plain yellow numbers, as in the mock-up; darkened in Vanilla light to stay readable.
+        Text(
+          text = "${index + 1}",
+          modifier = Modifier.widthIn(min = 16.dp),
+          style = AGTypography.Title,
+          color = Palette.AccentText,
+        )
         Text(text = step, style = AGTypography.DescriptionGames, color = Palette.White)
       }
     }
