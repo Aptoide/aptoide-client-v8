@@ -63,9 +63,9 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERe
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.firstRedeemWaitCard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.millisUntilFirstRedeemWaitChanges
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar

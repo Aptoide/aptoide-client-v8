@@ -49,9 +49,9 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.REDEEM_
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.UnitsBalanceUiStateProvider
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberRedeemRewardAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceTryAgain
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsBalanceUiState
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberRedeemRewardAmount
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberUnitsExchangeThreshold
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.FixedColors

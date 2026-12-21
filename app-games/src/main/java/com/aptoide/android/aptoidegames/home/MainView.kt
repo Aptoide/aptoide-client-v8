@@ -174,7 +174,9 @@ fun MainView(navController: NavHostController) {
             if (showTopBar) {
               AppGamesToolBar(
                 navigate = {
-                  if (currentRoute.value?.destination?.route?.substringBefore("?") != it) {
+                  // Compared without the query: the chip's route says its entry (AND-1011).
+                  val current = currentRoute.value?.destination?.route?.substringBefore("?")
+                  if (current != it.substringBefore("?")) {
                     navController.navigateTo(it)
                   }
                 },
@@ -252,7 +254,8 @@ fun MainView(navController: NavHostController) {
 private fun NavBackStackEntry.lifecycleIsResumed() =
   this.lifecycle.currentState == Lifecycle.State.RESUMED
 
-private fun String.getRouteScreenName() = this.substringBefore("/")
+// Without the arguments: a route's optional query (e.g. the hub's entry) names the same screen.
+private fun String.getRouteScreenName() = this.substringBefore("/").substringBefore("?")
 
 /** Goes back to home, closing what was opened over it. See [gamesRoutePattern]. */
 fun NavHostController.popToHome() {

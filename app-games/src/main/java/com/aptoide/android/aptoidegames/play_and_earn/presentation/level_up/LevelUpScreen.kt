@@ -64,11 +64,11 @@ import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.get
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.getLevelThreeCoinIcon
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.levels.getLevelTwoCoinIcon
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaECard
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaESectionHeader
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.animations.CurrentLevelAnimation
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.unit_exchange_flow.redeemRewardRoute
 import com.aptoide.android.aptoidegames.theme.AGTypography

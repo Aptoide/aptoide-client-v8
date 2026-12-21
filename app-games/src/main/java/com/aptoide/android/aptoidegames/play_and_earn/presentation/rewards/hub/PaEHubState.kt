@@ -138,8 +138,16 @@ sealed interface PaEChip {
   data class Guest(val reward: String?) : PaEChip
 }
 
-/** The chip; null (no chip) while the balance is not known or could not be read. */
-fun paEChip(balance: PaEBalance, rate: ExchangeRate?, configuredReward: BigDecimal?): PaEChip? =
+/**
+ * The chip; null (no chip) while the balance is not known or could not be read. Money only where
+ * the hub's card shows money (the same rate and mismatch rule): the two never say two figures.
+ */
+fun paEChip(
+  balance: PaEBalance,
+  threshold: Long,
+  rate: ExchangeRate?,
+  configuredReward: BigDecimal?,
+): PaEChip? =
   when (balance) {
     PaEBalance.Guest -> PaEChip.Guest(
       reward = if (unitsPerMoney(rate) != null) {
@@ -150,7 +158,9 @@ fun paEChip(balance: PaEBalance, rate: ExchangeRate?, configuredReward: BigDecim
     )
 
     is PaEBalance.Loaded -> PaEChip.Balance(
-      unitsToMoney(balance.units, rate)?.let { PaEValue.Money(it) }
+      unitsToMoney(balance.units, rate)
+        ?.takeIf { moneyMatchesReward(threshold, rate, rewardAmount(configuredReward)) }
+        ?.let { PaEValue.Money(it) }
         ?: PaEValue.Units(balance.units)
     )
 

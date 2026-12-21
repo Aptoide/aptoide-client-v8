@@ -490,10 +490,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Concede <1>permisos de superposición y tiempo de juego</1> para mostrar tu progreso y recompensas en función del tiempo que pasas jugando.]]></string>
   <string name="play_and_earn_lets_go_button">Vamos</string>
   <string name="play_and_earn_how_it_works_title">Cómo funciona</string>
-  <string name="play_and_earn_pick_featured_game_body">Elige un juego destacado</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contribuye a los puntos de control.</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Desbloquea recompensas &amp; convertir a saldo</string>
-  <string name="play_and_earn_choose_game_start_playing_body">¡Elige tu juego y empieza a jugar!</string>
   <string name="play_and_earn_challenge_completed_title">Reto completado</string>
   <string name="play_and_earn_welcome_back_title">Bienvenido de nuevo</string>
   <string name="play_and_earn_level_up_title">Subir de nivel</string>
@@ -506,9 +503,6 @@
   <string name="play_and_earn_missions_title">Misiones</string>
   <string name="play_and_earn_checkpoints_title">Puntos de control</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonificación</string>
-  <string name="play_and_earn_know_more_button">Más información</string>
-  <string name="play_and_earn_level_achieved_body">¡Nivel « %1$d » conseguido!</string>
-  <string name="play_and_earn_more_you_play_body">¡Cuanto más juegues, más ganarás! Comprueba tus recompensas y observa cómo crece tu saldo.</string>
   <string name="play_and_earn_keep_playing_title">Sigue jugando</string>
   <string name="play_and_earn_play_button">Jugar</string>
   <string name="play_and_earn_install_button">Instalar</string>
@@ -646,7 +640,6 @@
   <string name="play_and_earn_tap_to_collect">Toca para recoger</string>
   <string name="play_and_earn_earn_title">Gana %1$s</string>
   <string name="play_and_earn_more_games_more">Más juegos. Más %1$s.</string>
-  <string name="play_and_earn_rewards_install_play_title">Instala juegos. Juega a tu favorito.</string>
   <string name="play_and_earn_earn_amount_badge">Gana %1$s</string>
   <string name="account_sign_in_title">Iniciar sesión</string>
   <string name="account_sign_in_play_and_earn_body">Inicia sesión para escribir reseñas y comentarios o para ganar recompensas con Play &amp; Earn.</string>

@@ -506,10 +506,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Grant <1>overlay & game time permissions</1> to display your progress and rewards based on your playtime within the game.]]></string>
   <string name="play_and_earn_lets_go_button">Idemo</string>
   <string name="play_and_earn_how_it_works_title">How it works</string>
-  <string name="play_and_earn_pick_featured_game_body">Pick a featured game</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP contributes to checkpoints</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Unlock rewards &amp; convert to balance</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Choose your game and start playing!</string>
   <string name="play_and_earn_challenge_completed_title">Challenge Completed</string>
   <string name="play_and_earn_welcome_back_title">Welcome Back</string>
   <string name="play_and_earn_level_up_title">Level Up</string>
@@ -522,9 +519,6 @@
   <string name="play_and_earn_missions_title">Missions</string>
   <string name="play_and_earn_checkpoints_title">Checkpoints</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Saznajte više</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d achieved!</string>
-  <string name="play_and_earn_more_you_play_body">The more you play, the more you earn! Check your rewards and see your balance grow.</string>
   <string name="play_and_earn_keep_playing_title">Keep Playing</string>
   <string name="play_and_earn_play_button">Igraj</string>
   <string name="play_and_earn_install_button">Instaliraj</string>
@@ -748,7 +742,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn do $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> u %2$s je vaše!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Zaradili ste <1>%1$s</1> u %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Instalirajte igre. Igrajte omiljenu.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Prijavite se da znamo gde da pošaljemo vaše <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Dodirnite za preuzimanje</string>
 </resources>

@@ -474,10 +474,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Berikan <1>izin overlay dan waktu bermain</1> untuk menampilkan kemajuan dan hadiah Anda berdasarkan waktu bermain Anda dalam game.]]></string>
   <string name="play_and_earn_lets_go_button">Ayo kita pergi!</string>
   <string name="play_and_earn_how_it_works_title">Bagaimana cara kerjanya</string>
-  <string name="play_and_earn_pick_featured_game_body">Pilih permainan unggulan</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP berkontribusi pada titik pemeriksaan</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Buka hadiah &amp; , ubah menjadi saldo</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Pilih permainanmu dan mulailah bermain!</string>
   <string name="play_and_earn_challenge_completed_title">Tantangan Selesai</string>
   <string name="play_and_earn_welcome_back_title">Selamat Datang Kembali</string>
   <string name="play_and_earn_level_up_title">Naik Level</string>
@@ -490,9 +487,6 @@
   <string name="play_and_earn_missions_title">Misi</string>
   <string name="play_and_earn_checkpoints_title">Pos pemeriksaan</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Pelajari Lebih Lanjut</string>
-  <string name="play_and_earn_level_achieved_body">Level %1$d tercapai!</string>
-  <string name="play_and_earn_more_you_play_body">Semakin sering Anda bermain, semakin banyak yang Anda dapatkan! Periksa hadiah Anda dan lihat saldo Anda bertambah.</string>
   <string name="play_and_earn_keep_playing_title">Terus Bermain</string>
   <string name="play_and_earn_play_button">Mainkan</string>
   <string name="play_and_earn_install_button">Pasang</string>
@@ -706,7 +700,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn hingga $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> di %2$s milik Anda!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Anda mendapatkan <1>%1$s</1> di %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Pasang Game. Mainkan favorit Anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Masuk agar kami tahu ke mana harus mengirim <1>%1$s</1> Anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketuk untuk Mengumpulkan</string>
 </resources>

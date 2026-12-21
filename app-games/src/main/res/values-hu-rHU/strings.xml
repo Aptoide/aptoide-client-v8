@@ -490,10 +490,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Adj meg <1>overlay és játékidő engedélyeket</1>, hogy a játékban eltöltött idő alapján megjelenjen az előrehaladásod és a jutalmaid.]]></string>
   <string name="play_and_earn_lets_go_button">Induljunk!</string>
   <string name="play_and_earn_how_it_works_title">Hogyan működik?</string>
-  <string name="play_and_earn_pick_featured_game_body">Válasszon egy kiemelt játékot</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">Az XP hozzájárul az ellenőrzőpontokhoz</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Jutalmak feloldása &amp; átváltás egyenlegre</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Válassza ki a játékot, és kezdjen el játszani!</string>
   <string name="play_and_earn_challenge_completed_title">Kihívás teljesítve</string>
   <string name="play_and_earn_welcome_back_title">Üdvözöljük újra!</string>
   <string name="play_and_earn_level_up_title">Szintlépés</string>
@@ -506,9 +503,6 @@
   <string name="play_and_earn_missions_title">Küldetések</string>
   <string name="play_and_earn_checkpoints_title">Ellenőrzőpontok</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bónusz</string>
-  <string name="play_and_earn_know_more_button">További információk</string>
-  <string name="play_and_earn_level_achieved_body">%1$d szint elérve!</string>
-  <string name="play_and_earn_more_you_play_body">Minél többet játszol, annál többet keresel! Nézd meg a jutalmaidat, és figyeld, hogyan növekszik az egyenleged.</string>
   <string name="play_and_earn_keep_playing_title">Játssz tovább</string>
   <string name="play_and_earn_play_button">Játék</string>
   <string name="play_and_earn_install_button">Telepítés</string>
@@ -727,7 +721,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn akár $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[A(z) <1>%1$s</1> a tiéd itt: %2$s!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Szereztél <1>%1$s</1> ebben: %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Telepíts játékokat. Játssz a kedvenceddel.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Jelentkezz be, hogy tudjuk, hová küldjük a(z) <1>%1$s</1> jutalmadat.]]></string>
   <string name="play_and_earn_tap_to_collect">Koppints a begyűjtéshez</string>
 </resources>

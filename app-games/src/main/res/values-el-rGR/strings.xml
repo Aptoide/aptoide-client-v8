@@ -490,10 +490,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Χορηγήστε <1>δικαιώματα επικάλυψης και χρόνου παιχνιδιού</1> για να εμφανίσετε την πρόοδό σας και τις ανταμοιβές σας με βάση τον χρόνο που έχετε αφιερώσει στο παιχνίδι.]]></string>
   <string name="play_and_earn_lets_go_button">Πάμε</string>
   <string name="play_and_earn_how_it_works_title">Πώς λειτουργεί</string>
-  <string name="play_and_earn_pick_featured_game_body">Επιλέξτε ένα προτεινόμενο παιχνίδι</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">Το XP συμβάλλει στα σημεία ελέγχου</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Ξεκλείδωσε ανταμοιβές &amp; μετατροπή σε υπόλοιπο</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Επιλέξτε το παιχνίδι σας και αρχίστε να παίζετε!</string>
   <string name="play_and_earn_challenge_completed_title">Πρόκληση ολοκληρώθηκε</string>
   <string name="play_and_earn_welcome_back_title">Καλώς ήρθατε ξανά</string>
   <string name="play_and_earn_level_up_title">Ανεβείτε επίπεδο</string>
@@ -506,9 +503,6 @@
   <string name="play_and_earn_missions_title">Αποστολές</string>
   <string name="play_and_earn_checkpoints_title">Σημεία ελέγχου</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Μπόνους</string>
-  <string name="play_and_earn_know_more_button">Μάθετε περισσότερα</string>
-  <string name="play_and_earn_level_achieved_body">Επίπεδο %1$d επιτεύχθηκε!</string>
-  <string name="play_and_earn_more_you_play_body">Όσο περισσότερο παίζετε, τόσο περισσότερα κερδίζετε! Ελέγξτε τις ανταμοιβές σας και δείτε το υπόλοιπό σας να αυξάνεται.</string>
   <string name="play_and_earn_keep_playing_title">Συνέχισε να παίζεις</string>
   <string name="play_and_earn_play_button">Παιχνίδι</string>
   <string name="play_and_earn_install_button">Εγκατάσταση</string>
@@ -727,7 +721,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn έως $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> σε %2$s είναι δικά σας!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Κερδίσατε <1>%1$s</1> σε %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Εγκαταστήστε παιχνίδια. Παίξτε τα αγαπημένα σας.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Συνδεθείτε ώστε να ξέρουμε πού να στείλουμε τα <1>%1$s</1> σας.]]></string>
   <string name="play_and_earn_tap_to_collect">Πατήστε για συλλογή</string>
 </resources>

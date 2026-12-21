@@ -522,10 +522,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Надайте <1>дозвіл на накладення та час гри</1>, щоб відображати ваш прогрес та винагороди на основі часу, проведеного в грі.]]></string>
   <string name="play_and_earn_lets_go_button">Поїхали</string>
   <string name="play_and_earn_how_it_works_title">Як це працює</string>
-  <string name="play_and_earn_pick_featured_game_body">Виберіть популярну гру</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP сприяє контрольним точкам</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Розблокувати винагороди &amp; перетворити на баланс</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Виберіть гру і починайте грати!</string>
   <string name="play_and_earn_challenge_completed_title">Виклик виконано</string>
   <string name="play_and_earn_welcome_back_title">Ласкаво просимо назад</string>
   <string name="play_and_earn_level_up_title">Підвищення рівня</string>
@@ -538,9 +535,6 @@
   <string name="play_and_earn_missions_title">Місії</string>
   <string name="play_and_earn_checkpoints_title">Контрольні пункти</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Бонус</string>
-  <string name="play_and_earn_know_more_button">Дізнатися більше</string>
-  <string name="play_and_earn_level_achieved_body">Рівень %1$d досягнуто!</string>
-  <string name="play_and_earn_more_you_play_body">Чим більше граєте, тим більше заробляєте! Перевіряйте свої винагороди та спостерігайте, як зростає ваш баланс.</string>
   <string name="play_and_earn_keep_playing_title">Продовжуйте грати</string>
   <string name="play_and_earn_play_button">Грати</string>
   <string name="play_and_earn_install_button">Встановити</string>
@@ -769,7 +763,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn до $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> у %2$s — ваші!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Ви заробили <1>%1$s</1> у %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Встановлюйте ігри. Грайте в улюблену.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Увійдіть, щоб ми знали, куди надіслати ваші <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Натисніть, щоб зібрати</string>
 </resources>

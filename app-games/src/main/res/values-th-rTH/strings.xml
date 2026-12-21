@@ -474,10 +474,7 @@
   <string name="play_and_earn_permissions"><![CDATA[<1>อนุญาตการซ้อนทับของรางวัลและเวลาในเกม</1>เพื่อแสดงความคืบหน้าและรางวัลของคุณตามเวลาที่คุณเล่นในเกม]]></string>
   <string name="play_and_earn_lets_go_button">ไปกันเถอะ</string>
   <string name="play_and_earn_how_it_works_title">วิธีการทำงาน</string>
-  <string name="play_and_earn_pick_featured_game_body">เลือกเกมแนะนำ</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP มีส่วนช่วยในการตรวจสอบจุด</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">ปลดล็อกรางวัล &amp; แปลงเป็นยอดเงิน</string>
-  <string name="play_and_earn_choose_game_start_playing_body">เลือกเกมของคุณแล้วเริ่มเล่นได้เลย!</string>
   <string name="play_and_earn_challenge_completed_title">ท้าทายสำเร็จ</string>
   <string name="play_and_earn_welcome_back_title">ยินดีต้อนรับกลับ</string>
   <string name="play_and_earn_level_up_title">เลเวลอัพ</string>
@@ -490,9 +487,6 @@
   <string name="play_and_earn_missions_title">ภารกิจ</string>
   <string name="play_and_earn_checkpoints_title">จุดตรวจ</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% โบนัส</string>
-  <string name="play_and_earn_know_more_button">รู้เพิ่มเติม</string>
-  <string name="play_and_earn_level_achieved_body">ระดับ %1$d สำเร็จแล้ว!</string>
-  <string name="play_and_earn_more_you_play_body">ยิ่งเล่นมาก ยิ่งได้มาก! ตรวจสอบรางวัลของคุณและดูยอดเงินของคุณเพิ่มขึ้น</string>
   <string name="play_and_earn_keep_playing_title">เล่นต่อไป</string>
   <string name="play_and_earn_play_button">เล่น</string>
   <string name="play_and_earn_install_button">ติดตั้ง</string>
@@ -706,7 +700,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn รับสูงสุด $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> ใน %2$s เป็นของคุณแล้ว!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[คุณได้รับ <1>%1$s</1> ใน %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">ติดตั้งเกม เล่นเกมโปรดของคุณ</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[เข้าสู่ระบบเพื่อให้เรารู้ว่าจะส่ง <1>%1$s</1> ของคุณไปที่ไหน]]></string>
   <string name="play_and_earn_tap_to_collect">แตะเพื่อรับ</string>
 </resources>

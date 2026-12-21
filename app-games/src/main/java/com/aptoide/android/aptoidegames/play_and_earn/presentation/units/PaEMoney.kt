@@ -30,7 +30,9 @@ data class PaEUnitsPerMoney(val units: Int, val money: String)
  * is. Null without a usable rate: the screen then shows units only.
  */
 fun unitsToMoney(units: Long, rate: ExchangeRate?): BigDecimal? {
-  if (rate == null || rate.creditsAmount <= 0 || !(rate.rate > 0.0)) return null
+  if (rate == null || rate.creditsAmount <= 0 || !(rate.rate > 0.0) || !rate.rate.isFinite()) {
+    return null
+  }
   return BigDecimal.valueOf(units)
     .multiply(BigDecimal.valueOf(rate.rate))
     .divide(BigDecimal.valueOf(rate.creditsAmount.toLong()), 2, RoundingMode.DOWN)
@@ -54,7 +56,9 @@ fun formatMoneyShort(amount: BigDecimal): String =
 
 /** The rate as the hub writes it ("100 units = $1"); null without a usable rate. */
 fun unitsPerMoney(rate: ExchangeRate?): PaEUnitsPerMoney? {
-  if (rate == null || rate.creditsAmount <= 0 || !(rate.rate > 0.0)) return null
+  if (rate == null || rate.creditsAmount <= 0 || !(rate.rate > 0.0) || !rate.rate.isFinite()) {
+    return null
+  }
   return PaEUnitsPerMoney(rate.creditsAmount, formatMoneyShort(BigDecimal.valueOf(rate.rate)))
 }
 

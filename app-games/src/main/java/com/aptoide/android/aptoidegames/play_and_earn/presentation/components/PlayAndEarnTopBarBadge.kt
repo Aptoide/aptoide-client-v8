@@ -7,11 +7,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.drawables.backgrounds.getBadgeGiftBackground
 import com.aptoide.android.aptoidegames.drawables.icons.play_and_earn.UnitsBadge
@@ -21,6 +26,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up.reme
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.PaEChip
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.paEChip
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.rememberPaEHubInputs
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.rememberPaEHubRateRetry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub.text
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.canRedeemByUnits
@@ -37,14 +43,22 @@ fun PlayAndEarnTopBarBadge(onClick: () -> Unit) {
   val paeAnalytics = rememberPaEAnalytics()
   val (balance, _) = rememberPaEBalance()
   val (inputs, _) = rememberPaEHubInputs()
+  // The top bar's inputs live as long as the app: a rate that could not be read is asked again
+  // each time the app comes to the front, so the chip does not stay in units for good.
+  val retryRate = rememberPaEHubRateRetry()
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  LaunchedEffect(lifecycle) {
+    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { retryRate() }
+  }
   if (!shouldShowPlayAndEarn) return
-  val chip = paEChip(balance, inputs.rate, inputs.configuredReward) ?: return
+  val chip = paEChip(balance, inputs.threshold, inputs.rate, inputs.configuredReward) ?: return
 
   val hasUnitsToExchange = (balance as? PaEBalance.Loaded)
     ?.let { canRedeemByUnits(it.units, inputs.threshold) } == true
 
   Row(
     modifier = Modifier.clickable(
+      role = Role.Button,
       onClick = {
         when (chip) {
           is PaEChip.Balance -> paeAnalytics.sendPaEActionBarBadgeClick()

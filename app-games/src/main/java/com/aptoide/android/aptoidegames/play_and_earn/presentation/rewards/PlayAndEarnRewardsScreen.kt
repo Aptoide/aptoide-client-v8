@@ -70,6 +70,7 @@ import java.time.Instant
 
 const val playAndEarnRewardsRoute = "playAndEarnRewards"
 private const val ENTRY_ARG = "entry"
+private const val SIGN_IN_SETTLE_MS = 2_000L
 
 /**
  * The hub's route, saying where it was opened from, for pae_hub_shown (AND-1011). The bottom bar
@@ -167,11 +168,17 @@ private fun PaEHubTop(
     PaEBalance.Loading -> null
     is PaEBalance.Loaded, PaEBalance.Failed -> true
   }
-  if (signedIn != null) {
-    rememberShownOnce { paeAnalytics.sendPaEHubShown(signedIn = signedIn, entry = entry) }
+  // Once per visit, once sign-in is known: not again when the balance reloads (Retry, a sign-in),
+  // nor after a rotation.
+  var shownTold by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(signedIn) {
+    if (!shownTold && signedIn != null) {
+      shownTold = true
+      paeAnalytics.sendPaEHubShown(signedIn = signedIn, entry = entry)
+    }
   }
 
-  PaEHubSignInClaim(signedIn = signedIn == true) { awaitSignIn ->
+  PaEHubSignInClaim(signedIn = signedIn) { awaitSignIn ->
     if (gateState == PaERestrictedGateState.RESTRICTED) {
       rememberShownOnce { paeAnalytics.sendPaERestrictedShown() }
       PaERestrictedHold(units = (balance as? PaEBalance.Loaded)?.units)
@@ -220,8 +227,10 @@ private fun rememberHubNow(nextChangeAt: Instant?): Instant {
   LaunchedEffect(lifecycle, nextChangeAt) {
     lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
       now = Instant.now()
-      millisUntilFirstRedeemWaitEnds(nextChangeAt, now)?.let { wait ->
-        delay(wait)
+      // The delay's clock is not the wall clock: wake again until the wait is really over.
+      while (true) {
+        val wait = millisUntilFirstRedeemWaitEnds(nextChangeAt, now) ?: break
+        delay(wait.coerceAtLeast(1L))
         now = Instant.now()
       }
     }
@@ -236,10 +245,23 @@ private fun rememberHubNow(nextChangeAt: Instant?): Instant {
  */
 @Composable
 private fun PaEHubSignInClaim(
-  signedIn: Boolean,
+  signedIn: Boolean?,
   content: @Composable (awaitSignIn: () -> Unit) -> Unit,
 ) {
   var awaitingSignIn by rememberSaveable { mutableStateOf(false) }
+  // Back from the sign-in still a guest (it was left, or failed): the claim is no longer awaited,
+  // so a later sign-in elsewhere does not claim from here. The balance may say "guest" for a
+  // moment after a sign-in that worked, until it hears of the new account: a sign-in that lands
+  // within [SIGN_IN_SETTLE_MS] restarts this and is still claimed.
+  val lifecycle = LocalLifecycleOwner.current.lifecycle
+  LaunchedEffect(lifecycle, signedIn) {
+    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+      if (signedIn == false && awaitingSignIn) {
+        delay(SIGN_IN_SETTLE_MS)
+        awaitingSignIn = false
+      }
+    }
+  }
   runPreviewable(
     preview = {},
     real = {
@@ -248,7 +270,7 @@ private fun PaEHubSignInClaim(
       val rewardType = rememberPreferredPaEReward()
       val paeAnalytics = rememberPaEAnalytics()
       LaunchedEffect(signedIn, rewardState) {
-        val reward = rewardToAutoClaim(awaitingSignIn, signedIn, rewardState)
+        val reward = rewardToAutoClaim(awaitingSignIn, signedIn == true, rewardState)
         if (reward != null) {
           awaitingSignIn = false
           viewModel.claim(reward.copy(paERewardType = rewardType))

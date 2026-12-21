@@ -490,10 +490,7 @@
   <string name="play_and_earn_permissions"><![CDATA[Myönnä <1>päällekkäiset käyttöoikeudet ja peliaikakäyttöoikeudet</1>, jotta voit näyttää edistymisesi ja palkintosi pelissä viettämäsi peliajan perusteella.]]></string>
   <string name="play_and_earn_lets_go_button">Lähdetään</string>
   <string name="play_and_earn_how_it_works_title">Kuinka se toimii</string>
-  <string name="play_and_earn_pick_featured_game_body">Valitse esitelty peli</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XP osallistuu tarkastuspisteiden toimintaan</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">Avaa palkinnot &amp; muunna saldoon</string>
-  <string name="play_and_earn_choose_game_start_playing_body">Valitse pelisi ja aloita pelaaminen!</string>
   <string name="play_and_earn_challenge_completed_title">Haaste suoritettu</string>
   <string name="play_and_earn_welcome_back_title">Tervetuloa takaisin</string>
   <string name="play_and_earn_level_up_title">Tason nousu</string>
@@ -506,9 +503,6 @@
   <string name="play_and_earn_missions_title">Tehtävät</string>
   <string name="play_and_earn_checkpoints_title">Tarkastuspisteet</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% Bonus</string>
-  <string name="play_and_earn_know_more_button">Lisätietoja</string>
-  <string name="play_and_earn_level_achieved_body">Taso %1$d saavutettu!</string>
-  <string name="play_and_earn_more_you_play_body">Mitä enemmän pelaat, sitä enemmän ansaitset! Tarkista palkkiosi ja katso, kuinka saldosi kasvaa.</string>
   <string name="play_and_earn_keep_playing_title">Jatka pelaamista</string>
   <string name="play_and_earn_play_button">Pelaa</string>
   <string name="play_and_earn_install_button">Asenna</string>
@@ -727,7 +721,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn jopa %1$.2f $</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[<1>%1$s</1> pelissä %2$s on sinun!]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[Ansaitsit <1>%1$s</1> pelissä %2$s!]]></string>
-  <string name="play_and_earn_rewards_install_play_title">Asenna pelejä. Pelaa suosikkiasi.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Kirjaudu sisään, jotta tiedämme minne lähettää <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Napauta kerätäksesi</string>
 </resources>

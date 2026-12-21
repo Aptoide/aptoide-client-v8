@@ -474,10 +474,7 @@
   <string name="play_and_earn_permissions"><![CDATA[ゲーム内でのプレイ時間に基づいて進捗状況と報酬を表示するため、<1>オーバーレイ機能とゲーム時間へのアクセス権限を</1>許可してください。]]></string>
   <string name="play_and_earn_lets_go_button">レッツゴー</string>
   <string name="play_and_earn_how_it_works_title">仕組み</string>
-  <string name="play_and_earn_pick_featured_game_body">注目のゲームを選ぶ</string>
   <string name="play_and_earn_xp_contributes_checkpoints_body">XPはチェックポイントに貢献します</string>
-  <string name="play_and_earn_unlock_rewards_convert_balance_body">報酬をアンロック &amp; 残高に変換</string>
-  <string name="play_and_earn_choose_game_start_playing_body">ゲームを選んでプレイを始めよう！</string>
   <string name="play_and_earn_challenge_completed_title">チャレンジ完了</string>
   <string name="play_and_earn_welcome_back_title">ようこそお帰りなさい</string>
   <string name="play_and_earn_level_up_title">レベルアップ</string>
@@ -490,9 +487,6 @@
   <string name="play_and_earn_missions_title">ミッション</string>
   <string name="play_and_earn_checkpoints_title">チェックポイント</string>
   <string name="play_and_earn_bonus_percentage_label">%1$s%% ボーナス</string>
-  <string name="play_and_earn_know_more_button">もっと知る</string>
-  <string name="play_and_earn_level_achieved_body">レベル %1$d を達成しました！</string>
-  <string name="play_and_earn_more_you_play_body">プレイすればするほど、より多く稼げます！報酬を確認して、残高が増えるのを見てみましょう。</string>
   <string name="play_and_earn_keep_playing_title">プレイを続けよう</string>
   <string name="play_and_earn_play_button">プレイ</string>
   <string name="play_and_earn_install_button">インストール</string>
@@ -706,7 +700,6 @@
   <string name="play_and_earn_play_and_earn_up_to_button">Play &amp; Earn で最大 $%1$.2f</string>
   <string name="play_and_earn_reward_claim_message"><![CDATA[%2$s の <1>%1$s</1> はあなたのものです！]]></string>
   <string name="play_and_earn_reward_earned_message"><![CDATA[%2$s で <1>%1$s</1> を獲得しました！]]></string>
-  <string name="play_and_earn_rewards_install_play_title">ゲームをインストール。お気に入りをプレイ。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> の送信先を確認するためサインインしてください。]]></string>
   <string name="play_and_earn_tap_to_collect">タップして受け取る</string>
 </resources>
