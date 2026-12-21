@@ -1,10 +1,13 @@
 package com.aptoide.android.aptoidegames.categories.presentation
 
 import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.analytics.dto.BundleMeta
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.net.URLDecoder
 
-// The route a category is opened by, whatever the service calls it
+// The route a category is opened by, whatever the service calls it. What is read back here is
+// decoded by the JDK; that the navigation reads the same is seen on a device.
 internal class CategoryRouteTest {
 
   @Test
@@ -49,5 +52,46 @@ internal class CategoryRouteTest {
 
     m Then "the name is still its last segment"
     assertEquals("category/Games/a%2Fb%3Fc", route)
+  }
+
+  @Test
+  fun `A category named with its half travels whole and is read back as it was`() = scenario {
+    m Given "the games' sports, named by its half and its slug"
+
+    m When "its route is built and its name read back, as the navigation decodes it"
+    val route = buildCategoryDetailRoute(title = "Sports", name = "games/sports")
+    val read = route.removePrefix("category/Sports/").let { URLDecoder.decode(it, "UTF-8") }
+
+    m Then "the name is the route's last segment, and the same name once read"
+    assertEquals("category/Sports/games%2Fsports", route)
+    assertEquals("games/sports", read)
+  }
+
+  @Test
+  fun `A route built before the half joined the name still names the category`() = scenario {
+    m Given "a route kept from before, with the slug alone"
+    val route = "category/Sports/sports"
+
+    m When "the name is read back"
+    val read = URLDecoder.decode(route.substringAfterLast('/'), "UTF-8")
+
+    m Then "it is the slug, which the category is then asked for by"
+    assertEquals(buildCategoryDetailRoute(title = "Sports", name = "sports"), route)
+    assertEquals("sports", read)
+  }
+
+  @Test
+  fun `A download from a category's list is placed by the category's slug`() = scenario {
+    m Given "the placement a category screen was opened with"
+    val opened = BundleMeta(tag = "categories", bundleSource = "manual")
+
+    m When "the list is one of the new services' sports, of the games or of the applications"
+    val placements = listOf("games/sports", "applications/sports", "sports")
+      .map { opened.ofCategory(it) }
+
+    m Then "each download is placed under the slug, with the source it had"
+    assertEquals(List(3) { BundleMeta(tag = "sports", bundleSource = "manual") }, placements)
+    m And "a screen opened with no placement gives none"
+    assertEquals(null, (null as BundleMeta?).ofCategory("games/sports"))
   }
 }

@@ -27,6 +27,13 @@
   <string name="my_games_empty">आपल्या डिव्हाईसवर आम्हांस कोणतेही इंस्टॉल केलेले खेळ सापडले नाहीत!</string>
   <string name="my_games_progress_message">आपले खेळ ऑर्गनाईझ करत आहोत</string>
   <string name="empty_category_body">ह्या श्रेणीत कोणतेही अॅप्स नाहीत... सध्यातरी!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s गेम</item>
+    <item quantity="other">%s गेम</item>
+  </plurals>
+  <string name="category_sort_top">टॉप</string>
+  <string name="category_sort_new">नवीन</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">सूचना मिळवा!</string>
   <string name="notification_preparing_title">तयार करताहोत</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">%2$s पैकी %1$s%% डाऊनलोड होत आहे</string>
   <string name="notification_waiting_for_wifi_title">वायफायसाठी थांबलो आहोत</string>
   <string name="notifications_context_body">खेळाच्या दुनियेतील नविनोत्तम कल आम्ही आपणांस कळवु!</string>
+  <string name="home_genres_title">प्रकारानुसार पहा</string>
+  <string name="home_genre_simulation">सिम्युलेशन</string>
+  <string name="home_genre_idle_and_clicker">आयडल आणि क्लिकर</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">ॲक्शन</string>
+  <string name="home_genre_card_and_board">कार्ड आणि बोर्ड</string>
+  <string name="home_genre_fantasy">फँटसी</string>
+  <string name="home_genre_strategy">रणनीती</string>
+  <string name="home_genre_horror">भयपट</string>
+  <string name="home_genre_anime_inspired">ॲनिमे</string>
+  <string name="home_genre_casual">कॅज्युअल</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">बॅटल रॉयल</string>
+  <string name="home_just_arrived_new_today">नवीन · आज</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">नवीन · %d दिवसापूर्वी</item>
+    <item quantity="other">नवीन · %d दिवसांपूर्वी</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">आज संपेल</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d दिवसात संपेल</item>
+    <item quantity="other">%d दिवसांत संपेल</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">पर्याय</string>
   <string name="toolbar_logo_talkback">होम</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">संपादकीय</string>
   <string name="fixed_bundle_trending_title">ट्रेंडिंग</string>
   <string name="fixed_bundle_highlighted">ठळक केलेले</string>
+  <string name="home_suggested_title">तुमच्यासाठी सुचवलेले</string>
   <string name="retry_button" comment="button_retry_title">पुन्हा प्रयत्न करा</string>
   <string name="install_waiting_installation_message">इंस्टॉलसाठी थांबलोय</string>
   <string name="install_installing_message">इंस्टॉल करत आहे</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">सुचविलेले शोध</string>
   <string name="search_recent_title">अलिकडील शोध</string>
   <string name="search_popular_title">लोकप्रिय शोध</string>
+  <string name="search_popular_now_title">आता लोकप्रिय</string>
+  <string name="search_browse_title">प्रकारानुसार ब्राउझ करा</string>
+  <string name="search_typing_apps_title">खेळ</string>
   <string name="search_bar_label">खेळ शोधा...</string>
   <string name="search_empty_body">अरेरे, \"%s\" साठी काहीही सापडले नाही.\nवेगळे शब्द वापरुन पहा!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">संपादकीय</string>
   <string name="tag_categories">श्रेण्या</string>
   <string name="tag_bonus">बोनस</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">बक्षिसे</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -558,6 +593,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">सर्वोत्तम जुळणी</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
@@ -708,4 +744,16 @@
   <string name="play_and_earn_rewards_install_play_title">खेळ इंस्टॉल करा. आपला आवडता खेळा.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[आपले <1>%1$s</1> कुठे पाठवायचे हे कळावे म्हणुन साइन इन करा.]]></string>
   <string name="play_and_earn_tap_to_collect">जमा करण्यासाठी टॅप करा</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">लपवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+    <item quantity="other">लपवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">दाखवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+    <item quantity="other">दाखवले: %s गेम (आधीच तुमच्या फोनवर)</item>
+  </plurals>
+  <string name="top_charts_installed_show">दाखवा</string>
+  <string name="top_charts_installed_hide">लपवा</string>
+  <string name="top_charts_filter_all">सर्व</string>
+  <string name="top_charts_all_installed_body">या यादीतील सर्व काही आधीच तुमच्या फोनवर आहे</string>
 </resources>

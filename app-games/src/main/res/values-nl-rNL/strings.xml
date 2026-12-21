@@ -27,6 +27,13 @@
   <string name="my_games_empty">We kunnen geen games vinden die op je apparaat zijn geïnstalleerd!</string>
   <string name="my_games_progress_message">Je games organiseren</string>
   <string name="empty_category_body">Er zijn geen apps in deze categorie... nog niet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s game</item>
+    <item quantity="other">%s games</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Nieuw</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Ontvang een melding!</string>
   <string name="notification_preparing_title">Voorbereiden</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">%1$s%% van %2$s aan het downloaden</string>
   <string name="notification_waiting_for_wifi_title">Wachten op wifi</string>
   <string name="notifications_context_body">We houden je op de hoogte van de nieuwste trends in de gamewereld!</string>
+  <string name="home_genres_title">Bladeren op genre</string>
+  <string name="home_genre_simulation">Simulatie</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Actie</string>
+  <string name="home_genre_card_and_board">Kaart &amp; Bord</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nieuw · vandaag</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nieuw · %d dag geleden</item>
+    <item quantity="other">Nieuw · %d dagen geleden</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Eindigt vandaag</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Eindigt over %d dag</item>
+    <item quantity="other">Eindigt over %d dagen</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opties</string>
   <string name="toolbar_logo_talkback">Home</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Artikelen</string>
   <string name="fixed_bundle_trending_title">Trending</string>
   <string name="fixed_bundle_highlighted">Gemarkeerd</string>
+  <string name="home_suggested_title">Aanbevolen voor jou</string>
   <string name="retry_button" comment="button_retry_title">Opnieuw</string>
   <string name="install_waiting_installation_message">Wachten op installatie</string>
   <string name="install_installing_message">Wordt geïnstalleerd</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">Aanbevolen zoekopdrachten</string>
   <string name="search_recent_title">Recente zoekopdrachten</string>
   <string name="search_popular_title">Populaire zoekopdrachten</string>
+  <string name="search_popular_now_title">Nu populair</string>
+  <string name="search_browse_title">Bladeren op genre</string>
+  <string name="search_typing_apps_title">Games</string>
   <string name="search_bar_label">Zoeken naar games...</string>
   <string name="search_empty_body">Oeps, er zijn geen resultaten voor \'%s\'.\nProbeer andere zoektermen!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">Nieuws</string>
   <string name="tag_categories">Categorieën</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Beloningen</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Geniet u van Roblox? 🔥</string>
@@ -558,6 +593,7 @@
   <string name="search_sponsored_install">Installeren</string>
   <string name="search_sponsored_suggested">Aanbevolen voor jou 🔥</string>
   <string name="search_sponsored_label">Gesponsord</string>
+  <string name="search_best_match_label">Beste resultaat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Meer geïnstalleerde games betekent meer manieren om vooruitgang te boeken."</string>
   <string name="gamegenie_companion_game_choice_title">Je geïnstalleerde games</string>
@@ -708,4 +744,16 @@
   <string name="play_and_earn_rewards_install_play_title">Installeer games. Speel je favoriet.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log in zodat we weten waar we je <1>%1$s</1> naartoe moeten sturen.]]></string>
   <string name="play_and_earn_tap_to_collect">Tik om te verzamelen</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Verborgen: %s game (al op je telefoon)</item>
+    <item quantity="other">Verborgen: %s games (al op je telefoon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Getoond: %s game (al op je telefoon)</item>
+    <item quantity="other">Getoond: %s games (al op je telefoon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tonen</string>
+  <string name="top_charts_installed_hide">Verbergen</string>
+  <string name="top_charts_filter_all">Alles</string>
+  <string name="top_charts_all_installed_body">Alles in deze lijst staat al op je telefoon</string>
 </resources>

@@ -11,6 +11,7 @@ import cm.aptoide.pt.device_api.generated.model.UpdatesRequest
 import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.data.deviceapi.toApp
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.feature_updates.data.UpdatesRepository
 import cm.aptoide.pt.feature_updates.domain.ApkData
 import com.google.gson.Gson
@@ -33,12 +34,17 @@ import timber.log.Timber
  * update is kept for the list as the payload it came in, and one the service no longer has
  * is forgotten. An answer that says neither - a status this build does not know, an update
  * with no app, one that cannot be read - changes nothing, and so does a chunk that fails.
+ *
+ * An update carries the attribution calls the service asks for its app, made through
+ * [campaignRepository] (null on a build that makes none), also when it is read back from
+ * the list: the payload kept is the one that came with them.
  */
 class DeviceApiUpdatesRepository(
   private val api: AppsApi,
   private val dao: DeviceApiAppUpdateDao,
   private val variant: CatalogVariant,
   private val storeName: String,
+  private val campaignRepository: CampaignRepository?,
   private val deviceProfile: () -> DeviceProfile,
   private val dispatcher: CoroutineDispatcher,
 ) : UpdatesRepository {
@@ -98,7 +104,8 @@ class DeviceApiUpdatesRepository(
     if (status != UpdateStatus.UPDATE_AVAILABLE) return null
     val payload = update ?: return null
     return runCatching {
-      val app = payload.toApp(storeName)?.takeIf { it.packageName == packageName }
+      val app = payload.toApp(storeName, campaignRepository)
+        ?.takeIf { it.packageName == packageName }
       val data = gson.toJson(payload)
       // A row past what the database hands back in one piece would break every later read
       app?.takeIf { data.length <= MAX_ROW_LENGTH }
@@ -110,7 +117,9 @@ class DeviceApiUpdatesRepository(
 
   // A row this build can no longer read is skipped: the next check writes it anew
   private fun DeviceApiAppUpdateData.toApp(): App? =
-    runCatching { gson.fromJson(data, AppResponse::class.java)?.toApp(storeName) }.getOrNull()
+    runCatching {
+      gson.fromJson(data, AppResponse::class.java)?.toApp(storeName, campaignRepository)
+    }.getOrNull()
 
   private class Update(val app: App, val row: DeviceApiAppUpdateData)
 

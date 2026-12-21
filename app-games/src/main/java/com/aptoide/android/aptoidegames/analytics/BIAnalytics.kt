@@ -10,7 +10,6 @@ import cm.aptoide.pt.feature_apps.data.isAab
 import cm.aptoide.pt.feature_apps.data.isInCatappult
 import cm.aptoide.pt.feature_apps.data.walletApp
 import cm.aptoide.pt.feature_categories.analytics.AptoideAnalyticsInfoProvider
-import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import cm.aptoide.pt.install_manager.InstallManager
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_ACTION
@@ -22,6 +21,7 @@ import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_APP_IN
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_APP_OBB
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_APP_VERSION_CODE
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_CONTEXT
+import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_EXPERIMENT
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_INSERTED_KEYWORD
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_PACKAGE_NAME
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics.Companion.P_PREVIOUS_CONTEXT
@@ -48,7 +48,6 @@ class BIAnalytics(private val analyticsSender: AnalyticsSender) {
     installManager: InstallManager,
     analyticsInfoProvider: AptoideAnalyticsInfoProvider,
     appLaunchPreferencesManager: AppLaunchPreferencesManager,
-    featureFlags: FeatureFlags,
   ) {
     Indicative.launch(context, BuildConfig.INDICATIVE_KEY)
 
@@ -90,26 +89,11 @@ class BIAnalytics(private val analyticsSender: AnalyticsSender) {
         .launchIn(this)
 
       setUserProperties(UserProperty("first_session", isFirstLaunch))
-      setFeatureFlagsProperties(featureFlags)
     }
   }
 
   fun setUserProperties(vararg props: UserProperty) =
     analyticsSender.setUserProperties(*props)
-
-  private suspend fun setFeatureFlagsProperties(featureFlags: FeatureFlags) {
-    val apkfyVariant = featureFlags.getFlagAsString("apkfy_test_variant")
-    val testGroup =
-      when (apkfyVariant) {
-        "a" -> "group_a"
-        "b" -> "group_b"
-        "c" -> "group_c"
-        "d" -> "group_d"
-        else -> "NA"
-      }
-
-    analyticsSender.setUserProperties(UserProperty("ab_test_apkfy_may_21", testGroup))
-  }
 
   fun setUTMProperties(
     utmSource: String?,
@@ -157,6 +141,7 @@ class BIAnalytics(private val analyticsSender: AnalyticsSender) {
     internal const val P_PREVIOUS_CONTEXT = "previous_context"
     internal const val P_TAG = "tag"
     internal const val P_TAB = "tab"
+    internal const val P_EXPERIMENT = "experiment"
   }
 }
 
@@ -169,7 +154,8 @@ fun AnalyticsUIContext?.toBiParameters(vararg pairs: Pair<String, Any?>): Map<St
       P_CONTEXT to currentScreen,
       P_PREVIOUS_CONTEXT to previousScreen,
       P_TAG to bundleMeta?.tag,
-      P_TAB to homeTab
+      P_TAB to homeTab,
+      P_EXPERIMENT to experiment
     )
   } ?: mapOfNonNull(*pairs)
 

@@ -8,7 +8,10 @@ import cm.aptoide.pt.device_api.generated.model.AppSummaryResponse
 import cm.aptoide.pt.device_api.generated.model.ListingSort
 import cm.aptoide.pt.device_api.generated.model.RelatedAppsResponse
 import cm.aptoide.pt.device_api.generated.model.SearchResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlResponse
+import cm.aptoide.pt.device_api.generated.model.TrackingUrlsResponse
 import cm.aptoide.pt.device_api.network.DeviceProfile
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
 import cm.aptoide.pt.test.fakes.notFaked
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -141,6 +144,20 @@ internal class DeviceApiAppsDataSourceTest {
 
     m Then "the refresh flag is sent"
     assertEquals(1, service.listingCalls.single().refresh)
+  }
+
+  @Test
+  fun `A chart read anew asks the service for a fresh one`() = coScenario { scope ->
+    m Given "a data source"
+    val service = FakeAppsService()
+    val dataSource = dataSource(service, scope)
+
+    m When "the chart is read, and then read anew"
+    dataSource.chart(sort = "trending")
+    dataSource.chart(sort = "trending", refresh = true)
+
+    m Then "only the second read sends the refresh flag"
+    assertEquals(listOf<Int?>(null, 1), service.listingCalls.map { it.refresh })
   }
 
   @Test
@@ -326,13 +343,49 @@ internal class DeviceApiAppsDataSourceTest {
     assertEquals(emptyList<ListingCall>(), service.listingCalls)
   }
 
+  @Test
+  fun `Every app read carries the attribution calls the service asks for it`() =
+    coScenario { scope ->
+      m Given "a service that tracks every app it answers, and what makes the calls"
+      fun tracked(packageName: String) = TrackingUrlsResponse(
+        download = listOf(
+          TrackingUrlResponse(name = "aptoide-mmp", url = "https://mmp.test/d?p=$packageName")
+        ),
+      )
+      val service = FakeAppsService(
+        listing = listOf(AppSummaryResponse(packageName = "l.app", trackingUrls = tracked("l"))),
+        related = listOf(AppSummaryResponse(packageName = "r.app", trackingUrls = tracked("r"))),
+        detail = AppResponse(packageName = "d.app", trackingUrls = tracked("d")),
+      )
+      val calls = RecordedCalls()
+      val dataSource = dataSource(service, scope, campaignRepository = calls)
+
+      m When "apps are browsed, charted, searched, paged, related and opened, and each reports"
+      val apps = dataSource.browse(category = "games") +
+        dataSource.chart() +
+        dataSource.search(query = "a") +
+        dataSource.searchPage(query = "a").items +
+        dataSource.browsePage(category = "games").items +
+        dataSource.related(packageName = "d.app") +
+        dataSource.detail(packageName = "d.app")
+      apps.forEach { it.campaigns?.sendDownloadEvent(type = "aptoide-mmp") }
+
+      m Then "each read app made its own call, through what the data source was given"
+      assertEquals(
+        List(5) { "https://mmp.test/d?p=l" } + "https://mmp.test/d?p=r" + "https://mmp.test/d?p=d",
+        calls.made,
+      )
+    }
+
   private fun dataSource(
     service: FakeAppsService,
     scope: kotlinx.coroutines.test.TestScope,
+    campaignRepository: CampaignRepository? = null,
   ) = DeviceApiAppsDataSource(
     api = service,
     variant = CatalogVariant.GoogleCertified,
     storeName = "a-store",
+    campaignRepository = campaignRepository,
     deviceProfile = { profile },
     locale = { null },
     dispatcher = StandardTestDispatcher(scope.testScheduler),

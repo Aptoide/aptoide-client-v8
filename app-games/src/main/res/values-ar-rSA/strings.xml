@@ -27,6 +27,17 @@
   <string name="my_games_empty">لم نتمكن من إيجاد أي ألعاب مثبتة على جهازك!</string>
   <string name="my_games_progress_message">تنظيم ألعابك</string>
   <string name="empty_category_body">لا توجد ألعاب في هذه الفئة... حتى الآن!</string>
+  <plurals name="categories_games_count">
+    <item quantity="zero">%s لعبة</item>
+    <item quantity="one">%s لعبة</item>
+    <item quantity="two">%s لعبة</item>
+    <item quantity="few">%s ألعاب</item>
+    <item quantity="many">%s لعبة</item>
+    <item quantity="other">%s لعبة</item>
+  </plurals>
+  <string name="category_sort_top">الأفضل</string>
+  <string name="category_sort_new">جديدة</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">احصل على إشعار!</string>
   <string name="notification_preparing_title">جاري التحضير</string>
@@ -37,6 +48,37 @@
   <string name="notification_downloading_body">جاري تنزيل %1$s%% من %2$s</string>
   <string name="notification_waiting_for_wifi_title">بانتظار الوايفاي</string>
   <string name="notifications_context_body">سنخبرك عن أحدث الترندات في عال الألعاب!</string>
+  <string name="home_genres_title">تصفح حسب النوع</string>
+  <string name="home_genre_simulation">محاكاة</string>
+  <string name="home_genre_idle_and_clicker">ألعاب الخمول والنقر</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">أكشن</string>
+  <string name="home_genre_card_and_board">الورق واللوحية</string>
+  <string name="home_genre_fantasy">خيال</string>
+  <string name="home_genre_strategy">استراتيجية</string>
+  <string name="home_genre_horror">رعب</string>
+  <string name="home_genre_anime_inspired">أنمي</string>
+  <string name="home_genre_casual">كاجوال</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">باتل رويال</string>
+  <string name="home_just_arrived_new_today">جديد · اليوم</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="zero">جديد · منذ %d يوم</item>
+    <item quantity="one">جديد · منذ %d يوم</item>
+    <item quantity="two">جديد · منذ %d يوم</item>
+    <item quantity="few">جديد · منذ %d أيام</item>
+    <item quantity="many">جديد · منذ %d يومًا</item>
+    <item quantity="other">جديد · منذ %d يوم</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">ينتهي اليوم</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="zero">ينتهي خلال %d يوم</item>
+    <item quantity="one">ينتهي خلال %d يوم</item>
+    <item quantity="two">ينتهي خلال %d يوم</item>
+    <item quantity="few">ينتهي خلال %d أيام</item>
+    <item quantity="many">ينتهي خلال %d يومًا</item>
+    <item quantity="other">ينتهي خلال %d يوم</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">الخيارات</string>
   <string name="toolbar_logo_talkback">الرئيسية</string>
@@ -59,6 +101,7 @@
   <string name="fixed_bundle_editorial_title">المقال الافتتاحي</string>
   <string name="fixed_bundle_trending_title">رائج</string>
   <string name="fixed_bundle_highlighted">متميزة</string>
+  <string name="home_suggested_title">مقترح لك</string>
   <string name="retry_button" comment="button_retry_title">محاولة أخرى</string>
   <string name="install_waiting_installation_message">بانتظار التثبيت</string>
   <string name="install_installing_message">جاري التثبيت</string>
@@ -142,6 +185,9 @@
   <string name="search_suggested_title">اقتراحات البحث</string>
   <string name="search_recent_title">آخر عناصر البحث</string>
   <string name="search_popular_title">البحث الأكثر شيوعًا</string>
+  <string name="search_popular_now_title">الأكثر رواجًا الآن</string>
+  <string name="search_browse_title">تصفح حسب النوع</string>
+  <string name="search_typing_apps_title">ألعاب</string>
   <string name="search_bar_label">ابحث عن الألعاب...</string>
   <string name="search_empty_body">ييي، لا توجد نتائج للبحث \"%s\".\nحاول بكلمات مختلفة!</string>
   <!-- Install -->
@@ -410,6 +456,7 @@
   <string name="tag_editorial">الكلمة الافتتاحية</string>
   <string name="tag_categories">الفئات</string>
   <string name="tag_bonus">المكافآت</string>
+  <string name="bonus_tag_percentage">+%1$s%% مكافأة</string>
   <string name="tag_rewards">المكافآت</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">هل تستمتع بلعبة Roblox؟ 🔥</string>
@@ -622,6 +669,7 @@
   <string name="search_sponsored_install">تثبيت</string>
   <string name="search_sponsored_suggested">مقترحات لك 🔥</string>
   <string name="search_sponsored_label">برعاية</string>
+  <string name="search_best_match_label">أفضل تطابق</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"المزيد من الألعاب المثبتة يعني المزيد من الطرق للتقدم."</string>
   <string name="gamegenie_companion_game_choice_title">الألعاب المثبتة لديك</string>
@@ -784,4 +832,24 @@
   <string name="play_and_earn_rewards_install_play_title">ثبّت الألعاب. العب لعبتك المفضلة.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[سجّل الدخول لنعرف أين نرسل <1>%1$s</1> الخاص بك.]]></string>
   <string name="play_and_earn_tap_to_collect">اضغط للتحصيل</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="zero">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">مخفي: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">مخفي: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="zero">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="one">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="two">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="few">معروض: %s ألعاب (على هاتفك بالفعل)</item>
+    <item quantity="many">معروض: %s لعبة (على هاتفك بالفعل)</item>
+    <item quantity="other">معروض: %s لعبة (على هاتفك بالفعل)</item>
+  </plurals>
+  <string name="top_charts_installed_show">إظهار</string>
+  <string name="top_charts_installed_hide">إخفاء</string>
+  <string name="top_charts_filter_all">الكل</string>
+  <string name="top_charts_all_installed_body">كل ما في هذه القائمة موجود على هاتفك بالفعل</string>
 </resources>

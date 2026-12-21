@@ -511,10 +511,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache).",
+              "description": "Curated variant slug (e.g. aptoide-games) scoping search, the listing, category pages and trending to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache).",
               "title": "Variant"
             },
-            "description": "Curated variant slug (e.g. app-arena) scoping the browse modes to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache)."
+            "description": "Curated variant slug (e.g. aptoide-games) scoping search, the listing, category pages and trending to that variant's catalog; absent/open/unknown = the full catalog. QUERY-STRING ONLY on this cached route: the X-Aptoide-Variant header must never scope a cache-eligible body (D-056 \u2014 the CDN keys on the URL, ignores the header and Vary, so a header-scoped body would poison the bare-URL cache)."
           },
           {
             "name": "sort",
@@ -787,10 +787,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached).",
+              "description": "Variant slug. Under a CURATED variant the suggestions are the names of the variant's apps that match the prefix (APT-280); absent/open/unknown = the catalog's search terms. Query-string only (cached).",
               "title": "Variant"
             },
-            "description": "Variant slug. Curated variants get an EMPTY suggestion list (the global corpus would complete to zero-result terms in a small catalog \u2014 APT-122 grill). Query-string only (cached)."
+            "description": "Variant slug. Under a CURATED variant the suggestions are the names of the variant's apps that match the prefix (APT-280); absent/open/unknown = the catalog's search terms. Query-string only (cached)."
           }
         ],
         "responses": {
@@ -840,6 +840,26 @@
               "title": "Locale"
             },
             "description": "Language for the app's text (summary, description): BCP47 or Android form (`pt-br`, `pt_BR`, `ja`). Resolved into the site's 32 supported locales (exact, then same language: `de-AT` serves `de-DE`); anything else, malformed or unsupported, serves the default text, never an error (APT-207, D-104). On listings it names the apps (and on /categories titles them) the way detail does (APT-222, D-109)."
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Variant slug. Under a CURATED variant the list and its counts are the variant's members' (a category with none is left out); absent/open/unknown = the full catalog. Query-string only (cached, D-056).",
+              "title": "Variant"
+            },
+            "description": "Variant slug. Under a CURATED variant the list and its counts are the variant's members' (a category with none is left out); absent/open/unknown = the full catalog. Query-string only (cached, D-056)."
           }
         ],
         "responses": {
@@ -2515,7 +2535,7 @@
           "parent"
         ],
         "title": "AppCategoryResponse",
-        "description": "The category an app belongs to (APT-246); `CategoryResponse` minus the\nlisting-only `app_count`."
+        "description": "The category an app belongs to (APT-246); `CategoryResponse` minus the\nlisting-only `app_count` and `icon_url`."
       },
       "AppCollectionSectionResponse": {
         "properties": {
@@ -2535,6 +2555,51 @@
             },
             "type": "array",
             "title": "Apps"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "collection_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Slug",
+            "description": "The collection this row shows the head of: read the whole list (\"See all\") with GET /android/v1/collections/{collection_slug} in the same variant. Null when the row is not a collection, and then `apps` is the whole list."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the collection holds more apps than the row shows (counted before the catalog lookup and policy, so the full list can occasionally add nothing). False means there is nothing more to show: hide \"See all\".",
+            "default": false
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout",
+            "description": "How the curator wants this row of apps drawn: `grid`, `carousel`, `carousel_large` (a large hero carousel) or `brick`. A hint only: the app owns how each layout looks. Null when the curator set none: draw your default (a grid). New values can be added without notice: draw your default for a value you do not know.",
+            "examples": [
+              "carousel_large"
+            ]
           }
         },
         "type": "object",
@@ -2733,6 +2798,18 @@
           "trust": {
             "$ref": "#/components/schemas/TrustResponse"
           },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason",
+            "description": "Why `release` has nothing to install. Set exactly when `release.artifacts` is empty, null otherwise (APT-279). Known values: `incompatible_device`: we hold files for this app, but none fits the phone this request describes (`sdk`, `abi`). `not_downloadable`: we hold nothing installable for it, no base APK (a split alone installs nothing; also the Google Play variant's listing-only apps). With either value `release` is the release the page serves with no phone (on the Google Play variant, the listing's), without its files, and `size_bytes` is that page's size, so the version can be one this phone cannot install. Show the app; offer no install. Open string: new values may be added, treat an unknown one like `not_downloadable`."
+          },
           "category": {
             "anyOf": [
               {
@@ -2743,6 +2820,17 @@
               }
             ],
             "description": "The app's category: `slug` is one `/categories` lists and `/apps?category=` browses; `title` follows `?locale=`. null when the catalog has none for this app (APT-246)."
+          },
+          "tracking_urls": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackingUrlsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Attribution calls the client makes for this app (APT-273): on impression, click and download. null when the app is not tracked, which is most apps."
           }
         },
         "type": "object",
@@ -2844,7 +2932,7 @@
               }
             ],
             "title": "Updated At",
-            "description": "The app's last update where the source has one, otherwise the release date of its newest build. null when the source has neither."
+            "description": "The app's last update where the source has one, otherwise the release date of the release the app's page serves when no device is given. null when the source has neither."
           },
           "aptoide_billing": {
             "type": "boolean",
@@ -2871,7 +2959,7 @@
               }
             ],
             "title": "Version Name",
-            "description": "Version label of the app's newest published build, NOT the build resolved for the requesting device: detail resolves per device, so a device that cannot take the newest build may see a different value there. null where the source does not have it."
+            "description": "Version label of the release the app's page serves when no device is given, NOT the build resolved for the requesting device: detail resolves per device, so a device that cannot take that release may see a different value there. null where the source does not have it."
           },
           "size_bytes": {
             "anyOf": [
@@ -2883,7 +2971,66 @@
               }
             ],
             "title": "Size Bytes",
-            "description": "Install size in bytes (base plus splits and expansion files) of the app's newest published build, NOT the build resolved for the requesting device, so detail may differ. null where the source cannot give the full size: the search index, Play, and apps with expansion files on the legacy catalog."
+            "description": "Install size in bytes (base plus splits and expansion files) of the release the app's page serves when no device is given, NOT the build resolved for the requesting device, so detail may differ. null where the source cannot give the full size: Play, apps with expansion files on the legacy catalog, and an app the catalog does not hold."
+          },
+          "publisher_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisher Name",
+            "description": "The publisher (developer) name detail serves as `publisher_name`, as ONE line of at most 100 characters (longer ends with \"\u2026\"), without bidi control characters. null when the catalog has none."
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary",
+            "description": "Detail's `summary` (for the same `?locale=`) as ONE line, without bidi control characters: whitespace and line breaks collapse into single spaces, and past 160 characters it is cut at a word boundary (or, when the line would come out too short, at 160 without splitting a character sequence) and ends with \"\u2026\". null when the app has no summary, or the page was served without hydration."
+          },
+          "trust": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppSummaryTrustResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Trust of the release the app's page serves when no device is given. null when the row has no release to describe (a Google Play listing) or no verdict for it."
+          },
+          "first_released_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Released At",
+            "description": "The date the APP was first released, as Google Play gives it: app-level, so a new version never changes it (unlike `updated_at`). Drives a \"New\" label. Served whenever Google Play has ever listed the app, also after it left Play; null when it never did, or the date was unavailable for this response."
+          },
+          "tracking_urls": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackingUrlsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Attribution calls the client makes for this app (APT-273): on impression, click and download. null when the app is not tracked, which is most apps."
           }
         },
         "type": "object",
@@ -2895,6 +3042,20 @@
           "rating"
         ],
         "title": "AppSummaryResponse"
+      },
+      "AppSummaryTrustResponse": {
+        "properties": {
+          "scan_verdict": {
+            "$ref": "#/components/schemas/ScanVerdict",
+            "description": "Scan verdict of the release the app's page serves when no device is given (detail's `trust.scan_verdict` for that release; detail resolves per device, so it may differ there). Lists only serve releases that are not flagged, so in practice `trusted` or `unknown`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "scan_verdict"
+        ],
+        "title": "AppSummaryTrustResponse",
+        "description": "The trust a list row carries (APT-307, D-133): the scan verdict of the\nrelease the app's page serves when no device is given."
       },
       "AppTargetResponse": {
         "properties": {
@@ -3038,6 +3199,18 @@
             },
             "type": "array",
             "title": "Categories"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
           }
         },
         "type": "object",
@@ -3071,6 +3244,18 @@
               }
             ],
             "title": "App Count"
+          },
+          "icon_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon Url",
+            "description": "Address of the category's icon: a one-colour shape on a transparent background, meant to be tinted by the client. Null when the category has none."
           }
         },
         "type": "object",
@@ -3081,6 +3266,32 @@
           "app_count"
         ],
         "title": "CategoryResponse"
+      },
+      "ChartListingResponse": {
+        "properties": {
+          "sort": {
+            "$ref": "#/components/schemas/ListingSort",
+            "description": "The `sort` to send."
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "The `category` to send; null means send none."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sort"
+        ],
+        "title": "ChartListingResponse",
+        "description": "The GET /android/v1/apps listing that serves a chart's ranking."
       },
       "ClientConfigResponse": {
         "properties": {
@@ -3103,6 +3314,42 @@
         ],
         "title": "ClientConfigResponse",
         "description": "Server-side resolved remote config for one install (APT-161, D-087).\nValues are opaque strings served verbatim \u2014 the client JSON-decodes the\nkeys it knows carry structured data. Fetched once at app startup; the\nclient keeps its own last-known-good snapshot and baked-in defaults."
+      },
+      "ClientSlotSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "client_slot",
+            "title": "Type",
+            "default": "client_slot"
+          },
+          "slot": {
+            "type": "string",
+            "title": "Slot",
+            "description": "Which of the app's own rows goes here. Known today: `my_games` (the user's installed games), `sponsored_row` (the sponsored apps row), `bonus_banner` (the bonus banner). New values can be added without notice: skip a value you do not know.",
+            "examples": [
+              "my_games"
+            ]
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot"
+        ],
+        "title": "ClientSlotSectionResponse",
+        "description": "Where a row the app draws itself goes in the home order (D-139). The\nsection carries no content: the app fetches and renders the row on its\nown, as it does today. A client that does not draw the row (the website\nincluded), or does not know this type or the `slot` value, skips the\nsection."
       },
       "CollectionResponse": {
         "properties": {
@@ -3232,6 +3479,62 @@
               }
             ],
             "title": "Cover Image Url"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "subtype": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Subtype"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "view_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "View Count"
           }
         },
         "type": "object",
@@ -3241,6 +3544,122 @@
           "cover_image_url"
         ],
         "title": "EditorialCardSectionResponse"
+      },
+      "EditorialListSectionResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "editorial_list",
+            "title": "Type",
+            "default": "editorial_list"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialRowItemResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the article list holds more than the row shows: \"See all\" opens GET /editorials with the home's `variant`, `locale` and `country`. False means there is nothing more to show.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "items"
+        ],
+        "title": "EditorialListSectionResponse",
+        "description": "A row of the latest articles (APT-367): the first `items` of\n`GET /editorials` for the home's variant, locale and country, in the\nlist's order. Never sent empty."
+      },
+      "EditorialRowItemResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "locale": {
+            "type": "string",
+            "title": "Locale"
+          },
+          "subtype": {
+            "$ref": "#/components/schemas/Subtype"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "cover_image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Image Url"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "view_count": {
+            "type": "integer",
+            "title": "View Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "locale",
+          "subtype",
+          "title",
+          "summary",
+          "cover_image_url",
+          "published_at",
+          "view_count"
+        ],
+        "title": "EditorialRowItemResponse",
+        "description": "One article of an `editorial_list` row: the `GET /editorials` list item,\nfield for field (APT-367). Open it with `GET /editorials/{slug}`."
       },
       "EditorialTargetResponse": {
         "properties": {
@@ -3293,6 +3712,18 @@
               }
             ],
             "title": "Image Url"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
           }
         },
         "type": "object",
@@ -3339,6 +3770,12 @@
                 },
                 {
                   "$ref": "#/components/schemas/EditorialCardSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/ClientSlotSectionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/EditorialListSectionResponse"
                 }
               ],
               "discriminator": {
@@ -3346,7 +3783,9 @@
                 "mapping": {
                   "app_collection": "#/components/schemas/AppCollectionSectionResponse",
                   "category_grid": "#/components/schemas/CategoryGridSectionResponse",
+                  "client_slot": "#/components/schemas/ClientSlotSectionResponse",
                   "editorial_card": "#/components/schemas/EditorialCardSectionResponse",
+                  "editorial_list": "#/components/schemas/EditorialListSectionResponse",
                   "featured_banner": "#/components/schemas/FeaturedBannerSectionResponse",
                   "top_chart": "#/components/schemas/TopChartSectionResponse"
                 }
@@ -3380,7 +3819,7 @@
             "type": "string",
             "pattern": "^[0-9a-fA-F]{40}$",
             "title": "Signer Sha1",
-            "description": "Hex SHA-1 of the installed APK's signing certificate."
+            "description": "Hex SHA-1 of the installed APK's signing certificate. An update signed by another certificate is not offered: `no_update` with `reason` `signer_mismatch` (D-138)."
           }
         },
         "type": "object",
@@ -4020,6 +4459,18 @@
         ],
         "title": "SignerConsistency"
       },
+      "Subtype": {
+        "type": "string",
+        "enum": [
+          "app_of_the_week",
+          "game_of_the_week",
+          "collection",
+          "news",
+          "new_app"
+        ],
+        "title": "Subtype",
+        "description": "Editorial article category \u2014 a clean, closed vocabulary aligned with the\nsubtypes the Android client renders."
+      },
       "SuggestResponse": {
         "properties": {
           "suggestions": {
@@ -4068,6 +4519,50 @@
             },
             "type": "array",
             "title": "Apps"
+          },
+          "section_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Slug",
+            "description": "The section's stable name, for analytics and A/B tests: the slug the curator set, else the section's id. Unchanged when the home is reordered; unique within one home answer. Always present on this server; null only from an older one."
+          },
+          "listing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChartListingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The same chart, longer (\"See all\"): GET /android/v1/apps with this `sort` (and `category` when set) and the home's `variant`. Null when no listing serves this chart's ranking."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when the ranking holds more apps than `apps` (only ever with a `listing`; counted before the catalog lookup and policy). False means there is nothing more to show.",
+            "default": false
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout",
+            "description": "How the curator wants this row of apps drawn: `grid`, `carousel`, `carousel_large` (a large hero carousel) or `brick`. A hint only: the app owns how each layout looks. Null when the curator set none: draw your default (a grid). New values can be added without notice: draw your default for a value you do not know.",
+            "examples": [
+              "carousel_large"
+            ]
           }
         },
         "type": "object",
@@ -4076,6 +4571,61 @@
           "apps"
         ],
         "title": "TopChartSectionResponse"
+      },
+      "TrackingUrlResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Who receives the call. Known value: `aptoide-mmp`. A client ignores an entry whose name it does not know."
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The URL to call with a fire-and-forget GET (no retry, the answer is ignored). The client replaces the literal `{{OEMID}}` with its OEM id, and appends its `utm_*` parameters and `guest_uid` when it has them; on an impression it also replaces the `package_name` value with the package it reports. Use the URL otherwise as given."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "TrackingUrlResponse",
+        "description": "One attribution call (APT-273, D-143)."
+      },
+      "TrackingUrlsResponse": {
+        "properties": {
+          "impression": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Impression",
+            "description": "Called when the app is shown to the user.",
+            "default": []
+          },
+          "click": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Click",
+            "description": "Called when the user taps the app on a surface where the client reports clicks (ad and promo placements), not on every tap.",
+            "default": []
+          },
+          "download": {
+            "items": {
+              "$ref": "#/components/schemas/TrackingUrlResponse"
+            },
+            "type": "array",
+            "title": "Download",
+            "description": "Called when a download of the app starts: every install and every update, automatic ones included.",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TrackingUrlsResponse",
+        "description": "Attribution calls for one app, by event (APT-273, D-143)."
       },
       "TrustResponse": {
         "properties": {
@@ -4162,6 +4712,18 @@
                 "type": "null"
               }
             ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why a `no_update` is not a plain \"you are current\"; null otherwise. Known value: `signer_mismatch`: we hold a newer release, but it is signed by another certificate than the installed app (`signer_sha1`), so Android would refuse it. Compared on SHA-1, case-insensitive. A release whose signer we do not know (none stored, or a stored value that is not a SHA-1) is offered as before, since a mismatch cannot be proven. Open string: new values may be added, treat an unknown one like null."
           }
         },
         "type": "object",

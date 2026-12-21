@@ -52,6 +52,7 @@ fun InstallViewShortPreview() {
 @Composable
 fun InstallViewShort(
   app: App,
+  modifier: Modifier = Modifier,
   onInstallStarted: () -> Unit = {},
   onCancel: () -> Unit = {},
   onOpen: () -> Unit = {},
@@ -68,6 +69,7 @@ fun InstallViewShort(
 
   InstallViewShortContent(
     installViewState = installViewState,
+    modifier = modifier,
     onOpen = onOpen,
     cancelable = cancelable,
     onNavigateToAppView = onNavigateToAppView,

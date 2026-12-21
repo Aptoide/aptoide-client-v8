@@ -5,6 +5,8 @@ import cm.aptoide.pt.feature_home.domain.Type
 import cm.aptoide.pt.test.gherkin.scenario
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 
 // What an install from a row of the home is told to come from.
 internal class BundleUTMSetupTest {
@@ -19,6 +21,18 @@ internal class BundleUTMSetupTest {
     m Then "each is its own name"
     assertEquals(UTMInfo(utmContent = "home-app_collection-3"), collection)
     assertEquals(UTMInfo(utmContent = "home-top_chart-1"), chart)
+  }
+
+  @Test
+  fun `To see all of a row of the new services is told by the name of the row`() = scenario {
+    m Given "what a row named by the service offers, and what one named by kind and place does"
+    m When "what installs from seeing all of each come from is asked"
+    val named = getBundleSeeAllUTMInfo("home-top-royale-more")
+    val placed = getBundleSeeAllUTMInfo("home-app_collection-3-more")
+
+    m Then "each is the name of its row, told as the rows of v7 tell seeing all"
+    assertEquals(UTMInfo(utmContent = "top-royale-seeall"), named)
+    assertEquals(UTMInfo(utmContent = "app_collection-3-seeall"), placed)
   }
 
   @Test
@@ -51,4 +65,57 @@ internal class BundleUTMSetupTest {
     assertEquals(UTMInfo(utmContent = "home-racing"), grouped)
     assertEquals(UTMInfo(), other)
   }
+
+  @ParameterizedTest
+  @CsvSource(
+    "featured-appcoins, home-get-rewarded",
+    "just-arrived, home-just-arrived",
+    "trending, home-trending",
+    "editors-choice, home-editors-choice",
+    "action-games, home-action-games",
+    "christmas-time, home-christmas-time",
+  )
+  fun `A row is told the same on both homes`(name: String, content: String) = scenario {
+    m Given "the row $name of a home of v7 and of one of the new services"
+    m When "what installs from each come from is asked"
+    val ofV7 = getBundleHomeUTMInfo("apps-group-$name", Type.APP_GRID)
+    val ofV1 = getBundleHomeUTMInfo("home-$name", Type.APP_GRID)
+
+    m Then "both are $content"
+    assertEquals(UTMInfo(utmContent = content), ofV7)
+    assertEquals(UTMInfo(utmContent = content), ofV1)
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+    "featured-appcoins, get-rewarded-seeall",
+    "just-arrived, just-arrived-seeall",
+    "trending, trending-seeall",
+    "editors-choice, editors-choice-seeall",
+    "action-games, action-games-seeall",
+  )
+  fun `Seeing all of a row is told the same on both homes`(name: String, content: String) =
+    scenario {
+      m Given "the offer to see all of the row $name on a home of v7 and on one of v1"
+      m When "what installs from each come from is asked"
+      val ofV7 = getBundleSeeAllUTMInfo("apps-group-$name-more")
+      val ofV1 = getBundleSeeAllUTMInfo("home-$name-more")
+
+      m Then "both are $content"
+      assertEquals(UTMInfo(utmContent = content), ofV7)
+      assertEquals(UTMInfo(utmContent = content), ofV1)
+    }
+
+  @Test
+  fun `The end of an offer is taken off for a row of the new services as for one of v7`() =
+    scenario {
+      m Given "the get-rewarded row of the new services, asked with and without the offer's end"
+      m When "what installs from it and from its See All come from is asked"
+      val row = getBundleHomeUTMInfo("home-featured-appcoins-more", Type.APP_GRID)
+      val seeAll = getBundleSeeAllUTMInfo("home-featured-appcoins")
+
+      m Then "they are told as the row of v7 is"
+      assertEquals(UTMInfo(utmContent = "home-get-rewarded"), row)
+      assertEquals(UTMInfo(utmContent = "get-rewarded-seeall"), seeAll)
+    }
 }

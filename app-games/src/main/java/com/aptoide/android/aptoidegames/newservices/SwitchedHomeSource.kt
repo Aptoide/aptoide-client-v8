@@ -16,10 +16,10 @@ import javax.inject.Singleton
  * The home, answered whole by the new services when [SurfaceBackend] says it reads them,
  * asked on every read. Sent back to v7 this serves nothing, and the rows of v7 are read.
  *
- * A row of categories shows the categories its section lists where the categories of the
- * [catalog] read the new services. Where they read v7 - a catalog that is not browsed by
- * category, or categories sent back - the row keeps the place the service gave it and reads
- * the categories of the store from v7, which are the ones that can be opened.
+ * A row of categories shows the categories its section lists where the categories read the
+ * new services: all of them, or in a games store those its categories screen lists
+ * ([shownIn]). Where they were sent back to v7, the row keeps the place the service
+ * gave it and reads the categories of the store from v7, which are the ones that open there.
  *
  * There is no falling back: a home the new services fail to answer fails.
  *
@@ -29,8 +29,8 @@ import javax.inject.Singleton
 @Singleton
 internal class SwitchedHomeSource @Inject constructor(
   private val home: Provider<DeviceApiHomeDataSource>,
-  private val catalog: CatalogVariant,
   private val surfaces: SurfaceBackend,
+  private val catalog: CatalogVariant,
   @StoreName private val storeName: String,
 ) : HomeSource {
 
@@ -38,12 +38,17 @@ internal class SwitchedHomeSource @Inject constructor(
     if (!surfaces.readsV1(Surface.HOME)) return null
     val rows = home.get().home(refresh)
     if (rows.none { it.type == Type.CATEGORIES }) return rows
-    val listsCategories = catalog.browsesCategories && surfaces.readsV1(Surface.CATEGORIES)
-    return if (listsCategories) {
-      rows.filterNot { it.listsNoCategory() }
+    return if (surfaces.readsV1(Surface.CATEGORIES)) {
+      rows.map { it.listingWhatTheBuildShows() }.filterNot { it.listsNoCategory() }
     } else {
       rows.map { it.readingCategoriesFromV7() }
     }
+  }
+
+  private fun Bundle.listingWhatTheBuildShows(): Bundle {
+    val grid = content as? BundleContent.Categories ?: return this
+    val shown = grid.categories.shownIn(catalog)
+    return if (shown.size == grid.categories.size) this else copy(content = grid.copy(shown))
   }
 
   // A grid with nothing to list is no row, where what it lists is what is shown

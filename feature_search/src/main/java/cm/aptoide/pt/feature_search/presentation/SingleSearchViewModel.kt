@@ -34,6 +34,11 @@ class SingleSearchViewModel(
   // The read of the first results, while it is under way
   private var firstRead: Job? = null
 
+  // The read of the suggestions for what is in the field now. Each keystroke ends the one
+  // before it: an answer that lands late would put the suggestions of an earlier word over
+  // those of the word on screen
+  private var suggestionsRead: Job? = null
+
   private val viewModelState = MutableStateFlow<SearchUiState>(SearchUiState.FirstLoading)
 
   val uiState = viewModelState
@@ -48,7 +53,8 @@ class SingleSearchViewModel(
   }
 
   private fun loadDefaultSuggestions() {
-    viewModelScope.launch {
+    suggestionsRead?.cancel()
+    suggestionsRead = viewModelScope.launch {
       searchUseCase.getSearchSuggestions()
         .catch { viewModelState.update { SearchUiState.Error } }
         .collect { searchSuggestions ->
@@ -68,28 +74,35 @@ class SingleSearchViewModel(
   }
 
   fun onSearchInputValueChanged(input: String) {
-    viewModelScope.launch {
-      if (input.isNotEmpty()) {
-        searchUseCase.getAutoCompleteSuggestions(input)
-          .catch { viewModelState.update { SearchUiState.Error } }
-          .collect { autoCompleteSuggestions ->
-            viewModelState.update {
-              SearchUiState.Suggestions(searchSuggestions = autoCompleteSuggestions)
-            }
+    if (input.isEmpty()) {
+      loadDefaultSuggestions()
+      return
+    }
+    suggestionsRead?.cancel()
+    suggestionsRead = viewModelScope.launch {
+      searchUseCase.getAutoCompleteSuggestions(input)
+        .catch { viewModelState.update { SearchUiState.Error } }
+        .collect { autoCompleteSuggestions ->
+          viewModelState.update {
+            SearchUiState.Suggestions(searchSuggestions = autoCompleteSuggestions)
           }
-      } else {
-        loadDefaultSuggestions()
-      }
+        }
     }
   }
 
   fun hasResults() = resultsState != null
 
   fun loadResults() {
+    // The results take the screen: suggestions still on their way are no longer wanted, and
+    // would take it back when they land
+    suggestionsRead?.cancel()
     viewModelState.update { SearchUiState.ResultsLoading }
+    // What the search found is shown again as it is, nothing found included: the screen of a
+    // search with no results that comes back from another one does not search again. A new
+    // search would keep the loading on screen, and the screen would start over: it would say
+    // "no results" to the BI a second time
     resultsState
       ?.let { it as? SearchUiState.Results }
-      ?.takeIf { it.searchResults.isNotEmpty() }
       ?.let { results -> viewModelState.update { results } }
       ?: fetchResults()
   }

@@ -15,4 +15,13 @@ class CategoryAppsUseCase @Inject constructor(
 
   override suspend fun pager(source: String) =
     appsListRepository.categoryAppsPager(categoryName = source)
+
+  /** The same lists in the order [sort] names, the way v7 names it. */
+  fun sortedBy(sort: String): AppsListUseCase = object : AppsListUseCase {
+    override suspend fun getAppsList(source: String) =
+      appsListRepository.getCategoryAppsList(categoryName = source, sort = sort)
+
+    override suspend fun pager(source: String) =
+      appsListRepository.categoryAppsPager(categoryName = source, sort = sort)
+  }
 }

@@ -27,6 +27,13 @@
   <string name="my_games_empty">Nem találtunk az eszközödön telepített játékokat!</string>
   <string name="my_games_progress_message">A játékaid rendezése</string>
   <string name="empty_category_body">Nincs app ebben a kategóriában... Még!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s játék</item>
+    <item quantity="other">%s játék</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Új</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Kapj értesítéseket!</string>
   <string name="notification_preparing_title">Előkészítés</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">%2$s/%1$s%% letöltése</string>
   <string name="notification_waiting_for_wifi_title">Várakozás a wifire</string>
   <string name="notifications_context_body">Bemutatjuk neked a gaming világ legújabb trendjeit!</string>
+  <string name="home_genres_title">Böngészés műfaj szerint</string>
+  <string name="home_genre_simulation">Szimuláció</string>
+  <string name="home_genre_idle_and_clicker">Idle és Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Akció</string>
+  <string name="home_genre_card_and_board">Kártya és táblás</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Stratégia</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Új · ma</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Új · %d napja</item>
+    <item quantity="other">Új · %d napja</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Ma ér véget</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">%d nap múlva ér véget</item>
+    <item quantity="other">%d nap múlva ér véget</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opciók</string>
   <string name="toolbar_logo_talkback">Kezdőlap</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Blog</string>
   <string name="fixed_bundle_trending_title">Népszerű</string>
   <string name="fixed_bundle_highlighted">Kiemelt</string>
+  <string name="home_suggested_title">Neked ajánlott</string>
   <string name="retry_button" comment="button_retry_title">Újrapróbálkozás</string>
   <string name="install_waiting_installation_message">Várakozás a telepítésre</string>
   <string name="install_installing_message">Telepítés folyamatban</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">Javasolt keresések</string>
   <string name="search_recent_title">Legutóbbi keresések</string>
   <string name="search_popular_title">Népszerű keresések</string>
+  <string name="search_popular_now_title">Most népszerű</string>
+  <string name="search_browse_title">Böngészés műfaj szerint</string>
+  <string name="search_typing_apps_title">Játékok</string>
   <string name="search_bar_label">Játékok keresése...</string>
   <string name="search_empty_body">Hoppá, a(z) %s keresésre nincs találat.\nPróbáld más szavakkal!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">Szerkesztőség</string>
   <string name="tag_categories">Kategóriák</string>
   <string name="tag_bonus">Bónusz</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bónusz</string>
   <string name="tag_rewards">Jutalmak</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Élvezed a Robloxot? 🔥</string>
@@ -558,6 +593,7 @@
   <string name="search_sponsored_install">Telepítés</string>
   <string name="search_sponsored_suggested">Neked ajánlott 🔥</string>
   <string name="search_sponsored_label">Szponzorált</string>
+  <string name="search_best_match_label">Legjobb találat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Több telepített játék több lehetőséget jelent a fejlődésre."</string>
   <string name="gamegenie_companion_game_choice_title">A telepített játékok</string>
@@ -708,4 +744,16 @@
   <string name="play_and_earn_rewards_install_play_title">Telepíts játékokat. Játssz a kedvenceddel.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Jelentkezz be, hogy tudjuk, hová küldjük a(z) <1>%1$s</1> jutalmadat.]]></string>
   <string name="play_and_earn_tap_to_collect">Koppints a begyűjtéshez</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Elrejtve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Elrejtve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Megjelenítve: %s játék (már a telefonodon)</item>
+    <item quantity="other">Megjelenítve: %s játék (már a telefonodon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Megjelenítés</string>
+  <string name="top_charts_installed_hide">Elrejtés</string>
+  <string name="top_charts_filter_all">Összes</string>
+  <string name="top_charts_all_installed_body">A lista minden eleme már a telefonodon van</string>
 </resources>

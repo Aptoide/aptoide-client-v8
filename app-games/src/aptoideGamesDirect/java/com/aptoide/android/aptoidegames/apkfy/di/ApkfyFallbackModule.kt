@@ -9,6 +9,8 @@ import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.device_api.network.DeviceProfileProvider
 import cm.aptoide.pt.feature_apkfy.domain.ApkfyCatalogFallback
 import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_campaigns.CampaignRepository
+import com.aptoide.android.aptoidegames.newservices.di.deviceApiCampaigns
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,11 +33,13 @@ internal object ApkfyFallbackModule {
   fun provideApkfyCatalogFallback(
     @DeviceApiRetrofit retrofit: Retrofit,
     @StoreName storeName: String,
+    campaignRepository: CampaignRepository,
     deviceProfileProvider: DeviceProfileProvider,
     localeProvider: DeviceLocaleProvider,
   ): ApkfyCatalogFallback = apkfyCatalogFallback(
     api = retrofit.create(AppsApi::class.java),
     storeName = storeName,
+    campaignRepository = campaignRepository,
     deviceProfile = deviceProfileProvider::get,
     locale = localeProvider::get,
   )
@@ -48,6 +52,7 @@ internal object ApkfyFallbackModule {
 internal fun apkfyCatalogFallback(
   api: AppsApi,
   storeName: String,
+  campaignRepository: CampaignRepository,
   deviceProfile: () -> DeviceProfile,
   locale: () -> String?,
 ): ApkfyCatalogFallback {
@@ -55,6 +60,7 @@ internal fun apkfyCatalogFallback(
     api = api,
     variant = CatalogVariant.GoogleCertified,
     storeName = storeName,
+    campaignRepository = deviceApiCampaigns(campaignRepository),
     deviceProfile = deviceProfile,
     locale = locale,
     dispatcher = Dispatchers.IO,

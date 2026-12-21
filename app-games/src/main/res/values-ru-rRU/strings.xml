@@ -27,6 +27,15 @@
   <string name="my_games_empty">Нам не удалось найти игры, установленные на вашем устройстве!</string>
   <string name="my_games_progress_message">Организуйте ваши игры</string>
   <string name="empty_category_body">В этой категории нет приложений... пока что!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s игра</item>
+    <item quantity="few">%s игры</item>
+    <item quantity="many">%s игр</item>
+    <item quantity="other">%s игры</item>
+  </plurals>
+  <string name="category_sort_top">Топ</string>
+  <string name="category_sort_new">Новые</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Получайте уведомления!</string>
   <string name="notification_preparing_title">Подготовка</string>
@@ -37,6 +46,33 @@
   <string name="notification_downloading_body">Загрузка %1$s%% из %2$s</string>
   <string name="notification_waiting_for_wifi_title">Ожидание Wi-Fi</string>
   <string name="notifications_context_body">Мы будем сообщать вам о последних тенденциях игрового мира!</string>
+  <string name="home_genres_title">Обзор по жанрам</string>
+  <string name="home_genre_simulation">Симуляторы</string>
+  <string name="home_genre_idle_and_clicker">Idle и кликеры</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Экшен</string>
+  <string name="home_genre_card_and_board">Карточные и настольные</string>
+  <string name="home_genre_fantasy">Фэнтези</string>
+  <string name="home_genre_strategy">Стратегии</string>
+  <string name="home_genre_horror">Хоррор</string>
+  <string name="home_genre_anime_inspired">Аниме</string>
+  <string name="home_genre_casual">Казуальные</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Королевская битва</string>
+  <string name="home_just_arrived_new_today">Новинка · сегодня</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Новинка · %d день назад</item>
+    <item quantity="few">Новинка · %d дня назад</item>
+    <item quantity="many">Новинка · %d дней назад</item>
+    <item quantity="other">Новинка · %d дня назад</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Заканчивается сегодня</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Заканчивается через %d день</item>
+    <item quantity="few">Заканчивается через %d дня</item>
+    <item quantity="many">Заканчивается через %d дней</item>
+    <item quantity="other">Заканчивается через %d дня</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Опции</string>
   <string name="toolbar_logo_talkback">Главная</string>
@@ -59,6 +95,7 @@
   <string name="fixed_bundle_editorial_title">От редакции</string>
   <string name="fixed_bundle_trending_title">Трендовые</string>
   <string name="fixed_bundle_highlighted">Выделенные</string>
+  <string name="home_suggested_title">Рекомендуется для вас</string>
   <string name="retry_button" comment="button_retry_title">Попробовать снова</string>
   <string name="install_waiting_installation_message">Ожидание установки</string>
   <string name="install_installing_message">Установка...</string>
@@ -140,6 +177,9 @@
   <string name="search_suggested_title">Рекомендуемые запросы</string>
   <string name="search_recent_title">Недавние запросы</string>
   <string name="search_popular_title">Популярные запросы</string>
+  <string name="search_popular_now_title">Популярно сейчас</string>
+  <string name="search_browse_title">Обзор по жанрам</string>
+  <string name="search_typing_apps_title">Игры</string>
   <string name="search_bar_label">Найти игры...</string>
   <string name="search_empty_body">К сожалению, нет результатов по запросу \"%s\".\nПопробуйте использовать другие слова!</string>
   <!-- Install -->
@@ -386,6 +426,7 @@
   <string name="tag_editorial">От редакции</string>
   <string name="tag_categories">Категории</string>
   <string name="tag_bonus">Бонус</string>
+  <string name="bonus_tag_percentage">+%1$s%% Бонус</string>
   <string name="tag_rewards">Награды</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Нравится Roblox? 🔥</string>
@@ -590,6 +631,7 @@
   <string name="search_sponsored_install">Установить</string>
   <string name="search_sponsored_suggested">Рекомендуется для вас 🔥</string>
   <string name="search_sponsored_label">Спонсируемое</string>
+  <string name="search_best_match_label">Лучшее совпадение</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Больше установленных игр означает больше способов прогрессировать."</string>
   <string name="gamegenie_companion_game_choice_title">Ваши установленные игры</string>
@@ -746,4 +788,20 @@
   <string name="play_and_earn_rewards_install_play_title">Устанавливайте игры. Играйте в любимую.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Войдите, чтобы мы знали, куда отправить ваши <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Нажмите, чтобы забрать</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Скрыто: %s игра (уже на вашем телефоне)</item>
+    <item quantity="few">Скрыто: %s игры (уже на вашем телефоне)</item>
+    <item quantity="many">Скрыто: %s игр (уже на вашем телефоне)</item>
+    <item quantity="other">Скрыто: %s игры (уже на вашем телефоне)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Показано: %s игра (уже на вашем телефоне)</item>
+    <item quantity="few">Показано: %s игры (уже на вашем телефоне)</item>
+    <item quantity="many">Показано: %s игр (уже на вашем телефоне)</item>
+    <item quantity="other">Показано: %s игры (уже на вашем телефоне)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Показать</string>
+  <string name="top_charts_installed_hide">Скрыть</string>
+  <string name="top_charts_filter_all">Все</string>
+  <string name="top_charts_all_installed_body">Всё из этого списка уже есть на вашем телефоне</string>
 </resources>

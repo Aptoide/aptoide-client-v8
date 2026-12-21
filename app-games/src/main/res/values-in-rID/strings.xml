@@ -27,6 +27,12 @@
   <string name="my_games_empty">Kami tidak menemukan satu game pun yang terpasang di perangkat Anda!</string>
   <string name="my_games_progress_message">Mengatur game-game Anda</string>
   <string name="empty_category_body">Belum ada aplikasi dalam kategori ini... Sama sekali belum!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s game</item>
+  </plurals>
+  <string name="category_sort_top">Teratas</string>
+  <string name="category_sort_new">Baru</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Dapatkan pemberitahuan!</string>
   <string name="notification_preparing_title">Mempersiapkan</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">Mengunduh %1$s%% dari %2$s</string>
   <string name="notification_waiting_for_wifi_title">Menunggu Wi-Fi</string>
   <string name="notifications_context_body">Kami akan memberi tahu Anda tentang tren terbaru di dunia game!</string>
+  <string name="home_genres_title">Jelajahi menurut genre</string>
+  <string name="home_genre_simulation">Simulasi</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Aksi</string>
+  <string name="home_genre_card_and_board">Kartu &amp; Papan</string>
+  <string name="home_genre_fantasy">Fantasi</string>
+  <string name="home_genre_strategy">Strategi</string>
+  <string name="home_genre_horror">Horor</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Kasual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Baru · hari ini</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">Baru · %d hari lalu</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Berakhir hari ini</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Berakhir dalam %d hari</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opsi</string>
   <string name="toolbar_logo_talkback">Beranda</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Sedang Tren</string>
   <string name="fixed_bundle_highlighted">Sorotan</string>
+  <string name="home_suggested_title">Disarankan untuk Anda</string>
   <string name="retry_button" comment="button_retry_title">Coba lagi</string>
   <string name="install_waiting_installation_message">Menunggu pemasangan</string>
   <string name="install_installing_message">Memasang</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">Pencarian yang Disarankan</string>
   <string name="search_recent_title">Pencarian Terakhir</string>
   <string name="search_popular_title">Pencarian Populer</string>
+  <string name="search_popular_now_title">Populer sekarang</string>
+  <string name="search_browse_title">Jelajahi menurut genre</string>
+  <string name="search_typing_apps_title">Game</string>
   <string name="search_bar_label">Cari game...</string>
   <string name="search_empty_body">Ups, tidak ditemukan hasil untuk \"%s\".\nCoba dengan kata lain!</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Kategori</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Hadiah</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Suka bermain Roblox? 🔥</string>
@@ -542,6 +574,7 @@
   <string name="search_sponsored_install">Pasang</string>
   <string name="search_sponsored_suggested">Disarankan untuk Anda 🔥</string>
   <string name="search_sponsored_label">Didukung oleh</string>
+  <string name="search_best_match_label">Paling cocok</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Semakin banyak game yang diinstal, semakin banyak cara untuk maju."</string>
   <string name="gamegenie_companion_game_choice_title">Permainan yang telah Anda instal</string>
@@ -689,4 +722,14 @@
   <string name="play_and_earn_rewards_install_play_title">Pasang Game. Mainkan favorit Anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Masuk agar kami tahu ke mana harus mengirim <1>%1$s</1> Anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketuk untuk Mengumpulkan</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Menyembunyikan %s game yang sudah ada di ponsel Anda</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Menampilkan %s game yang sudah ada di ponsel Anda</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tampilkan</string>
+  <string name="top_charts_installed_hide">Sembunyikan</string>
+  <string name="top_charts_filter_all">Semua</string>
+  <string name="top_charts_all_installed_body">Semua yang ada di daftar ini sudah ada di ponsel Anda</string>
 </resources>
