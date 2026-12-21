@@ -7,8 +7,10 @@ import java.math.RoundingMode
 /**
  * Play & Earn's money rules (AND-1011, plan section 3.4). Every number the hub shows has one
  * source and a stated fallback, so the app never advertises an amount the user does not get:
- * - units to money only through the exchange rate, rounded down; no rate, no money anywhere;
- * - the reward's value from the client config, else [REDEEM_AMOUNT]; never from the units;
+ * - units to money only through the exchange rate, rounded down; no rate, balances and progress
+ *   stay in units;
+ * - the reward's value from the client config, else [REDEEM_AMOUNT]; never from the units or the
+ *   rate, so Redeem always names it in money (AND-1022);
  * - whether a redeem is allowed from whole units, never from a written amount.
  * Amounts are dollars in every country (T17).
  */
