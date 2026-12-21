@@ -195,13 +195,7 @@ fun PaERestrictedGate(
       // AND-1000: tell the analytics, once per time the restricted screen comes up; not again
       // after a rotation (AND-1003). With its public reason and whether it is permanent
       // (AND-1008), as known when it comes up.
-      val paeAnalytics = rememberPaEAnalytics()
-      rememberShownOnce {
-        paeAnalytics.sendPaERestrictedShown(
-          reason = info?.reason?.name,
-          permanent = info?.permanent == true,
-        )
-      }
+      PaERestrictedShownEvent(info)
       PaERestrictedView(
         info = info,
         fullBleed = fullBleed,
@@ -211,5 +205,21 @@ fun PaERestrictedGate(
     }
 
     else -> Box(modifier = Modifier.fillMaxSize().background(Palette.Black)) { LoadingView() }
+  }
+}
+
+/**
+ * Tells `pae_restricted_shown` once per time a hold comes up, wherever it is drawn: the gate, and
+ * the holds the Rewards tab and the redeem draw for a restricted refusal (AND-1024). A hold is
+ * told only by this event, never by `pae_blocked_shown`, so the two never count it twice.
+ */
+@Composable
+fun PaERestrictedShownEvent(info: PaERestrictionInfo?) {
+  val paeAnalytics = rememberPaEAnalytics()
+  rememberShownOnce {
+    paeAnalytics.sendPaERestrictedShown(
+      reason = info?.reason?.name,
+      permanent = info?.permanent == true,
+    )
   }
 }

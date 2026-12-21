@@ -83,5 +83,5 @@ fun installLimitMessage(
   ?: PaEInstallLimitMessage(R.string.play_and_earn_install_limit_body)
 
 /** The install-limit snack as `pae_blocked_shown` tells it (AND-1024). */
-val installLimitBlockedShown =
+internal val installLimitBlockedShown =
   PaEBlockedShown(PaEBlockedSurface.INSTALL, PaERefusalCode.INSTALL_LIMIT, null)

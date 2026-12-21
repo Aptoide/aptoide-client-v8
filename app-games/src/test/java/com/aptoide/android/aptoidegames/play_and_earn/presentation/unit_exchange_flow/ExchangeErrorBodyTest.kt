@@ -423,6 +423,7 @@ internal class ExchangeErrorBodyTest {
     val shown = errors.map { (kind, code) -> exchangeBlockedShown(kind, code) }
 
     m Then "each is on the redeem, with the code behind it and the button it shows"
+    m And "a restricted account is not: its hold is told by pae_restricted_shown"
     val redeem = PaEBlockedSurface.REDEEM
     assertEquals(
       listOf(
@@ -434,7 +435,7 @@ internal class ExchangeErrorBodyTest {
         PaEBlockedShown(
           redeem, PaERefusalCode.REDEEM_OUTCOME_UNKNOWN, PaEBlockedAction.KEEP_EARNING
         ),
-        PaEBlockedShown(redeem, PaERefusalCode.ACCOUNT_RESTRICTED, null),
+        null,
         PaEBlockedShown(redeem, PaERefusalCode.UPDATE_REQUIRED, PaEBlockedAction.UPDATE),
         PaEBlockedShown(
           redeem, PaERefusalCode.REGION_NOT_SUPPORTED, PaEBlockedAction.KEEP_EARNING

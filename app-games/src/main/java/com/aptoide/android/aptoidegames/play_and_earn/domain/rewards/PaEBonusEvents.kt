@@ -9,6 +9,9 @@ fun interface PaEBonusEvents {
   /** @param error null when the bonus was collected; otherwise why the request failed. */
   fun bonusEnded(error: Throwable?)
 
-  /** A claim stopped on the phone by a remembered refusal: no request was sent (AND-1024). */
+  /**
+   * A claim stopped on the phone by a remembered refusal: no request was sent (AND-1024). Once
+   * per claim, so each tap on a bonus still offered is told.
+   */
   fun bonusRefusedOnPhone() = Unit
 }

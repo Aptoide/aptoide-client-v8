@@ -457,9 +457,11 @@ class PaEForegroundService : LifecycleService(), SavedStateRegistryOwner {
             if (paESessionManager.shouldStopService()) {
               Timber.d("PaEForegroundService: refused for every game, stopping tracking")
               stoppedByRefusal = true
-              // AND-1024: told with the game in front when it stopped, if any.
+              // AND-1024: told with the Play & Earn game in front when it stopped, if any;
+              // never another app, whose use is not ours to send.
               paeAnalytics.sendPaESessionRefused(
-                packageName = lastForegroundPackage,
+                packageName = lastForegroundPackage
+                  ?.takeIf { availablePaEPackages?.contains(it) == true },
                 code = paESessionRefusals.everyGameRefusal()?.code,
               )
               paESessionManager.dropSessionsKeepingRefusals()

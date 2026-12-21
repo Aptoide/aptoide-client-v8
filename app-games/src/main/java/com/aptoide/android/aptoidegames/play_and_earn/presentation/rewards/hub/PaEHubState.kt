@@ -200,5 +200,7 @@ fun paEHubBlockedShown(card: PaEHubCard): PaEBlockedShown? = when (card) {
   is PaEHubCard.BalanceRefused ->
     paEBlockedShown(PaEBlockedSurface.HUB_BALANCE, card.code, paEHubBalanceMessage(card.code))
 
-  else -> null
+  is PaEHubCard.Guest,
+  PaEHubCard.BalanceLoading,
+  is PaEHubCard.Balance -> null
 }

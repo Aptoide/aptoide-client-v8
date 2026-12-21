@@ -162,12 +162,11 @@ fun formatLimitEnd(
 /**
  * A redeem error as `pae_blocked_shown` tells it (AND-1024): its code, the error's own when it
  * carries one, else the one its kind stands for; and its button. Retry on the generic error is
- * told as Try again.
+ * told as Try again. Null for a restricted account: the hold is told by `pae_restricted_shown`.
  */
-fun exchangeBlockedShown(kind: ExchangeErrorKind, code: PaERefusalCode?) = PaEBlockedShown(
-  surface = PaEBlockedSurface.REDEEM,
-  code = code ?: kind.refusalCode,
-  action = when (kind) {
+fun exchangeBlockedShown(kind: ExchangeErrorKind, code: PaERefusalCode?): PaEBlockedShown? {
+  val action = when (kind) {
+    ExchangeErrorKind.Restricted -> return null
     ExchangeErrorKind.Generic,
     ExchangeErrorKind.Vpn -> PaEBlockedAction.TRY_AGAIN
 
@@ -176,7 +175,7 @@ fun exchangeBlockedShown(kind: ExchangeErrorKind, code: PaERefusalCode?) = PaEBl
     ExchangeErrorKind.TooManyAttempts,
     ExchangeErrorKind.BeingChecked -> PaEBlockedAction.KEEP_EARNING
 
-    ExchangeErrorKind.Restricted -> null
     ExchangeErrorKind.Refused -> exchangeRefusedMessage(code).action
-  },
-)
+  }
+  return PaEBlockedShown(PaEBlockedSurface.REDEEM, code ?: kind.refusalCode, action)
+}

@@ -20,6 +20,9 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.remembe
 /** The tracking partner's reason for an install it did not accept, as the backend sends it. */
 internal const val REASON_PRIOR_INSTALL = "prior_install"
 
+// Not a blocked view for `pae_blocked_shown` (AND-1024): the game's partner did not accept an
+// install, which `pae_rewards_state_shown` already tells with its reason.
+
 /**
  * What the Rewards tab says when the game's tracking partner did not accept the install
  * (AND-1007): another account on this phone already played the game (decision P5), or any other

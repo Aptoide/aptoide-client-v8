@@ -540,7 +540,8 @@ class PaEAnalytics @Inject constructor(
 
   /**
    * The tracking service stopped for [packageName] (AND-1024): refused with [code], or, with
-   * none, the session was lost. [packageName] is null when no game was in front.
+   * none, the session was lost. [packageName] is null when no Play & Earn game was in front.
+   * Sent once per stop: a start that a refusal still remembered stops at once is told again.
    */
   fun sendPaESessionRefused(packageName: String?, code: PaERefusalCode?) {
     genericAnalytics.logEvent(

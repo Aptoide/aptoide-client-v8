@@ -101,9 +101,8 @@ internal const val STATE_PAUSED = "paused"
 internal const val STATE_NOT_ELIGIBLE = "not_eligible"
 internal const val STATE_REFUSED = "refused"
 
+private const val REASON_OTHER = "other"
 
 /** A not-eligible install's reason as sent (AND-1024): `prior_install` or `other`. */
 internal fun paeNotEligibleReasonParam(raw: String?): String =
   if (raw?.trim()?.lowercase() == REASON_PRIOR_INSTALL) REASON_PRIOR_INSTALL else REASON_OTHER
-
-private const val REASON_OTHER = "other"
