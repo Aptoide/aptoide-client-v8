@@ -595,6 +595,38 @@
   <string name="play_and_earn_hub_how_swap">%1$s को %2$s के कोड से बदलें</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s को Robux या Free Fire कोड से बदलें</string>
   <string name="play_and_earn_hub_earn_more_title">और कमाएं</string>
+  <string name="play_and_earn_history_button">हिस्ट्री</string>
+  <string name="play_and_earn_history_title">हिस्ट्री</string>
+  <string name="play_and_earn_history_balance_money">%1$s · %2$s</string>
+  <string name="play_and_earn_history_earned_title">कमाए गए</string>
+  <string name="play_and_earn_history_redeemed_title">रिडीम किए गए</string>
+  <string name="play_and_earn_history_welcome_bonus">वेलकम बोनस</string>
+  <string name="play_and_earn_history_mission">मिशन</string>
+  <string name="play_and_earn_history_game_mission">%1$s · %2$s</string>
+  <string name="play_and_earn_history_reward_robux">Robux कोड</string>
+  <string name="play_and_earn_history_reward_free_fire">Free Fire कोड</string>
+  <string name="play_and_earn_history_reward_other">रिवॉर्ड कोड</string>
+  <string name="play_and_earn_history_status_requested">अनुरोध किया गया</string>
+  <string name="play_and_earn_history_status_sent">भेजा गया</string>
+  <string name="play_and_earn_history_status_being_checked">जांच जारी है</string>
+  <string name="play_and_earn_history_status_not_approved">स्वीकृत नहीं</string>
+  <string name="play_and_earn_history_units_returned">यूनिट्स लौटाए गए</string>
+  <plurals name="play_and_earn_history_earned_units">
+    <item quantity="one">+%1$d यूनिट</item>
+    <item quantity="other">+%1$d यूनिट्स</item>
+  </plurals>
+  <plurals name="play_and_earn_history_redeemed_units">
+    <item quantity="one">−%1$d यूनिट</item>
+    <item quantity="other">−%1$d यूनिट्स</item>
+  </plurals>
+  <plurals name="play_and_earn_history_latest">
+    <item quantity="one">आपके पिछले %1$d दिखाए जा रहे हैं.</item>
+    <item quantity="other">आपके पिछले %1$d दिखाए जा रहे हैं.</item>
+  </plurals>
+  <string name="play_and_earn_history_section_empty">अभी कुछ नहीं.</string>
+  <string name="play_and_earn_history_empty">अभी कुछ नहीं. आपके मिशन और रिडीम यहां दिखेंगे.</string>
+  <string name="play_and_earn_history_codes_by_email">कोड 24 घंटों के भीतर ईमेल से भेजे जाते हैं.</string>
+  <string name="play_and_earn_history_not_available">हिस्ट्री अभी उपलब्ध नहीं है.</string>
   <string name="play_and_earn_chip_earn">कमाएं</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d यूनिट</item>
