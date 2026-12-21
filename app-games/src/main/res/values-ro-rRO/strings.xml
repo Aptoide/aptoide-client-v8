@@ -616,6 +616,10 @@
   <string name="play_and_earn_hub_how_swap">Schimbă %1$s pe un cod de %2$s</string>
   <string name="play_and_earn_hub_how_swap_no_rate">Schimbă %1$s pe un cod Robux sau Free Fire</string>
   <string name="play_and_earn_hub_earn_more_title">Câștigă mai mult</string>
+  <string name="play_and_earn_hub_empty_title">Niciun joc momentan</string>
+  <string name="play_and_earn_hub_empty_body">Jocuri noi cu care să joci și să câștigi sunt pe drum. Revino curând.</string>
+  <string name="play_and_earn_missions_empty_title">Nicio misiune momentan</string>
+  <string name="play_and_earn_missions_empty_body">Revino curând.</string>
   <string name="play_and_earn_chip_earn">Câștigă</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d UNITATE</item>

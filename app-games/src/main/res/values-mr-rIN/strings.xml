@@ -595,6 +595,10 @@
   <string name="play_and_earn_hub_how_swap">%1$s च्या बदल्यात %2$s चा कोड मिळवा</string>
   <string name="play_and_earn_hub_how_swap_no_rate">%1$s च्या बदल्यात Robux किंवा Free Fire कोड मिळवा</string>
   <string name="play_and_earn_hub_earn_more_title">आणखी कमवा</string>
+  <string name="play_and_earn_hub_empty_title">सध्या कोणतेही गेम नाहीत</string>
+  <string name="play_and_earn_hub_empty_body">खेळण्यासाठी आणि कमावण्यासाठी नवीन गेम येत आहेत. लवकरच पुन्हा पहा.</string>
+  <string name="play_and_earn_missions_empty_title">No missions right now</string>
+  <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">कमवा</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d युनिट</item>

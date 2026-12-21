@@ -574,6 +574,10 @@
   <string name="play_and_earn_hub_how_swap">用 %1$s 兌換 %2$s 代碼</string>
   <string name="play_and_earn_hub_how_swap_no_rate">用 %1$s 兌換 Robux 或 Free Fire 代碼</string>
   <string name="play_and_earn_hub_earn_more_title">賺取更多</string>
+  <string name="play_and_earn_hub_empty_title">目前沒有遊戲</string>
+  <string name="play_and_earn_hub_empty_body">更多可玩可賺的新遊戲即將推出，請稍後再來。</string>
+  <string name="play_and_earn_missions_empty_title">目前沒有任務</string>
+  <string name="play_and_earn_missions_empty_body">請稍後再來。</string>
   <string name="play_and_earn_chip_earn">賺取</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d 單位</item>
