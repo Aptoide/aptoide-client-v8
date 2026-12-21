@@ -56,7 +56,7 @@ sealed interface PaEHubCard {
   /**
    * @param headline the balance: money, or units when there is no rate or the numbers disagree.
    * @param target what [headline] counts towards ("of $5.00", "of 500 units").
-   * @param toGo what is missing; null at or above the threshold.
+   * @param toGo the units still missing, always in units; null at or above the threshold.
    * @param firstRedeemAt the first-redeem line's time, only while that wait holds.
    * @param nextChangeAt when the card changes on its own (the wait ends): a timer redraws it.
    */
@@ -123,11 +123,8 @@ fun paEHubCard(
     progress = if (threshold > 0) (units.toFloat() / threshold).coerceIn(0f, 1f) else 1f,
     units = units,
     unitsPerMoney = unitsPerMoney(rate),
-    toGo = when {
-      enoughUnits -> null
-      money != null -> PaEValue.Money(reward.subtract(money))
-      else -> PaEValue.Units(threshold - units)
-    },
+    // In units even with a rate: the threshold is what the user plays towards (AND-1027).
+    toGo = if (enoughUnits) null else PaEValue.Units(threshold - units),
     firstRedeemAt = firstRedeemAt.takeIf { waiting },
     redeem = PaERedeemButton(
       enabled = enoughUnits && !waiting,

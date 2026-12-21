@@ -54,13 +54,13 @@ internal class PaEHubStateTest {
     m When "the card is made"
     val card = card() as PaEHubCard.Balance
 
-    m Then "it reads $3.10 of $5.00, 62%, 100 units = $1, $1.90 to go, Redeem at $5.00 disabled"
+    m Then "it reads $3.10 of $5.00, 62%, 100 units = $1, 190 units to go, Redeem at $5.00 disabled"
     assertEquals(money("3.10"), card.headline)
     assertEquals(money("5.00"), card.target)
     assertEquals(0.62f, card.progress, 0.0001f)
     assertEquals(310L, card.units)
     assertEquals(PaEUnitsPerMoney(100, "$1"), card.unitsPerMoney)
-    assertEquals(money("1.90"), card.toGo)
+    assertEquals(PaEValue.Units(190L), card.toGo)
     assertNull(card.firstRedeemAt)
     assertEquals(
       PaERedeemButton(
@@ -228,10 +228,10 @@ internal class PaEHubStateTest {
     m When "the card is made for 310 units"
     val card = card(threshold = 750L, reward = BigDecimal("7.5")) as PaEHubCard.Balance
 
-    m Then "it reads $3.10 of $7.50, $4.40 to go"
+    m Then "it reads $3.10 of $7.50, 440 units to go"
     assertEquals(money("3.10"), card.headline)
     assertEquals(PaEValue.Money(BigDecimal("7.5")), card.target)
-    assertEquals(PaEValue.Money(BigDecimal("4.40")), card.toGo)
+    assertEquals(PaEValue.Units(440L), card.toGo)
   }
 
   @Test
