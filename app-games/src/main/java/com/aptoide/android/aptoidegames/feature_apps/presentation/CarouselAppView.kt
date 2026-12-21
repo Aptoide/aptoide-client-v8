@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,8 +25,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cm.aptoide.pt.extensions.PreviewDark
-import cm.aptoide.pt.extensions.extractVideoId
-import cm.aptoide.pt.extensions.isYoutubeURL
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.previewAppsListIdleState
@@ -43,7 +40,6 @@ import com.aptoide.android.aptoidegames.home.BundleHeader
 import com.aptoide.android.aptoidegames.home.HorizontalPagerView
 import com.aptoide.android.aptoidegames.home.LoadingBundleView
 import com.aptoide.android.aptoidegames.home.getSeeMoreRouteNavigation
-import com.aptoide.android.aptoidegames.home.rememberShouldShowVideos
 import com.aptoide.android.aptoidegames.installer.presentation.AppIconWProgress
 import com.aptoide.android.aptoidegames.installer.presentation.InstallViewShort
 import com.aptoide.android.aptoidegames.installer.presentation.reportingCampaignClick
@@ -52,12 +48,12 @@ import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
-import com.aptoide.android.aptoidegames.videos.presentation.CarouselAppYoutubePlayer
 
 @Composable
 fun CarouselBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
 ) {
   val uiState = rememberBundleApps(bundle)
@@ -66,7 +62,8 @@ fun CarouselBundle(
     bundle = bundle,
     uiState = uiState,
     navigate = navigate,
-    spaceBy = spaceBy
+    spaceBy = spaceBy,
+    modifier = modifier,
   )
 }
 
@@ -75,9 +72,10 @@ private fun RealCarouselBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
 ) {
-  Column {
+  Column(modifier = modifier) {
     when (uiState) {
       is AppsListUiState.Idle -> {
         BundleHeader(
@@ -89,7 +87,6 @@ private fun RealCarouselBundle(
         )
         CarouselListView(
           appsList = uiState.apps,
-          bundleTag = bundle.tag,
           navigate = navigate
         )
         Spacer(Modifier.size(spaceBy.dp))
@@ -111,17 +108,12 @@ private fun RealCarouselBundle(
 @Composable
 private fun CarouselListView(
   appsList: List<App>,
-  bundleTag: String,
   navigate: (String) -> Unit,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
 
-  val showVideos = rememberShouldShowVideos(bundleTag)
-  HorizontalPagerView(
-    appsList = appsList,
-    scrollSpeedInSeconds = if (showVideos) 9L else DEFAULT_AUTO_SCROLL_SPEED
-  ) { modifier, page, item, isCurrentPage ->
+  HorizontalPagerView(appsList = appsList) { modifier, page, item, _ ->
     Box(
       modifier
         .width(280.dp)
@@ -129,7 +121,6 @@ private fun CarouselListView(
     ) {
       CarouselAppView(
         app = item,
-        showVideo = showVideos && isCurrentPage,
         onClick = {
           bundleAnalytics.sendAppPromoClick(
             app = item,
@@ -148,18 +139,12 @@ private fun CarouselListView(
 @Composable
 private fun CarouselAppView(
   app: App,
-  showVideo: Boolean,
   onClick: (() -> Unit)?,
 ) {
   val clickableModifier = if (onClick != null) {
     Modifier.clickable(onClick = onClick)
   } else {
     Modifier
-  }
-  val videoId = remember(app) {
-    app.videos.getOrNull(0)
-      ?.takeIf { it.isNotEmpty() && it.isYoutubeURL() }
-      ?.extractVideoId()
   }
   Column(
     modifier = Modifier
@@ -172,36 +157,13 @@ private fun CarouselAppView(
     Box(
       contentAlignment = Alignment.TopEnd
     ) {
-      if (showVideo && videoId != null) {
-        CarouselAppYoutubePlayer(
-          modifier = Modifier
-            .width(280.dp)
-            .height(157.dp),
-          videoId = videoId,
-          onErrorContent = {
-            AptoideFeatureGraphicImage(
-              modifier = Modifier
-                .width(280.dp)
-                .height(157.dp),
-              data = app.featureGraphic,
-              contentDescription = null,
-            )
-          }
-        )
-        Box(
-          modifier = Modifier
-            .matchParentSize()
-            .then(clickableModifier)
-        )
-      } else {
-        AptoideFeatureGraphicImage(
-          modifier = Modifier
-            .width(280.dp)
-            .height(136.dp),
-          data = app.featureGraphic,
-          contentDescription = null,
-        )
-      }
+      AptoideFeatureGraphicImage(
+        modifier = Modifier
+          .width(280.dp)
+          .height(136.dp),
+        data = app.featureGraphic,
+        contentDescription = null,
+      )
       if (app.isAppCoins) {
         Image(
           imageVector = getBonusIconRight(

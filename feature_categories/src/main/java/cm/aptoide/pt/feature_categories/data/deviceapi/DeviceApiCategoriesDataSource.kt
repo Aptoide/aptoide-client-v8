@@ -4,7 +4,9 @@ import cm.aptoide.pt.device_api.catalog.CatalogVariant
 import cm.aptoide.pt.device_api.error.deviceApiCall
 import cm.aptoide.pt.device_api.generated.api.CategoriesApi
 import cm.aptoide.pt.device_api.generated.model.CategoryResponse
+import cm.aptoide.pt.extensions.asWebAddress
 import cm.aptoide.pt.feature_categories.domain.Category
+import cm.aptoide.pt.feature_categories.domain.newServicesCategoryName
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -22,8 +24,8 @@ class DeviceApiCategoriesDataSource(
 
   /**
    * The categories under [parent], one of [cm.aptoide.pt.device_api.catalog.CatalogParent], in
-   * the order the service sent them. Each is named by its slug, which is what its apps are
-   * browsed by. Those known to have no apps are left out.
+   * the order the service sent them. Each is named by its parent and its slug, which is what
+   * its apps are browsed by. Those known to have no apps are left out.
    */
   suspend fun categories(parent: String): List<Category> =
     listed { it.parent == parent && it.appCount != 0 }
@@ -45,17 +47,26 @@ class DeviceApiCategoriesDataSource(
 }
 
 /**
- * A category as the device API lists it, named by its slug, which is what its apps are
- * browsed by. Null when the slug is not a plain identifier: it becomes part of urls and
- * tags.
+ * A category as the device API lists it, named by its parent and its slug (`games/sports`),
+ * which is what its apps are browsed by: one slug can be listed under both halves of the
+ * catalog, and the slug alone asks for one of them only. Without a parent of the catalog it is
+ * named by its slug. Null when the slug is not a plain identifier: it becomes part of urls
+ * and tags.
  */
 fun CategoryResponse.toCategory(): Category? {
   val slug = slug?.takeIf { SLUG.matches(it) } ?: return null
+  val parent = parent?.takeIf { SLUG.matches(it) }
+  val name = newServicesCategoryName(slug = slug, parent = parent)
   return Category(
     // The device API has no numeric ids and lists only need them to be distinct
-    id = slug.hashCode().toLong(),
-    name = slug,
+    id = name.hashCode().toLong(),
+    name = name,
     title = title?.takeIf { it.isNotBlank() } ?: slug,
+    // A one-colour shape the tile tints. Without one the tile draws its default. Only an
+    // address of the web is kept, as it goes to the image loader
+    icon = iconUrl.asWebAddress(),
+    parent = parent,
+    appCount = appCount,
   )
 }
 

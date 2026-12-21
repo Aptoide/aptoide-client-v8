@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,6 @@ import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_apps.data.App
 import cm.aptoide.pt.feature_apps.presentation.AppsListUiState
 import cm.aptoide.pt.feature_apps.presentation.previewAppsListIdleState
-import cm.aptoide.pt.feature_apps.presentation.rememberAppsByTag
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.randomBundle
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
@@ -53,19 +53,33 @@ import com.aptoide.android.aptoidegames.theme.AptoideTheme
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 
+/**
+ * A row of apps by their art, sideways.
+ *
+ * @param artLabel drawn over each app's art, after it: nothing by default.
+ * @param idleLine what each app tells under its name while it is not downloading: the rating
+ *   by default.
+ */
 @Composable
 fun CarouselLargeBundle(
   bundle: Bundle,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
+  artLabel: @Composable BoxScope.(App) -> Unit = {},
+  idleLine: (@Composable (App) -> Unit)? = null,
 ) {
-  val (uiState, _) = rememberAppsByTag(bundle.tag, bundle.timestamp)
+  // The apps the row holds, on a home of the new services, else those read by its tag
+  val uiState = rememberBundleApps(bundle)
 
   RealCarouselLargeBundle(
     bundle = bundle,
     uiState = uiState,
     navigate = navigate,
-    spaceBy = spaceBy
+    modifier = modifier,
+    spaceBy = spaceBy,
+    artLabel = artLabel,
+    idleLine = idleLine,
   )
 }
 
@@ -74,10 +88,13 @@ private fun RealCarouselLargeBundle(
   bundle: Bundle,
   uiState: AppsListUiState,
   navigate: (String) -> Unit,
-  spaceBy: Int = 0
+  modifier: Modifier = Modifier,
+  spaceBy: Int = 0,
+  artLabel: @Composable BoxScope.(App) -> Unit = {},
+  idleLine: (@Composable (App) -> Unit)? = null,
 ) {
   Box(
-    modifier = Modifier.fillMaxWidth()
+    modifier = modifier.fillMaxWidth()
   ) {
     if (!bundle.background.isNullOrEmpty()) {
       AptoideAsyncImage(
@@ -101,6 +118,8 @@ private fun RealCarouselLargeBundle(
           CarouselLargeListView(
             appsList = uiState.apps,
             navigate = navigate,
+            artLabel = artLabel,
+            idleLine = idleLine,
           )
           Spacer(Modifier.size(spaceBy.dp))
         }
@@ -123,6 +142,8 @@ private fun RealCarouselLargeBundle(
 private fun CarouselLargeListView(
   appsList: List<App>,
   navigate: (String) -> Unit,
+  artLabel: @Composable BoxScope.(App) -> Unit,
+  idleLine: (@Composable (App) -> Unit)?,
 ) {
   val analyticsContext = AnalyticsContext.current
   val bundleAnalytics = rememberBundleAnalytics()
@@ -152,6 +173,8 @@ private fun CarouselLargeListView(
               .withItemPosition(index)
           )
         },
+        artLabel = artLabel,
+        idleLine = idleLine,
       )
     }
   }
@@ -161,6 +184,8 @@ private fun CarouselLargeListView(
 private fun CarouselLargeAppView(
   app: App,
   onClick: () -> Unit,
+  artLabel: @Composable BoxScope.(App) -> Unit = {},
+  idleLine: (@Composable (App) -> Unit)? = null,
 ) {
 
   Column(
@@ -181,6 +206,7 @@ private fun CarouselLargeAppView(
         data = app.featureGraphic,
         contentDescription = null,
       )
+      artLabel(app)
       if (app.isAppCoins) {
         Image(
           imageVector = getBonusIconRight(
@@ -219,7 +245,8 @@ private fun CarouselLargeAppView(
         ProgressText(
           modifier = Modifier.wrapContentHeight(unbounded = true, align = Alignment.Top),
           app = app,
-          showVersionName = false
+          showVersionName = false,
+          idle = idleLine?.let { line -> { line(app) } },
         )
       }
       InstallViewShort(app = app, onNavigateToAppView = onClick.reportingCampaignClick(app))

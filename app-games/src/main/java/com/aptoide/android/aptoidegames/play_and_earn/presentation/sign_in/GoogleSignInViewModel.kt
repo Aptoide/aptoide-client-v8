@@ -1,10 +1,9 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in
 
+import android.app.Activity
 import android.content.Context
 import androidx.credentials.ClearCredentialStateRequest
-import androidx.credentials.Credential
 import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -30,8 +29,8 @@ import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.common.Scopes
 import com.google.android.gms.common.api.Scope
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -42,16 +41,16 @@ import java.util.Base64
 import javax.inject.Inject
 
 /**
- * @param pickCredential shows Google's account picker and gives the chosen credential. A
- * parameter so tests can stand in for the picker (AND-1003): its request cannot be built on the
- * JVM.
+ * @param pickCredential shows Google's account picker and gives the chosen account. A parameter
+ * so tests can stand in for the picker (AND-1003): neither its request nor a Google credential
+ * can be built on the JVM.
  * @param signInResult tells how each attempt ended, once (AND-1003); a parameter as in
  * ExchangeByEmailViewModel, so tests can keep the results.
  */
 @HiltViewModel
 class GoogleSignInViewModel internal constructor(
   private val credentialManager: CredentialManager,
-  private val pickCredential: suspend (activityContext: Context) -> Credential,
+  private val pickCredential: suspend (activityContext: Context) -> PickedGoogleAccount,
   private val userAuthRepository: WalletAuthRepository,
   private val userAccountPreferencesRepository: UserAccountPreferencesRepository,
   private val exceptionHandler: ExceptionHandler,
@@ -84,6 +83,7 @@ class GoogleSignInViewModel internal constructor(
     pickCredential = { context ->
       credentialManager.getCredential(context = context, request = googleSignInRequest())
         .credential
+        .toPickedGoogleAccount()
     },
     userAuthRepository = userAuthRepository,
     userAccountPreferencesRepository = userAccountPreferencesRepository,
@@ -98,7 +98,7 @@ class GoogleSignInViewModel internal constructor(
     signInResult = paeAnalytics::sendPaESignInResult,
   )
 
-  private var googleIdTokenCredential: GoogleIdTokenCredential? = null
+  private var pickedAccount: PickedGoogleAccount? = null
 
   // AND-1003: each attempt tells exactly one `pae_signin_result`, with where it started.
   private val attempts = PaESignInAttempts(signInResult)
@@ -112,44 +112,47 @@ class GoogleSignInViewModel internal constructor(
       viewModelState.value
     )
 
+  // True while Google's account picker is opening or shown: a second tap starts nothing.
+  private var picking = false
+
   fun signIn(activityContext: Context, source: PaESignInSource) {
+    if (picking) return
+    picking = true
     attempts.start(source)
     launchAuthentication(activityContext)
   }
 
   private fun launchAuthentication(activityContext: Context) {
     viewModelScope.launch {
-      runCatchingAndRecord(exceptionHandler) {
-        handleAuthentication(pickCredential(activityContext))
-      }.onFailure { e ->
+      try {
+        pickedAccount = pickCredential(activityContext)
+        handleAuthorization()
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
         Timber.e("Couldn't retrieve user's credentials: ${e.message}")
-        tellEnded(credentialFailure(e))
-        viewModelState.emit(GoogleSignInUiState.Error())
+        val outcome = credentialFailure(e)
+        tellEnded(outcome)
+        // AND-1009: closing the picker or having no Google account is the user's choice or
+        // phone, not a fault of the app: only the unexpected failures are recorded.
+        if (outcome.reason == PaESignInReason.CREDENTIAL) exceptionHandler.recordException(e)
+        // A closed picker leaves the screen as it was (P8): no error, the user may tap again.
+        viewModelState.emit(
+          if (outcome.result == PaESignInResult.CANCELLED) {
+            GoogleSignInUiState.Idle
+          } else {
+            GoogleSignInUiState.Error(outcome.reason)
+          }
+        )
+      } finally {
+        picking = false
       }
     }
   }
 
-  private fun handleAuthentication(credential: Credential) {
-    if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-      googleIdTokenCredential = GoogleIdTokenCredential.Companion.createFrom(credential.data)
-
-      handleAuthorization()
-    } else {
-      Timber.w("Credential is not of type Google ID!")
-      tellEnded(failed(PaESignInReason.CREDENTIAL))
-    }
-  }
-
   private fun handleAuthorization() {
-    val requestedScopes: List<Scope> = listOf(Scope(Scopes.EMAIL))
-
-    val authorizationRequest = AuthorizationRequest.builder()
-      .setRequestedScopes(requestedScopes)
-      .requestOfflineAccess(BuildConfig.GOOGLE_AUTH_CLIENT_ID)
-      .build()
-
     viewModelScope.launch {
-      viewModelState.emit(GoogleSignInUiState.HandleAuthorization(authorizationRequest))
+      viewModelState.emit(GoogleSignInUiState.HandleAuthorization)
     }
   }
 
@@ -166,17 +169,20 @@ class GoogleSignInViewModel internal constructor(
           forgetPendingInstalls()
           // AND-961: and its day's integrity token: the new account asks for its own.
           integrityDays.clear()
-          // AND-953: so does a refused sign-in bonus; the new account is offered it again.
-          signInRewardRepository.forgetRefusal()
-          googleIdTokenCredential?.let {
+          // AND-953: so does its sign-in bonus, refused or collected (AND-1009); the new
+          // account's is loaded.
+          signInRewardRepository.accountChanged()
+          pickedAccount?.let {
             userAccountPreferencesRepository.setUserInfo(
               UserInfo(
                 name = it.displayName,
                 email = result.getOrNull()?.email,
-                profilePicture = it.profilePictureUri?.toString()
+                profilePicture = it.profilePictureUri,
               )
             )
           }
+          // Kept no longer than needed: the next sign-in picks its own.
+          pickedAccount = null
           // AND-951: and the restriction, once the new wallet is in place: the next screen asks
           // about the new account, not the last one.
           accountRestriction.forget()
@@ -184,12 +190,13 @@ class GoogleSignInViewModel internal constructor(
           tellEnded(outcome = null)
           viewModelState.emit(GoogleSignInUiState.Success)
         } else {
-          tellEnded(backendFailure(result.exceptionOrNull()))
-          viewModelState.emit(GoogleSignInUiState.Error(result.exceptionOrNull()))
+          val outcome = backendFailure(result.exceptionOrNull())
+          tellEnded(outcome)
+          viewModelState.emit(GoogleSignInUiState.Error(outcome.reason))
         }
       } ?: run {
         tellEnded(failed(PaESignInReason.AUTHORIZATION))
-        viewModelState.emit(GoogleSignInUiState.Error())
+        viewModelState.emit(GoogleSignInUiState.Error(PaESignInReason.AUTHORIZATION))
       }
     }
   }
@@ -197,21 +204,45 @@ class GoogleSignInViewModel internal constructor(
   fun handleAuthError() {
     tellEnded(failed(PaESignInReason.AUTHORIZATION))
     viewModelScope.launch {
-      viewModelState.emit(GoogleSignInUiState.Error())
+      viewModelState.emit(GoogleSignInUiState.Error(PaESignInReason.AUTHORIZATION))
     }
   }
 
   /**
-   * The user closed Google's consent screen (AND-1003). Only told to the analytics: what the
-   * screen shows then is unchanged here (C5 handles a cancelled sign-in).
+   * Google's consent screen answered (AND-1009). Only [Activity.RESULT_CANCELED] is the user
+   * closing it; any other code, or a result that cannot be read, is an error shown as one. Before,
+   * a closed consent left the screen waiting for ever.
    */
-  fun handleAuthDeclined() {
+  fun handleConsentResult(resultCode: Int, readResult: () -> AuthorizationResult) {
+    when (resultCode) {
+      Activity.RESULT_OK -> {
+        val authResult = try {
+          readResult()
+        } catch (e: Exception) {
+          Timber.w(e, "Couldn't read the authorization result")
+          handleAuthError()
+          return
+        }
+        handleAuthorizationResult(authResult)
+      }
+
+      Activity.RESULT_CANCELED -> onAuthorizationCancelled()
+      else -> handleAuthError()
+    }
+  }
+
+  /** The user closed Google's consent screen: back to the sign-in screen, no error (P8). */
+  fun onAuthorizationCancelled() {
     tellEnded(cancelled(PaESignInReason.CONSENT))
+    viewModelScope.launch {
+      viewModelState.emit(GoogleSignInUiState.Idle)
+    }
   }
 
   /** Tells how the attempt in progress ended, once; [outcome] null for a success. */
   private fun tellEnded(outcome: PaESignInOutcome?) = attempts.end(outcome)
 
+  /** Back to the start, for a screen whose Try again offers its choices again. */
   fun reset() {
     viewModelScope.launch {
       viewModelState.emit(GoogleSignInUiState.Idle)
@@ -219,6 +250,7 @@ class GoogleSignInViewModel internal constructor(
   }
 
   fun signOut() {
+    pickedAccount = null
     // AND-950: refusals belong to the account signing out.
     paESessionRefusals.clear()
     viewModelScope.launch {
@@ -228,8 +260,6 @@ class GoogleSignInViewModel internal constructor(
       forgetPendingInstalls()
       // AND-961: and its day's integrity token.
       integrityDays.clear()
-      // AND-953: and its refused sign-in bonus.
-      signInRewardRepository.forgetRefusal()
       runCatchingAndRecord(exceptionHandler) {
         val clearRequest = ClearCredentialStateRequest()
         credentialManager.clearCredentialState(clearRequest)
@@ -241,6 +271,9 @@ class GoogleSignInViewModel internal constructor(
       // AND-951: so does its restriction; forgotten only once the wallet is cleared, so a screen
       // asking meanwhile cannot get the last account's answer counted for nobody.
       accountRestriction.forget()
+      // AND-953: and its sign-in bonus, refused or collected (AND-1009); reloaded once the
+      // wallet is cleared, so it is not fetched for the account signing out.
+      signInRewardRepository.accountChanged()
     }
   }
 
@@ -255,6 +288,15 @@ class GoogleSignInViewModel internal constructor(
   }
 
 }
+
+/**
+ * Google's authorization of the e-mail scope, with offline access for our backend. Built where it
+ * is used (AND-1009): it cannot be built on the JVM, so the state does not carry it.
+ */
+internal fun googleAuthorizationRequest(): AuthorizationRequest = AuthorizationRequest.builder()
+  .setRequestedScopes(listOf(Scope(Scopes.EMAIL)))
+  .requestOfflineAccess(BuildConfig.GOOGLE_AUTH_CLIENT_ID)
+  .build()
 
 /** The "Sign in with Google" request, with a new nonce each time. */
 private fun googleSignInRequest(): GetCredentialRequest {
@@ -275,9 +317,9 @@ private fun generateSecureRandomNonce(byteLength: Int = 32): String {
 sealed interface GoogleSignInUiState {
 
   object Idle : GoogleSignInUiState
-  data class HandleAuthorization(val authorizationRequest: AuthorizationRequest) :
-    GoogleSignInUiState
+  /** Waiting for Google's consent, then for our backend. */
+  object HandleAuthorization : GoogleSignInUiState
 
   object Success : GoogleSignInUiState
-  data class Error(val e: Throwable? = null) : GoogleSignInUiState
+  data class Error(val reason: PaESignInReason) : GoogleSignInUiState
 }

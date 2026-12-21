@@ -48,6 +48,7 @@ import com.aptoide.android.aptoidegames.paging.asksForMore
 import com.aptoide.android.aptoidegames.paging.moreRow
 import com.aptoide.android.aptoidegames.paging.moreRowItem
 import com.aptoide.android.aptoidegames.paging.rememberNearsItsEnd
+import com.aptoide.android.aptoidegames.percentEncoded
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
@@ -87,11 +88,13 @@ fun seeMoreEditorialScreen() = ScreenData.withAnalytics(
   )
 }
 
+// The title is written by a person, in the backoffice: it travels encoded, so that a "/" or
+// a "?" in it stays part of the title
 fun buildSeeMoreEditorialsRoute(
   title: String,
   bundleTag: String,
   subtype: String?
-) = "seeMoreEditorials/$title/$bundleTag?subtype=$subtype"
+) = "seeMoreEditorials/${title.percentEncoded()}/${bundleTag.percentEncoded()}?subtype=$subtype"
 
 @Composable
 fun SeeMoreEditorialsScreen(

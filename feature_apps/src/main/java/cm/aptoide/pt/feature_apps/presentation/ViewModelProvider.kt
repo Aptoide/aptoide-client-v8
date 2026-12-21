@@ -144,13 +144,17 @@ fun categoryApps(
 /**
  * The apps of a category for a screen that reads on as it is scrolled: [categoryApps], with
  * the way to ask for the apps after the ones shown.
+ *
+ * @param sort the order to read them in, named the v7 way (`latest`, `alpha`): null for the
+ *   category's own order, read with the request and kept under the key it always had.
  */
 @Composable
 fun pagedCategoryApps(
   categoryName: String,
   salt: String? = null,
+  sort: String? = null,
 ): PagedAppsList {
-  val vm = categoryAppsViewModel(categoryName, salt)
+  val vm = categoryAppsViewModel(categoryName, salt, sort)
   val uiState by vm.uiState.collectAsState()
 
   return PagedAppsList(uiState = uiState, reload = vm::reload, loadMore = vm::loadMore)
@@ -163,20 +167,33 @@ class PagedAppsList(
   val loadMore: () -> Unit,
 )
 
+/**
+ * What a screen keeps the list of a category under: with no [sort], the key it always had, so
+ * that a list with no order picked is the one of today.
+ */
+internal fun categoryAppsKey(categoryName: String, salt: String?, sort: String?): String =
+  when (sort) {
+    null -> "categoryApps/$categoryName/$salt"
+    else -> "categoryApps/$categoryName/$salt/sort=$sort"
+  }
+
 @Composable
 private fun categoryAppsViewModel(
   categoryName: String,
   salt: String?,
+  sort: String? = null,
 ): AppsListViewModel {
   val injectionsProvider = hiltViewModel<InjectionsProvider>()
   return viewModel(
-    key = "categoryApps/$categoryName/$salt",
+    key = categoryAppsKey(categoryName = categoryName, salt = salt, sort = sort),
     factory = object : ViewModelProvider.Factory {
       override fun <T : ViewModel> create(modelClass: Class<T>): T {
         @Suppress("UNCHECKED_CAST")
         return AppsListViewModel(
           source = categoryName,
-          appsListUseCase = injectionsProvider.categoryAppsUseCase,
+          appsListUseCase = injectionsProvider.categoryAppsUseCase.let { useCase ->
+            sort?.let(useCase::sortedBy) ?: useCase
+          },
         ) as T
       }
     }

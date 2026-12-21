@@ -368,4 +368,98 @@ internal class PaERefusalsTest {
     assertNull(refusal)
   }
 
+  // AND-1008 (backend B1): with RISK_EXPOSE_RESTRICTION_REASON on, the account refusal says
+  // why and until when.
+  @Test
+  fun `Reads the reason and end of an account restriction`() = scenario {
+    m Given "an account refusal with its public reason, end and permanent flag"
+    val error = httpError(
+      403,
+      """{"detail":{"code":"ACCOUNT_RESTRICTED","message":"No","reason":"country_changes",""" +
+        """"ends_at":"2026-11-27T14:05:00Z","permanent":false}}"""
+    )
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "the restriction comes with the code, and no redeem reason is read from it"
+    assertEquals(
+      PaERefusal(
+        code = PaERefusalCode.ACCOUNT_RESTRICTED,
+        restriction = PaERestrictionInfo(
+          reason = PaERestrictionReason.COUNTRY_CHANGES,
+          endsAt = Instant.parse("2026-11-27T14:05:00Z"),
+          permanent = false,
+        ),
+      ),
+      refusal
+    )
+  }
+
+  @Test
+  fun `An account refusal without the details has no restriction info`() = scenario {
+    m Given "an account refusal from a backend with the switch off"
+    val error = httpError(403, """{"detail":{"code":"ACCOUNT_RESTRICTED","message":"No"}}""")
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "it is the refusal, with nothing known about the restriction"
+    assertEquals(PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED), refusal)
+  }
+
+  @Test
+  fun `An account refusal with an unknown reason keeps its end`() = scenario {
+    m Given "an account refusal whose reason this app does not know"
+    val error = httpError(
+      403,
+      """{"detail":{"code":"ACCOUNT_RESTRICTED","reason":"rule_42",""" +
+        """"ends_at":"2026-11-27T14:05:00Z","permanent":false}}"""
+    )
+
+    m When "it is parsed"
+    val restriction = PaERefusals.from(error)?.restriction
+
+    m Then "the reason is not known, the end still is"
+    assertEquals(
+      PaERestrictionInfo(null, Instant.parse("2026-11-27T14:05:00Z"), permanent = false),
+      restriction
+    )
+  }
+
+  @Test
+  fun `A permanent account restriction has no end`() = scenario {
+    m Given "a permanent account refusal that still carries an end"
+    val error = httpError(
+      403,
+      """{"detail":{"code":"ACCOUNT_RESTRICTED","reason":"manual",""" +
+        """"ends_at":"2026-11-27T14:05:00Z","permanent":true}}"""
+    )
+
+    m When "it is parsed"
+    val restriction = PaERefusals.from(error)?.restriction
+
+    m Then "it is permanent, and the end is ignored"
+    assertEquals(
+      PaERestrictionInfo(PaERestrictionReason.MANUAL, endsAt = null, permanent = true),
+      restriction
+    )
+  }
+
+  @Test
+  fun `Another code never carries a restriction`() = scenario {
+    m Given "a redeem limit whose detail happens to carry ends_at and permanent"
+    val error = httpError(
+      429,
+      """{"detail":{"code":"REDEEM_LIMIT","reason":"FIRST_REDEEM_WAIT",""" +
+        """"ends_at":"2026-11-27T14:05:00Z","permanent":true}}"""
+    )
+
+    m When "it is parsed"
+    val refusal = PaERefusals.from(error)
+
+    m Then "it is the first-redeem wait, with no restriction"
+    assertEquals(PaERefusalReason.FIRST_REDEEM_WAIT, refusal?.reason)
+    assertNull(refusal?.restriction)
+  }
 }

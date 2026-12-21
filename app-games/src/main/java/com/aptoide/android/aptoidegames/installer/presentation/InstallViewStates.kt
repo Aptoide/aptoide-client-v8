@@ -57,6 +57,13 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.h
 
 const val MAX_APP_SIZE_METERED_DOWNLOAD = 500
 
+/**
+ * Whether an install asks before it downloads: on a [metered] network, when the user chose
+ * to download over Wi-Fi only or the app ([appSize], in bytes) is over the limit.
+ */
+internal fun asksBeforeMeteredDownload(metered: Boolean, wifiOnly: Boolean, appSize: Long) =
+  metered && (wifiOnly || appSize.toMb() > MAX_APP_SIZE_METERED_DOWNLOAD)
+
 data class InstallViewState(
   val uiState: DownloadUiState?,
   val contentDescription: String,
@@ -543,8 +550,11 @@ private fun installWithRealChecks(app: App): ConstraintsResolver {
       showOutOfSpace(Unit)
     } else {
       if (
-        context.isActiveNetworkMetered &&
-        (downloadOnlyOverWifi || app.appSize.toMb() > MAX_APP_SIZE_METERED_DOWNLOAD)
+        asksBeforeMeteredDownload(
+          metered = context.isActiveNetworkMetered,
+          wifiOnly = downloadOnlyOverWifi,
+          appSize = app.appSize
+        )
       ) {
         showWifiPromptDialog(resolve)
       } else if (downloadOnlyOverWifi) {

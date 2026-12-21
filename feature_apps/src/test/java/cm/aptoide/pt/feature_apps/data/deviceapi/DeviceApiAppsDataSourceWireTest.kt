@@ -347,6 +347,7 @@ internal class DeviceApiAppsDataSourceWireTest {
       .create(AppsApi::class.java),
     variant = variant,
     storeName = "a-store",
+    campaignRepository = null,
     deviceProfile = {
       DeviceProfile(
         sdk = 34,

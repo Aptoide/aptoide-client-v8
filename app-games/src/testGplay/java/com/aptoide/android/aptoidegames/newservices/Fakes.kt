@@ -95,6 +95,7 @@ internal class FakeDeviceApi(
     api = this,
     variant = CatalogVariant.GoogleCertified,
     storeName = "a-store",
+    campaignRepository = null,
     deviceProfile = {
       DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
     },

@@ -25,6 +25,7 @@ fun SignInRewardCard(
   val viewModel = hiltViewModel<SignInRewardViewModel>()
   val paeAnalytics = rememberPaEAnalytics()
   val rewardState by viewModel.rewardState.collectAsState()
+  val claiming by viewModel.claiming.collectAsState()
   val userInfo = rememberUserInfo()
   var awaitingSignIn by rememberSaveable { mutableStateOf(false) }
 
@@ -66,6 +67,8 @@ fun SignInRewardCard(
   ClaimableRewardCard(
     rewardType = rewardType,
     formattedAmount = unclaimed.reward.rewardAmount,
+    // AND-1009: a claim on its way shows progress, and a second tap does nothing.
+    collecting = claiming,
     // Signed in: claim directly. Signed out: sign in first, then auto-claim on return (above).
     onCollectClick = {
       paeAnalytics.sendPaERewardCardCollectClick(

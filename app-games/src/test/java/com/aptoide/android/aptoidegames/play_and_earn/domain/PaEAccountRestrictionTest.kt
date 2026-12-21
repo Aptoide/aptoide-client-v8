@@ -2,7 +2,10 @@ package com.aptoide.android.aptoidegames.play_and_earn.domain
 
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionInfo
+import cm.aptoide.pt.aptoide_network.play_and_earn.PaERestrictionReason
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatus
+import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEAccountStatusRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEAccountRestriction.Companion.REFRESH_INTERVAL_MS
@@ -17,13 +20,18 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import java.time.Duration
+import java.time.Instant
 
 // AND-951: one in-memory answer to "is this account restricted?", for every Play & Earn screen.
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -33,14 +41,21 @@ internal class PaEAccountRestrictionTest {
     var calls = 0
     var answer = PaEAccountStatus.NOT_RESTRICTED
 
+    // What a restricted answer says of the restriction (AND-1008): null with the switch off.
+    var info: PaERestrictionInfo? = null
+
     // Answers waiting to be given, in call order; each one ignores cancellation, like an answer
     // that is already on its way back when its caller gives up on it.
     val pending = ArrayDeque<CompletableDeferred<PaEAccountStatus>>()
 
-    override suspend fun getStatus(): PaEAccountStatus {
+    override suspend fun getStatus(): PaEAccountStatusAnswer {
       calls++
-      val next = pending.removeFirstOrNull() ?: return answer
-      return withContext(NonCancellable) { next.await() }
+      val next = pending.removeFirstOrNull()
+      val status = next?.let { withContext(NonCancellable) { it.await() } } ?: answer
+      return PaEAccountStatusAnswer(
+        status = status,
+        restriction = info.takeIf { status == PaEAccountStatus.RESTRICTED },
+      )
     }
 
     fun holdNextAnswer() = CompletableDeferred<PaEAccountStatus>().also { pending += it }
@@ -416,13 +431,258 @@ internal class PaEAccountRestrictionTest {
     assertEquals(UNKNOWN, restriction.state.value)
   }
 
+  // AND-1008, found on the device: the restricted screen rechecks every minute, and reading the
+  // stored wallet takes a few milliseconds. The minute counts from when the screen asked, so
+  // the next tick is not skipped (it was: a lifted ban took two minutes to show).
+  @Test
+  fun `A refresh a minute after the last one asks, however long the wallet read took`() =
+    coScenario { scope ->
+      m Given "a restricted account asked once, the wallet read taking 5 ms"
+      accountStatus.answer = PaEAccountStatus.RESTRICTED
+      signedIn = { now += 5; true }
+      val restriction = scope.restriction()
+      restriction.refresh()
+
+      m When "support lifts the ban and the screen's next tick comes exactly a minute later"
+      accountStatus.answer = PaEAccountStatus.NOT_RESTRICTED
+      now = REFRESH_INTERVAL_MS
+      restriction.refresh()
+
+      m Then "the backend is asked again and the account is open"
+      assertEquals(2, accountStatus.calls)
+      assertEquals(NOT_RESTRICTED, restriction.state.value)
+    }
+
+  // --- AND-1008: why the account is on hold and until when (backend B1).
+
+  @Test
+  fun `A restricted answer tells why and until when`() = coScenario { scope ->
+    m Given "the backend says the account is restricted for country changes for a day"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false)
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens"
+    restriction.refresh()
+
+    m Then "the restriction's reason and end are known"
+    assertEquals(RESTRICTED, restriction.state.value)
+    assertEquals(
+      PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false),
+      restriction.info.value
+    )
+  }
+
+  @Test
+  fun `A restricted answer without details tells nothing more`() = coScenario { scope ->
+    m Given "the backend, with the switch off, only says the account is restricted"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens"
+    restriction.refresh()
+
+    m Then "the account is restricted, with nothing known of why: the generic sentence"
+    assertEquals(RESTRICTED, restriction.state.value)
+    assertNull(restriction.info.value)
+  }
+
+  @Test
+  fun `A permanent restriction is kept as permanent`() = coScenario { scope ->
+    m Given "the backend says the account is restricted for good"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(MANUAL, endsAt = null, permanent = true)
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens and a long time passes"
+    restriction.refresh()
+    scope.advanceTimeBy(ONE_DAY.toMillis() * 400)
+
+    m Then "it is permanent, and nothing was asked again on its own"
+    assertEquals(PaERestrictionInfo(MANUAL, null, true), restriction.info.value)
+    assertEquals(1, accountStatus.calls)
+  }
+
+  @Test
+  fun `A refusal tells why and until when`() = coScenario { scope ->
+    m Given "a signed-in account, and a backend that has not answered the next status call yet"
+    val pendingAnswer = accountStatus.holdNextAnswer()
+    val restriction = scope.restriction()
+
+    m When "a call is refused for the account, with its reason and end"
+    refusals.emit(
+      PaERefusal(
+        code = PaERefusalCode.ACCOUNT_RESTRICTED,
+        restriction = PaERestrictionInfo(MULTIPLE_DEVICES, START.plus(ONE_DAY), false),
+      )
+    )
+
+    m Then "the hold shows the refusal's reason and end until the backend answers"
+    assertEquals(RESTRICTED, restriction.state.value)
+    assertEquals(
+      PaERestrictionInfo(MULTIPLE_DEVICES, START.plus(ONE_DAY), false),
+      restriction.info.value
+    )
+
+    m And "once the backend answers, its word is the one kept: the status is the authority"
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
+    pendingAnswer.complete(PaEAccountStatus.RESTRICTED)
+    assertEquals(PaERestrictionInfo(MANUAL, null, true), restriction.info.value)
+  }
+
+  @Test
+  fun `An end too far away to wait for is no crash`() = coScenario { scope ->
+    m Given "a restriction whose end is the largest time the backend could write"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info =
+      PaERestrictionInfo(MANUAL, Instant.parse("+999999999-12-31T23:59:59Z"), false)
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens"
+    restriction.refresh()
+
+    m Then "the account is restricted with that end, and nothing crashed"
+    assertEquals(RESTRICTED, restriction.state.value)
+    assertEquals(accountStatus.info, restriction.info.value)
+  }
+
+  @Test
+  fun `A refusal without details keeps what is known`() = coScenario { scope ->
+    m Given "a restriction known with its reason"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "a call is refused for the account without details, and the next status is held"
+    accountStatus.holdNextAnswer()
+    refusals.emit(PaERefusal(PaERefusalCode.ACCOUNT_RESTRICTED))
+
+    m Then "the reason already known stays"
+    assertEquals(PaERestrictionInfo(MANUAL, null, true), restriction.info.value)
+  }
+
+  @Test
+  fun `Lifting a restriction forgets why`() = coScenario { scope ->
+    m Given "a restriction known with its reason"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "support lifts it and the backend is asked a minute later"
+    accountStatus.answer = PaEAccountStatus.NOT_RESTRICTED
+    now += REFRESH_INTERVAL_MS
+    restriction.refresh()
+
+    m Then "nothing is known of a restriction any more"
+    assertEquals(NOT_RESTRICTED, restriction.state.value)
+    assertNull(restriction.info.value)
+  }
+
+  @Test
+  fun `A call that cannot tell keeps why`() = coScenario { scope ->
+    m Given "a restriction known with its reason"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the next status call a minute later cannot tell"
+    accountStatus.answer = PaEAccountStatus.UNKNOWN
+    now += REFRESH_INTERVAL_MS
+    restriction.refresh()
+
+    m Then "the reason stays"
+    assertEquals(PaERestrictionInfo(MANUAL, null, true), restriction.info.value)
+  }
+
+  @Test
+  fun `An account change forgets why`() = coScenario { scope ->
+    m Given "a restriction known with its reason"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(MANUAL, null, true)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the user signs out or another account signs in"
+    restriction.forget()
+
+    m Then "nothing is known of the next account's restriction"
+    assertNull(restriction.info.value)
+  }
+
+  @Test
+  fun `The restriction lifts at its end without a resume`() = coScenario { scope ->
+    m Given "an account restricted for one day, and no screen asking again"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the backend lifts it at its end, and the day (and a second's margin) passes"
+    accountStatus.answer = PaEAccountStatus.NOT_RESTRICTED
+    val askAt = ONE_DAY.toMillis() + PaEAccountRestriction.END_MARGIN_MS
+    scope.advanceTimeBy(askAt - 1)
+    val beforeEnd = restriction.state.value
+    scope.advanceTimeBy(1)
+    scope.runCurrent()
+
+    m Then "the backend was asked just after the end, once, and the account is open again"
+    assertEquals(RESTRICTED, beforeEnd)
+    assertEquals(2, accountStatus.calls)
+    assertEquals(NOT_RESTRICTED, restriction.state.value)
+    assertNull(restriction.info.value)
+  }
+
+  @Test
+  fun `An end already past asks nothing more`() = coScenario { scope ->
+    m Given "a restriction whose end is already past (a phone clock ahead, the cache)"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(COUNTRY_CHANGES, START.minusSeconds(5), false)
+    val restriction = scope.restriction()
+
+    m When "a Play & Earn screen opens and time passes"
+    restriction.refresh()
+    scope.advanceTimeBy(ONE_DAY.toMillis())
+
+    m Then "the backend is not asked in a loop: the screens' own recheck takes over"
+    assertEquals(1, accountStatus.calls)
+  }
+
+  @Test
+  fun `An account change stops the end timer`() = coScenario { scope ->
+    m Given "an account restricted for one day"
+    accountStatus.answer = PaEAccountStatus.RESTRICTED
+    accountStatus.info = PaERestrictionInfo(COUNTRY_CHANGES, START.plus(ONE_DAY), false)
+    val restriction = scope.restriction()
+    restriction.refresh()
+
+    m When "the user signs out and the day passes"
+    signedIn = { false }
+    restriction.forget()
+    scope.advanceTimeBy(ONE_DAY.toMillis() + PaEAccountRestriction.END_MARGIN_MS + 1)
+
+    m Then "nothing was asked for the last account"
+    assertEquals(1, accountStatus.calls)
+  }
+
   private fun TestScope.restriction() = PaEAccountRestriction(
     accountStatus = accountStatus,
     isSignedIn = { signedIn() },
     refusals = refusals,
     nowMillis = { now },
+    wallNow = { START + Duration.ofMillis(testScheduler.currentTime) },
     scope = CoroutineScope(
       backgroundScope.coroutineContext + UnconfinedTestDispatcher(testScheduler)
     ),
   )
+
+  companion object {
+    private val START: Instant = Instant.parse("2026-12-20T10:00:00Z")
+    private val ONE_DAY: Duration = Duration.ofDays(1)
+    private val COUNTRY_CHANGES = PaERestrictionReason.COUNTRY_CHANGES
+    private val MULTIPLE_DEVICES = PaERestrictionReason.MULTIPLE_DEVICES
+    private val MANUAL = PaERestrictionReason.MANUAL
+  }
 }

@@ -27,6 +27,12 @@
   <string name="my_games_empty">Tiada permainan yang dipasang pada peranti anda!</string>
   <string name="my_games_progress_message">Menyusun permainan anda</string>
   <string name="empty_category_body">Belum ada aplikasi dalam kategori ini!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s permainan</item>
+  </plurals>
+  <string name="category_sort_top">Teratas</string>
+  <string name="category_sort_new">Baharu</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Dapatkan makluman!</string>
   <string name="notification_preparing_title">Menyediakan</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">Memuat turun %1$s%% daripada %2$s</string>
   <string name="notification_waiting_for_wifi_title">Menunggu Wi-Fi</string>
   <string name="notifications_context_body">Kami akan maklumkan anda dengan perkembangan terkini dunia permainan!</string>
+  <string name="home_genres_title">Layari mengikut genre</string>
+  <string name="home_genre_simulation">Simulasi</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Aksi</string>
+  <string name="home_genre_card_and_board">Kad &amp; Papan</string>
+  <string name="home_genre_fantasy">Fantasi</string>
+  <string name="home_genre_strategy">Strategi</string>
+  <string name="home_genre_horror">Seram</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Kasual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Baharu · hari ini</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">Baharu · %d hari lalu</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Berakhir hari ini</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Berakhir dalam %d hari</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Pilihan</string>
   <string name="toolbar_logo_talkback">Laman utama</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Hangat</string>
   <string name="fixed_bundle_highlighted">Diserlah</string>
+  <string name="home_suggested_title">Dicadangkan untuk anda</string>
   <string name="retry_button" comment="button_retry_title">Cuba lagi</string>
   <string name="install_waiting_installation_message">Tunggu pemasangan</string>
   <string name="install_installing_message">Memasang</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">Cadangan Carian</string>
   <string name="search_recent_title">Carian Terkini</string>
   <string name="search_popular_title">Carian Popular</string>
+  <string name="search_popular_now_title">Popular sekarang</string>
+  <string name="search_browse_title">Layari mengikut genre</string>
+  <string name="search_typing_apps_title">Permainan</string>
   <string name="search_bar_label">Cari permainan...</string>
   <string name="search_empty_body">Oops, tak ada hasil carian untuk \"%s\".\nCari guna kata kunci lain!</string>
   <!-- Install -->
@@ -351,6 +382,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Kategori</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Ganjaran</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -380,6 +412,12 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="new_badge">Baharu</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">Tiada akaun Google ditemui pada telefon ini.</string>
+  <string name="play_and_earn_sign_in_error_generic">Tidak dapat log masuk.</string>
+  <string name="play_and_earn_sign_in_error_connection">Tidak dapat log masuk. Semak sambungan anda.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonus alu-aluan sudah dikutip.</string>
+  <string name="play_and_earn_bonus_not_available">Bonus tidak tersedia buat masa ini. Cuba lagi nanti.</string>
+  <string name="play_and_earn_bonus_failed">Tidak dapat mengutip bonus. Semak sambungan anda.</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
@@ -406,6 +444,13 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_blocked_update_button">Kemas kini sekarang</string>
   <string name="play_and_earn_hold_title">Ganjaran anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akaun anda telah dihadkan oleh semakan keselamatan kami.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Lebih daripada satu akaun dikesan pada telefon ini. Play &amp; Earn membenarkan satu akaun bagi setiap telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Akaun ini telah digunakan pada terlalu banyak telefon.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Akaun ini telah digunakan dari beberapa negara dalam masa yang singkat.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Sambungan yang menyembunyikan lokasi anda telah dikesan.</string>
+  <string name="play_and_earn_hold_reason_manual">Pasukan kami telah menghadkan akaun ini.</string>
+  <string name="play_and_earn_hold_until">Sehingga %1$s</string>
+  <string name="play_and_earn_hold_permanent">Pembatasan ini kekal.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Unit anda disimpan.</string>
   <string name="play_and_earn_hold_can_still_play">Anda masih boleh memasang dan bermain semua permainan.</string>
   <string name="play_and_earn_hold_support">Rasa ini satu kesilapan? Sokongan terdapat dalam Tetapan.</string>
@@ -550,6 +595,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Padanan terbaik</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
@@ -697,4 +743,14 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_rewards_install_play_title">Pasang Permainan. Main kegemaran anda.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Log masuk supaya kami tahu ke mana untuk menghantar <1>%1$s</1> anda.]]></string>
   <string name="play_and_earn_tap_to_collect">Ketik untuk Kutip</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Menyembunyikan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Memaparkan %s permainan yang sudah ada pada telefon anda</item>
+  </plurals>
+  <string name="top_charts_installed_show">Tunjukkan</string>
+  <string name="top_charts_installed_hide">Sembunyikan</string>
+  <string name="top_charts_filter_all">Semua</string>
+  <string name="top_charts_all_installed_body">Semua dalam carta ini sudah ada pada telefon anda</string>
 </resources>

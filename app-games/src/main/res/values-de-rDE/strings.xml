@@ -27,6 +27,13 @@
   <string name="my_games_empty">Wir konnten keine installierten Games auf deinem Gerät finden!</string>
   <string name="my_games_progress_message">Deine Games werden organisiert</string>
   <string name="empty_category_body">Es gibt keine Apps in dieser Kategorie... noch nicht!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s Spiel</item>
+    <item quantity="other">%s Spiele</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Neu</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Lass dich benachrichtigen!</string>
   <string name="notification_preparing_title">Wird vorbereitet</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">Download läuft %1$s%% von %2$s</string>
   <string name="notification_waiting_for_wifi_title">Warte auf WLAN</string>
   <string name="notifications_context_body">Wir informieren dich über die neuesten Trends in der Spielewelt!</string>
+  <string name="home_genres_title">Nach Genre stöbern</string>
+  <string name="home_genre_simulation">Simulation</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Action</string>
+  <string name="home_genre_card_and_board">Karten &amp; Brett</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Neu · heute</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Neu · vor %d Tag</item>
+    <item quantity="other">Neu · vor %d Tagen</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Endet heute</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Endet in %d Tag</item>
+    <item quantity="other">Endet in %d Tagen</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Optionen</string>
   <string name="toolbar_logo_talkback">Startseite</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Im Trend</string>
   <string name="fixed_bundle_highlighted">Hervorgehoben</string>
+  <string name="home_suggested_title">Empfehlungen für dich</string>
   <string name="retry_button" comment="button_retry_title">Erneut versuchen</string>
   <string name="install_waiting_installation_message">Warten auf die Installation</string>
   <string name="install_installing_message">Installation läuft</string>
@@ -138,6 +169,9 @@
   <string name="search_suggested_title">Vorgeschlagene Suchanfragen</string>
   <string name="search_recent_title">Letzte Suchanfragen</string>
   <string name="search_popular_title">Beliebte Suchanfragen</string>
+  <string name="search_popular_now_title">Gerade beliebt</string>
+  <string name="search_browse_title">Nach Genre stöbern</string>
+  <string name="search_typing_apps_title">Spiele</string>
   <string name="search_bar_label">Suche nach Games...</string>
   <string name="search_empty_body">Hoppla, es gibt keine Ergebnisse für \"%s\".\nVersuche es mit anderen Wörtern!</string>
   <!-- Install -->
@@ -362,6 +396,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Kategorien</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Belohnungen</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Gefällt dir Roblox? 🔥</string>
@@ -391,6 +426,12 @@
   <string name="new_badge">Neu</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Verdiene Geld</string>
+  <string name="play_and_earn_sign_in_error_no_account">Auf diesem Telefon wurde kein Google-Konto gefunden.</string>
+  <string name="play_and_earn_sign_in_error_generic">Anmeldung fehlgeschlagen.</string>
+  <string name="play_and_earn_sign_in_error_connection">Anmeldung fehlgeschlagen. Überprüfe deine Verbindung.</string>
+  <string name="play_and_earn_bonus_already_collected">Willkommensbonus bereits eingesammelt.</string>
+  <string name="play_and_earn_bonus_not_available">Der Bonus ist gerade nicht verfügbar. Versuche es später erneut.</string>
+  <string name="play_and_earn_bonus_failed">Bonus konnte nicht eingesammelt werden. Überprüfe deine Verbindung.</string>
   <string name="play_and_earn_level_up_rewards_title">Steigere deine Belohnungen!</string>
   <string name="play_and_earn_login_unlock_access_body">Melde dich an, um während des Spiels Zugang zu unglaublichen Preisen zu erhalten!</string>
   <string name="play_and_earn_install_sign_in_title">Melde dich an, um Belohnungen zu verdienen</string>
@@ -417,6 +458,13 @@
   <string name="play_and_earn_blocked_update_button">Jetzt aktualisieren</string>
   <string name="play_and_earn_hold_title">Deine Belohnungen sind ausgesetzt</string>
   <string name="play_and_earn_hold_generic_body">Dein Konto wurde durch unsere Sicherheitsprüfungen eingeschränkt.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Auf diesem Telefon wurde mehr als ein Konto erkannt. Play &amp; Earn erlaubt ein Konto pro Telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Dieses Konto wurde auf zu vielen Telefonen verwendet.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Dieses Konto wurde in kurzer Zeit aus mehreren Ländern verwendet.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Eine Verbindung, die deinen Standort verbirgt, wurde erkannt.</string>
+  <string name="play_and_earn_hold_reason_manual">Unser Team hat dieses Konto eingeschränkt.</string>
+  <string name="play_and_earn_hold_until">Bis %1$s</string>
+  <string name="play_and_earn_hold_permanent">Diese Einschränkung ist dauerhaft.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Deine Einheiten bleiben erhalten.</string>
   <string name="play_and_earn_hold_can_still_play">Du kannst weiterhin alle Spiele installieren und spielen.</string>
   <string name="play_and_earn_hold_support">Hältst du das für einen Fehler? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
@@ -565,6 +613,7 @@
   <string name="search_sponsored_install">Installieren</string>
   <string name="search_sponsored_suggested">Empfehlungen für dich 🔥</string>
   <string name="search_sponsored_label">Gesponsert</string>
+  <string name="search_best_match_label">Bester Treffer</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Mehr installierte Spiele bedeuten mehr Möglichkeiten, Fortschritte zu erzielen."</string>
   <string name="gamegenie_companion_game_choice_title">Deine installierten Spiele</string>
@@ -715,4 +764,16 @@
   <string name="appview_review_form_sent_message">Deine Rezension wurde gesendet.</string>
   <string name="appview_review_form_load_failed_body">Wir konnten nicht prüfen, ob du bereits eine Rezension geschrieben hast. Bitte versuche es erneut.</string>
   <string name="appview_review_form_failure_daily_limit_body">Du hast das heutige Limit für Rezensionen erreicht. Bitte versuche es morgen erneut.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ausgeblendet: %s Spiel (bereits auf deinem Gerät)</item>
+    <item quantity="other">Ausgeblendet: %s Spiele (bereits auf deinem Gerät)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Angezeigt: %s Spiel (bereits auf deinem Gerät)</item>
+    <item quantity="other">Angezeigt: %s Spiele (bereits auf deinem Gerät)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Anzeigen</string>
+  <string name="top_charts_installed_hide">Ausblenden</string>
+  <string name="top_charts_filter_all">Alle</string>
+  <string name="top_charts_all_installed_body">Alles in dieser Liste ist bereits auf deinem Gerät</string>
 </resources>

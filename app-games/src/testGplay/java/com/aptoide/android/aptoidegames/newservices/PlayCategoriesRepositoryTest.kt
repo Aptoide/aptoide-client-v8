@@ -30,7 +30,7 @@ internal class PlayCategoriesRepositoryTest {
     val categories = repository.getCategoriesList(url = "")
 
     m Then "only the game ones come back, from the new services"
-    assertEquals(listOf("game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(listOf("games/game_action", "games/game_puzzle"), categories.map { it.name })
     assertTrue(v7.calls.isEmpty())
   }
 
@@ -44,7 +44,7 @@ internal class PlayCategoriesRepositoryTest {
     val categories = repository.getCategoriesList(url)
 
     m Then "the url is not followed"
-    assertEquals(listOf("game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(listOf("games/game_action", "games/game_puzzle"), categories.map { it.name })
     assertTrue(v7.calls.isEmpty())
   }
 
@@ -78,8 +78,8 @@ internal class PlayCategoriesRepositoryTest {
     val api = object : CategoriesApi {
       override suspend fun listCategories(
         locale: String?,
-        refresh: Int?,
         variant: String?,
+        refresh: Int?,
       ) = CategoriesResponse(
         listOf(
           CategoryResponse(slug = "business", title = "Business", parent = "apps", appCount = 9),

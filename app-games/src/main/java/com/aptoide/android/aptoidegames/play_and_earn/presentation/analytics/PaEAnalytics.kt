@@ -331,10 +331,6 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  fun sendPaERestrictedShown() {
-    genericAnalytics.logEvent(name = "pae_restricted_shown", params = null)
-  }
-
   /**
    * The restricted screen with what is known of the restriction (C4b): its public reason, or
    * `none`, and whether it is permanent.
@@ -531,6 +527,9 @@ class PaEAnalytics @Inject constructor(
   companion object {
     const val SOURCE_APKFY = "apkfy"
     const val SOURCE_GAMES_FEED = "games_feed"
+
+    /** Retry on the snack of a bonus claim that failed (AND-1009). */
+    const val SOURCE_BONUS_RETRY = "bonus_retry"
 
     private const val STATUS_SUCCESS = "success"
     private const val STATUS_FAIL = "fail"

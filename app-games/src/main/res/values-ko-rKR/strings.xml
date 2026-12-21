@@ -27,6 +27,12 @@
   <string name="my_games_empty">장치에 설치된 게임을 찾을 수 없습니다!</string>
   <string name="my_games_progress_message">게임 구성하기</string>
   <string name="empty_category_body">이 카테고리에는 앱이 없어요... 하지만!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">게임 %s개</item>
+  </plurals>
+  <string name="category_sort_top">인기</string>
+  <string name="category_sort_new">신규</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">알림을 받으세요!</string>
   <string name="notification_preparing_title">준비 중</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">%2$s의 %1$s%% 다운로드 중</string>
   <string name="notification_waiting_for_wifi_title">와이파이 대기 중</string>
   <string name="notifications_context_body">게임계의 최신 트렌드에 대해 알려드리겠습니다!</string>
+  <string name="home_genres_title">장르별 둘러보기</string>
+  <string name="home_genre_simulation">시뮬레이션</string>
+  <string name="home_genre_idle_and_clicker">방치형·클리커</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">액션</string>
+  <string name="home_genre_card_and_board">카드·보드</string>
+  <string name="home_genre_fantasy">판타지</string>
+  <string name="home_genre_strategy">전략</string>
+  <string name="home_genre_horror">공포</string>
+  <string name="home_genre_anime_inspired">애니메이션</string>
+  <string name="home_genre_casual">캐주얼</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">배틀로얄</string>
+  <string name="home_just_arrived_new_today">신규 · 오늘</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">신규 · %d일 전</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">오늘 종료</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">%d일 후 종료</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">옵션</string>
   <string name="toolbar_logo_talkback">홈</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">사설</string>
   <string name="fixed_bundle_trending_title">경향</string>
   <string name="fixed_bundle_highlighted">하이라이트</string>
+  <string name="home_suggested_title">추천 콘텐츠</string>
   <string name="retry_button" comment="button_retry_title">재시도</string>
   <string name="install_waiting_installation_message">설치 대기 중</string>
   <string name="install_installing_message">설치중</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">추천 검색</string>
   <string name="search_recent_title">최근 검색</string>
   <string name="search_popular_title">인기 검색</string>
+  <string name="search_popular_now_title">지금 인기</string>
+  <string name="search_browse_title">장르별 둘러보기</string>
+  <string name="search_typing_apps_title">게임</string>
   <string name="search_bar_label">게임 검색...</string>
   <string name="search_empty_body">앗, \"%s\"에 대한 결과가 없습니다.\n다른 단어로 해보세요!</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">사설</string>
   <string name="tag_categories">카테고리</string>
   <string name="tag_bonus">보너스</string>
+  <string name="bonus_tag_percentage">+%1$s%% 보너스</string>
   <string name="tag_rewards">보상</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">로블록스 즐기고 계신가요? 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">새로</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">수익 창출 시작하기</string>
+  <string name="play_and_earn_sign_in_error_no_account">이 휴대폰에서 Google 계정을 찾을 수 없습니다.</string>
+  <string name="play_and_earn_sign_in_error_generic">로그인할 수 없습니다.</string>
+  <string name="play_and_earn_sign_in_error_connection">로그인할 수 없습니다. 연결을 확인하세요.</string>
+  <string name="play_and_earn_bonus_already_collected">웰컴 보너스를 이미 받았습니다.</string>
+  <string name="play_and_earn_bonus_not_available">지금은 보너스를 받을 수 없습니다. 나중에 다시 시도하세요.</string>
+  <string name="play_and_earn_bonus_failed">보너스를 받을 수 없습니다. 연결을 확인하세요.</string>
   <string name="play_and_earn_level_up_rewards_title">보상을 업그레이드하세요!</string>
   <string name="play_and_earn_login_unlock_access_body">로그인하여 놀라운 상품을 획득하세요!</string>
   <string name="play_and_earn_install_sign_in_title">로그인하고 보상을 받으세요</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">지금 업데이트</string>
   <string name="play_and_earn_hold_title">보상이 보류되었습니다</string>
   <string name="play_and_earn_hold_generic_body">보안 검사로 인해 계정이 제한되었습니다.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">이 휴대폰에서 두 개 이상의 계정이 감지되었습니다. Play &amp; Earn은 휴대폰 한 대당 계정 하나만 허용합니다.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">이 계정이 너무 많은 휴대폰에서 사용되었습니다.</string>
+  <string name="play_and_earn_hold_reason_country_changes">이 계정이 짧은 시간 동안 여러 국가에서 사용되었습니다.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">위치를 숨기는 연결이 감지되었습니다.</string>
+  <string name="play_and_earn_hold_reason_manual">저희 팀에서 이 계정을 제한했습니다.</string>
+  <string name="play_and_earn_hold_until">%1$s까지</string>
+  <string name="play_and_earn_hold_permanent">이 제한은 영구적입니다.</string>
   <string name="play_and_earn_hold_units_kept_no_count">유닛은 그대로 유지됩니다.</string>
   <string name="play_and_earn_hold_can_still_play">모든 게임을 계속 설치하고 플레이할 수 있습니다.</string>
   <string name="play_and_earn_hold_support">오류라고 생각하시나요? 설정에서 지원을 찾을 수 있습니다.</string>
@@ -548,6 +593,7 @@
   <string name="search_sponsored_install">설치</string>
   <string name="search_sponsored_suggested">추천 콘텐츠 🔥</string>
   <string name="search_sponsored_label">스폰서 제공</string>
+  <string name="search_best_match_label">가장 일치하는 결과</string>
   <string name="game_genie_chat_name">게임지니 ✨</string>
   <string name="game_genie_more_installed">"설치된 게임이 많을수록 진행할 수 있는 방법이 더 많아집니다."</string>
   <string name="gamegenie_companion_game_choice_title">설치된 게임들</string>
@@ -695,4 +741,14 @@
   <string name="appview_review_form_sent_message">리뷰를 보냈습니다.</string>
   <string name="appview_review_form_load_failed_body">이미 리뷰를 작성했는지 확인하지 못했습니다. 다시 시도해 주세요.</string>
   <string name="appview_review_form_failure_daily_limit_body">오늘의 리뷰 한도에 도달했습니다. 내일 다시 시도해 주세요.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 숨김</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">이미 휴대폰에 있는 게임 %s개 표시 중</item>
+  </plurals>
+  <string name="top_charts_installed_show">표시</string>
+  <string name="top_charts_installed_hide">숨기기</string>
+  <string name="top_charts_filter_all">전체</string>
+  <string name="top_charts_all_installed_body">이 차트의 모든 항목이 이미 휴대폰에 있습니다</string>
 </resources>

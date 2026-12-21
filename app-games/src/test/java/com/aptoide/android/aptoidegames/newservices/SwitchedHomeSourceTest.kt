@@ -81,35 +81,99 @@ internal class SwitchedHomeSourceTest {
   }
 
   @Test
-  fun `A catalog browsed by category shows the categories its section lists`() =
+  fun `The whole catalog shows the categories its section lists`() =
     coScenario { scope ->
-      m Given "the whole catalog, whose categories read the new services"
-      val world = World(scope, catalog = CatalogVariant.Whole)
+      m Given "the whole catalog, whose section lists application and game categories"
+      val world = World(scope, catalog = CatalogVariant.Whole, categories = bothHalves)
 
       m When "the home is read"
       val row = world.source.bundles(refresh = false)!!.single { it.type == Type.CATEGORIES }
 
-      m Then "the categories row holds what the section lists, and asks v7 for nothing"
+      m Then "the categories row holds all the section lists, and asks v7 for nothing"
       val listed = (row.content as BundleContent.Categories).categories
-      assertEquals(listOf("action"), listed.map { it.name })
+      assertEquals(listOf("applications/tools", "games/action", "puzzle"), listed.map { it.name })
       assertNull(row.view)
     }
 
+  @ParameterizedTest(name = "in the {0} catalog")
+  @ValueSource(strings = ["aptoide-games", "google-certified"])
+  fun `A games store shows the game categories its section lists, and no other`(
+    catalog: String,
+  ) = coScenario { scope ->
+    // A category of the curated catalog opens in the new services, as one of any other.
+    // The categories screen of a games store lists the games' alone: so does this row
+    m Given "the catalog of a games store, whose section lists both kinds of categories"
+    val world = World(scope, catalog = gamesStore(catalog), categories = bothHalves)
+
+    m When "the home is read"
+    val rows = world.source.bundles(refresh = false)!!
+
+    m Then "the categories row is where the service put it, with its title"
+    assertEquals(listOf(Type.APP_GRID, Type.CATEGORIES), rows.map { it.type })
+    val row = rows.last()
+    assertEquals("Browse", row.title)
+    m And "it holds the game categories alone, and asks v7 for nothing"
+    val listed = (row.content as BundleContent.Categories).categories
+    assertEquals(listOf("games/action"), listed.map { it.name })
+    assertNull(row.view)
+  }
+
   @Test
-  fun `A catalog not browsed by category keeps the place and reads its categories from v7`() =
+  fun `On a games store the row leaves out a game category known to hold no games`() =
     coScenario { scope ->
-      // Inside Aptoide Games a category of the new services cannot be opened: v7's can
-      m Given "the Aptoide Games catalog"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames)
+      // The categories screen does not list it either: a tile would open an empty list
+      m Given "the Aptoide Games catalog, whose section lists game categories with and without"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        categories = listOf(
+          CategoryResponse(slug = "action", title = "Action", parent = "games", appCount = 12),
+          CategoryResponse(slug = "trivia", title = "Trivia", parent = "games", appCount = 0),
+          CategoryResponse(slug = "puzzle", title = "Puzzle", parent = "games"),
+        ),
+      )
+
+      m When "the home is read"
+      val row = world.source.bundles(refresh = false)!!.single { it.type == Type.CATEGORIES }
+
+      m Then "the empty one is gone, and one of unknown size stays, in the section's order"
+      val listed = (row.content as BundleContent.Categories).categories
+      assertEquals(listOf("games/action", "games/puzzle"), listed.map { it.name })
+    }
+
+  @Test
+  fun `On a games store a grid of application categories alone is no row`() =
+    coScenario { scope ->
+      m Given "the Aptoide Games catalog, whose section lists application categories only"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        categories = listOf(
+          CategoryResponse(slug = "tools", title = "Tools", parent = "applications")
+        ),
+      )
 
       m When "the home is read"
       val rows = world.source.bundles(refresh = false)!!
 
-      m Then "the categories row is where the service put it, with its title"
-      assertEquals(listOf(Type.APP_GRID, Type.CATEGORIES), rows.map { it.type })
-      val row = rows.last()
-      assertEquals("Browse", row.title)
-      m And "it holds nothing, and is to read the categories of its store from v7"
+      m Then "there is no categories row: it would have nothing to show"
+      assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
+    }
+
+  @Test
+  fun `With its categories sent back to v7, Aptoide Games reads them from v7 in the home too`() =
+    coScenario { scope ->
+      m Given "the Aptoide Games catalog, with the categories sent back to v7"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        flags = mapOf("v1_categories" to false),
+      )
+
+      m When "the home is read"
+      val row = world.source.bundles(refresh = false)!!.single { it.type == Type.CATEGORIES }
+
+      m Then "the row keeps its place, holds nothing, and reads the categories of its store"
       assertNull(row.content)
       assertEquals(
         "store/groups/get/store_name=aptoide-games/groups_depth=1/group_name=games" +
@@ -134,9 +198,14 @@ internal class SwitchedHomeSourceTest {
   @Test
   fun `A grid that lists nothing still marks the place of the categories read from v7`() =
     coScenario { scope ->
-      // Aptoide Games takes only the place from the section: what it lists does not matter
-      m Given "the Aptoide Games catalog, whose grid of categories lists none"
-      val world = World(scope, catalog = CatalogVariant.AptoideGames, categories = emptyList())
+      // Only the place is taken from the section then: what it lists does not matter
+      m Given "categories sent back to v7, and a grid of categories that lists none"
+      val world = World(
+        scope,
+        catalog = CatalogVariant.AptoideGames,
+        flags = mapOf("v1_categories" to false),
+        categories = emptyList(),
+      )
 
       m When "the home is read"
       val rows = world.source.bundles(refresh = false)!!
@@ -147,18 +216,33 @@ internal class SwitchedHomeSourceTest {
       assertEquals(true, rows.last().view?.startsWith("store/groups/get/"))
     }
 
-  @Test
-  fun `A grid that lists nothing is no row where its categories are what is shown`() =
-    coScenario { scope ->
-      m Given "the whole catalog, whose grid of categories lists none"
-      val world = World(scope, catalog = CatalogVariant.Whole, categories = emptyList())
+  @ParameterizedTest(name = "in the {0} catalog")
+  @ValueSource(strings = ["whole", "aptoide-games"])
+  fun `A grid that lists nothing is no row where its categories are what is shown`(
+    catalog: String,
+  ) = coScenario { scope ->
+    m Given "a catalog whose categories read the new services, and a grid that lists none"
+    val variant = if (catalog == "whole") CatalogVariant.Whole else CatalogVariant.AptoideGames
+    val world = World(scope, catalog = variant, categories = emptyList())
 
-      m When "the home is read"
-      val rows = world.source.bundles(refresh = false)!!
+    m When "the home is read"
+    val rows = world.source.bundles(refresh = false)!!
 
-      m Then "there is no categories row"
-      assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
-    }
+    m Then "there is no categories row"
+    assertEquals(listOf(Type.APP_GRID), rows.map { it.type })
+  }
+
+  // A category under each half of the catalog, and one the service gave no half and no app
+  private val bothHalves = listOf(
+    CategoryResponse(slug = "tools", title = "Tools", parent = "applications"),
+    CategoryResponse(slug = "action", title = "Action", parent = "games"),
+    CategoryResponse(slug = "puzzle", title = "Puzzle", appCount = 0),
+  )
+
+  private fun gamesStore(slug: String): CatalogVariant = when (slug) {
+    "google-certified" -> CatalogVariant.GoogleCertified
+    else -> CatalogVariant.AptoideGames
+  }
 
   private class World(
     scope: TestScope,
@@ -177,11 +261,11 @@ internal class SwitchedHomeSourceTest {
           cards = service.cards,
           variant = catalog,
           storeName = "aptoide-games",
+          campaignRepository = null,
           locale = { null },
           dispatcher = StandardTestDispatcher(scope.testScheduler),
         )
       },
-      catalog = catalog,
       surfaces = SurfaceBackend(
         object : FeatureFlags {
           override suspend fun getFlag(key: String, default: Boolean): Boolean =
@@ -189,6 +273,7 @@ internal class SwitchedHomeSourceTest {
         },
         forced = null,
       ),
+      catalog = catalog,
       storeName = "aptoide-games",
     )
   }

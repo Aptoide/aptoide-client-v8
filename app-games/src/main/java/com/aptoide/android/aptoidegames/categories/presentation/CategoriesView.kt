@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
@@ -201,7 +202,9 @@ fun CategoryGridView(
         data = icon ?: R.drawable.category_default_icon,
         placeholder = false,
         contentDescription = null,
-        colorFilter = ColorFilter.tint(Palette.Primary)
+        colorFilter = ColorFilter.tint(Palette.Primary),
+        // An icon that cannot be loaded is the default, as a category without one
+        error = painterResource(R.drawable.category_default_icon),
       )
     }
     Text(

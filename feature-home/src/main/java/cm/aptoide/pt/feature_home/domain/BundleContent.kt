@@ -5,8 +5,9 @@ import cm.aptoide.pt.feature_categories.domain.Category
 import cm.aptoide.pt.feature_editorial.domain.ArticleMeta
 
 /**
- * What the tag of every row of a home answered whole starts with. Such a row is named by
- * its kind and its place (`home-app_collection-3`), as the service names none.
+ * What the tag of every row of a home answered whole starts with. Such a row is named as
+ * the service names its section (`home-top-royale`), or by its kind and its place where the
+ * service gives no name (`home-app_collection-3`).
  */
 const val WHOLE_HOME_TAG_PREFIX = "home-"
 
@@ -28,6 +29,9 @@ sealed interface BundleContent {
 
   /** One article, as a card. */
   data class Article(val article: ArticleMeta) : BundleContent
+
+  /** The articles of a row of articles, in the order to show them. */
+  data class Articles(val articles: List<ArticleMeta>) : BundleContent
 
   /** A promo card: what it tells, its picture when it has one, and where it leads. */
   data class Promo(

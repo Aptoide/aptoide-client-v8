@@ -10,6 +10,8 @@ import cm.aptoide.pt.extensions.PreviewDark
 import cm.aptoide.pt.feature_home.domain.Bundle
 import cm.aptoide.pt.feature_home.domain.randomBundle
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.homeSuggested
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBApp
 import com.aptoide.android.aptoidegames.feature_rtb.data.RTBAppsListUiState
 import com.aptoide.android.aptoidegames.home.BundleHeader
@@ -31,12 +33,31 @@ fun RTBSectionView(
     navigate = navigate,
     shouldSendClickEvents = true
   ) { navigate ->
-    RTBSectionViewContent(
-      bundle = bundle,
+    ExperimentSlot(
+      experiment = homeSuggested,
+      surface = "home",
       navigate = navigate,
-      spaceBy = spaceBy,
-      onShowLoading = onShowLoading
-    )
+    ) { arm, navigateTo, seen ->
+      val look = homeSuggestedLook(arm)
+      if (look.columns) {
+        RTBSuggestedSectionContent(
+          bundle = bundle,
+          look = look,
+          navigate = navigateTo,
+          spaceBy = spaceBy,
+          onShowLoading = onShowLoading,
+          modifier = seen,
+        )
+      } else {
+        RTBSectionViewContent(
+          bundle = bundle,
+          navigate = navigateTo,
+          spaceBy = spaceBy,
+          onShowLoading = onShowLoading,
+          modifier = seen,
+        )
+      }
+    }
   }
 }
 
@@ -44,14 +65,15 @@ fun RTBSectionView(
 private fun RTBSectionViewContent(
   bundle: Bundle,
   navigate: (String) -> Unit,
+  modifier: Modifier = Modifier,
   spaceBy: Int = 0,
-  onShowLoading: (Boolean) -> Unit = {}
+  onShowLoading: (Boolean) -> Unit = {},
 ) {
   val (uiState, _) = rememberRTBApps("home-bundle", bundle.timestamp)
 
   when (uiState) {
     is RTBAppsListUiState.Idle -> {
-      Column {
+      Column(modifier = modifier) {
         BundleHeader(
           title = bundle.title,
           icon = bundle.bundleIcon,

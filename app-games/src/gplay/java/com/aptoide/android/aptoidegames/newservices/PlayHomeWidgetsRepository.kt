@@ -5,6 +5,7 @@ import cm.aptoide.pt.device_api.catalog.CatalogParent
 import cm.aptoide.pt.device_api.error.DeviceApiException
 import cm.aptoide.pt.feature_categories.data.deviceapi.DeviceApiCategoriesDataSource
 import cm.aptoide.pt.feature_categories.domain.Category
+import cm.aptoide.pt.feature_categories.domain.categorySlug
 import cm.aptoide.pt.feature_home.data.WidgetsRepository
 import cm.aptoide.pt.feature_home.domain.Widget
 import cm.aptoide.pt.feature_home.domain.WidgetAction
@@ -55,8 +56,10 @@ internal class PlayHomeWidgetsRepository @Inject constructor(
     ),
   )
 
+  // Tagged by the slug, which is what reports name a genre's row by; the url names the genre
+  // whole, parent and slug, as the service is asked for it
   private fun Category.toRow() = appsRow(
-    tag = "apps-group-genre-$name",
+    tag = "apps-group-genre-${categorySlug(name)}",
     title = title,
     layout = WidgetLayout.GRID,
     url = NewServicesListingUrl.build(NewServicesListing(category = name, limit = GRID_SIZE)),

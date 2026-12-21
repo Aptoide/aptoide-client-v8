@@ -27,6 +27,13 @@
   <string name="my_games_empty">We couldn\'t find any games installed on your device!</string>
   <string name="my_games_progress_message">Organizing your games</string>
   <string name="empty_category_body">There\'re no apps in this category... Yet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s game</item>
+    <item quantity="other">%s games</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">New</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>
@@ -37,6 +44,29 @@
   <string name="notification_downloading_body">Downloading %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Waiting for Wi-Fi</string>
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
+  <string name="home_genres_title">Browse by genre</string>
+  <string name="home_genre_simulation">Simulation</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Action</string>
+  <string name="home_genre_card_and_board">Card &amp; Board</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategy</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">New · today</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">New · %d day ago</item>
+    <item quantity="other">New · %d days ago</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Ends today</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Ends in %d day</item>
+    <item quantity="other">Ends in %d days</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">Home</string>
@@ -59,6 +89,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Trending</string>
   <string name="fixed_bundle_highlighted">Highlighted</string>
+  <string name="home_suggested_title">Suggested for you</string>
   <string name="fixed_bundle_must_play_games_title">Must-Play Games</string>
   <string name="fixed_bundle_top_games_title">Top Games</string>
   <string name="retry_button" comment="button_retry_title">Retry</string>
@@ -144,6 +175,9 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">Popular now</string>
+  <string name="search_browse_title">Browse by genre</string>
+  <string name="search_typing_apps_title">Games</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for "%s".\nTry with different words!</string>
   <!-- Install -->
@@ -408,6 +442,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Categories</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Rewards</string>
 
   <!-- AB Test for roblox companion apps -->
@@ -461,6 +496,14 @@
   <!-- Play and Earn -->
   <string name="play_and_earn_title" translatable="false">Play &amp; Earn</string>
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <!-- AND-1009: why a Google sign-in failed, on the sign-in screen's error view. -->
+  <string name="play_and_earn_sign_in_error_no_account">No Google account found on this phone.</string>
+  <string name="play_and_earn_sign_in_error_generic">Could not sign in.</string>
+  <string name="play_and_earn_sign_in_error_connection">Could not sign in. Check your connection.</string>
+  <!-- AND-1009: how a sign-in bonus claim ended, in a snack. -->
+  <string name="play_and_earn_bonus_already_collected">Welcome bonus already collected.</string>
+  <string name="play_and_earn_bonus_not_available">The bonus is not available right now. Try again later.</string>
+  <string name="play_and_earn_bonus_failed">Could not collect the bonus. Check your connection.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Sign in so we know where to send your <1>%1$s</1>.]]></string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
@@ -493,6 +536,13 @@
   <string name="play_and_earn_blocked_update_button">Update now</string>
   <string name="play_and_earn_hold_title">Your rewards are on hold</string>
   <string name="play_and_earn_hold_generic_body">Your account was restricted by our security checks.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">More than one account was detected on this phone. Play &amp; Earn allows one account per phone.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">This account was used on too many phones.</string>
+  <string name="play_and_earn_hold_reason_country_changes">This account was used from several countries in a short time.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">A connection that hides your location was detected.</string>
+  <string name="play_and_earn_hold_reason_manual">Our team restricted this account.</string>
+  <string name="play_and_earn_hold_until">Until %1$s</string>
+  <string name="play_and_earn_hold_permanent">This restriction is permanent.</string>
   <plurals name="play_and_earn_hold_units_kept">
     <item quantity="one">Your %1$d unit is kept.</item>
     <item quantity="other">Your %1$d units are kept.</item>
@@ -650,6 +700,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Best match</string>
 
   <!-- Play & Earn — Units Exchange Flow -->
   <string name="play_and_earn_exchange_units_to_go">%1$d units to go</string>
@@ -778,4 +829,16 @@
   <string name="appview_review_form_sent_message">Your review was sent.</string>
   <string name="appview_review_form_load_failed_body">We couldn\'t check whether you already reviewed this. Please try again.</string>
   <string name="appview_review_form_failure_daily_limit_body">You\'ve reached today\'s limit of reviews. Please try again tomorrow.</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Hiding %s game already on your phone</item>
+    <item quantity="other">Hiding %s games already on your phone</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Showing %s game already on your phone</item>
+    <item quantity="other">Showing %s games already on your phone</item>
+  </plurals>
+  <string name="top_charts_installed_show">Show</string>
+  <string name="top_charts_installed_hide">Hide</string>
+  <string name="top_charts_filter_all">All</string>
+  <string name="top_charts_all_installed_body">Everything in this chart is already on your phone</string>
 </resources>

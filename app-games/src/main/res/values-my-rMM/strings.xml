@@ -27,6 +27,12 @@
   <string name="my_games_empty">We couldn\'t find any games installed on your device!</string>
   <string name="my_games_progress_message">Organizing your games</string>
   <string name="empty_category_body">There\'re no apps in this category... Yet!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">ဂိမ်း %s ခု</item>
+  </plurals>
+  <string name="category_sort_top">ထိပ်တန်း</string>
+  <string name="category_sort_new">အသစ်</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Get notified!</string>
   <string name="notification_preparing_title">Preparing</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">Downloading %1$s%% of %2$s</string>
   <string name="notification_waiting_for_wifi_title">Waiting for Wi-Fi</string>
   <string name="notifications_context_body">We\'ll let you know about the latest trends in the gaming world!</string>
+  <string name="home_genres_title">Browse by genre</string>
+  <string name="home_genre_simulation">Simulation</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Action</string>
+  <string name="home_genre_card_and_board">Card &amp; Board</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategy</string>
+  <string name="home_genre_horror">Horror</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">New · today</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">New · %d days ago</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Ends today</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Ends in %d days</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Options</string>
   <string name="toolbar_logo_talkback">ပင်မ</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">အယ္ဒီတာ့အာေဘာ္</string>
   <string name="fixed_bundle_trending_title">လူႀကိဳက္မ်ားေနေသာ</string>
   <string name="fixed_bundle_highlighted">ထင်ရှားစေရန် ပြုလုပ်ထားသော</string>
+  <string name="home_suggested_title">သင့်အတွက် အကြံပြုထားသည်</string>
   <string name="retry_button" comment="button_retry_title">ျပန္ႀကိဳးစားမည္</string>
   <string name="install_waiting_installation_message">Waiting for install</string>
   <string name="install_installing_message">ထည့္သြင္းေနပါသည္</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">Suggested Searches</string>
   <string name="search_recent_title">Recent Searches</string>
   <string name="search_popular_title">Popular Searches</string>
+  <string name="search_popular_now_title">Popular now</string>
+  <string name="search_browse_title">Browse by genre</string>
+  <string name="search_typing_apps_title">ဂိမ္းမ်ား</string>
   <string name="search_bar_label">Search for games...</string>
   <string name="search_empty_body">Oops, there are no results for \"%s\".\nTry with different words!</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">အယ္ဒီတာ့အာေဘာ္</string>
   <string name="tag_categories">ကဏ္ဍများ</string>
   <string name="tag_bonus">ေဘာနပ္စ္</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">ဆုမ်ား</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Enjoying Roblox? 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">အသစ္</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Start Earning</string>
+  <string name="play_and_earn_sign_in_error_no_account">ဤဖုန်းတွင် Google အကောင့် မတွေ့ပါ။</string>
+  <string name="play_and_earn_sign_in_error_generic">ဝင်ရောက်၍ မရပါ။</string>
+  <string name="play_and_earn_sign_in_error_connection">ဝင်ရောက်၍ မရပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
+  <string name="play_and_earn_bonus_already_collected">ကြိုဆိုရေး Bonus ကို စုဆောင်းပြီးဖြစ်သည်။</string>
+  <string name="play_and_earn_bonus_not_available">Bonus ကို ယခု မရရှိနိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။</string>
+  <string name="play_and_earn_bonus_failed">Bonus ကို စုဆောင်း၍ မရပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">ယခု အပ်ဒိတ်လုပ်ရန်</string>
   <string name="play_and_earn_hold_title">သင်၏ ဆုလာဘ်များကို ဆိုင်းငံ့ထားသည်</string>
   <string name="play_and_earn_hold_generic_body">ကျွန်ုပ်တို့၏ လုံခြုံရေးစစ်ဆေးမှုများက သင်၏အကောင့်ကို ကန့်သတ်ထားသည်။</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ဤဖုန်းတွင် အကောင့်တစ်ခုထက်ပို၍ တွေ့ရှိသည်။ Play &amp; Earn သည် ဖုန်းတစ်လုံးလျှင် အကောင့်တစ်ခုသာ ခွင့်ပြုသည်။</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">ဤအကောင့်ကို ဖုန်းအများအပြားတွင် အသုံးပြုခဲ့သည်။</string>
+  <string name="play_and_earn_hold_reason_country_changes">ဤအကောင့်ကို အချိန်တိုအတွင်း နိုင်ငံအများအပြားမှ အသုံးပြုခဲ့သည်။</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">သင်၏တည်နေရာကို ဖုံးကွယ်သည့် ချိတ်ဆက်မှုကို တွေ့ရှိသည်။</string>
+  <string name="play_and_earn_hold_reason_manual">ကျွန်ုပ်တို့၏အဖွဲ့က ဤအကောင့်ကို ကန့်သတ်ထားသည်။</string>
+  <string name="play_and_earn_hold_until">%1$s အထိ</string>
+  <string name="play_and_earn_hold_permanent">ဤကန့်သတ်ချက်သည် အမြဲတမ်းဖြစ်သည်။</string>
   <string name="play_and_earn_hold_units_kept_no_count">သင်၏ ယူနစ်များကို ထိန်းသိမ်းထားသည်။</string>
   <string name="play_and_earn_hold_can_still_play">ဂိမ်းအားလုံးကို ထည့်သွင်းပြီး ဆက်ကစားနိုင်ပါသည်။</string>
   <string name="play_and_earn_hold_support">မှားယွင်းနေသည်ဟု ထင်ပါသလား။ အကူအညီကို ချိန်ညှိမှုများတွင် ရှာနိုင်သည်။</string>
@@ -549,6 +594,7 @@
   <string name="search_sponsored_install">Install</string>
   <string name="search_sponsored_suggested">Suggested for You 🔥</string>
   <string name="search_sponsored_label">Sponsored</string>
+  <string name="search_best_match_label">Best match</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"More installed games mean more ways to progress."</string>
   <string name="gamegenie_companion_game_choice_title">Your installed games</string>
@@ -696,4 +742,14 @@
   <string name="play_and_earn_rewards_install_play_title">ဂိမ်းများ ထည့်သွင်းပါ။ သင်နှစ်သက်ရာ ကစားပါ။</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[သင့် <1>%1$s</1> ကို ဘယ်ကို ပေးပို့ရမည်ကို သိရန် အကောင့်ဝင်ပါ။]]></string>
   <string name="play_and_earn_tap_to_collect">စုဆောင်းရန် တို့ပါ</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Hiding %s games already on your phone</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Showing %s games already on your phone</item>
+  </plurals>
+  <string name="top_charts_installed_show">Show</string>
+  <string name="top_charts_installed_hide">Hide</string>
+  <string name="top_charts_filter_all">All</string>
+  <string name="top_charts_all_installed_body">Everything in this chart is already on your phone</string>
 </resources>

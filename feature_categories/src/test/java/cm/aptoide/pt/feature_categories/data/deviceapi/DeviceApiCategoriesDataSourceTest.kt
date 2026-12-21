@@ -14,12 +14,14 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import retrofit2.HttpException
 import retrofit2.Response
 
 // The device API answers with every category of the catalog at once, apps and games alike. A
-// category is browsed by its slug, so the slug is what has to end up as the category's name.
+// category is browsed by its half of the catalog and its slug, `games/sports`, so that is what
+// has to end up as the category's name: one slug can be listed under both halves.
 @ExperimentalCoroutinesApi
 internal class DeviceApiCategoriesDataSourceTest {
 
@@ -27,6 +29,13 @@ internal class DeviceApiCategoriesDataSourceTest {
     CategoryResponse(slug = "business", title = "Business", parent = "apps", appCount = 9),
     CategoryResponse(slug = "game_action", title = "Action", parent = "games", appCount = 5),
     CategoryResponse(slug = "game_puzzle", title = "Puzzle", parent = "games", appCount = 3),
+  )
+
+  // The same slug under the two halves of a catalog, as the service lists sports
+  private val sportsTwice = listOf(
+    CategoryResponse(slug = "sports", title = "Sports", parent = "applications", appCount = 30),
+    CategoryResponse(slug = "sports", title = "Sports games", parent = "games", appCount = 12),
+    CategoryResponse(slug = "action", title = "Action", parent = "games", appCount = 5),
   )
 
   @Test
@@ -38,7 +47,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "only those come back, in the order the service sent them"
-    assertEquals(listOf("game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(listOf("games/game_action", "games/game_puzzle"), categories.map { it.name })
   }
 
   @Test
@@ -50,7 +59,10 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.allCategories()
 
     m Then "apps and games come back alike, in the order the service sent them"
-    assertEquals(listOf("business", "game_action", "game_puzzle"), categories.map { it.name })
+    assertEquals(
+      listOf("business", "games/game_action", "games/game_puzzle"),
+      categories.map { it.name },
+    )
     assertEquals(listOf("Business", "Action", "Puzzle"), categories.map { it.title })
   }
 
@@ -71,7 +83,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.allCategories()
 
     m Then "both come back"
-    assertEquals(listOf("game_card", "tools"), categories.map { it.name })
+    assertEquals(listOf("games/game_card", "tools"), categories.map { it.name })
   }
 
   @Test
@@ -96,17 +108,18 @@ internal class DeviceApiCategoriesDataSourceTest {
     }
 
   @Test
-  fun `A category is named by its slug and titled as the service says`() = coScenario { scope ->
-    m Given "a catalog with the action category"
-    val dataSource = dataSource(FakeCategoriesService(all), scope)
+  fun `A category is named by its half and slug and titled as the service says`() =
+    coScenario { scope ->
+      m Given "a catalog with the action category"
+      val dataSource = dataSource(FakeCategoriesService(all), scope)
 
-    m When "the game categories are read"
-    val action = dataSource.categories(parent = "games").first()
+      m When "the game categories are read"
+      val action = dataSource.categories(parent = "games").first()
 
-    m Then "the slug is the name it is browsed by, and the title is what is shown"
-    assertEquals("game_action", action.name)
-    assertEquals("Action", action.title)
-  }
+      m Then "half and slug are the name it is browsed by, and the title is what is shown"
+      assertEquals("games/game_action", action.name)
+      assertEquals("Action", action.title)
+    }
 
   @Test
   fun `Categories get distinct ids`() = coScenario { scope ->
@@ -135,7 +148,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "the empty one is left out and the unknown one is kept"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
   }
 
   @Test
@@ -168,7 +181,7 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "only the plain one comes back, as slugs become urls and tags"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
   }
 
   @Test
@@ -186,7 +199,42 @@ internal class DeviceApiCategoriesDataSourceTest {
     val categories = dataSource.categories(parent = "games")
 
     m Then "it comes back once, as rows key on it"
-    assertEquals(listOf("game_word"), categories.map { it.name })
+    assertEquals(listOf("games/game_word"), categories.map { it.name })
+  }
+
+  @Test
+  fun `A slug listed under both halves of the catalog is two categories`() =
+    coScenario { scope ->
+      // As the catalogue lists sports: a bare slug asks the service for one of them only
+      m Given "a catalog listing sports under the applications and under the games"
+      val dataSource = dataSource(FakeCategoriesService(sportsTwice), scope)
+
+      m When "all the categories are read"
+      val categories = dataSource.allCategories()
+
+      m Then "both come back, each named by its half and its slug"
+      assertEquals(
+        listOf("applications/sports", "games/sports", "games/action"),
+        categories.map { it.name },
+      )
+      m And "each keeps its own title, parent and count"
+      assertEquals(listOf("Sports", "Sports games", "Action"), categories.map { it.title })
+      assertEquals(listOf("applications", "games", "games"), categories.map { it.parent })
+      assertEquals(listOf(30, 12, 5), categories.map { it.appCount })
+      m And "their ids differ, as lists key on them"
+      assertEquals(3, categories.map { it.id }.distinct().size)
+    }
+
+  @Test
+  fun `The categories of one half hold that half's slug alone`() = coScenario { scope ->
+    m Given "a catalog listing sports under the applications and under the games"
+    val dataSource = dataSource(FakeCategoriesService(sportsTwice), scope)
+
+    m When "the game categories are read"
+    val categories = dataSource.categories(parent = "games")
+
+    m Then "only the games' sports comes back, with the other game categories"
+    assertEquals(listOf("games/sports", "games/action"), categories.map { it.name })
   }
 
   @Test
@@ -202,6 +250,52 @@ internal class DeviceApiCategoriesDataSourceTest {
 
     m Then "the slug stands in for the title"
     assertEquals("game_word", category.title)
+  }
+
+  @Test
+  fun `A category keeps its parent and the apps it counts`() = coScenario { scope ->
+    m Given "a catalog with an app and a game category"
+    val dataSource = dataSource(FakeCategoriesService(all), scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each says which half of the catalog it is in and how many apps it lists"
+    assertEquals(listOf("apps", "games", "games"), categories.map { it.parent })
+    assertEquals(listOf(9, 5, 3), categories.map { it.appCount })
+  }
+
+  @Test
+  fun `A category that does not count its apps stays unknown`() = coScenario { scope ->
+    m Given "a catalog where a category does not say how many apps it lists"
+    val service = FakeCategoriesService(
+      listOf(CategoryResponse(slug = "game_word", title = "Word", parent = null, appCount = null))
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val category = dataSource.allCategories().single()
+
+    m Then "count and parent are unknown, not a zero a screen would print"
+    assertNull(category.appCount)
+    assertNull(category.parent)
+  }
+
+  @Test
+  fun `A parent that is no plain name reads as unknown`() = coScenario { scope ->
+    m Given "a catalog whose categories name parents that could not be browsed by"
+    val service = FakeCategoriesService(
+      listOf("", " ", "Games", "a/b").mapIndexed { index, parent ->
+        CategoryResponse(slug = "game_$index", title = "Game", parent = parent, appCount = 1)
+      }
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each is kept, without a parent"
+    assertEquals(listOf<String?>(null, null, null, null), categories.map { it.parent })
   }
 
   @Test
@@ -244,6 +338,80 @@ internal class DeviceApiCategoriesDataSourceTest {
     assertInstanceOf(DeviceApiException.Upstream::class.java, thrown)
   }
 
+  @Test
+  fun `A category shows the icon the service says`() = coScenario { scope ->
+    m Given "a catalog whose categories come with their icons"
+    val service = FakeCategoriesService(
+      listOf(
+        CategoryResponse(
+          slug = "action",
+          title = "Action",
+          parent = "games",
+          iconUrl = "https://pool.img.aptoide.com/aptoide-games/action_icon.png",
+        ),
+        CategoryResponse(
+          slug = "board",
+          title = "Board",
+          parent = "games",
+          iconUrl = " https://pool.img.aptoide.com/aptoide-games/board_icon.png ",
+        ),
+      )
+    )
+    val dataSource = dataSource(service, scope)
+
+    m When "all the categories are read"
+    val categories = dataSource.allCategories()
+
+    m Then "each keeps its own, without the spaces around it"
+    assertEquals(
+      listOf(
+        "https://pool.img.aptoide.com/aptoide-games/action_icon.png",
+        "https://pool.img.aptoide.com/aptoide-games/board_icon.png",
+      ),
+      categories.map { it.icon },
+    )
+  }
+
+  @Test
+  fun `A category without an icon, or with one that is no web address, has none`() =
+    coScenario { scope ->
+      // The tile then draws the app's own default. An image loader reads a file or another
+      // app's content as readily as the web, so only a web address is handed to it
+      m Given "categories with no icon, an empty one, a file and another app's content"
+      val service = FakeCategoriesService(
+        listOf(
+          CategoryResponse(slug = "tools", title = "Tools", parent = "apps", iconUrl = null),
+          CategoryResponse(slug = "music", title = "Music", parent = "apps", iconUrl = "  "),
+          CategoryResponse(
+            slug = "video",
+            title = "Video",
+            parent = "apps",
+            iconUrl = "file:///data/data/cm.aptoide.pt/shared_prefs/a.xml",
+          ),
+          CategoryResponse(
+            slug = "social",
+            title = "Social",
+            parent = "apps",
+            iconUrl = "content://com.other.app/secret",
+          ),
+          CategoryResponse(
+            slug = "news",
+            title = "News",
+            parent = "apps",
+            iconUrl = "https://pool.img.aptoide.com/a b.png",
+          ),
+        )
+      )
+      val dataSource = dataSource(service, scope)
+
+      m When "all the categories are read"
+      val categories = dataSource.allCategories()
+
+      m Then "all are listed and none has an icon"
+      assertEquals(listOf("tools", "music", "video", "social", "news"), categories.map { it.name })
+      assertEquals(List(5) { null }, categories.map { it.icon })
+    }
+
   private fun dataSource(api: CategoriesApi, scope: TestScope) =
     DeviceApiCategoriesDataSource(
       api = api,
@@ -262,8 +430,8 @@ private class FakeCategoriesService(
 
   override suspend fun listCategories(
     locale: String?,
-    refresh: Int?,
     variant: String?,
+    refresh: Int?,
   ): CategoriesResponse {
     variants += variant
     failure?.let { throw it }

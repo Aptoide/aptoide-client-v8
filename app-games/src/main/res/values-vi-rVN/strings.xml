@@ -27,6 +27,12 @@
   <string name="my_games_empty">Chúng tôi không thể tìm thấy trò chơi nào được cài đặt trên thiết bị của bạn!</string>
   <string name="my_games_progress_message">Tổ chức trò chơi của bạn</string>
   <string name="empty_category_body">Chưa có ứng dụng nào trong danh mục này!</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s trò chơi</item>
+  </plurals>
+  <string name="category_sort_top">Hàng đầu</string>
+  <string name="category_sort_new">Mới</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Đã nhận thông báo!</string>
   <string name="notification_preparing_title">Đang chuẩn bị</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">Đang tải xuống %1$s%% trên %2$s</string>
   <string name="notification_waiting_for_wifi_title">Đang chờ Wi-Fi</string>
   <string name="notifications_context_body">Chúng tôi sẽ cho bạn biết về những xu hướng mới nhất trong thế giới trò chơi!</string>
+  <string name="home_genres_title">Duyệt theo thể loại</string>
+  <string name="home_genre_simulation">Mô phỏng</string>
+  <string name="home_genre_idle_and_clicker">Idle &amp; Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Hành động</string>
+  <string name="home_genre_card_and_board">Thẻ bài &amp; Bàn cờ</string>
+  <string name="home_genre_fantasy">Giả tưởng</string>
+  <string name="home_genre_strategy">Chiến thuật</string>
+  <string name="home_genre_horror">Kinh dị</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Mới · hôm nay</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">Mới · %d ngày trước</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Kết thúc hôm nay</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">Kết thúc sau %d ngày</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Tùy chọn</string>
   <string name="toolbar_logo_talkback">Trang chủ</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">Biên tập</string>
   <string name="fixed_bundle_trending_title">Thịnh hành</string>
   <string name="fixed_bundle_highlighted">Nổi bật</string>
+  <string name="home_suggested_title">Đề xuất cho bạn</string>
   <string name="retry_button" comment="button_retry_title">Thử lại</string>
   <string name="install_waiting_installation_message">Đang chờ cài đặt</string>
   <string name="install_installing_message">Đang cài đặt</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">Tìm kiếm được đề xuất</string>
   <string name="search_recent_title">Tìm kiếm gần đây</string>
   <string name="search_popular_title">Tìm kiếm phổ biến</string>
+  <string name="search_popular_now_title">Phổ biến hiện nay</string>
+  <string name="search_browse_title">Duyệt theo thể loại</string>
+  <string name="search_typing_apps_title">Trò chơi</string>
   <string name="search_bar_label">Tìm kiếm trò chơi...</string>
   <string name="search_empty_body">Rất tiếc, không có kết quả nào cho \"%s\".\nHãy thử bằng từ khóa khác!</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">Bài viết biên tập</string>
   <string name="tag_categories">Danh mục</string>
   <string name="tag_bonus">Tiền thưởng</string>
+  <string name="bonus_tag_percentage">+%1$s%% Phần thưởng</string>
   <string name="tag_rewards">Phần thưởng</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Bạn đang thích Roblox? 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">Mới</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Bắt đầu kiếm tiền</string>
+  <string name="play_and_earn_sign_in_error_no_account">Không tìm thấy tài khoản Google trên điện thoại này.</string>
+  <string name="play_and_earn_sign_in_error_generic">Không thể đăng nhập.</string>
+  <string name="play_and_earn_sign_in_error_connection">Không thể đăng nhập. Kiểm tra kết nối của bạn.</string>
+  <string name="play_and_earn_bonus_already_collected">Đã nhận phần thưởng chào mừng.</string>
+  <string name="play_and_earn_bonus_not_available">Phần thưởng hiện không khả dụng. Thử lại sau.</string>
+  <string name="play_and_earn_bonus_failed">Không thể nhận phần thưởng. Kiểm tra kết nối của bạn.</string>
   <string name="play_and_earn_level_up_rewards_title">Nâng cấp phần thưởng của bạn!</string>
   <string name="play_and_earn_login_unlock_access_body">Đăng nhập để mở khóa quyền truy cập vào những phần thưởng tuyệt vời trong khi bạn chơi!</string>
   <string name="play_and_earn_install_sign_in_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">Cập nhật ngay</string>
   <string name="play_and_earn_hold_title">Phần thưởng của bạn đang bị tạm giữ</string>
   <string name="play_and_earn_hold_generic_body">Tài khoản của bạn đã bị hạn chế bởi các bước kiểm tra bảo mật của chúng tôi.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Đã phát hiện nhiều hơn một tài khoản trên điện thoại này. Play &amp; Earn chỉ cho phép một tài khoản trên mỗi điện thoại.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Tài khoản này đã được dùng trên quá nhiều điện thoại.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Tài khoản này đã được dùng từ nhiều quốc gia trong thời gian ngắn.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">Đã phát hiện kết nối ẩn vị trí của bạn.</string>
+  <string name="play_and_earn_hold_reason_manual">Đội ngũ của chúng tôi đã hạn chế tài khoản này.</string>
+  <string name="play_and_earn_hold_until">Đến %1$s</string>
+  <string name="play_and_earn_hold_permanent">Hạn chế này là vĩnh viễn.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Các đơn vị của bạn vẫn được giữ lại.</string>
   <string name="play_and_earn_hold_can_still_play">Bạn vẫn có thể cài đặt và chơi mọi trò chơi.</string>
   <string name="play_and_earn_hold_support">Bạn nghĩ đây là nhầm lẫn? Bạn có thể tìm Hỗ trợ trong Cài đặt.</string>
@@ -548,6 +593,7 @@
   <string name="search_sponsored_install">Cài đặt</string>
   <string name="search_sponsored_suggested">Đề xuất cho bạn 🔥</string>
   <string name="search_sponsored_label">Được tài trợ</string>
+  <string name="search_best_match_label">Phù hợp nhất</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Càng nhiều trò chơi được cài đặt, càng có nhiều cách để tiến bộ."</string>
   <string name="gamegenie_companion_game_choice_title">Các trò chơi đã cài đặt của bạn</string>
@@ -695,4 +741,14 @@
   <string name="play_and_earn_rewards_install_play_title">Cài đặt trò chơi. Chơi trò yêu thích của bạn.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Đăng nhập để chúng tôi biết gửi <1>%1$s</1> của bạn đến đâu.]]></string>
   <string name="play_and_earn_tap_to_collect">Nhấn để nhận</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">Đang ẩn %s trò chơi đã có trên điện thoại của bạn</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">Đang hiện %s trò chơi đã có trên điện thoại của bạn</item>
+  </plurals>
+  <string name="top_charts_installed_show">Hiện</string>
+  <string name="top_charts_installed_hide">Ẩn</string>
+  <string name="top_charts_filter_all">Tất cả</string>
+  <string name="top_charts_all_installed_body">Mọi thứ trong bảng xếp hạng này đã có trên điện thoại của bạn</string>
 </resources>

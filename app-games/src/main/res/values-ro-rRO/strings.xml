@@ -27,6 +27,14 @@
   <string name="my_games_empty">Nu am putut găsi jocuri instalate pe dispozitivul tău!</string>
   <string name="my_games_progress_message">Îți organizăm jocurile</string>
   <string name="empty_category_body">Nu există aplicații în această categorie...încă!</string>
+  <plurals name="categories_games_count">
+    <item quantity="one">%s joc</item>
+    <item quantity="few">%s jocuri</item>
+    <item quantity="other">%s de jocuri</item>
+  </plurals>
+  <string name="category_sort_top">Top</string>
+  <string name="category_sort_new">Noi</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">Primește notificări!</string>
   <string name="notification_preparing_title">În pregătire</string>
@@ -37,6 +45,31 @@
   <string name="notification_downloading_body">Se descarcă %1$s%% din %2$s</string>
   <string name="notification_waiting_for_wifi_title">Se așteaptă Wi-Fi</string>
   <string name="notifications_context_body">Te vom ține la curent cu cele mai noi tendințe din lumea jocurilor!</string>
+  <string name="home_genres_title">Răsfoiește după gen</string>
+  <string name="home_genre_simulation">Simulare</string>
+  <string name="home_genre_idle_and_clicker">Idle și Clicker</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">Acțiune</string>
+  <string name="home_genre_card_and_board">Cărți și jocuri de masă</string>
+  <string name="home_genre_fantasy">Fantasy</string>
+  <string name="home_genre_strategy">Strategie</string>
+  <string name="home_genre_horror">Groază</string>
+  <string name="home_genre_anime_inspired">Anime</string>
+  <string name="home_genre_casual">Casual</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">Battle Royale</string>
+  <string name="home_just_arrived_new_today">Nou · azi</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="one">Nou · acum %d zi</item>
+    <item quantity="few">Nou · acum %d zile</item>
+    <item quantity="other">Nou · acum %d de zile</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">Se încheie azi</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="one">Se încheie în %d zi</item>
+    <item quantity="few">Se încheie în %d zile</item>
+    <item quantity="other">Se încheie în %d de zile</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">Opțiuni</string>
   <string name="toolbar_logo_talkback">Acasă</string>
@@ -59,6 +92,7 @@
   <string name="fixed_bundle_editorial_title">Editorial</string>
   <string name="fixed_bundle_trending_title">Populare</string>
   <string name="fixed_bundle_highlighted">Evidențiat</string>
+  <string name="home_suggested_title">Sugestii pentru tine</string>
   <string name="retry_button" comment="button_retry_title">Reîncearcă</string>
   <string name="install_waiting_installation_message">Se așteaptă instalarea</string>
   <string name="install_installing_message">Se instalează</string>
@@ -139,6 +173,9 @@
   <string name="search_suggested_title">Căutări recomandate</string>
   <string name="search_recent_title">Căutări recente</string>
   <string name="search_popular_title">Căutări populare</string>
+  <string name="search_popular_now_title">Populare acum</string>
+  <string name="search_browse_title">Răsfoiește după gen</string>
+  <string name="search_typing_apps_title">Jocuri</string>
   <string name="search_bar_label">Se caută jocuri...</string>
   <string name="search_empty_body">Ups, nu există rezultate pentru %s.\nFolosește alte cuvinte!</string>
   <!-- Install -->
@@ -374,6 +411,7 @@
   <string name="tag_editorial">Editorial</string>
   <string name="tag_categories">Categorii</string>
   <string name="tag_bonus">Bonus</string>
+  <string name="bonus_tag_percentage">+%1$s%% Bonus</string>
   <string name="tag_rewards">Recompense</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Îți place Roblox? 🔥</string>
@@ -403,6 +441,12 @@
   <string name="new_badge">Nou</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">Începeți să câștigați</string>
+  <string name="play_and_earn_sign_in_error_no_account">Nu s-a găsit niciun cont Google pe acest telefon.</string>
+  <string name="play_and_earn_sign_in_error_generic">Conectarea nu a reușit.</string>
+  <string name="play_and_earn_sign_in_error_connection">Conectarea nu a reușit. Verifică-ți conexiunea.</string>
+  <string name="play_and_earn_bonus_already_collected">Bonusul de bun venit a fost deja colectat.</string>
+  <string name="play_and_earn_bonus_not_available">Bonusul nu este disponibil acum. Încearcă din nou mai târziu.</string>
+  <string name="play_and_earn_bonus_failed">Bonusul nu a putut fi colectat. Verifică-ți conexiunea.</string>
   <string name="play_and_earn_level_up_rewards_title">Creșteți-vă recompensele!</string>
   <string name="play_and_earn_login_unlock_access_body">Conectează-te pentru a debloca accesul la premii incredibile în timp ce joci!</string>
   <string name="play_and_earn_install_sign_in_title">Conectează-te pentru a începe să câștigi</string>
@@ -429,6 +473,13 @@
   <string name="play_and_earn_blocked_update_button">Actualizează acum</string>
   <string name="play_and_earn_hold_title">Recompensele tale sunt suspendate</string>
   <string name="play_and_earn_hold_generic_body">Contul tău a fost restricționat de verificările noastre de securitate.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Pe acest telefon a fost detectat mai mult de un cont. Play &amp; Earn permite un singur cont pe telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">Acest cont a fost folosit pe prea multe telefoane.</string>
+  <string name="play_and_earn_hold_reason_country_changes">Acest cont a fost folosit din mai multe țări într-un timp scurt.</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">A fost detectată o conexiune care îți ascunde locația.</string>
+  <string name="play_and_earn_hold_reason_manual">Echipa noastră a restricționat acest cont.</string>
+  <string name="play_and_earn_hold_until">Până la %1$s</string>
+  <string name="play_and_earn_hold_permanent">Această restricție este permanentă.</string>
   <string name="play_and_earn_hold_units_kept_no_count">Îți păstrezi unitățile.</string>
   <string name="play_and_earn_hold_can_still_play">Poți în continuare să instalezi și să joci orice joc.</string>
   <string name="play_and_earn_hold_support">Crezi că e o greșeală? Găsești Suport în Setări.</string>
@@ -582,6 +633,7 @@
   <string name="search_sponsored_install">Instalați</string>
   <string name="search_sponsored_suggested">Sugestii pentru tine 🔥</string>
   <string name="search_sponsored_label">Sponsorizat</string>
+  <string name="search_best_match_label">Cel mai bun rezultat</string>
   <string name="game_genie_chat_name">GameGenie ✨</string>
   <string name="game_genie_more_installed">"Mai multe jocuri instalate înseamnă mai multe modalități de a progresa."</string>
   <string name="gamegenie_companion_game_choice_title">Jocurile instalate</string>
@@ -735,4 +787,18 @@
   <string name="play_and_earn_rewards_install_play_title">Instalează jocuri. Joacă-ți preferatul.</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[Conectează-te ca să știm unde să-ți trimitem <1>%1$s</1>.]]></string>
   <string name="play_and_earn_tap_to_collect">Atinge pentru a colecta</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="one">Ascuns: %s joc (deja pe telefon)</item>
+    <item quantity="few">Ascuns: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Ascuns: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="one">Afișat: %s joc (deja pe telefon)</item>
+    <item quantity="few">Afișat: %s jocuri (deja pe telefon)</item>
+    <item quantity="other">Afișat: %s de jocuri (deja pe telefon)</item>
+  </plurals>
+  <string name="top_charts_installed_show">Afișează</string>
+  <string name="top_charts_installed_hide">Ascunde</string>
+  <string name="top_charts_filter_all">Toate</string>
+  <string name="top_charts_all_installed_body">Tot ce este în această listă se află deja pe telefon</string>
 </resources>

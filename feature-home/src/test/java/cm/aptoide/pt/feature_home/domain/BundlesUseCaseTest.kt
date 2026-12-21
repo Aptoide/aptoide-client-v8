@@ -7,6 +7,8 @@ import cm.aptoide.pt.feature_home.data.WidgetsRepository
 import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.Optional
 
@@ -91,9 +93,70 @@ internal class BundlesUseCaseTest {
     assertEquals(0, v7.asked)
   }
 
-  private fun urlsCache() = UrlsCache(object : UrlsCacheInitializer {
-    override suspend fun initialise(): Map<String, String> = emptyMap()
-  })
+  @Test
+  fun `What a source's rows offer more of is kept for the screen that shows it`() =
+    coScenario {
+      m Given "a source whose row offers to see all of a collection"
+      val source = Source(
+        listOf(row("home-top-royale", more = "newservices/listApps/collection=top-royale"))
+      )
+      val urls = urlsCache()
+      val useCase = BundlesUseCase(Widgets(), urls, Optional.of(source))
+
+      m When "the home is read"
+      useCase.getHomeBundles()
+
+      m Then "the url is found by the tag of what the row offers, for the fifty a row's rest is"
+      assertEquals(
+        "newservices/listApps/collection=top-royale/limit=50",
+        urls.get("home-top-royale-more"),
+      )
+    }
+
+  @Test
+  fun `Keeping a source's urls does not stand in for the urls v7 gives`() = coScenario {
+    // The cache reads the urls of v7 the first time it is asked while it holds none of them:
+    // other screens find theirs that way, whatever home is shown
+    m Given "a source whose row offers more, and urls only v7 gives"
+    val source = Source(
+      listOf(row("home-top-royale", more = "newservices/listApps/collection=top-royale"))
+    )
+    val urls = urlsCache(ofV7 = mapOf("apps-group-trending-more" to "listApps/group=trending"))
+    val useCase = BundlesUseCase(Widgets(), urls, Optional.of(source))
+
+    m When "the home is read, and then an url of v7 is asked for"
+    useCase.getHomeBundles()
+    val ofV7 = urls.get("apps-group-trending-more")
+
+    m Then "it is found, and so is the row's"
+    assertEquals("listApps/group=trending", ofV7)
+    assertEquals(
+      "newservices/listApps/collection=top-royale/limit=50",
+      urls.get("home-top-royale-more"),
+    )
+  }
+
+  @Test
+  fun `A home read anew marks what its rows offer to be read anew too`() = coScenario {
+    m Given "a home read from a source whose row offers more"
+    val source = Source(
+      listOf(row("home-top-royale", more = "newservices/listApps/collection=top-royale"))
+    )
+    val urls = urlsCache()
+    BundlesUseCase(Widgets(), urls, Optional.of(source)).getHomeBundles()
+
+    m When "everything kept is marked as old, as a pull to refresh does"
+    urls.invalidate()
+
+    m Then "the rest of the row is among what is to be read anew, once"
+    assertTrue(urls.isInvalid("home-top-royale-more"))
+    assertFalse(urls.isInvalid("home-top-royale-more"))
+  }
+
+  private fun urlsCache(ofV7: Map<String, String> = emptyMap()) =
+    UrlsCache(object : UrlsCacheInitializer {
+      override suspend fun initialise(): Map<String, String> = ofV7
+    })
 
   private fun widget(tag: String) = Widget(
     title = "Title of $tag",
@@ -108,9 +171,11 @@ internal class BundlesUseCaseTest {
     url = null,
   )
 
-  private fun row(tag: String) = Bundle(
+  private fun row(tag: String, more: String? = null) = Bundle(
     title = "Title of $tag",
-    actions = emptyList(),
+    actions = listOfNotNull(
+      more?.let { WidgetAction(type = WidgetActionType.BUTTON, tag = "$tag-more", url = it) }
+    ),
     type = Type.APP_GRID,
     tag = tag,
   )

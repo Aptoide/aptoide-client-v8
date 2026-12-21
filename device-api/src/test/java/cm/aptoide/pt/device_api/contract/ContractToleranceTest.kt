@@ -8,6 +8,7 @@ import cm.aptoide.pt.device_api.generated.model.HomeResponse
 import cm.aptoide.pt.device_api.generated.model.PromoCardResponse
 import cm.aptoide.pt.device_api.generated.model.PromoKind
 import cm.aptoide.pt.device_api.generated.model.SearchResponse
+import cm.aptoide.pt.device_api.generated.model.Subtype
 import cm.aptoide.pt.device_api.union.HomeSection
 import cm.aptoide.pt.device_api.union.PromoTarget
 import cm.aptoide.pt.test.gherkin.scenario
@@ -91,6 +92,114 @@ internal class ContractToleranceTest {
     assertEquals("Top", top.title)
     assertEquals("com.b", top.apps?.single()?.packageName)
   }
+
+  @Test
+  fun `An editorial card is read with what it says of its article`() = scenario {
+    m Given "a home with two editorial cards, one of a kind added after this build"
+    val home = """
+      {"variant":"aptoide-games","sections":[
+        {"type":"editorial_card","section_slug":"editorial","slug":"vikings","title":"Vikings",
+         "cover_image_url":"https://img.test/v.jpg","subtype":"news","summary":"A new season.",
+         "published_at":"2026-10-29T15:00:57Z","view_count":6},
+        {"type":"editorial_card","slug":"cast","title":"Cast","subtype":"podcast",
+         "summary":null,"published_at":null,"view_count":null}
+      ]}
+    """
+
+    m When "it is read"
+    val cards = gson.read<HomeResponse>(home).sections.orEmpty()
+      .map { assertInstanceOf(HomeSection.EditorialCard::class.java, it).section }
+
+    m Then "the first says its kind, summary, date and views as sent"
+    assertEquals(Subtype.NEWS, cards[0].subtype)
+    assertEquals("A new season.", cards[0].summary)
+    assertEquals("2026-10-29T15:00:57Z", cards[0].publishedAt)
+    assertEquals(6, cards[0].viewCount)
+    m And "the second is whole, without the kind this build does not know"
+    assertEquals("cast", cards[1].slug)
+    assertNull(cards[1].subtype)
+    assertNull(cards[1].summary)
+    assertNull(cards[1].publishedAt)
+    assertNull(cards[1].viewCount)
+  }
+
+  @Test
+  fun `A row of articles is read with its articles, a kind this build does not know included`() =
+    scenario {
+      m Given "a home with a row of two articles, the second of a kind added after this build"
+      val home = """
+        {"variant":"aptoide-games","sections":[
+          {"type":"editorial_list","section_slug":"editorial","title":"Editorial",
+           "has_more":true,"items":[
+            {"slug":"vikings","locale":"en","subtype":"news","title":"Vikings",
+             "summary":"A new season.","cover_image_url":"https://img.test/v.jpg",
+             "published_at":"2026-10-29T15:00:57Z","view_count":6},
+            {"slug":"cast","locale":"en","subtype":"podcast","title":"Cast","summary":null,
+             "cover_image_url":null,"published_at":null,"view_count":0}
+          ]}
+        ]}
+      """
+
+      m When "it is read"
+      val row = gson.read<HomeResponse>(home).sections.orEmpty().single()
+        .let { assertInstanceOf(HomeSection.EditorialList::class.java, it).section }
+
+      m Then "the row says its title, its name and that it has more"
+      assertEquals("Editorial", row.title)
+      assertEquals("editorial", row.sectionSlug)
+      assertEquals(true, row.hasMore)
+      m And "its articles are whole and in order, the second without its unknown kind"
+      val items = row.items.orEmpty()
+      assertEquals(listOf("vikings", "cast"), items.map { it.slug })
+      assertEquals(Subtype.NEWS, items[0].subtype)
+      assertEquals("2026-10-29T15:00:57Z", items[0].publishedAt)
+      assertEquals(6, items[0].viewCount)
+      assertNull(items[1].subtype)
+      assertEquals("Cast", items[1].title)
+    }
+
+  @Test
+  fun `A place for a row the app draws itself is read with the row it is for`() = scenario {
+    m Given "a home that places two of the app's own rows, one of them unnamed, among its own"
+    val home = """
+      {"variant":"aptoide-games","sections":[
+        {"type":"client_slot","slot":"my_games","section_slug":"my-games"},
+        {"type":"top_chart","title":"Top","apps":[{"package_name":"com.b"}]},
+        {"type":"client_slot","slot":"sponsored_row","section_slug":null}
+      ]}
+    """
+
+    m When "it is read"
+    val sections = gson.read<HomeResponse>(home).sections.orEmpty()
+
+    m Then "each place says which row it is for, and the name the service gave it"
+    val first = assertInstanceOf(HomeSection.ClientSlot::class.java, sections[0]).section
+    val last = assertInstanceOf(HomeSection.ClientSlot::class.java, sections[2]).section
+    assertEquals("my_games" to "my-games", first.slot to first.sectionSlug)
+    assertEquals("sponsored_row" to null, last.slot to last.sectionSlug)
+    m And "the section between them is whole"
+    assertInstanceOf(HomeSection.TopChart::class.java, sections[1])
+  }
+
+  @Test
+  fun `A place for a row of a later contract, or for none, is read and left to its reader`() =
+    scenario {
+      m Given "a home with a place for a row this build does not draw, and one that names none"
+      val home = """
+        {"sections":[
+          {"type":"client_slot","slot":"daily_quest","section_slug":"quests"},
+          {"type":"client_slot"}
+        ]}
+      """
+
+      m When "it is read"
+      val sections = gson.read<HomeResponse>(home).sections.orEmpty()
+
+      m Then "neither fails the home: the row asked for is there to be judged, or missing"
+      val slots = sections.map { assertInstanceOf(HomeSection.ClientSlot::class.java, it).section }
+      assertEquals(listOf<String?>("daily_quest", null), slots.map { it.slot })
+      assertEquals(listOf<String?>("quests", null), slots.map { it.sectionSlug })
+    }
 
   @Test
   fun `A home section without a readable type is unknown`() = scenario {

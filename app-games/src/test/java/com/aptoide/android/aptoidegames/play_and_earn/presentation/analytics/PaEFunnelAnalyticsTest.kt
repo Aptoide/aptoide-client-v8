@@ -13,6 +13,7 @@ import cm.aptoide.pt.campaigns.domain.PaEMissionType
 import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventException
+import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.PaERewardsShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -181,14 +182,14 @@ internal class PaEFunnelAnalyticsTest {
 
     m When "Learn more is tapped on a paused game, and the restricted screen is shown"
     analytics.sendPaERewardsBlockedLearnMoreClick("com.game", "paused")
-    analytics.sendPaERestrictedShown()
+    analytics.sendPaERestrictedShown(reason = null, permanent = false)
 
-    m Then "both are logged"
+    m Then "both are logged, the restriction without a known reason as none (AND-1008)"
     assertEquals(
       listOf(
         "pae_rewards_blocked_click_learnmore" to
           mapOf("package_name" to "com.game", "state" to "paused"),
-        "pae_restricted_shown" to null,
+        "pae_restricted_shown" to mapOf("reason" to "none", "permanent" to "no"),
       ),
       logged,
     )
@@ -207,7 +208,7 @@ internal class PaEFunnelAnalyticsTest {
     analytics.sendPaERewardsStateShown("com.game", shown)
     analytics.sendPaEInstallConfirmed("com.game", shown)
     analytics.sendPaERewardsBlockedLearnMoreClick("com.game", "paused")
-    analytics.sendPaERestrictedShown()
+    analytics.sendPaERestrictedShown(reason = null, permanent = false)
 
     m Then "no name is longer than 40 characters"
     assertEquals(8, logged.size)
@@ -556,8 +557,9 @@ internal class PaEFunnelAnalyticsTest {
     bonus.bonusEnded(PaERefusalException(PaERefusal(PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT)))
     bonus.bonusEnded(IOException("offline"))
     bonus.bonusEnded(EventException("HTTP 500"))
+    bonus.bonusEnded(EventForbiddenException("Not available"))
 
-    m Then "each is one result with its code"
+    m Then "each is one result with its code; a 403 with no code is refused, unknown (AND-1009)"
     assertEquals(
       listOf(
         mapOf("result" to "collected", "code" to "none"),
@@ -565,6 +567,7 @@ internal class PaEFunnelAnalyticsTest {
         mapOf("result" to "refused", "code" to "sign_in_bonus_device_limit"),
         mapOf("result" to "failed", "code" to "network"),
         mapOf("result" to "failed", "code" to "http"),
+        mapOf("result" to "refused", "code" to "unknown"),
       ),
       logged.map { (name, params) -> params.also { assertEquals("pae_bonus_result", name) } },
     )

@@ -6,6 +6,7 @@ import cm.aptoide.pt.device_api.network.DeviceProfile
 import cm.aptoide.pt.test.gherkin.coScenario
 import com.aptoide.android.aptoidegames.apkfy.di.apkfyCatalogFallback
 import com.aptoide.android.aptoidegames.newservices.CATALOG_VARIANT
+import com.aptoide.android.aptoidegames.newservices.di.RecordedCalls
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -32,18 +33,38 @@ internal class ApkfyCatalogFallbackTest {
   @AfterEach
   fun tearDown() = server.shutdown()
 
-  private fun fallback() = apkfyCatalogFallback(
+  private fun fallback(calls: RecordedCalls = RecordedCalls()) = apkfyCatalogFallback(
     api = Retrofit.Builder()
       .baseUrl(server.url("/"))
       .addConverterFactory(GsonConverterFactory.create())
       .build()
       .create(AppsApi::class.java),
     storeName = "a-store",
+    campaignRepository = calls,
     deviceProfile = {
       DeviceProfile(sdk = 34, abis = listOf("arm64-v8a"), tv = false, density = 480)
     },
     locale = { "pt-PT" },
   )
+
+  @Test
+  fun `A title the service tracks carries its download call, made as the build makes them`() =
+    coScenario {
+      m Given "a service that knows the title and tracks it, and what the build makes calls with"
+      server.enqueue(
+        MockResponse().setBody(
+          """{"package_name":"com.cohort","tracking_urls":{"download":[""" +
+            """{"name":"aptoide-mmp","url":"https://mmp.test/download?p=com.cohort"}]}}"""
+        )
+      )
+      val calls = RecordedCalls()
+
+      m When "the fallback is asked for it and the title's download is reported"
+      fallback(calls).detail("com.cohort").campaigns?.sendDownloadEvent(type = "aptoide-mmp")
+
+      m Then "the call sent with it is made through what the build was given"
+      assertEquals(listOf("https://mmp.test/download?p=com.cohort"), calls.made)
+    }
 
   @Test
   fun `A title is looked up among the apps Google certifies`() = coScenario {

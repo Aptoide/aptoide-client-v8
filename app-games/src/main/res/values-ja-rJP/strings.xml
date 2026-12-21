@@ -27,6 +27,12 @@
   <string name="my_games_empty">お使いのデバイスにインストールされているゲームが見つかりませんでした</string>
   <string name="my_games_progress_message">ゲームを整理</string>
   <string name="empty_category_body">このカテゴリのアプリはありません...</string>
+  <plurals name="categories_games_count">
+    <item quantity="other">%s件のゲーム</item>
+  </plurals>
+  <string name="category_sort_top">人気</string>
+  <string name="category_sort_new">新着</string>
+  <string name="category_sort_az">A–Z</string>
   <!-- Notifications -->
   <string name="notifications_context_title">通知を受け取る</string>
   <string name="notification_preparing_title">準備中</string>
@@ -37,6 +43,27 @@
   <string name="notification_downloading_body">%2$sの%1$s%%をダウンロードしています。</string>
   <string name="notification_waiting_for_wifi_title">Wi-Fi待ち</string>
   <string name="notifications_context_body">ゲーム界の最新トレンドをお伝えします！</string>
+  <string name="home_genres_title">ジャンルから探す</string>
+  <string name="home_genre_simulation">シミュレーション</string>
+  <string name="home_genre_idle_and_clicker">放置・クリッカー</string>
+  <string name="home_genre_mmorpgs">MMORPG</string>
+  <string name="home_genre_action">アクション</string>
+  <string name="home_genre_card_and_board">カード・ボード</string>
+  <string name="home_genre_fantasy">ファンタジー</string>
+  <string name="home_genre_strategy">ストラテジー</string>
+  <string name="home_genre_horror">ホラー</string>
+  <string name="home_genre_anime_inspired">アニメ</string>
+  <string name="home_genre_casual">カジュアル</string>
+  <string name="home_genre_rpg">RPG</string>
+  <string name="home_genre_battle_royale">バトルロイヤル</string>
+  <string name="home_just_arrived_new_today">新着 · 今日</string>
+  <plurals name="home_just_arrived_new_days_ago">
+    <item quantity="other">新着 · %d日前</item>
+  </plurals>
+  <string name="home_seasonal_ends_today">本日終了</string>
+  <plurals name="home_seasonal_ends_in_days">
+    <item quantity="other">あと%d日で終了</item>
+  </plurals>
   <!-- Talkback -->
   <string name="home_overflow_talkback">オプション</string>
   <string name="toolbar_logo_talkback">ホーム</string>
@@ -59,6 +86,7 @@
   <string name="fixed_bundle_editorial_title">エディトリアル</string>
   <string name="fixed_bundle_trending_title">トレンド</string>
   <string name="fixed_bundle_highlighted">注目</string>
+  <string name="home_suggested_title">おすすめ</string>
   <string name="retry_button" comment="button_retry_title">再試行</string>
   <string name="install_waiting_installation_message">インストール待ち</string>
   <string name="install_installing_message">インストール中</string>
@@ -137,6 +165,9 @@
   <string name="search_suggested_title">おすすめ検索</string>
   <string name="search_recent_title">最近の検索</string>
   <string name="search_popular_title">人気の検索</string>
+  <string name="search_popular_now_title">今人気</string>
+  <string name="search_browse_title">ジャンルから探す</string>
+  <string name="search_typing_apps_title">ゲーム</string>
   <string name="search_bar_label">ゲームを検索...</string>
   <string name="search_empty_body">\"%s\"に一致する結果はありません。\n別の単語で試してください。</string>
   <!-- Install -->
@@ -350,6 +381,7 @@
   <string name="tag_editorial">エディトリアル</string>
   <string name="tag_categories">カテゴリー</string>
   <string name="tag_bonus">ボーナス</string>
+  <string name="bonus_tag_percentage">+%1$s%% ボーナス</string>
   <string name="tag_rewards">報酬</string>
   <!-- AB Test for roblox companion apps -->
   <string name="companion_apps_roblox_notification_title">Robloxを楽しんでいますか？ 🔥</string>
@@ -379,6 +411,12 @@
   <string name="new_badge">新着</string>
   <!-- Play and Earn -->
   <string name="play_and_earn_start_earning_title">今すぐ稼ぎ始めよう</string>
+  <string name="play_and_earn_sign_in_error_no_account">このスマートフォンにGoogleアカウントが見つかりません。</string>
+  <string name="play_and_earn_sign_in_error_generic">サインインできませんでした。</string>
+  <string name="play_and_earn_sign_in_error_connection">サインインできませんでした。接続を確認してください。</string>
+  <string name="play_and_earn_bonus_already_collected">ウェルカムボーナスはすでに受け取り済みです。</string>
+  <string name="play_and_earn_bonus_not_available">現在ボーナスは利用できません。後でもう一度お試しください。</string>
+  <string name="play_and_earn_bonus_failed">ボーナスを受け取れませんでした。接続を確認してください。</string>
   <string name="play_and_earn_level_up_rewards_title">報酬をレベルアップ！</string>
   <string name="play_and_earn_login_unlock_access_body">プレイしながらログインして、素晴らしい賞品へのアクセスをアンロックしよう！</string>
   <string name="play_and_earn_install_sign_in_title">ログインして報酬を獲得しよう</string>
@@ -405,6 +443,13 @@
   <string name="play_and_earn_blocked_update_button">今すぐアップデート</string>
   <string name="play_and_earn_hold_title">報酬は保留中です</string>
   <string name="play_and_earn_hold_generic_body">セキュリティチェックにより、アカウントが制限されました。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">このスマートフォンで複数のアカウントが検出されました。Play &amp; Earn はスマートフォン1台につき1アカウントのみ利用できます。</string>
+  <string name="play_and_earn_hold_reason_multiple_devices">このアカウントは多すぎるスマートフォンで使用されました。</string>
+  <string name="play_and_earn_hold_reason_country_changes">このアカウントは短期間に複数の国から使用されました。</string>
+  <string name="play_and_earn_hold_reason_anonymous_network">位置情報を隠す接続が検出されました。</string>
+  <string name="play_and_earn_hold_reason_manual">チームがこのアカウントを制限しました。</string>
+  <string name="play_and_earn_hold_until">%1$s まで</string>
+  <string name="play_and_earn_hold_permanent">この制限は永続的です。</string>
   <string name="play_and_earn_hold_units_kept_no_count">ユニットは保持されます。</string>
   <string name="play_and_earn_hold_can_still_play">引き続きすべてのゲームをインストールしてプレイできます。</string>
   <string name="play_and_earn_hold_support">誤りだと思われますか？サポートは［設定］にあります。</string>
@@ -548,6 +593,7 @@
   <string name="search_sponsored_install">インストール</string>
   <string name="search_sponsored_suggested">おすすめ 🔥</string>
   <string name="search_sponsored_label">スポンサー提供</string>
+  <string name="search_best_match_label">ベストマッチ</string>
   <string name="game_genie_chat_name">ゲームジーニー ✨</string>
   <string name="game_genie_more_installed">"インストールされたゲームが増えれば増えるほど、進める方法も増える。"</string>
   <string name="gamegenie_companion_game_choice_title">インストール済みのゲーム</string>
@@ -695,4 +741,14 @@
   <string name="play_and_earn_rewards_install_play_title">ゲームをインストール。お気に入りをプレイ。</string>
   <string name="play_and_earn_sign_in_reward_body"><![CDATA[<1>%1$s</1> の送信先を確認するためサインインしてください。]]></string>
   <string name="play_and_earn_tap_to_collect">タップして受け取る</string>
+  <plurals name="top_charts_installed_hidden">
+    <item quantity="other">スマホにインストール済みの%s件のゲームを非表示中</item>
+  </plurals>
+  <plurals name="top_charts_installed_shown">
+    <item quantity="other">スマホにインストール済みの%s件のゲームを表示中</item>
+  </plurals>
+  <string name="top_charts_installed_show">表示</string>
+  <string name="top_charts_installed_hide">非表示</string>
+  <string name="top_charts_filter_all">すべて</string>
+  <string name="top_charts_all_installed_body">このランキングにあるものは、すべてスマホにインストール済みです</string>
 </resources>
