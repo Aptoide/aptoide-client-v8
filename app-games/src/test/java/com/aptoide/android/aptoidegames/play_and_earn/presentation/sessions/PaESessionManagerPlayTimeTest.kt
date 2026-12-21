@@ -12,14 +12,12 @@ import cm.aptoide.pt.play_and_earn.sessions.domain.SessionEndInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionInfo
 import cm.aptoide.pt.play_and_earn.sessions.domain.SessionStartInfo
 import cm.aptoide.pt.test.gherkin.coScenario
-import com.aptoide.android.aptoidegames.analytics.AnalyticsSender
-import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPreferencesRepository
 import com.aptoide.android.aptoidegames.play_and_earn.domain.integrity.noSessionIntegrity
 import com.aptoide.android.aptoidegames.play_and_earn.domain.risk.PaEDeviceReport
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESession
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaESessionRefusals
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEAnalytics
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.silentMissionFunnel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PaEMissionManager
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.missions.PlayTimeMissionChecker
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -89,7 +87,7 @@ internal class PaESessionManagerPlayTimeTest {
     paeMissionsRepository = missions,
     paeMissionManager = PaEMissionManager(PlayTimeMissionChecker(), missions),
     paEPreferencesRepository = PaEPreferencesRepository(emptyDataStore),
-    paEAnalytics = PaEAnalytics(GenericAnalytics(object : AnalyticsSender {})),
+    missionFunnel = silentMissionFunnel(),
     paESessionRefusals = PaESessionRefusals(),
     deviceReport = PaEDeviceReport.None,
     sessionIntegrity = noSessionIntegrity(),

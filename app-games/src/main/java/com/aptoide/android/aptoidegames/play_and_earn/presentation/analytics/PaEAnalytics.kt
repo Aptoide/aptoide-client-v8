@@ -236,21 +236,111 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  // --- Play session lifecycle ---
+  // --- The mission funnel (AND-1023): list seen -> game page -> install click -> installed ->
+  // confirmed -> first play -> progress -> completed -> credited. Every step about one game
+  // carries package_name and tracking, so a GA4 funnel can join the steps and split them per
+  // game and tracking. The "once" rules live in PaEMissionFunnel. Values from fixed lists only.
 
-  fun sendPaESessionStart(packageName: String) {
+  /** A list of Play & Earn games came up, once per visit, with how many games it shows. */
+  fun sendPaEListShown(surface: PaEListSurface, count: Int) {
+    genericAnalytics.logEvent(
+      name = "pae_list_shown",
+      params = mapOfNonNull(P_SURFACE to surface.param, P_COUNT to count),
+    )
+  }
+
+  /** The tap on Install of a Play & Earn game, before the download starts. */
+  fun sendPaEInstallClick(
+    packageName: String,
+    entry: PaEInstallClickEntry,
+    tracking: PaETracking?,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_install_click",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_ENTRY to entry.param,
+        P_TRACKING to tracking.trackingParam(),
+      ),
+    )
+  }
+
+  /** @param first whether it is the account's first session of the game (AND-1023). */
+  fun sendPaESessionStart(packageName: String, first: Boolean, tracking: PaETracking?) {
     genericAnalytics.logEvent(
       name = "pae_session_start",
-      params = mapOfNonNull(P_PACKAGE_NAME to packageName)
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_FIRST to first.yesNo(),
+        P_TRACKING to tracking.trackingParam(),
+      ),
     )
   }
 
-  fun sendPaEMissionCompleted(packageName: String) {
+  /** A mission passed [milestone] percent: one of [PAE_MILESTONES]. */
+  fun sendPaEMissionProgress(
+    packageName: String,
+    missionType: PaEMissionType,
+    milestone: Int,
+    tracking: PaETracking?,
+  ) {
     genericAnalytics.logEvent(
-      name = "pae_mission_completed",
-      params = mapOfNonNull(P_PACKAGE_NAME to packageName)
+      name = "pae_mission_progress",
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_MISSION_TYPE to missionType.name.lowercase(),
+        P_MILESTONE to milestone.takeIf { it in PAE_MILESTONES },
+        P_TRACKING to tracking.trackingParam(),
+      ),
     )
   }
+
+  /** @param missionId from [paeMissionId], never the title. */
+  fun sendPaEMissionCompleted(
+    packageName: String,
+    missionId: String,
+    missionType: PaEMissionType,
+    units: Int,
+    tracking: PaETracking?,
+    source: PaEFunnelSource,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_mission_completed",
+      params = missionParams(packageName, missionId, missionType, units, tracking, source),
+    )
+  }
+
+  /** A mission's units were credited: the backend confirmed it, with units above zero. */
+  fun sendPaERewardCredited(
+    packageName: String,
+    missionId: String,
+    missionType: PaEMissionType,
+    units: Int,
+    tracking: PaETracking?,
+    source: PaEFunnelSource,
+  ) {
+    genericAnalytics.logEvent(
+      name = "pae_reward_credited",
+      params = missionParams(packageName, missionId, missionType, units, tracking, source),
+    )
+  }
+
+  private fun missionParams(
+    packageName: String,
+    missionId: String,
+    missionType: PaEMissionType,
+    units: Int,
+    tracking: PaETracking?,
+    source: PaEFunnelSource,
+  ) = mapOfNonNull(
+    P_PACKAGE_NAME to packageName,
+    P_MISSION_ID to missionId,
+    P_MISSION_TYPE to missionType.name.lowercase(),
+    // Bounded, whatever the backend sends.
+    P_UNITS to units.coerceIn(0, MAX_UNITS_PARAM),
+    P_TRACKING to tracking.trackingParam(),
+    P_SOURCE to source.param,
+  )
 
   // --- Device checks (AND-956) ---
 
@@ -572,6 +662,12 @@ private val PaERewardType.analyticsName: String
   get() = name.lowercase()
 
 private const val P_CHECKS = "checks"
+
+// AND-1023's parameters.
+private const val P_FIRST = "first"
+private const val P_MILESTONE = "milestone"
+private const val P_MISSION_ID = "mission_id"
+private const val MAX_UNITS_PARAM = 1_000_000
 private const val P_COUNT = "count"
 
 // Firebase Analytics drops the characters of a string parameter value past the 100th.

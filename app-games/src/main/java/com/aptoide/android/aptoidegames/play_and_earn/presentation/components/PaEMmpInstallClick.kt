@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import cm.aptoide.pt.download_view.presentation.DownloadUiState
 import cm.aptoide.pt.extensions.runPreviewable
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallClickEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.installs.PaEInstallStartedViewModel
 
 /**
@@ -19,6 +20,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.installs.PaEI
 class PaEMmpInstallClick internal constructor(
   private val packageName: String,
   private val position: Int? = null,
+  // AND-1023: the funnel's install tap, told before the install starts.
+  private val clicked: (packageName: String) -> Unit = {},
   private val send: (packageName: String, position: Int?) -> Unit,
 ) {
 
@@ -27,7 +30,11 @@ class PaEMmpInstallClick internal constructor(
 
   /** Wraps [onInstallStarted] so a fresh install also sends the clicks. */
   fun onInstallStarted(onInstallStarted: () -> Unit): () -> Unit = {
-    if (uiState is DownloadUiState.Install) send(packageName, position)
+    if (uiState is DownloadUiState.Install) {
+      // Analytics never keep the install from starting.
+      runCatching { clicked(packageName) }
+      send(packageName, position)
+    }
     onInstallStarted()
   }
 }
@@ -35,13 +42,21 @@ class PaEMmpInstallClick internal constructor(
 @Composable
 fun rememberPaEMmpInstallClick(
   packageName: String,
+  entry: PaEInstallClickEntry,
   position: Int? = null,
 ): PaEMmpInstallClick = runPreviewable(
-  preview = { remember(packageName, position) { PaEMmpInstallClick(packageName) { _, _ -> } } },
+  preview = {
+    remember(packageName, position) { PaEMmpInstallClick(packageName, send = { _, _ -> }) }
+  },
   real = {
     val vm = hiltViewModel<PaEInstallStartedViewModel>()
-    remember(packageName, position) {
-      PaEMmpInstallClick(packageName, position, vm.installTracker::onPaEViewInstallStarted)
+    remember(packageName, position, entry) {
+      PaEMmpInstallClick(
+        packageName = packageName,
+        position = position,
+        send = vm.installTracker::onPaEViewInstallStarted,
+        clicked = { vm.installClicked(it, entry) },
+      )
     }
   },
 )

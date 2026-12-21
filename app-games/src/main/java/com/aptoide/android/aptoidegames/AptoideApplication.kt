@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.Configuration
 import androidx.work.Configuration.Provider
+import cm.aptoide.pt.campaigns.data.PaEMissionsFetches
 import cm.aptoide.pt.feature_campaigns.AptoideMMPCampaign
 import cm.aptoide.pt.feature_campaigns.MMPLinkerCampaign
 import cm.aptoide.pt.feature_categories.analytics.AptoideAnalyticsInfoProvider
@@ -42,6 +43,7 @@ import com.aptoide.android.aptoidegames.installer.notifications.InstallerNotific
 import com.aptoide.android.aptoidegames.launch.AppLaunchPreferencesManager
 import com.aptoide.android.aptoidegames.network.AptoideGetHeaders
 import com.aptoide.android.aptoidegames.play_and_earn.domain.installs.PaEInstallTracker
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEMissionFunnel
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.crashlytics
@@ -151,6 +153,13 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   @Inject
   lateinit var paeInstallTracker: Lazy<PaEInstallTracker>
 
+  // AND-1023: the mission funnel reads every missions answer; built on the IO thread too.
+  @Inject
+  lateinit var paeMissionFunnel: Lazy<PaEMissionFunnel>
+
+  @Inject
+  lateinit var paeMissionsFetches: PaEMissionsFetches
+
   override fun onCreate() {
     FirebaseApp.initializeApp(this)
     super.onCreate()
@@ -175,6 +184,7 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     initTrendingAppsRecommendationManager()
     initInstalledPackagesSyncManager()
     initPaEInstallReports()
+    initPaEMissionFunnel()
   }
 
   // AND-954: reports the Play & Earn installs that finished while the app was not running, then
@@ -187,6 +197,15 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
           .filter { it.packageInfo != null }
           .map { it.packageName }
       )
+    }
+  }
+
+  // AND-1023: the progress, completions and credits a missions sync brings, whatever screen
+  // asked for it.
+  private fun initPaEMissionFunnel() {
+    if (applicationContext.isObbMoverProcess()) return
+    CoroutineScope(Dispatchers.IO).launch {
+      paeMissionFunnel.get().listen(paeMissionsFetches.fetches)
     }
   }
 

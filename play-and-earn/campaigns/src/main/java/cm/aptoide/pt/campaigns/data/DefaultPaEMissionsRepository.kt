@@ -36,7 +36,8 @@ import javax.inject.Singleton
 internal class DefaultPaEMissionsRepository @Inject constructor(
   private val paeCampaignsApi: PaECampaignsApi,
   private val paeMissionDao: PaeMissionDao,
-  private val dispatcher: CoroutineDispatcher
+  private val dispatcher: CoroutineDispatcher,
+  private val fetches: PaEMissionsFetches,
 ) : PaEMissionsRepository {
 
   // AND-901/AND-920: the Room cache keeps only the missions, so the tracking of the last fetch
@@ -130,6 +131,7 @@ internal class DefaultPaEMissionsRepository @Inject constructor(
     val entities = allMissions.map { it.toEntity(packageName) }
     paeMissionDao.replaceAppMissions(packageName, entities)
     missions.tracking?.let { trackings[packageName] = it } ?: trackings.remove(packageName)
+    fetches.fetched(packageName, missions)
 
     return missions
   }
