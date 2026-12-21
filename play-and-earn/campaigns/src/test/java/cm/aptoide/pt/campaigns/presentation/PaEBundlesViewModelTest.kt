@@ -104,10 +104,12 @@ internal class PaEBundlesViewModelTest {
   )
 
   @Test
-  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"), PaEBundlesUiState.NoConnection)
+  fun `Retry leaves no connection`() =
+    assertRetryLoads(IOException("offline"), PaEBundlesUiState.NoConnection)
 
   @Test
-  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException(), PaEBundlesUiState.Error)
+  fun `Retry leaves an error`() =
+    assertRetryLoads(IllegalStateException(), PaEBundlesUiState.Error)
 
   @Test
   fun `A late answer to an earlier load never replaces a newer one`() = coScenario {

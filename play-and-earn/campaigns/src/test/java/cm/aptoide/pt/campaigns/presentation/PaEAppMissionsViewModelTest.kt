@@ -150,10 +150,12 @@ internal class PaEAppMissionsViewModelTest {
     assertTabShows(IllegalStateException(), PaEMissionsUiState.Error)
 
   @Test
-  fun `Retry leaves no connection`() = assertRetryLoads(IOException("offline"), PaEMissionsUiState.NoConnection)
+  fun `Retry leaves no connection`() =
+    assertRetryLoads(IOException("offline"), PaEMissionsUiState.NoConnection)
 
   @Test
-  fun `Retry leaves an error`() = assertRetryLoads(IllegalStateException(), PaEMissionsUiState.Error)
+  fun `Retry leaves an error`() =
+    assertRetryLoads(IllegalStateException(), PaEMissionsUiState.Error)
 
   @Test
   fun `A failed reload keeps the missions shown`() = coScenario {
