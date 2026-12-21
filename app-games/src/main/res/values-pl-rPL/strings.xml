@@ -774,7 +774,7 @@
   <string name="play_and_earn_exchange_error_being_checked_body">Nie próbuj ponownie. Jeśli nagroda nie dotrze, skontaktuj się z nami: Ustawienia &gt; Wsparcie.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Jednostki tej realizacji są zablokowane do końca weryfikacji.</string>
   <string name="play_and_earn_exchange_error_region_body">Realizacja nie jest jeszcze dostępna w Twoim kraju.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Nie udało się zrealizować tej wymiany.</string>
+  <string name="play_and_earn_exchange_error_refused_body">Tej realizacji nie udało się ukończyć.</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Kolejna realizacja będzie możliwa: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zbyt wiele prób. Spróbuj ponownie po %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Nagroda wkrótce będzie dostępna</string>

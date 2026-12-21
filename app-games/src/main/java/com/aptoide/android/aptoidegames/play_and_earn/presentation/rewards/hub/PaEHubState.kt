@@ -162,13 +162,14 @@ fun paEChip(balance: PaEBalance): PaEChip? = when (balance) {
 /**
  * The refusals the hub's balance card explains (AND-1026): the others (the redeem limits, the
  * bonus limits) say nothing about the balance, and keep "Balance not available" with Try again.
+ * A hold is not here: the hold screen, which the restriction check opens, says it in full; the
+ * balance read alone does not report it to that check.
  */
 private val HUB_BALANCE_REFUSALS = setOf(
   PaERefusalCode.VPN_NOT_ALLOWED,
   PaERefusalCode.REGION_NOT_SUPPORTED,
   PaERefusalCode.DEVICE_NOT_SUPPORTED,
   PaERefusalCode.UPDATE_REQUIRED,
-  PaERefusalCode.ACCOUNT_RESTRICTED,
 )
 
 /**

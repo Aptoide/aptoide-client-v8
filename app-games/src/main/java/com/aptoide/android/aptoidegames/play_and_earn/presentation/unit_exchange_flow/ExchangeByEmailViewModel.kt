@@ -57,6 +57,10 @@ sealed interface ExchangeEmailUiState {
   ) : ExchangeEmailUiState
 }
 
+/** The refusal behind the error on screen, if any: what a blocked view's tap is told with. */
+val ExchangeEmailUiState.errorCode: PaERefusalCode?
+  get() = (this as? ExchangeEmailUiState.Error)?.code
+
 /**
  * What the user is told when a redeem fails (AND-952).
  * @param canRetry retrying can help: the others are final answers, and retrying a redeem whose
@@ -179,21 +183,23 @@ class ExchangeByEmailViewModel internal constructor(
   fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { retry() }
 
   /** Keep earning on a limit (AND-1007), told as tapped; the screen navigates. */
-  fun keepEarningClicked(kind: ExchangeErrorKind) =
-    blockedActionClicked(kind, PaEBlockedAction.KEEP_EARNING)
+  fun keepEarningClicked(kind: ExchangeErrorKind, code: PaERefusalCode? = null) =
+    blockedActionClicked(kind, PaEBlockedAction.KEEP_EARNING, code)
 
   /** "See your history" on a redeem being checked (AND-1025), told as tapped. */
-  fun seeHistoryClicked() =
-    blockedActionClicked(ExchangeErrorKind.BeingChecked, PaEBlockedAction.SEE_HISTORY)
+  fun seeHistoryClicked(code: PaERefusalCode? = null) =
+    blockedActionClicked(ExchangeErrorKind.BeingChecked, PaEBlockedAction.SEE_HISTORY, code)
 
   /**
    * A tap on a blocked redeem's button or link, told as it happens; the screen acts. The code
-   * is the error's own when it carries one (AND-1026), else the one its kind stands for.
+   * is the one of the error on screen, passed by the screen when it carries one (AND-1026), else
+   * the one its kind stands for.
    */
-  fun blockedActionClicked(kind: ExchangeErrorKind, action: PaEBlockedAction) {
-    val code = (_uiState.value as? ExchangeEmailUiState.Error)?.code ?: kind.refusalCode
-    blockedClicked(PaEBlockedSurface.REDEEM, code?.name, action)
-  }
+  fun blockedActionClicked(
+    kind: ExchangeErrorKind,
+    action: PaEBlockedAction,
+    code: PaERefusalCode? = null,
+  ) = blockedClicked(PaEBlockedSurface.REDEEM, (code ?: kind.refusalCode)?.name, action)
 
   // Clears the success state once the navigation to the success screen has been handled,
   // so returning to this screen doesn't re-trigger the navigation.
@@ -282,13 +288,20 @@ private val ExchangeErrorKind.carriesCode: Boolean
  *
  * A VPN refusal (AND-964) comes before anything is deducted, and the backend marks that redeem
  * failed: its id is done with too, so the retry once the VPN is off is a new redeem rather than
- * the replay of a failed one.
+ * the replay of a failed one. So are the final refusals of AND-1026 (region, phone, update, the
+ * other limits): after an update, say, the next redeem is a new one.
  */
 private fun PaERefusal?.endsRequest(): Boolean = when (this?.code) {
   PaERefusalCode.REDEEM_LIMIT,
   PaERefusalCode.TOO_MANY_ATTEMPTS,
   PaERefusalCode.ACCOUNT_RESTRICTED,
   PaERefusalCode.VPN_NOT_ALLOWED,
+  PaERefusalCode.REGION_NOT_SUPPORTED,
+  PaERefusalCode.DEVICE_NOT_SUPPORTED,
+  PaERefusalCode.UPDATE_REQUIRED,
+  PaERefusalCode.INSTALL_LIMIT,
+  PaERefusalCode.SIGN_IN_BONUS_DEVICE_LIMIT,
+  PaERefusalCode.SIGN_IN_BONUS_NETWORK_LIMIT,
   PaERefusalCode.REDEEM_REQUEST_MISMATCH -> true
 
   else -> false

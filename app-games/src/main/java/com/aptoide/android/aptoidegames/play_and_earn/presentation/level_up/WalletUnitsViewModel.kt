@@ -1,6 +1,7 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.level_up
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -162,6 +163,12 @@ class WalletUnitsViewModel internal constructor(
   /** Try again on the VPN card: the balance is asked again once the phone reports no VPN. */
   fun tryAgainVpn() = tryAgain.tryAgain(PaERefusalCode.VPN_NOT_ALLOWED.name) { retry() }
 
+  /**
+   * Forgets the "VPN still on" note once the hub is left: this view model is the Activity's, so
+   * the note would otherwise greet the user on their next visit.
+   */
+  fun forgetNote() = tryAgain.forgetNote()
+
   /** A tap on a refused balance card's other button (AND-1026), told as it happens. */
   fun blockedActionClicked(code: PaERefusalCode, action: PaEBlockedAction) =
     blockedClicked(PaEBlockedSurface.HUB_BALANCE, code.name, action)
@@ -200,6 +207,7 @@ fun rememberPaEBalanceActions(): PaEBalanceActions = runPreviewable(
       viewModelStoreOwner = LocalContext.current as ViewModelStoreOwner
     )
     val state by vm.tryAgainState.collectAsState()
+    DisposableEffect(vm) { onDispose { vm.forgetNote() } }
     PaEBalanceActions(state, vm::tryAgainVpn, vm::blockedActionClicked)
   }
 )

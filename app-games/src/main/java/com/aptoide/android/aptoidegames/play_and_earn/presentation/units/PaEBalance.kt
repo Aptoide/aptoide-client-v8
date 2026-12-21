@@ -5,6 +5,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.toPaERefusal
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheck
 import com.aptoide.android.aptoidegames.play_and_earn.domain.sessions.PaEVpnCheckResult
 import retrofit2.HttpException
+import kotlin.coroutines.cancellation.CancellationException
 
 /** The signed-in user's units balance, as the hub and the top bar chip read it (AND-1011). */
 sealed interface PaEBalance {
@@ -31,8 +32,15 @@ sealed interface PaEBalance {
  */
 suspend fun Throwable.paeBalanceRefusalCode(vpnCheck: PaEVpnCheck): PaERefusalCode? {
   toPaERefusal()?.let { return it.code }
-  val forbidden = (this as? HttpException)?.code() == 403
-  val vpn = forbidden &&
-    runCatching { vpnCheck.check() }.getOrNull() == PaEVpnCheckResult.STILL_ON
-  return PaERefusalCode.VPN_NOT_ALLOWED.takeIf { vpn }
+  if ((this as? HttpException)?.code() != 403) return null
+  return PaERefusalCode.VPN_NOT_ALLOWED.takeIf { vpnCheck.stillOn() }
+}
+
+/** Whether the phone reports a VPN; a failed check is a no. Cancellation is not swallowed. */
+private suspend fun PaEVpnCheck.stillOn(): Boolean = try {
+  check() == PaEVpnCheckResult.STILL_ON
+} catch (e: CancellationException) {
+  throw e
+} catch (e: Exception) {
+  false
 }

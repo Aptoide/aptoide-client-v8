@@ -147,12 +147,12 @@ fun exchangeEmailScreen(
       tryAgain = tryAgain,
       onTryAgainVpn = viewModel::tryAgainVpn,
       onLimitKeepEarning = { kind ->
-        viewModel.keepEarningClicked(kind)
+        viewModel.keepEarningClicked(kind, uiState.errorCode)
         navigate(rewardsDestination)
       },
       // AND-1026: a final refusal's button, told with its code.
       onRefusedAction = { action ->
-        viewModel.blockedActionClicked(ExchangeErrorKind.Refused, action)
+        viewModel.blockedActionClicked(ExchangeErrorKind.Refused, action, uiState.errorCode)
         when (action) {
           PaEBlockedAction.UPDATE -> updateApp()
           else -> navigate(rewardsDestination)
@@ -161,7 +161,7 @@ fun exchangeEmailScreen(
       // AND-1025: the redeem shows as "Being checked" there.
       onSeeHistory = if (rememberPaEHistoryEnabled()) {
         {
-          viewModel.seeHistoryClicked()
+          viewModel.seeHistoryClicked(uiState.errorCode)
           navigate(playAndEarnHistoryRoute)
         }
       } else {

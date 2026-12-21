@@ -223,6 +223,29 @@ internal class ExchangeByEmailViewModelTest {
     assertEquals(listOf("id-1", "id-2", "id-3"), repository.calls.map { it.requestId })
   }
 
+  // AND-1026: region, phone, update and the other limits are final; after an update, say, the
+  // next redeem is a new one rather than the replay of a refused one.
+  @Test
+  fun `The final refusals get a new request id`() = coScenario {
+    m Given "the backend refusing for region, phone, update and the other limits"
+    val viewModel = viewModel()
+    val refusals = listOf(
+      httpError(403, "REGION_NOT_SUPPORTED"),
+      httpError(403, "DEVICE_NOT_SUPPORTED"),
+      httpError(426, "UPDATE_REQUIRED"),
+      httpError(429, "INSTALL_LIMIT"),
+      httpError(403, "SIGN_IN_BONUS_DEVICE_LIMIT"),
+      httpError(403, "SIGN_IN_BONUS_NETWORK_LIMIT"),
+    )
+    refusals.forEach { repository.results += Result.failure(it) }
+
+    m When "the user redeems after each refusal"
+    repeat(refusals.size + 1) { viewModel.exchange(EMAIL, PaERewardType.ROBUX) }
+
+    m Then "each redeem after a refusal has a new id"
+    assertEquals((1..refusals.size + 1).map { "id-$it" }, repository.calls.map { it.requestId })
+  }
+
   // AND-964: refused before anything was deducted; the backend marks that redeem FAILED. Its id
   // is done with, like a limit's, so the retry after the VPN is off is a new redeem.
   @Test

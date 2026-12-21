@@ -245,13 +245,12 @@ internal class PaEHubStateTest {
 
   @Test
   fun `A balance refused for a reason the user can act on says that reason`() = scenario {
-    m Given "a balance refused for a VPN, the country, the phone, an old app or a hold"
+    m Given "a balance refused for a VPN, the country, the phone or an old app"
     val codes = listOf(
       PaERefusalCode.VPN_NOT_ALLOWED,
       PaERefusalCode.REGION_NOT_SUPPORTED,
       PaERefusalCode.DEVICE_NOT_SUPPORTED,
       PaERefusalCode.UPDATE_REQUIRED,
-      PaERefusalCode.ACCOUNT_RESTRICTED,
     )
 
     m When "the cards are made"
@@ -264,12 +263,13 @@ internal class PaEHubStateTest {
   @Test
   fun `A balance refused for a code with nothing to say is the not-available card`() =
     scenario {
-      m Given "a balance refused with a redeem limit, which says nothing about the balance"
-      m When "the card is made"
-      val card = card(PaEBalance.Refused(PaERefusalCode.REDEEM_LIMIT))
+      m Given "a balance refused with a redeem limit, or for a hold the hold screen tells"
+      m When "the cards are made"
+      val cards = listOf(PaERefusalCode.REDEEM_LIMIT, PaERefusalCode.ACCOUNT_RESTRICTED)
+        .map { card(PaEBalance.Refused(it)) }
 
-      m Then "it is Balance not available, with Try again"
-      assertEquals(PaEHubCard.BalanceFailed, card)
+      m Then "they are Balance not available, with Try again"
+      assertEquals(listOf(PaEHubCard.BalanceFailed, PaEHubCard.BalanceFailed), cards)
     }
 
   @Test
