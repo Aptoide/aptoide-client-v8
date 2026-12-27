@@ -205,19 +205,6 @@ internal class PaEInstallFactsTest {
   }
 
   @Test
-  fun `Clearing keeps nothing`() = coScenario {
-    m Given "an install on record"
-    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
-    facts.started("com.game", "0xWallet", fromPaEView = true)
-
-    m When "the account changes"
-    facts.clearAll()
-
-    m Then "nothing is kept"
-    assertEquals(null, facts.get("com.game", "0xWallet"))
-  }
-
-  @Test
   fun `An install shown paused remembers it`() = coScenario {
     m Given "an install on record"
     val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 1L })
@@ -356,7 +343,86 @@ internal class PaEInstallFactsTest {
 
     m Then "the evidence of the old install is gone"
     assertNull(again.openedAt)
+    assertNull(again.firstOpenedAt)
     assertEquals(false, again.isConfirmedSeen)
     assertNull(again.lastStage)
+  }
+
+  // ---------------------------------------------------------------------------- AND-1032
+
+  @Test
+  fun `The first open is kept, whatever the opens after it`() = coScenario {
+    m Given "an install opened at time 50"
+    var clock = 50L
+    val facts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { clock })
+    facts.started("com.game", OWNER, fromPaEView = true)
+    facts.markOpened("com.game", OWNER)
+
+    m When "it is opened again at 80 and at 90"
+    clock = 80L
+    facts.markOpened("com.game", OWNER)
+    clock = 90L
+    facts.markOpened("com.game", OWNER)
+
+    m Then "the first open stays, and the last one moves"
+    assertEquals(50L, facts.get("com.game", OWNER)?.firstOpenedAt)
+    assertEquals(90L, facts.get("com.game", OWNER)?.openedAt)
+  }
+
+  @Test
+  fun `An open stored by 1_23_5 becomes the first open`() = coScenario {
+    m Given "an install as 1.23.5 stored it, opened at 50, with no first open"
+    val dataStore = InMemoryPreferencesDataStore()
+    dataStore.edit {
+      it[stringPreferencesKey("pae_install_facts")] = """[
+        |{"package":"com.game","owner":"$OWNER","entry":"PAE_VIEW","started_at":1,
+        |"finished_at":2,"confirmed":false,"seen_paused":false,"opened_at":50,
+        |"confirmed_seen":false}]""".trimMargin()
+    }
+    var clock = 60L
+    val facts = PaEInstallFacts(dataStore, nowMillis = { clock })
+    assertNull(facts.get("com.game", OWNER)?.firstOpenedAt)
+
+    m When "it is opened three more times"
+    repeat(3) {
+      clock += 10
+      facts.markOpened("com.game", OWNER)
+    }
+
+    m Then "the open already on record is the first one"
+    assertEquals(50L, facts.get("com.game", OWNER)?.firstOpenedAt)
+    assertEquals(90L, facts.get("com.game", OWNER)?.openedAt)
+  }
+
+  @Test
+  fun `Another account reads and changes none of an account's installs`() = coScenario {
+    m Given "an install of one account, finished and opened"
+    val store = store()
+    store.started("com.game", OWNER, fromPaEView = true)
+    store.finished("com.game", OWNER)
+    store.markOpened("com.game", OWNER)
+    val before = store.get("com.game", OWNER)
+
+    m When "another account tells everything of the same game, with no install of its own"
+    val other = "0xOther"
+    now += 10
+    store.setMmpClick("com.game", other, PaEMmpClickOutcome.OK)
+    store.finished("com.game", other)
+    store.confirmed("com.game", other)
+    store.seenPaused("com.game", other)
+    store.markOpened("com.game", other)
+    store.markConfirmedSeen("com.game", other)
+    store.markStage("com.game", other, "waiting_game")
+    val read = store.get("com.game", other)
+    val open = store.open(other)
+
+    m And "then installs it itself"
+    store.started("com.game", other, fromPaEView = false)
+    store.markOpened("com.game", other)
+
+    m Then "it read nothing, and the first account's install is as it was"
+    assertNull(read)
+    assertTrue(open.isEmpty())
+    assertEquals(before, store.get("com.game", OWNER))
   }
 }

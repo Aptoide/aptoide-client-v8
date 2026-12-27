@@ -32,8 +32,10 @@ import javax.inject.Singleton
  * @param confirmedSeen whether the "Install confirmed" card was consumed. Null only in a fact
  * stored by 1.23.4: read through [isConfirmedSeen].
  * @param lastStage the install stage the Rewards tab last computed, to tell each change once.
+ * @param firstOpenedAt the first of the opens [openedAt] tells the last of (AND-1032). Null when
+ * none was seen, and in a fact stored by 1.23.5 until the game is opened again.
  *
- * The three AND-1005 fields are optional so that facts stored before them still decode.
+ * The AND-1005 and AND-1032 fields are optional so that facts stored before them still decode.
  */
 @Keep
 data class PaEInstallFact(
@@ -48,6 +50,7 @@ data class PaEInstallFact(
   @SerializedName("opened_at") val openedAt: Long? = null,
   @SerializedName("confirmed_seen") val confirmedSeen: Boolean? = false,
   @SerializedName("last_stage") val lastStage: String? = null,
+  @SerializedName("first_opened_at") val firstOpenedAt: Long? = null,
 ) {
 
   /**
@@ -154,12 +157,14 @@ class PaEInstallFacts internal constructor(
 
   /**
    * The game was opened from Play & Earn now: our Play or Open button launched it, or a play
-   * session started for it. The latest open is kept; nothing when that install is not known.
+   * session started for it. The first and the latest open are kept; one stored by 1.23.5, which
+   * kept no first open, counts as the first. Nothing when that install is not known.
    */
   suspend fun markOpened(packageName: String, owner: String) {
     val now = nowMillis()
     update(packageName, owner) { fact ->
-      fact.takeIf { (it.openedAt ?: Long.MIN_VALUE) < now }?.copy(openedAt = now)
+      fact.takeIf { (it.openedAt ?: Long.MIN_VALUE) < now }
+        ?.copy(firstOpenedAt = fact.firstOpenedAt ?: fact.openedAt ?: now, openedAt = now)
     }
   }
 
@@ -188,11 +193,6 @@ class PaEInstallFacts internal constructor(
   /** [owner]'s installs that were never told finished. */
   suspend fun open(owner: String): List<PaEInstallFact> =
     dataStore.data.first().read().filter { it.owner == owner && it.finishedAt == null }
-
-  /** The account changed: its installs, and its wallet address, are not kept. */
-  suspend fun clearAll() {
-    dataStore.edit { it.remove(FACTS) }
-  }
 
   /** [owner]'s install of [packageName], read without writing anything. */
   suspend fun get(packageName: String, owner: String): PaEInstallFact? =
