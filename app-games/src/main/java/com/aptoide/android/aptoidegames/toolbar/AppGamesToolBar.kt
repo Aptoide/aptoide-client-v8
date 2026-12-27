@@ -42,9 +42,7 @@ import com.aptoide.android.aptoidegames.analytics.presentation.rememberGeneralAn
 import com.aptoide.android.aptoidegames.drawables.icons.getNotificationBell
 import com.aptoide.android.aptoidegames.drawables.icons.getProfileNoAccountIcon
 import com.aptoide.android.aptoidegames.notifications.NotificationsPermissionRequester
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHubEntry
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PlayAndEarnTopBarBadge
-import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.buildPlayAndEarnRewardsRoute
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in.rememberUserInfo
 import com.aptoide.android.aptoidegames.settings.settingsRoute
 import com.aptoide.android.aptoidegames.theme.Palette
@@ -81,8 +79,7 @@ fun AppGamesToolBar(
     notificationsPermissionState = notificationsPermissionState.status.isGranted,
     onLogoClick = goBackHome,
     onNotificationsClick = onNotificationsClick,
-    // AND-1011: the chip opens the hub, which tells the balance and the way to a reward.
-    onPlayAndEarnClick = { navigate(buildPlayAndEarnRewardsRoute(PaEHubEntry.CHIP)) },
+    navigate = navigate,
     onProfileClick = onProfileClick,
   )
 
@@ -98,7 +95,7 @@ private fun AppGamesToolBar(
   notificationsPermissionState: Boolean,
   onLogoClick: () -> Unit,
   onNotificationsClick: () -> Unit,
-  onPlayAndEarnClick: () -> Unit,
+  navigate: (String) -> Unit,
   onProfileClick: () -> Unit,
 ) {
   val userInfo = rememberUserInfo()
@@ -151,7 +148,7 @@ private fun AppGamesToolBar(
               )
             }
           }
-          PlayAndEarnTopBarBadge(onClick = onPlayAndEarnClick)
+          PlayAndEarnTopBarBadge(navigate = navigate)
           IconButton(onClick = onProfileClick) {
             // It leads to the settings, whatever it shows
             val settings = stringResource(R.string.settings_title)
@@ -206,7 +203,7 @@ private fun AppGamesToolBarPreview() {
     notificationsPermissionState = false,
     onLogoClick = {},
     onNotificationsClick = {},
-    onPlayAndEarnClick = {},
+    navigate = {},
     onProfileClick = {},
   )
 }

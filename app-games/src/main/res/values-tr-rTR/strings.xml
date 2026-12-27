@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">Bonus şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
   <string name="play_and_earn_bonus_failed">Bonus alınamadı. Bağlantınızı kontrol edin.</string>
   <string name="play_and_earn_level_up_rewards_title">Ödüllerinizi bir üst seviyeye taşıyın!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">%1$s kazanmak için giriş yapın</string>
   <string name="play_and_earn_login_unlock_access_body">Oynarken inanılmaz ödüllere erişim hakkı kazanmak için giriş yapın!</string>
   <string name="play_and_earn_install_sign_in_title">Kazanmaya başlamak için giriş yapın</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">%1$s tutarına kadar kazanmak için giriş yapın</string>
   <string name="play_and_earn_install_sign_in_body">%1$s ile ödül kazanmak için Google hesabınızla giriş yapın.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Bu oyunla ödül kazanmak için Google hesabınızla giriş yapın.</string>
   <string name="play_and_earn_rewards_paused_title">Ödüller duraklatıldı</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Şu anda görev yok</string>
   <string name="play_and_earn_missions_empty_body">Yakında tekrar kontrol et.</string>
   <string name="play_and_earn_chip_earn">Kazanın</string>
+  <string name="play_and_earn_chip_earn_amount">%1$s kazanın</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d BİRİM</item>
     <item quantity="other">+ %1$d BİRİM</item>

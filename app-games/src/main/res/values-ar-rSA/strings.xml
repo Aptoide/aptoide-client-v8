@@ -493,8 +493,10 @@
   <string name="play_and_earn_bonus_not_available">المكافأة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.</string>
   <string name="play_and_earn_bonus_failed">تعذّر تحصيل المكافأة. تحقّق من اتصالك.</string>
   <string name="play_and_earn_level_up_rewards_title">ارفع مستوى مكافآتك!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">سجّل الدخول لتربح %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">سجّل الدخول لتفتح الباب أمام جوائز مذهلة أثناء اللعب!</string>
   <string name="play_and_earn_install_sign_in_title">سجّل الدخول لتبدأ في الربح</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">سجّل الدخول لتربح حتى %1$s</string>
   <string name="play_and_earn_install_sign_in_body">لكسب المكافآت مع %1$s، سجّل الدخول بحساب Google الخاص بك.</string>
   <string name="play_and_earn_install_sign_in_body_generic">لكسب المكافآت مع هذه اللعبة، سجّل الدخول بحساب Google الخاص بك.</string>
   <string name="play_and_earn_rewards_paused_title">المكافآت متوقفة مؤقتًا</string>
@@ -725,6 +727,7 @@
   <string name="play_and_earn_missions_empty_title">لا توجد مهام حاليًا</string>
   <string name="play_and_earn_missions_empty_body">عد لاحقًا.</string>
   <string name="play_and_earn_chip_earn">اربح</string>
+  <string name="play_and_earn_chip_earn_amount">اربح %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="zero">+ %1$d وحدة</item>
     <item quantity="one">+ %1$d وحدة</item>

@@ -463,8 +463,10 @@
   <string name="play_and_earn_bonus_not_available">Premia jest teraz niedostępna. Spróbuj ponownie później.</string>
   <string name="play_and_earn_bonus_failed">Nie udało się odebrać premii. Sprawdź połączenie.</string>
   <string name="play_and_earn_level_up_rewards_title">Zwiększ swoje nagrody!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Zaloguj się, aby zarobić %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Zaloguj się, aby odblokować dostęp do niesamowitych nagród podczas gry!</string>
   <string name="play_and_earn_install_sign_in_title">Zaloguj się, aby zacząć zarabiać</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Zaloguj się, aby zarobić do %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Aby zdobywać nagrody w %1$s, zaloguj się na swoje konto Google.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Aby zdobywać nagrody w tej grze, zaloguj się na swoje konto Google.</string>
   <string name="play_and_earn_rewards_paused_title">Nagrody wstrzymane</string>
@@ -679,6 +681,7 @@
   <string name="play_and_earn_missions_empty_title">Brak misji w tej chwili</string>
   <string name="play_and_earn_missions_empty_body">Wróć wkrótce.</string>
   <string name="play_and_earn_chip_earn">Zarób</string>
+  <string name="play_and_earn_chip_earn_amount">Zarób %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d JEDNOSTKA</item>
     <item quantity="few">+ %1$d JEDNOSTKI</item>

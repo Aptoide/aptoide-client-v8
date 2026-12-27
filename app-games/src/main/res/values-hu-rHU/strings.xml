@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">A bónusz most nem érhető el. Próbáld újra később.</string>
   <string name="play_and_earn_bonus_failed">Nem sikerült begyűjteni a bónuszt. Ellenőrizd a kapcsolatot.</string>
   <string name="play_and_earn_level_up_rewards_title">Növelje jutalmainak szintjét!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Jelentkezz be, és szerezz %1$s-t</string>
   <string name="play_and_earn_login_unlock_access_body">Jelentkezz be, hogy játék közben hozzáférhess hihetetlen nyereményekhez!</string>
   <string name="play_and_earn_install_sign_in_title">Jelentkezz be, hogy jutalmakat szerezz</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Jelentkezz be, és szerezz akár %1$s-t</string>
   <string name="play_and_earn_install_sign_in_body">A(z) %1$s játékkal szerezhető jutalmakhoz jelentkezz be a Google-fiókoddal.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Az ezzel a játékkal szerezhető jutalmakhoz jelentkezz be a Google-fiókoddal.</string>
   <string name="play_and_earn_rewards_paused_title">Jutalmak szüneteltetve</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Jelenleg nincsenek küldetések</string>
   <string name="play_and_earn_missions_empty_body">Nézz vissza hamarosan.</string>
   <string name="play_and_earn_chip_earn">Szerezz</string>
+  <string name="play_and_earn_chip_earn_amount">Szerezz %1$s-t</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EGYSÉG</item>
     <item quantity="other">+ %1$d EGYSÉG</item>

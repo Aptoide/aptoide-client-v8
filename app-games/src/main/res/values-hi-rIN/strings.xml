@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">बोनस अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
   <string name="play_and_earn_bonus_failed">बोनस कलेक्ट नहीं हो सका। अपना कनेक्शन जांचें।</string>
   <string name="play_and_earn_level_up_rewards_title">Level up your rewards!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Log in to earn %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Login to unlock access to incredible prizes while you play!</string>
   <string name="play_and_earn_install_sign_in_title">Log in to start earning</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Log in to earn up to %1$s</string>
   <string name="play_and_earn_install_sign_in_body">To earn rewards with %1$s, log in with your Google account.</string>
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">No missions right now</string>
   <string name="play_and_earn_missions_empty_body">Check back soon.</string>
   <string name="play_and_earn_chip_earn">कमाएं</string>
+  <string name="play_and_earn_chip_earn_amount">%1$s कमाएं</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d यूनिट</item>
     <item quantity="other">+ %1$d यूनिट्स</item>

@@ -43,15 +43,19 @@ import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
+import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.paeMoneyFirst
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEInstallLoginGateViewModel
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PAE_DEFAULT_REWARD_AMOUNT
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.RewardState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.SignInRewardViewModel
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rememberRedeemRewardAmount
 import com.aptoide.android.aptoidegames.theme.AGTypography
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.toolbar.AppGamesTopBar
+import java.math.BigDecimal
 
 /**
  * Sign-in; returns to the caller on success. It no longer pushes the usage-access permission
@@ -116,7 +120,11 @@ fun playAndEarnInstallSignInScreen() = ScreenData.withAnalytics(
       navigateBack()
     },
     idleContent = { onSignInClick ->
-      PaEInstallSignInIdle(appName = pendingInstall?.appName, onSignInClick = onSignInClick)
+      PaEInstallSignInIdle(
+        appName = pendingInstall?.appName,
+        gameAmount = pendingInstall?.rewardAmount,
+        onSignInClick = onSignInClick,
+      )
     },
   )
 }
@@ -261,12 +269,20 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      Text(
-        text = stringResource(R.string.play_and_earn_level_up_rewards_title),
-        style = AGTypography.Title,
-        color = Palette.Yellow100,
-        textAlign = TextAlign.Center
-      )
+      // AND-1035: only a guest gets here, so only guests count as exposed.
+      ExperimentSlot(
+        experiment = paeMoneyFirst,
+        surface = "pae_sign_in",
+        navigate = {},
+      ) { arm, _, seen ->
+        Text(
+          text = paESignInTitle(arm, rememberRedeemRewardAmount()).string(),
+          modifier = seen,
+          style = AGTypography.Title,
+          color = Palette.Yellow100,
+          textAlign = TextAlign.Center
+        )
+      }
 
       Text(
         text = stringResource(R.string.play_and_earn_login_unlock_access_body),
@@ -341,6 +357,7 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
 @Composable
 private fun PaEInstallSignInIdle(
   appName: String?,
+  gameAmount: BigDecimal?,
   onSignInClick: () -> Unit,
 ) {
   val composition by rememberLottieComposition(
@@ -370,12 +387,20 @@ private fun PaEInstallSignInIdle(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      Text(
-        text = stringResource(R.string.play_and_earn_install_sign_in_title),
-        style = AGTypography.Title,
-        color = Palette.Yellow100,
-        textAlign = TextAlign.Center
-      )
+      // AND-1035: only a guest gets here, so only guests count as exposed.
+      ExperimentSlot(
+        experiment = paeMoneyFirst,
+        surface = "pae_install_sign_in",
+        navigate = {},
+      ) { arm, _, seen ->
+        Text(
+          text = paEInstallSignInTitle(arm, gameAmount).string(),
+          modifier = seen,
+          style = AGTypography.Title,
+          color = Palette.Yellow100,
+          textAlign = TextAlign.Center
+        )
+      }
 
       Text(
         text = if (appName.isNullOrBlank()) {

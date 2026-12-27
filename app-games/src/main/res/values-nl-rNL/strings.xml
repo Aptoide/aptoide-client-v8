@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">De bonus is nu niet beschikbaar. Probeer het later opnieuw.</string>
   <string name="play_and_earn_bonus_failed">Bonus verzamelen mislukt. Controleer je verbinding.</string>
   <string name="play_and_earn_level_up_rewards_title">Verhoog je beloningen!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Log in om %1$s te verdienen</string>
   <string name="play_and_earn_login_unlock_access_body">Log in om toegang te krijgen tot ongelooflijke prijzen terwijl je speelt!</string>
   <string name="play_and_earn_install_sign_in_title">Log in om te beginnen met verdienen</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Log in om tot %1$s te verdienen</string>
   <string name="play_and_earn_install_sign_in_body">Log in met je Google-account om beloningen te verdienen met %1$s.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Log in met je Google-account om beloningen te verdienen met deze game.</string>
   <string name="play_and_earn_rewards_paused_title">Beloningen gepauzeerd</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Nu geen missies</string>
   <string name="play_and_earn_missions_empty_body">Kom snel terug.</string>
   <string name="play_and_earn_chip_earn">Verdien</string>
+  <string name="play_and_earn_chip_earn_amount">Verdien %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EENHEID</item>
     <item quantity="other">+ %1$d EENHEDEN</item>

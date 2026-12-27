@@ -125,7 +125,11 @@ fun PaEInstallView(
 
   // A Play & Earn game is only downloaded by a signed-in user (AND-876): logged-out taps go to
   // sign-in first and the install resumes on return.
-  val installLoginGate = rememberPaEInstallLoginGate(app = app, navigate = navigate)
+  val installLoginGate = rememberPaEInstallLoginGate(
+    app = app,
+    navigate = navigate,
+    rewardAmount = rewardAmount,
+  )
   ResumePendingPaEInstall(app = app, uiState = installViewState.uiState)
 
   PaEInstallViewContent(

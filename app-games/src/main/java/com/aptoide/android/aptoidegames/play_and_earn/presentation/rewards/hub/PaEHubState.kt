@@ -4,6 +4,7 @@ import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.experiments.PAE_MONEY_ARM
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
@@ -15,6 +16,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBala
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.canRedeemByUnits
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.formatMoneyShort
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.isFirstRedeemWaiting
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.moneyMatchesReward
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rewardAmount
@@ -142,20 +144,28 @@ fun paEHubCard(
 }
 
 /**
- * The top bar chip (AND-1011). Never money: a balance in units, as before, and "Earn" for a
- * guest (João, 2026-12-21: showing a balance in money there is a legal risk).
+ * The top bar chip (AND-1011). A balance is always in units, never in money (João, 2026-12-21:
+ * showing a balance in money there is a legal risk). A guest has no balance: the chip says
+ * "Earn", or "Earn $5" in the money arm of the AND-1035 test, the value of one reward.
  */
 sealed interface PaEChip {
   /** A signed-in user's balance, in units. */
   data class Balance(val units: Long) : PaEChip
 
-  /** "Earn", next to the coin. */
-  data object Guest : PaEChip
+  /** "Earn", next to the coin, or "Earn $5" with an [amount]. */
+  data class Guest(val amount: String?) : PaEChip
 }
 
-/** The chip; null (no chip) while the balance is not known or could not be read. */
-fun paEChip(balance: PaEBalance): PaEChip? = when (balance) {
-  PaEBalance.Guest -> PaEChip.Guest
+/**
+ * The chip; null (no chip) while the balance is not known or could not be read.
+ *
+ * @param arm the arm of the AND-1035 test: it changes a guest's chip only.
+ * @param reward what one redeem is worth.
+ */
+fun paEChip(balance: PaEBalance, arm: String, reward: BigDecimal): PaEChip? = when (balance) {
+  PaEBalance.Guest -> PaEChip.Guest(
+    amount = formatMoneyShort(reward).takeIf { arm == PAE_MONEY_ARM }
+  )
   is PaEBalance.Loaded -> PaEChip.Balance(balance.units)
   PaEBalance.Loading, PaEBalance.Failed, is PaEBalance.Refused -> null
 }

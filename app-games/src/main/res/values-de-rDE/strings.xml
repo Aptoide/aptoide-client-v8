@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">Der Bonus ist gerade nicht verfügbar. Versuche es später erneut.</string>
   <string name="play_and_earn_bonus_failed">Bonus konnte nicht eingesammelt werden. Überprüfe deine Verbindung.</string>
   <string name="play_and_earn_level_up_rewards_title">Steigere deine Belohnungen!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Melde dich an, um %1$s zu verdienen</string>
   <string name="play_and_earn_login_unlock_access_body">Melde dich an, um während des Spiels Zugang zu unglaublichen Preisen zu erhalten!</string>
   <string name="play_and_earn_install_sign_in_title">Melde dich an, um Belohnungen zu verdienen</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Melde dich an, um bis zu %1$s zu verdienen</string>
   <string name="play_and_earn_install_sign_in_body">Um mit %1$s Belohnungen zu verdienen, melde dich mit deinem Google-Konto an.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Um mit diesem Spiel Belohnungen zu verdienen, melde dich mit deinem Google-Konto an.</string>
   <string name="play_and_earn_rewards_paused_title">Belohnungen pausiert</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Gerade keine Missionen</string>
   <string name="play_and_earn_missions_empty_body">Schau bald wieder vorbei.</string>
   <string name="play_and_earn_chip_earn">Verdienen</string>
+  <string name="play_and_earn_chip_earn_amount">%1$s verdienen</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d EINHEIT</item>
     <item quantity="other">+ %1$d EINHEITEN</item>

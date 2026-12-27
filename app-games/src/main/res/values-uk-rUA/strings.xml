@@ -463,8 +463,10 @@
   <string name="play_and_earn_bonus_not_available">Бонус зараз недоступний. Спробуйте пізніше.</string>
   <string name="play_and_earn_bonus_failed">Не вдалося отримати бонус. Перевірте з\'єднання.</string>
   <string name="play_and_earn_level_up_rewards_title">Підвищуйте рівень своїх винагород!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Увійдіть, щоб заробити %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Увійдіть, щоб отримати доступ до неймовірних призів під час гри!</string>
   <string name="play_and_earn_install_sign_in_title">Увійдіть, щоб почати заробляти</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Увійдіть, щоб заробити до %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Щоб отримувати винагороди в %1$s, увійдіть за допомогою облікового запису Google.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Щоб отримувати винагороди в цій грі, увійдіть за допомогою облікового запису Google.</string>
   <string name="play_and_earn_rewards_paused_title">Винагороди призупинено</string>
@@ -679,6 +681,7 @@
   <string name="play_and_earn_missions_empty_title">Зараз немає місій</string>
   <string name="play_and_earn_missions_empty_body">Завітайте пізніше.</string>
   <string name="play_and_earn_chip_earn">Заробити</string>
+  <string name="play_and_earn_chip_earn_amount">Заробити %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d ОДИНИЦЯ</item>
     <item quantity="few">+ %1$d ОДИНИЦІ</item>
