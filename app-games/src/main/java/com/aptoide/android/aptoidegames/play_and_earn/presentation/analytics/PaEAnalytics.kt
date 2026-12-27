@@ -416,10 +416,19 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
-  fun sendPaERewardsBlockedLearnMoreClick(packageName: String, state: String) {
+  /** @param stage the install card it was tapped on; null on the paused screen (AND-1032). */
+  fun sendPaERewardsBlockedLearnMoreClick(
+    packageName: String,
+    state: String,
+    stage: PaEStageParam? = null,
+  ) {
     genericAnalytics.logEvent(
       name = "pae_rewards_blocked_click_learnmore",
-      params = mapOfNonNull(P_PACKAGE_NAME to packageName, P_STATE to state)
+      params = mapOfNonNull(
+        P_PACKAGE_NAME to packageName,
+        P_STATE to state,
+        P_STAGE to stage?.param,
+      )
     )
   }
 

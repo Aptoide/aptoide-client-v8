@@ -197,6 +197,31 @@ internal class PaEFunnelAnalyticsTest {
   }
 
   @Test
+  fun `Learn more on an install stage tells the stage`() = scenario {
+    m Given "analytics that keep what they are sent"
+
+    m When "Learn more is tapped on each install card that has it"
+    listOf(
+      PaEStageParam.WAITING_GAME,
+      PaEStageParam.NOT_CONFIRMED,
+      PaEStageParam.ALREADY_INSTALLED,
+    ).forEach { analytics.sendPaERewardsBlockedLearnMoreClick("com.game", it.legacyState, it) }
+
+    m Then "each tells its stage, beside the state the older reports read (AND-1032)"
+    assertEquals(
+      listOf(
+        "paused" to "waiting_game",
+        "paused" to "not_confirmed",
+        "not_eligible" to "already_installed",
+      ).map { (state, stage) ->
+        "pae_rewards_blocked_click_learnmore" to
+          mapOf("package_name" to "com.game", "state" to state, "stage" to stage)
+      },
+      logged,
+    )
+  }
+
+  @Test
   fun `Every event name fits the analytics limit`() = scenario {
     m Given "analytics that keep what they are sent"
 

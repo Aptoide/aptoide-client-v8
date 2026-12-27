@@ -208,6 +208,10 @@ fun PaEInstallStageView(
     then()
   }
   val openGame = playTap.guard { context.openGame(packageName) }
+  val learnMore = {
+    analytics.sendPaERewardsBlockedLearnMoreClick(packageName, stageParam.legacyState, stageParam)
+    navigate(playAndEarnRewardsPausedInfoRoute)
+  }
 
   when (result.stage) {
     PaEInstallStage.MISSIONS -> missionsContent()
@@ -237,10 +241,7 @@ fun PaEInstallStageView(
         checking = busy,
         checkFailed = failed,
         onCheck = action(PaEStateAction.CHECK_NOW) { vm?.checkNow(packageName, refresh) },
-        onLearnMore = {
-          analytics.sendPaERewardsBlockedLearnMoreClick(packageName, STATE_PAUSED)
-          navigate(playAndEarnRewardsPausedInfoRoute)
-        },
+        onLearnMore = learnMore,
       )
     }
 
@@ -255,12 +256,14 @@ fun PaEInstallStageView(
         units = rememberWalletUnits(),
         onOpen = action(PaEStateAction.OPEN, openGame),
         onOtherGames = action(PaEStateAction.OTHER_GAMES) { navigate(otherGames) },
+        onLearnMore = learnMore,
       )
     }
 
     PaEInstallStage.ALREADY_INSTALLED -> AlreadyInstalledCard(
       appName = appName,
       onOtherGames = action(PaEStateAction.OTHER_GAMES) { navigate(otherGames) },
+      onLearnMore = learnMore,
     )
 
     PaEInstallStage.NOT_ELIGIBLE -> PaERewardsBlockedView(
@@ -334,10 +337,7 @@ private fun WaitingOnGameCard(
         )
       }
     }
-    SecondaryOutlinedButton(
-      onClick = onLearnMore,
-      title = stringResource(R.string.play_and_earn_rewards_blocked_learn_more_button),
-    )
+    LearnMoreAction(onLearnMore)
   }
 }
 
@@ -377,6 +377,7 @@ private fun NotConfirmedCard(
   units: Long?,
   onOpen: () -> Unit,
   onOtherGames: () -> Unit,
+  onLearnMore: () -> Unit,
 ) = StageCard(
   icon = { WarningIcon() },
   title = stringResource(R.string.play_and_earn_stage_not_confirmed_title, appName),
@@ -412,15 +413,21 @@ private fun NotConfirmedCard(
       title = stringResource(R.string.play_and_earn_stage_other_games_button),
     )
   }
+  LearnMoreAction(onLearnMore)
 }
 
 @Composable
-private fun AlreadyInstalledCard(appName: String, onOtherGames: () -> Unit) = StageCard(
+private fun AlreadyInstalledCard(
+  appName: String,
+  onOtherGames: () -> Unit,
+  onLearnMore: () -> Unit,
+) = StageCard(
   icon = null,
   title = stringResource(R.string.play_and_earn_stage_already_installed_title, appName),
 ) {
   Body(stringResource(R.string.play_and_earn_stage_already_installed_body))
   PrimaryAction(stringResource(R.string.play_and_earn_stage_other_games_button), onOtherGames)
+  LearnMoreAction(onLearnMore)
 }
 
 // ------------------------------------------------------------------------------ Building blocks
@@ -484,6 +491,12 @@ private fun Bullet(text: String) = Row(horizontalArrangement = Arrangement.space
 private fun PrimaryAction(title: String, onClick: () -> Unit) =
   AccentButton(onClick = onClick, title = title)
 
+@Composable
+private fun LearnMoreAction(onClick: () -> Unit) = SecondaryOutlinedButton(
+  onClick = onClick,
+  title = stringResource(R.string.play_and_earn_rewards_blocked_learn_more_button),
+)
+
 /** [resId] with its one argument in bold, whatever its place in the translation. */
 @Composable
 private fun boldArgument(resId: Int, argument: String): AnnotatedString {
@@ -514,8 +527,8 @@ private fun PaEInstallStagesPreview() {
       WaitingOnUserCard(appName = "Blockamo", onOpen = {})
       WaitingOnGameCard("Blockamo", "12:13", checking = false, checkFailed = false, {}, {})
       ConfirmedCard(firstMission = "Finish the tutorial", onPlay = {})
-      NotConfirmedCard("Blockamo", opened = false, 24, 310, {}, {})
-      AlreadyInstalledCard(appName = "Blockamo", onOtherGames = {})
+      NotConfirmedCard("Blockamo", opened = false, 24, 310, {}, {}, {})
+      AlreadyInstalledCard(appName = "Blockamo", onOtherGames = {}, onLearnMore = {})
     }
   }
 }
