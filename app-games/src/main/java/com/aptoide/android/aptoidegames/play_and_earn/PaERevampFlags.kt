@@ -10,6 +10,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
+import com.aptoide.android.aptoidegames.BuildConfig
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -78,9 +79,11 @@ fun rememberPaERewardsNavEnabled(): Boolean =
 fun rememberPaEInstallStatesEnabled(): Boolean =
   rememberPaEFlag(PAE_INSTALL_STATES_ENABLED_KEY, PAE_INSTALL_STATES_ENABLED_DEFAULT)
 
+/** Always on in dev builds; the switch decides in prod ones. */
 @Composable
 fun rememberPaEHistoryEnabled(): Boolean =
-  rememberPaEFlag(PAE_HISTORY_ENABLED_KEY, PAE_HISTORY_ENABLED_DEFAULT)
+  BuildConfig.FLAVOR_mode == "dev" ||
+    rememberPaEFlag(PAE_HISTORY_ENABLED_KEY, PAE_HISTORY_ENABLED_DEFAULT)
 
 /**
  * A switch as Compose state. It starts at its shipped default, not at false, so a switch that is
