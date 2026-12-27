@@ -424,9 +424,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">หากต้องการรับรางวัลจากเกมนี้ ให้เข้าสู่ระบบด้วยบัญชี Google ของคุณ</string>
   <string name="play_and_earn_rewards_paused_title">หยุดรางวัลชั่วคราว</string>
   <string name="play_and_earn_rewards_paused_body">เรากำลังรอให้เกมยืนยันการติดตั้งของคุณ เล่นต่อได้เลย รางวัลจะเริ่มทันทีที่ได้รับการยืนยัน</string>
-  <string name="play_and_earn_refused_title">ไม่มีรางวัลให้ใช้งาน</string>
   <string name="play_and_earn_refused_update_body">อัปเดตแอปเพื่อรับรางวัลต่อไป</string>
-  <string name="play_and_earn_refused_vpn_body">ปิด VPN เพื่อใช้ Play &amp; Earn</string>
+  <string name="play_and_earn_refused_vpn_body">ยังไม่นับรางวัลในขณะนี้</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">โทรศัพท์เครื่องนี้ได้รับโบนัสต้อนรับแล้ว</string>
   <string name="play_and_earn_blocked_vpn_title">ปิด VPN เพื่อรับรางวัล</string>
   <string name="play_and_earn_blocked_vpn_body">เราไม่สามารถตรวจสอบการเชื่อมต่อของคุณได้ จึงยังไม่นับรางวัลในขณะนี้ แอปบล็อกโฆษณาและแอปไฟร์วอลล์อาจถูกนับเป็น VPN ด้วย</string>
@@ -436,7 +435,9 @@
   <string name="play_and_earn_blocked_support_still">ยังใช้งานไม่ได้ใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
   <string name="play_and_earn_blocked_support_help">ต้องการความช่วยเหลือใช่ไหม ดูสนับสนุนได้ในการตั้งค่า</string>
   <string name="play_and_earn_blocked_region_body">เกมนี้ยังไม่มีรางวัลในประเทศของคุณ</string>
-  <string name="play_and_earn_blocked_device_body">เราไม่สามารถยืนยันโทรศัพท์เครื่องนี้ได้ ซึ่งเกิดขึ้นกับโทรศัพท์ที่รูท อีมูเลเตอร์ หรือแอปเวอร์ชันที่ถูกดัดแปลง</string>
+  <string name="play_and_earn_blocked_region_hub_title">รางวัลยังไม่พร้อมให้บริการในประเทศของคุณ</string>
+  <string name="play_and_earn_blocked_device_title">เราไม่สามารถยืนยันโทรศัพท์เครื่องนี้ได้</string>
+  <string name="play_and_earn_blocked_device_body">เกิดขึ้นกับโทรศัพท์ที่รูท อีมูเลเตอร์ หรือแอปเวอร์ชันที่ถูกดัดแปลง</string>
   <string name="play_and_earn_blocked_device_hint">รางวัลจะยังปิดอยู่บนโทรศัพท์เครื่องนี้สำหรับทุกเกม</string>
   <string name="play_and_earn_blocked_units_safe_no_count">หน่วยของคุณปลอดภัย</string>
   <string name="play_and_earn_blocked_try_again_button">ลองอีกครั้ง</string>
@@ -463,7 +464,8 @@
   <string name="play_and_earn_bonus_refused_device">เราไม่สามารถยืนยันโทรศัพท์เครื่องนี้ได้ จึงไม่สามารถรับโบนัสต้อนรับได้</string>
   <string name="play_and_earn_bonus_refused_update">อัปเดตแอปเพื่อรับโบนัสต้อนรับ</string>
   <string name="play_and_earn_bonus_refused_hold">รางวัลของคุณถูกระงับไว้ จึงไม่สามารถรับโบนัสต้อนรับได้</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s เคยเล่นด้วยบัญชีอื่นบนโทรศัพท์เครื่องนี้แล้ว แต่ละเกมให้รางวัลได้หนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s เคยเล่นด้วยบัญชีอื่นบนโทรศัพท์เครื่องนี้แล้ว</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">แต่ละเกมให้รางวัลได้หนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
   <string name="play_and_earn_not_eligible_rejected_body">%1$s ไม่ยอมรับการติดตั้งนี้</string>
   <string name="play_and_earn_this_game">เกมนี้</string>
   <plurals name="play_and_earn_blocked_units_safe">
@@ -506,7 +508,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">ต้องการความช่วยเหลือ? ไปที่ สนับสนุน ในการตั้งค่า</string>
   <string name="play_and_earn_stage_other_games_button">ดูเกมอื่น</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s อยู่บนโทรศัพท์เครื่องนี้ก่อนที่ Play &amp; Earn จะบันทึกการติดตั้ง รางวัลมีไว้สำหรับการติดตั้งใหม่</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s อยู่บนโทรศัพท์เครื่องนี้ก่อนที่ Play &amp; Earn จะบันทึกการติดตั้ง</string>
+  <string name="play_and_earn_stage_already_installed_body">รางวัลมีไว้สำหรับการติดตั้งใหม่</string>
   <string name="play_and_earn_appview_hint_install">ติดตั้งและทำภารกิจให้สำเร็จเพื่อรับสูงสุด %1$s</string>
   <string name="play_and_earn_appview_hint_open">เปิด %1$s เพื่อให้รับได้สูงสุด %2$s</string>
   <string name="play_and_earn_appview_new_installs_only">สำหรับการติดตั้งใหม่เท่านั้น</string>

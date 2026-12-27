@@ -47,8 +47,7 @@ fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   )
 
   PaERefusalCode.REGION_NOT_SUPPORTED -> PaEBlockedMessage(
-    title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_blocked_region_body,
+    title = R.string.play_and_earn_blocked_region_body,
     unitsSafe = true,
     action = PaEBlockedAction.OTHER_GAMES,
   )
@@ -57,7 +56,7 @@ fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   // phone cannot repeat on the spot. AND-1025: it is not a dead end either: other games are
   // the way forward, as for a country.
   PaERefusalCode.DEVICE_NOT_SUPPORTED -> PaEBlockedMessage(
-    title = R.string.play_and_earn_refused_title,
+    title = R.string.play_and_earn_blocked_device_title,
     body = R.string.play_and_earn_blocked_device_body,
     unitsSafe = true,
     hint = R.string.play_and_earn_blocked_device_hint,
@@ -66,8 +65,7 @@ fun PaERefusal.toMessage(): PaEBlockedMessage = when (code) {
   )
 
   PaERefusalCode.UPDATE_REQUIRED -> PaEBlockedMessage(
-    title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_refused_update_body,
+    title = R.string.play_and_earn_refused_update_body,
     unitsSafe = true,
     action = PaEBlockedAction.UPDATE,
   )

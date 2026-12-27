@@ -439,9 +439,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Log in met je Google-account om beloningen te verdienen met deze game.</string>
   <string name="play_and_earn_rewards_paused_title">Beloningen gepauzeerd</string>
   <string name="play_and_earn_rewards_paused_body">We wachten tot de game je installatie bevestigt. Blijf spelen: je beloningen starten zodra dat gebeurt.</string>
-  <string name="play_and_earn_refused_title">Beloningen niet beschikbaar</string>
-  <string name="play_and_earn_refused_update_body">Werk de app bij om beloningen te blijven verdienen.</string>
-  <string name="play_and_earn_refused_vpn_body">Zet je VPN uit om Play &amp; Earn te gebruiken.</string>
+  <string name="play_and_earn_refused_update_body">Werk de app bij om beloningen te blijven verdienen</string>
+  <string name="play_and_earn_refused_vpn_body">Beloningen worden nu niet geteld.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Deze telefoon heeft de welkomstbonus al ontvangen.</string>
   <string name="play_and_earn_blocked_vpn_title">Zet je VPN uit om te verdienen</string>
   <string name="play_and_earn_blocked_vpn_body">We konden je verbinding niet controleren, dus beloningen worden nu niet geteld. Adblockers en firewall-apps kunnen ook als VPN gelden.</string>
@@ -450,8 +449,10 @@
   <string name="play_and_earn_blocked_check_failed">We konden je verbinding niet controleren. Probeer het zo opnieuw.</string>
   <string name="play_and_earn_blocked_support_still">Werkt het nog steeds niet? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_blocked_support_help">Hulp nodig? Je vindt Ondersteuning in Instellingen.</string>
-  <string name="play_and_earn_blocked_region_body">Deze game heeft nog geen beloningen in jouw land.</string>
-  <string name="play_and_earn_blocked_device_body">We konden deze telefoon niet verifiëren. Dit gebeurt op geroote telefoons, emulators of aangepaste versies van de app.</string>
+  <string name="play_and_earn_blocked_region_body">Deze game heeft nog geen beloningen in jouw land</string>
+  <string name="play_and_earn_blocked_region_hub_title">Beloningen zijn nog niet beschikbaar in jouw land</string>
+  <string name="play_and_earn_blocked_device_title">We konden deze telefoon niet verifiëren</string>
+  <string name="play_and_earn_blocked_device_body">Dit gebeurt op geroote telefoons, emulators of aangepaste versies van de app.</string>
   <string name="play_and_earn_blocked_device_hint">Beloningen blijven uit op deze telefoon, voor alle games.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Je eenheden zijn veilig.</string>
   <string name="play_and_earn_blocked_try_again_button">Opnieuw</string>
@@ -478,8 +479,9 @@
   <string name="play_and_earn_bonus_refused_device">We konden deze telefoon niet verifiëren, dus de welkomstbonus is niet beschikbaar.</string>
   <string name="play_and_earn_bonus_refused_update">Werk de app bij om de welkomstbonus te ontvangen.</string>
   <string name="play_and_earn_bonus_refused_hold">Je beloningen zijn opgeschort, dus de welkomstbonus is niet beschikbaar.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s is op deze telefoon al met een ander account gespeeld. Elke game beloont één account per telefoon.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s heeft deze installatie niet geaccepteerd.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s is op deze telefoon al met een ander account gespeeld</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Elke game beloont één account per telefoon.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s heeft deze installatie niet geaccepteerd</string>
   <string name="play_and_earn_this_game">Deze game</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Je %1$d eenheid is veilig.</item>
@@ -525,7 +527,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Hulp nodig? Je vindt Ondersteuning in Instellingen.</string>
   <string name="play_and_earn_stage_other_games_button">Andere games bekijken</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s stond al op deze telefoon voordat Play &amp; Earn een installatie registreerde. De beloningen zijn voor nieuwe installaties.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s stond al op deze telefoon voordat Play &amp; Earn een installatie registreerde</string>
+  <string name="play_and_earn_stage_already_installed_body">De beloningen zijn voor nieuwe installaties.</string>
   <string name="play_and_earn_appview_hint_install">Installeer en voltooi de missies om tot %1$s te verdienen.</string>
   <string name="play_and_earn_appview_hint_open">Open %1$s om tot %2$s te kunnen verdienen.</string>
   <string name="play_and_earn_appview_new_installs_only">Alleen voor nieuwe installaties.</string>
@@ -784,8 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">We controleren je inwisseling</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Probeer het niet opnieuw. Komt je beloning niet aan, neem dan contact op met Ondersteuning via Instellingen.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">De eenheden van deze inwisseling worden vastgehouden tot de controle klaar is.</string>
-  <string name="play_and_earn_exchange_error_region_body">Inwisselen is nog niet beschikbaar in je land.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Deze inwisseling kon niet worden voltooid.</string>
+  <string name="play_and_earn_exchange_error_region_body">Inwisselen is nog niet beschikbaar in je land</string>
+  <string name="play_and_earn_exchange_error_refused_body">Deze inwisseling kon niet worden voltooid</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Je kunt weer inwisselen op %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Te veel pogingen. Probeer het na %1$s opnieuw.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Je beloning komt binnenkort vrij</string>

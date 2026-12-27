@@ -424,9 +424,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">若要透過此遊戲賺取獎勵，請使用您的 Google 帳戶登入。</string>
   <string name="play_and_earn_rewards_paused_title">獎勵已暫停</string>
   <string name="play_and_earn_rewards_paused_body">我們正在等待遊戲確認您的安裝。請繼續遊玩：確認後獎勵將立即開始。</string>
-  <string name="play_and_earn_refused_title">無法使用獎勵</string>
-  <string name="play_and_earn_refused_update_body">更新應用程式以繼續賺取獎勵。</string>
-  <string name="play_and_earn_refused_vpn_body">關閉 VPN 以使用 Play &amp; Earn。</string>
+  <string name="play_and_earn_refused_update_body">更新應用程式以繼續賺取獎勵</string>
+  <string name="play_and_earn_refused_vpn_body">目前不會計算獎勵。</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">此手機已領取過歡迎獎勵。</string>
   <string name="play_and_earn_blocked_vpn_title">關閉 VPN 以賺取獎勵</string>
   <string name="play_and_earn_blocked_vpn_body">我們無法檢查您的網路連線，因此目前不會計算獎勵。廣告封鎖器和防火牆應用程式也可能被視為 VPN。</string>
@@ -435,8 +434,10 @@
   <string name="play_and_earn_blocked_check_failed">我們無法檢查您的網路連線。請稍後再試。</string>
   <string name="play_and_earn_blocked_support_still">仍然無法解決？您可以在「設定」中找到「支援」。</string>
   <string name="play_and_earn_blocked_support_help">需要協助？您可以在「設定」中找到「支援」。</string>
-  <string name="play_and_earn_blocked_region_body">此遊戲在您所在的國家/地區尚無獎勵。</string>
-  <string name="play_and_earn_blocked_device_body">我們無法驗證此手機。這種情況會發生在已 root 的手機、模擬器或經過修改的應用程式版本上。</string>
+  <string name="play_and_earn_blocked_region_body">此遊戲在您所在的國家/地區尚無獎勵</string>
+  <string name="play_and_earn_blocked_region_hub_title">獎勵在您所在的國家/地區尚未提供</string>
+  <string name="play_and_earn_blocked_device_title">我們無法驗證此手機</string>
+  <string name="play_and_earn_blocked_device_body">這種情況會發生在已 root 的手機、模擬器或經過修改的應用程式版本上。</string>
   <string name="play_and_earn_blocked_device_hint">此手機上所有遊戲的獎勵將維持關閉。</string>
   <string name="play_and_earn_blocked_units_safe_no_count">您的單位很安全。</string>
   <string name="play_and_earn_blocked_try_again_button">再試一次</string>
@@ -463,8 +464,9 @@
   <string name="play_and_earn_bonus_refused_device">我們無法驗證此手機，因此無法領取歡迎獎勵。</string>
   <string name="play_and_earn_bonus_refused_update">更新應用程式以領取歡迎獎勵。</string>
   <string name="play_and_earn_bonus_refused_hold">您的獎勵已被暫扣，因此無法領取歡迎獎勵。</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">已有其他帳戶在此手機上玩過%1$s。每款遊戲在每支手機上只獎勵一個帳戶。</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s未接受這次安裝。</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">已有其他帳戶在此手機上玩過%1$s</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">每款遊戲在每支手機上只獎勵一個帳戶。</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s未接受這次安裝</string>
   <string name="play_and_earn_this_game">此遊戲</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="other">您的 %1$d 單位很安全。</item>
@@ -506,7 +508,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">需要協助？可在「設定」中找到「支援」。</string>
   <string name="play_and_earn_stage_other_games_button">查看其他遊戲</string>
-  <string name="play_and_earn_stage_already_installed_body">在 Play &amp; Earn 記錄安裝之前，%1$s 已在此手機上。其獎勵僅適用於新安裝。</string>
+  <string name="play_and_earn_stage_already_installed_title">在 Play &amp; Earn 記錄安裝之前，%1$s 已在此手機上</string>
+  <string name="play_and_earn_stage_already_installed_body">其獎勵僅適用於新安裝。</string>
   <string name="play_and_earn_appview_hint_install">安裝並完成任務，最多可賺取 %1$s。</string>
   <string name="play_and_earn_appview_hint_open">開啟 %1$s，即可最多賺取 %2$s。</string>
   <string name="play_and_earn_appview_new_installs_only">僅限新安裝。</string>
@@ -756,8 +759,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">我們正在確認您的兌換</string>
   <string name="play_and_earn_exchange_error_being_checked_body">請勿重試。如未收到獎勵，請在設定中聯絡支援。</string>
   <string name="play_and_earn_exchange_error_being_checked_units">此次兌換的單位將被暫扣，直到確認完成。</string>
-  <string name="play_and_earn_exchange_error_region_body">您所在的國家/地區暫不支援兌換。</string>
-  <string name="play_and_earn_exchange_error_refused_body">此次兌換未能完成。</string>
+  <string name="play_and_earn_exchange_error_region_body">您所在的國家/地區暫不支援兌換</string>
+  <string name="play_and_earn_exchange_error_refused_body">此次兌換未能完成</string>
   <string name="play_and_earn_exchange_error_limit_body_until">您可於 %1$s 再次兌換。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">嘗試次數過多，請在 %1$s 後再試。</string>
   <string name="play_and_earn_exchange_first_redeem_title">您的獎勵即將解鎖</string>

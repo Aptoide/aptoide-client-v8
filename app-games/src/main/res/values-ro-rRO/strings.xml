@@ -454,9 +454,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Pentru a câștiga recompense cu acest joc, conectează-te cu contul tău Google.</string>
   <string name="play_and_earn_rewards_paused_title">Recompense întrerupte</string>
   <string name="play_and_earn_rewards_paused_body">Așteptăm ca jocul să îți confirme instalarea. Continuă să joci: recompensele tale încep imediat ce se întâmplă asta.</string>
-  <string name="play_and_earn_refused_title">Recompense indisponibile</string>
-  <string name="play_and_earn_refused_update_body">Actualizează aplicația pentru a câștiga în continuare recompense.</string>
-  <string name="play_and_earn_refused_vpn_body">Dezactivează VPN-ul pentru a folosi Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">Actualizează aplicația pentru a câștiga în continuare recompense</string>
+  <string name="play_and_earn_refused_vpn_body">Recompensele nu sunt contorizate acum.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Acest telefon a primit deja bonusul de bun venit.</string>
   <string name="play_and_earn_blocked_vpn_title">Dezactivează VPN-ul ca să câștigi</string>
   <string name="play_and_earn_blocked_vpn_body">Nu am putut verifica conexiunea ta, așa că recompensele nu sunt contorizate acum. Blocantele de reclame și aplicațiile firewall pot conta și ele drept VPN.</string>
@@ -465,8 +464,10 @@
   <string name="play_and_earn_blocked_check_failed">Nu am putut verifica conexiunea ta. Încearcă din nou peste câteva momente.</string>
   <string name="play_and_earn_blocked_support_still">Tot nu funcționează? Găsești Suport în Setări.</string>
   <string name="play_and_earn_blocked_support_help">Ai nevoie de ajutor? Găsești Suport în Setări.</string>
-  <string name="play_and_earn_blocked_region_body">Acest joc nu are încă recompense în țara ta.</string>
-  <string name="play_and_earn_blocked_device_body">Nu am putut verifica acest telefon. Se întâmplă pe telefoane cu root, emulatoare sau versiuni modificate ale aplicației.</string>
+  <string name="play_and_earn_blocked_region_body">Acest joc nu are încă recompense în țara ta</string>
+  <string name="play_and_earn_blocked_region_hub_title">Recompensele nu sunt încă disponibile în țara ta</string>
+  <string name="play_and_earn_blocked_device_title">Nu am putut verifica acest telefon</string>
+  <string name="play_and_earn_blocked_device_body">Se întâmplă pe telefoane cu root, emulatoare sau versiuni modificate ale aplicației.</string>
   <string name="play_and_earn_blocked_device_hint">Recompensele rămân dezactivate pe acest telefon, pentru toate jocurile.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Unitățile tale sunt în siguranță.</string>
   <string name="play_and_earn_blocked_try_again_button">Reîncearcă</string>
@@ -493,8 +494,9 @@
   <string name="play_and_earn_bonus_refused_device">Nu am putut verifica acest telefon, așa că bonusul de bun venit nu este disponibil.</string>
   <string name="play_and_earn_bonus_refused_update">Actualizează aplicația ca să primești bonusul de bun venit.</string>
   <string name="play_and_earn_bonus_refused_hold">Recompensele tale sunt suspendate, așa că bonusul de bun venit nu este disponibil.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s a fost deja jucat cu alt cont pe acest telefon. Fiecare joc recompensează un singur cont per telefon.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s nu a acceptat această instalare.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s a fost deja jucat cu alt cont pe acest telefon</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Fiecare joc recompensează un singur cont per telefon.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s nu a acceptat această instalare</string>
   <string name="play_and_earn_this_game">Acest joc</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">%1$d unitate a ta este în siguranță.</item>
@@ -544,7 +546,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Ai nevoie de ajutor? Găsești Suportul în Setări.</string>
   <string name="play_and_earn_stage_other_games_button">Vezi alte jocuri</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s era deja pe acest telefon înainte ca Play &amp; Earn să înregistreze o instalare. Recompensele sale sunt pentru instalări noi.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s era deja pe acest telefon înainte ca Play &amp; Earn să înregistreze o instalare</string>
+  <string name="play_and_earn_stage_already_installed_body">Recompensele sale sunt pentru instalări noi.</string>
   <string name="play_and_earn_appview_hint_install">Instalează și finalizează misiunile pentru a câștiga până la %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Deschide %1$s ca să poți câștiga până la %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">Doar pentru instalări noi.</string>
@@ -812,8 +815,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Verificăm răscumpărarea ta</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Nu încerca din nou. Dacă recompensa nu ajunge, contactează Suportul din Setări.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Unitățile acestei răscumpărări sunt reținute până la finalul verificării.</string>
-  <string name="play_and_earn_exchange_error_region_body">Răscumpărarea nu este încă disponibilă în țara ta.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Această răscumpărare nu a putut fi finalizată.</string>
+  <string name="play_and_earn_exchange_error_region_body">Răscumpărarea nu este încă disponibilă în țara ta</string>
+  <string name="play_and_earn_exchange_error_refused_body">Această răscumpărare nu a putut fi finalizată</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Poți răscumpăra din nou pe %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Prea multe încercări. Încearcă din nou după %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Recompensa ta se deblochează în curând</string>

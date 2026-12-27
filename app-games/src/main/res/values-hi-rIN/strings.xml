@@ -439,9 +439,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
   <string name="play_and_earn_rewards_paused_body">We\'re waiting for the game to confirm your install. Keep playing: your rewards start as soon as it does.</string>
-  <string name="play_and_earn_refused_title">रिवॉर्ड उपलब्ध नहीं हैं</string>
-  <string name="play_and_earn_refused_update_body">रिवॉर्ड कमाते रहने के लिए ऐप अपडेट करें।</string>
-  <string name="play_and_earn_refused_vpn_body">Play &amp; Earn इस्तेमाल करने के लिए अपना VPN बंद करें।</string>
+  <string name="play_and_earn_refused_update_body">रिवॉर्ड कमाते रहने के लिए ऐप अपडेट करें</string>
+  <string name="play_and_earn_refused_vpn_body">अभी रिवॉर्ड नहीं गिने जा रहे हैं।</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">इस फ़ोन को वेलकम बोनस पहले ही मिल चुका है।</string>
   <string name="play_and_earn_blocked_vpn_title">कमाने के लिए अपना VPN बंद करें</string>
   <string name="play_and_earn_blocked_vpn_body">हम आपके कनेक्शन की जाँच नहीं कर सके, इसलिए अभी रिवॉर्ड नहीं गिने जा रहे हैं। ऐड ब्लॉकर और फ़ायरवॉल ऐप्स को भी VPN माना जा सकता है।</string>
@@ -450,8 +449,10 @@
   <string name="play_and_earn_blocked_check_failed">हम आपके कनेक्शन की जाँच नहीं कर सके। थोड़ी देर में फिर से कोशिश करें।</string>
   <string name="play_and_earn_blocked_support_still">अब भी काम नहीं कर रहा? सपोर्ट आपको सेटिंग्स में मिलेगा।</string>
   <string name="play_and_earn_blocked_support_help">मदद चाहिए? सपोर्ट आपको सेटिंग्स में मिलेगा।</string>
-  <string name="play_and_earn_blocked_region_body">इस गेम में अभी आपके देश में कोई रिवॉर्ड नहीं है।</string>
-  <string name="play_and_earn_blocked_device_body">हम इस फ़ोन को वेरिफ़ाई नहीं कर सके। ऐसा रूट किए गए फ़ोन, एमुलेटर या ऐप के बदले हुए वर्ज़न पर होता है।</string>
+  <string name="play_and_earn_blocked_region_body">इस गेम में अभी आपके देश में कोई रिवॉर्ड नहीं है</string>
+  <string name="play_and_earn_blocked_region_hub_title">रिवॉर्ड अभी आपके देश में उपलब्ध नहीं हैं</string>
+  <string name="play_and_earn_blocked_device_title">हम इस फ़ोन को वेरिफ़ाई नहीं कर सके</string>
+  <string name="play_and_earn_blocked_device_body">ऐसा रूट किए गए फ़ोन, एमुलेटर या ऐप के बदले हुए वर्ज़न पर होता है।</string>
   <string name="play_and_earn_blocked_device_hint">इस फ़ोन पर सभी गेम के लिए रिवॉर्ड बंद रहेंगे।</string>
   <string name="play_and_earn_blocked_units_safe_no_count">आपकी यूनिट्स सुरक्षित हैं।</string>
   <string name="play_and_earn_blocked_try_again_button">फिर से कोशिश करें</string>
@@ -478,8 +479,9 @@
   <string name="play_and_earn_bonus_refused_device">हम इस फ़ोन को वेरिफ़ाई नहीं कर सके, इसलिए वेलकम बोनस उपलब्ध नहीं है।</string>
   <string name="play_and_earn_bonus_refused_update">वेलकम बोनस पाने के लिए ऐप अपडेट करें।</string>
   <string name="play_and_earn_bonus_refused_hold">आपके रिवॉर्ड होल्ड पर हैं, इसलिए वेलकम बोनस उपलब्ध नहीं है।</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s इस फ़ोन पर पहले ही किसी दूसरे अकाउंट से खेला जा चुका है। हर गेम एक फ़ोन पर सिर्फ़ एक अकाउंट को रिवॉर्ड देता है।</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s ने यह इंस्टॉल स्वीकार नहीं किया।</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s इस फ़ोन पर पहले ही किसी दूसरे अकाउंट से खेला जा चुका है</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">हर गेम एक फ़ोन पर सिर्फ़ एक अकाउंट को रिवॉर्ड देता है।</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s ने यह इंस्टॉल स्वीकार नहीं किया</string>
   <string name="play_and_earn_this_game">यह गेम</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">आपकी %1$d यूनिट सुरक्षित है।</item>
@@ -525,7 +527,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Need help? You can find Support in Settings.</string>
   <string name="play_and_earn_stage_other_games_button">See other games</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s was on this phone before Play &amp; Earn tracked an install. Its rewards are for new installs.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s was on this phone before Play &amp; Earn tracked an install</string>
+  <string name="play_and_earn_stage_already_installed_body">Its rewards are for new installs.</string>
   <string name="play_and_earn_appview_hint_install">Install and complete the missions to earn up to %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Open %1$s to be able to earn up to %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">For new installs only.</string>
@@ -784,8 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">हम आपके रिडीम की जाँच कर रहे हैं</string>
   <string name="play_and_earn_exchange_error_being_checked_body">फिर से कोशिश न करें। अगर आपका रिवॉर्ड नहीं आता, तो सेटिंग्स में सपोर्ट से संपर्क करें।</string>
   <string name="play_and_earn_exchange_error_being_checked_units">इस रिडीम की यूनिट्स जाँच पूरी होने तक रोकी गई हैं।</string>
-  <string name="play_and_earn_exchange_error_region_body">आपके देश में अभी रिडीम उपलब्ध नहीं है।</string>
-  <string name="play_and_earn_exchange_error_refused_body">यह रिडीम पूरा नहीं हो सका।</string>
+  <string name="play_and_earn_exchange_error_region_body">आपके देश में अभी रिडीम उपलब्ध नहीं है</string>
+  <string name="play_and_earn_exchange_error_refused_body">यह रिडीम पूरा नहीं हो सका</string>
   <string name="play_and_earn_exchange_error_limit_body_until">आप %1$s से फिर से रिडीम कर सकते हैं।</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">बहुत ज़्यादा कोशिशें। %1$s के बाद फिर से कोशिश करें।</string>
   <string name="play_and_earn_exchange_first_redeem_title">आपका रिवॉर्ड जल्द अनलॉक होगा</string>

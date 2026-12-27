@@ -424,9 +424,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">このゲームで報酬を獲得するには、Google アカウントでログインしてください。</string>
   <string name="play_and_earn_rewards_paused_title">報酬は一時停止中</string>
   <string name="play_and_earn_rewards_paused_body">ゲームによるインストールの確認を待っています。プレイを続けてください。確認されるとすぐに報酬が始まります。</string>
-  <string name="play_and_earn_refused_title">報酬は利用できません</string>
-  <string name="play_and_earn_refused_update_body">報酬を獲得し続けるには、アプリをアップデートしてください。</string>
-  <string name="play_and_earn_refused_vpn_body">Play &amp; Earnを利用するには、VPNをオフにしてください。</string>
+  <string name="play_and_earn_refused_update_body">報酬を獲得し続けるには、アプリをアップデートしてください</string>
+  <string name="play_and_earn_refused_vpn_body">現在、報酬はカウントされていません。</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">このスマートフォンはすでにウェルカムボーナスを受け取っています。</string>
   <string name="play_and_earn_blocked_vpn_title">VPNをオフにして報酬を獲得</string>
   <string name="play_and_earn_blocked_vpn_body">接続を確認できなかったため、現在報酬はカウントされていません。広告ブロッカーやファイアウォールアプリもVPNとみなされる場合があります。</string>
@@ -435,8 +434,10 @@
   <string name="play_and_earn_blocked_check_failed">接続を確認できませんでした。しばらくしてからもう一度お試しください。</string>
   <string name="play_and_earn_blocked_support_still">まだうまくいきませんか？サポートは［設定］にあります。</string>
   <string name="play_and_earn_blocked_support_help">お困りですか？サポートは［設定］にあります。</string>
-  <string name="play_and_earn_blocked_region_body">このゲームでは、お住まいの国でまだ報酬を利用できません。</string>
-  <string name="play_and_earn_blocked_device_body">このスマートフォンを確認できませんでした。root化されたスマートフォン、エミュレーター、改造版のアプリで発生します。</string>
+  <string name="play_and_earn_blocked_region_body">このゲームでは、お住まいの国でまだ報酬を利用できません</string>
+  <string name="play_and_earn_blocked_region_hub_title">報酬は、お住まいの国ではまだ利用できません</string>
+  <string name="play_and_earn_blocked_device_title">このスマートフォンを確認できませんでした</string>
+  <string name="play_and_earn_blocked_device_body">root化されたスマートフォン、エミュレーター、改造版のアプリで発生します。</string>
   <string name="play_and_earn_blocked_device_hint">このスマートフォンでは、すべてのゲームで報酬が無効のままになります。</string>
   <string name="play_and_earn_blocked_units_safe_no_count">ユニットは安全です。</string>
   <string name="play_and_earn_blocked_try_again_button">再試行</string>
@@ -463,8 +464,9 @@
   <string name="play_and_earn_bonus_refused_device">このスマートフォンを確認できなかったため、ウェルカムボーナスは利用できません。</string>
   <string name="play_and_earn_bonus_refused_update">ウェルカムボーナスを受け取るには、アプリをアップデートしてください。</string>
   <string name="play_and_earn_bonus_refused_hold">報酬が保留中のため、ウェルカムボーナスは利用できません。</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$sはこのスマートフォンですでに別のアカウントでプレイされています。各ゲームの報酬は、スマートフォン1台につき1アカウントのみです。</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$sはこのインストールを承認しませんでした。</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$sはこのスマートフォンですでに別のアカウントでプレイされています</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">各ゲームの報酬は、スマートフォン1台につき1アカウントのみです。</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$sはこのインストールを承認しませんでした</string>
   <string name="play_and_earn_this_game">このゲーム</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="other">%1$d ユニットは安全です。</item>
@@ -506,7 +508,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">お困りですか？［設定］から［サポート］をご利用ください。</string>
   <string name="play_and_earn_stage_other_games_button">他のゲームを見る</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s は、Play &amp; Earn がインストールを記録する前からこのスマートフォンにありました。報酬は新規インストールが対象です。</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s は、Play &amp; Earn がインストールを記録する前からこのスマートフォンにありました</string>
+  <string name="play_and_earn_stage_already_installed_body">報酬は新規インストールが対象です。</string>
   <string name="play_and_earn_appview_hint_install">インストールしてミッションを完了すると、最大 %1$s を獲得できます。</string>
   <string name="play_and_earn_appview_hint_open">%1$s を開くと、最大 %2$s を獲得できるようになります。</string>
   <string name="play_and_earn_appview_new_installs_only">新規インストールのみ対象です。</string>
@@ -756,8 +759,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">交換内容を確認しています</string>
   <string name="play_and_earn_exchange_error_being_checked_body">再試行しないでください。報酬が届かない場合は、設定からサポートにお問い合わせください。</string>
   <string name="play_and_earn_exchange_error_being_checked_units">この交換のユニットは、確認が終わるまで保留されます。</string>
-  <string name="play_and_earn_exchange_error_region_body">お住まいの国では、まだ交換をご利用いただけません。</string>
-  <string name="play_and_earn_exchange_error_refused_body">この交換を完了できませんでした。</string>
+  <string name="play_and_earn_exchange_error_region_body">お住まいの国では、まだ交換をご利用いただけません</string>
+  <string name="play_and_earn_exchange_error_refused_body">この交換を完了できませんでした</string>
   <string name="play_and_earn_exchange_error_limit_body_until">次の交換は%1$sから可能です。</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">試行回数が多すぎます。%1$s以降にもう一度お試しください。</string>
   <string name="play_and_earn_exchange_first_redeem_title">報酬はまもなく交換可能になります</string>

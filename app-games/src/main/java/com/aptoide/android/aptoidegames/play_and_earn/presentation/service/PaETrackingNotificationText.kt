@@ -17,7 +17,7 @@ data class PaETrackingNotificationText(
 fun trackingNotificationText(waitingForTheUser: Boolean): PaETrackingNotificationText =
   if (waitingForTheUser) {
     PaETrackingNotificationText(
-      title = R.string.play_and_earn_refused_title,
+      title = R.string.play_and_earn_blocked_vpn_title,
       body = R.string.play_and_earn_refused_vpn_body,
     )
   } else {

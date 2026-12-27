@@ -364,8 +364,7 @@ internal class ExchangeErrorBodyTest {
     m Then "it speaks of redeeming, not of a game, with units safe and Keep earning"
     assertEquals(
       PaEBlockedMessage(
-        title = R.string.play_and_earn_refused_title,
-        body = R.string.play_and_earn_exchange_error_region_body,
+        title = R.string.play_and_earn_exchange_error_region_body,
         unitsSafe = true,
         action = PaEBlockedAction.KEEP_EARNING,
       ),
@@ -390,8 +389,7 @@ internal class ExchangeErrorBodyTest {
     assertEquals(
       setOf(
         PaEBlockedMessage(
-          title = R.string.play_and_earn_refused_title,
-          body = R.string.play_and_earn_exchange_error_refused_body,
+          title = R.string.play_and_earn_exchange_error_refused_body,
           unitsSafe = true,
           action = PaEBlockedAction.KEEP_EARNING,
         )
