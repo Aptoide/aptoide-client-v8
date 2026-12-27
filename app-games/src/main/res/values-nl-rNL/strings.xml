@@ -498,6 +498,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Je de game hebt geïnstalleerd met de Play &amp; Earn-knop in deze app. Games uit een andere store, of die al op je telefoon stonden, kunnen niet worden bevestigd.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Je de game hebt geopend en de toestemmings- of privacyverzoeken hebt geaccepteerd. Zonder die kan de game je installatie niet bevestigen.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Je online bent en de game nog geïnstalleerd is.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Stond deze game al eerder op je telefoon? Je kunt ook je reclame-ID resetten in de instellingen van je telefoon (Google → Advertenties) en de game opnieuw installeren. Mogelijk is dit nog steeds niet genoeg om de game de installatie te laten bevestigen.</string>
   <string name="play_and_earn_rewards_paused_info_support">Na een dag nog steeds gepauzeerd? Neem contact op via Instellingen → Ondersteuning.</string>
   <string name="play_and_earn_stage_waiting_user_title">Open %1$s om te starten</string>
   <string name="play_and_earn_stage_waiting_user_body">Open de game en ga voorbij het eerste scherm. Zo bevestigt %1$s je installatie.</string>

@@ -498,6 +498,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Oyunu bu uygulamadaki Play &amp; Earn düğmesiyle kurdunuz. Başka bir mağazadan kurulan veya telefonunuzda zaten bulunan oyunlar onaylanamaz.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Oyunu açtınız ve gösterdiği izin veya gizlilik isteklerini kabul ettiniz. Bunlar olmadan oyun kurulumunuzu onaylayamaz.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Çevrimiçisiniz ve oyun hâlâ yüklü.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Bu oyun daha önce telefonunuzda var mıydı? Telefonunuzun ayarlarından (Google → Reklamlar) reklam kimliğinizi sıfırlayıp oyunu yeniden de kurabilirsiniz. Bu, oyunun kurulumu onaylaması için yine de yeterli olmayabilir.</string>
   <string name="play_and_earn_rewards_paused_info_support">Bir gün sonra hâlâ duraklatılmış mı? Ayarlar → Destek bölümünden bize ulaşın.</string>
   <string name="play_and_earn_stage_waiting_user_title">Başlamak için %1$s uygulamasını açın</string>
   <string name="play_and_earn_stage_waiting_user_body">Oyunu açın ve ilk ekranı geçin. %1$s kurulumunuzu bu şekilde onaylar.</string>

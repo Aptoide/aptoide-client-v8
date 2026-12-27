@@ -501,6 +501,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Instalou o jogo através do botão Play &amp; Earn nesta aplicação. Jogos instalados a partir de outra loja, ou que já estavam no telemóvel, não podem ser confirmados.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Abriu o jogo e aceitou os pedidos de consentimento ou de privacidade que este apresenta. Sem eles, o jogo não consegue confirmar a sua instalação.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Está online e o jogo continua instalado.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Já teve este jogo no telemóvel antes? Também pode repor o seu ID de publicidade nas definições do telemóvel (Google → Anúncios) e instalar o jogo novamente. Mesmo assim, pode não ser suficiente para o jogo confirmar a instalação.</string>
   <string name="play_and_earn_rewards_paused_info_support">Ainda em pausa ao fim de um dia? Contacte-nos em Definições → Apoio.</string>
   <string name="play_and_earn_stage_waiting_user_title">Abra %1$s para começar</string>
   <string name="play_and_earn_stage_waiting_user_body">Abra o jogo e passe o primeiro ecrã. É assim que %1$s confirma a sua instalação.</string>

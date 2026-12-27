@@ -481,6 +481,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">You installed the game with its Play &amp; Earn button in this app. Games installed from another store, or already on your phone, can\'t be confirmed.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">You opened the game and accepted the consent or privacy prompts it shows. The game can\'t confirm your install without them.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">You\'re online and the game is still installed.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Had this game on your phone before? You can also reset your advertising ID in your phone\'s settings (Google → Ads) and install the game again. This may still not be enough for the game to confirm the install.</string>
   <string name="play_and_earn_rewards_paused_info_support">Still paused after a day? Contact us in Settings → Support.</string>
   <string name="play_and_earn_stage_waiting_user_title">Open %1$s to start</string>
   <string name="play_and_earn_stage_waiting_user_body">Open the game and pass its first screen. That is how %1$s confirms your install.</string>

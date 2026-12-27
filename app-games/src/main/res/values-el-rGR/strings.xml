@@ -498,6 +498,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Εγκαταστήσατε το παιχνίδι με το κουμπί Play &amp; Earn σε αυτήν την εφαρμογή. Παιχνίδια από άλλο κατάστημα ή που υπήρχαν ήδη στο τηλέφωνό σας δεν μπορούν να επιβεβαιωθούν.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Ανοίξατε το παιχνίδι και αποδεχτήκατε τα μηνύματα συγκατάθεσης ή απορρήτου που εμφανίζει. Χωρίς αυτά, το παιχνίδι δεν μπορεί να επιβεβαιώσει την εγκατάστασή σας.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Είστε συνδεδεμένοι στο διαδίκτυο και το παιχνίδι παραμένει εγκατεστημένο.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Είχατε ξανά αυτό το παιχνίδι στο τηλέφωνό σας; Μπορείτε επίσης να επαναφέρετε το αναγνωριστικό διαφήμισης στις ρυθμίσεις του τηλεφώνου σας (Google → Διαφημίσεις) και να εγκαταστήσετε ξανά το παιχνίδι. Αυτό ίσως να μην αρκεί για να επιβεβαιώσει το παιχνίδι την εγκατάσταση.</string>
   <string name="play_and_earn_rewards_paused_info_support">Ακόμα σε παύση μετά από μία ημέρα; Επικοινωνήστε μαζί μας από Ρυθμίσεις → Υποστήριξη.</string>
   <string name="play_and_earn_stage_waiting_user_title">Ανοίξτε το %1$s για να ξεκινήσετε</string>
   <string name="play_and_earn_stage_waiting_user_body">Ανοίξτε το παιχνίδι και περάστε την πρώτη οθόνη. Έτσι το %1$s επιβεβαιώνει την εγκατάστασή σας.</string>

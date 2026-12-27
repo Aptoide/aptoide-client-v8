@@ -481,6 +481,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">このアプリ内の Play &amp; Earn ボタンからゲームをインストールした。他のストアからインストールしたゲームや、すでに端末にあったゲームは確認できません。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">ゲームを開き、表示される同意またはプライバシーの確認を承認した。承認しないと、ゲームはインストールを確認できません。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">オンラインで、ゲームがインストールされたままになっている。</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">以前この端末にこのゲームをインストールしたことがありますか？端末の設定（［Google］→［広告］）で広告 ID をリセットし、ゲームを再インストールすることもできます。それでもゲームがインストールを確認できない場合があります。</string>
   <string name="play_and_earn_rewards_paused_info_support">1 日経っても一時停止のままですか？［設定］→［サポート］からお問い合わせください。</string>
   <string name="play_and_earn_stage_waiting_user_title">%1$s を開いて開始</string>
   <string name="play_and_earn_stage_waiting_user_body">ゲームを開いて最初の画面を進めてください。これで %1$s がインストールを確認します。</string>

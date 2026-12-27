@@ -515,6 +515,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Ai instalat jocul cu butonul său Play &amp; Earn din această aplicație. Jocurile instalate din alt magazin sau aflate deja pe telefon nu pot fi confirmate.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Ai deschis jocul și ai acceptat solicitările de consimțământ sau de confidențialitate afișate. Fără ele, jocul nu îți poate confirma instalarea.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Ești online și jocul este încă instalat.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Ai mai avut acest joc pe telefon? Poți și să îți resetezi ID-ul de publicitate din setările telefonului (Google → Anunțuri) și să instalezi din nou jocul. Este posibil ca acest lucru să nu fie suficient pentru ca jocul să confirme instalarea.</string>
   <string name="play_and_earn_rewards_paused_info_support">Încă întrerupte după o zi? Contactează-ne din Setări → Suport.</string>
   <string name="play_and_earn_stage_waiting_user_title">Deschide %1$s ca să începi</string>
   <string name="play_and_earn_stage_waiting_user_body">Deschide jocul și treci de primul ecran. Așa confirmă %1$s instalarea ta.</string>
