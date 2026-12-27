@@ -16,10 +16,10 @@ internal class PaETrackingNotificationTextTest {
       m When "the tracking notification's text is chosen"
       val text = trackingNotificationText(waitingForTheUser = true)
 
-      m Then "it is the VPN message"
+      m Then "it says to turn the VPN off, and that rewards are not counted (AND-1031)"
       assertEquals(
         PaETrackingNotificationText(
-          title = R.string.play_and_earn_refused_title,
+          title = R.string.play_and_earn_blocked_vpn_title,
           body = R.string.play_and_earn_refused_vpn_body,
         ),
         text

@@ -439,9 +439,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Για να κερδίσετε ανταμοιβές με αυτό το παιχνίδι, συνδεθείτε με τον λογαριασμό Google σας.</string>
   <string name="play_and_earn_rewards_paused_title">Οι ανταμοιβές είναι σε παύση</string>
   <string name="play_and_earn_rewards_paused_body">Περιμένουμε το παιχνίδι να επιβεβαιώσει την εγκατάστασή σας. Συνεχίστε να παίζετε: οι ανταμοιβές σας ξεκινούν μόλις γίνει αυτό.</string>
-  <string name="play_and_earn_refused_title">Οι ανταμοιβές δεν είναι διαθέσιμες</string>
-  <string name="play_and_earn_refused_update_body">Ενημερώστε την εφαρμογή για να συνεχίσετε να κερδίζετε ανταμοιβές.</string>
-  <string name="play_and_earn_refused_vpn_body">Απενεργοποιήστε το VPN σας για να χρησιμοποιήσετε το Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">Ενημερώστε την εφαρμογή για να συνεχίσετε να κερδίζετε ανταμοιβές</string>
+  <string name="play_and_earn_refused_vpn_body">Οι ανταμοιβές δεν καταμετρώνται αυτή τη στιγμή.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Αυτό το τηλέφωνο έχει ήδη λάβει το μπόνους καλωσορίσματος.</string>
   <string name="play_and_earn_blocked_vpn_title">Απενεργοποιήστε το VPN για να κερδίζετε</string>
   <string name="play_and_earn_blocked_vpn_body">Δεν ήταν δυνατός ο έλεγχος της σύνδεσής σας, οπότε οι ανταμοιβές δεν καταμετρώνται αυτή τη στιγμή. Οι εφαρμογές αποκλεισμού διαφημίσεων και τείχους προστασίας μπορεί επίσης να θεωρούνται VPN.</string>
@@ -450,8 +449,10 @@
   <string name="play_and_earn_blocked_check_failed">Δεν ήταν δυνατός ο έλεγχος της σύνδεσής σας. Δοκιμάστε ξανά σε λίγο.</string>
   <string name="play_and_earn_blocked_support_still">Εξακολουθεί να μη λειτουργεί; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_blocked_support_help">Χρειάζεστε βοήθεια; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
-  <string name="play_and_earn_blocked_region_body">Αυτό το παιχνίδι δεν έχει ακόμα ανταμοιβές στη χώρα σας.</string>
-  <string name="play_and_earn_blocked_device_body">Δεν ήταν δυνατή η επαλήθευση αυτού του τηλεφώνου. Αυτό συμβαίνει σε τηλέφωνα με root, εξομοιωτές ή τροποποιημένες εκδόσεις της εφαρμογής.</string>
+  <string name="play_and_earn_blocked_region_body">Αυτό το παιχνίδι δεν έχει ακόμα ανταμοιβές στη χώρα σας</string>
+  <string name="play_and_earn_blocked_region_hub_title">Οι ανταμοιβές δεν είναι ακόμα διαθέσιμες στη χώρα σας</string>
+  <string name="play_and_earn_blocked_device_title">Δεν ήταν δυνατή η επαλήθευση αυτού του τηλεφώνου</string>
+  <string name="play_and_earn_blocked_device_body">Αυτό συμβαίνει σε τηλέφωνα με root, εξομοιωτές ή τροποποιημένες εκδόσεις της εφαρμογής.</string>
   <string name="play_and_earn_blocked_device_hint">Οι ανταμοιβές παραμένουν απενεργοποιημένες σε αυτό το τηλέφωνο, για όλα τα παιχνίδια.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Οι μονάδες σας είναι ασφαλείς.</string>
   <string name="play_and_earn_blocked_try_again_button">Δοκιμάστε ξανά</string>
@@ -478,8 +479,9 @@
   <string name="play_and_earn_bonus_refused_device">Δεν ήταν δυνατή η επαλήθευση αυτού του τηλεφώνου, οπότε το μπόνους καλωσορίσματος δεν είναι διαθέσιμο.</string>
   <string name="play_and_earn_bonus_refused_update">Ενημερώστε την εφαρμογή για να λάβετε το μπόνους καλωσορίσματος.</string>
   <string name="play_and_earn_bonus_refused_hold">Οι ανταμοιβές σας είναι σε αναμονή, οπότε το μπόνους καλωσορίσματος δεν είναι διαθέσιμο.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s: έχει ήδη παιχτεί με άλλον λογαριασμό σε αυτό το τηλέφωνο. Κάθε παιχνίδι ανταμείβει έναν λογαριασμό ανά τηλέφωνο.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s: δεν έγινε αποδεκτή αυτή η εγκατάσταση.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s: έχει ήδη παιχτεί με άλλον λογαριασμό σε αυτό το τηλέφωνο</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Κάθε παιχνίδι ανταμείβει έναν λογαριασμό ανά τηλέφωνο.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s: δεν έγινε αποδεκτή αυτή η εγκατάσταση</string>
   <string name="play_and_earn_this_game">Αυτό το παιχνίδι</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Η %1$d μονάδα σας είναι ασφαλής.</item>
@@ -525,7 +527,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Χρειάζεστε βοήθεια; Θα βρείτε την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_stage_other_games_button">Δείτε άλλα παιχνίδια</string>
-  <string name="play_and_earn_stage_already_installed_body">Το %1$s υπήρχε σε αυτό το τηλέφωνο πριν το Play &amp; Earn καταγράψει μια εγκατάσταση. Οι ανταμοιβές του είναι για νέες εγκαταστάσεις.</string>
+  <string name="play_and_earn_stage_already_installed_title">Το %1$s υπήρχε σε αυτό το τηλέφωνο πριν το Play &amp; Earn καταγράψει μια εγκατάσταση</string>
+  <string name="play_and_earn_stage_already_installed_body">Οι ανταμοιβές του είναι για νέες εγκαταστάσεις.</string>
   <string name="play_and_earn_appview_hint_install">Εγκαταστήστε και ολοκληρώστε τις αποστολές για να κερδίσετε έως %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Ανοίξτε το %1$s για να μπορείτε να κερδίσετε έως %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">Μόνο για νέες εγκαταστάσεις.</string>
@@ -784,8 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Ελέγχουμε την εξαργύρωσή σας</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Μην δοκιμάσετε ξανά. Αν η ανταμοιβή σας δεν φτάσει, επικοινωνήστε με την Υποστήριξη στις Ρυθμίσεις.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Οι μονάδες αυτής της εξαργύρωσης δεσμεύονται μέχρι να ολοκληρωθεί ο έλεγχος.</string>
-  <string name="play_and_earn_exchange_error_region_body">Η εξαργύρωση δεν είναι ακόμα διαθέσιμη στη χώρα σας.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Αυτή η εξαργύρωση δεν ολοκληρώθηκε.</string>
+  <string name="play_and_earn_exchange_error_region_body">Η εξαργύρωση δεν είναι ακόμα διαθέσιμη στη χώρα σας</string>
+  <string name="play_and_earn_exchange_error_refused_body">Αυτή η εξαργύρωση δεν ολοκληρώθηκε</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Μπορείτε να εξαργυρώσετε ξανά από %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Η ανταμοιβή σας ξεκλειδώνει σύντομα</string>

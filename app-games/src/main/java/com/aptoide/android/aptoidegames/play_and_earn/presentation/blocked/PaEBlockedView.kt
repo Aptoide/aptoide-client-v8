@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,7 +41,7 @@ import com.aptoide.android.aptoidegames.theme.Palette
  *
  * @param units the balance, for "Your {n} units are safe."; null while not known, and the line
  * then says so without a number.
- * @param bodyArg the body's `%1$s`, for the texts that name the game.
+ * @param gameName the title's and the body's `%1$s`, for the texts that name the game.
  * @param tryAgain the state of the "Try again" check, when the action is
  *   [PaEBlockedAction.TRY_AGAIN].
  */
@@ -50,12 +51,12 @@ fun PaEBlockedView(
   units: Long?,
   onAction: (PaEBlockedAction) -> Unit,
   modifier: Modifier = Modifier,
-  bodyArg: String? = null,
+  gameName: String? = null,
   tryAgain: PaETryAgainState? = null,
 ) {
   PaEBlockedLayout(
-    title = stringResource(message.title),
-    body = bodyArg?.let { stringResource(message.body, it) } ?: stringResource(message.body),
+    title = blockedText(message.title, gameName),
+    body = message.body?.let { blockedText(it, gameName) },
     support = message.support?.let { stringResource(it) },
     modifier = modifier,
   ) {
@@ -100,6 +101,10 @@ fun PaEBlockedView(
     }
   }
 }
+
+@Composable
+private fun blockedText(@StringRes text: Int, gameName: String?): String =
+  gameName?.let { stringResource(text, it) } ?: stringResource(text)
 
 /** "Your {n} units are safe.", or without the number while the balance is not known. */
 @Composable

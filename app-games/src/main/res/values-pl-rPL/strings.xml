@@ -469,9 +469,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Aby zdobywać nagrody w tej grze, zaloguj się na swoje konto Google.</string>
   <string name="play_and_earn_rewards_paused_title">Nagrody wstrzymane</string>
   <string name="play_and_earn_rewards_paused_body">Czekamy, aż gra potwierdzi Twoją instalację. Graj dalej: nagrody zaczną się, gdy tylko to nastąpi.</string>
-  <string name="play_and_earn_refused_title">Nagrody niedostępne</string>
-  <string name="play_and_earn_refused_update_body">Zaktualizuj aplikację, aby dalej zdobywać nagrody.</string>
-  <string name="play_and_earn_refused_vpn_body">Wyłącz VPN, aby korzystać z Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">Zaktualizuj aplikację, aby dalej zdobywać nagrody</string>
+  <string name="play_and_earn_refused_vpn_body">Nagrody nie są teraz naliczane.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Ten telefon otrzymał już premię powitalną.</string>
   <string name="play_and_earn_blocked_vpn_title">Wyłącz VPN, aby zarabiać</string>
   <string name="play_and_earn_blocked_vpn_body">Nie udało się sprawdzić Twojego połączenia, więc nagrody nie są teraz naliczane. Programy blokujące reklamy i aplikacje zapory sieciowej też mogą być uznane za VPN.</string>
@@ -480,8 +479,10 @@
   <string name="play_and_earn_blocked_check_failed">Nie udało się sprawdzić Twojego połączenia. Spróbuj ponownie za chwilę.</string>
   <string name="play_and_earn_blocked_support_still">Nadal nie działa? Wsparcie znajdziesz w Ustawieniach.</string>
   <string name="play_and_earn_blocked_support_help">Potrzebujesz pomocy? Wsparcie znajdziesz w Ustawieniach.</string>
-  <string name="play_and_earn_blocked_region_body">Ta gra nie ma jeszcze nagród w Twoim kraju.</string>
-  <string name="play_and_earn_blocked_device_body">Nie udało się zweryfikować tego telefonu. Dzieje się tak na telefonach z rootem, emulatorach lub zmodyfikowanych wersjach aplikacji.</string>
+  <string name="play_and_earn_blocked_region_body">Ta gra nie ma jeszcze nagród w Twoim kraju</string>
+  <string name="play_and_earn_blocked_region_hub_title">Nagrody nie są jeszcze dostępne w Twoim kraju</string>
+  <string name="play_and_earn_blocked_device_title">Nie udało się zweryfikować tego telefonu</string>
+  <string name="play_and_earn_blocked_device_body">Dzieje się tak na telefonach z rootem, emulatorach lub zmodyfikowanych wersjach aplikacji.</string>
   <string name="play_and_earn_blocked_device_hint">Nagrody pozostają wyłączone na tym telefonie we wszystkich grach.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Twoje jednostki są bezpieczne.</string>
   <string name="play_and_earn_blocked_try_again_button">Spróbuj ponownie</string>
@@ -508,8 +509,9 @@
   <string name="play_and_earn_bonus_refused_device">Nie udało się zweryfikować tego telefonu, więc premia powitalna jest niedostępna.</string>
   <string name="play_and_earn_bonus_refused_update">Zaktualizuj aplikację, aby odebrać premię powitalną.</string>
   <string name="play_and_earn_bonus_refused_hold">Twoje nagrody są wstrzymane, więc premia powitalna jest niedostępna.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s: na tym telefonie grano już z innego konta. Każda gra nagradza jedno konto na telefon.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s: ta instalacja nie została zaakceptowana.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s: na tym telefonie grano już z innego konta</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Każda gra nagradza jedno konto na telefon.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s: ta instalacja nie została zaakceptowana</string>
   <string name="play_and_earn_this_game">Ta gra</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Twoja %1$d jednostka jest bezpieczna.</item>
@@ -563,7 +565,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Potrzebujesz pomocy? Wsparcie znajdziesz w Ustawieniach.</string>
   <string name="play_and_earn_stage_other_games_button">Zobacz inne gry</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s była na tym telefonie, zanim Play &amp; Earn zarejestrowało instalację. Nagrody dotyczą nowych instalacji.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s była na tym telefonie, zanim Play &amp; Earn zarejestrowało instalację</string>
+  <string name="play_and_earn_stage_already_installed_body">Nagrody dotyczą nowych instalacji.</string>
   <string name="play_and_earn_appview_hint_install">Zainstaluj i ukończ misje, aby zarobić do %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Otwórz %1$s, aby móc zarobić do %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">Tylko dla nowych instalacji.</string>
@@ -773,8 +776,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Sprawdzamy Twoją realizację</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Nie próbuj ponownie. Jeśli nagroda nie dotrze, skontaktuj się z nami: Ustawienia &gt; Wsparcie.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Jednostki tej realizacji są zablokowane do końca weryfikacji.</string>
-  <string name="play_and_earn_exchange_error_region_body">Realizacja nie jest jeszcze dostępna w Twoim kraju.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Tej realizacji nie udało się ukończyć.</string>
+  <string name="play_and_earn_exchange_error_region_body">Realizacja nie jest jeszcze dostępna w Twoim kraju</string>
+  <string name="play_and_earn_exchange_error_refused_body">Tej realizacji nie udało się ukończyć</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Kolejna realizacja będzie możliwa: %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zbyt wiele prób. Spróbuj ponownie po %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Nagroda wkrótce będzie dostępna</string>

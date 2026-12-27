@@ -285,8 +285,23 @@ internal class PaEHubStateTest {
     m Then "the VPN is the Rewards tab's, the country has no button (the games are below)"
     assertEquals(PaEBlockedMessage.Vpn, vpn)
     assertEquals(null, region.action)
-    assertEquals(R.string.play_and_earn_blocked_region_body, region.body)
     assertEquals(PaEBlockedAction.UPDATE, update.action)
+  }
+
+  @Test
+  fun `The country card speaks of rewards, not of this game`() = scenario {
+    m Given "a balance refused for the country, on the hub, where no game is open"
+    m When "its message is made"
+    val region = paEHubBalanceMessage(PaERefusalCode.REGION_NOT_SUPPORTED)
+
+    m Then "it is the hub's own title, not the game Rewards tab's, with no body (AND-1031)"
+    assertEquals(
+      PaEBlockedMessage(
+        title = R.string.play_and_earn_blocked_region_hub_title,
+        unitsSafe = true,
+      ),
+      region
+    )
   }
 
   @Test

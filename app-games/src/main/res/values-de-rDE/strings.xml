@@ -439,9 +439,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Um mit diesem Spiel Belohnungen zu verdienen, melde dich mit deinem Google-Konto an.</string>
   <string name="play_and_earn_rewards_paused_title">Belohnungen pausiert</string>
   <string name="play_and_earn_rewards_paused_body">Wir warten darauf, dass das Spiel deine Installation bestätigt. Spiele weiter: Deine Belohnungen beginnen, sobald dies geschieht.</string>
-  <string name="play_and_earn_refused_title">Belohnungen nicht verfügbar</string>
-  <string name="play_and_earn_refused_update_body">Aktualisiere die App, um weiter Belohnungen zu verdienen.</string>
-  <string name="play_and_earn_refused_vpn_body">Schalte dein VPN aus, um Play &amp; Earn zu nutzen.</string>
+  <string name="play_and_earn_refused_update_body">Aktualisiere die App, um weiter Belohnungen zu verdienen</string>
+  <string name="play_and_earn_refused_vpn_body">Belohnungen werden gerade nicht gezählt.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Dieses Telefon hat den Willkommensbonus bereits erhalten.</string>
   <string name="play_and_earn_blocked_vpn_title">Schalte dein VPN aus, um zu verdienen</string>
   <string name="play_and_earn_blocked_vpn_body">Wir konnten deine Verbindung nicht prüfen, daher werden Belohnungen gerade nicht gezählt. Werbeblocker und Firewall-Apps können ebenfalls als VPN gelten.</string>
@@ -450,8 +449,10 @@
   <string name="play_and_earn_blocked_check_failed">Wir konnten deine Verbindung nicht prüfen. Versuche es gleich noch einmal.</string>
   <string name="play_and_earn_blocked_support_still">Klappt es immer noch nicht? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
   <string name="play_and_earn_blocked_support_help">Brauchst du Hilfe? Du findest „Hilfe &amp; Unterstützung“ in den Einstellungen.</string>
-  <string name="play_and_earn_blocked_region_body">Für dieses Spiel gibt es in deinem Land noch keine Belohnungen.</string>
-  <string name="play_and_earn_blocked_device_body">Wir konnten dieses Telefon nicht verifizieren. Das passiert bei gerooteten Telefonen, Emulatoren oder veränderten Versionen der App.</string>
+  <string name="play_and_earn_blocked_region_body">Für dieses Spiel gibt es in deinem Land noch keine Belohnungen</string>
+  <string name="play_and_earn_blocked_region_hub_title">Belohnungen sind in deinem Land noch nicht verfügbar</string>
+  <string name="play_and_earn_blocked_device_title">Wir konnten dieses Telefon nicht verifizieren</string>
+  <string name="play_and_earn_blocked_device_body">Das passiert bei gerooteten Telefonen, Emulatoren oder veränderten Versionen der App.</string>
   <string name="play_and_earn_blocked_device_hint">Belohnungen bleiben auf diesem Telefon für alle Spiele deaktiviert.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Deine Einheiten sind sicher.</string>
   <string name="play_and_earn_blocked_try_again_button">Erneut versuchen</string>
@@ -478,8 +479,9 @@
   <string name="play_and_earn_bonus_refused_device">Wir konnten dieses Telefon nicht verifizieren, daher ist der Willkommensbonus nicht verfügbar.</string>
   <string name="play_and_earn_bonus_refused_update">Aktualisiere die App, um den Willkommensbonus zu erhalten.</string>
   <string name="play_and_earn_bonus_refused_hold">Deine Belohnungen sind ausgesetzt, daher ist der Willkommensbonus nicht verfügbar.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s wurde auf diesem Telefon bereits mit einem anderen Konto gespielt. Jedes Spiel belohnt nur ein Konto pro Telefon.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s hat diese Installation nicht akzeptiert.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s wurde auf diesem Telefon bereits mit einem anderen Konto gespielt</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Jedes Spiel belohnt nur ein Konto pro Telefon.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s hat diese Installation nicht akzeptiert</string>
   <string name="play_and_earn_this_game">Dieses Spiel</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Deine %1$d Einheit ist sicher.</item>
@@ -525,7 +527,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Brauchst du Hilfe? Den Support findest du in den Einstellungen.</string>
   <string name="play_and_earn_stage_other_games_button">Andere Spiele ansehen</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s war schon auf diesem Handy, bevor Play &amp; Earn eine Installation erfasst hat. Die Belohnungen gelten für neue Installationen.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s war schon auf diesem Handy, bevor Play &amp; Earn eine Installation erfasst hat</string>
+  <string name="play_and_earn_stage_already_installed_body">Die Belohnungen gelten für neue Installationen.</string>
   <string name="play_and_earn_appview_hint_install">Installiere das Spiel und schließe die Missionen ab, um bis zu %1$s zu verdienen.</string>
   <string name="play_and_earn_appview_hint_open">Öffne %1$s, um bis zu %2$s verdienen zu können.</string>
   <string name="play_and_earn_appview_new_installs_only">Nur für neue Installationen.</string>
@@ -723,8 +726,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Wir prüfen deine Einlösung</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Versuch es nicht erneut. Falls deine Belohnung nicht ankommt, wende dich in den Einstellungen an Hilfe &amp; Unterstützung.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Die Einheiten dieser Einlösung bleiben bis zum Ende der Prüfung reserviert.</string>
-  <string name="play_and_earn_exchange_error_region_body">Einlösen ist in deinem Land noch nicht verfügbar.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Diese Einlösung konnte nicht abgeschlossen werden.</string>
+  <string name="play_and_earn_exchange_error_region_body">Einlösen ist in deinem Land noch nicht verfügbar</string>
+  <string name="play_and_earn_exchange_error_refused_body">Diese Einlösung konnte nicht abgeschlossen werden</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Du kannst ab %1$s wieder einlösen.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Zu viele Versuche. Versuch es ab %1$s erneut.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Deine Belohnung ist bald verfügbar</string>

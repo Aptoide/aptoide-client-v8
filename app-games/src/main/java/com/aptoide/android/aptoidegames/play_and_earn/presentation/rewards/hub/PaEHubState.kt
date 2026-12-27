@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.hub
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusal
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.play_and_earn.exchange.domain.ExchangeRate
+import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedSurface
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaERedeemBlockedBy
@@ -175,15 +176,21 @@ private val HUB_BALANCE_REFUSALS = setOf(
 /**
  * What the balance card says when refused (AND-1026): the game Rewards tab's message, as on
  * Redeem; the VPN's with its Try again. No "See other games" or "Keep earning" button: the hub
- * is where those lead, and its games are right below the card.
+ * is where those lead, and its games are right below the card. The country has its own title
+ * (AND-1031): the tab's speaks of "this game", and the hub has none open.
  */
-fun paEHubBalanceMessage(code: PaERefusalCode): PaEBlockedMessage =
-  PaERefusal(code).toMessage().let { message ->
-    when (message.action) {
-      PaEBlockedAction.OTHER_GAMES, PaEBlockedAction.KEEP_EARNING -> message.copy(action = null)
-      else -> message
-    }
+fun paEHubBalanceMessage(code: PaERefusalCode): PaEBlockedMessage {
+  val message = PaERefusal(code).toMessage()
+  return when {
+    code == PaERefusalCode.REGION_NOT_SUPPORTED ->
+      message.copy(title = R.string.play_and_earn_blocked_region_hub_title, action = null)
+
+    message.action == PaEBlockedAction.OTHER_GAMES ||
+      message.action == PaEBlockedAction.KEEP_EARNING -> message.copy(action = null)
+
+    else -> message
   }
+}
 
 /**
  * The hub balance card as `pae_blocked_shown` tells it (AND-1024): a refused balance with its

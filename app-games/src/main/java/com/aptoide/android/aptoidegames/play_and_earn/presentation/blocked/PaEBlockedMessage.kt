@@ -9,6 +9,8 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
  * and what to do. A button only where the user can fix it there and then; never a support
  * button, at most a line pointing to Support in Settings.
  *
+ * @param title what happened (AND-1031).
+ * @param body only what the title does not say; null when it says it all.
  * @param unitsSafe draws "Your {n} units are safe." in the box under the body.
  * @param hint a second line in that box: how to fix it.
  * @param support the small line under everything, pointing to Support in Settings.
@@ -17,7 +19,7 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaE
  */
 data class PaEBlockedMessage(
   @StringRes val title: Int,
-  @StringRes val body: Int,
+  @StringRes val body: Int? = null,
   val unitsSafe: Boolean = false,
   @StringRes val hint: Int? = null,
   @StringRes val support: Int? = null,

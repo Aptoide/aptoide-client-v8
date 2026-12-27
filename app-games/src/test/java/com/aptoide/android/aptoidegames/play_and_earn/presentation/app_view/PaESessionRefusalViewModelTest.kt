@@ -61,11 +61,10 @@ internal class PaESessionRefusalViewModelTest {
       m When "the Rewards tab reads its message"
       val message = viewModel().uiState.value
 
-      m Then "it is the region message, units safe, with See other games (AND-1007)"
+      m Then "the region is the title, with no body, units safe and See other games (AND-1031)"
       assertEquals(
         PaEBlockedMessage(
-          title = R.string.play_and_earn_refused_title,
-          body = R.string.play_and_earn_blocked_region_body,
+          title = R.string.play_and_earn_blocked_region_body,
           unitsSafe = true,
           action = PaEBlockedAction.OTHER_GAMES,
         ),
@@ -85,7 +84,7 @@ internal class PaESessionRefusalViewModelTest {
     m Then "it is the device message, rewards off on this phone, with See other games (AND-1025)"
     assertEquals(
       PaEBlockedMessage(
-        title = R.string.play_and_earn_refused_title,
+        title = R.string.play_and_earn_blocked_device_title,
         body = R.string.play_and_earn_blocked_device_body,
         unitsSafe = true,
         hint = R.string.play_and_earn_blocked_device_hint,
@@ -104,11 +103,10 @@ internal class PaESessionRefusalViewModelTest {
     m When "the Rewards tab reads its message"
     val message = viewModel().uiState.value
 
-    m Then "it is today's update text, with the update action"
+    m Then "the update text is the title, with no body and the update action (AND-1031)"
     assertEquals(
       PaEBlockedMessage(
-        title = R.string.play_and_earn_refused_title,
-        body = R.string.play_and_earn_refused_update_body,
+        title = R.string.play_and_earn_refused_update_body,
         unitsSafe = true,
         action = PaEBlockedAction.UPDATE,
       ),
@@ -222,7 +220,7 @@ internal class PaESessionRefusalViewModelTest {
     val message = viewModel().uiState.value
 
     m Then "it is the device message"
-    assertEquals(R.string.play_and_earn_blocked_device_body, message?.body)
+    assertEquals(R.string.play_and_earn_blocked_device_title, message?.title)
   }
 
   @ParameterizedTest(name = "{0}")
@@ -271,7 +269,7 @@ internal class PaESessionRefusalViewModelTest {
       val accepted = awaitItem()
 
       m Then "the device message shows, then goes"
-      assertEquals(R.string.play_and_earn_blocked_device_body, refused?.body)
+      assertEquals(R.string.play_and_earn_blocked_device_title, refused?.title)
       assertNull(accepted)
     }
   }

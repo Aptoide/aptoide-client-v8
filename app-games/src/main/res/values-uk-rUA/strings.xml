@@ -469,9 +469,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Щоб отримувати винагороди в цій грі, увійдіть за допомогою облікового запису Google.</string>
   <string name="play_and_earn_rewards_paused_title">Винагороди призупинено</string>
   <string name="play_and_earn_rewards_paused_body">Ми чекаємо, поки гра підтвердить вашу інсталяцію. Продовжуйте грати: винагороди почнуться одразу після підтвердження.</string>
-  <string name="play_and_earn_refused_title">Винагороди недоступні</string>
-  <string name="play_and_earn_refused_update_body">Оновіть застосунок, щоб і далі отримувати винагороди.</string>
-  <string name="play_and_earn_refused_vpn_body">Вимкніть VPN, щоб користуватися Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">Оновіть застосунок, щоб і далі отримувати винагороди</string>
+  <string name="play_and_earn_refused_vpn_body">Винагороди зараз не зараховуються.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Цей телефон уже отримав вітальний бонус.</string>
   <string name="play_and_earn_blocked_vpn_title">Вимкніть VPN, щоб заробляти</string>
   <string name="play_and_earn_blocked_vpn_body">Не вдалося перевірити ваше з’єднання, тому винагороди зараз не зараховуються. Блокувальники реклами та застосунки-брандмауери теж можуть вважатися VPN.</string>
@@ -480,8 +479,10 @@
   <string name="play_and_earn_blocked_check_failed">Не вдалося перевірити ваше з’єднання. Спробуйте ще раз за мить.</string>
   <string name="play_and_earn_blocked_support_still">Досі не працює? Розділ «Підтримка» є в налаштуваннях.</string>
   <string name="play_and_earn_blocked_support_help">Потрібна допомога? Розділ «Підтримка» є в налаштуваннях.</string>
-  <string name="play_and_earn_blocked_region_body">Для цієї гри у вашій країні поки немає винагород.</string>
-  <string name="play_and_earn_blocked_device_body">Не вдалося перевірити цей телефон. Таке трапляється на телефонах із root-доступом, емуляторах або змінених версіях застосунку.</string>
+  <string name="play_and_earn_blocked_region_body">Для цієї гри у вашій країні поки немає винагород</string>
+  <string name="play_and_earn_blocked_region_hub_title">Винагороди поки недоступні у вашій країні</string>
+  <string name="play_and_earn_blocked_device_title">Не вдалося перевірити цей телефон</string>
+  <string name="play_and_earn_blocked_device_body">Таке трапляється на телефонах із root-доступом, емуляторах або змінених версіях застосунку.</string>
   <string name="play_and_earn_blocked_device_hint">Винагороди на цьому телефоні залишаються вимкненими в усіх іграх.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Ваші одиниці в безпеці.</string>
   <string name="play_and_earn_blocked_try_again_button">Повторити</string>
@@ -508,8 +509,9 @@
   <string name="play_and_earn_bonus_refused_device">Не вдалося перевірити цей телефон, тому вітальний бонус недоступний.</string>
   <string name="play_and_earn_bonus_refused_update">Оновіть застосунок, щоб отримати вітальний бонус.</string>
   <string name="play_and_earn_bonus_refused_hold">Ваші винагороди заморожено, тому вітальний бонус недоступний.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s: на цьому телефоні вже грали з іншого облікового запису. Кожна гра винагороджує лише один обліковий запис на телефон.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s відхиляє цю інсталяцію.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s: на цьому телефоні вже грали з іншого облікового запису</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Кожна гра винагороджує лише один обліковий запис на телефон.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s відхиляє цю інсталяцію</string>
   <string name="play_and_earn_this_game">Ця гра</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">Ваша %1$d одиниця в безпеці.</item>
@@ -563,7 +565,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Потрібна допомога? Підтримка є в Налаштуваннях.</string>
   <string name="play_and_earn_stage_other_games_button">Інші ігри</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s уже була на цьому телефоні до того, як Play &amp; Earn зафіксував інсталяцію. Винагороди призначені для нових інсталяцій.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s уже була на цьому телефоні до того, як Play &amp; Earn зафіксував інсталяцію</string>
+  <string name="play_and_earn_stage_already_installed_body">Винагороди призначені для нових інсталяцій.</string>
   <string name="play_and_earn_appview_hint_install">Установіть гру й виконайте місії, щоб заробити до %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Відкрийте %1$s, щоб мати змогу заробити до %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">Лише для нових установлень.</string>
@@ -840,8 +843,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Ми перевіряємо ваш обмін</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Не повторюйте спробу. Якщо винагорода не надійде, напишіть нам: Налаштування &gt; Підтримка.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Одиниці цього обміну утримуються до завершення перевірки.</string>
-  <string name="play_and_earn_exchange_error_region_body">Обмін поки недоступний у вашій країні.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Не вдалося виконати цей обмін.</string>
+  <string name="play_and_earn_exchange_error_region_body">Обмін поки недоступний у вашій країні</string>
+  <string name="play_and_earn_exchange_error_refused_body">Не вдалося виконати цей обмін</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Наступний обмін буде доступний %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Забагато спроб. Повторіть спробу після %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Винагорода скоро стане доступною</string>

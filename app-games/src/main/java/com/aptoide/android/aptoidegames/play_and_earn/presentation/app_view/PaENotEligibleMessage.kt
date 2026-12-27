@@ -1,6 +1,5 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -26,25 +25,26 @@ internal const val REASON_PRIOR_INSTALL = "prior_install"
 /**
  * What the Rewards tab says when the game's tracking partner did not accept the install
  * (AND-1007): another account on this phone already played the game (decision P5), or any other
- * reason, which the user cannot act on. Both texts name the game (`%1$s`).
- */
-@StringRes
-fun paeNotEligibleText(reason: String?): Int = when (reason) {
-  REASON_PRIOR_INSTALL -> R.string.play_and_earn_not_eligible_prior_install_body
-  else -> R.string.play_and_earn_not_eligible_rejected_body
-}
-
-/**
+ * reason, which the user cannot act on. Both titles name the game (`%1$s`).
+ *
  * AND-1026: an install the game did not accept for no reason the user can read links to the
  * screen that explains why installs are not accepted; a prior install already says why.
  */
-fun paeNotEligibleMessage(reason: String?) = PaEBlockedMessage(
-  title = R.string.play_and_earn_refused_title,
-  body = paeNotEligibleText(reason),
-  unitsSafe = true,
-  action = PaEBlockedAction.OTHER_GAMES,
-  link = PaEBlockedAction.WHY.takeIf { reason != REASON_PRIOR_INSTALL },
-)
+fun paeNotEligibleMessage(reason: String?): PaEBlockedMessage = when (reason) {
+  REASON_PRIOR_INSTALL -> PaEBlockedMessage(
+    title = R.string.play_and_earn_not_eligible_prior_install_title,
+    body = R.string.play_and_earn_not_eligible_prior_install_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.OTHER_GAMES,
+  )
+
+  else -> PaEBlockedMessage(
+    title = R.string.play_and_earn_not_eligible_rejected_body,
+    unitsSafe = true,
+    action = PaEBlockedAction.OTHER_GAMES,
+    link = PaEBlockedAction.WHY,
+  )
+}
 
 /**
  * The not-eligible message of [packageName], with See other games. For the old Rewards view and
@@ -73,7 +73,7 @@ fun PaENotEligibleView(
   PaEBlockedView(
     message = paeNotEligibleMessage(reason),
     units = units,
-    bodyArg = name,
+    gameName = name,
     modifier = modifier,
     onAction = { action ->
       paeAnalytics.sendPaEBlockedActionClick(PaEBlockedSurface.REWARDS_TAB, null, action)

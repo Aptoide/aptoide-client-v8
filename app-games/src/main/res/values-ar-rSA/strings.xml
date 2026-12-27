@@ -499,9 +499,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">لكسب المكافآت مع هذه اللعبة، سجّل الدخول بحساب Google الخاص بك.</string>
   <string name="play_and_earn_rewards_paused_title">المكافآت متوقفة مؤقتًا</string>
   <string name="play_and_earn_rewards_paused_body">ننتظر أن تؤكد اللعبة تثبيتك. واصل اللعب: تبدأ مكافآتك فور التأكيد.</string>
-  <string name="play_and_earn_refused_title">المكافآت غير متاحة</string>
-  <string name="play_and_earn_refused_update_body">حدّث التطبيق لمواصلة ربح المكافآت.</string>
-  <string name="play_and_earn_refused_vpn_body">أوقف تشغيل VPN لاستخدام Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">حدّث التطبيق لمواصلة ربح المكافآت</string>
+  <string name="play_and_earn_refused_vpn_body">لا يتم احتساب المكافآت حاليًا.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">تلقّى هذا الهاتف مكافأة الترحيب بالفعل.</string>
   <string name="play_and_earn_blocked_vpn_title">أوقف تشغيل VPN لتربح</string>
   <string name="play_and_earn_blocked_vpn_body">تعذّر علينا التحقق من اتصالك، لذا لا يتم احتساب المكافآت حاليًا. قد تُحتسب أيضًا تطبيقات حظر الإعلانات وجدران الحماية كـ VPN.</string>
@@ -510,8 +509,10 @@
   <string name="play_and_earn_blocked_check_failed">تعذّر علينا التحقق من اتصالك. حاول مجددًا بعد قليل.</string>
   <string name="play_and_earn_blocked_support_still">ما زالت المشكلة قائمة؟ تجد الدعم في الإعدادات.</string>
   <string name="play_and_earn_blocked_support_help">هل تحتاج إلى مساعدة؟ تجد الدعم في الإعدادات.</string>
-  <string name="play_and_earn_blocked_region_body">لا تتوفر مكافآت لهذه اللعبة في بلدك بعد.</string>
-  <string name="play_and_earn_blocked_device_body">تعذّر علينا التحقق من هذا الهاتف. يحدث ذلك على الهواتف التي تم عمل روت لها أو المحاكيات أو النسخ المعدّلة من التطبيق.</string>
+  <string name="play_and_earn_blocked_region_body">لا تتوفر مكافآت لهذه اللعبة في بلدك بعد</string>
+  <string name="play_and_earn_blocked_region_hub_title">المكافآت غير متاحة في بلدك بعد</string>
+  <string name="play_and_earn_blocked_device_title">تعذّر علينا التحقق من هذا الهاتف</string>
+  <string name="play_and_earn_blocked_device_body">يحدث ذلك على الهواتف التي تم عمل روت لها أو المحاكيات أو النسخ المعدّلة من التطبيق.</string>
   <string name="play_and_earn_blocked_device_hint">تبقى المكافآت متوقفة على هذا الهاتف في جميع الألعاب.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">وحداتك في أمان.</string>
   <string name="play_and_earn_blocked_try_again_button">حاول مجددًا</string>
@@ -538,8 +539,9 @@
   <string name="play_and_earn_bonus_refused_device">تعذّر علينا التحقق من هذا الهاتف، لذا فإن مكافأة الترحيب غير متاحة.</string>
   <string name="play_and_earn_bonus_refused_update">حدّث التطبيق للحصول على مكافأة الترحيب.</string>
   <string name="play_and_earn_bonus_refused_hold">مكافآتك معلّقة، لذا فإن مكافأة الترحيب غير متاحة.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">سبق أن لُعبت %1$s بحساب آخر على هذا الهاتف. تكافئ كل لعبة حسابًا واحدًا لكل هاتف.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">لم تقبل %1$s هذا التثبيت.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">سبق أن لُعبت %1$s بحساب آخر على هذا الهاتف</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">تكافئ كل لعبة حسابًا واحدًا لكل هاتف.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">لم تقبل %1$s هذا التثبيت</string>
   <string name="play_and_earn_this_game">هذه اللعبة</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="zero">وحداتك (%1$d) في أمان.</item>
@@ -601,7 +603,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">تحتاج إلى مساعدة؟ تجد الدعم في الإعدادات.</string>
   <string name="play_and_earn_stage_other_games_button">عرض ألعاب أخرى</string>
-  <string name="play_and_earn_stage_already_installed_body">كانت %1$s على هذا الهاتف قبل أن يسجّل Play &amp; Earn عملية تثبيت. مكافآتها مخصّصة لعمليات التثبيت الجديدة.</string>
+  <string name="play_and_earn_stage_already_installed_title">كانت %1$s على هذا الهاتف قبل أن يسجّل Play &amp; Earn عملية تثبيت</string>
+  <string name="play_and_earn_stage_already_installed_body">مكافآتها مخصّصة لعمليات التثبيت الجديدة.</string>
   <string name="play_and_earn_appview_hint_install">ثبّت اللعبة وأكمل المهام لتربح حتى %1$s.</string>
   <string name="play_and_earn_appview_hint_open">افتح %1$s لتتمكن من ربح حتى %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">للتثبيتات الجديدة فقط.</string>
@@ -896,8 +899,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">نتحقق من عملية الاستبدال</string>
   <string name="play_and_earn_exchange_error_being_checked_body">لا تحاول مرة أخرى. إذا لم تصلك مكافأتك، فتواصل مع الدعم في الإعدادات.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">وحدات عملية الاستبدال هذه محجوزة حتى ينتهي التحقق.</string>
-  <string name="play_and_earn_exchange_error_region_body">الاستبدال غير متاح في بلدك بعد.</string>
-  <string name="play_and_earn_exchange_error_refused_body">تعذّر إتمام عملية الاستبدال هذه.</string>
+  <string name="play_and_earn_exchange_error_region_body">الاستبدال غير متاح في بلدك بعد</string>
+  <string name="play_and_earn_exchange_error_refused_body">تعذّر إتمام عملية الاستبدال هذه</string>
   <string name="play_and_earn_exchange_error_limit_body_until">يمكنك الاستبدال مجددًا في %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">محاولات كثيرة جدًا. حاول مرة أخرى بعد %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">مكافأتك ستتاح قريبًا</string>

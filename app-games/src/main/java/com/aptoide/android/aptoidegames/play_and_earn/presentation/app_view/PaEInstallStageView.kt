@@ -417,9 +417,9 @@ private fun NotConfirmedCard(
 @Composable
 private fun AlreadyInstalledCard(appName: String, onOtherGames: () -> Unit) = StageCard(
   icon = null,
-  title = null,
+  title = stringResource(R.string.play_and_earn_stage_already_installed_title, appName),
 ) {
-  Body(stringResource(R.string.play_and_earn_stage_already_installed_body, appName))
+  Body(stringResource(R.string.play_and_earn_stage_already_installed_body))
   PrimaryAction(stringResource(R.string.play_and_earn_stage_other_games_button), onOtherGames)
 }
 

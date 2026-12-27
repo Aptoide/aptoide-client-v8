@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view
 import cm.aptoide.pt.test.gherkin.scenario
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEBlockedAction
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBlockedMessage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -16,11 +17,19 @@ internal class PaENotEligibleMessageTest {
   @Test
   fun `A game played before by another account says so`() = scenario {
     m Given "an install the partner rejected as a prior install"
-    m When "its text is chosen"
-    val text = paeNotEligibleText("prior_install")
+    m When "its message is made"
+    val message = paeNotEligibleMessage("prior_install")
 
-    m Then "it says another account on this phone already played the game"
-    assertEquals(R.string.play_and_earn_not_eligible_prior_install_body, text)
+    m Then "another account played the game is the title, the rule is the body (AND-1031)"
+    assertEquals(
+      PaEBlockedMessage(
+        title = R.string.play_and_earn_not_eligible_prior_install_title,
+        body = R.string.play_and_earn_not_eligible_prior_install_body,
+        unitsSafe = true,
+        action = PaEBlockedAction.OTHER_GAMES,
+      ),
+      message
+    )
   }
 
   @ParameterizedTest(name = "{0}")
@@ -28,11 +37,19 @@ internal class PaENotEligibleMessageTest {
   @ValueSource(strings = ["rejected_fraud", "", "something_new"])
   fun `Any other reason says the game did not accept the install`(reason: String?) = scenario {
     m Given "an install rejected for the reason '$reason'"
-    m When "its text is chosen"
-    val text = paeNotEligibleText(reason)
+    m When "its message is made"
+    val message = paeNotEligibleMessage(reason)
 
-    m Then "it is the general text"
-    assertEquals(R.string.play_and_earn_not_eligible_rejected_body, text)
+    m Then "the general text is the title, with no body and the Why? link (AND-1031)"
+    assertEquals(
+      PaEBlockedMessage(
+        title = R.string.play_and_earn_not_eligible_rejected_body,
+        unitsSafe = true,
+        action = PaEBlockedAction.OTHER_GAMES,
+        link = PaEBlockedAction.WHY,
+      ),
+      message
+    )
   }
 
   @Test

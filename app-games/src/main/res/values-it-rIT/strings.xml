@@ -442,9 +442,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">Per guadagnare premi con questo gioco, accedi con il tuo account Google.</string>
   <string name="play_and_earn_rewards_paused_title">Premi in pausa</string>
   <string name="play_and_earn_rewards_paused_body">Stiamo aspettando che il gioco confermi la tua installazione. Continua a giocare: i tuoi premi iniziano appena lo fa.</string>
-  <string name="play_and_earn_refused_title">Premi non disponibili</string>
-  <string name="play_and_earn_refused_update_body">Aggiorna l\'app per continuare a guadagnare premi.</string>
-  <string name="play_and_earn_refused_vpn_body">Disattiva la VPN per usare Play &amp; Earn.</string>
+  <string name="play_and_earn_refused_update_body">Aggiorna l\'app per continuare a guadagnare premi</string>
+  <string name="play_and_earn_refused_vpn_body">Al momento i premi non vengono conteggiati.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">Questo telefono ha già ricevuto il bonus di benvenuto.</string>
   <string name="play_and_earn_blocked_vpn_title">Disattiva la VPN per guadagnare</string>
   <string name="play_and_earn_blocked_vpn_body">Non è stato possibile verificare la tua connessione, quindi al momento i premi non vengono conteggiati. Anche gli ad blocker e le app firewall possono essere considerati VPN.</string>
@@ -453,8 +452,10 @@
   <string name="play_and_earn_blocked_check_failed">Non è stato possibile verificare la tua connessione. Riprova tra un momento.</string>
   <string name="play_and_earn_blocked_support_still">Ancora non funziona? Trovi Supporto in Impostazioni.</string>
   <string name="play_and_earn_blocked_support_help">Ti serve aiuto? Trovi Supporto in Impostazioni.</string>
-  <string name="play_and_earn_blocked_region_body">Questo gioco non ha ancora premi nel tuo paese.</string>
-  <string name="play_and_earn_blocked_device_body">Non è stato possibile verificare questo telefono. Succede con telefoni con root, emulatori o versioni modificate dell\'app.</string>
+  <string name="play_and_earn_blocked_region_body">Questo gioco non ha ancora premi nel tuo paese</string>
+  <string name="play_and_earn_blocked_region_hub_title">I premi non sono ancora disponibili nel tuo paese</string>
+  <string name="play_and_earn_blocked_device_title">Non è stato possibile verificare questo telefono</string>
+  <string name="play_and_earn_blocked_device_body">Succede con telefoni con root, emulatori o versioni modificate dell\'app.</string>
   <string name="play_and_earn_blocked_device_hint">I premi restano disattivati su questo telefono, per tutti i giochi.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">Le tue unità sono al sicuro.</string>
   <string name="play_and_earn_blocked_try_again_button">Riprova</string>
@@ -481,8 +482,9 @@
   <string name="play_and_earn_bonus_refused_device">Non è stato possibile verificare questo telefono, quindi il bonus di benvenuto non è disponibile.</string>
   <string name="play_and_earn_bonus_refused_update">Aggiorna l\'app per ottenere il bonus di benvenuto.</string>
   <string name="play_and_earn_bonus_refused_hold">I tuoi premi sono sospesi, quindi il bonus di benvenuto non è disponibile.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s è già stato giocato con un altro account su questo telefono. Ogni gioco premia un solo account per telefono.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s non ha accettato questa installazione.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s è già stato giocato con un altro account su questo telefono</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">Ogni gioco premia un solo account per telefono.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s non ha accettato questa installazione</string>
   <string name="play_and_earn_this_game">Questo gioco</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">La tua %1$d unità è al sicuro.</item>
@@ -528,7 +530,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Serve aiuto? Trovi il Supporto nelle Impostazioni.</string>
   <string name="play_and_earn_stage_other_games_button">Vedi altri giochi</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s era già su questo telefono prima che Play &amp; Earn registrasse un\'installazione. I suoi premi sono per le nuove installazioni.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s era già su questo telefono prima che Play &amp; Earn registrasse un\'installazione</string>
+  <string name="play_and_earn_stage_already_installed_body">I suoi premi sono per le nuove installazioni.</string>
   <string name="play_and_earn_appview_hint_install">Installa e completa le missioni per guadagnare fino a %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Apri %1$s per poter guadagnare fino a %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">Solo per nuove installazioni.</string>
@@ -726,8 +729,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">Stiamo verificando il tuo riscatto</string>
   <string name="play_and_earn_exchange_error_being_checked_body">Non riprovare. Se il premio non arriva, contatta Supporto in Impostazioni.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">Le unità di questo riscatto restano bloccate fino al termine della verifica.</string>
-  <string name="play_and_earn_exchange_error_region_body">Il riscatto non è ancora disponibile nel tuo paese.</string>
-  <string name="play_and_earn_exchange_error_refused_body">Non è stato possibile completare questo riscatto.</string>
+  <string name="play_and_earn_exchange_error_region_body">Il riscatto non è ancora disponibile nel tuo paese</string>
+  <string name="play_and_earn_exchange_error_refused_body">Non è stato possibile completare questo riscatto</string>
   <string name="play_and_earn_exchange_error_limit_body_until">Potrai riscattare di nuovo dal %1$s.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">Troppi tentativi. Riprova dopo %1$s.</string>
   <string name="play_and_earn_exchange_first_redeem_title">Il tuo premio si sblocca presto</string>

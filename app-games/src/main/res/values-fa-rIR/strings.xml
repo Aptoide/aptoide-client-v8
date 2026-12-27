@@ -439,9 +439,8 @@
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
   <string name="play_and_earn_rewards_paused_body">We\'re waiting for the game to confirm your install. Keep playing: your rewards start as soon as it does.</string>
-  <string name="play_and_earn_refused_title">پاداش‌ها در دسترس نیستند</string>
-  <string name="play_and_earn_refused_update_body">برای ادامه کسب پاداش، برنامه را به‌روزرسانی کنید.</string>
-  <string name="play_and_earn_refused_vpn_body">برای استفاده از Play &amp; Earn، VPN خود را خاموش کنید.</string>
+  <string name="play_and_earn_refused_update_body">برای ادامه کسب پاداش، برنامه را به‌روزرسانی کنید</string>
+  <string name="play_and_earn_refused_vpn_body">در حال حاضر پاداش‌ها شمرده نمی‌شوند.</string>
   <string name="play_and_earn_refused_bonus_device_limit_body">این تلفن قبلاً پاداش خوش‌آمدگویی را دریافت کرده است.</string>
   <string name="play_and_earn_blocked_vpn_title">برای کسب پاداش، VPN را خاموش کنید</string>
   <string name="play_and_earn_blocked_vpn_body">نتوانستیم اتصال شما را بررسی کنیم، بنابراین در حال حاضر پاداش‌ها شمرده نمی‌شوند. برنامه‌های مسدودکننده تبلیغات و دیوار آتش نیز ممکن است VPN به حساب بیایند.</string>
@@ -450,8 +449,10 @@
   <string name="play_and_earn_blocked_check_failed">نتوانستیم اتصال شما را بررسی کنیم. لحظاتی دیگر دوباره تلاش کنید.</string>
   <string name="play_and_earn_blocked_support_still">هنوز کار نمی‌کند؟ پشتیبانی را در تنظیمات پیدا می‌کنید.</string>
   <string name="play_and_earn_blocked_support_help">به کمک نیاز دارید؟ پشتیبانی را در تنظیمات پیدا می‌کنید.</string>
-  <string name="play_and_earn_blocked_region_body">این بازی هنوز در کشور شما پاداشی ندارد.</string>
-  <string name="play_and_earn_blocked_device_body">نتوانستیم این تلفن را تأیید کنیم. این اتفاق در تلفن‌های روت‌شده، شبیه‌سازها یا نسخه‌های تغییریافته برنامه رخ می‌دهد.</string>
+  <string name="play_and_earn_blocked_region_body">این بازی هنوز در کشور شما پاداشی ندارد</string>
+  <string name="play_and_earn_blocked_region_hub_title">پاداش‌ها هنوز در کشور شما در دسترس نیستند</string>
+  <string name="play_and_earn_blocked_device_title">نتوانستیم این تلفن را تأیید کنیم</string>
+  <string name="play_and_earn_blocked_device_body">این اتفاق در تلفن‌های روت‌شده، شبیه‌سازها یا نسخه‌های تغییریافته برنامه رخ می‌دهد.</string>
   <string name="play_and_earn_blocked_device_hint">پاداش‌ها در این تلفن برای همه بازی‌ها غیرفعال می‌مانند.</string>
   <string name="play_and_earn_blocked_units_safe_no_count">واحدهای شما در امان هستند.</string>
   <string name="play_and_earn_blocked_try_again_button">تلاش مجدد</string>
@@ -478,8 +479,9 @@
   <string name="play_and_earn_bonus_refused_device">نتوانستیم این تلفن را تأیید کنیم، بنابراین پاداش خوش‌آمدگویی در دسترس نیست.</string>
   <string name="play_and_earn_bonus_refused_update">برای دریافت پاداش خوش‌آمدگویی، برنامه را به‌روزرسانی کنید.</string>
   <string name="play_and_earn_bonus_refused_hold">پاداش‌های شما در حالت تعلیق است، بنابراین پاداش خوش‌آمدگویی در دسترس نیست.</string>
-  <string name="play_and_earn_not_eligible_prior_install_body">%1$s قبلاً با حساب دیگری در این تلفن بازی شده است. هر بازی فقط به یک حساب در هر تلفن پاداش می‌دهد.</string>
-  <string name="play_and_earn_not_eligible_rejected_body">%1$s این نصب را نپذیرفت.</string>
+  <string name="play_and_earn_not_eligible_prior_install_title">%1$s قبلاً با حساب دیگری در این تلفن بازی شده است</string>
+  <string name="play_and_earn_not_eligible_prior_install_body">هر بازی فقط به یک حساب در هر تلفن پاداش می‌دهد.</string>
+  <string name="play_and_earn_not_eligible_rejected_body">%1$s این نصب را نپذیرفت</string>
   <string name="play_and_earn_this_game">این بازی</string>
   <plurals name="play_and_earn_blocked_units_safe">
     <item quantity="one">%1$d واحد شما در امان است.</item>
@@ -525,7 +527,8 @@
   </plurals>
   <string name="play_and_earn_stage_support">Need help? You can find Support in Settings.</string>
   <string name="play_and_earn_stage_other_games_button">See other games</string>
-  <string name="play_and_earn_stage_already_installed_body">%1$s was on this phone before Play &amp; Earn tracked an install. Its rewards are for new installs.</string>
+  <string name="play_and_earn_stage_already_installed_title">%1$s was on this phone before Play &amp; Earn tracked an install</string>
+  <string name="play_and_earn_stage_already_installed_body">Its rewards are for new installs.</string>
   <string name="play_and_earn_appview_hint_install">Install and complete the missions to earn up to %1$s.</string>
   <string name="play_and_earn_appview_hint_open">Open %1$s to be able to earn up to %2$s.</string>
   <string name="play_and_earn_appview_new_installs_only">For new installs only.</string>
@@ -784,8 +787,8 @@
   <string name="play_and_earn_exchange_error_being_checked_title">در حال بررسی دریافت شما هستیم</string>
   <string name="play_and_earn_exchange_error_being_checked_body">دوباره امتحان نکنید. اگر پاداش شما نرسید، از بخش تنظیمات با پشتیبانی تماس بگیرید.</string>
   <string name="play_and_earn_exchange_error_being_checked_units">واحدهای این دریافت تا پایان بررسی نگه داشته می‌شوند.</string>
-  <string name="play_and_earn_exchange_error_region_body">دریافت هنوز در کشور شما در دسترس نیست.</string>
-  <string name="play_and_earn_exchange_error_refused_body">این دریافت انجام نشد.</string>
+  <string name="play_and_earn_exchange_error_region_body">دریافت هنوز در کشور شما در دسترس نیست</string>
+  <string name="play_and_earn_exchange_error_refused_body">این دریافت انجام نشد</string>
   <string name="play_and_earn_exchange_error_limit_body_until">از %1$s می‌توانید دوباره دریافت کنید.</string>
   <string name="play_and_earn_exchange_error_too_many_attempts_body_until">تلاش‌های بیش از حد. پس از %1$s دوباره امتحان کنید.</string>
   <string name="play_and_earn_exchange_first_redeem_title">پاداش شما به‌زودی باز می‌شود</string>

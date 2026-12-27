@@ -79,15 +79,13 @@ fun exchangeRefusedMessage(code: PaERefusalCode?): PaEBlockedMessage = when (cod
   PaERefusalCode.UPDATE_REQUIRED -> PaERefusal(code).toMessage()
 
   PaERefusalCode.REGION_NOT_SUPPORTED -> PaEBlockedMessage(
-    title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_exchange_error_region_body,
+    title = R.string.play_and_earn_exchange_error_region_body,
     unitsSafe = true,
     action = PaEBlockedAction.KEEP_EARNING,
   )
 
   else -> PaEBlockedMessage(
-    title = R.string.play_and_earn_refused_title,
-    body = R.string.play_and_earn_exchange_error_refused_body,
+    title = R.string.play_and_earn_exchange_error_refused_body,
     unitsSafe = true,
     action = PaEBlockedAction.KEEP_EARNING,
   )
@@ -112,8 +110,8 @@ data class ExchangeErrorText(
 
     // AND-964: the Rewards tab's words for the same refusal (AND-1007: the revamp's).
     val Vpn = ExchangeErrorText(
-      title = PaEBlockedMessage.Vpn.title,
-      body = PaEBlockedMessage.Vpn.body,
+      title = R.string.play_and_earn_blocked_vpn_title,
+      body = R.string.play_and_earn_blocked_vpn_body,
     )
   }
 }
