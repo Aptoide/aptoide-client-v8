@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d Einheit</item>
     <item quantity="other">−%1$d Einheiten</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Ihre letzten %1$d werden angezeigt.</item>
-    <item quantity="other">Ihre letzten %1$d werden angezeigt.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Noch nichts.</string>
+  <string name="play_and_earn_history_filter_all">Alle</string>
+  <string name="play_and_earn_history_older_not_shown">Ältere Aktivitäten werden nicht angezeigt.</string>
   <string name="play_and_earn_history_empty">Noch nichts. Ihre Missionen und Einlösungen werden hier angezeigt.</string>
   <string name="play_and_earn_history_codes_by_email">Codes werden per E-Mail gesendet.</string>
   <string name="play_and_earn_history_not_available">Der Verlauf ist derzeit nicht verfügbar.</string>

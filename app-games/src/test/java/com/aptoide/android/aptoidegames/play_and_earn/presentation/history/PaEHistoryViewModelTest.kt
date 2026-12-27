@@ -7,6 +7,7 @@ import cm.aptoide.pt.play_and_earn.sessions.data.PaEHistoryRepository
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryFilter
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemStatus
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemed
 import cm.aptoide.pt.test.gherkin.coScenario
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
@@ -209,6 +211,109 @@ internal class PaEHistoryViewModelTest {
       m Then "the screen is signed out, and the backend was not asked"
       assertEquals(PaEHistoryUiState.SignedOut, expectMostRecentItem())
       assertEquals(0, repository.pending.size)
+    }
+  }
+
+  // AND-1034: one list, with a filter that lives in the ViewModel only.
+
+  @Test
+  fun `Choosing a filter changes the rows without asking again`() = coScenario {
+    m Given "a history on screen, under All"
+    wallet.setCurrentWalletAddress(WALLET_A)
+    val vm = viewModel()
+
+    vm.uiState.test {
+      repository.answer(0, PaEHistoryAnswer.Loaded(HISTORY_A))
+      val all = expectMostRecentItem() as PaEHistoryUiState.Loaded
+      assertEquals(PaEHistoryFilter.ALL, all.filter)
+      assertEquals(HISTORY_A.redeemed + HISTORY_A.earned, all.visible.rows)
+
+      m When "the user picks Redeemed"
+      vm.selectFilter(PaEHistoryFilter.REDEEMED)
+
+      m Then "only the redeems show, and the backend was asked once"
+      val redeemed = expectMostRecentItem() as PaEHistoryUiState.Loaded
+      assertEquals(PaEHistoryFilter.REDEEMED, redeemed.filter)
+      assertEquals(HISTORY_A.redeemed, redeemed.visible.rows)
+      assertEquals(1, repository.pending.size)
+    }
+  }
+
+  @Test
+  fun `The filter is kept after a Retry`() = coScenario {
+    m Given "a history under Earned"
+    wallet.setCurrentWalletAddress(WALLET_A)
+    val vm = viewModel()
+
+    vm.uiState.test {
+      repository.answer(0, PaEHistoryAnswer.Loaded(HISTORY_A))
+      vm.selectFilter(PaEHistoryFilter.EARNED)
+
+      m When "it is asked again"
+      vm.retry()
+      repository.answer(1, PaEHistoryAnswer.Loaded(HISTORY_A))
+
+      m Then "it is still under Earned"
+      assertEquals(
+        PaEHistoryUiState.Loaded(HISTORY_A, PaEHistoryFilter.EARNED),
+        expectMostRecentItem()
+      )
+    }
+  }
+
+  @Test
+  fun `The filter is kept when the history reloads after the app was in the background`() =
+    coScenario { scope ->
+      m Given "a history under Earned"
+      Dispatchers.setMain(UnconfinedTestDispatcher(scope.testScheduler))
+      wallet.setCurrentWalletAddress(WALLET_A)
+      val vm = viewModel()
+      vm.uiState.test {
+        repository.answer(0, PaEHistoryAnswer.Loaded(HISTORY_A))
+        vm.selectFilter(PaEHistoryFilter.EARNED)
+        cancelAndIgnoreRemainingEvents()
+      }
+
+      m When "nobody looks at it for long enough to stop, and the screen is back"
+      scope.advanceTimeBy(5_001)
+      vm.uiState.test {
+        repository.answer(1, PaEHistoryAnswer.Loaded(HISTORY_A))
+
+        m Then "it was asked again, and is still under Earned"
+        assertEquals(
+          PaEHistoryUiState.Loaded(HISTORY_A, PaEHistoryFilter.EARNED),
+          expectMostRecentItem()
+        )
+      }
+    }
+
+  @Test
+  fun `A wallet change puts the filter back to All`() = coScenario {
+    m Given "wallet A's history under Redeemed"
+    wallet.setCurrentWalletAddress(WALLET_A)
+    val vm = viewModel()
+
+    vm.uiState.test {
+      repository.answer(0, PaEHistoryAnswer.Loaded(HISTORY_A))
+      vm.selectFilter(PaEHistoryFilter.REDEEMED)
+      assertEquals(
+        PaEHistoryUiState.Loaded(HISTORY_A, PaEHistoryFilter.REDEEMED),
+        expectMostRecentItem()
+      )
+
+      m When "wallet B signs in"
+      wallet.setCurrentWalletAddress(WALLET_B)
+      repository.answer(1, PaEHistoryAnswer.Loaded(HISTORY_B))
+
+      m Then "B's history is under All, and A's rows were not redrawn on the way"
+      val states = cancelAndConsumeRemainingEvents().mapNotNull { (it as? Event.Item)?.value }
+      assertEquals(
+        listOf(
+          PaEHistoryUiState.Loading,
+          PaEHistoryUiState.Loaded(HISTORY_B, PaEHistoryFilter.ALL)
+        ),
+        states
+      )
     }
   }
 

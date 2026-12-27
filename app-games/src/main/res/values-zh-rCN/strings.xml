@@ -598,10 +598,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d 单位</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">显示您最近的 %1$d 条。</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">暂无记录。</string>
+  <string name="play_and_earn_history_filter_all">全部</string>
+  <string name="play_and_earn_history_older_not_shown">不显示更早的记录。</string>
   <string name="play_and_earn_history_empty">暂无记录。您的任务和兑换将显示在这里。</string>
   <string name="play_and_earn_history_codes_by_email">兑换码将通过电子邮件发送。</string>
   <string name="play_and_earn_history_not_available">历史记录目前不可用。</string>

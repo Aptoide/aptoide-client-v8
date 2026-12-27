@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d egység</item>
     <item quantity="other">−%1$d egység</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Az utolsó %1$d látható.</item>
-    <item quantity="other">Az utolsó %1$d látható.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Még semmi.</string>
+  <string name="play_and_earn_history_filter_all">Összes</string>
+  <string name="play_and_earn_history_older_not_shown">A régebbi tevékenységek nem jelennek meg.</string>
   <string name="play_and_earn_history_empty">Még semmi. A küldetései és beváltásai itt jelennek meg.</string>
   <string name="play_and_earn_history_codes_by_email">A kódokat e-mailben küldjük.</string>
   <string name="play_and_earn_history_not_available">Az előzmények jelenleg nem érhetők el.</string>

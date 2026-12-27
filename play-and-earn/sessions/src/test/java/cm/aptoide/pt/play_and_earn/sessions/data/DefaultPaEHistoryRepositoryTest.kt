@@ -318,7 +318,7 @@ internal class DefaultPaEHistoryRepositoryTest {
   }
 
   @Test
-  fun `The app asks for its page size, so the screen's note says the same number`() =
+  fun `The app asks for its page size`() =
     coScenario { scope ->
       m Given "a backend that answers"
       api.answer = HistoryJson()

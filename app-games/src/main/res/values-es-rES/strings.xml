@@ -624,11 +624,9 @@
     <item quantity="one">−%1$d unidad</item>
     <item quantity="other">−%1$d unidades</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Mostrando tus últimos %1$d.</item>
-    <item quantity="other">Mostrando tus últimos %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Nada todavía.</string>
+  <string name="play_and_earn_history_filter_all">Todo</string>
+  <string name="play_and_earn_history_older_not_shown">La actividad más antigua no se muestra.</string>
   <string name="play_and_earn_history_empty">Nada todavía. Tus misiones y canjes aparecerán aquí.</string>
   <string name="play_and_earn_history_codes_by_email">Los códigos se envían por correo electrónico.</string>
   <string name="play_and_earn_history_not_available">El historial no está disponible ahora mismo.</string>

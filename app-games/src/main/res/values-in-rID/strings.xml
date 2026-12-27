@@ -598,10 +598,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d unit</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">Menampilkan %1$d terbaru Anda.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Belum ada.</string>
+  <string name="play_and_earn_history_filter_all">Semua</string>
+  <string name="play_and_earn_history_older_not_shown">Aktivitas yang lebih lama tidak ditampilkan.</string>
   <string name="play_and_earn_history_empty">Belum ada. Misi dan penukaran Anda akan muncul di sini.</string>
   <string name="play_and_earn_history_codes_by_email">Kode dikirim melalui email.</string>
   <string name="play_and_earn_history_not_available">Riwayat tidak tersedia saat ini.</string>

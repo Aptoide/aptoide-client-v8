@@ -598,10 +598,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d đơn vị</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">Đang hiển thị %1$d mục gần nhất của bạn.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Chưa có gì.</string>
+  <string name="play_and_earn_history_filter_all">Tất cả</string>
+  <string name="play_and_earn_history_older_not_shown">Hoạt động cũ hơn không được hiển thị.</string>
   <string name="play_and_earn_history_empty">Chưa có gì. Nhiệm vụ và lượt đổi của bạn sẽ hiển thị ở đây.</string>
   <string name="play_and_earn_history_codes_by_email">Mã được gửi qua email.</string>
   <string name="play_and_earn_history_not_available">Lịch sử hiện không khả dụng.</string>

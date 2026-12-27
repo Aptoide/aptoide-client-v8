@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics
 import cm.aptoide.pt.aptoide_network.play_and_earn.PaERefusalCode
 import cm.aptoide.pt.campaigns.domain.PaEMissionType
 import cm.aptoide.pt.campaigns.domain.PaETracking
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryFilter
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics.Companion.P_PACKAGE_NAME
 import com.aptoide.android.aptoidegames.analytics.dto.AnalyticsUIContext
@@ -484,6 +485,14 @@ class PaEAnalytics @Inject constructor(
     )
   }
 
+  /** A filter chosen on History (AND-1034); not sent for the one it opens with. */
+  fun sendPaEHistoryFilter(filter: PaEHistoryFilter) {
+    genericAnalytics.logEvent(
+      name = "pae_history_filter",
+      params = mapOf(P_FILTER to filter.name.lowercase())
+    )
+  }
+
   /** @param reason null on success. */
   fun sendPaESignInResult(
     result: PaESignInResult,
@@ -689,6 +698,7 @@ class PaEAnalytics @Inject constructor(
     private const val P_RESULT = "result"
     private const val P_EARNED = "earned"
     private const val P_REDEEMED = "redeemed"
+    private const val P_FILTER = "filter"
     private const val P_INSTALLED = "installed"
     private const val P_TRACKING = "tracking"
     private const val P_HINT = "hint"

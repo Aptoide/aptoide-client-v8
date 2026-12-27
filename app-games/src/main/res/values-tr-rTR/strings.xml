@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d birim</item>
     <item quantity="other">−%1$d birim</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Son %1$d gösteriliyor.</item>
-    <item quantity="other">Son %1$d gösteriliyor.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Henüz bir şey yok.</string>
+  <string name="play_and_earn_history_filter_all">Tümü</string>
+  <string name="play_and_earn_history_older_not_shown">Daha eski etkinlikler gösterilmiyor.</string>
   <string name="play_and_earn_history_empty">Henüz bir şey yok. Görevleriniz ve kullanımlarınız burada görünecek.</string>
   <string name="play_and_earn_history_codes_by_email">Kodlar e-postayla gönderilir.</string>
   <string name="play_and_earn_history_not_available">Geçmiş şu anda kullanılamıyor.</string>

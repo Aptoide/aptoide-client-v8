@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d واحد</item>
     <item quantity="other">−%1$d واحد</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">نمایش %1$d مورد آخر.</item>
-    <item quantity="other">نمایش %1$d مورد آخر.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">هنوز چیزی نیست.</string>
+  <string name="play_and_earn_history_filter_all">همه</string>
+  <string name="play_and_earn_history_older_not_shown">فعالیت‌های قدیمی‌تر نمایش داده نمی‌شوند.</string>
   <string name="play_and_earn_history_empty">هنوز چیزی نیست. مأموریت‌ها و بازخریدهای شما اینجا نمایش داده می‌شوند.</string>
   <string name="play_and_earn_history_codes_by_email">کدها از طریق ایمیل ارسال می‌شوند.</string>
   <string name="play_and_earn_history_not_available">سابقه در حال حاضر در دسترس نیست.</string>

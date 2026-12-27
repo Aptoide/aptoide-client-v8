@@ -598,10 +598,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d ユニット</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">最新 %1$d 件を表示しています。</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">まだありません。</string>
+  <string name="play_and_earn_history_filter_all">すべて</string>
+  <string name="play_and_earn_history_older_not_shown">これより前の履歴は表示されません。</string>
   <string name="play_and_earn_history_empty">まだありません。ミッションと交換の履歴がここに表示されます。</string>
   <string name="play_and_earn_history_codes_by_email">コードはメールで送信されます。</string>
   <string name="play_and_earn_history_not_available">現在、履歴を利用できません。</string>

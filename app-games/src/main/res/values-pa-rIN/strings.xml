@@ -623,11 +623,9 @@
     <item quantity="one">−%1$d ਯੂਨਿਟ</item>
     <item quantity="other">−%1$d ਯੂਨਿਟ</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">ਤੁਹਾਡੇ ਆਖਰੀ %1$d ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ।</item>
-    <item quantity="other">ਤੁਹਾਡੇ ਆਖਰੀ %1$d ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ।</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">ਅਜੇ ਕੁਝ ਨਹੀਂ।</string>
+  <string name="play_and_earn_history_filter_all">ਸਾਰੇ</string>
+  <string name="play_and_earn_history_older_not_shown">ਪੁਰਾਣੀ ਗਤੀਵਿਧੀ ਨਹੀਂ ਦਿਖਾਈ ਜਾਂਦੀ।</string>
   <string name="play_and_earn_history_empty">ਅਜੇ ਕੁਝ ਨਹੀਂ। ਤੁਹਾਡੇ ਮਿਸ਼ਨ ਅਤੇ ਰਿਡੀਮ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।</string>
   <string name="play_and_earn_history_codes_by_email">ਕੋਡ ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੇ ਜਾਂਦੇ ਹਨ।</string>
   <string name="play_and_earn_history_not_available">ਇਤਿਹਾਸ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>

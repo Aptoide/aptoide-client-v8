@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d yksikkö</item>
     <item quantity="other">−%1$d yksikköä</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Näytetään viimeisimmät %1$d.</item>
-    <item quantity="other">Näytetään viimeisimmät %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Ei vielä mitään.</string>
+  <string name="play_and_earn_history_filter_all">Kaikki</string>
+  <string name="play_and_earn_history_older_not_shown">Vanhempaa toimintaa ei näytetä.</string>
   <string name="play_and_earn_history_empty">Ei vielä mitään. Tehtäväsi ja lunastuksesi näkyvät täällä.</string>
   <string name="play_and_earn_history_codes_by_email">Koodit lähetetään sähköpostitse.</string>
   <string name="play_and_earn_history_not_available">Historia ei ole juuri nyt käytettävissä.</string>

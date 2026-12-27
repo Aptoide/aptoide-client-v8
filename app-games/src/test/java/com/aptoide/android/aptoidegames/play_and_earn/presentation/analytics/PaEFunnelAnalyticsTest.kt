@@ -14,6 +14,7 @@ import cm.aptoide.pt.campaigns.domain.PaETracking
 import cm.aptoide.pt.play_and_earn.events.data.EventAlreadySubmittedException
 import cm.aptoide.pt.play_and_earn.events.data.EventException
 import cm.aptoide.pt.play_and_earn.events.data.EventForbiddenException
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryFilter
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.app_view.PaERewardsShown
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.rewards.PaERewardType
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -229,6 +230,7 @@ internal class PaEFunnelAnalyticsTest {
     analytics.sendPaEHubRedeemClick(enabled = false, blockedBy = PaERedeemBlockedBy.UNITS)
     analytics.sendPaEHubHistoryClick()
     analytics.sendPaEHistoryShown(PaEHistoryResult.OK, earned = 3, redeemed = 0)
+    analytics.sendPaEHistoryFilter(PaEHistoryFilter.EARNED)
     analytics.sendPaEGoogleLoginClick(PaESignInSource.HUB)
     analytics.sendPaESignInResult(
       PaESignInResult.CANCELLED, PaESignInReason.PICKER, PaESignInSource.HUB
@@ -270,6 +272,7 @@ internal class PaEFunnelAnalyticsTest {
         "pae_hub_click_redeem" to setOf("enabled", "blocked_by"),
         "pae_hub_click_history" to emptySet(),
         "pae_history_shown" to setOf("result", "earned", "redeemed"),
+        "pae_history_filter" to setOf("filter"),
         "pae_steps_glogin" to setOf("source"),
         "pae_signin_result" to setOf("result", "reason", "source"),
         "pae_bonus_result" to setOf("result", "code", "local"),
@@ -365,6 +368,21 @@ internal class PaEFunnelAnalyticsTest {
         ),
         "pae_history_shown" to mapOf("result" to "error"),
       ),
+      logged,
+    )
+  }
+
+  // AND-1034
+  @Test
+  fun `The history filter is sent as the chip chosen`() = scenario {
+    m Given "analytics that keep what they are sent"
+
+    m When "each filter is chosen"
+    PaEHistoryFilter.entries.forEach(analytics::sendPaEHistoryFilter)
+
+    m Then "each is its word"
+    assertEquals(
+      listOf("all", "earned", "redeemed").map { "pae_history_filter" to mapOf("filter" to it) },
       logged,
     )
   }

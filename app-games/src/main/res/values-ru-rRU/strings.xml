@@ -667,13 +667,9 @@
     <item quantity="many">−%1$d единиц</item>
     <item quantity="other">−%1$d единицы</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Показаны последние %1$d.</item>
-    <item quantity="few">Показаны последние %1$d.</item>
-    <item quantity="many">Показаны последние %1$d.</item>
-    <item quantity="other">Показаны последние %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Пока ничего.</string>
+  <string name="play_and_earn_history_filter_all">Все</string>
+  <string name="play_and_earn_history_older_not_shown">Более ранние действия не показаны.</string>
   <string name="play_and_earn_history_empty">Пока ничего. Здесь появятся ваши миссии и обмены.</string>
   <string name="play_and_earn_history_codes_by_email">Коды отправляются по электронной почте.</string>
   <string name="play_and_earn_history_not_available">История сейчас недоступна.</string>

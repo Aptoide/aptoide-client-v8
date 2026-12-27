@@ -598,10 +598,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d 유닛</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">최근 %1$d개를 표시합니다.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">아직 없습니다.</string>
+  <string name="play_and_earn_history_filter_all">전체</string>
+  <string name="play_and_earn_history_older_not_shown">이전 활동은 표시되지 않습니다.</string>
   <string name="play_and_earn_history_empty">아직 없습니다. 미션과 교환 내역이 여기에 표시됩니다.</string>
   <string name="play_and_earn_history_codes_by_email">코드는 이메일로 전송됩니다.</string>
   <string name="play_and_earn_history_not_available">지금은 기록을 사용할 수 없습니다.</string>

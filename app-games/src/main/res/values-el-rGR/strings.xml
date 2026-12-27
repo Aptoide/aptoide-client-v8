@@ -621,11 +621,9 @@
     <item quantity="one">−%1$d μονάδα</item>
     <item quantity="other">−%1$d μονάδες</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Εμφανίζονται τα τελευταία %1$d.</item>
-    <item quantity="other">Εμφανίζονται τα τελευταία %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Τίποτα ακόμη.</string>
+  <string name="play_and_earn_history_filter_all">Όλα</string>
+  <string name="play_and_earn_history_older_not_shown">Η παλαιότερη δραστηριότητα δεν εμφανίζεται.</string>
   <string name="play_and_earn_history_empty">Τίποτα ακόμη. Οι αποστολές και οι εξαργυρώσεις σας θα εμφανίζονται εδώ.</string>
   <string name="play_and_earn_history_codes_by_email">Οι κωδικοί αποστέλλονται μέσω email.</string>
   <string name="play_and_earn_history_not_available">Το ιστορικό δεν είναι διαθέσιμο αυτήν τη στιγμή.</string>
