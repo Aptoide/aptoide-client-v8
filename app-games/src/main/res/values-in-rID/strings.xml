@@ -479,6 +479,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Anda menginstal game dengan tombol Play &amp; Earn di aplikasi ini. Game yang diinstal dari toko lain, atau yang sudah ada di ponsel Anda, tidak dapat dikonfirmasi.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Anda membuka game dan menyetujui permintaan persetujuan atau privasi yang ditampilkan. Tanpa itu, game tidak dapat mengonfirmasi instalasi Anda.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Anda online dan game masih terinstal.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Pernah memiliki game ini di ponsel Anda? Anda juga dapat mereset ID iklan di setelan ponsel (Google → Iklan) dan menginstal game lagi. Ini mungkin tetap belum cukup agar game mengonfirmasi instalasi.</string>
   <string name="play_and_earn_rewards_paused_info_support">Masih dijeda setelah sehari? Hubungi kami di Pengaturan → Dukungan.</string>
   <string name="play_and_earn_stage_waiting_user_title">Buka %1$s untuk memulai</string>
   <string name="play_and_earn_stage_waiting_user_body">Buka game dan lewati layar pertamanya. Dengan begitu %1$s mengonfirmasi instalasi Anda.</string>

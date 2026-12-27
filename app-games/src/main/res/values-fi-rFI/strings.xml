@@ -496,6 +496,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Asensit pelin sen Play &amp; Earn -painikkeella tässä sovelluksessa. Toisesta kaupasta asennettuja tai puhelimessasi jo olleita pelejä ei voida vahvistaa.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Avasit pelin ja hyväksyit sen näyttämät suostumus- tai tietosuojapyynnöt. Ilman niitä peli ei voi vahvistaa asennustasi.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Olet verkossa ja peli on yhä asennettuna.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Onko tämä peli ollut puhelimessasi aiemmin? Voit myös nollata mainostunnuksesi puhelimen asetuksissa (Google → Mainokset) ja asentaa pelin uudelleen. Tämäkään ei välttämättä riitä siihen, että peli vahvistaa asennuksen.</string>
   <string name="play_and_earn_rewards_paused_info_support">Yhä keskeytetty päivän jälkeen? Ota yhteyttä: Asetukset → Tuki.</string>
   <string name="play_and_earn_stage_waiting_user_title">Avaa %1$s aloittaaksesi</string>
   <string name="play_and_earn_stage_waiting_user_body">Avaa peli ja siirry ensimmäisen näytön ohi. Näin %1$s vahvistaa asennuksesi.</string>

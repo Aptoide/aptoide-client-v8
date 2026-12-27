@@ -479,6 +479,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">您是透過本應用程式中的 Play &amp; Earn 按鈕安裝遊戲。從其他商店安裝或手機上已有的遊戲無法確認。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">您已開啟遊戲並接受其顯示的同意或隱私權提示。否則遊戲無法確認您的安裝。</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">您已連上網路，且遊戲仍為已安裝狀態。</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">您的手機以前安裝過此遊戲嗎？您也可以在手機設定（Google → 廣告）中重設廣告 ID，然後重新安裝遊戲。這樣仍可能不足以讓遊戲確認安裝。</string>
   <string name="play_and_earn_rewards_paused_info_support">一天後仍為暫停狀態？請在「設定 → 支援」中聯絡我們。</string>
   <string name="play_and_earn_stage_waiting_user_title">開啟 %1$s 以開始</string>
   <string name="play_and_earn_stage_waiting_user_body">開啟遊戲並通過第一個畫面。%1$s 會藉此確認您的安裝。</string>

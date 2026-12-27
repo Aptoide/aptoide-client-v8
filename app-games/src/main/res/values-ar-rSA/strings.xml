@@ -564,6 +564,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">ثبّتَّ اللعبة عبر زر Play &amp; Earn الخاص بها في هذا التطبيق. لا يمكن تأكيد الألعاب المثبتة من متجر آخر أو الموجودة مسبقًا على هاتفك.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">فتحتَ اللعبة وقبلتَ طلبات الموافقة أو الخصوصية التي تعرضها. لا يمكن للعبة تأكيد تثبيتك بدونها.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">أنت متصل بالإنترنت واللعبة ما زالت مثبتة.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">هل كانت هذه اللعبة على هاتفك من قبل؟ يمكنك أيضًا إعادة تعيين معرّف الإعلانات في إعدادات هاتفك (Google ← الإعلانات) وتثبيت اللعبة مرة أخرى. قد لا يكون ذلك كافيًا لتأكيد اللعبة للتثبيت.</string>
   <string name="play_and_earn_rewards_paused_info_support">ما زالت متوقفة بعد يوم؟ تواصل معنا من الإعدادات ← الدعم.</string>
   <string name="play_and_earn_stage_waiting_user_title">افتح %1$s للبدء</string>
   <string name="play_and_earn_stage_waiting_user_body">افتح اللعبة وتجاوز شاشتها الأولى. هكذا تؤكد %1$s تثبيتك.</string>

@@ -530,6 +530,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Gra została zainstalowana przyciskiem Play &amp; Earn w tej aplikacji. Gier zainstalowanych z innego sklepu lub będących już na telefonie nie można potwierdzić.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Gra została otwarta, a wyświetlane prośby o zgodę lub dotyczące prywatności zaakceptowane. Bez nich gra nie potwierdzi Twojej instalacji.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Masz połączenie z internetem, a gra jest nadal zainstalowana.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Ta gra była już wcześniej na Twoim telefonie? Możesz też zresetować identyfikator wyświetlania reklam w ustawieniach telefonu (Google → Reklamy) i ponownie zainstalować grę. To nadal może nie wystarczyć, aby gra potwierdziła instalację.</string>
   <string name="play_and_earn_rewards_paused_info_support">Nagrody nadal wstrzymane po jednym dniu? Napisz do nas: Ustawienia → Wsparcie.</string>
   <string name="play_and_earn_stage_waiting_user_title">Otwórz %1$s, aby zacząć</string>
   <string name="play_and_earn_stage_waiting_user_body">Otwórz grę i przejdź dalej niż pierwszy ekran. W ten sposób %1$s potwierdza Twoją instalację.</string>

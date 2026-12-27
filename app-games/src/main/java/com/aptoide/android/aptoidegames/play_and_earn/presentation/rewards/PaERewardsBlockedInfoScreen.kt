@@ -37,6 +37,7 @@ fun playAndEarnRewardsPausedInfoScreen() = ScreenData.withAnalytics(
     body = stringResource(R.string.play_and_earn_rewards_paused_info_body),
     checklistTitle = stringResource(R.string.play_and_earn_rewards_paused_info_checklist_title),
     checklist = pausedChecklist(),
+    checklistNote = stringResource(R.string.play_and_earn_rewards_paused_info_reset_ad_id),
     footer = stringResource(R.string.play_and_earn_rewards_paused_info_support),
   )
 }
@@ -65,6 +66,7 @@ private fun PaERewardsBlockedInfo(
   body: String,
   checklistTitle: String? = null,
   checklist: List<String> = emptyList(),
+  checklistNote: String? = null,
   footer: String? = null,
 ) {
   // AND-951: a restricted account sees the restricted screen instead.
@@ -74,6 +76,7 @@ private fun PaERewardsBlockedInfo(
       body = body,
       checklistTitle = checklistTitle,
       checklist = checklist,
+      checklistNote = checklistNote,
       footer = footer,
     )
   }
@@ -85,6 +88,7 @@ private fun PaERewardsBlockedInfoContent(
   body: String,
   checklistTitle: String? = null,
   checklist: List<String> = emptyList(),
+  checklistNote: String? = null,
   footer: String? = null,
 ) {
   // No screen bar of its own (the app's top bar stays): the title below is
@@ -115,6 +119,9 @@ private fun PaERewardsBlockedInfoContent(
         Text(text = item, style = AGTypography.SubHeadingS, color = Palette.White)
       }
     }
+    checklistNote?.let {
+      Text(text = it, style = AGTypography.SubHeadingS, color = Palette.White)
+    }
     footer?.let {
       Text(text = it, style = AGTypography.SubHeadingS, color = Palette.White)
     }
@@ -130,6 +137,7 @@ private fun PaERewardsBlockedInfoPreview() {
       body = stringResource(R.string.play_and_earn_rewards_paused_info_body),
       checklistTitle = stringResource(R.string.play_and_earn_rewards_paused_info_checklist_title),
       checklist = pausedChecklist(),
+      checklistNote = stringResource(R.string.play_and_earn_rewards_paused_info_reset_ad_id),
       footer = stringResource(R.string.play_and_earn_rewards_paused_info_support),
     )
   }

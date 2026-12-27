@@ -496,6 +496,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">A játékot a saját Play &amp; Earn gombjával telepítetted ebben az alkalmazásban. A más áruházból telepített vagy a telefonodon már meglévő játékok nem erősíthetők meg.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Megnyitottad a játékot, és elfogadtad a megjelenő hozzájárulási vagy adatvédelmi kéréseket. Ezek nélkül a játék nem tudja megerősíteni a telepítésedet.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Online vagy, és a játék továbbra is telepítve van.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Volt már ez a játék a telefonodon? A hirdetésazonosítódat is visszaállíthatod a telefon beállításaiban (Google → Hirdetések), majd telepítsd újra a játékot. Lehet, hogy ez sem elég ahhoz, hogy a játék megerősítse a telepítést.</string>
   <string name="play_and_earn_rewards_paused_info_support">Egy nap után is szünetel? Írj nekünk: Beállítások → Támogatás.</string>
   <string name="play_and_earn_stage_waiting_user_title">Nyisd meg: %1$s</string>
   <string name="play_and_earn_stage_waiting_user_body">Nyisd meg a játékot, és lépj túl az első képernyőn. Így erősíti meg a(z) %1$s a telepítésedet.</string>

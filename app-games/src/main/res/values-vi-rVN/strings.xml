@@ -479,6 +479,7 @@
   <string name="play_and_earn_rewards_paused_info_checklist_install">Bạn đã cài đặt trò chơi bằng nút Play &amp; Earn trong ứng dụng này. Trò chơi cài từ cửa hàng khác hoặc đã có sẵn trên điện thoại sẽ không thể được xác nhận.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_consent">Bạn đã mở trò chơi và chấp nhận các yêu cầu đồng ý hoặc quyền riêng tư mà trò chơi hiển thị. Nếu không, trò chơi không thể xác nhận lượt cài đặt của bạn.</string>
   <string name="play_and_earn_rewards_paused_info_checklist_keep">Bạn đang trực tuyến và trò chơi vẫn được cài đặt.</string>
+  <string name="play_and_earn_rewards_paused_info_reset_ad_id">Trước đây điện thoại của bạn đã từng có trò chơi này? Bạn cũng có thể đặt lại ID quảng cáo trong phần cài đặt của điện thoại (Google → Quảng cáo) rồi cài đặt lại trò chơi. Như vậy vẫn có thể chưa đủ để trò chơi xác nhận lượt cài đặt.</string>
   <string name="play_and_earn_rewards_paused_info_support">Vẫn bị tạm dừng sau một ngày? Liên hệ với chúng tôi trong Cài đặt → Hỗ trợ.</string>
   <string name="play_and_earn_stage_waiting_user_title">Mở %1$s để bắt đầu</string>
   <string name="play_and_earn_stage_waiting_user_body">Mở trò chơi và qua màn hình đầu tiên. Đó là cách %1$s xác nhận lượt cài đặt của bạn.</string>
