@@ -101,9 +101,12 @@ internal class GoogleSignInViewModelRefusalsTest {
     newRequestId = { "id-${++idCount}" },
   )
   private var idCount = 0
-  private val installFacts = PaEInstallFacts(InMemoryPreferencesDataStore(), nowMillis = { 0L })
+
+  // One store for both, as in the app: clearing the pending installs must leave the records.
+  private val installsDataStore = InMemoryPreferencesDataStore()
+  private val installFacts = PaEInstallFacts(installsDataStore, nowMillis = { 0L })
   private val pendingInstalls = PaEPendingInstalls(
-    dataStore = InMemoryPreferencesDataStore(),
+    dataStore = installsDataStore,
     nowMillis = { 0L },
     newClickId = { "click-1" },
   )
@@ -151,16 +154,18 @@ internal class GoogleSignInViewModelRefusalsTest {
   }
 
   @Test
-  fun `Signing out forgets what the analytics kept of the installs`() = coScenario { scope ->
-    m Given "an install the analytics keep, with the account's wallet address"
-    installFacts.started(GAME, owner = "0xWallet", fromPaEView = true)
+  fun `Signing out keeps the install records, not the pending ones`() = coScenario { scope ->
+    m Given "an install on record, whose report is still due"
+    val record = installFacts.started(GAME, owner = "0xWallet", fromPaEView = true).fact
+    pendingInstalls.startOrReuse(GAME, owner = "0xWallet")
     val viewModel = scope.viewModel()
 
     m When "the user signs out"
     viewModel.signOut()
 
-    m Then "nothing of it is kept (AND-1000)"
-    assertEquals(null, installFacts.get(GAME, "0xWallet"))
+    m Then "the account finds its install when it signs in again (AND-1032)"
+    assertEquals(record, installFacts.get(GAME, "0xWallet"))
+    assertEquals(emptyList<PaEPendingInstall>(), pendingInstalls.all())
   }
 
   @Test
@@ -656,7 +661,6 @@ internal class GoogleSignInViewModelRefusalsTest {
     paESessionRefusals = refusals,
     pendingRedeems = pendingRedeems,
     pendingInstalls = pendingInstalls,
-    installFacts = installFacts,
     signInRewardRepository = rewards,
     accountRestriction = restriction,
     integrityDays = integrityDays,

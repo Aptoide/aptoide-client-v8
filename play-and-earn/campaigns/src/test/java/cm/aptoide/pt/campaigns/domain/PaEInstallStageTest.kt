@@ -36,7 +36,8 @@ internal class PaEInstallStageTest {
     installedAt: Long? = this.installedAt,
     openedAt: Long? = null,
     confirmedSeen: Boolean = false,
-  ) = PaEInstallEvidence(knownInstall, installedAt, openedAt, confirmedSeen)
+    firstOpenedAt: Long? = null,
+  ) = PaEInstallEvidence(knownInstall, installedAt, openedAt, confirmedSeen, firstOpenedAt)
 
   private fun stage(
     status: PaEAttributionStatus?,
@@ -421,6 +422,48 @@ internal class PaEInstallStageTest {
     assertEquals(WAITING_ON_USER, result.stage)
     assertFalse(result.opened)
     assertNull(result.openedAt)
+  }
+
+  @Test
+  fun `Opened again after the limit stays could not confirm`() = scenario {
+    m Given "an install first opened at hour 1, and again at hour 30"
+    val evidence = evidence(firstOpenedAt = at(1.0), openedAt = at(30.0))
+
+    m When "the stage is computed right after the second open"
+    val result = stage(NOT_STARTED, evidence = evidence, now = at(30.0))
+
+    m Then "no new hour of waiting starts (AND-1032)"
+    assertEquals(NOT_CONFIRMED, result.stage)
+    assertNull(result.changesAt)
+    assertEquals(at(30.0), result.openedAt)
+  }
+
+  @Test
+  fun `First opened after the limit waits an hour from that open only`() = scenario {
+    m Given "an install first opened at hour 30, and again half an hour later"
+    val evidence = evidence(firstOpenedAt = at(30.0), openedAt = at(30.5))
+
+    m When "the stage is computed before and at hour 31"
+    val during = stage(NOT_STARTED, evidence = evidence, now = at(30.5))
+    val atEnd = stage(NOT_STARTED, evidence = evidence, now = at(31.0))
+
+    m Then "it waits on the game until hour 31, then could not confirm"
+    assertEquals(WAITING_ON_GAME, during.stage)
+    assertEquals(at(31.0), during.changesAt)
+    assertEquals(NOT_CONFIRMED, atEnd.stage)
+  }
+
+  @Test
+  fun `A first open older than the install gives way to the last open`() = scenario {
+    m Given "a first open of an earlier install, and an open of this one at hour 30"
+    val evidence = evidence(firstOpenedAt = installedAt - HOUR, openedAt = at(30.0))
+
+    m When "the stage is computed at hour 30"
+    val result = stage(NOT_STARTED, evidence = evidence, now = at(30.0))
+
+    m Then "it waits an hour from the last open"
+    assertEquals(WAITING_ON_GAME, result.stage)
+    assertEquals(at(31.0), result.changesAt)
   }
 
   @Test

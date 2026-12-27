@@ -99,6 +99,7 @@ class PaEInstallStageModel internal constructor(
       ),
       openedAt = fact?.openedAt,
       confirmedSeen = fact?.isConfirmedSeen ?: false,
+      firstOpenedAt = fact?.firstOpenedAt,
     )
     val result = paeInstallStage(
       attribution = missions.attribution,

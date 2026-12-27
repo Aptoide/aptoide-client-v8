@@ -11,7 +11,6 @@ import cm.aptoide.pt.exception_handler.ExceptionHandler
 import cm.aptoide.pt.exception_handler.runCatchingAndRecord
 import cm.aptoide.pt.wallet.authorization.data.WalletAuthRepository
 import com.aptoide.android.aptoidegames.BuildConfig
-import com.aptoide.android.aptoidegames.play_and_earn.data.PaEInstallFacts
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEIntegrityDays
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingInstalls
 import com.aptoide.android.aptoidegames.play_and_earn.data.PaEPendingRedeems
@@ -57,7 +56,6 @@ class GoogleSignInViewModel internal constructor(
   private val paESessionRefusals: PaESessionRefusals,
   private val pendingRedeems: PaEPendingRedeems,
   private val pendingInstalls: PaEPendingInstalls,
-  private val installFacts: PaEInstallFacts,
   private val signInRewardRepository: SignInRewardRepository,
   private val accountRestriction: PaEAccountRestriction,
   private val integrityDays: PaEIntegrityDays,
@@ -73,7 +71,6 @@ class GoogleSignInViewModel internal constructor(
     paESessionRefusals: PaESessionRefusals,
     pendingRedeems: PaEPendingRedeems,
     pendingInstalls: PaEPendingInstalls,
-    installFacts: PaEInstallFacts,
     signInRewardRepository: SignInRewardRepository,
     accountRestriction: PaEAccountRestriction,
     integrityDays: PaEIntegrityDays,
@@ -91,7 +88,6 @@ class GoogleSignInViewModel internal constructor(
     paESessionRefusals = paESessionRefusals,
     pendingRedeems = pendingRedeems,
     pendingInstalls = pendingInstalls,
-    installFacts = installFacts,
     signInRewardRepository = signInRewardRepository,
     accountRestriction = accountRestriction,
     integrityDays = integrityDays,
@@ -281,10 +277,11 @@ class GoogleSignInViewModel internal constructor(
     runCatchingAndRecord(exceptionHandler) { pendingRedeems.clearAll() }
   }
 
+  // AND-1032: only the clicks. The install records (PaEInstallFacts) stay, each read and changed
+  // only by the wallet that started it: an account that signs in again finds its installs, and
+  // its games are not taken for ones that were already on the phone.
   private suspend fun forgetPendingInstalls() {
     runCatchingAndRecord(exceptionHandler) { pendingInstalls.clearAll() }
-    // AND-1000: nor does what the analytics kept of them, the wallet address included.
-    runCatchingAndRecord(exceptionHandler) { installFacts.clearAll() }
   }
 
 }

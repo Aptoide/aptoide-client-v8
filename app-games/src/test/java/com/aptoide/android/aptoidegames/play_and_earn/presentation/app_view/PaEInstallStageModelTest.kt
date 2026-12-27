@@ -93,6 +93,22 @@ internal class PaEInstallStageModelTest {
   }
 
   @Test
+  fun `Opening the game again after the limit starts no new wait`() = coScenario {
+    m Given "an install of ours opened in its first hour"
+    installedByUs()
+    val opens = PaEInstallOpens(facts) { wallet }
+    opens.opened(GAME)
+
+    m When "it is opened again at hour 30, and the stage is computed"
+    now = INSTALLED_AT + 30 * HOUR
+    opens.opened(GAME)
+    val result = model().compute(GAME, missions(NOT_STARTED), isInstalled = true)
+
+    m Then "it still could not confirm (AND-1032)"
+    assertEquals(PaEInstallStage.NOT_CONFIRMED, result.stage)
+  }
+
+  @Test
   fun `A game on the phone with no install of ours was already installed`() = coScenario {
     m Given "no install fact for the game, or no account"
     m When "the stage is computed with each"

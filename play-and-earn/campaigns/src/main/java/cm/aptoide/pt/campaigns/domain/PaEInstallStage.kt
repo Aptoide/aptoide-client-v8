@@ -36,12 +36,15 @@ enum class PaEInstallStage {
  * @param openedAt the last proof the game was opened from Play & Earn. Null means no proof, not
  * "never opened": a game opened from the phone's launcher leaves no trace.
  * @param confirmedSeen the "Install confirmed" card was already consumed.
+ * @param firstOpenedAt the first proof of an open, from which the wait after it counts; null
+ * when only the last one is known.
  */
 data class PaEInstallEvidence(
   val knownInstall: Boolean,
   val installedAt: Long?,
   val openedAt: Long?,
   val confirmedSeen: Boolean,
+  val firstOpenedAt: Long? = null,
 )
 
 /**
@@ -65,8 +68,9 @@ data class PaEInstallStageResult(
  * Only a game tracked by a partner (MMP) waits: an Aptoide-tracked one, or one whose tracking is
  * unknown, goes straight to its missions whatever the backend sends. The wait ends
  * [waitHours] after the install; a game first opened near or after that gets [graceMinutes] from
- * its open (decision P2). A confirmation always wins, however late. With no readable install
- * time the stage keeps waiting: it never claims a limit it cannot measure.
+ * that first open (decision P2), and later opens add nothing (AND-1032). A confirmation always
+ * wins, however late. With no readable install time the stage keeps waiting: it never claims a
+ * limit it cannot measure.
  */
 fun paeInstallStage(
   attribution: PaEAttribution?,
@@ -81,6 +85,8 @@ fun paeInstallStage(
   // An open before the install belongs to an earlier install of the game.
   val openedAt = evidence.openedAt?.takeIf { installedAt == null || it >= installedAt }
   val opened = openedAt != null
+  val firstOpenedAt =
+    evidence.firstOpenedAt?.takeIf { installedAt == null || it >= installedAt } ?: openedAt
 
   fun result(stage: PaEInstallStage, changesAt: Long? = null) =
     PaEInstallStageResult(stage, opened, changesAt, installedAt, openedAt)
@@ -112,7 +118,8 @@ fun paeInstallStage(
           if (opened) PaEInstallStage.WAITING_ON_GAME else PaEInstallStage.WAITING_ON_USER
         val limit = installedAt?.let { installed ->
           val wait = installed + TimeUnit.HOURS.toMillis(waitHours.toLong())
-          openedAt?.let { maxOf(wait, it + TimeUnit.MINUTES.toMillis(graceMinutes.toLong())) }
+          firstOpenedAt
+            ?.let { maxOf(wait, it + TimeUnit.MINUTES.toMillis(graceMinutes.toLong())) }
             ?: wait
         }
         // A clock set back reads as before the limit, never past it.
