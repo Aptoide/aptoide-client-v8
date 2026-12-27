@@ -595,10 +595,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d หน่วย</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">แสดง %1$d รายการล่าสุดของคุณ</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">ยังไม่มี</string>
+  <string name="play_and_earn_history_filter_all">ทั้งหมด</string>
+  <string name="play_and_earn_history_older_not_shown">ไม่แสดงกิจกรรมที่เก่ากว่านี้</string>
   <string name="play_and_earn_history_empty">ยังไม่มี ภารกิจและการแลกของคุณจะแสดงที่นี่</string>
   <string name="play_and_earn_history_codes_by_email">โค้ดจะส่งทางอีเมล</string>
   <string name="play_and_earn_history_not_available">ประวัติไม่พร้อมใช้งานในขณะนี้</string>

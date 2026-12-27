@@ -702,11 +702,9 @@
     <item quantity="one">−%1$d unit</item>
     <item quantity="other">−%1$d units</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Showing your latest %1$d.</item>
-    <item quantity="other">Showing your latest %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Nothing yet.</string>
+  <string name="play_and_earn_history_filter_all">All</string>
+  <string name="play_and_earn_history_older_not_shown">Older activity is not shown.</string>
   <string name="play_and_earn_history_empty">Nothing yet. Your missions and redeems will show here.</string>
   <string name="play_and_earn_history_codes_by_email">Codes are sent by email.</string>
   <string name="play_and_earn_history_not_available">History is not available right now.</string>

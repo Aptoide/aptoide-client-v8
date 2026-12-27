@@ -10,6 +10,8 @@ import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEHistoryAnswer
 import cm.aptoide.pt.play_and_earn.sessions.data.PaEHistoryRepository
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryFilter
+import cm.aptoide.pt.play_and_earn.sessions.domain.mergedHistory
 import cm.aptoide.pt.wallet.datastore.WalletCoreDataSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEHistoryResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,7 +24,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -31,7 +32,13 @@ sealed interface PaEHistoryUiState {
   data object Loading : PaEHistoryUiState
 
   /** At least one row in either list. */
-  data class Loaded(val history: PaEHistory) : PaEHistoryUiState
+  data class Loaded(
+    val history: PaEHistory,
+    val filter: PaEHistoryFilter = PaEHistoryFilter.ALL,
+  ) : PaEHistoryUiState {
+    /** The rows [filter] shows (AND-1034). */
+    val visible = mergedHistory(history, filter)
+  }
 
   /** Signed in, with no reward and no redeem yet. */
   data object Empty : PaEHistoryUiState
@@ -66,6 +73,9 @@ fun PaEHistoryUiState.shownParams(): PaEHistoryShown? = when (this) {
  * are gone before the new ones are asked. An answer is shown only if its wallet is still the
  * signed-in one when it arrives (the token the request went out with is read at send time, and
  * may already be another account's). Nothing is kept beyond this screen.
+ *
+ * The filter (AND-1034) lives only here: kept through a rotation, a Retry and a reload, back to
+ * All for another wallet, and All again when the screen is reopened.
  */
 @HiltViewModel
 class PaEHistoryViewModel internal constructor(
@@ -87,23 +97,33 @@ class PaEHistoryViewModel internal constructor(
   // Bumped by retry(): the history is asked again.
   private val retries = MutableStateFlow(0)
 
+  private val filter = MutableStateFlow(PaEHistoryFilter.ALL)
+
+  // The wallet [filter] was chosen under.
+  private var filterWallet: String? = null
+
   @OptIn(ExperimentalCoroutinesApi::class)
   val uiState: StateFlow<PaEHistoryUiState> = combine(
     wallets.distinctUntilChanged(),
     retries,
   ) { wallet, _ -> wallet }
     .flatMapLatest { wallet ->
-      if (wallet == null) {
-        flowOf<PaEHistoryUiState>(PaEHistoryUiState.SignedOut)
-      } else {
-        flow<PaEHistoryUiState> {
-          emit(PaEHistoryUiState.Loading)
-          val answer = repository.getHistory()
-          // Another account signed in meanwhile: this answer is not theirs. The change itself
-          // brings that account's own request.
-          if (currentWallet() == wallet) emit(answer.toUiState())
+      flow<PaEHistoryUiState> {
+        emit(if (wallet == null) PaEHistoryUiState.SignedOut else PaEHistoryUiState.Loading)
+        // After the last wallet's rows are gone, so they are not redrawn under All.
+        if (wallet != filterWallet) {
+          filterWallet = wallet
+          filter.value = PaEHistoryFilter.ALL
         }
+        if (wallet == null) return@flow
+        val answer = repository.getHistory()
+        // Another account signed in meanwhile: this answer is not theirs. The change itself
+        // brings that account's own request.
+        if (currentWallet() == wallet) emit(answer.toUiState())
       }
+    }
+    .combine(filter) { state, filter ->
+      if (state is PaEHistoryUiState.Loaded) state.copy(filter = filter) else state
     }
     .stateIn(
       scope = viewModelScope,
@@ -115,6 +135,13 @@ class PaEHistoryViewModel internal constructor(
 
   fun retry() {
     retries.value++
+  }
+
+  /** @return whether it changed: false for the filter already selected. */
+  fun selectFilter(selected: PaEHistoryFilter): Boolean {
+    val changed = filter.value != selected
+    filter.value = selected
+    return changed
   }
 }
 
@@ -130,15 +157,15 @@ private fun PaEHistoryAnswer.toUiState(): PaEHistoryUiState = when (this) {
   PaEHistoryAnswer.Failed -> PaEHistoryUiState.Failed
 }
 
-/** The screen's state, with Retry. */
+/** The screen's state, with Retry and the choice of filter. */
 @Composable
 fun rememberPaEHistory(
   preview: PaEHistoryUiState = PaEHistoryUiState.Loading,
-): Pair<PaEHistoryUiState, () -> Unit> = runPreviewable(
-  preview = { preview to {} },
+): Triple<PaEHistoryUiState, () -> Unit, (PaEHistoryFilter) -> Boolean> = runPreviewable(
+  preview = { Triple(preview, {}, { true }) },
   real = {
     val vm = hiltViewModel<PaEHistoryViewModel>()
     val state by vm.uiState.collectAsState()
-    state to vm::retry
+    Triple(state, vm::retry, vm::selectFilter)
   },
 )

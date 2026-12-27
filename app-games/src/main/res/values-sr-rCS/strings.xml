@@ -640,12 +640,9 @@
     <item quantity="few">−%1$d jedinice</item>
     <item quantity="other">−%1$d jedinica</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Prikazuje se poslednjih %1$d.</item>
-    <item quantity="few">Prikazuje se poslednjih %1$d.</item>
-    <item quantity="other">Prikazuje se poslednjih %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Još ništa.</string>
+  <string name="play_and_earn_history_filter_all">Sve</string>
+  <string name="play_and_earn_history_older_not_shown">Starije aktivnosti se ne prikazuju.</string>
   <string name="play_and_earn_history_empty">Još ništa. Vaše misije i iskorišćavanja pojaviće se ovde.</string>
   <string name="play_and_earn_history_codes_by_email">Kodovi se šalju e-poštom.</string>
   <string name="play_and_earn_history_not_available">Istorija trenutno nije dostupna.</string>

@@ -597,10 +597,9 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d unit</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">Memaparkan %1$d terkini anda.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Belum ada apa-apa.</string>
+  <string name="play_and_earn_history_filter_all">Semua</string>
+  <string name="play_and_earn_history_older_not_shown">Aktiviti yang lebih lama tidak dipaparkan.</string>
   <string name="play_and_earn_history_empty">Belum ada apa-apa. Misi dan penebusan anda akan dipaparkan di sini.</string>
   <string name="play_and_earn_history_codes_by_email">Kod dihantar melalui e-mel.</string>
   <string name="play_and_earn_history_not_available">Sejarah tidak tersedia sekarang.</string>

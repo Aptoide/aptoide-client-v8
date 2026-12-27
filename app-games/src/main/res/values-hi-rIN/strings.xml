@@ -618,11 +618,9 @@
     <item quantity="one">−%1$d यूनिट</item>
     <item quantity="other">−%1$d यूनिट्स</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">आपके पिछले %1$d दिखाए जा रहे हैं.</item>
-    <item quantity="other">आपके पिछले %1$d दिखाए जा रहे हैं.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">अभी कुछ नहीं.</string>
+  <string name="play_and_earn_history_filter_all">सभी</string>
+  <string name="play_and_earn_history_older_not_shown">पुरानी गतिविधि नहीं दिखाई जाती.</string>
   <string name="play_and_earn_history_empty">अभी कुछ नहीं. आपके मिशन और रिडीम यहां दिखेंगे.</string>
   <string name="play_and_earn_history_codes_by_email">कोड ईमेल से भेजे जाते हैं.</string>
   <string name="play_and_earn_history_not_available">हिस्ट्री अभी उपलब्ध नहीं है.</string>

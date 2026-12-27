@@ -641,12 +641,9 @@
     <item quantity="few">−%1$d unități</item>
     <item quantity="other">−%1$d de unități</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Se afișează ultimele tale %1$d.</item>
-    <item quantity="few">Se afișează ultimele tale %1$d.</item>
-    <item quantity="other">Se afișează ultimele tale %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Nimic deocamdată.</string>
+  <string name="play_and_earn_history_filter_all">Toate</string>
+  <string name="play_and_earn_history_older_not_shown">Activitatea mai veche nu este afișată.</string>
   <string name="play_and_earn_history_empty">Nimic deocamdată. Misiunile și revendicările tale vor apărea aici.</string>
   <string name="play_and_earn_history_codes_by_email">Codurile sunt trimise prin e-mail.</string>
   <string name="play_and_earn_history_not_available">Istoricul nu este disponibil acum.</string>

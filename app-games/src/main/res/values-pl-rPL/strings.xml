@@ -664,13 +664,9 @@
     <item quantity="many">−%1$d jednostek</item>
     <item quantity="other">−%1$d jednostki</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Wyświetlono Twoje ostatnie %1$d.</item>
-    <item quantity="few">Wyświetlono Twoje ostatnie %1$d.</item>
-    <item quantity="many">Wyświetlono Twoje ostatnie %1$d.</item>
-    <item quantity="other">Wyświetlono Twoje ostatnie %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Jeszcze nic.</string>
+  <string name="play_and_earn_history_filter_all">Wszystko</string>
+  <string name="play_and_earn_history_older_not_shown">Starsza aktywność nie jest wyświetlana.</string>
   <string name="play_and_earn_history_empty">Jeszcze nic. Tutaj pojawią się Twoje misje i realizacje.</string>
   <string name="play_and_earn_history_codes_by_email">Kody są wysyłane e-mailem.</string>
   <string name="play_and_earn_history_not_available">Historia jest teraz niedostępna.</string>

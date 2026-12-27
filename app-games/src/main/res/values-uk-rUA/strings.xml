@@ -664,13 +664,9 @@
     <item quantity="many">−%1$d одиниць</item>
     <item quantity="other">−%1$d одиниці</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="one">Показано останні %1$d.</item>
-    <item quantity="few">Показано останні %1$d.</item>
-    <item quantity="many">Показано останні %1$d.</item>
-    <item quantity="other">Показано останні %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">Поки нічого.</string>
+  <string name="play_and_earn_history_filter_all">Усі</string>
+  <string name="play_and_earn_history_older_not_shown">Давніші дії не показано.</string>
   <string name="play_and_earn_history_empty">Поки нічого. Тут з’являться ваші місії та обміни.</string>
   <string name="play_and_earn_history_codes_by_email">Коди надсилаються електронною поштою.</string>
   <string name="play_and_earn_history_not_available">Історія зараз недоступна.</string>

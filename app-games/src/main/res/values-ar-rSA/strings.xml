@@ -710,15 +710,9 @@
     <item quantity="many">−%1$d وحدة</item>
     <item quantity="other">−%1$d وحدة</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="zero">عرض آخر %1$d.</item>
-    <item quantity="one">عرض آخر %1$d.</item>
-    <item quantity="two">عرض آخر %1$d.</item>
-    <item quantity="few">عرض آخر %1$d.</item>
-    <item quantity="many">عرض آخر %1$d.</item>
-    <item quantity="other">عرض آخر %1$d.</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">لا شيء بعد.</string>
+  <string name="play_and_earn_history_filter_all">الكل</string>
+  <string name="play_and_earn_history_older_not_shown">لا يتم عرض النشاط الأقدم.</string>
   <string name="play_and_earn_history_empty">لا شيء بعد. ستظهر هنا مهامك وعمليات الاستبدال.</string>
   <string name="play_and_earn_history_codes_by_email">تُرسل الرموز عبر البريد الإلكتروني.</string>
   <string name="play_and_earn_history_not_available">السجل غير متاح حاليًا.</string>

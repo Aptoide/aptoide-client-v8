@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,14 +37,16 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.withResumed
 import cm.aptoide.pt.extensions.PreviewAll
 import cm.aptoide.pt.extensions.ScreenData
-import cm.aptoide.pt.play_and_earn.sessions.domain.PAE_HISTORY_LIMIT
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarned
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEEarnedKind
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistory
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryFilter
+import cm.aptoide.pt.play_and_earn.sessions.domain.PaEHistoryRow
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemStatus
 import cm.aptoide.pt.play_and_earn.sessions.domain.PaERedeemed
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
+import com.aptoide.android.aptoidegames.design_system.SelectableChips
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.toPluralCount
@@ -78,7 +81,7 @@ fun playAndEarnHistoryScreen() = ScreenData.withAnalytics(
 
 @Composable
 fun PaEHistoryScreen(navigateBack: () -> Unit) {
-  val (state, retry) = rememberPaEHistory()
+  val (state, retry, selectFilter) = rememberPaEHistory()
   val paeAnalytics = rememberPaEAnalytics()
 
   // Signed out (here, or in another screen while this one was behind): nothing to show. Closes
@@ -106,12 +109,20 @@ fun PaEHistoryScreen(navigateBack: () -> Unit) {
       .background(Palette.Black)
   ) {
     AppGamesTopBar(navigateBack = navigateBack, title = "")
-    PaEHistoryContent(state = state, onRetry = retry)
+    PaEHistoryContent(
+      state = state,
+      onRetry = retry,
+      onFilter = { if (selectFilter(it)) paeAnalytics.sendPaEHistoryFilter(it) },
+    )
   }
 }
 
 @Composable
-private fun PaEHistoryContent(state: PaEHistoryUiState, onRetry: () -> Unit) {
+private fun PaEHistoryContent(
+  state: PaEHistoryUiState,
+  onRetry: () -> Unit,
+  onFilter: (PaEHistoryFilter) -> Unit,
+) {
   when (state) {
     PaEHistoryUiState.Loading, PaEHistoryUiState.SignedOut -> Box(
       modifier = Modifier.fillMaxSize(),
@@ -132,14 +143,17 @@ private fun PaEHistoryContent(state: PaEHistoryUiState, onRetry: () -> Unit) {
       modifier = Modifier.fillMaxSize(),
     )
 
-    PaEHistoryUiState.Empty -> PaEHistoryList(history = null)
-    is PaEHistoryUiState.Loaded -> PaEHistoryList(history = state.history)
+    PaEHistoryUiState.Empty -> PaEHistoryList(loaded = null, onFilter = onFilter)
+    is PaEHistoryUiState.Loaded -> PaEHistoryList(loaded = state, onFilter = onFilter)
   }
 }
 
-/** @param history null when both lists are empty. */
+/** @param loaded null when both lists are empty. */
 @Composable
-private fun PaEHistoryList(history: PaEHistory?) {
+private fun PaEHistoryList(
+  loaded: PaEHistoryUiState.Loaded?,
+  onFilter: (PaEHistoryFilter) -> Unit,
+) {
   val now = remember { Instant.now() }
   Column(
     modifier = Modifier
@@ -156,7 +170,7 @@ private fun PaEHistoryList(history: PaEHistory?) {
       modifier = Modifier.semantics { heading() },
     )
     BalanceLine()
-    if (history == null) {
+    if (loaded == null) {
       Text(
         text = stringResource(R.string.play_and_earn_history_empty),
         style = AGTypography.DescriptionGames,
@@ -165,23 +179,21 @@ private fun PaEHistoryList(history: PaEHistory?) {
       )
       return@Column
     }
-    SectionTitle(R.string.play_and_earn_history_earned_title)
-    HistorySection(
-      rows = history.earned,
-      hasMore = history.earnedHasMore,
-    ) { EarnedRow(it, now) }
-    SectionTitle(R.string.play_and_earn_history_redeemed_title)
-    HistorySection(
-      rows = history.redeemed,
-      hasMore = history.redeemedHasMore,
-    ) { RedeemedRow(it, now) }
-    if (history.redeemed.isNotEmpty()) {
-      Text(
-        text = stringResource(R.string.play_and_earn_history_codes_by_email),
-        style = AGTypography.DescriptionGames,
-        color = Palette.GreyLight,
-        modifier = Modifier.padding(top = 4.dp),
-      )
+    // Three short chips: they scroll sideways only at a large font or in a long language.
+    SelectableChips(
+      options = PaEHistoryFilter.entries,
+      selected = loaded.filter,
+      key = { it.name },
+      title = { stringResource(it.title) },
+      onSelect = { _, filter -> onFilter(filter) },
+      contentPadding = PaddingValues(0.dp),
+    )
+    HistoryCard(rows = loaded.visible.rows, now = now)
+    if (loaded.visible.rows.any { it is PaERedeemed }) {
+      Footer(R.string.play_and_earn_history_codes_by_email)
+    }
+    if (loaded.visible.olderNotShown) {
+      Footer(R.string.play_and_earn_history_older_not_shown)
     }
   }
 }
@@ -206,31 +218,7 @@ private fun BalanceLine() {
 }
 
 @Composable
-private fun SectionTitle(title: Int) {
-  Text(
-    text = stringResource(title),
-    style = AGTypography.InputsL,
-    color = Palette.White,
-    modifier = Modifier
-      .padding(top = 16.dp)
-      .semantics { heading() },
-  )
-}
-
-@Composable
-private fun <T> HistorySection(
-  rows: List<T>,
-  hasMore: Boolean,
-  row: @Composable (T) -> Unit,
-) {
-  if (rows.isEmpty()) {
-    Text(
-      text = stringResource(R.string.play_and_earn_history_section_empty),
-      style = AGTypography.DescriptionGames,
-      color = Palette.GreyLight,
-    )
-    return
-  }
+private fun HistoryCard(rows: List<PaEHistoryRow>, now: Instant) {
   Column(
     modifier = Modifier
       .fillMaxWidth()
@@ -238,23 +226,39 @@ private fun <T> HistorySection(
       .background(Palette.GreyDark)
       .padding(horizontal = 16.dp, vertical = 4.dp)
   ) {
-    rows.forEachIndexed { index, item ->
+    if (rows.isEmpty()) {
+      Text(
+        text = stringResource(R.string.play_and_earn_history_section_empty),
+        style = AGTypography.DescriptionGames,
+        color = Palette.GreyLight,
+        modifier = Modifier.padding(vertical = 12.dp),
+      )
+    }
+    rows.forEachIndexed { index, row ->
       if (index > 0) Divider(color = Palette.Grey)
-      row(item)
+      when (row) {
+        is PaEEarned -> EarnedRow(row, now)
+        is PaERedeemed -> RedeemedRow(row, now)
+      }
     }
   }
-  if (hasMore) {
-    Text(
-      text = pluralStringResource(
-        R.plurals.play_and_earn_history_latest,
-        PAE_HISTORY_LIMIT,
-        PAE_HISTORY_LIMIT
-      ),
-      style = AGTypography.DescriptionGames,
-      color = Palette.GreyLight,
-    )
-  }
 }
+
+@Composable
+private fun Footer(text: Int) {
+  Text(
+    text = stringResource(text),
+    style = AGTypography.DescriptionGames,
+    color = Palette.GreyLight,
+  )
+}
+
+private val PaEHistoryFilter.title: Int
+  get() = when (this) {
+    PaEHistoryFilter.ALL -> R.string.play_and_earn_history_filter_all
+    PaEHistoryFilter.EARNED -> R.string.play_and_earn_history_earned_title
+    PaEHistoryFilter.REDEEMED -> R.string.play_and_earn_history_redeemed_title
+  }
 
 @Composable
 private fun EarnedRow(earned: PaEEarned, now: Instant) {
@@ -400,6 +404,7 @@ private fun PaEHistoryLoadedPreview() {
           )
         ),
         onRetry = {},
+        onFilter = {},
       )
     }
   }

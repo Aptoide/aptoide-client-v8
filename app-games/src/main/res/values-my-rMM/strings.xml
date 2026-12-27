@@ -596,10 +596,9 @@
   <plurals name="play_and_earn_history_redeemed_units">
     <item quantity="other">−%1$d ယူနစ်</item>
   </plurals>
-  <plurals name="play_and_earn_history_latest">
-    <item quantity="other">နောက်ဆုံး %1$d ခုကို ပြသနေသည်။</item>
-  </plurals>
   <string name="play_and_earn_history_section_empty">မရှိသေးပါ။</string>
+  <string name="play_and_earn_history_filter_all">အားလုံး</string>
+  <string name="play_and_earn_history_older_not_shown">ပိုဟောင်းသော လုပ်ဆောင်ချက်များကို မပြပါ။</string>
   <string name="play_and_earn_history_empty">မရှိသေးပါ။ သင့်မစ်ရှင်များနှင့် လဲလှယ်မှုများ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
   <string name="play_and_earn_history_codes_by_email">ကုဒ်များကို အီးမေးလ်ဖြင့် ပို့ပါသည်။</string>
   <string name="play_and_earn_history_not_available">မှတ်တမ်းကို ယခု မရရှိနိုင်ပါ။</string>
