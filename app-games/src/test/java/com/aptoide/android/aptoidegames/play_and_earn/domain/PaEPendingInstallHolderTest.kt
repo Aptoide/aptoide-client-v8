@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
 
 internal class PaEPendingInstallHolderTest {
 
@@ -32,6 +33,23 @@ internal class PaEPendingInstallHolderTest {
 
     m Then "it is the pending install"
     assertEquals(PendingInstall("com.game.one", "Game One"), holder.pending.value)
+  }
+
+  // AND-1035: the sign-in prompt can say what the game pays.
+  @Test
+  fun `Request stores what the game pays, when it is known`() = scenario {
+    m Given "a fresh holder"
+    val holder = PaEPendingInstallHolder()
+
+    m When "an install is requested with the game's amount"
+    holder.request(
+      packageName = "com.game.one",
+      appName = "Game One",
+      rewardAmount = BigDecimal("3.50"),
+    )
+
+    m Then "the pending install carries it"
+    assertEquals(BigDecimal("3.50"), holder.pending.value?.rewardAmount)
   }
 
   @Test

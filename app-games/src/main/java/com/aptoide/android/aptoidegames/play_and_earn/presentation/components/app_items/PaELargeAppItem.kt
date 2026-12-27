@@ -114,6 +114,7 @@ fun PaELargeAppItem(
           navigate = navigate,
           onNavigateToAppView = onClick,
           position = position,
+          rewardAmount = rewardAmount,
         )
       }
     }

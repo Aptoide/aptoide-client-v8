@@ -418,8 +418,10 @@
   <string name="play_and_earn_bonus_not_available">Phần thưởng hiện không khả dụng. Thử lại sau.</string>
   <string name="play_and_earn_bonus_failed">Không thể nhận phần thưởng. Kiểm tra kết nối của bạn.</string>
   <string name="play_and_earn_level_up_rewards_title">Nâng cấp phần thưởng của bạn!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Đăng nhập để kiếm %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Đăng nhập để mở khóa quyền truy cập vào những phần thưởng tuyệt vời trong khi bạn chơi!</string>
   <string name="play_and_earn_install_sign_in_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Đăng nhập để kiếm tới %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Để kiếm phần thưởng với %1$s, đăng nhập bằng tài khoản Google của bạn.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Để kiếm phần thưởng với trò chơi này, đăng nhập bằng tài khoản Google của bạn.</string>
   <string name="play_and_earn_rewards_paused_title">Phần thưởng tạm dừng</string>
@@ -610,6 +612,7 @@
   <string name="play_and_earn_missions_empty_title">Hiện chưa có nhiệm vụ</string>
   <string name="play_and_earn_missions_empty_body">Hãy quay lại sau.</string>
   <string name="play_and_earn_chip_earn">Kiếm</string>
+  <string name="play_and_earn_chip_earn_amount">Kiếm %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d ĐƠN VỊ</item>
   </plurals>

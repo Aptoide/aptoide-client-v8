@@ -264,6 +264,22 @@ internal val homeSeasonal = Experiment(
 )
 
 /**
+ * What a guest reads in Play & Earn (AND-1035): today's "Earn" and sign-in titles (`units`),
+ * against the same naming an amount of money (`money`). A signed-in user is never in its slots.
+ * Its arm is a user property as well, see [tellArm].
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val paeMoneyFirst = Experiment(
+  key = "pae_money_first",
+  arms = listOf("units", PAE_MONEY_ARM),
+  control = "units",
+)
+
+/** The arm of [paeMoneyFirst] that names the amount. */
+internal const val PAE_MONEY_ARM = "money"
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -286,6 +302,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   searchCategory,
   homeTrending,
   homeSeasonal,
+  paeMoneyFirst,
 )
 
 /**

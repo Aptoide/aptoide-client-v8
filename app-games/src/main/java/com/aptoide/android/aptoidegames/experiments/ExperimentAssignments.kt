@@ -2,6 +2,7 @@ package com.aptoide.android.aptoidegames.experiments
 
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.analytics.FirebaseAnalyticsSender
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -42,6 +43,10 @@ import javax.inject.Singleton
  * arm on a device whatever the config says. Such a build does not ask the config: the
  * experiments it names show the arm named, as an enrolled user sees it, and the others the
  * control. CI and the releases are told nothing.
+ *
+ * [tellArm] hears the arm of each enrolled user when it is decided, and null when the test ended
+ * and the arm is forgotten. It hears nothing when the kept arm is left alone, nor in a build that
+ * does not ask the config.
  */
 @Singleton
 internal class ExperimentAssignments(
@@ -49,15 +54,22 @@ internal class ExperimentAssignments(
   private val pins: ExperimentPins,
   private val forced: Map<Experiment, String>?,
   private val runs: Boolean,
+  private val tellArm: (Experiment, String?) -> Unit = { _, _ -> },
 ) {
 
   @Inject
-  constructor(featureFlags: FeatureFlags, pins: StoredExperimentPins) :
+  constructor(
+    featureFlags: FeatureFlags,
+    pins: StoredExperimentPins,
+    // Firebase alone: the BI's other stream may not be launched yet when the arms are decided
+    firebase: FirebaseAnalyticsSender,
+  ) :
     this(
       featureFlags = featureFlags,
       pins = pins,
       forced = forcedExperiments(BuildConfig.EXPERIMENTS, declaredExperiments),
-      runs = EXPERIMENTS_RUN
+      runs = EXPERIMENTS_RUN,
+      tellArm = firebase::tellArm
     )
 
   private val decided = ConcurrentHashMap<String, Assignment>()
@@ -113,6 +125,7 @@ internal class ExperimentAssignments(
         val kept = kept(experiment)?.takeIf { it in experiment.arms }
         if (kept == null) keep(experiment, value)
         Assignment(experiment, arm = kept ?: value, enrolled = true)
+          .also { tellArm(experiment, it.arm) }
       }
     }
   }
@@ -129,6 +142,7 @@ internal class ExperimentAssignments(
 
   private suspend fun forget(experiment: Experiment) {
     quietly { pins.clear(experiment) }
+    tellArm(experiment, null)
   }
 
   private suspend fun <T> quietly(block: suspend () -> T): T? = try {

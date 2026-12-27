@@ -19,6 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import java.math.BigDecimal
 import javax.inject.Inject
 
 /**
@@ -63,18 +64,23 @@ class PaEInstallLoginGate internal constructor(
 fun rememberPaEInstallLoginGate(
   app: App,
   navigate: ((String) -> Unit)?,
+  rewardAmount: BigDecimal? = null,
 ): PaEInstallLoginGate = runPreviewable(
   preview = { PaEInstallLoginGate.None },
   real = {
     val vm = hiltViewModel<PaEInstallLoginGateViewModel>()
     val isSignedIn by vm.isSignedIn.collectAsState()
 
-    remember(isSignedIn, navigate, app.packageName, app.name) {
+    remember(isSignedIn, navigate, app.packageName, app.name, rewardAmount) {
       PaEInstallLoginGate(
         isSignedIn = isSignedIn,
         requestLogin = navigate?.let { nav ->
           {
-            vm.pendingInstallHolder.request(packageName = app.packageName, appName = app.name)
+            vm.pendingInstallHolder.request(
+              packageName = app.packageName,
+              appName = app.name,
+              rewardAmount = rewardAmount,
+            )
             nav(playAndEarnInstallSignInRoute)
           }
         },

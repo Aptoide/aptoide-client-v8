@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">Bonus ei ole juuri nyt saatavilla. Yritä myöhemmin uudelleen.</string>
   <string name="play_and_earn_bonus_failed">Bonuksen kerääminen epäonnistui. Tarkista yhteytesi.</string>
   <string name="play_and_earn_level_up_rewards_title">Nosta palkkiosi tasoa!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Kirjaudu sisään ja ansaitse %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Kirjaudu sisään ja avaa pääsy uskomattomiin palkintoihin pelatessasi!</string>
   <string name="play_and_earn_install_sign_in_title">Kirjaudu sisään ja ala ansaita</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Kirjaudu sisään ja ansaitse jopa %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Ansaitaksesi palkkioita pelillä %1$s, kirjaudu sisään Google-tililläsi.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Ansaitaksesi palkkioita tällä pelillä, kirjaudu sisään Google-tililläsi.</string>
   <string name="play_and_earn_rewards_paused_title">Palkkiot keskeytetty</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Ei tehtäviä juuri nyt</string>
   <string name="play_and_earn_missions_empty_body">Palaa pian.</string>
   <string name="play_and_earn_chip_earn">Ansaitse</string>
+  <string name="play_and_earn_chip_earn_amount">Ansaitse %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d YKSIKKÖ</item>
     <item quantity="other">+ %1$d YKSIKKÖÄ</item>

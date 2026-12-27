@@ -12,11 +12,14 @@ import com.aptoide.android.aptoidegames.play_and_earn.presentation.blocked.PaEBl
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEBalance
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEUnitsPerMoney
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.PaEValue
+import com.aptoide.android.aptoidegames.play_and_earn.presentation.units.rewardAmount
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import java.math.BigDecimal
 import java.time.Instant
 
@@ -337,24 +340,42 @@ internal class PaEHubStateTest {
     assertEquals(PaEHubCard.Guest(PaEValue.Units(50L), null), card)
   }
 
-  // João, 2026-12-21: the chip shows no money (legal); the hub keeps its dollar amounts.
+  // João, 2026-12-21: a balance is never in money on the chip (legal). AND-1035: what a guest
+  // could earn is no balance, and the money arm says it.
   @Test
-  fun `The chip shows units, or Earn for a guest, and nothing while not known`() = scenario {
-    m Given "a signed-in user, a guest, and a balance loading or failed"
-    val balances = listOf(
-      PaEBalance.Loaded(310L),
-      PaEBalance.Guest,
-      PaEBalance.Loading,
-      PaEBalance.Failed,
-      PaEBalance.Refused(PaERefusalCode.VPN_NOT_ALLOWED),
-    )
+  fun `The guest chip says Earn, and the amount too in the money arm`() = scenario {
+    m Given "a guest, a reward the config sets to 7.50 dollars, and one it does not set"
+    val guest = PaEBalance.Guest
 
-    m When "the chip is made for each"
-    val chips = balances.map(::paEChip)
+    m When "the chip is made in each arm"
+    val units = paEChip(guest, arm = "units", reward = rewardAmount(null))
+    val money = paEChip(guest, arm = "money", reward = rewardAmount(null))
+    val moneyConfigured = paEChip(guest, arm = "money", reward = rewardAmount(BigDecimal("7.50")))
 
-    m Then "310 units, Earn, and no chip while not known"
-    assertEquals(listOf(PaEChip.Balance(310L), PaEChip.Guest, null, null, null), chips)
+    m Then "it is Earn alone in the units arm, and Earn with the reward's amount in the money arm"
+    assertEquals(PaEChip.Guest(amount = null), units)
+    assertEquals(PaEChip.Guest(amount = "$5"), money)
+    assertEquals(PaEChip.Guest(amount = "$7.50"), moneyConfigured)
   }
+
+  @ParameterizedTest
+  @ValueSource(strings = ["units", "money"])
+  fun `The signed-in chip shows units in both arms, and nothing while not known`(arm: String) =
+    scenario {
+      m Given "a signed-in user's balance, and one loading, failed or refused"
+      val balances = listOf(
+        PaEBalance.Loaded(310L),
+        PaEBalance.Loading,
+        PaEBalance.Failed,
+        PaEBalance.Refused(PaERefusalCode.VPN_NOT_ALLOWED),
+      )
+
+      m When "the chip is made for each"
+      val chips = balances.map { paEChip(it, arm = arm, reward = BigDecimal("5.00")) }
+
+      m Then "310 units, and no chip while not known"
+      assertEquals(listOf(PaEChip.Balance(310L), null, null, null), chips)
+    }
 
   // AND-1024: the blocked balance cards are told; the others are not blocked views.
   @Test

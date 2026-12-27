@@ -84,6 +84,23 @@ internal class ExperimentTest {
   }
 
   @Test
+  fun `What a guest reads in Play and Earn is tested with units as control`() = scenario {
+    m Given "the experiments the build declares"
+    val declared = declaredExperiments
+
+    m When "the one on money for guests is looked for"
+    val experiment = declared.single { it.key == "pae_money_first" }
+
+    m Then "it shows today's texts as control, or the money, from its own config key"
+    assertEquals(listOf("units", "money"), experiment.arms)
+    assertEquals("units", experiment.control)
+    assertEquals("exp_pae_money_first", experiment.configKey)
+
+    m And "Firebase takes that key as the name of a user property"
+    assertTrue(experiment.configKey.length <= 24)
+  }
+
+  @Test
   fun `A build told nothing forces no arm`() = scenario {
     m Given "a build that was not told which arms to show"
 

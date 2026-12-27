@@ -3,6 +3,7 @@ package com.aptoide.android.aptoidegames.play_and_earn.domain
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.math.BigDecimal
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,13 +21,19 @@ class PaEPendingInstallHolder @Inject constructor() {
   data class PendingInstall(
     val packageName: String,
     val appName: String,
+    /** What the game pays at most, in dollars; null when not known (AND-1035). */
+    val rewardAmount: BigDecimal? = null,
   )
 
   private val _pending = MutableStateFlow<PendingInstall?>(null)
   val pending: StateFlow<PendingInstall?> = _pending.asStateFlow()
 
-  fun request(packageName: String, appName: String) {
-    _pending.value = PendingInstall(packageName = packageName, appName = appName)
+  fun request(packageName: String, appName: String, rewardAmount: BigDecimal? = null) {
+    _pending.value = PendingInstall(
+      packageName = packageName,
+      appName = appName,
+      rewardAmount = rewardAmount,
+    )
   }
 
   /** Clears and returns true if [packageName] is the pending install; false otherwise. */

@@ -103,6 +103,7 @@ fun PaEDefaultAppItem(
         navigate = navigate,
         onNavigateToAppView = onClick,
         position = position,
+        rewardAmount = rewardAmount,
       )
     }
   }

@@ -418,8 +418,10 @@
   <string name="play_and_earn_bonus_not_available">지금은 보너스를 받을 수 없습니다. 나중에 다시 시도하세요.</string>
   <string name="play_and_earn_bonus_failed">보너스를 받을 수 없습니다. 연결을 확인하세요.</string>
   <string name="play_and_earn_level_up_rewards_title">보상을 업그레이드하세요!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">로그인하고 %1$s 받으세요</string>
   <string name="play_and_earn_login_unlock_access_body">로그인하여 놀라운 상품을 획득하세요!</string>
   <string name="play_and_earn_install_sign_in_title">로그인하고 보상을 받으세요</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">로그인하고 최대 %1$s 받으세요</string>
   <string name="play_and_earn_install_sign_in_body">%1$s에서 보상을 받으려면 Google 계정으로 로그인하세요.</string>
   <string name="play_and_earn_install_sign_in_body_generic">이 게임에서 보상을 받으려면 Google 계정으로 로그인하세요.</string>
   <string name="play_and_earn_rewards_paused_title">보상 일시 중지됨</string>
@@ -610,6 +612,7 @@
   <string name="play_and_earn_missions_empty_title">현재 미션이 없습니다</string>
   <string name="play_and_earn_missions_empty_body">나중에 다시 확인하세요.</string>
   <string name="play_and_earn_chip_earn">받기</string>
+  <string name="play_and_earn_chip_earn_amount">%1$s 받기</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="other">+ %1$d 유닛</item>
   </plurals>

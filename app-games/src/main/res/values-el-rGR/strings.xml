@@ -433,8 +433,10 @@
   <string name="play_and_earn_bonus_not_available">Το μπόνους δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
   <string name="play_and_earn_bonus_failed">Δεν ήταν δυνατή η συλλογή του μπόνους. Ελέγξτε τη σύνδεσή σας.</string>
   <string name="play_and_earn_level_up_rewards_title">Ανεβάστε το επίπεδο των ανταμοιβών σας!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Συνδεθείτε για να κερδίσετε %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Συνδεθείτε για να ξεκλειδώσετε την πρόσβαση σε απίστευτα δώρα ενώ παίζετε!</string>
   <string name="play_and_earn_install_sign_in_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Συνδεθείτε για να κερδίσετε έως %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Για να κερδίσετε ανταμοιβές με το %1$s, συνδεθείτε με τον λογαριασμό Google σας.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Για να κερδίσετε ανταμοιβές με αυτό το παιχνίδι, συνδεθείτε με τον λογαριασμό Google σας.</string>
   <string name="play_and_earn_rewards_paused_title">Οι ανταμοιβές είναι σε παύση</string>
@@ -633,6 +635,7 @@
   <string name="play_and_earn_missions_empty_title">Δεν υπάρχουν αποστολές αυτή τη στιγμή</string>
   <string name="play_and_earn_missions_empty_body">Ελέγξτε ξανά σύντομα.</string>
   <string name="play_and_earn_chip_earn">Κερδίστε</string>
+  <string name="play_and_earn_chip_earn_amount">Κερδίστε %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d ΜΟΝΑΔΑ</item>
     <item quantity="other">+ %1$d ΜΟΝΑΔΕΣ</item>

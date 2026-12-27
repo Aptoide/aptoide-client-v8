@@ -448,8 +448,10 @@
   <string name="play_and_earn_bonus_not_available">Bonusul nu este disponibil acum. Încearcă din nou mai târziu.</string>
   <string name="play_and_earn_bonus_failed">Bonusul nu a putut fi colectat. Verifică-ți conexiunea.</string>
   <string name="play_and_earn_level_up_rewards_title">Creșteți-vă recompensele!</string>
+  <string name="play_and_earn_sign_in_earn_amount_title">Conectează-te pentru a câștiga %1$s</string>
   <string name="play_and_earn_login_unlock_access_body">Conectează-te pentru a debloca accesul la premii incredibile în timp ce joci!</string>
   <string name="play_and_earn_install_sign_in_title">Conectează-te pentru a începe să câștigi</string>
+  <string name="play_and_earn_install_sign_in_earn_up_to_title">Conectează-te pentru a câștiga până la %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Pentru a câștiga recompense cu %1$s, conectează-te cu contul tău Google.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Pentru a câștiga recompense cu acest joc, conectează-te cu contul tău Google.</string>
   <string name="play_and_earn_rewards_paused_title">Recompense întrerupte</string>
@@ -656,6 +658,7 @@
   <string name="play_and_earn_missions_empty_title">Nicio misiune momentan</string>
   <string name="play_and_earn_missions_empty_body">Revino curând.</string>
   <string name="play_and_earn_chip_earn">Câștigă</string>
+  <string name="play_and_earn_chip_earn_amount">Câștigă %1$s</string>
   <plurals name="play_and_earn_plus_units">
     <item quantity="one">+ %1$d UNITATE</item>
     <item quantity="few">+ %1$d UNITĂȚI</item>

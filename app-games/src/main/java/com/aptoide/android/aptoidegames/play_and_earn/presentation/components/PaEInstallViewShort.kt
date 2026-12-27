@@ -29,6 +29,7 @@ import com.aptoide.android.aptoidegames.installer.presentation.installViewStates
 import com.aptoide.android.aptoidegames.installer.presentation.toInstallViewState
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaEInstallClickEntry
 import com.aptoide.android.aptoidegames.theme.AptoideTheme
+import java.math.BigDecimal
 
 @PreviewDark
 @Composable
@@ -64,6 +65,7 @@ fun PaEInstallViewShort(
   navigate: ((String) -> Unit)? = null,
   onNavigateToAppView: (() -> Unit)? = null,
   position: Int? = null,
+  rewardAmount: BigDecimal? = null,
 ) {
   val normalApp = app.asNormalApp()
   val mmpInstallClick = rememberPaEMmpInstallClick(
@@ -80,7 +82,11 @@ fun PaEInstallViewShort(
 
   // A Play & Earn game is only downloaded by a signed-in user (AND-876): logged-out taps go to
   // sign-in first and the install resumes on return.
-  val installLoginGate = rememberPaEInstallLoginGate(app = normalApp, navigate = navigate)
+  val installLoginGate = rememberPaEInstallLoginGate(
+    app = normalApp,
+    navigate = navigate,
+    rewardAmount = rewardAmount,
+  )
   ResumePendingPaEInstall(app = normalApp, uiState = installViewState.uiState)
 
   PaEInstallViewShortContent(
