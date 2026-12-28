@@ -571,6 +571,7 @@
   <string name="play_and_earn_hub_redeem_at_button">%1$s တွင် လဲယူပါ</string>
   <string name="play_and_earn_hub_balance_failed">လက်ကျန်ငွေ မရနိုင်ပါ</string>
   <string name="play_and_earn_hub_sign_in_get_title">အကောင့်ဝင်ပြီး %1$s ရယူပါ</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">အကောင့်ဝင်ပြီး ကြိုဆိုရေး ဘောနပ်စ် %1$s ရယူပါ</string>
   <string name="play_and_earn_hub_sign_in_start_title">ရယူခြင်း စတင်ရန် အကောင့်ဝင်ပါ</string>
   <string name="play_and_earn_hub_sign_in_body">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။ %1$d ယူနစ် = %2$s။</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">ဂိမ်းကစားပါ၊ ယူနစ်များ ရယူပြီး Robux သို့မဟုတ် Free Fire ကုဒ်များနှင့် လဲလှယ်ပါ။</string>

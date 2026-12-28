@@ -633,6 +633,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Обмін від %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Баланс недоступний</string>
   <string name="play_and_earn_hub_sign_in_get_title">Увійдіть і отримайте %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Увійдіть і отримайте вітальний бонус %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Увійдіть, щоб почати заробляти</string>
   <string name="play_and_earn_hub_sign_in_body">Грайте, заробляйте одиниці й обмінюйте їх на коди Robux або Free Fire. %1$d одиниць = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Грайте, заробляйте одиниці й обмінюйте їх на коди Robux або Free Fire.</string>

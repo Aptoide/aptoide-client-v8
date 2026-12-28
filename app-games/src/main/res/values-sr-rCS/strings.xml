@@ -611,6 +611,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Iskoristi od %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Stanje nije dostupno</string>
   <string name="play_and_earn_hub_sign_in_get_title">Prijavite se i dobijte %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Prijavite se i dobijte bonus dobrodošlice od %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Prijavite se da biste počeli da zarađujete</string>
   <string name="play_and_earn_hub_sign_in_body">Igrajte igre, zarađujte jedinice i zamenite ih za Robux ili Free Fire kodove. %1$d jedinica = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Igrajte igre, zarađujte jedinice i zamenite ih za Robux ili Free Fire kodove.</string>

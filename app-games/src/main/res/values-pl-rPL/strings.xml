@@ -633,6 +633,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Zrealizuj od %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Saldo niedostępne</string>
   <string name="play_and_earn_hub_sign_in_get_title">Zaloguj się i zdobądź %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Zaloguj się i zdobądź bonus powitalny %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Zaloguj się, aby zacząć zarabiać</string>
   <string name="play_and_earn_hub_sign_in_body">Graj, zdobywaj jednostki i wymieniaj je na kody Robux lub Free Fire. %1$d jednostek = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Graj, zdobywaj jednostki i wymieniaj je na kody Robux lub Free Fire.</string>

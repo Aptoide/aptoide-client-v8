@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Εξαργύρωση από %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Το υπόλοιπο δεν είναι διαθέσιμο</string>
   <string name="play_and_earn_hub_sign_in_get_title">Συνδεθείτε και κερδίστε %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Συνδεθείτε και κερδίστε μπόνους καλωσορίσματος %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Συνδεθείτε για να αρχίσετε να κερδίζετε</string>
   <string name="play_and_earn_hub_sign_in_body">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire. %1$d μονάδες = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Παίξτε παιχνίδια, κερδίστε μονάδες και ανταλλάξτε τες με κωδικούς Robux ή Free Fire.</string>

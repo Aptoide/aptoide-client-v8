@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Inwisselen vanaf %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Saldo niet beschikbaar</string>
   <string name="play_and_earn_hub_sign_in_get_title">Log in en krijg %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Log in en krijg een welkomstbonus van %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Log in om te beginnen met verdienen</string>
   <string name="play_and_earn_hub_sign_in_body">Speel games, verdien eenheden en wissel ze in voor Robux- of Free Fire-codes. %1$d eenheden = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Speel games, verdien eenheden en wissel ze in voor Robux- of Free Fire-codes.</string>

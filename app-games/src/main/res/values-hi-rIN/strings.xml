@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">%1$s पर रिडीम करें</string>
   <string name="play_and_earn_hub_balance_failed">बैलेंस उपलब्ध नहीं है</string>
   <string name="play_and_earn_hub_sign_in_get_title">साइन इन करें और %1$s पाएं</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">साइन इन करें और %1$s का वेलकम बोनस पाएं</string>
   <string name="play_and_earn_hub_sign_in_start_title">कमाई शुरू करने के लिए साइन इन करें</string>
   <string name="play_and_earn_hub_sign_in_body">गेम खेलें, यूनिट्स कमाएं और उन्हें Robux या Free Fire कोड से बदलें. %1$d यूनिट्स = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">गेम खेलें, यूनिट्स कमाएं और उन्हें Robux या Free Fire कोड से बदलें.</string>

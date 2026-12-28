@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">دریافت در %1$s</string>
   <string name="play_and_earn_hub_balance_failed">موجودی در دسترس نیست</string>
   <string name="play_and_earn_hub_sign_in_get_title">وارد شوید و %1$s بگیرید</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">وارد شوید و %1$s پاداش خوش‌آمدگویی بگیرید</string>
   <string name="play_and_earn_hub_sign_in_start_title">برای شروع کسب درآمد وارد شوید</string>
   <string name="play_and_earn_hub_sign_in_body">بازی کنید، واحد جمع کنید و آن‌ها را با کدهای Robux یا Free Fire عوض کنید. %1$d واحد = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">بازی کنید، واحد جمع کنید و آن‌ها را با کدهای Robux یا Free Fire عوض کنید.</string>

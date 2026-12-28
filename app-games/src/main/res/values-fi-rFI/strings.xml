@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Lunastus: %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Saldo ei saatavilla</string>
   <string name="play_and_earn_hub_sign_in_get_title">Kirjaudu sisään ja saat %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Kirjaudu sisään ja saat %1$s tervetuliaisbonuksen</string>
   <string name="play_and_earn_hub_sign_in_start_title">Kirjaudu sisään ja ala ansaita</string>
   <string name="play_and_earn_hub_sign_in_body">Pelaa pelejä, ansaitse yksikköjä ja vaihda ne Robux- tai Free Fire -koodeihin. %1$d yksikköä = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Pelaa pelejä, ansaitse yksikköjä ja vaihda ne Robux- tai Free Fire -koodeihin.</string>

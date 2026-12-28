@@ -235,9 +235,14 @@ private fun PaESignInCardView(
 ) {
   PaEHubCardFrame(modifier) {
     Text(
-      text = card.bonus
-        ?.let { stringResource(R.string.play_and_earn_hub_sign_in_get_title, it.text()) }
-        ?: stringResource(R.string.play_and_earn_hub_sign_in_start_title),
+      text = when (val bonus = card.bonus) {
+        // Named as the bonus: the guest's chip may promise a full reward, a larger amount.
+        is PaEValue.Money ->
+          stringResource(R.string.play_and_earn_hub_sign_in_welcome_bonus_title, bonus.text())
+        is PaEValue.Units ->
+          stringResource(R.string.play_and_earn_hub_sign_in_get_title, bonus.text())
+        null -> stringResource(R.string.play_and_earn_hub_sign_in_start_title)
+      },
       style = AGTypography.Title,
       color = Palette.White,
     )

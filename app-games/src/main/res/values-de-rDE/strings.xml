@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Ab %1$s einlösen</string>
   <string name="play_and_earn_hub_balance_failed">Guthaben nicht verfügbar</string>
   <string name="play_and_earn_hub_sign_in_get_title">Melde dich an und erhalte %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Melde dich an und erhalte %1$s Willkommensbonus</string>
   <string name="play_and_earn_hub_sign_in_start_title">Melde dich an, um Belohnungen zu verdienen</string>
   <string name="play_and_earn_hub_sign_in_body">Spiele, verdiene Einheiten und tausche sie gegen Robux- oder Free-Fire-Codes ein. %1$d Einheiten = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Spiele, verdiene Einheiten und tausche sie gegen Robux- oder Free-Fire-Codes ein.</string>

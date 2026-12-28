@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">%1$s で交換</string>
   <string name="play_and_earn_hub_balance_failed">残高を表示できません</string>
   <string name="play_and_earn_hub_sign_in_get_title">ログインして %1$s を獲得</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">ログインして %1$s のウェルカムボーナスを獲得</string>
   <string name="play_and_earn_hub_sign_in_start_title">ログインして報酬を獲得しよう</string>
   <string name="play_and_earn_hub_sign_in_body">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。%1$d ユニット = %2$s。</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">ゲームをプレイしてユニットを獲得し、Robux または Free Fire のコードと交換しましょう。</string>

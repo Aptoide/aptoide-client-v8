@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">แลกได้เมื่อครบ %1$s</string>
   <string name="play_and_earn_hub_balance_failed">ไม่สามารถแสดงยอดคงเหลือ</string>
   <string name="play_and_earn_hub_sign_in_get_title">เข้าสู่ระบบและรับ %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">เข้าสู่ระบบและรับโบนัสต้อนรับ %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">เข้าสู่ระบบเพื่อเริ่มรับรางวัล</string>
   <string name="play_and_earn_hub_sign_in_body">เล่นเกม สะสมหน่วย แล้วแลกเป็นโค้ด Robux หรือ Free Fire %1$d หน่วย = %2$s</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">เล่นเกม สะสมหน่วย แล้วแลกเป็นโค้ด Robux หรือ Free Fire</string>
