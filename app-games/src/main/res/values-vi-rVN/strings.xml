@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Đổi khi đạt %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Không thể hiển thị số dư</string>
   <string name="play_and_earn_hub_sign_in_get_title">Đăng nhập và nhận %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Đăng nhập và nhận thưởng chào mừng %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Đăng nhập để bắt đầu kiếm phần thưởng</string>
   <string name="play_and_earn_hub_sign_in_body">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire. %1$d đơn vị = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Chơi trò chơi, kiếm đơn vị và đổi lấy mã Robux hoặc Free Fire.</string>

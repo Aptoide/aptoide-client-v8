@@ -594,6 +594,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Riscatta a %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Saldo non disponibile</string>
   <string name="play_and_earn_hub_sign_in_get_title">Accedi e ottieni %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Accedi e ottieni un bonus di benvenuto di %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Accedi per iniziare a guadagnare</string>
   <string name="play_and_earn_hub_sign_in_body">Gioca, guadagna unità e scambiale con codici Robux o Free Fire. %1$d unità = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Gioca, guadagna unità e scambiale con codici Robux o Free Fire.</string>

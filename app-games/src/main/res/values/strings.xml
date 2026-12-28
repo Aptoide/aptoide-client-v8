@@ -675,6 +675,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Redeem at %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Balance not available</string>
   <string name="play_and_earn_hub_sign_in_get_title">Sign in and get %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Sign in and get a %1$s welcome bonus</string>
   <string name="play_and_earn_hub_sign_in_start_title">Sign in to start earning</string>
   <string name="play_and_earn_hub_sign_in_body">Play games, earn units, and swap them for Robux or Free Fire codes. %1$d units = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Play games, earn units, and swap them for Robux or Free Fire codes.</string>

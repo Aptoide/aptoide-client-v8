@@ -675,6 +675,7 @@
   <string name="play_and_earn_hub_redeem_at_button">الاستبدال عند %1$s</string>
   <string name="play_and_earn_hub_balance_failed">الرصيد غير متاح</string>
   <string name="play_and_earn_hub_sign_in_get_title">سجّل الدخول واحصل على %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">سجّل الدخول واحصل على مكافأة ترحيب بقيمة %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">سجّل الدخول لتبدأ في الربح</string>
   <string name="play_and_earn_hub_sign_in_body">العب واربح وحدات واستبدلها برموز Robux أو Free Fire. %1$d وحدة = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">العب واربح وحدات واستبدلها برموز Robux أو Free Fire.</string>

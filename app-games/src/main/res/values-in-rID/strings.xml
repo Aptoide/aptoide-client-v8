@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Tukar saat %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Saldo tidak tersedia</string>
   <string name="play_and_earn_hub_sign_in_get_title">Masuk dan dapatkan %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Masuk dan dapatkan bonus sambutan %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Masuk untuk mulai mendapatkan hadiah</string>
   <string name="play_and_earn_hub_sign_in_body">Mainkan game, kumpulkan unit, dan tukarkan dengan kode Robux atau Free Fire. %1$d unit = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Mainkan game, kumpulkan unit, dan tukarkan dengan kode Robux atau Free Fire.</string>

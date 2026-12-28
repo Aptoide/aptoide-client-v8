@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Beváltás ennyitől: %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Az egyenleg nem érhető el</string>
   <string name="play_and_earn_hub_sign_in_get_title">Jelentkezz be, és szerezz %1$s jutalmat</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Jelentkezz be, és szerezz %1$s üdvözlő bónuszt</string>
   <string name="play_and_earn_hub_sign_in_start_title">Jelentkezz be, hogy jutalmakat szerezz</string>
   <string name="play_and_earn_hub_sign_in_body">Játssz, gyűjts egységeket, és váltsd be őket Robux- vagy Free Fire-kódokra. %1$d egység = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Játssz, gyűjts egységeket, és váltsd be őket Robux- vagy Free Fire-kódokra.</string>

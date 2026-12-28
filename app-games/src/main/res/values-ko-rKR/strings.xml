@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">%1$s부터 사용 가능</string>
   <string name="play_and_earn_hub_balance_failed">잔액을 확인할 수 없음</string>
   <string name="play_and_earn_hub_sign_in_get_title">로그인하고 %1$s 받기</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">로그인하고 %1$s 환영 보너스 받기</string>
   <string name="play_and_earn_hub_sign_in_start_title">로그인하고 보상을 받으세요</string>
   <string name="play_and_earn_hub_sign_in_body">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요. %1$d 유닛 = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">게임을 플레이하고 유닛을 모아 Robux 또는 Free Fire 코드로 교환하세요.</string>

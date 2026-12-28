@@ -591,6 +591,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Kullanım: %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Bakiye kullanılamıyor</string>
   <string name="play_and_earn_hub_sign_in_get_title">Giriş yapın ve %1$s kazanın</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Giriş yapın ve %1$s hoş geldin bonusu kazanın</string>
   <string name="play_and_earn_hub_sign_in_start_title">Kazanmaya başlamak için giriş yapın</string>
   <string name="play_and_earn_hub_sign_in_body">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin. %1$d birim = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Oyun oynayın, birim kazanın ve bunları Robux veya Free Fire kodlarıyla değiştirin.</string>

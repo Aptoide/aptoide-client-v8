@@ -570,6 +570,7 @@
   <string name="play_and_earn_hub_redeem_at_button">滿 %1$s 可兌換</string>
   <string name="play_and_earn_hub_balance_failed">無法取得餘額</string>
   <string name="play_and_earn_hub_sign_in_get_title">登入即可獲得 %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">登入即可獲得 %1$s 歡迎獎勵</string>
   <string name="play_and_earn_hub_sign_in_start_title">登入即可開始賺取獎勵</string>
   <string name="play_and_earn_hub_sign_in_body">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。%1$d 單位 = %2$s。</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">玩遊戲、賺取單位，並兌換 Robux 或 Free Fire 代碼。</string>

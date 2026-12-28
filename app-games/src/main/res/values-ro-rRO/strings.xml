@@ -612,6 +612,7 @@
   <string name="play_and_earn_hub_redeem_at_button">Răscumpără la %1$s</string>
   <string name="play_and_earn_hub_balance_failed">Sold indisponibil</string>
   <string name="play_and_earn_hub_sign_in_get_title">Conectează-te și primește %1$s</string>
+  <string name="play_and_earn_hub_sign_in_welcome_bonus_title">Conectează-te și primește un bonus de bun venit de %1$s</string>
   <string name="play_and_earn_hub_sign_in_start_title">Conectează-te pentru a începe să câștigi</string>
   <string name="play_and_earn_hub_sign_in_body">Joacă, câștigă unități și schimbă-le pe coduri Robux sau Free Fire. %1$d unități = %2$s.</string>
   <string name="play_and_earn_hub_sign_in_body_no_rate">Joacă, câștigă unități și schimbă-le pe coduri Robux sau Free Fire.</string>
