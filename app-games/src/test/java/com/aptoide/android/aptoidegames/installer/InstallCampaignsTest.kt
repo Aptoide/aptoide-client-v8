@@ -14,6 +14,8 @@ import cm.aptoide.pt.test.gherkin.coScenario
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -26,6 +28,7 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import timber.log.Timber
 import java.io.IOException
 
 /**
@@ -161,6 +164,37 @@ internal class InstallCampaignsTest {
       m Then "nothing is reported"
       assertTrue(reports.made.isEmpty())
     }
+
+  @Test
+  fun `A read cut short is not taken for a failed one`() = coScenario { scope ->
+    m Given "a game named by an article, whose detail never answers"
+    val logged = mutableListOf<String>()
+    val tree = object : Timber.Tree() {
+      override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
+        logged += message
+      }
+    }
+    Timber.plant(tree)
+    try {
+      val reading = TestScope(StandardTestDispatcher(scope.testScheduler))
+      val details = Details { awaitCancellation() }
+      val reports = Reports()
+      val campaigns = installCampaigns(reading, details, reports)
+      campaigns.onInstallStarted(articleApp, utm, onAppView = false)
+      reading.advanceUntilIdle()
+
+      m When "the work is cancelled"
+      reading.cancel()
+      scope.advanceUntilIdle()
+
+      m Then "nothing is reported, and nothing is logged as a failure"
+      assertEquals(1, details.asked.size)
+      assertTrue(reports.made.isEmpty())
+      assertTrue(logged.isEmpty(), logged.toString())
+    } finally {
+      Timber.uproot(tree)
+    }
+  }
 
   @Test
   fun `An app with a campaign of its own reports to it, and its detail is not read`() =
