@@ -466,7 +466,7 @@
   <string name="play_and_earn_blocked_why_link">Por quê?</string>
   <string name="play_and_earn_hold_title">Suas recompensas estão suspensas</string>
   <string name="play_and_earn_hold_generic_body">Sua conta foi restringida pelas nossas verificações de segurança.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Mais de uma conta foi detectada neste celular. O Play &amp; Earn permite uma conta por celular.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Foram usadas contas demais neste celular.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Esta conta foi usada em celulares demais.</string>
   <string name="play_and_earn_hold_reason_country_changes">Esta conta foi usada a partir de vários países em pouco tempo.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Foi detectada uma conexão que oculta sua localização.</string>

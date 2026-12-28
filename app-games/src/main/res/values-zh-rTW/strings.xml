@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">為什麼？</string>
   <string name="play_and_earn_hold_title">您的獎勵已被暫扣</string>
   <string name="play_and_earn_hold_generic_body">您的帳戶因我們的安全檢查而受到限制。</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">此手機上偵測到多個帳戶。Play &amp; Earn 每支手機僅允許一個帳戶。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">此手機上使用過的帳戶過多。</string>
   <string name="play_and_earn_hold_reason_multiple_devices">此帳戶已在過多手機上使用。</string>
   <string name="play_and_earn_hold_reason_country_changes">此帳戶在短時間內從多個國家/地區使用。</string>
   <string name="play_and_earn_hold_reason_anonymous_network">偵測到隱藏您位置的連線。</string>

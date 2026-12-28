@@ -478,7 +478,7 @@
   <string name="play_and_earn_blocked_why_link">Zašto?</string>
   <string name="play_and_earn_hold_title">Vaše nagrade su zadržane</string>
   <string name="play_and_earn_hold_generic_body">Vaš nalog je ograničen našim bezbednosnim proverama.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Na ovom telefonu je otkriveno više od jednog naloga. Play &amp; Earn dozvoljava jedan nalog po telefonu.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Na ovom telefonu je korišćeno previše naloga.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Ovaj nalog je korišćen na previše telefona.</string>
   <string name="play_and_earn_hold_reason_country_changes">Ovaj nalog je korišćen iz više zemalja u kratkom periodu.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Otkrivena je veza koja skriva vašu lokaciju.</string>

@@ -523,7 +523,7 @@
   <string name="play_and_earn_blocked_why_link">لماذا؟</string>
   <string name="play_and_earn_hold_title">مكافآتك معلّقة</string>
   <string name="play_and_earn_hold_generic_body">تم تقييد حسابك بواسطة عمليات التحقق الأمني لدينا.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">تم رصد أكثر من حساب واحد على هذا الهاتف. يسمح Play &amp; Earn بحساب واحد لكل هاتف.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">تم استخدام عدد كبير جدًا من الحسابات على هذا الهاتف.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">تم استخدام هذا الحساب على عدد كبير جدًا من الهواتف.</string>
   <string name="play_and_earn_hold_reason_country_changes">تم استخدام هذا الحساب من عدة دول خلال فترة قصيرة.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">تم رصد اتصال يُخفي موقعك.</string>

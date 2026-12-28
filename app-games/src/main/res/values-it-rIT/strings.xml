@@ -466,7 +466,7 @@
   <string name="play_and_earn_blocked_why_link">Perché?</string>
   <string name="play_and_earn_hold_title">I tuoi premi sono sospesi</string>
   <string name="play_and_earn_hold_generic_body">Il tuo account è stato limitato dai nostri controlli di sicurezza.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">È stato rilevato più di un account su questo telefono. Play &amp; Earn consente un solo account per telefono.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Su questo telefono sono stati usati troppi account.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Questo account è stato usato su troppi telefoni.</string>
   <string name="play_and_earn_hold_reason_country_changes">Questo account è stato usato da diversi Paesi in poco tempo.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">È stata rilevata una connessione che nasconde la tua posizione.</string>

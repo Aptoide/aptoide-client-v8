@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">Neden?</string>
   <string name="play_and_earn_hold_title">Ödülleriniz beklemede</string>
   <string name="play_and_earn_hold_generic_body">Hesabınız güvenlik kontrollerimiz tarafından kısıtlandı.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Bu telefonda birden fazla hesap tespit edildi. Play &amp; Earn, telefon başına bir hesaba izin verir.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Bu telefonda çok fazla hesap kullanıldı.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Bu hesap çok fazla telefonda kullanıldı.</string>
   <string name="play_and_earn_hold_reason_country_changes">Bu hesap kısa sürede birden fazla ülkeden kullanıldı.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Konumunuzu gizleyen bir bağlantı tespit edildi.</string>

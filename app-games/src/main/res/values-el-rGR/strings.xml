@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">Γιατί;</string>
   <string name="play_and_earn_hold_title">Οι ανταμοιβές σας είναι σε αναμονή</string>
   <string name="play_and_earn_hold_generic_body">Ο λογαριασμός σας περιορίστηκε από τους ελέγχους ασφαλείας μας.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Εντοπίστηκαν περισσότεροι από ένας λογαριασμοί σε αυτό το τηλέφωνο. Το Play &amp; Earn επιτρέπει έναν λογαριασμό ανά τηλέφωνο.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Χρησιμοποιήθηκαν πάρα πολλοί λογαριασμοί σε αυτό το τηλέφωνο.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Αυτός ο λογαριασμός χρησιμοποιήθηκε σε πάρα πολλά τηλέφωνα.</string>
   <string name="play_and_earn_hold_reason_country_changes">Αυτός ο λογαριασμός χρησιμοποιήθηκε από πολλές χώρες σε σύντομο χρονικό διάστημα.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Εντοπίστηκε σύνδεση που αποκρύπτει την τοποθεσία σας.</string>

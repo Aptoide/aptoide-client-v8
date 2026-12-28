@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">Miért?</string>
   <string name="play_and_earn_hold_title">A jutalmaid fel vannak függesztve</string>
   <string name="play_and_earn_hold_generic_body">A fiókodat a biztonsági ellenőrzéseink korlátozták.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Ezen a telefonon több fiókot észleltünk. A Play &amp; Earn telefononként egy fiókot enged.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Ezen a telefonon túl sok fiókot használtak.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Ezt a fiókot túl sok telefonon használták.</string>
   <string name="play_and_earn_hold_reason_country_changes">Ezt a fiókot rövid időn belül több országból használták.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">A tartózkodási helyedet elrejtő kapcsolatot észleltünk.</string>

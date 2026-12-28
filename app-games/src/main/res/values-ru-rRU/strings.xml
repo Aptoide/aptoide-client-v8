@@ -493,7 +493,7 @@
   <string name="play_and_earn_blocked_why_link">Почему?</string>
   <string name="play_and_earn_hold_title">Ваши награды заморожены</string>
   <string name="play_and_earn_hold_generic_body">Ваш аккаунт ограничен нашими проверками безопасности.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">На этом телефоне обнаружено больше одного аккаунта. В Play &amp; Earn разрешён один аккаунт на телефон.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">На этом телефоне использовалось слишком много аккаунтов.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Этот аккаунт использовался на слишком большом числе телефонов.</string>
   <string name="play_and_earn_hold_reason_country_changes">Этот аккаунт использовался из нескольких стран за короткое время.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Обнаружено подключение, скрывающее ваше местоположение.</string>

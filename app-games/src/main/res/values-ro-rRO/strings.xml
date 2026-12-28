@@ -478,7 +478,7 @@
   <string name="play_and_earn_blocked_why_link">De ce?</string>
   <string name="play_and_earn_hold_title">Recompensele tale sunt suspendate</string>
   <string name="play_and_earn_hold_generic_body">Contul tău a fost restricționat de verificările noastre de securitate.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Pe acest telefon a fost detectat mai mult de un cont. Play &amp; Earn permite un singur cont pe telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Pe acest telefon au fost folosite prea multe conturi.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Acest cont a fost folosit pe prea multe telefoane.</string>
   <string name="play_and_earn_hold_reason_country_changes">Acest cont a fost folosit din mai multe țări într-un timp scurt.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">A fost detectată o conexiune care îți ascunde locația.</string>

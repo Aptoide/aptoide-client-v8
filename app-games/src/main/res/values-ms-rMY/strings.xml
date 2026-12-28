@@ -449,7 +449,7 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_blocked_why_link">Mengapa?</string>
   <string name="play_and_earn_hold_title">Ganjaran anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akaun anda telah dihadkan oleh semakan keselamatan kami.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Lebih daripada satu akaun dikesan pada telefon ini. Play &amp; Earn membenarkan satu akaun bagi setiap telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Terlalu banyak akaun digunakan pada telefon ini.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Akaun ini telah digunakan pada terlalu banyak telefon.</string>
   <string name="play_and_earn_hold_reason_country_changes">Akaun ini telah digunakan dari beberapa negara dalam masa yang singkat.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Sambungan yang menyembunyikan lokasi anda telah dikesan.</string>

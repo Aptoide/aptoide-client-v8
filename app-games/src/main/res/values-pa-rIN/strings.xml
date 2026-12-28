@@ -465,7 +465,7 @@
   <string name="play_and_earn_blocked_why_link">ਕਿਉਂ?</string>
   <string name="play_and_earn_hold_title">ਤੁਹਾਡੇ ਇਨਾਮ ਰੋਕੇ ਗਏ ਹਨ</string>
   <string name="play_and_earn_hold_generic_body">ਸਾਡੀਆਂ ਸੁਰੱਖਿਆ ਜਾਂਚਾਂ ਨੇ ਤੁਹਾਡੇ ਖਾਤੇ ’ਤੇ ਪਾਬੰਦੀ ਲਗਾ ਦਿੱਤੀ ਹੈ।</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">ਇਸ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਤੋਂ ਵੱਧ ਖਾਤੇ ਮਿਲੇ ਹਨ। Play &amp; Earn ਵਿੱਚ ਹਰ ਫ਼ੋਨ ’ਤੇ ਇੱਕ ਖਾਤੇ ਦੀ ਇਜਾਜ਼ਤ ਹੈ।</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ਇਸ ਫ਼ੋਨ ’ਤੇ ਬਹੁਤ ਜ਼ਿਆਦਾ ਖਾਤੇ ਵਰਤੇ ਗਏ ਹਨ।</string>
   <string name="play_and_earn_hold_reason_multiple_devices">ਇਹ ਖਾਤਾ ਬਹੁਤ ਸਾਰੇ ਫ਼ੋਨਾਂ ’ਤੇ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
   <string name="play_and_earn_hold_reason_country_changes">ਇਹ ਖਾਤਾ ਥੋੜ੍ਹੇ ਸਮੇਂ ਵਿੱਚ ਕਈ ਦੇਸ਼ਾਂ ਤੋਂ ਵਰਤਿਆ ਗਿਆ ਹੈ।</string>
   <string name="play_and_earn_hold_reason_anonymous_network">ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਲੁਕਾਉਣ ਵਾਲਾ ਕਨੈਕਸ਼ਨ ਮਿਲਿਆ ਹੈ।</string>

@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">이유 보기</string>
   <string name="play_and_earn_hold_title">보상이 보류되었습니다</string>
   <string name="play_and_earn_hold_generic_body">보안 검사로 인해 계정이 제한되었습니다.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">이 휴대폰에서 두 개 이상의 계정이 감지되었습니다. Play &amp; Earn은 휴대폰 한 대당 계정 하나만 허용합니다.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">이 휴대폰에서 너무 많은 계정이 사용되었습니다.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">이 계정이 너무 많은 휴대폰에서 사용되었습니다.</string>
   <string name="play_and_earn_hold_reason_country_changes">이 계정이 짧은 시간 동안 여러 국가에서 사용되었습니다.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">위치를 숨기는 연결이 감지되었습니다.</string>

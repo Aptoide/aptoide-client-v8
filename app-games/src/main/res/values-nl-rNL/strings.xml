@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">Waarom?</string>
   <string name="play_and_earn_hold_title">Je beloningen zijn opgeschort</string>
   <string name="play_and_earn_hold_generic_body">Je account is beperkt door onze beveiligingscontroles.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Er is meer dan één account gedetecteerd op deze telefoon. Play &amp; Earn staat één account per telefoon toe.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Er zijn te veel accounts gebruikt op deze telefoon.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Dit account is op te veel telefoons gebruikt.</string>
   <string name="play_and_earn_hold_reason_country_changes">Dit account is in korte tijd vanuit meerdere landen gebruikt.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Er is een verbinding gedetecteerd die je locatie verbergt.</string>
