@@ -26,8 +26,6 @@ import cm.aptoide.pt.extensions.isActiveNetworkMetered
 import cm.aptoide.pt.extensions.runPreviewable
 import cm.aptoide.pt.extensions.toMb
 import cm.aptoide.pt.feature_apps.data.App
-import cm.aptoide.pt.feature_campaigns.toAptoideMMPCampaign
-import cm.aptoide.pt.feature_campaigns.toMMPLinkerCampaign
 import cm.aptoide.pt.install_manager.dto.Constraints
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.analytics.dto.InstallAction
@@ -40,6 +38,7 @@ import com.aptoide.android.aptoidegames.installer.analytics.AnalyticsInstallPack
 import com.aptoide.android.aptoidegames.installer.analytics.InstallAnalytics
 import com.aptoide.android.aptoidegames.installer.analytics.getNetworkType
 import com.aptoide.android.aptoidegames.installer.analytics.rememberInstallAnalytics
+import com.aptoide.android.aptoidegames.installer.analytics.rememberInstallCampaigns
 import com.aptoide.android.aptoidegames.installer.analytics.rememberScheduledInstalls
 import com.aptoide.android.aptoidegames.installer.installConstraints
 import com.aptoide.android.aptoidegames.installer.notifications.rememberInstallerNotifications
@@ -96,7 +95,11 @@ fun installViewStates(
   val context = LocalContext.current
   val analyticsContext = AnalyticsContext.current
   val utmContext = UTMContext.current
+  // The tap that opened the page of an app was its click: an install started there reports
+  // none
+  val startedOnAppView = analyticsContext.currentScreen == "AppView"
   val installAnalytics = rememberInstallAnalytics()
+  val installCampaigns = rememberInstallCampaigns()
   val paePlayInstallStarted = rememberPaEPlayInstallStarted()
   val downloadUiState = rememberDownloadState(
     app = app,
@@ -115,11 +118,7 @@ fun installViewStates(
           InstallAnalytics.METHOD_PLAY_INLINE
         },
       )
-      if (analyticsContext.currentScreen != "AppView") {
-        app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo = utmContext)
-      }
-      app.campaigns?.toAptoideMMPCampaign()?.sendDownloadEvent(utmInfo = utmContext)
-      app.campaigns?.toMMPLinkerCampaign()?.sendDownloadEvent()
+      installCampaigns(app, utmContext, startedOnAppView)
       // AND-954: a Play & Earn game installed by Google Play sends its install click here; the
       // install manager tells the others.
       if (!isUpdate) paePlayInstallStarted(app.packageName)
@@ -164,11 +163,7 @@ fun installViewStates(
                 autoOpenAfterInstall = autoOpenAfterInstall,
               )
 
-              if (analyticsContext.currentScreen != "AppView") {
-                app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo = utmContext)
-              }
-              app.campaigns?.toAptoideMMPCampaign()?.sendDownloadEvent(utmInfo = utmContext)
-              app.campaigns?.toMMPLinkerCampaign()?.sendDownloadEvent()
+              installCampaigns(app, utmContext, startedOnAppView)
 
               onInstallStarted()
             }
@@ -194,11 +189,7 @@ fun installViewStates(
                 analyticsContext = analyticsContext.copy(installAction = InstallAction.UPDATE),
               )
 
-              if (analyticsContext.currentScreen != "AppView") {
-                app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo = utmContext)
-              }
-              app.campaigns?.toAptoideMMPCampaign()?.sendDownloadEvent(utmInfo = utmContext)
-              app.campaigns?.toMMPLinkerCampaign()?.sendDownloadEvent()
+              installCampaigns(app, utmContext, startedOnAppView)
 
               onInstallStarted()
             }
@@ -233,11 +224,7 @@ fun installViewStates(
               analyticsContext = analyticsContext.copy(installAction = InstallAction.MIGRATE),
             )
 
-            if (analyticsContext.currentScreen != "AppView") {
-              app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo = utmContext)
-            }
-            app.campaigns?.toAptoideMMPCampaign()?.sendDownloadEvent(utmInfo = utmContext)
-            app.campaigns?.toMMPLinkerCampaign()?.sendDownloadEvent()
+            installCampaigns(app, utmContext, startedOnAppView)
 
             onInstallStarted()
             scheduledInstallListener.listenToWifiStart(app.packageName)
@@ -270,11 +257,7 @@ fun installViewStates(
               analyticsContext = analyticsContext.copy(installAction = InstallAction.MIGRATE_ALIAS),
             )
 
-            if (analyticsContext.currentScreen != "AppView") {
-              app.campaigns?.toAptoideMMPCampaign()?.sendClickEvent(utmInfo = utmContext)
-            }
-            app.campaigns?.toAptoideMMPCampaign()?.sendDownloadEvent(utmInfo = utmContext)
-            app.campaigns?.toMMPLinkerCampaign()?.sendDownloadEvent()
+            installCampaigns(app, utmContext, startedOnAppView)
             
             onInstallStarted()
             scheduledInstallListener.listenToWifiStart(app.packageName)
