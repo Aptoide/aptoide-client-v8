@@ -541,7 +541,7 @@
   <string name="play_and_earn_blocked_why_link">Why?</string>
   <string name="play_and_earn_hold_title">Your rewards are on hold</string>
   <string name="play_and_earn_hold_generic_body">Your account was restricted by our security checks.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">More than one account was detected on this phone. Play &amp; Earn allows one account per phone.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Too many accounts were used on this phone.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">This account was used on too many phones.</string>
   <string name="play_and_earn_hold_reason_country_changes">This account was used from several countries in a short time.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">A connection that hides your location was detected.</string>

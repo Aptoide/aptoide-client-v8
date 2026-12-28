@@ -493,7 +493,7 @@
   <string name="play_and_earn_blocked_why_link">Чому?</string>
   <string name="play_and_earn_hold_title">Ваші винагороди заморожено</string>
   <string name="play_and_earn_hold_generic_body">Ваш обліковий запис обмежено нашими перевірками безпеки.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">На цьому телефоні виявлено більше одного облікового запису. Play &amp; Earn дозволяє один обліковий запис на телефон.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">На цьому телефоні використовувалося забагато облікових записів.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Цей обліковий запис використовувався на надто великій кількості телефонів.</string>
   <string name="play_and_earn_hold_reason_country_changes">Цей обліковий запис використовувався з кількох країн за короткий час.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Виявлено з’єднання, яке приховує ваше місцезнаходження.</string>

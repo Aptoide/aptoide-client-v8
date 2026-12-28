@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">理由</string>
   <string name="play_and_earn_hold_title">報酬は保留中です</string>
   <string name="play_and_earn_hold_generic_body">セキュリティチェックにより、アカウントが制限されました。</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">このスマートフォンで複数のアカウントが検出されました。Play &amp; Earn はスマートフォン1台につき1アカウントのみ利用できます。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">このスマートフォンで使用されたアカウントが多すぎます。</string>
   <string name="play_and_earn_hold_reason_multiple_devices">このアカウントは多すぎるスマートフォンで使用されました。</string>
   <string name="play_and_earn_hold_reason_country_changes">このアカウントは短期間に複数の国から使用されました。</string>
   <string name="play_and_earn_hold_reason_anonymous_network">位置情報を隠す接続が検出されました。</string>

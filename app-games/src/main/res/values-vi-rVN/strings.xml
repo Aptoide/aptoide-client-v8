@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">Tại sao?</string>
   <string name="play_and_earn_hold_title">Phần thưởng của bạn đang bị tạm giữ</string>
   <string name="play_and_earn_hold_generic_body">Tài khoản của bạn đã bị hạn chế bởi các bước kiểm tra bảo mật của chúng tôi.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Đã phát hiện nhiều hơn một tài khoản trên điện thoại này. Play &amp; Earn chỉ cho phép một tài khoản trên mỗi điện thoại.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Đã có quá nhiều tài khoản được dùng trên điện thoại này.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Tài khoản này đã được dùng trên quá nhiều điện thoại.</string>
   <string name="play_and_earn_hold_reason_country_changes">Tài khoản này đã được dùng từ nhiều quốc gia trong thời gian ngắn.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Đã phát hiện kết nối ẩn vị trí của bạn.</string>

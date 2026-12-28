@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">Mengapa?</string>
   <string name="play_and_earn_hold_title">Hadiah Anda ditahan</string>
   <string name="play_and_earn_hold_generic_body">Akun Anda dibatasi oleh pemeriksaan keamanan kami.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Lebih dari satu akun terdeteksi di ponsel ini. Play &amp; Earn hanya mengizinkan satu akun per ponsel.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Terlalu banyak akun digunakan di ponsel ini.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Akun ini digunakan di terlalu banyak ponsel.</string>
   <string name="play_and_earn_hold_reason_country_changes">Akun ini digunakan dari beberapa negara dalam waktu singkat.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Koneksi yang menyembunyikan lokasi Anda terdeteksi.</string>

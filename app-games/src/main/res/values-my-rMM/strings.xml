@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">ဘာကြောင့်လဲ</string>
   <string name="play_and_earn_hold_title">သင်၏ ဆုလာဘ်များကို ဆိုင်းငံ့ထားသည်</string>
   <string name="play_and_earn_hold_generic_body">ကျွန်ုပ်တို့၏ လုံခြုံရေးစစ်ဆေးမှုများက သင်၏အကောင့်ကို ကန့်သတ်ထားသည်။</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">ဤဖုန်းတွင် အကောင့်တစ်ခုထက်ပို၍ တွေ့ရှိသည်။ Play &amp; Earn သည် ဖုန်းတစ်လုံးလျှင် အကောင့်တစ်ခုသာ ခွင့်ပြုသည်။</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">ဤဖုန်းတွင် အကောင့်များ အလွန်အကျွံ အသုံးပြုခဲ့သည်။</string>
   <string name="play_and_earn_hold_reason_multiple_devices">ဤအကောင့်ကို ဖုန်းအများအပြားတွင် အသုံးပြုခဲ့သည်။</string>
   <string name="play_and_earn_hold_reason_country_changes">ဤအကောင့်ကို အချိန်တိုအတွင်း နိုင်ငံအများအပြားမှ အသုံးပြုခဲ့သည်။</string>
   <string name="play_and_earn_hold_reason_anonymous_network">သင်၏တည်နေရာကို ဖုံးကွယ်သည့် ချိတ်ဆက်မှုကို တွေ့ရှိသည်။</string>

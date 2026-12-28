@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">Warum?</string>
   <string name="play_and_earn_hold_title">Deine Belohnungen sind ausgesetzt</string>
   <string name="play_and_earn_hold_generic_body">Dein Konto wurde durch unsere Sicherheitsprüfungen eingeschränkt.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">Auf diesem Telefon wurde mehr als ein Konto erkannt. Play &amp; Earn erlaubt ein Konto pro Telefon.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">Auf diesem Telefon wurden zu viele Konten verwendet.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">Dieses Konto wurde auf zu vielen Telefonen verwendet.</string>
   <string name="play_and_earn_hold_reason_country_changes">Dieses Konto wurde in kurzer Zeit aus mehreren Ländern verwendet.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">Eine Verbindung, die deinen Standort verbirgt, wurde erkannt.</string>

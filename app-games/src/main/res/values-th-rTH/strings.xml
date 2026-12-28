@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">ทำไม</string>
   <string name="play_and_earn_hold_title">รางวัลของคุณถูกระงับไว้</string>
   <string name="play_and_earn_hold_generic_body">บัญชีของคุณถูกจำกัดโดยการตรวจสอบความปลอดภัยของเรา</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">ตรวจพบบัญชีมากกว่าหนึ่งบัญชีในโทรศัพท์เครื่องนี้ Play &amp; Earn อนุญาตหนึ่งบัญชีต่อโทรศัพท์หนึ่งเครื่อง</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">มีการใช้บัญชีมากเกินไปในโทรศัพท์เครื่องนี้</string>
   <string name="play_and_earn_hold_reason_multiple_devices">บัญชีนี้ถูกใช้ในโทรศัพท์หลายเครื่องเกินไป</string>
   <string name="play_and_earn_hold_reason_country_changes">บัญชีนี้ถูกใช้จากหลายประเทศในเวลาอันสั้น</string>
   <string name="play_and_earn_hold_reason_anonymous_network">ตรวจพบการเชื่อมต่อที่ซ่อนตำแหน่งของคุณ</string>

@@ -448,7 +448,7 @@
   <string name="play_and_earn_blocked_why_link">为什么？</string>
   <string name="play_and_earn_hold_title">您的奖励已被暂扣</string>
   <string name="play_and_earn_hold_generic_body">您的账户已因我们的安全检查而受到限制。</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">此手机上检测到多个账户。Play &amp; Earn 每部手机仅允许一个账户。</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">此手机上使用过的账户过多。</string>
   <string name="play_and_earn_hold_reason_multiple_devices">此账户已在过多手机上使用。</string>
   <string name="play_and_earn_hold_reason_country_changes">此账户在短时间内从多个国家/地区使用。</string>
   <string name="play_and_earn_hold_reason_anonymous_network">检测到隐藏您位置的连接。</string>

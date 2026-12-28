@@ -463,7 +463,7 @@
   <string name="play_and_earn_blocked_why_link">چرا؟</string>
   <string name="play_and_earn_hold_title">پاداش‌های شما در حالت تعلیق است</string>
   <string name="play_and_earn_hold_generic_body">حساب شما توسط بررسی‌های امنیتی ما محدود شده است.</string>
-  <string name="play_and_earn_hold_reason_multiple_accounts">بیش از یک حساب در این تلفن شناسایی شد. Play &amp; Earn برای هر تلفن فقط یک حساب مجاز می‌داند.</string>
+  <string name="play_and_earn_hold_reason_multiple_accounts">حساب‌های بیش از حد در این تلفن استفاده شده است.</string>
   <string name="play_and_earn_hold_reason_multiple_devices">این حساب در تعداد زیادی تلفن استفاده شده است.</string>
   <string name="play_and_earn_hold_reason_country_changes">این حساب در مدت کوتاهی از چند کشور استفاده شده است.</string>
   <string name="play_and_earn_hold_reason_anonymous_network">اتصالی که موقعیت مکانی شما را پنهان می‌کند شناسایی شد.</string>
