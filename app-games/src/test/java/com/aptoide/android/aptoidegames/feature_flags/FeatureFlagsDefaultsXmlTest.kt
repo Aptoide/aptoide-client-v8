@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.feature_flags
 
+import com.aptoide.android.aptoidegames.newservices.Surface
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -41,6 +42,19 @@ class FeatureFlagsDefaultsXmlTest {
     assertEquals("24", defaults.getString("pae_confirm_wait_hours"))
     assertEquals("60", defaults.getString("pae_confirm_grace_minutes"))
     assertEquals("false", defaults.getString("pae_history_enabled"))
+  }
+
+  @Test
+  fun `Every surface of the new services ships off`() {
+    val xml = File(System.getProperty("user.dir"), "src/main/res/xml/remote_config_defaults.xml")
+      .readText()
+
+    val defaults = parse(xml)
+
+    // APT-370: a session with no config (a first launch offline, a config saved before the keys
+    // existed) reads what ships here, and the rollout decides who reads the new services
+    val shipped = Surface.entries.associate { it.key to defaults.optString(it.key, "missing") }
+    assertEquals(Surface.entries.associate { it.key to "false" }, shipped)
   }
 
   @Test

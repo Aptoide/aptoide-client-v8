@@ -92,4 +92,43 @@
     <key>pae_history_enabled</key>
     <value>false</value>
   </entry>
+  <!-- New services (APT-370): every surface ships off, see SurfaceBackend.kt. A session with no
+       config, on a first launch offline or over a config saved before these keys existed, then
+       reads the old services, and the config turns a surface on for the users of the rollout. -->
+  <entry>
+    <key>v1_appview</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_search</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_listings</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_categories</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_updates</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_editorial</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_home</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_account</key>
+    <value>false</value>
+  </entry>
+  <entry>
+    <key>v1_reviews</key>
+    <value>false</value>
+  </entry>
 </defaultsMap>

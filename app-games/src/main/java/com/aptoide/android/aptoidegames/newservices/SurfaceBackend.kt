@@ -60,6 +60,12 @@ internal enum class Surface(val key: String, val whenUntold: Boolean = true) {
  * new feature is the other way round: it is off unless the config turns it on, and "reads
  * the new services" then means that it is there at all.
  *
+ * While the new services roll out, the defaults the app ships (`remote_config_defaults.xml`)
+ * hold every key off. The config is then never silent about a surface: a session that has no
+ * config, on a first launch offline or over one saved before the keys existed, reads v7, and
+ * only the users the config names read the new services. A config that leaves a key out leaves
+ * that surface off too, so a rollout names every surface it needs (see [Surface.needs]).
+ *
  * A surface is decided the first time it is asked about and stays so until the app restarts,
  * so that no screen ends up showing two catalogs. On a first launch the answer waits for the
  * config to be fetched, as every flag does.
