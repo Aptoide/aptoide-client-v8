@@ -3,9 +3,11 @@ package com.aptoide.android.aptoidegames.newservices
 import cm.aptoide.pt.feature_flags.data.FeatureFlagsLocalRepository
 import cm.aptoide.pt.feature_flags.data.FeatureFlagsRepository
 import cm.aptoide.pt.feature_flags.domain.FeatureFlags
+import cm.aptoide.pt.feature_flags.domain.FeatureFlagsDefaults
 import cm.aptoide.pt.feature_flags.domain.FeatureFlagsImpl
 import cm.aptoide.pt.test.gherkin.coScenario
 import cm.aptoide.pt.test.gherkin.scenario
+import com.aptoide.android.aptoidegames.feature_flags.parseFeatureFlagsDefaults
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -21,7 +23,10 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import org.kxml2.io.KXmlParser
+import java.io.File
 import java.io.IOException
+import java.io.StringReader
 import java.util.Optional
 
 @ExperimentalCoroutinesApi
@@ -42,9 +47,11 @@ internal class SurfaceBackendTest {
     }
   }
 
+  // What the switch does by itself. The app ships every key off (remote_config_defaults.xml), so
+  // its flags always have a word on each surface: see the tests over the shipped defaults below.
   @Test
-  fun `A surface the config says nothing about reads the new services`() = coScenario {
-    m Given "a config with no word on any surface"
+  fun `A surface the flags say nothing about reads the new services`() = coScenario {
+    m Given "flags with no word on any surface, not even a shipped default"
     val backend = SurfaceBackend(Flags())
     val migrated = Surface.entries - NEW_FEATURES
 
@@ -330,9 +337,9 @@ internal class SurfaceBackendTest {
   }
 
   @Test
-  fun `On a first launch whose config cannot be fetched, surfaces read the new services`() =
+  fun `With no shipped defaults, a first launch that cannot fetch reads the new services`() =
     coScenario {
-      m Given "the real flags on a first launch, with no saved config and no connection"
+      m Given "the real flags with no shipped defaults, no saved config and no connection"
       val flags = FeatureFlagsImpl(
         settingsRepository = object : FeatureFlagsRepository {
           override suspend fun getFeatureFlags(): JSONObject = throw IOException("offline")
@@ -351,6 +358,81 @@ internal class SurfaceBackendTest {
       m Then "it reads the new services"
       assertTrue(search)
     }
+
+  @Test
+  fun `On a first launch whose config cannot be fetched, the app as shipped reads v7`() =
+    coScenario {
+      m Given "the flags with the defaults the app ships, no saved config and no connection"
+      val flags = shippedFlags(
+        fetch = { throw IOException("offline") },
+        saved = JSONObject(),
+      )
+      flags.initialize()
+
+      m When "every surface is asked where it reads from"
+      val backend = SurfaceBackend(flags)
+      val answers = Surface.entries.associateWith { backend.readsV1(it) }
+
+      // Before APT-370 such a session read the new services while every production key was off
+      m Then "none reads the new services"
+      assertEquals(Surface.entries.associateWith { false }, answers)
+    }
+
+  @Test
+  fun `A config saved before the surfaces had keys leaves the app as shipped on v7`() =
+    coScenario { scope ->
+      m Given "an update over a config saved without any surface key, the fetch on its way"
+      val fetched = CompletableDeferred<JSONObject>()
+      val flags = shippedFlags(
+        fetch = { fetched.await() },
+        saved = JSONObject().put("show_play_and_earn", true),
+      )
+      val initializing = scope.launch { flags.initialize() }
+      scope.runCurrent()
+
+      m When "every surface is asked where it reads from"
+      val backend = SurfaceBackend(flags)
+      val answers = Surface.entries.associateWith { backend.readsV1(it) }
+      initializing.cancelAndJoin()
+
+      m Then "none reads the new services"
+      assertEquals(Surface.entries.associateWith { false }, answers)
+    }
+
+  @Test
+  fun `The config turns a surface on over the defaults the app ships`() = coScenario {
+    m Given "the app as shipped and a config that names the app view and search, and no other"
+    val flags = shippedFlags(
+      // the device API sends its values as strings
+      fetch = { JSONObject().put("v1_appview", true).put("v1_search", "true") },
+      saved = JSONObject(),
+    )
+    flags.initialize()
+
+    m When "the app view, search and the home are asked where they read from"
+    val backend = SurfaceBackend(flags)
+    val answers = listOf(Surface.APP_VIEW, Surface.SEARCH, Surface.HOME).map { backend.readsV1(it) }
+
+    m Then "the two the config named read the new services and the home, left out, reads v7"
+    assertEquals(listOf(true, true, false), answers)
+  }
+
+  @Test
+  fun `A saved config with surfaces on outlives a fetch that fails`() = coScenario {
+    m Given "the app as shipped, a saved config with the app view and search on, no connection"
+    val flags = shippedFlags(
+      fetch = { throw IOException("offline") },
+      saved = JSONObject().put("v1_appview", "true").put("v1_search", "true"),
+    )
+    flags.initialize()
+
+    m When "the app view, search and the home are asked where they read from"
+    val backend = SurfaceBackend(flags)
+    val answers = listOf(Surface.APP_VIEW, Surface.SEARCH, Surface.HOME).map { backend.readsV1(it) }
+
+    m Then "the saved config stands over the shipped defaults"
+    assertEquals(listOf(true, true, false), answers)
+  }
 
   @Test
   fun `On a first launch a surface waits for the config instead of guessing`() =
@@ -735,6 +817,26 @@ internal class SurfaceBackendTest {
     m Then "both are, as it was told"
     assertEquals(true, appView)
     assertEquals(false, search)
+  }
+
+  /** The real flags over the defaults file the app ships. */
+  private fun shippedFlags(
+    fetch: suspend () -> JSONObject,
+    saved: JSONObject,
+  ) = FeatureFlagsImpl(
+    settingsRepository = object : FeatureFlagsRepository {
+      override suspend fun getFeatureFlags(): JSONObject = fetch()
+    },
+    settingsLocalRepository = object : FeatureFlagsLocalRepository {
+      override suspend fun getFeatureFlags() = saved
+      override suspend fun saveFeatureFlags(featureFlags: JSONObject) = Unit
+    },
+    defaults = Optional.of(FeatureFlagsDefaults { shippedDefaults() }),
+  )
+
+  private fun shippedDefaults(): JSONObject {
+    val xml = File(System.getProperty("user.dir"), "src/main/res/xml/remote_config_defaults.xml")
+    return parseFeatureFlagsDefaults(KXmlParser().apply { setInput(StringReader(xml.readText())) })
   }
 
   private companion object {
