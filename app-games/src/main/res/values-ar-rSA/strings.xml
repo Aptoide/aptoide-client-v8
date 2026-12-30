@@ -499,6 +499,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">سجّل الدخول لتربح حتى %1$s</string>
   <string name="play_and_earn_install_sign_in_body">لكسب المكافآت مع %1$s، سجّل الدخول بحساب Google الخاص بك.</string>
   <string name="play_and_earn_install_sign_in_body_generic">لكسب المكافآت مع هذه اللعبة، سجّل الدخول بحساب Google الخاص بك.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s مكافأة ترحيب</string>
+  <string name="play_and_earn_sign_in_trust_line">سجّل الدخول بأمان باستخدام Google لمتابعة مكافآتك.</string>
+  <string name="play_and_earn_sign_in_step_install_game">ثبّت %1$s</string>
   <string name="play_and_earn_rewards_paused_title">المكافآت متوقفة مؤقتًا</string>
   <string name="play_and_earn_rewards_paused_body">ننتظر أن تؤكد اللعبة تثبيتك. واصل اللعب: تبدأ مكافآتك فور التأكيد.</string>
   <string name="play_and_earn_refused_update_body">حدّث التطبيق لمواصلة ربح المكافآت</string>

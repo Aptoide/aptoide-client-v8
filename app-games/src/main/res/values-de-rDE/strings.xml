@@ -439,6 +439,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Melde dich an, um bis zu %1$s zu verdienen</string>
   <string name="play_and_earn_install_sign_in_body">Um mit %1$s Belohnungen zu verdienen, melde dich mit deinem Google-Konto an.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Um mit diesem Spiel Belohnungen zu verdienen, melde dich mit deinem Google-Konto an.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s Willkommensbonus</string>
+  <string name="play_and_earn_sign_in_trust_line">Melde dich sicher mit Google an, um deine Belohnungen im Blick zu behalten.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Installiere %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Belohnungen pausiert</string>
   <string name="play_and_earn_rewards_paused_body">Wir warten darauf, dass das Spiel deine Installation bestätigt. Spiele weiter: Deine Belohnungen beginnen, sobald dies geschieht.</string>
   <string name="play_and_earn_refused_update_body">Aktualisiere die App, um weiter Belohnungen zu verdienen</string>

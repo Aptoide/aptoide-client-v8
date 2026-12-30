@@ -424,6 +424,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Masuk untuk mendapatkan hingga %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Untuk mendapatkan hadiah dengan %1$s, masuk dengan akun Google Anda.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Untuk mendapatkan hadiah dengan game ini, masuk dengan akun Google Anda.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s bonus sambutan</string>
+  <string name="play_and_earn_sign_in_trust_line">Masuk dengan aman menggunakan Google untuk memantau hadiah Anda.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Instal %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Hadiah dijeda</string>
   <string name="play_and_earn_rewards_paused_body">Kami menunggu game mengonfirmasi instalasi Anda. Terus bermain: hadiah Anda dimulai segera setelah itu.</string>
   <string name="play_and_earn_refused_update_body">Perbarui aplikasi untuk terus mendapatkan hadiah</string>

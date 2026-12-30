@@ -96,11 +96,7 @@ fun paEHubCard(
 ): PaEHubCard {
   val units = when (balance) {
     PaEBalance.Guest -> return PaEHubCard.Guest(
-      bonus = bonusUnits?.let { bonus ->
-        unitsToMoney(bonus.toLong(), rate)?.takeIf { it.signum() > 0 }
-          ?.let { PaEValue.Money(it) }
-          ?: PaEValue.Units(bonus.toLong())
-      },
+      bonus = paEGuestBonus(bonusUnits, rate),
       unitsPerMoney = unitsPerMoney(rate),
     )
 
@@ -141,6 +137,17 @@ fun paEHubCard(
     ),
     nextChangeAt = firstRedeemAt.takeIf { waiting },
   )
+}
+
+/**
+ * The welcome bonus as a guest reads it: in money when there is a rate that gives it a value,
+ * in units otherwise; null when the bonus is not known. The hub's sign-in card and the sign-in
+ * screens (AND-1039) say it the same way.
+ */
+fun paEGuestBonus(bonusUnits: Int?, rate: ExchangeRate?): PaEValue? = bonusUnits?.let { bonus ->
+  unitsToMoney(bonus.toLong(), rate)?.takeIf { it.signum() > 0 }
+    ?.let { PaEValue.Money(it) }
+    ?: PaEValue.Units(bonus.toLong())
 }
 
 /**

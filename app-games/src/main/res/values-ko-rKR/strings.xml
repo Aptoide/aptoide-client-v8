@@ -424,6 +424,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">로그인하고 최대 %1$s 받으세요</string>
   <string name="play_and_earn_install_sign_in_body">%1$s에서 보상을 받으려면 Google 계정으로 로그인하세요.</string>
   <string name="play_and_earn_install_sign_in_body_generic">이 게임에서 보상을 받으려면 Google 계정으로 로그인하세요.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s 환영 보너스</string>
+  <string name="play_and_earn_sign_in_trust_line">Google로 안전하게 로그인하여 보상을 확인하세요.</string>
+  <string name="play_and_earn_sign_in_step_install_game">%1$s 설치</string>
   <string name="play_and_earn_rewards_paused_title">보상 일시 중지됨</string>
   <string name="play_and_earn_rewards_paused_body">게임에서 설치를 확인하기를 기다리고 있습니다. 계속 플레이하세요. 확인되는 즉시 보상이 시작됩니다.</string>
   <string name="play_and_earn_refused_update_body">계속 보상을 받으려면 앱을 업데이트하세요</string>

@@ -439,6 +439,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Log in to earn up to %1$s</string>
   <string name="play_and_earn_install_sign_in_body">To earn rewards with %1$s, log in with your Google account.</string>
   <string name="play_and_earn_install_sign_in_body_generic">To earn rewards with this game, log in with your Google account.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s स्वागत बोनस</string>
+  <string name="play_and_earn_sign_in_trust_line">तुमच्या बक्षिसांवर लक्ष ठेवण्यासाठी Google ने सुरक्षितपणे साइन इन करा.</string>
+  <string name="play_and_earn_sign_in_step_install_game">%1$s इंस्टॉल करा</string>
   <string name="play_and_earn_rewards_paused_title">Rewards paused</string>
   <string name="play_and_earn_rewards_paused_body">We\'re waiting for the game to confirm your install. Keep playing: your rewards start as soon as it does.</string>
   <string name="play_and_earn_refused_update_body">रिवॉर्ड मिळवत राहण्यासाठी ॲप अपडेट करा</string>

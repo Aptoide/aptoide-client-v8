@@ -442,6 +442,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Accedi per guadagnare fino a %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Per guadagnare premi con %1$s, accedi con il tuo account Google.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Per guadagnare premi con questo gioco, accedi con il tuo account Google.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s di bonus di benvenuto</string>
+  <string name="play_and_earn_sign_in_trust_line">Accedi in sicurezza con Google per tenere traccia dei tuoi premi.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Installa %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Premi in pausa</string>
   <string name="play_and_earn_rewards_paused_body">Stiamo aspettando che il gioco confermi la tua installazione. Continua a giocare: i tuoi premi iniziano appena lo fa.</string>
   <string name="play_and_earn_refused_update_body">Aggiorna l\'app per continuare a guadagnare premi</string>

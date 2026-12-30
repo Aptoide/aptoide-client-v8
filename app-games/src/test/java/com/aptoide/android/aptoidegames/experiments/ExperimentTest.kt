@@ -101,6 +101,23 @@ internal class ExperimentTest {
   }
 
   @Test
+  fun `The sign-in screen is tested with today's screen as control`() = scenario {
+    m Given "the experiments the build declares"
+    val declared = declaredExperiments
+
+    m When "the one on the sign-in screen is looked for"
+    val experiment = declared.single { it.key == "pae_sign_in_info" }
+
+    m Then "it shows today's screen as control, or the steps, from its own config key"
+    assertEquals(listOf("plain", "steps"), experiment.arms)
+    assertEquals("plain", experiment.control)
+    assertEquals("exp_pae_sign_in_info", experiment.configKey)
+
+    m And "Firebase takes that key as the name of a user property"
+    assertTrue(experiment.configKey.length <= 24)
+  }
+
+  @Test
   fun `A build told nothing forces no arm`() = scenario {
     m Given "a build that was not told which arms to show"
 

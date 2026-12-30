@@ -439,6 +439,9 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Kirjaudu sisään ja ansaitse jopa %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Ansaitaksesi palkkioita pelillä %1$s, kirjaudu sisään Google-tililläsi.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Ansaitaksesi palkkioita tällä pelillä, kirjaudu sisään Google-tililläsi.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s tervetuliaisbonus</string>
+  <string name="play_and_earn_sign_in_trust_line">Kirjaudu turvallisesti Googlella, niin pysyt ajan tasalla palkkioistasi.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Asenna %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Palkkiot keskeytetty</string>
   <string name="play_and_earn_rewards_paused_body">Odotamme, että peli vahvistaa asennuksesi. Jatka pelaamista: palkkiosi alkavat heti, kun se tapahtuu.</string>
   <string name="play_and_earn_refused_update_body">Päivitä sovellus ansaitaksesi palkkioita edelleen</string>

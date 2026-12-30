@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -44,7 +42,10 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.PAE_SIGN_IN_STEPS_ARM
 import com.aptoide.android.aptoidegames.experiments.paeMoneyFirst
+import com.aptoide.android.aptoidegames.experiments.paeSignInInfo
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEPendingInstallHolder.PendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEInstallLoginGateViewModel
@@ -120,11 +121,7 @@ fun playAndEarnInstallSignInScreen() = ScreenData.withAnalytics(
       navigateBack()
     },
     idleContent = { onSignInClick ->
-      PaEInstallSignInIdle(
-        appName = pendingInstall?.appName,
-        gameAmount = pendingInstall?.rewardAmount,
-        onSignInClick = onSignInClick,
-      )
+      PaEInstallSignInIdle(pending = pendingInstall, onSignInClick = onSignInClick)
     },
   )
 }
@@ -153,17 +150,11 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
   val source = args?.getString(SOURCE_ARG)
     ?.let { name -> PaESignInSource.entries.firstOrNull { it.name == name } }
     ?: PaESignInSource.REWARD
+  // AND-1039: on the plain background, as the other sign-in screens; it had a purple gradient.
   PlayAndEarnSignInScreen(
     source = source,
     navigateBack = navigateBack,
     onSignInSuccess = navigateBack,
-    // Same gradient the apkfy reward screens use (Palette.Secondary 0.2 -> 0.6 over black).
-    backgroundBrush = Brush.verticalGradient(
-      colors = listOf(
-        Palette.Secondary.copy(alpha = 0.2f),
-        Palette.Secondary.copy(alpha = 0.6f),
-      )
-    ),
     idleContent = { onSignInClick -> PaERewardSignInIdle(onSignInClick = onSignInClick) },
   )
 }
@@ -173,7 +164,6 @@ private fun PlayAndEarnSignInScreen(
   source: PaESignInSource,
   navigateBack: () -> Unit,
   onSignInSuccess: () -> Unit,
-  backgroundBrush: Brush? = null,
   idleContent: @Composable (onSignInClick: () -> Unit) -> Unit = { onSignInClick ->
     PaESignInScreenIdle(onSignInClick = onSignInClick)
   },
@@ -186,20 +176,7 @@ private fun PlayAndEarnSignInScreen(
 
   GoogleSignInEventHandler(onSuccess = onSignInSuccess)
 
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .then(
-        // Optional gradient background (e.g. the reward sign-in flow mirrors the apkfy screens).
-        if (backgroundBrush != null) {
-          Modifier
-            .background(Palette.Black)
-            .background(backgroundBrush)
-        } else {
-          Modifier
-        }
-      )
-  ) {
+  Column(modifier = Modifier.fillMaxSize()) {
     AppGamesTopBar(
       navigateBack = navigateBack,
       title = stringResource(R.string.play_and_earn_start_earning_title)
@@ -238,8 +215,49 @@ private fun PaESignInScreenContent(
   }
 }
 
+/**
+ * The Start earning sign-in. AND-1039: today's screen, or the one that shows the steps; the
+ * title test's slot is inside both, so a guest here is in both tests.
+ */
 @Composable
 private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      PaESignInStepsIdle(
+        onSignInClick = onSignInClick,
+        title = { PaESignInTitleSlot(surface = "pae_sign_in") },
+        modifier = seen,
+      )
+    } else {
+      PaESignInPlainIdle(onSignInClick = onSignInClick, modifier = seen)
+    }
+  }
+}
+
+// AND-1035: only a guest gets here, so only guests count as exposed.
+@Composable
+private fun PaESignInTitleSlot(surface: String) {
+  ExperimentSlot(
+    experiment = paeMoneyFirst,
+    surface = surface,
+    navigate = {},
+  ) { arm, _, seen ->
+    Text(
+      text = paESignInTitle(arm, rememberRedeemRewardAmount()).string(),
+      modifier = seen,
+      style = AGTypography.Title,
+      color = Palette.Yellow100,
+      textAlign = TextAlign.Center
+    )
+  }
+}
+
+@Composable
+private fun PaESignInPlainIdle(onSignInClick: () -> Unit, modifier: Modifier = Modifier) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
   )
@@ -250,7 +268,7 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -269,20 +287,7 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      // AND-1035: only a guest gets here, so only guests count as exposed.
-      ExperimentSlot(
-        experiment = paeMoneyFirst,
-        surface = "pae_sign_in",
-        navigate = {},
-      ) { arm, _, seen ->
-        Text(
-          text = paESignInTitle(arm, rememberRedeemRewardAmount()).string(),
-          modifier = seen,
-          style = AGTypography.Title,
-          color = Palette.Yellow100,
-          textAlign = TextAlign.Center
-        )
-      }
+      PaESignInTitleSlot(surface = "pae_sign_in")
 
       Text(
         text = stringResource(R.string.play_and_earn_login_unlock_access_body),
@@ -308,6 +313,32 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
   val amount = (rewardState as? RewardState.Unclaimed)?.reward?.rewardAmount
     ?: PAE_DEFAULT_REWARD_AMOUNT
 
+  // AND-1039: today's screen, or the one that shows the steps.
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_reward_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      // The same screen as Start earning: the title and the bonus chip say what the plain
+      // sentence says. Its title is in the title test here too.
+      PaESignInStepsIdle(
+        onSignInClick = onSignInClick,
+        title = { PaESignInTitleSlot(surface = "pae_reward_sign_in") },
+        modifier = seen,
+      )
+    } else {
+      PaERewardSignInPlainIdle(amount = amount, onSignInClick = onSignInClick, modifier = seen)
+    }
+  }
+}
+
+@Composable
+private fun PaERewardSignInPlainIdle(
+  amount: String,
+  onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
   )
@@ -317,7 +348,7 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -356,9 +387,57 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
 /** Idle state when sign-in is required before installing a Play & Earn game: names the game. */
 @Composable
 private fun PaEInstallSignInIdle(
+  pending: PendingInstall?,
+  onSignInClick: () -> Unit,
+) {
+  // AND-1039: today's screen, or the one that shows the steps, with this game first.
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_install_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      PaESignInStepsIdle(
+        onSignInClick = onSignInClick,
+        title = { PaEInstallSignInTitleSlot(pending?.rewardAmount) },
+        modifier = seen,
+        pendingGame = pending?.appName,
+      )
+    } else {
+      PaEInstallSignInPlainIdle(
+        appName = pending?.appName,
+        gameAmount = pending?.rewardAmount,
+        onSignInClick = onSignInClick,
+        modifier = seen,
+      )
+    }
+  }
+}
+
+// AND-1035: only a guest gets here, so only guests count as exposed.
+@Composable
+private fun PaEInstallSignInTitleSlot(gameAmount: BigDecimal?) {
+  ExperimentSlot(
+    experiment = paeMoneyFirst,
+    surface = "pae_install_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    Text(
+      text = paEInstallSignInTitle(arm, gameAmount).string(),
+      modifier = seen,
+      style = AGTypography.Title,
+      color = Palette.Yellow100,
+      textAlign = TextAlign.Center
+    )
+  }
+}
+
+@Composable
+private fun PaEInstallSignInPlainIdle(
   appName: String?,
   gameAmount: BigDecimal?,
   onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
@@ -369,7 +448,7 @@ private fun PaEInstallSignInIdle(
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -387,20 +466,7 @@ private fun PaEInstallSignInIdle(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      // AND-1035: only a guest gets here, so only guests count as exposed.
-      ExperimentSlot(
-        experiment = paeMoneyFirst,
-        surface = "pae_install_sign_in",
-        navigate = {},
-      ) { arm, _, seen ->
-        Text(
-          text = paEInstallSignInTitle(arm, gameAmount).string(),
-          modifier = seen,
-          style = AGTypography.Title,
-          color = Palette.Yellow100,
-          textAlign = TextAlign.Center
-        )
-      }
+      PaEInstallSignInTitleSlot(gameAmount)
 
       Text(
         text = if (appName.isNullOrBlank()) {
