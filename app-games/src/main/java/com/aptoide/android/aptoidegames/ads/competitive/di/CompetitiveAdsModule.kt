@@ -6,14 +6,29 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
+import cm.aptoide.pt.feature_apps.data.deviceapi.DeviceApiAppsDataSource
+import cm.aptoide.pt.feature_apps.domain.AppMetaUseCase
+import cm.aptoide.pt.feature_apps.domain.AppSource
+import cm.aptoide.pt.feature_apps.domain.AppSource.Companion.appendIfRequired
+import cm.aptoide.pt.feature_categories.analytics.AptoideAnalyticsInfoProvider
+import cm.aptoide.pt.feature_flags.domain.FeatureFlags
+import cm.aptoide.pt.install_manager.InstallManager
 import com.aptoide.android.aptoidegames.BuildConfig
+import com.aptoide.android.aptoidegames.LocalIdsRepository
+import com.aptoide.android.aptoidegames.ads.AdGeoProvider
 import com.aptoide.android.aptoidegames.ads.COMPETITIVE_ADS_AVAILABLE
 import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveAdAnalytics
+import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveAdConfig
+import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveAdMmp
+import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveAds
+import com.aptoide.android.aptoidegames.ads.competitive.awaitInstall
 import com.aptoide.android.aptoidegames.ads.competitive.data.CompetitiveAdsApi
 import com.aptoide.android.aptoidegames.ads.competitive.data.CompetitiveAdsRepository
 import com.aptoide.android.aptoidegames.ads.competitive.data.StoredCompetitiveAds
 import com.aptoide.android.aptoidegames.ads.competitive.data.newUlid
+import com.aptoide.android.aptoidegames.ads.competitive.promotedApp
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
+import com.aptoide.android.aptoidegames.attribution.domain.AttributionManager
 import com.aptoide.android.aptoidegames.feature_flags.CONFIG_VARIANT
 import dagger.Module
 import dagger.Provides
@@ -23,6 +38,9 @@ import dagger.hilt.components.SingletonComponent
 import java.io.IOException
 import java.time.Duration
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -59,6 +77,48 @@ internal object CompetitiveAdsModule {
     storeBuild = BuildConfig.VERSION_CODE,
     clock = System::currentTimeMillis,
     newBatchId = { newUlid(System.currentTimeMillis()) },
+  )
+
+  @Provides
+  @Singleton
+  fun provideCompetitiveAds(
+    repository: CompetitiveAdsRepository,
+    analytics: CompetitiveAdAnalytics,
+    featureFlags: FeatureFlags,
+    geoProvider: AdGeoProvider,
+    analyticsInfoProvider: AptoideAnalyticsInfoProvider,
+    idsRepository: LocalIdsRepository,
+    installManager: InstallManager,
+    appMetaUseCase: AppMetaUseCase,
+    deviceApiApps: DeviceApiAppsDataSource,
+  ): CompetitiveAds = CompetitiveAds(
+    repository = repository,
+    analytics = analytics,
+    mmp = CompetitiveAdMmp(),
+    maxShare = { CompetitiveAdConfig.maxShare(featureFlags) },
+    geoProvider = geoProvider,
+    storeBuild = BuildConfig.VERSION_CODE,
+    clock = System::currentTimeMillis,
+    // The id SearchAdSlotViewModel splits by, with the same stand-in for it
+    installationId = {
+      runCatching { analyticsInfoProvider.getAnalyticsId() }.getOrNull()
+        ?.takeIf { it.isNotBlank() }
+        ?: runCatching { idsRepository.getId(AttributionManager.GUEST_UID_KEY) }.getOrNull()
+    },
+    isInstalled = { installManager.getApp(it).packageInfo != null },
+    awaitInstall = { installManager.getApp(it).awaitInstall() },
+    findApp = { name ->
+      promotedApp(
+        page = {
+          appMetaUseCase.getMetaInfo(
+            AppSource.of(appId = null, packageName = name).asSource()
+              .appendIfRequired(BuildConfig.MARKET_NAME)
+          )
+        },
+        detail = { deviceApiApps.detail(name) },
+      )
+    },
+    scope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
   )
 }
 
