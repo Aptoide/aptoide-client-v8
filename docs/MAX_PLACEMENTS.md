@@ -30,6 +30,10 @@ Serving state at a glance:
 | `TOP_CHARTS` | Top Charts, unranked card after the 3rd row | `browse_native_top_charts` | `top_charts` | `BROWSE_NATIVE_AD_UNIT_ID` | 3 |
 | `COLLECTION_LIST` | Ordinary (non-RTB) See All lists | `browse_native_collection` | `collection_list` | `BROWSE_NATIVE_AD_UNIT_ID` | 3 |
 
+On the page of a competitor of an Aptoide Studio game, the card of the
+[competitive placement](COMPETITIVE_PLACEMENTS.md) may take the place of `APP_DETAIL`, which is then
+not requested. `APP_DETAIL_BOTTOM` is not affected.
+
 Never served: RTB lists and carousels, Updates, My Games, bonus and Play and Earn surfaces, the
 install sheets, GameGenie answers. `AdExclusionGuardTest` scans the sources for this.
 
