@@ -426,6 +426,7 @@
   <string name="play_and_earn_install_sign_in_body_generic">Để kiếm phần thưởng với trò chơi này, đăng nhập bằng tài khoản Google của bạn.</string>
   <string name="play_and_earn_sign_in_bonus_chip">+%1$s thưởng chào mừng</string>
   <string name="play_and_earn_sign_in_trust_line">Đăng nhập an toàn bằng Google để theo dõi phần thưởng của bạn.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Cài đặt %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Phần thưởng tạm dừng</string>
   <string name="play_and_earn_rewards_paused_body">Chúng tôi đang chờ trò chơi xác nhận lượt cài đặt của bạn. Hãy tiếp tục chơi: phần thưởng sẽ bắt đầu ngay khi được xác nhận.</string>
   <string name="play_and_earn_refused_update_body">Cập nhật ứng dụng để tiếp tục nhận phần thưởng</string>

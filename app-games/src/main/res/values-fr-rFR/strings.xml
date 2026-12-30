@@ -444,6 +444,7 @@
   <string name="play_and_earn_install_sign_in_body_generic">Pour gagner des récompenses avec ce jeu, connectez-vous avec votre compte Google.</string>
   <string name="play_and_earn_sign_in_bonus_chip">+%1$s de bonus de bienvenue</string>
   <string name="play_and_earn_sign_in_trust_line">Connectez-vous en toute sécurité avec Google pour suivre vos récompenses.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Installez %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Récompenses en pause</string>
   <string name="play_and_earn_rewards_paused_body">Nous attendons que le jeu confirme votre installation. Continuez à jouer : vos récompenses commencent dès que c\'est fait.</string>
   <string name="play_and_earn_refused_update_body">Mettez à jour l\'application pour continuer à gagner des récompenses</string>

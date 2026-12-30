@@ -71,7 +71,7 @@ fun rememberPaEInstallLoginGate(
     val vm = hiltViewModel<PaEInstallLoginGateViewModel>()
     val isSignedIn by vm.isSignedIn.collectAsState()
 
-    remember(isSignedIn, navigate, app.packageName, app.name, app.icon, rewardAmount) {
+    remember(isSignedIn, navigate, app.packageName, app.name, rewardAmount) {
       PaEInstallLoginGate(
         isSignedIn = isSignedIn,
         requestLogin = navigate?.let { nav ->
@@ -80,7 +80,6 @@ fun rememberPaEInstallLoginGate(
               packageName = app.packageName,
               appName = app.name,
               rewardAmount = rewardAmount,
-              icon = app.icon.takeIf { it.isNotBlank() },
             )
             nav(playAndEarnInstallSignInRoute)
           }

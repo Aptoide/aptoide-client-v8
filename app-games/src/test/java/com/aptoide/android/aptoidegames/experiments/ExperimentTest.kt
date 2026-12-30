@@ -108,8 +108,8 @@ internal class ExperimentTest {
     m When "the one on the sign-in screen is looked for"
     val experiment = declared.single { it.key == "pae_sign_in_info" }
 
-    m Then "it shows today's screen as control, or the rewards, from its own config key"
-    assertEquals(listOf("plain", "prizes"), experiment.arms)
+    m Then "it shows today's screen as control, or the steps, from its own config key"
+    assertEquals(listOf("plain", "steps"), experiment.arms)
     assertEquals("plain", experiment.control)
     assertEquals("exp_pae_sign_in_info", experiment.configKey)
 

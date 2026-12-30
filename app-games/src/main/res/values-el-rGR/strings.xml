@@ -441,6 +441,7 @@
   <string name="play_and_earn_install_sign_in_body_generic">Για να κερδίσετε ανταμοιβές με αυτό το παιχνίδι, συνδεθείτε με τον λογαριασμό Google σας.</string>
   <string name="play_and_earn_sign_in_bonus_chip">+%1$s μπόνους καλωσορίσματος</string>
   <string name="play_and_earn_sign_in_trust_line">Συνδεθείτε με ασφάλεια μέσω Google για να παρακολουθείτε τις ανταμοιβές σας.</string>
+  <string name="play_and_earn_sign_in_step_install_game">Εγκαταστήστε το %1$s</string>
   <string name="play_and_earn_rewards_paused_title">Οι ανταμοιβές είναι σε παύση</string>
   <string name="play_and_earn_rewards_paused_body">Περιμένουμε το παιχνίδι να επιβεβαιώσει την εγκατάστασή σας. Συνεχίστε να παίζετε: οι ανταμοιβές σας ξεκινούν μόλις γίνει αυτό.</string>
   <string name="play_and_earn_refused_update_body">Ενημερώστε την εφαρμογή για να συνεχίσετε να κερδίζετε ανταμοιβές</string>

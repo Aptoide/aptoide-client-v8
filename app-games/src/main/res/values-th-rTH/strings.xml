@@ -426,6 +426,7 @@
   <string name="play_and_earn_install_sign_in_body_generic">หากต้องการรับรางวัลจากเกมนี้ ให้เข้าสู่ระบบด้วยบัญชี Google ของคุณ</string>
   <string name="play_and_earn_sign_in_bonus_chip">+%1$s โบนัสต้อนรับ</string>
   <string name="play_and_earn_sign_in_trust_line">เข้าสู่ระบบอย่างปลอดภัยด้วย Google เพื่อติดตามรางวัลของคุณ</string>
+  <string name="play_and_earn_sign_in_step_install_game">ติดตั้ง %1$s</string>
   <string name="play_and_earn_rewards_paused_title">หยุดรางวัลชั่วคราว</string>
   <string name="play_and_earn_rewards_paused_body">เรากำลังรอให้เกมยืนยันการติดตั้งของคุณ เล่นต่อได้เลย รางวัลจะเริ่มทันทีที่ได้รับการยืนยัน</string>
   <string name="play_and_earn_refused_update_body">อัปเดตแอปเพื่อรับรางวัลต่อไป</string>

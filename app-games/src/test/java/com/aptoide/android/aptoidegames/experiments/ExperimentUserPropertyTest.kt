@@ -68,7 +68,7 @@ internal class ExperimentUserPropertyTest {
 
   // AND-1039: the sign-in screen test is read from the same sign-in events.
   @ParameterizedTest
-  @ValueSource(strings = ["plain", "prizes"])
+  @ValueSource(strings = ["plain", "steps"])
   fun `The sign-in screen test has its arm as a user property too`(arm: String) = coScenario {
     m Given "a config that puts this user in an arm of the sign-in screen test"
     val assignments = assignments { arm }

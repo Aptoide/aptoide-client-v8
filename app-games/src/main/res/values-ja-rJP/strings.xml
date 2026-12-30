@@ -426,6 +426,7 @@
   <string name="play_and_earn_install_sign_in_body_generic">このゲームで報酬を獲得するには、Google アカウントでログインしてください。</string>
   <string name="play_and_earn_sign_in_bonus_chip">+%1$s ウェルカムボーナス</string>
   <string name="play_and_earn_sign_in_trust_line">Google で安全にログインして、報酬を確認できます。</string>
+  <string name="play_and_earn_sign_in_step_install_game">%1$s をインストール</string>
   <string name="play_and_earn_rewards_paused_title">報酬は一時停止中</string>
   <string name="play_and_earn_rewards_paused_body">ゲームによるインストールの確認を待っています。プレイを続けてください。確認されるとすぐに報酬が始まります。</string>
   <string name="play_and_earn_refused_update_body">報酬を獲得し続けるには、アプリをアップデートしてください</string>

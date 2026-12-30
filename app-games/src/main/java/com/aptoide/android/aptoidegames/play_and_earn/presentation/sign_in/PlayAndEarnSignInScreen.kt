@@ -44,9 +44,10 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
-import com.aptoide.android.aptoidegames.experiments.PAE_SIGN_IN_PRIZES_ARM
+import com.aptoide.android.aptoidegames.experiments.PAE_SIGN_IN_STEPS_ARM
 import com.aptoide.android.aptoidegames.experiments.paeMoneyFirst
 import com.aptoide.android.aptoidegames.experiments.paeSignInInfo
+import com.aptoide.android.aptoidegames.experiments.rememberAssignment
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEPendingInstallHolder.PendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
@@ -152,6 +153,8 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
   val source = args?.getString(SOURCE_ARG)
     ?.let { name -> PaESignInSource.entries.firstOrNull { it.name == name } }
     ?: PaESignInSource.REWARD
+  // AND-1039: the steps screen is the same from every entry, on the plain background.
+  val steps = rememberAssignment(paeSignInInfo)?.arm == PAE_SIGN_IN_STEPS_ARM
   PlayAndEarnSignInScreen(
     source = source,
     navigateBack = navigateBack,
@@ -162,7 +165,7 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
         Palette.Secondary.copy(alpha = 0.2f),
         Palette.Secondary.copy(alpha = 0.6f),
       )
-    ),
+    ).takeUnless { steps },
     idleContent = { onSignInClick -> PaERewardSignInIdle(onSignInClick = onSignInClick) },
   )
 }
@@ -238,7 +241,7 @@ private fun PaESignInScreenContent(
 }
 
 /**
- * The Start earning sign-in. AND-1039: today's screen, or the one that shows the rewards; the
+ * The Start earning sign-in. AND-1039: today's screen, or the one that shows the steps; the
  * title test's slot is inside both, so a guest here is in both tests.
  */
 @Composable
@@ -248,12 +251,11 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
     surface = "pae_sign_in",
     navigate = {},
   ) { arm, _, seen ->
-    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
-      PaESignInPrizesIdle(
-        variant = PaESignInVariant.START,
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      PaESignInStepsIdle(
         onSignInClick = onSignInClick,
+        title = { PaESignInTitleSlot(surface = "pae_sign_in") },
         modifier = seen,
-        title = { PaESignInTitleSlot() },
       )
     } else {
       PaESignInPlainIdle(onSignInClick = onSignInClick, modifier = seen)
@@ -263,10 +265,10 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
 
 // AND-1035: only a guest gets here, so only guests count as exposed.
 @Composable
-private fun PaESignInTitleSlot() {
+private fun PaESignInTitleSlot(surface: String) {
   ExperimentSlot(
     experiment = paeMoneyFirst,
-    surface = "pae_sign_in",
+    surface = surface,
     navigate = {},
   ) { arm, _, seen ->
     Text(
@@ -310,7 +312,7 @@ private fun PaESignInPlainIdle(onSignInClick: () -> Unit, modifier: Modifier = M
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      PaESignInTitleSlot()
+      PaESignInTitleSlot(surface = "pae_sign_in")
 
       Text(
         text = stringResource(R.string.play_and_earn_login_unlock_access_body),
@@ -336,18 +338,19 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
   val amount = (rewardState as? RewardState.Unclaimed)?.reward?.rewardAmount
     ?: PAE_DEFAULT_REWARD_AMOUNT
 
-  // AND-1039: today's screen, or the one that shows the rewards. It has no title.
+  // AND-1039: today's screen, or the one that shows the steps.
   ExperimentSlot(
     experiment = paeSignInInfo,
     surface = "pae_reward_sign_in",
     navigate = {},
   ) { arm, _, seen ->
-    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
-      PaESignInPrizesIdle(
-        variant = PaESignInVariant.BONUS,
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      // The same screen as Start earning: the title and the bonus chip say what the plain
+      // sentence says. Its title is in the title test here too.
+      PaESignInStepsIdle(
         onSignInClick = onSignInClick,
+        title = { PaESignInTitleSlot(surface = "pae_reward_sign_in") },
         modifier = seen,
-        bonusAmount = amount,
       )
     } else {
       PaERewardSignInPlainIdle(amount = amount, onSignInClick = onSignInClick, modifier = seen)
@@ -412,19 +415,18 @@ private fun PaEInstallSignInIdle(
   pending: PendingInstall?,
   onSignInClick: () -> Unit,
 ) {
-  // AND-1039: today's screen, or the one that shows the rewards, with this game first.
+  // AND-1039: today's screen, or the one that shows the steps, with this game first.
   ExperimentSlot(
     experiment = paeSignInInfo,
     surface = "pae_install_sign_in",
     navigate = {},
   ) { arm, _, seen ->
-    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
-      PaESignInPrizesIdle(
-        variant = PaESignInVariant.INSTALL,
+    if (arm == PAE_SIGN_IN_STEPS_ARM) {
+      PaESignInStepsIdle(
         onSignInClick = onSignInClick,
-        modifier = seen,
-        pending = pending,
         title = { PaEInstallSignInTitleSlot(pending?.rewardAmount) },
+        modifier = seen,
+        pendingGame = pending?.appName,
       )
     } else {
       PaEInstallSignInPlainIdle(

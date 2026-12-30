@@ -28,16 +28,21 @@ import java.math.BigDecimal
  * code", or, without a rate, the codes themselves (no money anywhere without one).
  *
  * @param reward the reward's amount; null without a rate.
+ * @param firstStep the first step when it is not the general one: the sign-in screen names
+ *   the game being installed (AND-1039).
+ * @param showTitle false where the steps stand without their "How it works" title.
  */
 @Composable
 fun PaEHowItWorks(
   threshold: Long,
   reward: BigDecimal?,
   modifier: Modifier = Modifier,
+  firstStep: String? = null,
+  showTitle: Boolean = true,
 ) {
   val units = PaEValue.Units(threshold).text()
   val steps = listOf(
-    stringResource(R.string.play_and_earn_hub_how_install),
+    firstStep ?: stringResource(R.string.play_and_earn_hub_how_install),
     stringResource(R.string.play_and_earn_hub_how_missions),
     reward
       ?.let { stringResource(R.string.play_and_earn_hub_how_swap, units, formatMoney(it)) }
@@ -49,11 +54,13 @@ fun PaEHowItWorks(
       .padding(horizontal = 16.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
-    Text(
-      text = stringResource(R.string.play_and_earn_how_it_works_title),
-      style = AGTypography.InputsL,
-      color = Palette.White,
-    )
+    if (showTitle) {
+      Text(
+        text = stringResource(R.string.play_and_earn_how_it_works_title),
+        style = AGTypography.InputsL,
+        color = Palette.White,
+      )
+    }
     steps.forEachIndexed { index, step ->
       Row(
         modifier = Modifier
