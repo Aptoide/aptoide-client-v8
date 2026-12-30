@@ -697,6 +697,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Belki sonra</string>
   <string name="play_and_earn_earn_amount_badge">%1$s kazan</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s oyuncuları buna geçiyor</string>
+  <string name="competitive_ad_headline_like">%1$s hoşuna mı gidiyor? Bunu dene</string>
+  <string name="competitive_ad_headline_alternative">%1$s için yeni bir alternatif</string>
   <string name="account_sign_in_title">Giriş yap</string>
   <string name="account_sign_in_play_and_earn_body">Değerlendirme ve yorum yazmak ya da Play &amp; Earn ile ödül kazanmak için giriş yapın.</string>
   <string name="account_sign_in_email_button">E-posta ile devam et</string>

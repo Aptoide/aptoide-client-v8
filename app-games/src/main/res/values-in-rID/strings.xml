@@ -673,6 +673,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Mungkin nanti</string>
   <string name="play_and_earn_earn_amount_badge">Hasilkan %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Pemain %1$s beralih ke</string>
+  <string name="competitive_ad_headline_like">Suka %1$s? Coba yang ini</string>
+  <string name="competitive_ad_headline_alternative">Alternatif baru untuk %1$s</string>
   <string name="account_sign_in_title">Masuk</string>
   <string name="account_sign_in_play_and_earn_body">Masuk untuk menulis ulasan dan komentar, atau untuk mendapatkan hadiah dengan Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Lanjutkan dengan email</string>

@@ -745,6 +745,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Возможно, позже</string>
   <string name="play_and_earn_earn_amount_badge">Заработайте %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Игроки %1$s переходят на</string>
+  <string name="competitive_ad_headline_like">Нравится %1$s? Попробуйте это</string>
+  <string name="competitive_ad_headline_alternative">Свежая альтернатива игре %1$s</string>
   <string name="account_sign_in_title">Войти</string>
   <string name="account_sign_in_play_and_earn_body">Войдите, чтобы писать отзывы и комментарии или получать награды в Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Продолжить с эл. почтой</string>

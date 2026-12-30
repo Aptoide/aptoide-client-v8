@@ -226,4 +226,8 @@
   <string name="top_charts_installed_hide">Ocultar</string>
   <string name="top_charts_filter_all">Todo</string>
   <string name="top_charts_all_installed_body">Ya tienes en el teléfono todo lo que hay en esta lista</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Los jugadores de %1$s se pasan a</string>
+  <string name="competitive_ad_headline_like">¿Te gusta %1$s? Prueba este</string>
+  <string name="competitive_ad_headline_alternative">Una nueva alternativa a %1$s</string>
 </resources>

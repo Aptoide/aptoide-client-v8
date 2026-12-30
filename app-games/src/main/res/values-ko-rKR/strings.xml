@@ -725,6 +725,10 @@
   <string name="play_and_earn_earn_title">%1$s 벌기</string>
   <string name="play_and_earn_more_games_more">더 많은 게임. 더 많은 %1$s.</string>
   <string name="play_and_earn_earn_amount_badge">%1$s 벌기</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s 플레이어들이 갈아타는 게임</string>
+  <string name="competitive_ad_headline_like">%1$s 좋아하세요? 이 게임도 해보세요</string>
+  <string name="competitive_ad_headline_alternative">%1$s의 새로운 대안</string>
   <string name="account_sign_in_title">로그인</string>
   <string name="account_sign_in_play_and_earn_body">로그인하여 리뷰와 댓글을 작성하거나 Play &amp; Earn으로 보상을 받으세요.</string>
   <string name="account_sign_in_email_button">이메일로 계속</string>

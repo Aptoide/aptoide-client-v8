@@ -697,6 +697,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Misschien later</string>
   <string name="play_and_earn_earn_amount_badge">Verdien %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Spelers van %1$s stappen over op</string>
+  <string name="competitive_ad_headline_like">Fan van %1$s? Probeer deze game</string>
+  <string name="competitive_ad_headline_alternative">Een fris alternatief voor %1$s</string>
   <string name="account_sign_in_title">Inloggen</string>
   <string name="account_sign_in_play_and_earn_body">Log in om recensies en reacties te schrijven of om beloningen te verdienen met Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Doorgaan met e-mail</string>

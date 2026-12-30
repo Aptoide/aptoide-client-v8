@@ -673,6 +673,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">後で</string>
   <string name="play_and_earn_earn_amount_badge">%1$s を獲得</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$sプレイヤーの乗り換え先</string>
+  <string name="competitive_ad_headline_like">%1$sが好きなら、次はこちら</string>
+  <string name="competitive_ad_headline_alternative">%1$sに代わる新しい選択肢</string>
   <string name="account_sign_in_title">ログイン</string>
   <string name="account_sign_in_play_and_earn_body">ログインすると、レビューやコメントを書いたり、Play &amp; Earnで報酬を獲得したりできます。</string>
   <string name="account_sign_in_email_button">メールで続ける</string>

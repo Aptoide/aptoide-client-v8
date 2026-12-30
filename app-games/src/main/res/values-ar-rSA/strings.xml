@@ -793,6 +793,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">ربما لاحقًا</string>
   <string name="play_and_earn_earn_amount_badge">اربح %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">لاعبو %1$s ينتقلون إلى</string>
+  <string name="competitive_ad_headline_like">هل تحب %1$s؟ جرّب هذه اللعبة</string>
+  <string name="competitive_ad_headline_alternative">بديل جديد للعبة %1$s</string>
   <string name="account_sign_in_title">تسجيل الدخول</string>
   <string name="account_sign_in_play_and_earn_body">سجّل الدخول لكتابة المراجعات والتعليقات، أو لكسب المكافآت مع Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">المتابعة بالبريد الإلكتروني</string>

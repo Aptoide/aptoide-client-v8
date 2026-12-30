@@ -745,6 +745,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Можливо, пізніше</string>
   <string name="play_and_earn_earn_amount_badge">Заробіть %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Гравці %1$s переходять на</string>
+  <string name="competitive_ad_headline_like">Подобається %1$s? Спробуйте це</string>
+  <string name="competitive_ad_headline_alternative">Свіжа альтернатива грі %1$s</string>
   <string name="account_sign_in_title">Увійти</string>
   <string name="account_sign_in_play_and_earn_body">Увійдіть, щоб писати відгуки й коментарі або отримувати винагороди в Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Продовжити з електронною поштою</string>

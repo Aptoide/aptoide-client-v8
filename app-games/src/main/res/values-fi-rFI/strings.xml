@@ -697,6 +697,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Ehkä myöhemmin</string>
   <string name="play_and_earn_earn_amount_badge">Ansaitse %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Pelin %1$s pelaajat vaihtavat tähän</string>
+  <string name="competitive_ad_headline_like">Pidätkö pelistä %1$s? Kokeile tätä</string>
+  <string name="competitive_ad_headline_alternative">Tuore vaihtoehto pelille %1$s</string>
   <string name="account_sign_in_title">Kirjaudu sisään</string>
   <string name="account_sign_in_play_and_earn_body">Kirjaudu sisään kirjoittaaksesi arvosteluja ja kommentteja tai ansaitaksesi palkintoja Play &amp; Earnilla.</string>
   <string name="account_sign_in_email_button">Jatka sähköpostilla</string>

@@ -721,6 +721,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Poate mai târziu</string>
   <string name="play_and_earn_earn_amount_badge">Câștigă %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Jucătorii de %1$s trec la</string>
+  <string name="competitive_ad_headline_like">Îți place %1$s? Încearcă și asta</string>
+  <string name="competitive_ad_headline_alternative">O nouă alternativă la %1$s</string>
   <string name="account_sign_in_title">Conectare</string>
   <string name="account_sign_in_play_and_earn_body">Conectează-te pentru a scrie recenzii și comentarii sau pentru a câștiga recompense cu Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Continuă cu e-mailul</string>

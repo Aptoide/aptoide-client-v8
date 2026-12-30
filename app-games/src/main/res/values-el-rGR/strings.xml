@@ -697,6 +697,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Ίσως αργότερα</string>
   <string name="play_and_earn_earn_amount_badge">Κερδίστε %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Οι παίκτες του %1$s περνούν στο</string>
+  <string name="competitive_ad_headline_like">Σας αρέσει το %1$s; Δοκιμάστε αυτό</string>
+  <string name="competitive_ad_headline_alternative">Μια νέα εναλλακτική για το %1$s</string>
   <string name="account_sign_in_title">Σύνδεση</string>
   <string name="account_sign_in_play_and_earn_body">Συνδεθείτε για να γράφετε κριτικές και σχόλια ή για να κερδίζετε ανταμοιβές με το Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Συνέχεια με email</string>
