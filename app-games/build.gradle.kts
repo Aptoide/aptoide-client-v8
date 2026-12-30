@@ -682,6 +682,15 @@ fun Project.warnOnMissingAdProperties(brand: String, missingProperties: List<Str
   }
 }
 
+// CompetitiveHeadlineTranslationsTest reads the strings of every language from the source
+// folder. Without them as an input, a change to a translation alone leaves the test task up to
+// date, and the test that guards it does not run
+tasks.withType<Test>().configureEach {
+  inputs.files(fileTree("src/main/res") { include("values*/strings.xml") })
+    .withPropertyName("stringsReadByTests")
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 fun String.toBuildConfigString(): String {
   return "\"${replace("\\", "\\\\").replace("\"", "\\\"")}\""
 }
