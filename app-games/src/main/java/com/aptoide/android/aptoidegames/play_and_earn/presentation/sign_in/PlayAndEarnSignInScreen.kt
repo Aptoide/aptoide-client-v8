@@ -1,7 +1,6 @@
 package com.aptoide.android.aptoidegames.play_and_earn.presentation.sign_in
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -47,7 +45,6 @@ import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
 import com.aptoide.android.aptoidegames.experiments.PAE_SIGN_IN_STEPS_ARM
 import com.aptoide.android.aptoidegames.experiments.paeMoneyFirst
 import com.aptoide.android.aptoidegames.experiments.paeSignInInfo
-import com.aptoide.android.aptoidegames.experiments.rememberAssignment
 import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEPendingInstallHolder.PendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
@@ -153,19 +150,11 @@ fun playAndEarnRewardSignInScreen() = ScreenData.withAnalytics(
   val source = args?.getString(SOURCE_ARG)
     ?.let { name -> PaESignInSource.entries.firstOrNull { it.name == name } }
     ?: PaESignInSource.REWARD
-  // AND-1039: the steps screen is the same from every entry, on the plain background.
-  val steps = rememberAssignment(paeSignInInfo)?.arm == PAE_SIGN_IN_STEPS_ARM
+  // AND-1039: on the plain background, as the other sign-in screens; it had a purple gradient.
   PlayAndEarnSignInScreen(
     source = source,
     navigateBack = navigateBack,
     onSignInSuccess = navigateBack,
-    // Same gradient the apkfy reward screens use (Palette.Secondary 0.2 -> 0.6 over black).
-    backgroundBrush = Brush.verticalGradient(
-      colors = listOf(
-        Palette.Secondary.copy(alpha = 0.2f),
-        Palette.Secondary.copy(alpha = 0.6f),
-      )
-    ).takeUnless { steps },
     idleContent = { onSignInClick -> PaERewardSignInIdle(onSignInClick = onSignInClick) },
   )
 }
@@ -175,7 +164,6 @@ private fun PlayAndEarnSignInScreen(
   source: PaESignInSource,
   navigateBack: () -> Unit,
   onSignInSuccess: () -> Unit,
-  backgroundBrush: Brush? = null,
   idleContent: @Composable (onSignInClick: () -> Unit) -> Unit = { onSignInClick ->
     PaESignInScreenIdle(onSignInClick = onSignInClick)
   },
@@ -188,20 +176,7 @@ private fun PlayAndEarnSignInScreen(
 
   GoogleSignInEventHandler(onSuccess = onSignInSuccess)
 
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .then(
-        // Optional gradient background (e.g. the reward sign-in flow mirrors the apkfy screens).
-        if (backgroundBrush != null) {
-          Modifier
-            .background(Palette.Black)
-            .background(backgroundBrush)
-        } else {
-          Modifier
-        }
-      )
-  ) {
+  Column(modifier = Modifier.fillMaxSize()) {
     AppGamesTopBar(
       navigateBack = navigateBack,
       title = stringResource(R.string.play_and_earn_start_earning_title)
