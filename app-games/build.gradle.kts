@@ -253,6 +253,15 @@ android {
         name = "GOOGLE_AUTH_CLIENT_ID",
         value = "\"${project.property("GOOGLE_AUTH_CLIENT_ID_DEV")}\""
       )
+      // The rules of the competitive placement. -PSTUDIO_LIVEOPS_HOST= reads them from another
+      // server, or with nothing after it from none, which turns the placement off
+      val liveOpsHost = project.findProperty("STUDIO_LIVEOPS_HOST")
+        ?: "https://liveops-studio.dev.aptoide.com"
+      buildConfigField(
+        type = "String",
+        name = "STUDIO_LIVEOPS_HOST",
+        value = "\"$liveOpsHost\""
+      )
     }
 
     create("prod") {
@@ -307,6 +316,15 @@ android {
         type = "String",
         name = "GOOGLE_AUTH_CLIENT_ID",
         value = "\"${project.property("GOOGLE_AUTH_CLIENT_ID_PROD")}\""
+      )
+      // The rules of the competitive placement. -PSTUDIO_LIVEOPS_HOST= reads them from another
+      // server, or with nothing after it from none, which turns the placement off
+      val liveOpsHost = project.findProperty("STUDIO_LIVEOPS_HOST")
+        ?: "https://liveops-studio.aptoide.com"
+      buildConfigField(
+        type = "String",
+        name = "STUDIO_LIVEOPS_HOST",
+        value = "\"$liveOpsHost\""
       )
     }
   }
