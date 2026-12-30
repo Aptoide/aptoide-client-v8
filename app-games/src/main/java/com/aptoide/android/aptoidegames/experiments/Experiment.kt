@@ -1,5 +1,7 @@
 package com.aptoide.android.aptoidegames.experiments
 
+import com.aptoide.android.aptoidegames.ads.competitive.COMPETITIVE_CARD_ARM
+
 /**
  * An A/B test: a slot of the app that shows one of several [arms], with [control] being the
  * screen as it is without the test. A user outside the test sees control as well, and is in
@@ -282,8 +284,8 @@ internal const val PAE_MONEY_ARM = "money"
 /**
  * What a guest sees on the Play & Earn sign-in screens (AND-1039): today's screen (`plain`),
  * against one that shows the way to a reward: the welcome bonus and the three steps of the
- * Rewards screen (`steps`). It is the outer slot of those screens and [paeMoneyFirst], which keeps the
- * titles, the inner one. Its arm is a user property as well, see [tellArm].
+ * Rewards screen (`steps`). It is the outer slot of those screens and [paeMoneyFirst], which
+ * keeps the titles, the inner one. Its arm is a user property as well, see [tellArm].
  *
  * Declared above [declaredExperiments]: a file's values are set in the order they are written.
  */
@@ -295,6 +297,24 @@ internal val paeSignInInfo = Experiment(
 
 /** The arm of [paeSignInInfo] that shows the steps to a reward. */
 internal const val PAE_SIGN_IN_STEPS_ARM = "steps"
+
+/**
+ * The ad of a search for a competitor of a promoted game, and of that competitor's page:
+ * today's ad (`ad`), against a card with the game under a sentence that names the competitor
+ * (`card`). Only a screen that a live-ops rule applies to is in it: on any other, both arms
+ * would show the same.
+ *
+ * One experiment for both screens and with a short name: the results already report three
+ * tests, and what is installed from a page opened there has to name them all in the 100
+ * characters Firebase keeps.
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val competitiveAd = Experiment(
+  key = "comp_ad",
+  arms = listOf("ad", COMPETITIVE_CARD_ARM),
+  control = "ad",
+)
 
 /**
  * The experiments this build can run. One is added here by the change that builds its arms,
@@ -321,6 +341,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeSeasonal,
   paeMoneyFirst,
   paeSignInInfo,
+  competitiveAd,
 )
 
 /**

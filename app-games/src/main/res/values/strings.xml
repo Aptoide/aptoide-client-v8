@@ -814,6 +814,10 @@
   <string name="play_and_earn_earn_amount_badge">Earn %1$s</string>
   <string name="native_ad_title">Sponsored</string>
   <string name="native_ad_badge" translatable="false">AD</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s players are switching to</string>
+  <string name="competitive_ad_headline_like">Like %1$s? Try this next</string>
+  <string name="competitive_ad_headline_alternative">A fresh alternative to %1$s</string>
   <string name="account_sign_in_title">Sign in</string>
   <string name="account_sign_in_play_and_earn_body">Sign in to write reviews and comments, or to earn rewards with Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Continue with email</string>

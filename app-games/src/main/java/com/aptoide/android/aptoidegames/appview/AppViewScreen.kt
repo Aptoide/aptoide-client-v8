@@ -92,6 +92,10 @@ import com.aptoide.android.aptoidegames.BottomSheetContent
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
 import com.aptoide.android.aptoidegames.account.accountEmailSignInRoute
+import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveTrigger
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveAdSlot
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveAppViewCard
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.rememberCompetitiveAd
 import com.aptoide.android.aptoidegames.ads.native_ads.NativeAdSlot
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberAppDetailBottomNativeAd
 import com.aptoide.android.aptoidegames.ads.native_ads.rememberAppDetailNativeAd
@@ -762,6 +766,9 @@ fun DetailsView(
   // the tabs, untouched.
   val topNativeAd = rememberAppDetailNativeAd()
   val bottomNativeAd = rememberAppDetailBottomNativeAd()
+  // On a competitor's page the top slot may show a promoted game instead: the ad is then not
+  // composed, so it is never requested
+  val competitive = rememberCompetitiveAd(CompetitiveTrigger.Page(app.packageName))
   // Null where this build has no reviews, or its config has them off: the tab is then what
   // it was before there were any
   val (reviews, loadMoreReviews) = rememberReviews(app.packageName)
@@ -772,9 +779,25 @@ fun DetailsView(
   ) {
     app.screenshots?.let { ScreenshotsList(it) }
 
-    NativeAdSlot(
-      viewModel = topNativeAd,
-      modifier = Modifier.padding(top = 16.dp),
+    CompetitiveAdSlot(
+      competitive = competitive,
+      surface = "app_view",
+      navigate = navigate,
+      card = { ad, actions, seen ->
+        CompetitiveAppViewCard(
+          ad = ad,
+          actions = actions,
+          modifier = Modifier
+            .padding(top = 24.dp, start = 16.dp, end = 16.dp)
+            .then(seen),
+        )
+      },
+      ordinary = {
+        NativeAdSlot(
+          viewModel = topNativeAd,
+          modifier = Modifier.padding(top = 16.dp),
+        )
+      },
     )
 
     app.news?.let {

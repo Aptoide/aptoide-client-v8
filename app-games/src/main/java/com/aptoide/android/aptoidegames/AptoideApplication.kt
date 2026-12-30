@@ -7,6 +7,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.viewModelScope
 import androidx.work.Configuration
 import androidx.work.Configuration.Provider
@@ -25,6 +28,8 @@ import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import coil.util.DebugLogger
 import com.aptoide.android.aptoidegames.ads.APP_OPEN_ADS_ENABLED
+import com.aptoide.android.aptoidegames.ads.COMPETITIVE_ADS_AVAILABLE
+import com.aptoide.android.aptoidegames.ads.competitive.data.CompetitiveAdsRepository
 import com.aptoide.android.aptoidegames.analytics.BIAnalytics
 import com.aptoide.android.aptoidegames.analytics.GenericAnalytics
 import com.aptoide.android.aptoidegames.app_open_ads.AppOpenAdInitializer
@@ -157,6 +162,10 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
   @Inject
   lateinit var paeMissionFunnel: Lazy<PaEMissionFunnel>
 
+  // Lazy so that its store and its client are built on the IO thread, and in no build without it
+  @Inject
+  internal lateinit var competitiveAds: Lazy<CompetitiveAdsRepository>
+
   @Inject
   lateinit var paeMissionsFetches: PaEMissionsFetches
 
@@ -185,6 +194,23 @@ class AptoideApplication : Application(), ImageLoaderFactory, Provider {
     initInstalledPackagesSyncManager()
     initPaEInstallReports()
     initPaEMissionFunnel()
+    initCompetitiveAds()
+  }
+
+  // The rules are asked for whenever the app comes to the front, its start included. The
+  // repository says when it is too soon to ask again
+  private fun initCompetitiveAds() {
+    if (!COMPETITIVE_ADS_AVAILABLE || applicationContext.isObbMoverProcess()) return
+    ProcessLifecycleOwner.get().lifecycle.addObserver(
+      object : DefaultLifecycleObserver {
+        override fun onStart(owner: LifecycleOwner) {
+          CoroutineScope(Dispatchers.IO).launch {
+            runCatching { competitiveAds.get().refresh() }
+              .onFailure { Timber.e(it, "Failed to refresh the competitive placement.") }
+          }
+        }
+      }
+    )
   }
 
   // AND-954: reports the Play & Earn installs that finished while the app was not running, then

@@ -8,7 +8,8 @@ import org.junit.jupiter.api.Test
 
 /**
  * Structural guard for the "no MAX ads in RTB, Updates, reward, bonus or install-management
- * surfaces" rule. These screens must never reference the MAX native / MREC ad code; the only
+ * surfaces" rule. These screens must never reference the MAX native / MREC ad code, nor the
+ * card of the competitive placement (docs/COMPETITIVE_PLACEMENTS.md); the only
  * shared renderer (`AppsList`) takes an explicit opt-in. The guard reads the sources, so a file
  * that is renamed or moved fails loudly instead of silently passing.
  */
@@ -32,6 +33,7 @@ internal class AdExclusionGuardTest {
   private val forbidden = listOf(
     "native_ads", "NativeAd", "MrecAdSlot", "MaxAdView", "MaxNative", "ads.search", "ads.mrec",
     "SearchAdOpportunity", "SearchAdSlotViewModel", "rememberSearchAdSlot", "AppLovin", "MaxAd",
+    "ads.competitive", "CompetitiveAd",
   )
 
   /** Every file outside the ads package that may reference the MAX ad code. */
@@ -44,6 +46,13 @@ internal class AdExclusionGuardTest {
     "SearchScreen.kt",
     "SearchStartView.kt",
     "TopChartsView.kt",
+  )
+
+  /** The only screens with a place for the card of a promoted game. */
+  private val competitiveHosts = setOf(
+    "AppViewScreen.kt",
+    "SearchScreen.kt",
+    "SearchTopViews.kt",
   )
 
   @Test
@@ -97,6 +106,40 @@ internal class AdExclusionGuardTest {
       assertTrue(hosts.isNotEmpty(), "the guard found no ad hosts; the scan is broken")
       assertTrue((hosts - allowedAdHosts).isEmpty(), "unexpected ad hosts: ${hosts - allowedAdHosts}")
     }
+
+  @Test
+  fun `Only the search results and the app page have a place for the competitive card`() =
+    scenario {
+      m Given "every Kotlin source outside the ads package, in every source set"
+      val sources = File(System.getProperty("user.dir"), "src")
+        .listFiles { f -> f.isDirectory && !f.name.startsWith("test") }.orEmpty()
+        .flatMap { set -> set.walkTopDown().filter { it.extension == "kt" }.toList() }
+        .filterNot { "/ads/" in it.path }
+
+      m When "the files that use what draws the card are collected"
+      val hosts = sources.filter { "ads.competitive.presentation" in it.readText() }
+        .map { it.name }.toSet()
+
+      m Then "they are those two screens and no other"
+      assertEquals(competitiveHosts, hosts)
+    }
+
+  // Nobody pays for this place: it is the store that recommends a game of its own
+  @Test
+  fun `The competitive card is not labelled as an ad`() = scenario {
+    m Given "every source of the competitive card"
+    val sources = File(root, "ads/competitive").walkTopDown().filter { it.extension == "kt" }
+      .toList()
+
+    m When "the ones that use the labels of the paid ads are collected"
+    val labelled = sources.filter { file ->
+      listOf("native_ad_badge", "native_ad_title").any { it in file.readText() }
+    }.map { it.name }
+
+    m Then "there are none"
+    assertTrue(sources.isNotEmpty(), "the card has moved")
+    assertEquals(emptyList<String>(), labelled)
+  }
 
   @Test
   fun `Remote Config defaults keep Search native without overriding placement controls`() = scenario {
