@@ -439,6 +439,8 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Log in om tot %1$s te verdienen</string>
   <string name="play_and_earn_install_sign_in_body">Log in met je Google-account om beloningen te verdienen met %1$s.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Log in met je Google-account om beloningen te verdienen met deze game.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s welkomstbonus</string>
+  <string name="play_and_earn_sign_in_trust_line">Log veilig in met Google om je beloningen bij te houden.</string>
   <string name="play_and_earn_rewards_paused_title">Beloningen gepauzeerd</string>
   <string name="play_and_earn_rewards_paused_body">We wachten tot de game je installatie bevestigt. Blijf spelen: je beloningen starten zodra dat gebeurt.</string>
   <string name="play_and_earn_refused_update_body">Werk de app bij om beloningen te blijven verdienen</string>

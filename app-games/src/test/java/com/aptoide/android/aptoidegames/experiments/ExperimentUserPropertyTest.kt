@@ -66,6 +66,20 @@ internal class ExperimentUserPropertyTest {
     assertEquals(listOf(UserProperty("exp_pae_money_first", arm)), sender.sent)
   }
 
+  // AND-1039: the sign-in screen test is read from the same sign-in events.
+  @ParameterizedTest
+  @ValueSource(strings = ["plain", "prizes"])
+  fun `The sign-in screen test has its arm as a user property too`(arm: String) = coScenario {
+    m Given "a config that puts this user in an arm of the sign-in screen test"
+    val assignments = assignments { arm }
+
+    m When "the arms are decided as the app starts"
+    assignments.decideAhead(listOf(paeSignInInfo))
+
+    m Then "the property is that arm, under the test's own name"
+    assertEquals(listOf(UserProperty("exp_pae_sign_in_info", arm)), sender.sent)
+  }
+
   @Test
   fun `The property is the arm the user sees, not another the config answers later`() =
     coScenario {

@@ -469,6 +469,8 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Войдите, чтобы заработать до %1$s</string>
   <string name="play_and_earn_install_sign_in_body">Чтобы получать награды в %1$s, войдите с помощью аккаунта Google.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Чтобы получать награды в этой игре, войдите с помощью аккаунта Google.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s приветственный бонус</string>
+  <string name="play_and_earn_sign_in_trust_line">Безопасно войдите через Google, чтобы следить за своими наградами.</string>
   <string name="play_and_earn_rewards_paused_title">Награды приостановлены</string>
   <string name="play_and_earn_rewards_paused_body">Мы ждём, пока игра подтвердит вашу установку. Продолжайте играть: награды начнутся сразу после подтверждения.</string>
   <string name="play_and_earn_refused_update_body">Обновите приложение, чтобы продолжать получать награды</string>

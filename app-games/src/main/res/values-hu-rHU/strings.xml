@@ -439,6 +439,8 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">Jelentkezz be, és szerezz akár %1$s-t</string>
   <string name="play_and_earn_install_sign_in_body">A(z) %1$s játékkal szerezhető jutalmakhoz jelentkezz be a Google-fiókoddal.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Az ezzel a játékkal szerezhető jutalmakhoz jelentkezz be a Google-fiókoddal.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s üdvözlő bónusz</string>
+  <string name="play_and_earn_sign_in_trust_line">Jelentkezz be biztonságosan Google-fiókkal, hogy követhesd a jutalmaidat.</string>
   <string name="play_and_earn_rewards_paused_title">Jutalmak szüneteltetve</string>
   <string name="play_and_earn_rewards_paused_body">Várjuk, hogy a játék megerősítse a telepítésedet. Játssz tovább: a jutalmaid azonnal elindulnak, amint ez megtörténik.</string>
   <string name="play_and_earn_refused_update_body">Frissítsd az alkalmazást, hogy továbbra is jutalmakat szerezz</string>

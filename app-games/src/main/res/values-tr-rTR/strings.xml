@@ -439,6 +439,8 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">%1$s tutarına kadar kazanmak için giriş yapın</string>
   <string name="play_and_earn_install_sign_in_body">%1$s ile ödül kazanmak için Google hesabınızla giriş yapın.</string>
   <string name="play_and_earn_install_sign_in_body_generic">Bu oyunla ödül kazanmak için Google hesabınızla giriş yapın.</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s hoş geldin bonusu</string>
+  <string name="play_and_earn_sign_in_trust_line">Ödüllerinizi takip etmek için Google ile güvenle giriş yapın.</string>
   <string name="play_and_earn_rewards_paused_title">Ödüller duraklatıldı</string>
   <string name="play_and_earn_rewards_paused_body">Oyunun kurulumunuzu onaylamasını bekliyoruz. Oynamaya devam edin: onaylanır onaylanmaz ödülleriniz başlar.</string>
   <string name="play_and_earn_refused_update_body">Ödül kazanmaya devam etmek için uygulamayı güncelleyin</string>

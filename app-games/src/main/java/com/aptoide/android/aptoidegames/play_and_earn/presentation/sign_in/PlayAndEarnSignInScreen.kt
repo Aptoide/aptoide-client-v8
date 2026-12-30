@@ -44,7 +44,10 @@ import com.aptoide.android.aptoidegames.analytics.presentation.withAnalytics
 import com.aptoide.android.aptoidegames.design_system.IndeterminateCircularLoading
 import com.aptoide.android.aptoidegames.error_views.GenericErrorView
 import com.aptoide.android.aptoidegames.experiments.ExperimentSlot
+import com.aptoide.android.aptoidegames.experiments.PAE_SIGN_IN_PRIZES_ARM
 import com.aptoide.android.aptoidegames.experiments.paeMoneyFirst
+import com.aptoide.android.aptoidegames.experiments.paeSignInInfo
+import com.aptoide.android.aptoidegames.play_and_earn.domain.PaEPendingInstallHolder.PendingInstall
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.PaESignInSource
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.analytics.rememberPaEAnalytics
 import com.aptoide.android.aptoidegames.play_and_earn.presentation.components.PaEInstallLoginGateViewModel
@@ -120,11 +123,7 @@ fun playAndEarnInstallSignInScreen() = ScreenData.withAnalytics(
       navigateBack()
     },
     idleContent = { onSignInClick ->
-      PaEInstallSignInIdle(
-        appName = pendingInstall?.appName,
-        gameAmount = pendingInstall?.rewardAmount,
-        onSignInClick = onSignInClick,
-      )
+      PaEInstallSignInIdle(pending = pendingInstall, onSignInClick = onSignInClick)
     },
   )
 }
@@ -238,8 +237,50 @@ private fun PaESignInScreenContent(
   }
 }
 
+/**
+ * The Start earning sign-in. AND-1039: today's screen, or the one that shows the rewards; the
+ * title test's slot is inside both, so a guest here is in both tests.
+ */
 @Composable
 private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
+      PaESignInPrizesIdle(
+        variant = PaESignInVariant.START,
+        onSignInClick = onSignInClick,
+        modifier = seen,
+        title = { PaESignInTitleSlot() },
+      )
+    } else {
+      PaESignInPlainIdle(onSignInClick = onSignInClick, modifier = seen)
+    }
+  }
+}
+
+// AND-1035: only a guest gets here, so only guests count as exposed.
+@Composable
+private fun PaESignInTitleSlot() {
+  ExperimentSlot(
+    experiment = paeMoneyFirst,
+    surface = "pae_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    Text(
+      text = paESignInTitle(arm, rememberRedeemRewardAmount()).string(),
+      modifier = seen,
+      style = AGTypography.Title,
+      color = Palette.Yellow100,
+      textAlign = TextAlign.Center
+    )
+  }
+}
+
+@Composable
+private fun PaESignInPlainIdle(onSignInClick: () -> Unit, modifier: Modifier = Modifier) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
   )
@@ -250,7 +291,7 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -269,20 +310,7 @@ private fun PaESignInScreenIdle(onSignInClick: () -> Unit) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      // AND-1035: only a guest gets here, so only guests count as exposed.
-      ExperimentSlot(
-        experiment = paeMoneyFirst,
-        surface = "pae_sign_in",
-        navigate = {},
-      ) { arm, _, seen ->
-        Text(
-          text = paESignInTitle(arm, rememberRedeemRewardAmount()).string(),
-          modifier = seen,
-          style = AGTypography.Title,
-          color = Palette.Yellow100,
-          textAlign = TextAlign.Center
-        )
-      }
+      PaESignInTitleSlot()
 
       Text(
         text = stringResource(R.string.play_and_earn_login_unlock_access_body),
@@ -308,6 +336,31 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
   val amount = (rewardState as? RewardState.Unclaimed)?.reward?.rewardAmount
     ?: PAE_DEFAULT_REWARD_AMOUNT
 
+  // AND-1039: today's screen, or the one that shows the rewards. It has no title.
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_reward_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
+      PaESignInPrizesIdle(
+        variant = PaESignInVariant.BONUS,
+        onSignInClick = onSignInClick,
+        modifier = seen,
+        bonusAmount = amount,
+      )
+    } else {
+      PaERewardSignInPlainIdle(amount = amount, onSignInClick = onSignInClick, modifier = seen)
+    }
+  }
+}
+
+@Composable
+private fun PaERewardSignInPlainIdle(
+  amount: String,
+  onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
   )
@@ -317,7 +370,7 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -356,9 +409,58 @@ private fun PaERewardSignInIdle(onSignInClick: () -> Unit) {
 /** Idle state when sign-in is required before installing a Play & Earn game: names the game. */
 @Composable
 private fun PaEInstallSignInIdle(
+  pending: PendingInstall?,
+  onSignInClick: () -> Unit,
+) {
+  // AND-1039: today's screen, or the one that shows the rewards, with this game first.
+  ExperimentSlot(
+    experiment = paeSignInInfo,
+    surface = "pae_install_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    if (arm == PAE_SIGN_IN_PRIZES_ARM) {
+      PaESignInPrizesIdle(
+        variant = PaESignInVariant.INSTALL,
+        onSignInClick = onSignInClick,
+        modifier = seen,
+        pending = pending,
+        title = { PaEInstallSignInTitleSlot(pending?.rewardAmount) },
+      )
+    } else {
+      PaEInstallSignInPlainIdle(
+        appName = pending?.appName,
+        gameAmount = pending?.rewardAmount,
+        onSignInClick = onSignInClick,
+        modifier = seen,
+      )
+    }
+  }
+}
+
+// AND-1035: only a guest gets here, so only guests count as exposed.
+@Composable
+private fun PaEInstallSignInTitleSlot(gameAmount: BigDecimal?) {
+  ExperimentSlot(
+    experiment = paeMoneyFirst,
+    surface = "pae_install_sign_in",
+    navigate = {},
+  ) { arm, _, seen ->
+    Text(
+      text = paEInstallSignInTitle(arm, gameAmount).string(),
+      modifier = seen,
+      style = AGTypography.Title,
+      color = Palette.Yellow100,
+      textAlign = TextAlign.Center
+    )
+  }
+}
+
+@Composable
+private fun PaEInstallSignInPlainIdle(
   appName: String?,
   gameAmount: BigDecimal?,
   onSignInClick: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val composition by rememberLottieComposition(
     LottieCompositionSpec.RawRes(R.raw.play_and_earn_login_animation)
@@ -369,7 +471,7 @@ private fun PaEInstallSignInIdle(
   )
 
   Column(
-    modifier = Modifier
+    modifier = modifier
       .fillMaxWidth()
       .padding(vertical = 66.dp, horizontal = 24.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -387,20 +489,7 @@ private fun PaEInstallSignInIdle(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-      // AND-1035: only a guest gets here, so only guests count as exposed.
-      ExperimentSlot(
-        experiment = paeMoneyFirst,
-        surface = "pae_install_sign_in",
-        navigate = {},
-      ) { arm, _, seen ->
-        Text(
-          text = paEInstallSignInTitle(arm, gameAmount).string(),
-          modifier = seen,
-          style = AGTypography.Title,
-          color = Palette.Yellow100,
-          textAlign = TextAlign.Center
-        )
-      }
+      PaEInstallSignInTitleSlot(gameAmount)
 
       Text(
         text = if (appName.isNullOrBlank()) {

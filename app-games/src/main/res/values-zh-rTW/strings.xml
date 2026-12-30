@@ -424,6 +424,8 @@
   <string name="play_and_earn_install_sign_in_earn_up_to_title">登入即可賺取最高 %1$s</string>
   <string name="play_and_earn_install_sign_in_body">若要透過 %1$s 賺取獎勵，請使用您的 Google 帳戶登入。</string>
   <string name="play_and_earn_install_sign_in_body_generic">若要透過此遊戲賺取獎勵，請使用您的 Google 帳戶登入。</string>
+  <string name="play_and_earn_sign_in_bonus_chip">+%1$s 歡迎獎勵</string>
+  <string name="play_and_earn_sign_in_trust_line">使用 Google 安全登入，隨時查看您的獎勵。</string>
   <string name="play_and_earn_rewards_paused_title">獎勵已暫停</string>
   <string name="play_and_earn_rewards_paused_body">我們正在等待遊戲確認您的安裝。請繼續遊玩：確認後獎勵將立即開始。</string>
   <string name="play_and_earn_refused_update_body">更新應用程式以繼續賺取獎勵</string>

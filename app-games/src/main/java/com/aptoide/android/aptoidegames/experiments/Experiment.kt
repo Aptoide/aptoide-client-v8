@@ -280,6 +280,23 @@ internal val paeMoneyFirst = Experiment(
 internal const val PAE_MONEY_ARM = "money"
 
 /**
+ * What a guest sees on the Play & Earn sign-in screens (AND-1039): today's screen (`plain`),
+ * against one that shows what the rewards are: the reward codes, games that pay and the welcome
+ * bonus (`prizes`). It is the outer slot of those screens and [paeMoneyFirst], which keeps the
+ * titles, the inner one. Its arm is a user property as well, see [tellArm].
+ *
+ * Declared above [declaredExperiments]: a file's values are set in the order they are written.
+ */
+internal val paeSignInInfo = Experiment(
+  key = "pae_sign_in_info",
+  arms = listOf("plain", PAE_SIGN_IN_PRIZES_ARM),
+  control = "plain",
+)
+
+/** The arm of [paeSignInInfo] that shows the rewards. */
+internal const val PAE_SIGN_IN_PRIZES_ARM = "prizes"
+
+/**
  * The experiments this build can run. One is added here by the change that builds its arms,
  * and removed by the release that makes the winner the only screen.
  */
@@ -303,6 +320,7 @@ internal val declaredExperiments: List<Experiment> = listOf(
   homeTrending,
   homeSeasonal,
   paeMoneyFirst,
+  paeSignInInfo,
 )
 
 /**
