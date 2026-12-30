@@ -131,4 +131,9 @@
     <key>v1_reviews</key>
     <value>false</value>
   </entry>
+  <!-- The store's ceiling on the share of any live-ops rule: docs/COMPETITIVE_PLACEMENTS.md -->
+  <entry>
+    <key>competitive_ad_max_share</key>
+    <value>100</value>
+  </entry>
 </defaultsMap>

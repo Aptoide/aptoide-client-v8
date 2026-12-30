@@ -1,0 +1,226 @@
+{
+  "_about": "Shared test vectors for CONTRACT.md section 4. Both the store client and the live-ops server load this file in their tests; it is copied verbatim, never edited on one side only. 'normalise' maps input to expected output; 'match' gives, for a normalised term and a raw query, the expected result of each match kind.",
+  "normalise": [
+    {
+      "input": "Block Blast!",
+      "output": "block blast"
+    },
+    {
+      "input": "  BLOCK   blast ",
+      "output": "block blast"
+    },
+    {
+      "input": "Bloçk-Blást",
+      "output": "block blast"
+    },
+    {
+      "input": "block_blast: puzzle",
+      "output": "block blast puzzle"
+    },
+    {
+      "input": "Café Société 2",
+      "output": "cafe societe 2"
+    },
+    {
+      "input": "ab",
+      "output": "ab"
+    },
+    {
+      "input": "日本 ゲーム",
+      "output": "日本 ケーム"
+    },
+    {
+      "input": "Royal Match®",
+      "output": "royal match"
+    },
+    {
+      "input": "block\tblast\n",
+      "output": "block blast"
+    },
+    {
+      "input": "!!!",
+      "output": ""
+    },
+    {
+      "input": "",
+      "output": ""
+    }
+  ],
+  "match": [
+    {
+      "term": "block blast",
+      "query": "block blast",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "Block Blast!",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "block blaster",
+      "exact": false,
+      "prefix": true,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "block blast game",
+      "exact": false,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "wood block blast",
+      "exact": false,
+      "prefix": false,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "free block blast game",
+      "exact": false,
+      "prefix": false,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "blockblast",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "block  blast",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "BLOCK-BLAST",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "bloc blast",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "block",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "bl",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "Bloçk Blást",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "block blast",
+      "query": "block blast2",
+      "exact": false,
+      "prefix": true,
+      "word": false
+    },
+    {
+      "term": "block blast",
+      "query": "blast block",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "blockblast",
+      "query": "blockblast",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "blockblast",
+      "query": "Block Blast",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "blockblast",
+      "query": "blockblaster",
+      "exact": false,
+      "prefix": true,
+      "word": false
+    },
+    {
+      "term": "blockblast",
+      "query": "my blockblast",
+      "exact": false,
+      "prefix": false,
+      "word": true
+    },
+    {
+      "term": "uno",
+      "query": "uno",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "uno",
+      "query": "UNO!",
+      "exact": true,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "uno",
+      "query": "un",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "uno",
+      "query": "uno online",
+      "exact": false,
+      "prefix": true,
+      "word": true
+    },
+    {
+      "term": "uno",
+      "query": "juno",
+      "exact": false,
+      "prefix": false,
+      "word": false
+    },
+    {
+      "term": "uno",
+      "query": "play uno",
+      "exact": false,
+      "prefix": false,
+      "word": true
+    }
+  ]
+}
