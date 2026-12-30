@@ -44,6 +44,7 @@ import cm.aptoide.pt.feature_search.presentation.SearchUiState
 import com.aptoide.android.aptoidegames.AptoideAsyncImage
 import com.aptoide.android.aptoidegames.AptoideFeatureGraphicImage
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveAdViewModel
 import com.aptoide.android.aptoidegames.design_system.PrimarySmallButton
 import com.aptoide.android.aptoidegames.drawables.icons.getBonusIconRight
 import com.aptoide.android.aptoidegames.feature_apps.presentation.AppFactsLine
@@ -73,6 +74,7 @@ private val MATCH_CARD_ART_HEIGHT = 120.dp
  *
  * @param top the results with their match taken out: [rememberSearchTop].
  * @param onItemClick a result was clicked: the result and where it was.
+ * @param competitive the ad place, where a promoted game may show instead of [sponsoredApp].
  * @param showsFacts whether the rows below the card state what is known of each result, as
  *   the facts arm of [searchRows] does: the card and the sponsored row are the same either way.
  * @param listState the place of the list, when the caller holds it.
@@ -85,6 +87,7 @@ internal fun MatchFirstSearchResultsView(
   onItemClick: (App, SearchResultPlace) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   sponsoredApp: RTBApp?,
+  competitive: CompetitiveAdViewModel?,
   onLoadMore: () -> Unit,
   navigate: (String) -> Unit,
   modifier: Modifier = Modifier,
@@ -109,15 +112,8 @@ internal fun MatchFirstSearchResultsView(
         )
       }
     }
-    if (sponsoredApp != null) {
-      item(key = "sponsored") {
-        SponsoredSearchResult(sponsoredApp = sponsoredApp, navigate = navigate) { onClick ->
-          SearchSponsoredRow(
-            rtbApp = sponsoredApp,
-            onClick = onClick,
-          )
-        }
-      }
+    sponsoredItem(sponsoredApp, competitive, navigate) { rtbApp, onClick ->
+      SearchSponsoredRow(rtbApp = rtbApp, onClick = onClick)
     }
     itemsIndexed(items = top.rest) { index, app ->
       SearchResultItem(

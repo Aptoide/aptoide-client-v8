@@ -1,5 +1,6 @@
 package com.aptoide.android.aptoidegames.ads.competitive
 
+import cm.aptoide.pt.feature_campaigns.Campaign
 import java.time.Instant
 
 internal const val BLOCK_BLAST = "com.block.juggle"
@@ -48,3 +49,36 @@ internal fun ruleset(
   vararg rules: CompetitiveRule,
   caps: CompetitiveCaps = CompetitiveCaps(),
 ) = CompetitiveRuleset(version = 12, ttlSeconds = 21_600, caps = caps, rules = rules.toList())
+
+/** Keeps what it is told by the MMP of the store, without the ids that go with it. */
+internal class RecordingCampaign : Campaign {
+  val told = mutableListOf<Pair<String, Map<String, String>>>()
+
+  override val adListId: String? = null
+  override val campaignId: String? = null
+  override var deepLinkUtms: Map<String, String> = emptyMap()
+
+  override suspend fun sendImpressionEvent(
+    type: String,
+    toReplace: Map<String, String>,
+    toAppend: Map<String, String>,
+  ) = keep("impression", type, toAppend)
+
+  override suspend fun sendClickEvent(
+    type: String,
+    toReplace: Map<String, String>,
+    toAppend: Map<String, String>,
+  ) = keep("click", type, toAppend)
+
+  override suspend fun sendDownloadEvent(
+    type: String,
+    toReplace: Map<String, String>,
+    toAppend: Map<String, String>,
+  ) = keep("download", type, toAppend)
+
+  override fun extractParameter(name: String, type: String): String? = null
+
+  private fun keep(event: String, type: String, sent: Map<String, String>) {
+    if (type == "aptoide-mmp") told += event to sent.filterKeys { it.startsWith("utm_") }
+  }
+}

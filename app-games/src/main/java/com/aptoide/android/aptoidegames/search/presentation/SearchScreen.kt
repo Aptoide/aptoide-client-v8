@@ -80,6 +80,11 @@ import cm.aptoide.pt.feature_search.utils.fixQuery
 import cm.aptoide.pt.feature_search.utils.isValidSearch
 import com.aptoide.android.aptoidegames.BuildConfig
 import com.aptoide.android.aptoidegames.R
+import com.aptoide.android.aptoidegames.ads.competitive.CompetitiveTrigger
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveAdSlot
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveAdViewModel
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.CompetitiveSearchCard
+import com.aptoide.android.aptoidegames.ads.competitive.presentation.rememberCompetitiveAd
 import com.aptoide.android.aptoidegames.ads.search.SearchAdOpportunity
 import com.aptoide.android.aptoidegames.ads.search.SearchAdSlotViewModel
 import com.aptoide.android.aptoidegames.ads.search.rememberSearchAdSlot
@@ -378,6 +383,12 @@ fun SearchView(
   } else {
     emptyList()
   }
+  // Decided from the moment the search is made, so that its place is known when it is drawn
+  val competitive = if (searched) {
+    rememberCompetitiveAd(CompetitiveTrigger.Search(searchedValue))
+  } else {
+    null
+  }
   Column {
     SearchAppBar(
       query = searchValue,
@@ -576,6 +587,7 @@ fun SearchView(
                     onItemClick = { app, place -> openResult(place.position, app, place) },
                     onItemInstallStarted = onItemInstallStarted,
                     sponsoredApp = sponsoredApp,
+                    competitive = competitive,
                     onLoadMore = onLoadMore,
                     navigate = navigateTo,
                     modifier = rowsSeen.then(topSeen).then(seen),
@@ -592,6 +604,7 @@ fun SearchView(
                     },
                     onItemInstallStarted = onItemInstallStarted,
                     sponsoredApp = sponsoredApp,
+                    competitive = competitive,
                     onLoadMore = onLoadMore,
                     navigate = navigateTo,
                     modifier = rowsSeen.then(topSeen).then(seen),
@@ -1078,13 +1091,15 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
  * @param header lines drawn first, above the sponsored app: none by default. They take no
  *   part in a result's place, which counts the results alone.
  */
-@Composable fun SearchResultsView(
+@Composable
+internal fun SearchResultsView(
   results: SearchUiState.Results,
   searchValue: String,
   onItemClick: (Int, App) -> Unit,
   onItemInstallStarted: (App) -> Unit,
   modifier: Modifier = Modifier,
   sponsoredApp: RTBApp? = null,
+  competitive: CompetitiveAdViewModel? = null,
   onLoadMore: () -> Unit = {},
   navigate: (String) -> Unit,
   showsFacts: Boolean = false,
@@ -1099,12 +1114,8 @@ internal fun SearchUiState.Results.asksForMore(nearsItsEnd: Boolean): Boolean =
     contentPadding = PaddingValues(bottom = 72.dp),
   ) {
     header?.invoke(this)
-    if (sponsoredApp != null) {
-      item(key = "sponsored") {
-        SponsoredSearchResult(sponsoredApp = sponsoredApp, navigate = navigate) { onClick ->
-          SearchSponsoredBannerView(rtbApp = sponsoredApp, onClick = onClick)
-        }
-      }
+    sponsoredItem(sponsoredApp, competitive, navigate) { rtbApp, onClick ->
+      SearchSponsoredBannerView(rtbApp = rtbApp, onClick = onClick)
     }
 
     itemsIndexed(
@@ -1144,6 +1155,43 @@ internal fun rememberSearchResultsListState(
     if (results.asksForMore(nearsItsEnd)) onLoadMore()
   }
   return rememberBottomBarMenuScrollState(state = listState, route = searchRoute)
+}
+
+/**
+ * The ad place of the results, the same in both of their layouts: the card of a promoted game
+ * where a live-ops rule applies and the user is in its arm, else the sponsored result, if there
+ * is one, as [banner] draws it.
+ */
+internal fun LazyListScope.sponsoredItem(
+  sponsoredApp: RTBApp?,
+  competitive: CompetitiveAdViewModel?,
+  navigate: (String) -> Unit,
+  banner: @Composable (RTBApp, onClick: () -> Unit) -> Unit,
+) {
+  if (sponsoredApp == null && competitive == null) return
+  item(key = "sponsored") {
+    CompetitiveAdSlot(
+      competitive = competitive,
+      surface = "search_results",
+      navigate = navigate,
+      card = { ad, actions, seen ->
+        CompetitiveSearchCard(
+          ad = ad,
+          actions = actions,
+          modifier = Modifier
+            .padding(bottom = 8.dp)
+            .then(seen),
+        )
+      },
+      ordinary = { navigateTo ->
+        if (sponsoredApp != null) {
+          SponsoredSearchResult(sponsoredApp = sponsoredApp, navigate = navigateTo) { onClick ->
+            banner(sponsoredApp, onClick)
+          }
+        }
+      },
+    )
+  }
 }
 
 /**

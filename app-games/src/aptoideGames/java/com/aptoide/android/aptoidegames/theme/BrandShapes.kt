@@ -2,6 +2,8 @@ package com.aptoide.android.aptoidegames.theme
 
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /**
  * Shape of a game's feature graphic and of everything drawn around it (border, scrim).
@@ -29,3 +31,9 @@ internal val CardShape: Shape = RectangleShape
 
 /** Shape of the install stage cards on a game's Rewards tab (AND-1005). */
 internal val PaEStageCardShape: Shape = RectangleShape
+
+/**
+ * Width of the coloured edge of a promoted game's card in a search.
+ * Brand-specific like [BrandPrimary]: Aptoide Games = a line.
+ */
+internal val PromotedCardAccentWidth: Dp = 4.dp
