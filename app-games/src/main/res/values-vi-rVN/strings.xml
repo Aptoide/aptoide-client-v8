@@ -670,6 +670,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Để sau</string>
   <string name="play_and_earn_earn_amount_badge">Kiếm %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Người chơi %1$s đang chuyển sang</string>
+  <string name="competitive_ad_headline_like">Thích %1$s? Thử ngay game này</string>
+  <string name="competitive_ad_headline_alternative">Lựa chọn mới thay cho %1$s</string>
   <string name="account_sign_in_title">Đăng nhập</string>
   <string name="account_sign_in_play_and_earn_body">Đăng nhập để viết đánh giá và bình luận, hoặc để nhận thưởng với Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Tiếp tục bằng email</string>

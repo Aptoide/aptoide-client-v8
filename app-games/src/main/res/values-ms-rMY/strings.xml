@@ -672,6 +672,10 @@ Promosi khas dan ganjaran dalam permainan kegemaran anda.</string>
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Mungkin nanti</string>
   <string name="play_and_earn_earn_amount_badge">Kutip %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Pemain %1$s beralih ke</string>
+  <string name="competitive_ad_headline_like">Suka %1$s? Cuba yang ini</string>
+  <string name="competitive_ad_headline_alternative">Alternatif baharu untuk %1$s</string>
   <string name="account_sign_in_title">Log masuk</string>
   <string name="account_sign_in_play_and_earn_body">Log masuk untuk menulis ulasan dan komen, atau untuk memperoleh ganjaran dengan Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Teruskan dengan e-mel</string>

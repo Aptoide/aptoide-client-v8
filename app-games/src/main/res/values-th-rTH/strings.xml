@@ -670,6 +670,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">ไว้ทีหลัง</string>
   <string name="play_and_earn_earn_amount_badge">รับ %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">ผู้เล่น %1$s กำลังย้ายมาเล่น</string>
+  <string name="competitive_ad_headline_like">ชอบ %1$s ไหม ลองเกมนี้ดูสิ</string>
+  <string name="competitive_ad_headline_alternative">ทางเลือกใหม่แทน %1$s</string>
   <string name="account_sign_in_title">เข้าสู่ระบบ</string>
   <string name="account_sign_in_play_and_earn_body">เข้าสู่ระบบเพื่อเขียนรีวิวและความคิดเห็น หรือเพื่อรับรางวัลกับ Play &amp; Earn</string>
   <string name="account_sign_in_email_button">ดำเนินการต่อด้วยอีเมล</string>

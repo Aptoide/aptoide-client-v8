@@ -670,6 +670,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">以后再说</string>
   <string name="play_and_earn_earn_amount_badge">赚取 %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s 玩家正在转战</string>
+  <string name="competitive_ad_headline_like">喜欢 %1$s？试试这款</string>
+  <string name="competitive_ad_headline_alternative">%1$s 的全新替代之选</string>
   <string name="account_sign_in_title">登录</string>
   <string name="account_sign_in_play_and_earn_body">登录后可撰写评价和评论，或通过 Play &amp; Earn 赚取奖励。</string>
   <string name="account_sign_in_email_button">使用电子邮件继续</string>

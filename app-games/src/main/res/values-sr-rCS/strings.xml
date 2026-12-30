@@ -717,6 +717,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Možda kasnije</string>
   <string name="play_and_earn_earn_amount_badge">Zaradite %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Igrači igre %1$s prelaze na</string>
+  <string name="competitive_ad_headline_like">Sviđa vam se %1$s? Probajte ovo</string>
+  <string name="competitive_ad_headline_alternative">Nova alternativa za %1$s</string>
   <string name="account_sign_in_title">Prijavi se</string>
   <string name="account_sign_in_play_and_earn_body">Prijavite se da biste pisali recenzije i komentare ili zaradili nagrade uz Play &amp; Earn.</string>
   <string name="account_sign_in_email_button">Nastavi sa imejlom</string>

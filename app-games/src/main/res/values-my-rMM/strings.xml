@@ -671,6 +671,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">နောက်မှ</string>
   <string name="play_and_earn_earn_amount_badge">%1$s ရယူပါ</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s ကစားသူများ ပြောင်းနေသည့်ဂိမ်း</string>
+  <string name="competitive_ad_headline_like">%1$s ကြိုက်လား။ ဒီဂိမ်း စမ်းကြည့်ပါ</string>
+  <string name="competitive_ad_headline_alternative">%1$s အစား ဂိမ်းအသစ်တစ်ခု</string>
   <string name="account_sign_in_title">အကောင့်ဝင်မည်</string>
   <string name="account_sign_in_play_and_earn_body">သုံးသပ်ချက်နှင့် မှတ်ချက်များရေးရန် သို့မဟုတ် Play &amp; Earn ဖြင့် ဆုလာဘ်များရယူရန် အကောင့်ဝင်ပါ။</string>
   <string name="account_sign_in_email_button">အီးမေးလ်ဖြင့် ဆက်လုပ်မည်</string>

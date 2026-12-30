@@ -694,6 +694,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">Talán később</string>
   <string name="play_and_earn_earn_amount_badge">Szerezz %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">A(z) %1$s játékosai erre váltanak</string>
+  <string name="competitive_ad_headline_like">Tetszik a(z) %1$s? Próbáld ki ezt</string>
+  <string name="competitive_ad_headline_alternative">Új alternatíva a(z) %1$s helyett</string>
   <string name="account_sign_in_title">Bejelentkezés</string>
   <string name="account_sign_in_play_and_earn_body">Jelentkezz be, hogy véleményt és hozzászólást írhass, vagy jutalmakat szerezhess a Play &amp; Earn programmal.</string>
   <string name="account_sign_in_email_button">Folytatás e-maillel</string>

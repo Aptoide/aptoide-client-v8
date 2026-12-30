@@ -694,6 +694,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">شاید بعدا</string>
   <string name="play_and_earn_earn_amount_badge">کسب %1$s</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">بازیکنان %1$s سراغ این بازی می‌روند</string>
+  <string name="competitive_ad_headline_like">%1$s را دوست دارید؟ این را امتحان کنید</string>
+  <string name="competitive_ad_headline_alternative">جایگزینی تازه برای %1$s</string>
   <string name="account_sign_in_title">ورود</string>
   <string name="account_sign_in_play_and_earn_body">برای نوشتن نقد و دیدگاه یا دریافت پاداش با Play &amp; Earn وارد شوید.</string>
   <string name="account_sign_in_email_button">ادامه با ایمیل</string>

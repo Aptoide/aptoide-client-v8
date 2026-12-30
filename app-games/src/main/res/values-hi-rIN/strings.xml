@@ -694,6 +694,10 @@
   <string name="play_and_earn_currency_robux">Robux</string>
   <string name="play_and_earn_dismiss_button">बाद में</string>
   <string name="play_and_earn_earn_amount_badge">%1$s कमाएं</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">%1$s के खिलाड़ी अब यह खेल रहे हैं</string>
+  <string name="competitive_ad_headline_like">%1$s पसंद है? इसे भी आज़माएं</string>
+  <string name="competitive_ad_headline_alternative">%1$s का एक नया विकल्प</string>
   <string name="account_sign_in_title">साइन इन करें</string>
   <string name="account_sign_in_play_and_earn_body">समीक्षाएं और टिप्पणियां लिखने या Play &amp; Earn से इनाम पाने के लिए साइन इन करें।</string>
   <string name="account_sign_in_email_button">ईमेल से जारी रखें</string>

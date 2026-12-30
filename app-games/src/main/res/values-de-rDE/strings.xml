@@ -746,6 +746,10 @@
   <string name="play_and_earn_earn_title">%1$s verdienen</string>
   <string name="play_and_earn_more_games_more">Mehr Spiele. Mehr %1$s.</string>
   <string name="play_and_earn_earn_amount_badge">%1$s verdienen</string>
+  <!-- %1$s is the name of another company's game, on the ad of a game to try instead -->
+  <string name="competitive_ad_headline_switch">Spieler von %1$s wechseln zu</string>
+  <string name="competitive_ad_headline_like">Du magst %1$s? Probier das hier</string>
+  <string name="competitive_ad_headline_alternative">Eine frische Alternative zu %1$s</string>
   <string name="account_sign_in_title">Anmelden</string>
   <string name="account_sign_in_play_and_earn_body">Melde dich an, um Rezensionen und Kommentare zu schreiben oder mit Play &amp; Earn Belohnungen zu verdienen.</string>
   <string name="account_sign_in_email_button">Mit E-Mail fortfahren</string>
