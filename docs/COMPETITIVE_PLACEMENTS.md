@@ -30,7 +30,8 @@ waiting, or after the next request that brings the document or says that it has 
 phone at that address made one of the searches, or opened one of the pages, of that rule.
 
 The document gives the competitor's name and a tagline, shown as plain text. The name, art,
-size and install of the promoted game come from the store's own catalogue.
+size and install of the promoted game come from the store's own catalogue. The card has no "AD"
+label: nobody pays for the place, the store recommends a game of its own.
 
 ## 2. What it takes for the card to show
 

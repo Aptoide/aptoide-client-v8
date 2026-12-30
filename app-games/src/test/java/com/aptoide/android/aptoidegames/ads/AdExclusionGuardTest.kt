@@ -124,6 +124,23 @@ internal class AdExclusionGuardTest {
       assertEquals(competitiveHosts, hosts)
     }
 
+  // Nobody pays for this place: it is the store that recommends a game of its own
+  @Test
+  fun `The competitive card is not labelled as an ad`() = scenario {
+    m Given "every source of the competitive card"
+    val sources = File(root, "ads/competitive").walkTopDown().filter { it.extension == "kt" }
+      .toList()
+
+    m When "the ones that use the labels of the paid ads are collected"
+    val labelled = sources.filter { file ->
+      listOf("native_ad_badge", "native_ad_title").any { it in file.readText() }
+    }.map { it.name }
+
+    m Then "there are none"
+    assertTrue(sources.isNotEmpty(), "the card has moved")
+    assertEquals(emptyList<String>(), labelled)
+  }
+
   @Test
   fun `Remote Config defaults keep Search native without overriding placement controls`() = scenario {
     m Given "the shipped Remote Config defaults"

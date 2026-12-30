@@ -24,8 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -55,7 +53,6 @@ import com.aptoide.android.aptoidegames.theme.CardShape
 import com.aptoide.android.aptoidegames.theme.FixedColors
 import com.aptoide.android.aptoidegames.theme.Palette
 import com.aptoide.android.aptoidegames.theme.PromotedCardAccentWidth
-import com.aptoide.android.aptoidegames.theme.RewardBadgeShape
 import java.util.Locale
 
 private val GRAPHIC_HEIGHT = 180.dp
@@ -87,15 +84,7 @@ internal fun CompetitiveSearchCard(
       modifier = Modifier.padding(12.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        Headline(
-          ad = ad,
-          style = AGTypography.InputsL,
-          maxLines = 1,
-          modifier = Modifier.weight(1f),
-        )
-        AdBadge(modifier = Modifier.padding(start = 8.dp))
-      }
+      Headline(ad = ad, style = AGTypography.InputsL, maxLines = 1)
       GameRow(ad = ad, actions = actions, iconSize = 64.dp, showsDeveloper = false)
     }
   }
@@ -108,21 +97,13 @@ internal fun CompetitiveAppViewCard(
   actions: CompetitiveCardActions,
   modifier: Modifier = Modifier,
 ) {
-  val graphic = ad.app.featureGraphic.takeIf { it.isNotBlank() }
   Column(modifier = modifier.fillMaxWidth()) {
-    Row(
+    Headline(
+      ad = ad,
+      style = AGTypography.Title,
+      maxLines = 2,
       modifier = Modifier.padding(bottom = 16.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Headline(
-        ad = ad,
-        style = AGTypography.Title,
-        maxLines = 2,
-        modifier = Modifier.weight(1f),
-      )
-      // The card always says it is an ad, on the art or, with none, here
-      if (graphic == null) AdBadge(modifier = Modifier.padding(start = 8.dp))
-    }
+    )
     Column(
       modifier = Modifier
         .fillMaxWidth()
@@ -130,19 +111,16 @@ internal fun CompetitiveAppViewCard(
         .background(Palette.GreyDark)
         .clickable(onClick = actions.onClick),
     ) {
-      graphic?.let {
-        Box {
-          // Not AptoideFeatureGraphicImage: that one rounds every corner where the brand has
-          // round ones, and the art ends straight where the game's row begins
-          AptoideAsyncImage(
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(GRAPHIC_HEIGHT),
-            data = "$it?w=512&h=250",
-            contentDescription = null,
-          )
-          AdBadge(modifier = Modifier.padding(8.dp))
-        }
+      ad.app.featureGraphic.takeIf { it.isNotBlank() }?.let {
+        // Not AptoideFeatureGraphicImage: that one rounds every corner where the brand has
+        // round ones, and the art ends straight where the game's row begins
+        AptoideAsyncImage(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(GRAPHIC_HEIGHT),
+          data = "$it?w=512&h=250",
+          contentDescription = null,
+        )
       }
       Box(modifier = Modifier.padding(12.dp)) {
         GameRow(ad = ad, actions = actions, iconSize = 56.dp, showsDeveloper = true)
@@ -226,23 +204,6 @@ private fun GameIcon(app: App, size: Dp) = Box(contentAlignment = Alignment.TopE
       modifier = Modifier.size(size / 2),
     )
   }
-}
-
-/** Says that the card is an ad. Its colours are fixed: it must read on any art. */
-@Composable
-private fun AdBadge(modifier: Modifier = Modifier) {
-  val sponsored = stringResource(R.string.native_ad_title)
-  Text(
-    text = stringResource(R.string.native_ad_badge),
-    modifier = modifier
-      .clip(RewardBadgeShape)
-      .background(FixedColors.Dark)
-      .padding(horizontal = 8.dp, vertical = 4.dp)
-      .clearAndSetSemantics { contentDescription = sponsored },
-    style = AGTypography.InputsS,
-    color = Palette.Primary,
-    maxLines = 1,
-  )
 }
 
 @Composable
