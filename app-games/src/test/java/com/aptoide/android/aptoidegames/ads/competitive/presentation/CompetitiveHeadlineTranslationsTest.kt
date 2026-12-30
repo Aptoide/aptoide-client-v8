@@ -13,7 +13,8 @@ import org.junit.jupiter.api.Test
  * card would then show the sentence with no name in it.
  *
  * A sentence counts as lacking also when it is written over two lines or its tag has more than
- * the name: the card reads none of these today.
+ * the name: the card reads none of these today. Only the strings shared by the two stores are
+ * read: neither has headlines of its own.
  */
 internal class CompetitiveHeadlineTranslationsTest {
 
@@ -40,7 +41,7 @@ internal class CompetitiveHeadlineTranslationsTest {
       }
 
   @Test
-  fun `Every language of the store has the three headlines`() = scenario {
+  fun `Every language of the store has every headline`() = scenario {
     m Given "the strings of every language"
     val languages = sentencesByLanguage()
 
@@ -49,7 +50,11 @@ internal class CompetitiveHeadlineTranslationsTest {
       .filterValues { it.isNotEmpty() }
 
     m Then "no language lacks any"
-    assertTrue(languages.size > 1, "the strings were not found: the folders have moved")
+    assertTrue(headlines.isNotEmpty(), "the code has no headline to ask for")
+    assertTrue(
+      "values" in languages && languages.size > 1,
+      "the strings were not found: the folders have moved",
+    )
     assertEquals(emptyMap<String, Set<String>>(), lacking)
   }
 
